@@ -15,10 +15,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `event` | `int` | — |
-| `callback` | `dyad_Callback` | — |
-| `udata` | `@` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
+| `event` | `int` | DYAD_EVENT_* event kind whose listener registration is added or removed. † |
+| `callback` | `dyad_Callback` | Listener function invoked with the selected stream event. † |
+| `udata` | `@` | Application data stored with this listener and exposed in its dyad event. † |
 
 ```c
 void dyad_addListener ( dyad_Stream * stream , int event , dyad_Callback callback , void * udata )
@@ -56,8 +56,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:83](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L83) · [echoserv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L13)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_addListener](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L83)
 
 
@@ -68,7 +66,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `dyad_PanicCallback` | — |
+| `func` | `dyad_PanicCallback` | Handler invoked when dyad reports a fatal panic condition. † |
 
 **LMX result type:** `dyad_PanicCallback`.
 
@@ -88,8 +86,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:76](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L76)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_atPanic](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L76)
 
 
@@ -100,7 +96,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
 
 ```c
 void dyad_close ( dyad_Stream * stream )
@@ -118,8 +114,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:89](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L89)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_close](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L89)
 
 
@@ -130,7 +124,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
 | `host` | `const_char_ptr` | Host name or network address of the peer. † |
 | `port` | `int` | Network port number for the endpoint. † |
 
@@ -162,7 +156,7 @@ Source: [dyad.h:82](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
 
 ```c
 void dyad_end ( dyad_Stream * stream )
@@ -200,8 +194,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:88](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L88) · [httpserv.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/httpserv.c#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_end](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L88)
 
 
@@ -212,7 +204,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -252,8 +244,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:96](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L96) · [httpserv.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/httpserv.c#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_getAddress](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L96)
 
 
@@ -264,7 +254,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
 
 **LMX result type:** `int`.
 
@@ -284,8 +274,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:99](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L99)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_getBytesReceived](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L99)
 
 
@@ -296,7 +284,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
 
 **LMX result type:** `int`.
 
@@ -316,8 +304,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:98](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L98)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_getBytesSent](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L98)
 
 
@@ -328,7 +314,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
 
 **LMX result type:** `int`.
 
@@ -368,8 +354,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:97](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L97) · [httpserv.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/httpserv.c#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_getPort](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L97)
 
 
@@ -380,7 +364,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
 
 **LMX result type:** `dyad_Socket`.
 
@@ -400,8 +384,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:100](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L100)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_getSocket](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L100)
 
 
@@ -412,7 +394,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
 
 **LMX result type:** `int`.
 
@@ -431,8 +413,6 @@ net\dyad\dyad_getState(input_stream)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dyad.h:95](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L95)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_getState](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L95)
 
@@ -600,7 +580,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
 | `port` | `int` | Network port number for the endpoint. † |
 
 **LMX result type:** `int`.
@@ -651,10 +631,10 @@ Source: [dyad.h:79](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
 | `host` | `const_char_ptr` | Host name or network address of the peer. † |
 | `port` | `int` | Network port number for the endpoint. † |
-| `backlog` | `int` | — |
+| `backlog` | `int` | Maximum pending-connection backlog requested for the listening socket. † |
 
 **LMX result type:** `int`.
 
@@ -734,8 +714,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `event` | `int` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
+| `event` | `int` | DYAD_EVENT_* event kind whose listener registration is added or removed. † |
 
 ```c
 void dyad_removeAllListeners ( dyad_Stream * stream , int event )
@@ -753,8 +733,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:87](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L87)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_removeAllListeners](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L87)
 
 
@@ -765,10 +743,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `event` | `int` | — |
-| `callback` | `dyad_Callback` | — |
-| `udata` | `@` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
+| `event` | `int` | DYAD_EVENT_* event kind whose listener registration is added or removed. † |
+| `callback` | `dyad_Callback` | Listener function invoked with the selected stream event. † |
+| `udata` | `@` | Application data stored with this listener and exposed in its dyad event. † |
 
 ```c
 void dyad_removeListener ( dyad_Stream * stream , int event , dyad_Callback callback , void * udata )
@@ -786,8 +764,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:85](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L85)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_removeListener](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L85)
 
 
@@ -798,8 +774,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `opt` | `int` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
+| `opt` | `int` | Whether to enable TCP_NODELAY and disable Nagle buffering for this stream. † |
 
 ```c
 void dyad_setNoDelay ( dyad_Stream * stream , int opt )
@@ -817,8 +793,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:94](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L94)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_setNoDelay](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L94)
 
 
@@ -829,7 +803,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seconds` | `double` | — |
+| `seconds` | `double` | Interval in seconds between periodic tick events. † |
 
 ```c
 void dyad_setTickInterval ( double seconds )
@@ -847,8 +821,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:74](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L74)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_setTickInterval](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L74)
 
 
@@ -859,8 +831,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `seconds` | `double` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
+| `seconds` | `double` | Stream inactivity timeout in seconds. † |
 
 ```c
 void dyad_setTimeout ( dyad_Stream * stream , double seconds )
@@ -878,8 +850,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:93](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L93)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_setTimeout](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L93)
 
 
@@ -890,7 +860,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seconds` | `double` | — |
+| `seconds` | `double` | Maximum wait duration in seconds used by the update event loop. † |
 
 ```c
 void dyad_setUpdateTimeout ( double seconds )
@@ -907,8 +877,6 @@ net\dyad\dyad_setUpdateTimeout(input_seconds)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dyad.h:75](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L75)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_setUpdateTimeout](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L75)
 
@@ -993,8 +961,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `fmt` | `const_char_ptr` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
+| `fmt` | `const_char_ptr` | Printf-style format used to construct text queued for network transmission. † |
 | `args` | `va_list` | Native variable-argument list used by this operation. † |
 
 ```c
@@ -1023,9 +991,9 @@ Source: [dyad.h:91](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `data` | `const_void_ptr` | — |
-| `size` | `int` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
+| `data` | `const_void_ptr` | Source bytes queued for transmission through the stream. † |
+| `size` | `int` | Number of source bytes queued for transmission. † |
 
 ```c
 void dyad_write ( dyad_Stream * stream , const void * data , int size )
@@ -1063,8 +1031,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dyad.h:90](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L90) · [echoserv.c:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L9)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_write](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L90)
 
 
@@ -1075,8 +1041,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `fmt` | `const_char_ptr` | — |
+| `stream` | `@dyad_Stream` | Network stream state containing its socket, connection state, input/output buffers and registered event listeners. † |
+| `fmt` | `const_char_ptr` | Printf-style format used to construct text queued for network transmission. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).

@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_1b3155b96ef3418e"></a>
 ## `pdfioArrayAppendArray`
 
@@ -326,7 +328,7 @@ document\pdf\pdfio\pdfioArrayCopy(input_pdf input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `@pdfio_array_t`.
 
@@ -345,8 +347,6 @@ document\pdf\pdfio\pdfioArrayCreate(input_pdf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio.h:142](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L142)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioArrayCreate](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L142)
 
@@ -780,7 +780,7 @@ document\pdf\pdfio\pdfioArrayGetObj(input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@pdfio_array_t` | — |
+| `a` | `@pdfio_array_t` | Массив PDF, для которого запрашивается число сохранённых значений. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -799,8 +799,6 @@ document\pdf\pdfio\pdfioArrayGetSize(input_a)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio.h:151](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L151)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioArrayGetSize](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L151)
 
@@ -1357,7 +1355,7 @@ document\pdf\pdfio\pdfioContentPathCurve23(input_st input_x2 input_y2 input_x3 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | Записываемый поток содержимого PDF для операторов рисования либо текста и их операндов. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1376,8 +1374,6 @@ document\pdf\pdfio\pdfioContentPathEnd(input_st)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio-content.h:86](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L86)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioContentPathEnd](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L86)
 
@@ -1517,7 +1513,7 @@ document\pdf\pdfio\pdfioContentRestore(input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | Записываемый поток содержимого PDF для операторов рисования либо текста и их операндов. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1536,8 +1532,6 @@ document\pdf\pdfio\pdfioContentSave(input_st)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio-content.h:91](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L91)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioContentSave](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L91)
 
@@ -2372,7 +2366,7 @@ document\pdf\pdfio\pdfioContentSetTextXScaling(input_st input_percent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | Записываемый поток содержимого PDF для операторов рисования либо текста и их операндов. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2391,8 +2385,6 @@ document\pdf\pdfio\pdfioContentStroke(input_st)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio-content.h:118](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L118)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioContentStroke](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L118)
 
@@ -2434,7 +2426,7 @@ document\pdf\pdfio\pdfioContentTextBegin(input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | Записываемый поток содержимого PDF для операторов рисования либо текста и их операндов. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2453,8 +2445,6 @@ document\pdf\pdfio\pdfioContentTextEnd(input_st)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio-content.h:120](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L120)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Типографика](https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D0%BF%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioContentTextEnd](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L120)
 
@@ -2844,7 +2834,7 @@ document\pdf\pdfio\pdfioDictCopy(input_pdf input_dict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `@pdfio_dict_t`.
 
@@ -2863,8 +2853,6 @@ document\pdf\pdfio\pdfioDictCreate(input_pdf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio.h:158](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L158)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioDictCreate](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L158)
 
@@ -3094,7 +3082,7 @@ document\pdf\pdfio\pdfioDictGetName(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@pdfio_dict_t` | — |
+| `dict` | `@pdfio_dict_t` | Словарь PDF, для которого запрашивается число пар имени и значения. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -3113,8 +3101,6 @@ document\pdf\pdfio\pdfioDictGetNumPairs(input_dict)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio.h:166](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L166)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioDictGetNumPairs](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L166)
 
@@ -3729,7 +3715,7 @@ document\pdf\pdfio\pdfioFileAddOutputIntent(input_pdf input_subtype input_condit
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -3748,8 +3734,6 @@ document\pdf\pdfio\pdfioFileClose(input_pdf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio.h:186](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L186)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioFileClose](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L186)
 
@@ -4317,7 +4301,7 @@ document\pdf\pdfio\pdfioFileFindObj(input_pdf input_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4337,8 +4321,6 @@ document\pdf\pdfio\pdfioFileGetAuthor(input_pdf)
 
 Источник: [pdfio.h:198](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L198)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioFileGetAuthor](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L198)
 
 
@@ -4349,7 +4331,7 @@ document\pdf\pdfio\pdfioFileGetAuthor(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `@pdfio_dict_t`.
 
@@ -4368,8 +4350,6 @@ document\pdf\pdfio\pdfioFileGetCatalog(input_pdf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio.h:199](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L199)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioFileGetCatalog](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L199)
 
@@ -4411,7 +4391,7 @@ document\pdf\pdfio\pdfioFileGetCreationDate(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4431,8 +4411,6 @@ document\pdf\pdfio\pdfioFileGetCreator(input_pdf)
 
 Источник: [pdfio.h:201](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L201)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioFileGetCreator](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L201)
 
 
@@ -4443,7 +4421,7 @@ document\pdf\pdfio\pdfioFileGetCreator(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `@pdfio_array_t`.
 
@@ -4463,8 +4441,6 @@ document\pdf\pdfio\pdfioFileGetID(input_pdf)
 
 Источник: [pdfio.h:202](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L202)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioFileGetID](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L202)
 
 
@@ -4475,7 +4451,7 @@ document\pdf\pdfio\pdfioFileGetID(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4495,8 +4471,6 @@ document\pdf\pdfio\pdfioFileGetKeywords(input_pdf)
 
 Источник: [pdfio.h:203](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L203)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioFileGetKeywords](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L203)
 
 
@@ -4507,7 +4481,7 @@ document\pdf\pdfio\pdfioFileGetKeywords(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4526,8 +4500,6 @@ document\pdf\pdfio\pdfioFileGetLanguage(input_pdf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio.h:204](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L204)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioFileGetLanguage](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L204)
 
@@ -4569,7 +4541,7 @@ document\pdf\pdfio\pdfioFileGetModificationDate(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4588,8 +4560,6 @@ document\pdf\pdfio\pdfioFileGetName(input_pdf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio.h:206](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L206)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioFileGetName](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L206)
 
@@ -4631,7 +4601,7 @@ document\pdf\pdfio\pdfioFileGetNumObjs(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4650,8 +4620,6 @@ document\pdf\pdfio\pdfioFileGetNumPages(input_pdf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio.h:208](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L208)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioFileGetNumPages](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L208)
 
@@ -4756,7 +4724,7 @@ document\pdf\pdfio\pdfioFileGetPermissions(input_pdf input_encryption)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4776,8 +4744,6 @@ document\pdf\pdfio\pdfioFileGetProducer(input_pdf)
 
 Источник: [pdfio.h:212](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L212)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioFileGetProducer](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L212)
 
 
@@ -4788,7 +4754,7 @@ document\pdf\pdfio\pdfioFileGetProducer(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4808,8 +4774,6 @@ document\pdf\pdfio\pdfioFileGetSubject(input_pdf)
 
 Источник: [pdfio.h:213](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L213)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioFileGetSubject](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L213)
 
 
@@ -4820,7 +4784,7 @@ document\pdf\pdfio\pdfioFileGetSubject(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Открытый документ PDF с таблицей объектов, страницами, метаданными и состоянием файла. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4839,8 +4803,6 @@ document\pdf\pdfio\pdfioFileGetTitle(input_pdf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio.h:214](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L214)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioFileGetTitle](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L214)
 
@@ -4884,7 +4846,7 @@ document\pdf\pdfio\pdfioFileGetVersion(input_pdf)
 |---|---|---|
 | `filename` | `const_char_ptr` | [in] Имя файла. |
 | `password_cb` | `pdfio_password_cb_t` | [in] Password callback либо `NULL`, если его нет. |
-| `password_data` | `@` | — |
+| `password_data` | `@` | Контекст приложения, передаваемый обработчику пароля при открытии зашифрованного PDF. † |
 | `error_cb` | `pdfio_error_cb_t` | [in] Error callback либо `NULL` для callback по умолчанию. |
 | `error_data` | `@` | [in] Данные для error callback, если есть. |
 
@@ -5214,7 +5176,7 @@ document\pdf\pdfio\pdfioImageGetBytesPerLine(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Объект изображения PDF с размерами в пикселях и закодированным потоком изображения. † |
 
 **Тип результата LMX:** `double`.
 
@@ -5234,8 +5196,6 @@ document\pdf\pdfio\pdfioImageGetHeight(input_obj)
 
 Источник: [pdfio-content.h:144](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L144)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioImageGetHeight](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L144)
 
 
@@ -5246,7 +5206,7 @@ document\pdf\pdfio\pdfioImageGetHeight(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Объект изображения PDF с размерами в пикселях и закодированным потоком изображения. † |
 
 **Тип результата LMX:** `double`.
 
@@ -5266,8 +5226,6 @@ document\pdf\pdfio\pdfioImageGetWidth(input_obj)
 
 Источник: [pdfio-content.h:145](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L145)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioImageGetWidth](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L145)
 
 
@@ -5278,7 +5236,7 @@ document\pdf\pdfio\pdfioImageGetWidth(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Косвенный объект PDF с номером объекта, поколением и сохранённым значением либо потоком. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -5297,8 +5255,6 @@ document\pdf\pdfio\pdfioObjClose(input_obj)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio.h:227](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L227)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioObjClose](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L227)
 
@@ -5372,7 +5328,7 @@ document\pdf\pdfio\pdfioObjCreateStream(input_obj input_compression)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Косвенный объект PDF с номером объекта, поколением и сохранённым значением либо потоком. † |
 
 **Тип результата LMX:** `@pdfio_array_t`.
 
@@ -5392,8 +5348,6 @@ document\pdf\pdfio\pdfioObjGetArray(input_obj)
 
 Источник: [pdfio.h:230](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L230)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioObjGetArray](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L230)
 
 
@@ -5404,7 +5358,7 @@ document\pdf\pdfio\pdfioObjGetArray(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Косвенный объект PDF с номером объекта, поколением и сохранённым значением либо потоком. † |
 
 **Тип результата LMX:** `@pdfio_dict_t`.
 
@@ -5424,8 +5378,6 @@ document\pdf\pdfio\pdfioObjGetDict(input_obj)
 
 Источник: [pdfio.h:231](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L231)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioObjGetDict](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L231)
 
 
@@ -5436,7 +5388,7 @@ document\pdf\pdfio\pdfioObjGetDict(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Косвенный объект PDF с номером объекта, поколением и сохранённым значением либо потоком. † |
 
 **Тип результата LMX:** `ushort`.
 
@@ -5456,8 +5408,6 @@ document\pdf\pdfio\pdfioObjGetGeneration(input_obj)
 
 Источник: [pdfio.h:232](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L232)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioObjGetGeneration](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L232)
 
 
@@ -5468,7 +5418,7 @@ document\pdf\pdfio\pdfioObjGetGeneration(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Косвенный объект PDF с номером объекта, поколением и сохранённым значением либо потоком. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -5488,8 +5438,6 @@ document\pdf\pdfio\pdfioObjGetLength(input_obj)
 
 Источник: [pdfio.h:233](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L233)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioObjGetLength](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L233)
 
 
@@ -5500,7 +5448,7 @@ document\pdf\pdfio\pdfioObjGetLength(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Косвенный объект PDF с номером объекта, поколением и сохранённым значением либо потоком. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -5520,8 +5468,6 @@ document\pdf\pdfio\pdfioObjGetName(input_obj)
 
 Источник: [pdfio.h:234](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L234)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioObjGetName](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L234)
 
 
@@ -5532,7 +5478,7 @@ document\pdf\pdfio\pdfioObjGetName(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Косвенный объект PDF с номером объекта, поколением и сохранённым значением либо потоком. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -5552,8 +5498,6 @@ document\pdf\pdfio\pdfioObjGetNumber(input_obj)
 
 Источник: [pdfio.h:235](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L235)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioObjGetNumber](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L235)
 
 
@@ -5564,7 +5508,7 @@ document\pdf\pdfio\pdfioObjGetNumber(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Косвенный объект PDF с номером объекта, поколением и сохранённым значением либо потоком. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -5584,8 +5528,6 @@ document\pdf\pdfio\pdfioObjGetSubtype(input_obj)
 
 Источник: [pdfio.h:236](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L236)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioObjGetSubtype](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L236)
 
 
@@ -5596,7 +5538,7 @@ document\pdf\pdfio\pdfioObjGetSubtype(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Косвенный объект PDF с номером объекта, поколением и сохранённым значением либо потоком. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -5615,8 +5557,6 @@ document\pdf\pdfio\pdfioObjGetType(input_obj)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio.h:237](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L237)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioObjGetType](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L237)
 
@@ -5850,7 +5790,7 @@ document\pdf\pdfio\pdfioPageOpenStream(input_page input_n input_decode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | Открытый поток объекта PDF для завершения чтения либо записи и освобождения ресурсов. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -5869,8 +5809,6 @@ document\pdf\pdfio\pdfioStreamClose(input_st)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pdfio.h:244](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L244)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioStreamClose](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L244)
 
@@ -6259,7 +6197,7 @@ document\pdf\pdfio\ttfCreateData(input_data input_data_size input_idx input_err_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 ```c
 extern void ttfDelete ( ttf_t * font )
@@ -6277,8 +6215,6 @@ document\pdf\pdfio\ttfDelete(input_font)
 
 Источник: [ttf.h:85](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L85)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfDelete](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L85)
 
 
@@ -6289,7 +6225,7 @@ document\pdf\pdfio\ttfDelete(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6308,8 +6244,6 @@ document\pdf\pdfio\ttfGetAscent(input_font)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ttf.h:86](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L86)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetAscent](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L86)
 
@@ -6383,7 +6317,7 @@ document\pdf\pdfio\ttfGetCMap(input_font input_num_cmap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6403,8 +6337,6 @@ document\pdf\pdfio\ttfGetCapHeight(input_font)
 
 Источник: [ttf.h:89](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L89)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetCapHeight](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L89)
 
 
@@ -6415,7 +6347,7 @@ document\pdf\pdfio\ttfGetCapHeight(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -6435,8 +6367,6 @@ document\pdf\pdfio\ttfGetCopyright(input_font)
 
 Источник: [ttf.h:90](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L90)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetCopyright](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L90)
 
 
@@ -6447,7 +6377,7 @@ document\pdf\pdfio\ttfGetCopyright(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6466,8 +6396,6 @@ document\pdf\pdfio\ttfGetDescent(input_font)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ttf.h:91](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L91)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetDescent](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L91)
 
@@ -6512,7 +6440,7 @@ document\pdf\pdfio\ttfGetExtents(input_font input_size input_s input_extents)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -6532,8 +6460,6 @@ document\pdf\pdfio\ttfGetFamily(input_font)
 
 Источник: [ttf.h:93](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L93)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetFamily](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L93)
 
 
@@ -6544,7 +6470,7 @@ document\pdf\pdfio\ttfGetFamily(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `float`.
 
@@ -6564,8 +6490,6 @@ document\pdf\pdfio\ttfGetItalicAngle(input_font)
 
 Источник: [ttf.h:94](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L94)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetItalicAngle](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L94)
 
 
@@ -6576,7 +6500,7 @@ document\pdf\pdfio\ttfGetItalicAngle(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6596,8 +6520,6 @@ document\pdf\pdfio\ttfGetMaxChar(input_font)
 
 Источник: [ttf.h:95](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L95)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetMaxChar](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L95)
 
 
@@ -6608,7 +6530,7 @@ document\pdf\pdfio\ttfGetMaxChar(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6628,8 +6550,6 @@ document\pdf\pdfio\ttfGetMinChar(input_font)
 
 Источник: [ttf.h:96](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L96)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetMinChar](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L96)
 
 
@@ -6640,7 +6560,7 @@ document\pdf\pdfio\ttfGetMinChar(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -6659,8 +6579,6 @@ document\pdf\pdfio\ttfGetNumFonts(input_font)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ttf.h:97](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L97)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Типографика](https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D0%BF%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetNumFonts](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L97)
 
@@ -6702,7 +6620,7 @@ document\pdf\pdfio\ttfGetPostScriptName(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `ttf_stretch_t`.
 
@@ -6722,8 +6640,6 @@ document\pdf\pdfio\ttfGetStretch(input_font)
 
 Источник: [ttf.h:99](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L99)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetStretch](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L99)
 
 
@@ -6734,7 +6650,7 @@ document\pdf\pdfio\ttfGetStretch(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `ttf_style_t`.
 
@@ -6754,8 +6670,6 @@ document\pdf\pdfio\ttfGetStyle(input_font)
 
 Источник: [ttf.h:100](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L100)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetStyle](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L100)
 
 
@@ -6766,7 +6680,7 @@ document\pdf\pdfio\ttfGetStyle(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -6786,8 +6700,6 @@ document\pdf\pdfio\ttfGetVersion(input_font)
 
 Источник: [ttf.h:101](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L101)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetVersion](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L101)
 
 
@@ -6798,7 +6710,7 @@ document\pdf\pdfio\ttfGetVersion(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `ttf_weight_t`.
 
@@ -6817,8 +6729,6 @@ document\pdf\pdfio\ttfGetWeight(input_font)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ttf.h:103](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L103)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetWeight](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L103)
 
@@ -6861,7 +6771,7 @@ document\pdf\pdfio\ttfGetWidth(input_font input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6881,8 +6791,6 @@ document\pdf\pdfio\ttfGetXHeight(input_font)
 
 Источник: [ttf.h:104](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L104)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfGetXHeight](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L104)
 
 
@@ -6893,7 +6801,7 @@ document\pdf\pdfio\ttfGetXHeight(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Загруженный объект шрифта с таблицами имён, покрытием глифов, стилем и сведениями о метриках. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -6912,7 +6820,5 @@ document\pdf\pdfio\ttfIsFixedPitch(input_font)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ttf.h:105](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L105)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: ttfIsFixedPitch](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L105)

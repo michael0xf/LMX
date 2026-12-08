@@ -1055,7 +1055,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L69)
+  Source: [nanohttp.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L69) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e159a90b65314056).
 
@@ -1087,7 +1087,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L95)
+  Source: [nanohttp.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L95) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_204366aa37c4d91e).
 
@@ -1103,7 +1103,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L75)
+  Source: [nanohttp.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L75) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_60f7fa9c1e6274db).
 
@@ -1119,7 +1119,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L78)
+  Source: [nanohttp.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L78) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b6aca7df5bc60724).
 
@@ -1135,7 +1135,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L35)
+  Source: [nanohttp.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L35) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_77d761177be086e3).
 
@@ -1167,7 +1167,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L40)
+  Source: [nanohttp.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L40) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d1f84c87560d1a19).
 
@@ -1183,7 +1183,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L48)
+  Source: [nanohttp.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L48) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_77c85085ee6a470a).
 
@@ -1199,7 +1199,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L81)
+  Source: [nanohttp.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L81) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a3b54dc6c65785f8).
 
@@ -1215,7 +1215,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L57)
+  Source: [nanohttp.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L57) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_edaedf2106f7b7bf).
 
@@ -1231,7 +1231,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L61)
+  Source: [nanohttp.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L61) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2386403e898a9971).
 
@@ -1247,7 +1247,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L84)
+  Source: [nanohttp.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L84) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cdb46916e59747b5).
 
@@ -1263,7 +1263,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L72)
+  Source: [nanohttp.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L72) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_047b67719597c85a).
 
@@ -1279,7 +1279,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L66)
+  Source: [nanohttp.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L66) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_35ab21dfb551961c).
 
@@ -1295,7 +1295,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L90)
+  Source: [nanohttp.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L90) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c0bc5011f5e2f645).
 
@@ -1311,7 +1311,7 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nanohttp.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L32)
+  Source: [nanohttp.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L32) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_999f21d16578d648).
 
@@ -1480,7 +1480,7 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [xmlIO.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L378)
+  Source: [xmlIO.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L378) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b612567c44953abb).
 
@@ -1530,7 +1530,7 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [xmlIO.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L368)
+  Source: [xmlIO.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L368) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_79f5dce2dd025752).
 
@@ -1546,7 +1546,7 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [xmlIO.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L373)
+  Source: [xmlIO.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L373) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6aab0cf2d6f129bb).
 

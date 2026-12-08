@@ -16,10 +16,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dictBuffer` | `@` | Dictionary data used by the Zstandard codec. † |
-| `dictContentSize` | `size_t` | — |
+| `dictContentSize` | `size_t` | Byte length of the existing raw dictionary content before entropy tables are added. † |
 | `dictBufferCapacity` | `size_t` | Available capacity of the `dictBuffer` buffer. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Concatenated training samples used to learn dictionary content or entropy tables. † |
+| `samplesSizes` | `const_size_t_ptr` | Array of individual training-sample lengths in bytes, in samplesBuffer order. † |
 | `nbSamples` | `uint` | Number of samples used to train the compression dictionary. † |
 
 ```c
@@ -42,14 +42,14 @@ Source: [zdict.h:474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dstDictBuffer` | `@` | — |
-| `maxDictSize` | `size_t` | — |
-| `dictContent` | `const_void_ptr` | — |
+| `dstDictBuffer` | `@` | Destination for the completed Zstandard dictionary, including its header and entropy tables. † |
+| `maxDictSize` | `size_t` | Maximum number of dictionary bytes that fit in dstDictBuffer. † |
+| `dictContent` | `const_void_ptr` | Raw dictionary content to combine with learned entropy tables. † |
 | `dictContentSize` | `size_t` | Length or extent of the data referenced by `dictContent`. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Concatenated training samples used to learn dictionary content or entropy tables. † |
+| `samplesSizes` | `const_size_t_ptr` | Array of individual training-sample lengths in bytes, in samplesBuffer order. † |
 | `nbSamples` | `uint` | Number of samples used to train the compression dictionary. † |
-| `parameters` | `ZDICT_params_t` | — |
+| `parameters` | `ZDICT_params_t` | Dictionary finalization settings including compression level, notification level, and optional dictionary ID. † |
 
 **LMX result type:** `size_t`.
 
@@ -103,7 +103,7 @@ Source: [zdict.h:227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dictBuffer` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Dictionary size in bytes used for inspection, preparation, or resource estimation. † |
 
 **LMX result type:** `size_t`.
 
@@ -136,7 +136,7 @@ Source: [zdict.h:270](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dictBuffer` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Dictionary size in bytes used for inspection, preparation, or resource estimation. † |
 
 **LMX result type:** `uint`.
 
@@ -168,7 +168,7 @@ Source: [zdict.h:269](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `errorCode` | `size_t` | — |
+| `errorCode` | `size_t` | Library operation result that may encode an error instead of a successful size. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -188,8 +188,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zdict.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L272)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZDICT_getErrorName](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L272)
 
 
@@ -200,7 +198,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `errorCode` | `size_t` | — |
+| `errorCode` | `size_t` | Library operation result that may encode an error instead of a successful size. † |
 
 **LMX result type:** `uint`.
 
@@ -220,8 +218,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zdict.h:271](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L271)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZDICT_isError](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L271)
 
 
@@ -234,10 +230,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `dictBuffer` | `@` | Dictionary data used by the Zstandard codec. † |
 | `dictBufferCapacity` | `size_t` | Available capacity of the `dictBuffer` buffer. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Concatenated training samples used to learn dictionary content or entropy tables. † |
+| `samplesSizes` | `const_size_t_ptr` | Array of individual training-sample lengths in bytes, in samplesBuffer order. † |
 | `nbSamples` | `uint` | Number of samples used to train the compression dictionary. † |
-| `parameters` | `@ZDICT_cover_params_t` | — |
+| `parameters` | `@ZDICT_cover_params_t` | Training search parameters on entry; receives the parameters of the selected best dictionary. † |
 
 **LMX result type:** `size_t`.
 
@@ -276,10 +272,10 @@ Source: [zdict.h:357](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dictBuffer` | `@` | Dictionary data used by the Zstandard codec. † |
 | `dictBufferCapacity` | `size_t` | Available capacity of the `dictBuffer` buffer. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Concatenated training samples used to learn dictionary content or entropy tables. † |
+| `samplesSizes` | `const_size_t_ptr` | Array of individual training-sample lengths in bytes, in samplesBuffer order. † |
 | `nbSamples` | `uint` | Number of samples used to train the compression dictionary. † |
-| `parameters` | `@ZDICT_fastCover_params_t` | — |
+| `parameters` | `@ZDICT_fastCover_params_t` | Training search parameters on entry; receives the parameters of the selected best dictionary. † |
 
 **LMX result type:** `size_t`.
 
@@ -313,8 +309,8 @@ Source: [zdict.h:400](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dictBuffer` | `@` | Dictionary data used by the Zstandard codec. † |
 | `dictBufferCapacity` | `size_t` | Available capacity of the `dictBuffer` buffer. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Concatenated training samples used to learn dictionary content or entropy tables. † |
+| `samplesSizes` | `const_size_t_ptr` | Array of individual training-sample lengths in bytes, in samplesBuffer order. † |
 | `nbSamples` | `uint` | Number of samples used to train the compression dictionary. † |
 
 **LMX result type:** `size_t`.
@@ -349,10 +345,10 @@ Source: [zdict.h:190](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dictBuffer` | `@` | Dictionary data used by the Zstandard codec. † |
 | `dictBufferCapacity` | `size_t` | Available capacity of the `dictBuffer` buffer. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Concatenated training samples used to learn dictionary content or entropy tables. † |
+| `samplesSizes` | `const_size_t_ptr` | Array of individual training-sample lengths in bytes, in samplesBuffer order. † |
 | `nbSamples` | `uint` | Number of samples used to train the compression dictionary. † |
-| `parameters` | `ZDICT_cover_params_t` | — |
+| `parameters` | `ZDICT_cover_params_t` | Selected dictionary-training algorithm settings, including its search/segment choices and dictionary finalization parameters. † |
 
 **LMX result type:** `size_t`.
 
@@ -386,10 +382,10 @@ Source: [zdict.h:338](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dictBuffer` | `@` | Dictionary data used by the Zstandard codec. † |
 | `dictBufferCapacity` | `size_t` | Available capacity of the `dictBuffer` buffer. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Concatenated training samples used to learn dictionary content or entropy tables. † |
+| `samplesSizes` | `const_size_t_ptr` | Array of individual training-sample lengths in bytes, in samplesBuffer order. † |
 | `nbSamples` | `uint` | Number of samples used to train the compression dictionary. † |
-| `parameters` | `ZDICT_fastCover_params_t` | — |
+| `parameters` | `ZDICT_fastCover_params_t` | Selected dictionary-training algorithm settings, including its search/segment choices and dictionary finalization parameters. † |
 
 **LMX result type:** `size_t`.
 
@@ -423,10 +419,10 @@ Source: [zdict.h:379](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dictBuffer` | `@` | Dictionary data used by the Zstandard codec. † |
 | `dictBufferCapacity` | `size_t` | Available capacity of the `dictBuffer` buffer. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Concatenated training samples used to learn dictionary content or entropy tables. † |
+| `samplesSizes` | `const_size_t_ptr` | Array of individual training-sample lengths in bytes, in samplesBuffer order. † |
 | `nbSamples` | `uint` | Number of samples used to train the compression dictionary. † |
-| `parameters` | `ZDICT_legacy_params_t` | — |
+| `parameters` | `ZDICT_legacy_params_t` | Selected dictionary-training algorithm settings, including its search/segment choices and dictionary finalization parameters. † |
 
 **LMX result type:** `size_t`.
 
@@ -459,8 +455,8 @@ Source: [zdict.h:428](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `params` | `@const_ZSTD_CCtx_params` | Zstandard compression settings supplied to the operation. † |
-| `param` | `ZSTD_cParameter` | — |
-| `value` | `@int` | — |
+| `param` | `ZSTD_cParameter` | ZSTD_cParameter selecting the compression setting to change, query, or inspect. † |
+| `value` | `@int` | Receives the current value of the setting selected by param. † |
 
 **LMX result type:** `size_t`.
 
@@ -578,8 +574,8 @@ Source: [zstd.c:23978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `params` | `@ZSTD_CCtx_params` | Zstandard compression settings supplied to the operation. † |
-| `sequenceProducerState` | `@` | — |
-| `sequenceProducer` | `ZSTD_sequenceProducer_F` | — |
+| `sequenceProducerState` | `@` | Application state passed to the external sequence producer callback. † |
+| `sequenceProducer` | `ZSTD_sequenceProducer_F` | External match-finding callback that supplies literal lengths, match lengths, and offsets for compression. † |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_params * params , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
@@ -647,8 +643,8 @@ Source: [zstd.h:2457](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `params` | `@ZSTD_CCtx_params` | Zstandard compression settings supplied to the operation. † |
-| `param` | `ZSTD_cParameter` | — |
-| `value` | `int` | — |
+| `param` | `ZSTD_cParameter` | ZSTD_cParameter selecting the compression setting to change, query, or inspect. † |
+| `value` | `int` | New value of the setting selected by param. † |
 
 **LMX result type:** `size_t`.
 
@@ -682,8 +678,8 @@ Source: [zstd.h:2474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cctx` | `@const_ZSTD_CCtx` | Zstandard compression context or stream state. † |
-| `param` | `ZSTD_cParameter` | — |
-| `value` | `@int` | — |
+| `param` | `ZSTD_cParameter` | ZSTD_cParameter selecting the compression setting to change, query, or inspect. † |
+| `value` | `@int` | Receives the current value of the setting selected by param. † |
 
 **LMX result type:** `size_t`.
 
@@ -769,8 +765,8 @@ Source: [zstd.h:1131](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | `cctx` | `@ZSTD_CCtx` | Zstandard compression context or stream state. † |
 | `dict` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
 | `dictSize` | `size_t` | Length or extent of the data referenced by `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Selects copying dictionary bytes or retaining a reference to the caller's dictionary. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Selects automatic dictionary detection, raw-content history, or a complete Zstandard dictionary. † |
 
 **LMX result type:** `size_t`.
 
@@ -874,7 +870,7 @@ Source: [zstd.h:1172](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Zstandard compression context or stream state. † |
-| `prefix` | `const_void_ptr` | — |
+| `prefix` | `const_void_ptr` | Prior uncompressed bytes referenced as the prefix dictionary for the next frame. † |
 | `prefixSize` | `size_t` | Length or extent of the data referenced by `prefix`. † |
 
 **LMX result type:** `size_t`.
@@ -919,9 +915,9 @@ Source: [zstd.h:1186](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Zstandard compression context or stream state. † |
-| `prefix` | `const_void_ptr` | — |
+| `prefix` | `const_void_ptr` | Prior uncompressed bytes referenced as the prefix dictionary for the next frame. † |
 | `prefixSize` | `size_t` | Length or extent of the data referenced by `prefix`. † |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | Selects automatic dictionary detection, raw-content history, or a complete Zstandard dictionary. † |
 
 **LMX result type:** `size_t`.
 
@@ -954,7 +950,7 @@ Source: [zstd.h:2091](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Zstandard compression context or stream state. † |
-| `pool` | `@ZSTD_threadPool` | — |
+| `pool` | `@ZSTD_threadPool` | Worker-thread pool shared by compression contexts. † |
 
 **LMX result type:** `size_t`.
 
@@ -985,7 +981,7 @@ Source: [zstd.h:1985](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Zstandard compression context or stream state. † |
-| `reset` | `ZSTD_ResetDirective` | — |
+| `reset` | `ZSTD_ResetDirective` | Selects session reset, parameter reset, or both. † |
 
 **LMX result type:** `size_t`.
 
@@ -1052,7 +1048,7 @@ Source: [zstd.h:2040](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Zstandard compression context or stream state. † |
-| `fparams` | `ZSTD_frameParameters` | — |
+| `fparams` | `ZSTD_frameParameters` | Frame-header settings for content-size presence, checksum, and dictionary-ID emission. † |
 
 **LMX result type:** `size_t`.
 
@@ -1085,8 +1081,8 @@ Source: [zstd.h:2049](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Zstandard compression context or stream state. † |
-| `param` | `ZSTD_cParameter` | — |
-| `value` | `int` | — |
+| `param` | `ZSTD_cParameter` | ZSTD_cParameter selecting the compression setting to change, query, or inspect. † |
+| `value` | `int` | New value of the setting selected by param. † |
 
 **LMX result type:** `size_t`.
 
@@ -1205,7 +1201,7 @@ Source: [zstd.h:2055](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Zstandard compression context or stream state. † |
-| `pledgedSrcSize` | `ulonglong` | — |
+| `pledgedSrcSize` | `ulonglong` | Total uncompressed source length promised for the frame, or the documented unknown-size sentinel. † |
 
 **LMX result type:** `size_t`.
 
@@ -1355,8 +1351,8 @@ Source: [zstd.h:873](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Zstandard decompression context or stream state. † |
-| `param` | `ZSTD_dParameter` | — |
-| `value` | `@int` | — |
+| `param` | `ZSTD_dParameter` | ZSTD_dParameter selecting the decompression setting to change, query, or inspect. † |
+| `value` | `@int` | Receives the current value of the setting selected by param. † |
 
 **LMX result type:** `size_t`.
 
@@ -1436,8 +1432,8 @@ Source: [zstd.h:1208](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | `dctx` | `@ZSTD_DCtx` | Zstandard decompression context or stream state. † |
 | `dict` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
 | `dictSize` | `size_t` | Length or extent of the data referenced by `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Selects copying dictionary bytes or retaining a reference to the caller's dictionary. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Selects automatic dictionary detection, raw-content history, or a complete Zstandard dictionary. † |
 
 **LMX result type:** `size_t`.
 
@@ -1554,7 +1550,7 @@ Source: [zstd.h:1234](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Zstandard decompression context or stream state. † |
-| `prefix` | `const_void_ptr` | — |
+| `prefix` | `const_void_ptr` | Prior uncompressed bytes referenced as the prefix dictionary for the next frame. † |
 | `prefixSize` | `size_t` | Length or extent of the data referenced by `prefix`. † |
 
 **LMX result type:** `size_t`.
@@ -1610,9 +1606,9 @@ Source: [zstd.h:1260](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Zstandard decompression context or stream state. † |
-| `prefix` | `const_void_ptr` | — |
+| `prefix` | `const_void_ptr` | Prior uncompressed bytes referenced as the prefix dictionary for the next frame. † |
 | `prefixSize` | `size_t` | Length or extent of the data referenced by `prefix`. † |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | Selects automatic dictionary detection, raw-content history, or a complete Zstandard dictionary. † |
 
 **LMX result type:** `size_t`.
 
@@ -1645,7 +1641,7 @@ Source: [zstd.h:2532](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Zstandard decompression context or stream state. † |
-| `reset` | `ZSTD_ResetDirective` | — |
+| `reset` | `ZSTD_ResetDirective` | Selects session reset, parameter reset, or both. † |
 
 **LMX result type:** `size_t`.
 
@@ -1678,7 +1674,7 @@ Source: [zstd.h:714](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Zstandard decompression context or stream state. † |
-| `format` | `ZSTD_format_e` | — |
+| `format` | `ZSTD_format_e` | Frame format selector, including ordinary Zstandard frames or the magicless variant. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setFormat ( ZSTD_DCtx * dctx , ZSTD_format_e format )
@@ -1701,7 +1697,7 @@ Source: [zstd.h:2677](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Zstandard decompression context or stream state. † |
-| `maxWindowSize` | `size_t` | — |
+| `maxWindowSize` | `size_t` | Maximum decompression history-window size in bytes. † |
 
 **LMX result type:** `size_t`.
 
@@ -1734,8 +1730,8 @@ Source: [zstd.h:2539](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Zstandard decompression context or stream state. † |
-| `param` | `ZSTD_dParameter` | — |
-| `value` | `int` | — |
+| `param` | `ZSTD_dParameter` | ZSTD_dParameter selecting the decompression setting to change, query, or inspect. † |
+| `value` | `int` | New value of the setting selected by param. † |
 
 **LMX result type:** `size_t`.
 
@@ -1868,8 +1864,8 @@ Source: [zstd.h:984](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cPar` | `ZSTD_compressionParameters` | Zstandard compression settings supplied to the operation. † |
-| `srcSize` | `ulonglong` | — |
-| `dictSize` | `size_t` | — |
+| `srcSize` | `ulonglong` | Uncompressed input length in bytes used to bound output or adapt compression parameters. † |
+| `dictSize` | `size_t` | Dictionary size in bytes used for inspection, preparation, or resource estimation. † |
 
 **LMX result type:** `ZSTD_compressionParameters`.
 
@@ -1901,7 +1897,7 @@ Source: [zstd.h:2032](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cParam` | `ZSTD_cParameter` | — |
+| `cParam` | `ZSTD_cParameter` | ZSTD_cParameter selecting the compression setting to change, query, or inspect. † |
 
 **LMX result type:** `ZSTD_bounds`.
 
@@ -2088,7 +2084,7 @@ Source: [zstd.h:3100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | `dict` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
 | `dictSize` | `size_t` | Length or extent of the data referenced by `dict`. † |
 | `params` | `ZSTD_parameters` | Zstandard compression settings supplied to the operation. † |
-| `pledgedSrcSize` | `ulonglong` | — |
+| `pledgedSrcSize` | `ulonglong` | Total uncompressed source length promised for the frame, or the documented unknown-size sentinel. † |
 
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )
@@ -2139,8 +2135,8 @@ Source: [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `cctx` | `ZSTD_CCtx_ptr_const` | Zstandard compression context or stream state. † |
 | `cdict` | `const_ZSTD_CDict_ptr_const` | Prepared Zstandard compression dictionary. † |
-| `fParams` | `ZSTD_frameParameters_const` | — |
-| `pledgedSrcSize` | `const_ulonglong` | — |
+| `fParams` | `ZSTD_frameParameters_const` | Frame-header settings for content-size presence, checksum, and dictionary-ID emission. † |
+| `pledgedSrcSize` | `const_ulonglong` | Total uncompressed source length promised for the frame, or the documented unknown-size sentinel. † |
 
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict_advanced ( ZSTD_CCtx * const cctx , const ZSTD_CDict * const cdict , ZSTD_frameParameters const fParams , unsigned long long const pledgedSrcSize )
@@ -2215,7 +2211,7 @@ Source: [zstd.h:3285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `srcSize` | `size_t` | — |
+| `srcSize` | `size_t` | Uncompressed input length in bytes used to bound output or adapt compression parameters. † |
 
 **LMX result type:** `size_t`.
 
@@ -2359,7 +2355,7 @@ Source: [zstd.h:3109](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | `cctx` | `@ZSTD_CCtx` | Zstandard compression context or stream state. † |
 | `dst` | `@` | Destination storage for the operation result. † |
 | `dstCapacity` | `size_t` | Available capacity of the `dst` buffer. † |
-| `inSeqs` | `@const_ZSTD_Sequence` | — |
+| `inSeqs` | `@const_ZSTD_Sequence` | Input sequence records containing literal lengths, match lengths, offsets, and optional block delimiters. † |
 | `inSeqsSize` | `size_t` | Length or extent of the data referenced by `inSeqs`. † |
 | `src` | `const_void_ptr` | Source data used by the operation. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
@@ -2425,12 +2421,12 @@ Source: [zstd.h:1712](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | `cctx` | `@ZSTD_CCtx` | Zstandard compression context or stream state. † |
 | `dst` | `@` | Destination storage for the operation result. † |
 | `dstCapacity` | `size_t` | Available capacity of the `dst` buffer. † |
-| `inSeqs` | `@const_ZSTD_Sequence` | — |
-| `nbSequences` | `size_t` | — |
-| `literals` | `const_void_ptr` | — |
-| `litSize` | `size_t` | — |
-| `litBufCapacity` | `size_t` | — |
-| `decompressedSize` | `size_t` | — |
+| `inSeqs` | `@const_ZSTD_Sequence` | Input sequence records containing literal lengths, match lengths, offsets, and optional block delimiters. † |
+| `nbSequences` | `size_t` | Number of sequence records in inSeqs. † |
+| `literals` | `const_void_ptr` | Contiguous bytes of all literals referenced by the input sequences. † |
+| `litSize` | `size_t` | Number of literal bytes, equal to the sum of sequence literal lengths. † |
+| `litBufCapacity` | `size_t` | Capacity of the literals buffer, at least eight bytes greater than litSize. † |
+| `decompressedSize` | `size_t` | Exact uncompressed byte count represented by the sequences. † |
 
 **LMX result type:** `size_t`.
 
@@ -2499,7 +2495,7 @@ Source: [zstd.h:893](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 | `cctx` | `@ZSTD_CCtx` | Zstandard compression context or stream state. † |
 | `output` | `@ZSTD_outBuffer` | Output buffer descriptor containing its address, capacity and write position. † |
 | `input` | `@ZSTD_inBuffer` | Input buffer descriptor containing its address, size and consumption position. † |
-| `endOp` | `ZSTD_EndDirective` | — |
+| `endOp` | `ZSTD_EndDirective` | Continue, flush, or finish-frame directive for streaming compression. † |
 
 **LMX result type:** `size_t`.
 
@@ -2554,11 +2550,11 @@ Source: [zstd.h:826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 | `cctx` | `@ZSTD_CCtx` | Zstandard compression context or stream state. † |
 | `dst` | `@` | Destination storage for the operation result. † |
 | `dstCapacity` | `size_t` | Available capacity of the `dst` buffer. † |
-| `dstPos` | `@size_t` | — |
+| `dstPos` | `@size_t` | Output cursor in bytes on entry, updated after produced destination data. † |
 | `src` | `const_void_ptr` | Source data used by the operation. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
-| `srcPos` | `@size_t` | — |
-| `endOp` | `ZSTD_EndDirective` | — |
+| `srcPos` | `@size_t` | Input cursor in bytes on entry, updated to the position after consumed source data. † |
+| `endOp` | `ZSTD_EndDirective` | Continue, flush, or finish-frame directive for streaming compression. † |
 
 **LMX result type:** `size_t`.
 
@@ -2682,7 +2678,7 @@ Source: [zstd.h:1042](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | `src` | `const_void_ptr` | Source data used by the operation. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
 | `cdict` | `@const_ZSTD_CDict` | Prepared Zstandard compression dictionary. † |
-| `fParams` | `ZSTD_frameParameters` | — |
+| `fParams` | `ZSTD_frameParameters` | Frame-header settings for content-size presence, checksum, and dictionary-ID emission. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_STATIC_API size_t ZSTD_compress_usingCDict_advanced ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams )
@@ -2857,7 +2853,7 @@ Source: [zstd.h:1960](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dictBuffer` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Dictionary size in bytes used for inspection, preparation, or resource estimation. † |
 | `compressionLevel` | `int` | Compression-level setting used to configure Zstandard. † |
 
 **LMX result type:** `@ZSTD_CDict`.
@@ -2912,8 +2908,8 @@ Source: [zstd.h:1022](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dict` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
 | `dictSize` | `size_t` | Length or extent of the data referenced by `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Selects copying dictionary bytes or retaining a reference to the caller's dictionary. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Selects automatic dictionary detection, raw-content history, or a complete Zstandard dictionary. † |
 | `cParams` | `ZSTD_compressionParameters` | Zstandard compression settings supplied to the operation. † |
 | `customMem` | `ZSTD_customMem` | Custom allocation and release callbacks with their allocator context. † |
 
@@ -2947,8 +2943,8 @@ Source: [zstd.h:1965](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dict` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
 | `dictSize` | `size_t` | Length or extent of the data referenced by `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Selects copying dictionary bytes or retaining a reference to the caller's dictionary. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Selects automatic dictionary detection, raw-content history, or a complete Zstandard dictionary. † |
 | `cctxParams` | `@const_ZSTD_CCtx_params` | Zstandard compression settings supplied to the operation. † |
 | `customMem` | `ZSTD_customMem` | Custom allocation and release callbacks with their allocator context. † |
 
@@ -2983,7 +2979,7 @@ Source: [zstd.h:1988](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dictBuffer` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Dictionary size in bytes used for inspection, preparation, or resource estimation. † |
 | `compressionLevel` | `int` | Compression-level setting used to configure Zstandard. † |
 
 **LMX result type:** `@ZSTD_CDict`.
@@ -3157,7 +3153,7 @@ Source: [zstd.h:1962](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dictBuffer` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Dictionary size in bytes used for inspection, preparation, or resource estimation. † |
 
 **LMX result type:** `@ZSTD_DDict`.
 
@@ -3211,8 +3207,8 @@ Source: [zstd.h:1055](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dict` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
 | `dictSize` | `size_t` | Length or extent of the data referenced by `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Selects copying dictionary bytes or retaining a reference to the caller's dictionary. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Selects automatic dictionary detection, raw-content history, or a complete Zstandard dictionary. † |
 | `customMem` | `ZSTD_customMem` | Custom allocation and release callbacks with their allocator context. † |
 
 **LMX result type:** `@ZSTD_DDict`.
@@ -3244,7 +3240,7 @@ Source: [zstd.h:1998](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dictBuffer` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Dictionary size in bytes used for inspection, preparation, or resource estimation. † |
 
 **LMX result type:** `@ZSTD_DDict`.
 
@@ -3336,7 +3332,7 @@ Source: [zstd.h:1963](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `numThreads` | `size_t` | — |
+| `numThreads` | `size_t` | Number of worker threads in the compression pool. † |
 
 **LMX result type:** `@ZSTD_threadPool`.
 
@@ -3356,8 +3352,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zstd.h:1983](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1983)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_createThreadPool](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1983)
 
 
@@ -3368,7 +3362,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dParam` | `ZSTD_dParameter` | — |
+| `dParam` | `ZSTD_dParameter` | ZSTD_dParameter selecting the decompression setting to change, query, or inspect. † |
 
 **LMX result type:** `ZSTD_bounds`.
 
@@ -3402,8 +3396,8 @@ Source: [zstd.h:696](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `windowSize` | `ulonglong` | — |
-| `frameContentSize` | `ulonglong` | — |
+| `windowSize` | `ulonglong` | History-window size in bytes required by the compressed frame. † |
+| `frameContentSize` | `ulonglong` | Frame's uncompressed content size, or the supported unknown-size sentinel. † |
 
 **LMX result type:** `size_t`.
 
@@ -3438,7 +3432,7 @@ Source: [zstd.h:3197](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | `dst` | `@` | Destination storage for the operation result. † |
 | `dstCapacity` | `size_t` | Available capacity of the `dst` buffer. † |
 | `src` | `const_void_ptr` | Source data used by the operation. † |
-| `compressedSize` | `size_t` | — |
+| `compressedSize` | `size_t` | Length in bytes of the supplied compressed input. † |
 
 **LMX result type:** `size_t`.
 
@@ -3793,10 +3787,10 @@ Source: [zstd.h:956](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 | `dctx` | `@ZSTD_DCtx` | Zstandard decompression context or stream state. † |
 | `dst` | `@` | Destination storage for the operation result. † |
 | `dstCapacity` | `size_t` | Available capacity of the `dst` buffer. † |
-| `dstPos` | `@size_t` | — |
+| `dstPos` | `@size_t` | Output cursor in bytes on entry, updated after produced destination data. † |
 | `src` | `const_void_ptr` | Source data used by the operation. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
-| `srcPos` | `@size_t` | — |
+| `srcPos` | `@size_t` | Input cursor in bytes on entry, updated to the position after consumed source data. † |
 
 **LMX result type:** `size_t`.
 
@@ -4033,7 +4027,7 @@ Source: [zstd.h:902](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `maxCompressionLevel` | `int` | — |
+| `maxCompressionLevel` | `int` | Highest compression level that the estimated context or stream must support. † |
 
 **LMX result type:** `size_t`.
 
@@ -4146,7 +4140,7 @@ Source: [zstd.h:1854](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Dictionary size in bytes used for inspection, preparation, or resource estimation. † |
 | `compressionLevel` | `int` | Compression-level setting used to configure Zstandard. † |
 
 **LMX result type:** `size_t`.
@@ -4179,9 +4173,9 @@ Source: [zstd.h:1884](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Dictionary size in bytes used for inspection, preparation, or resource estimation. † |
 | `cParams` | `ZSTD_compressionParameters` | Zstandard compression settings supplied to the operation. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Selects copying dictionary bytes or retaining a reference to the caller's dictionary. † |
 
 **LMX result type:** `size_t`.
 
@@ -4211,7 +4205,7 @@ Source: [zstd.h:1892](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `maxCompressionLevel` | `int` | — |
+| `maxCompressionLevel` | `int` | Highest compression level that the estimated context or stream must support. † |
 
 **LMX result type:** `size_t`.
 
@@ -4341,8 +4335,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictSize` | `size_t` | Dictionary size in bytes used for inspection, preparation, or resource estimation. † |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Selects copying dictionary bytes or retaining a reference to the caller's dictionary. † |
 
 **LMX result type:** `size_t`.
 
@@ -4362,8 +4356,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zstd.h:1893](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1893)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_estimateDDictSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1893)
 
 
@@ -4374,7 +4366,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `maxWindowSize` | `size_t` | — |
+| `maxWindowSize` | `size_t` | Maximum decompression history-window size in bytes. † |
 
 **LMX result type:** `size_t`.
 
@@ -4394,8 +4386,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zstd.h:1881](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1881)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_estimateDStreamSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1881)
 
 
@@ -4406,7 +4396,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_void_ptr` | — |
+| `src` | `const_void_ptr` | Encoded frame bytes whose header or skippable payload is inspected. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
 
 **LMX result type:** `size_t`.
@@ -4559,7 +4549,7 @@ Source: [zstd.h:900](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_void_ptr` | — |
+| `src` | `const_void_ptr` | Encoded frame bytes whose header or skippable payload is inspected. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
 
 **LMX result type:** `size_t`.
@@ -4889,7 +4879,7 @@ Source: [zstd.h:942](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@ZSTD_threadPool` | — |
+| `pool` | `@ZSTD_threadPool` | Worker-thread pool shared by compression contexts. † |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )
@@ -4968,8 +4958,8 @@ Source: [zstd.h:3283](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compressionLevel` | `int` | Compression-level setting used to configure Zstandard. † |
-| `estimatedSrcSize` | `ulonglong` | — |
-| `dictSize` | `size_t` | — |
+| `estimatedSrcSize` | `ulonglong` | Estimated uncompressed input length used to select compression parameters. † |
+| `dictSize` | `size_t` | Dictionary size in bytes used for inspection, preparation, or resource estimation. † |
 
 **LMX result type:** `ZSTD_compressionParameters`.
 
@@ -5140,7 +5130,7 @@ Source: [zstd.h:1088](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_void_ptr` | — |
+| `src` | `const_void_ptr` | Encoded frame bytes whose header or skippable payload is inspected. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
 
 **LMX result type:** `uint`.
@@ -5193,7 +5183,7 @@ Source: [zstd.h:1106](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `functionResult` | `size_t` | — |
+| `functionResult` | `size_t` | Library operation result that may encode an error instead of a successful size. † |
 
 **LMX result type:** `ZSTD_ErrorCode`.
 
@@ -5225,7 +5215,7 @@ Source: [zstd.h:282](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `size_t` | — |
+| `result` | `size_t` | Library operation result that may encode an error instead of a successful size. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -5257,7 +5247,7 @@ Source: [zstd.h:283](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `ZSTD_ErrorCode` | — |
+| `code` | `ZSTD_ErrorCode` | ZSTD_ErrorCode value to translate to diagnostic text. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -5359,8 +5349,8 @@ Source: [zstd.h:179](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zfhPtr` | `@ZSTD_FrameHeader` | — |
-| `src` | `const_void_ptr` | — |
+| `zfhPtr` | `@ZSTD_FrameHeader` | Receives decoded frame properties including content size, window size, dictionary ID, and checksum flag. † |
+| `src` | `const_void_ptr` | Encoded frame bytes whose header or skippable payload is inspected. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
 
 **LMX result type:** `size_t`.
@@ -5395,10 +5385,10 @@ Source: [zstd.h:244](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zfhPtr` | `@ZSTD_FrameHeader` | — |
-| `src` | `const_void_ptr` | — |
+| `zfhPtr` | `@ZSTD_FrameHeader` | Receives decoded frame properties including content size, window size, dictionary ID, and checksum flag. † |
+| `src` | `const_void_ptr` | Encoded frame bytes whose header or skippable payload is inspected. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
-| `format` | `ZSTD_format_e` | — |
+| `format` | `ZSTD_format_e` | Frame format selector, including ordinary Zstandard frames or the magicless variant. † |
 
 **LMX result type:** `size_t`.
 
@@ -5463,8 +5453,8 @@ Source: [zstd.h:2818](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compressionLevel` | `int` | Compression-level setting used to configure Zstandard. † |
-| `estimatedSrcSize` | `ulonglong` | — |
-| `dictSize` | `size_t` | — |
+| `estimatedSrcSize` | `ulonglong` | Estimated uncompressed input length used to select compression parameters. † |
+| `dictSize` | `size_t` | Dictionary size in bytes used for inspection, preparation, or resource estimation. † |
 
 **LMX result type:** `ZSTD_parameters`.
 
@@ -5540,7 +5530,7 @@ Source: [zstd.h:882](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 | `dict` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
 | `dictSize` | `size_t` | Length or extent of the data referenced by `dict`. † |
 | `params` | `ZSTD_parameters` | Zstandard compression settings supplied to the operation. † |
-| `pledgedSrcSize` | `ulonglong` | — |
+| `pledgedSrcSize` | `ulonglong` | Total uncompressed source length promised for the frame, or the documented unknown-size sentinel. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_advanced ( ZSTD_CStream * zcs , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )
@@ -5564,7 +5554,7 @@ Source: [zstd.h:2750](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `zcs` | `@ZSTD_CStream` | Zstandard compression context or stream state. † |
 | `compressionLevel` | `int` | Compression-level setting used to configure Zstandard. † |
-| `pledgedSrcSize` | `ulonglong` | — |
+| `pledgedSrcSize` | `ulonglong` | Total uncompressed source length promised for the frame, or the documented unknown-size sentinel. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_srcSize ( ZSTD_CStream * zcs , int compressionLevel , unsigned long long pledgedSrcSize )
@@ -5611,8 +5601,8 @@ Source: [zstd.h:2765](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `zcs` | `@ZSTD_CStream` | Zstandard compression context or stream state. † |
 | `cdict` | `@const_ZSTD_CDict` | Prepared Zstandard compression dictionary. † |
-| `fParams` | `ZSTD_frameParameters` | — |
-| `pledgedSrcSize` | `ulonglong` | — |
+| `fParams` | `ZSTD_frameParameters` | Frame-header settings for content-size presence, checksum, and dictionary-ID emission. † |
+| `pledgedSrcSize` | `ulonglong` | Total uncompressed source length promised for the frame, or the documented unknown-size sentinel. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingCDict_advanced ( ZSTD_CStream * zcs , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams , unsigned long long pledgedSrcSize )
@@ -5794,8 +5784,8 @@ Source: [zstd.h:1895](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | `workspaceSize` | `size_t` | Use ZSTD_estimateCDictSize() to determine how large workspace must be. |
 | `dict` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
 | `dictSize` | `size_t` | Length or extent of the data referenced by `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Selects copying dictionary bytes or retaining a reference to the caller's dictionary. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Selects automatic dictionary detection, raw-content history, or a complete Zstandard dictionary. † |
 | `cParams` | `ZSTD_compressionParameters` | use ZSTD_getCParams() to transform a compression level into its relevant cParams. |
 
 **LMX result type:** `@const_ZSTD_CDict`.
@@ -5859,7 +5849,7 @@ Source: [zstd.h:1920](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `workspace` | `@` | — |
+| `workspace` | `@` | Caller-allocated aligned workspace storing the static decompression context or dictionary. † |
 | `workspaceSize` | `size_t` | Length or extent of the data referenced by `workspace`. † |
 
 **LMX result type:** `@ZSTD_DCtx`.
@@ -5890,12 +5880,12 @@ Source: [zstd.h:1922](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `workspace` | `@` | — |
+| `workspace` | `@` | Caller-allocated aligned workspace storing the static decompression context or dictionary. † |
 | `workspaceSize` | `size_t` | Length or extent of the data referenced by `workspace`. † |
 | `dict` | `const_void_ptr` | Dictionary data used by the Zstandard codec. † |
 | `dictSize` | `size_t` | Length or extent of the data referenced by `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Selects copying dictionary bytes or retaining a reference to the caller's dictionary. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Selects automatic dictionary detection, raw-content history, or a complete Zstandard dictionary. † |
 
 **LMX result type:** `@const_ZSTD_DDict`.
 
@@ -5925,7 +5915,7 @@ Source: [zstd.h:1932](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `workspace` | `@` | — |
+| `workspace` | `@` | Caller-allocated aligned workspace storing the static decompression context or dictionary. † |
 | `workspaceSize` | `size_t` | Length or extent of the data referenced by `workspace`. † |
 
 **LMX result type:** `@ZSTD_DStream`.
@@ -5959,8 +5949,8 @@ Source: [zstd.h:1923](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Zstandard decompression context or stream state. † |
-| `blockStart` | `const_void_ptr` | — |
-| `blockSize` | `size_t` | — |
+| `blockStart` | `const_void_ptr` | Uncompressed block bytes to add to decompression history. † |
+| `blockSize` | `size_t` | Number of uncompressed block bytes added to history. † |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_insertBlock ( ZSTD_DCtx * dctx , const void * blockStart , size_t blockSize )
@@ -6014,7 +6004,7 @@ Source: [zstd.h:3226](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `size_t` | — |
+| `result` | `size_t` | Library operation result that may encode an error instead of a successful size. † |
 
 **LMX result type:** `uint`.
 
@@ -6066,8 +6056,8 @@ Source: [zstd.h:276](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `buffer` | `const_void_ptr` | Beginning of the encoded data to test for a frame signature. † |
+| `size` | `size_t` | Number of available bytes in the frame-signature probe. † |
 
 **LMX result type:** `uint`.
 
@@ -6099,8 +6089,8 @@ Source: [zstd.h:2518](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `buffer` | `const_void_ptr` | Beginning of the encoded data to test for a frame signature. † |
+| `size` | `size_t` | Number of available bytes in the frame-signature probe. † |
 
 **LMX result type:** `uint`.
 
@@ -6162,8 +6152,8 @@ Source: [zstd.h:285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sequences` | `@ZSTD_Sequence` | — |
-| `seqsSize` | `size_t` | — |
+| `sequences` | `@ZSTD_Sequence` | Sequence array modified in place to merge block-delimiter literals into following sequences. † |
+| `seqsSize` | `size_t` | Number of sequence records before block delimiters are merged. † |
 
 **LMX result type:** `size_t`.
 
@@ -6294,7 +6284,7 @@ Source: [zstd.h:3210](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | `dst` | `@` | Destination storage for the operation result. † |
 | `dstCapacity` | `size_t` | Available capacity of the `dst` buffer. † |
 | `magicVariant` | `@uint` | will receive the magicVariant that was supplied when the frame was written, i.e. magicNumber - ZSTD_MAGIC_SKIPPABLE_START. This can be NULL if the caller is not interested in the magicVariant. |
-| `src` | `const_void_ptr` | — |
+| `src` | `const_void_ptr` | Encoded frame bytes whose header or skippable payload is inspected. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
 
 **LMX result type:** `size_t`.
@@ -6334,8 +6324,8 @@ Source: [zstd.h:1800](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Zstandard compression context or stream state. † |
-| `sequenceProducerState` | `@` | — |
-| `sequenceProducer` | `ZSTD_sequenceProducer_F` | — |
+| `sequenceProducerState` | `@` | Application state passed to the external sequence producer callback. † |
+| `sequenceProducer` | `ZSTD_sequenceProducer_F` | External match-finding callback that supplies literal lengths, match lengths, and offsets for compression. † |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_registerSequenceProducer ( ZSTD_CCtx * cctx , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
@@ -6383,7 +6373,7 @@ Source: [zstd.h:3012](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `zcs` | `@ZSTD_CStream` | Zstandard compression context or stream state. † |
-| `pledgedSrcSize` | `ulonglong` | — |
+| `pledgedSrcSize` | `ulonglong` | Total uncompressed source length promised for the frame, or the documented unknown-size sentinel. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_resetCStream ( ZSTD_CStream * zcs , unsigned long long pledgedSrcSize )
@@ -6427,7 +6417,7 @@ Source: [zstd.h:2874](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `srcSize` | `size_t` | — |
+| `srcSize` | `size_t` | Uncompressed input length in bytes used to bound output or adapt compression parameters. † |
 
 **LMX result type:** `size_t`.
 
@@ -6754,7 +6744,7 @@ Source: [zstd.h:126](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 | `dstCapacity` | `size_t` | Available capacity of the `dst` buffer. † |
 | `src` | `const_void_ptr` | Source data used by the operation. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
-| `magicVariant` | `uint` | — |
+| `magicVariant` | `uint` | Skippable-frame magic variant from 0 through 15 added to ZSTD_MAGIC_SKIPPABLE_START. † |
 
 **LMX result type:** `size_t`.
 

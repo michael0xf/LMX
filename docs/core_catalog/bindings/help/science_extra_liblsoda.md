@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_beaed5e4b0c57a46"></a>
 ## `lsoda`
 
@@ -13,10 +15,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@struct_lsoda_context_t` | — |
-| `y` | `@double` | — |
-| `t` | `@double` | — |
-| `tout` | `double` | — |
+| `ctx` | `@struct_lsoda_context_t` | ODE solver context containing the derivative callback, equation count, user data and integration state. † |
+| `y` | `@double` | State vector of neq dependent variables, supplied at the current time and updated by integration. † |
+| `t` | `@double` | Current integration time on entry; receives the time reached by the solver. † |
+| `tout` | `double` | Requested output time, interpreted according to the integration task mode. † |
 
 **LMX result type:** `int`.
 
@@ -96,7 +98,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@struct_lsoda_context_t` | — |
+| `ctx` | `@struct_lsoda_context_t` | ODE solver context containing the derivative callback, equation count, user data and integration state. † |
 
 ```c
 void lsoda_free ( struct lsoda_context_t * ctx )
@@ -126,7 +128,7 @@ Source: [lsoda.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@struct_lsoda_opt_t` | — |
+| `opt` | `@struct_lsoda_opt_t` | Integration settings: relative/absolute tolerances, task mode, step limits and method-order limits. † |
 
 ```c
 void lsoda_free_opt ( struct lsoda_opt_t * opt )
@@ -144,8 +146,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lsoda.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Numerical methods for ordinary differential equations](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Wikipedia: Ordinary differential equation](https://en.wikipedia.org/wiki/Ordinary_differential_equation) · [Repository: liblsoda](https://github.com/sdwfrost/liblsoda)
 
 
@@ -156,8 +156,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@struct_lsoda_context_t` | — |
-| `opt` | `@struct_lsoda_opt_t` | — |
+| `ctx` | `@struct_lsoda_context_t` | ODE solver context containing the derivative callback, equation count, user data and integration state. † |
+| `opt` | `@struct_lsoda_opt_t` | Integration settings: relative/absolute tolerances, task mode, step limits and method-order limits. † |
 
 **LMX result type:** `int`.
 
@@ -193,7 +193,7 @@ Source: [lsoda.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@struct_lsoda_context_t` | — |
+| `ctx` | `@struct_lsoda_context_t` | ODE solver context containing the derivative callback, equation count, user data and integration state. † |
 
 ```c
 void lsoda_reset ( struct lsoda_context_t * ctx )

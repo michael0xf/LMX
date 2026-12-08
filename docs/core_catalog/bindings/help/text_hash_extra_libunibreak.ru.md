@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_b48deb2d01ed6ab5"></a>
 ## `init_graphemebreak`
 
@@ -509,10 +511,10 @@ text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `utf32_t` | — |
-| `ptr` | `const_void_ptr` | — |
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
+| `ch` | `utf32_t` | Кодовая точка Unicode, для которой ищется диапазон свойств. † |
+| `ptr` | `const_void_ptr` | Отсортированная таблица записей свойств, начинающихся с включительных начальной и конечной кодовых точек. † |
+| `count` | `size_t` | Число записей диапазонов в таблице свойств. † |
+| `size` | `size_t` | Шаг в байтах от одной записи свойств к следующей. † |
 
 **Тип результата LMX:** `const_void_ptr`.
 
@@ -531,8 +533,6 @@ text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [unibreakdef.h:65](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L65)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libunibreak: ub_bsearch](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L65)
 

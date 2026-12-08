@@ -43,7 +43,7 @@ document\markup\expat\XML_DefaultCurrent(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `enum_XML_Error` | — |
+| `code` | `enum_XML_Error` | Код ошибки разбора Expat, для которого запрашивается поясняющий текст. † |
 
 **Тип результата LMX:** `@const_XML_LChar`.
 
@@ -82,8 +82,6 @@ document\markup\expat\XML_ErrorString(input_code)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [expat.h:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1035) · [elements.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L110)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -156,8 +154,8 @@ document\markup\expat\XML_ExpatVersionInfo()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `context` | `@const_XML_Char` | — |
-| `encoding` | `@const_XML_Char` | — |
+| `context` | `@const_XML_Char` | Контекст ссылки на сущность из обработчика внешней сущности, включая пространства имён и открытые сущности. † |
+| `encoding` | `@const_XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
 
 **Тип результата LMX:** `XML_Parser`.
 
@@ -188,7 +186,7 @@ document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `model` | `@XML_Content` | — |
+| `model` | `@XML_Content` | Модель содержимого элемента, выделенная для обработчика объявления элемента, для освобождения. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_FreeContentModel ( XML_Parser parser , XML_Content * model )
@@ -267,7 +265,7 @@ document\markup\expat\XML_GetBase(input_parser)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `len` | `int` | — |
+| `len` | `int` | Минимальная доступная для записи вместимость в байтах для следующего входного фрагмента. † |
 
 **Тип результата LMX:** `@`.
 
@@ -318,7 +316,7 @@ document\markup\expat\XML_GetBuffer(input_parser input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Минимальная доступная для записи вместимость в байтах для следующего входного фрагмента. † |
 
 **Тип результата LMX:** `@`.
 
@@ -695,8 +693,8 @@ document\markup\expat\XML_GetIdAttributeIndex(input_parser)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `offset` | `@int` | — |
-| `size` | `@int` | — |
+| `offset` | `@int` | Принимает текущую позицию разбора как байтовое смещение внутри возвращённого буфера контекста. † |
+| `size` | `@int` | Принимает полную длину доступного буфера входного контекста в байтах. † |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI ( const char * ) XML_GetInputContext ( XML_Parser parser , int * offset , int * size )
@@ -721,8 +719,8 @@ XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI (
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `offset` | `@int64_t` | — |
-| `size` | `@uint64_t` | — |
+| `offset` | `@int64_t` | Принимает текущую позицию разбора как байтовое смещение внутри возвращённого буфера контекста. † |
+| `size` | `@uint64_t` | Принимает полную длину доступного буфера входного контекста в байтах. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -753,7 +751,7 @@ document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `status` | `@XML_ParsingStatus` | — |
+| `status` | `@XML_ParsingStatus` | Принимает активное, приостановленное либо завершённое состояние разборщика и признак последнего буфера. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_GetParsingStatus ( XML_Parser parser , XML_ParsingStatus * status )
@@ -782,8 +780,8 @@ document\markup\expat\XML_GetParsingStatus(input_parser input_status)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `property` | `enum_XML_Parser_Property` | — |
-| `value` | `@XML_Bool` | — |
+| `property` | `enum_XML_Parser_Property` | Идентификатор свойства разборщика, тип значения которого должен соответствовать этой функции доступа. † |
+| `value` | `@XML_Bool` | Принимает текущее значение выбранного свойства разборщика. † |
 
 **Тип результата LMX:** `enum_XML_Prop_Error`.
 
@@ -814,8 +812,8 @@ document\markup\expat\XML_GetPropertyBool(input_parser input_property input_valu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `property` | `enum_XML_Parser_Property` | — |
-| `value` | `@double` | — |
+| `property` | `enum_XML_Parser_Property` | Идентификатор свойства разборщика, тип значения которого должен соответствовать этой функции доступа. † |
+| `value` | `@double` | Принимает текущее значение выбранного свойства разборщика. † |
 
 **Тип результата LMX:** `enum_XML_Prop_Error`.
 
@@ -846,8 +844,8 @@ document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_va
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `property` | `enum_XML_Parser_Property` | — |
-| `value` | `@uint64_t` | — |
+| `property` | `enum_XML_Parser_Property` | Идентификатор свойства разборщика, тип значения которого должен соответствовать этой функции доступа. † |
+| `value` | `@uint64_t` | Принимает текущее значение выбранного свойства разборщика. † |
 
 **Тип результата LMX:** `enum_XML_Prop_Error`.
 
@@ -908,7 +906,7 @@ document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `ptr` | `@` | — |
+| `ptr` | `@` | Существующее выделение, управляемое функциями памяти этого разборщика. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_MemFree ( XML_Parser parser , void * ptr )
@@ -937,7 +935,7 @@ document\markup\expat\XML_MemFree(input_parser input_ptr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Требуемый размер выделения в байтах. † |
 
 ```c
 XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc ( XML_Parser parser , size_t size )
@@ -960,8 +958,8 @@ XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc (
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `ptr` | `@` | — |
-| `size` | `size_t` | — |
+| `ptr` | `@` | Существующее выделение, управляемое функциями памяти этого разборщика. † |
+| `size` | `size_t` | Требуемый размер выделения в байтах. † |
 
 ```c
 XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser parser , void * ptr , size_t size )
@@ -984,9 +982,9 @@ XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser par
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `s` | `const_char_ptr` | — |
-| `len` | `int` | — |
-| `isFinal` | `int` | — |
+| `s` | `const_char_ptr` | Очередной закодированный входной фрагмент XML для передачи разборщику. † |
+| `len` | `int` | Число байтов текущего входного фрагмента. † |
+| `isFinal` | `int` | Ненулевое значение отмечает фрагмент как последний, требуя завершённого XML-документа. † |
 
 **Тип результата LMX:** `enum_XML_Status`.
 
@@ -1017,9 +1015,9 @@ document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `s` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
-| `isFinal` | `XML_Bool` | — |
+| `s` | `const_char_ptr` | Очередной закодированный входной фрагмент XML для передачи разборщику. † |
+| `len` | `size_t` | Число байтов текущего входного фрагмента. † |
+| `isFinal` | `XML_Bool` | Ненулевое значение отмечает фрагмент как последний, требуя завершённого XML-документа. † |
 
 **Тип результата LMX:** `enum_XML_Status`.
 
@@ -1050,8 +1048,8 @@ document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `len` | `int` | — |
-| `isFinal` | `int` | — |
+| `len` | `int` | Число байтов текущего входного фрагмента. † |
+| `isFinal` | `int` | Ненулевое значение отмечает фрагмент как последний, требуя завершённого XML-документа. † |
 
 **Тип результата LMX:** `enum_XML_Status`.
 
@@ -1082,8 +1080,8 @@ document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `len` | `size_t` | — |
-| `isFinal` | `XML_Bool` | — |
+| `len` | `size_t` | Число байтов текущего входного фрагмента. † |
+| `isFinal` | `XML_Bool` | Ненулевое значение отмечает фрагмент как последний, требуя завершённого XML-документа. † |
 
 **Тип результата LMX:** `enum_XML_Status`.
 
@@ -1133,7 +1131,7 @@ document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `@const_XML_Char` | — |
+| `encoding` | `@const_XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
 
 **Тип результата LMX:** `XML_Parser`.
 
@@ -1173,8 +1171,6 @@ document\markup\expat\XML_ParserCreate(input_encoding)
 
 Источник: [expat.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L262) · [elements.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L77)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
@@ -1185,8 +1181,8 @@ document\markup\expat\XML_ParserCreate(input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `@const_XML_Char` | — |
-| `namespaceSeparator` | `XML_Char` | — |
+| `encoding` | `@const_XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
+| `namespaceSeparator` | `XML_Char` | Символ между URI пространства имён и локальным именем в раскрытых именах элементов и атрибутов. † |
 
 **Тип результата LMX:** `XML_Parser`.
 
@@ -1206,8 +1202,6 @@ document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator
 
 Источник: [expat.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L287)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
@@ -1218,9 +1212,9 @@ document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `@const_XML_Char` | — |
-| `memsuite` | `@const_XML_Memory_Handling_Suite` | — |
-| `namespaceSeparator` | `@const_XML_Char` | — |
+| `encoding` | `@const_XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
+| `memsuite` | `@const_XML_Memory_Handling_Suite` | Обработчики выделения, изменения размера и освобождения памяти, используемые разборщиком. † |
+| `namespaceSeparator` | `@const_XML_Char` | Необязательный указатель на символ разделителя пространства имён либо ноль для отключения раскрытия имён. † |
 
 **Тип результата LMX:** `XML_Parser`.
 
@@ -1239,8 +1233,6 @@ document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_na
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [expat.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L299)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1301,7 +1293,7 @@ document\markup\expat\XML_ParserFree(input_parser)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `encoding` | `@const_XML_Char` | — |
+| `encoding` | `@const_XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
 
 **Тип результата LMX:** `XML_Bool`.
 
@@ -1362,7 +1354,7 @@ document\markup\expat\XML_ResumeParser(input_parser)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `activationThresholdBytes` | `ulonglong` | — |
+| `activationThresholdBytes` | `ulonglong` | Порог выделенной памяти в байтах, после которого включается проверка усиления расхода памяти. † |
 
 **Тип результата LMX:** `XML_Bool`.
 
@@ -1393,7 +1385,7 @@ document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `maximumAmplificationFactor` | `float` | — |
+| `maximumAmplificationFactor` | `float` | Максимальное разрешённое отношение, используемое защитой разборщика от усиления расхода памяти. † |
 
 **Тип результата LMX:** `XML_Bool`.
 
@@ -1424,7 +1416,7 @@ document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `attdecl` | `XML_AttlistDeclHandler` | — |
+| `attdecl` | `XML_AttlistDeclHandler` | Обработчик объявлений списков атрибутов. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetAttlistDeclHandler ( XML_Parser parser , XML_AttlistDeclHandler attdecl )
@@ -1453,7 +1445,7 @@ document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `base` | `@const_XML_Char` | — |
+| `base` | `@const_XML_Char` | Базовый URI для разрешения относительных системных идентификаторов внешних сущностей. † |
 
 **Тип результата LMX:** `enum_XML_Status`.
 
@@ -1484,7 +1476,7 @@ document\markup\expat\XML_SetBase(input_parser input_base)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `activationThresholdBytes` | `ulonglong` | — |
+| `activationThresholdBytes` | `ulonglong` | Порог обработанного входа в байтах, после которого включается проверка усиления при раскрытии сущностей. † |
 
 **Тип результата LMX:** `XML_Bool`.
 
@@ -1515,7 +1507,7 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `maximumAmplificationFactor` | `float` | — |
+| `maximumAmplificationFactor` | `float` | Максимальный разрешённый коэффициент увеличения входа при раскрытии сущностей. † |
 
 **Тип результата LMX:** `XML_Bool`.
 
@@ -1546,8 +1538,8 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `start` | `XML_StartCdataSectionHandler` | — |
-| `end` | `XML_EndCdataSectionHandler` | — |
+| `start` | `XML_StartCdataSectionHandler` | Обработчик начала разделов CDATA. † |
+| `end` | `XML_EndCdataSectionHandler` | Обработчик окончания разделов CDATA. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCdataSectionHandler ( XML_Parser parser , XML_StartCdataSectionHandler start , XML_EndCdataSectionHandler end )
@@ -1576,7 +1568,7 @@ document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_CharacterDataHandler` | — |
+| `handler` | `XML_CharacterDataHandler` | Обработчик фрагментов символьных данных. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCharacterDataHandler ( XML_Parser parser , XML_CharacterDataHandler handler )
@@ -1605,7 +1597,7 @@ document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_CommentHandler` | — |
+| `handler` | `XML_CommentHandler` | Обработчик комментариев XML. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCommentHandler ( XML_Parser parser , XML_CommentHandler handler )
@@ -1634,7 +1626,7 @@ document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_DefaultHandler` | — |
+| `handler` | `XML_DefaultHandler` | Обработчик исходной разметки, не обработанной более специальным обработчиком. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDefaultHandler ( XML_Parser parser , XML_DefaultHandler handler )
@@ -1663,7 +1655,7 @@ document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_DefaultHandler` | — |
+| `handler` | `XML_DefaultHandler` | Обработчик не обработанного другими обработчиками текста с раскрытием внутренних сущностей. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDefaultHandlerExpand ( XML_Parser parser , XML_DefaultHandler handler )
@@ -1692,8 +1684,8 @@ document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `start` | `XML_StartDoctypeDeclHandler` | — |
-| `end` | `XML_EndDoctypeDeclHandler` | — |
+| `start` | `XML_StartDoctypeDeclHandler` | Обработчик начала объявлений типа документа. † |
+| `end` | `XML_EndDoctypeDeclHandler` | Обработчик окончания объявлений типа документа. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDoctypeDeclHandler ( XML_Parser parser , XML_StartDoctypeDeclHandler start , XML_EndDoctypeDeclHandler end )
@@ -1722,7 +1714,7 @@ document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_e
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `eldecl` | `XML_ElementDeclHandler` | — |
+| `eldecl` | `XML_ElementDeclHandler` | Обработчик объявлений моделей содержимого элементов. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetElementDeclHandler ( XML_Parser parser , XML_ElementDeclHandler eldecl )
@@ -1771,8 +1763,8 @@ document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `start` | `XML_StartElementHandler` | — |
-| `end` | `XML_EndElementHandler` | — |
+| `start` | `XML_StartElementHandler` | Обработчик начала элементов. † |
+| `end` | `XML_EndElementHandler` | Обработчик окончания элементов. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetElementHandler ( XML_Parser parser , XML_StartElementHandler start , XML_EndElementHandler end )
@@ -1821,7 +1813,7 @@ document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `encoding` | `@const_XML_Char` | — |
+| `encoding` | `@const_XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
 
 **Тип результата LMX:** `enum_XML_Status`.
 
@@ -1852,7 +1844,7 @@ document\markup\expat\XML_SetEncoding(input_parser input_encoding)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `end` | `XML_EndCdataSectionHandler` | — |
+| `end` | `XML_EndCdataSectionHandler` | Обработчик окончания разделов CDATA. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndCdataSectionHandler ( XML_Parser parser , XML_EndCdataSectionHandler end )
@@ -1881,7 +1873,7 @@ document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `end` | `XML_EndDoctypeDeclHandler` | — |
+| `end` | `XML_EndDoctypeDeclHandler` | Обработчик окончания объявлений типа документа. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndDoctypeDeclHandler ( XML_Parser parser , XML_EndDoctypeDeclHandler end )
@@ -1910,7 +1902,7 @@ document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_EndElementHandler` | — |
+| `handler` | `XML_EndElementHandler` | Обработчик закрывающих тегов элементов. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndElementHandler ( XML_Parser parser , XML_EndElementHandler handler )
@@ -1939,7 +1931,7 @@ document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `end` | `XML_EndNamespaceDeclHandler` | — |
+| `end` | `XML_EndNamespaceDeclHandler` | Обработчик окончания объявлений пространств имён. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndNamespaceDeclHandler ( XML_Parser parser , XML_EndNamespaceDeclHandler end )
@@ -1968,7 +1960,7 @@ document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_EntityDeclHandler` | — |
+| `handler` | `XML_EntityDeclHandler` | Обработчик объявлений сущностей. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEntityDeclHandler ( XML_Parser parser , XML_EntityDeclHandler handler )
@@ -1997,7 +1989,7 @@ document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_ExternalEntityRefHandler` | — |
+| `handler` | `XML_ExternalEntityRefHandler` | Обработчик ссылок, требующих входа внешней сущности. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandler ( XML_Parser parser , XML_ExternalEntityRefHandler handler )
@@ -2026,7 +2018,7 @@ document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `arg` | `@` | — |
+| `arg` | `@` | Пользовательское значение, передаваемое вместо указателя разборщика обработчикам внешних сущностей. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandlerArg ( XML_Parser parser , void * arg )
@@ -2055,7 +2047,7 @@ document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `hash_salt` | `ulong` | — |
+| `hash_salt` | `ulong` | Значение соли для рандомизации внутренних хеш-таблиц разборщика. † |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI ( int ) XML_SetHashSalt ( XML_Parser parser , unsigned long hash_salt )
@@ -2080,7 +2072,7 @@ XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `entropy` | `const_uint8_t_array_16_parameter` | — |
+| `entropy` | `const_uint8_t_array_16_parameter` | Шестнадцать байтов энтропии для рандомизации хеш-состояния разборщика. † |
 
 **Тип результата LMX:** `XML_Bool`.
 
@@ -2111,8 +2103,8 @@ document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `start` | `XML_StartNamespaceDeclHandler` | — |
-| `end` | `XML_EndNamespaceDeclHandler` | — |
+| `start` | `XML_StartNamespaceDeclHandler` | Обработчик начала объявлений пространств имён. † |
+| `end` | `XML_EndNamespaceDeclHandler` | Обработчик окончания объявлений пространств имён. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNamespaceDeclHandler ( XML_Parser parser , XML_StartNamespaceDeclHandler start , XML_EndNamespaceDeclHandler end )
@@ -2141,7 +2133,7 @@ document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_NotStandaloneHandler` | — |
+| `handler` | `XML_NotStandaloneHandler` | Обработчик зависимости от внешних объявлений в неавтономном документе. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNotStandaloneHandler ( XML_Parser parser , XML_NotStandaloneHandler handler )
@@ -2170,7 +2162,7 @@ document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_NotationDeclHandler` | — |
+| `handler` | `XML_NotationDeclHandler` | Обработчик объявлений нотаций. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNotationDeclHandler ( XML_Parser parser , XML_NotationDeclHandler handler )
@@ -2199,7 +2191,7 @@ document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `parsing` | `enum_XML_ParamEntityParsing` | — |
+| `parsing` | `enum_XML_ParamEntityParsing` | Политика разбора параметрических сущностей: никогда, кроме автономных документов либо всегда. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2230,7 +2222,7 @@ document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_ProcessingInstructionHandler` | — |
+| `handler` | `XML_ProcessingInstructionHandler` | Обработчик инструкций обработки с их целью и данными. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetProcessingInstructionHandler ( XML_Parser parser , XML_ProcessingInstructionHandler handler )
@@ -2259,8 +2251,8 @@ document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_han
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `property` | `enum_XML_Parser_Property` | — |
-| `value` | `XML_Bool` | — |
+| `property` | `enum_XML_Parser_Property` | Идентификатор свойства разборщика, тип значения которого должен соответствовать этой функции доступа. † |
+| `value` | `XML_Bool` | Новое значение выбранного свойства разборщика. † |
 
 **Тип результата LMX:** `enum_XML_Prop_Error`.
 
@@ -2291,8 +2283,8 @@ document\markup\expat\XML_SetPropertyBool(input_parser input_property input_valu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `property` | `enum_XML_Parser_Property` | — |
-| `value` | `double` | — |
+| `property` | `enum_XML_Parser_Property` | Идентификатор свойства разборщика, тип значения которого должен соответствовать этой функции доступа. † |
+| `value` | `double` | Новое значение выбранного свойства разборщика. † |
 
 **Тип результата LMX:** `enum_XML_Prop_Error`.
 
@@ -2323,8 +2315,8 @@ document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_va
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `property` | `enum_XML_Parser_Property` | — |
-| `value` | `uint64_t` | — |
+| `property` | `enum_XML_Parser_Property` | Идентификатор свойства разборщика, тип значения которого должен соответствовать этой функции доступа. † |
+| `value` | `uint64_t` | Новое значение выбранного свойства разборщика. † |
 
 **Тип результата LMX:** `enum_XML_Prop_Error`.
 
@@ -2355,7 +2347,7 @@ document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_va
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `enabled` | `XML_Bool` | — |
+| `enabled` | `XML_Bool` | Истина откладывает повторный разбор незавершённых крупных токенов до поступления достаточного дополнительного входа. † |
 
 **Тип результата LMX:** `XML_Bool`.
 
@@ -2386,7 +2378,7 @@ document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `do_nst` | `int` | — |
+| `do_nst` | `int` | Ненулевое значение включает исходный префикс пространства имён в тройки раскрытых имён. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetReturnNSTriplet ( XML_Parser parser , int do_nst )
@@ -2415,7 +2407,7 @@ document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_SkippedEntityHandler` | — |
+| `handler` | `XML_SkippedEntityHandler` | Обработчик ссылок на сущности, пропущенных разборщиком. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetSkippedEntityHandler ( XML_Parser parser , XML_SkippedEntityHandler handler )
@@ -2444,7 +2436,7 @@ document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `start` | `XML_StartCdataSectionHandler` | — |
+| `start` | `XML_StartCdataSectionHandler` | Обработчик начала разделов CDATA. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartCdataSectionHandler ( XML_Parser parser , XML_StartCdataSectionHandler start )
@@ -2473,7 +2465,7 @@ document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `start` | `XML_StartDoctypeDeclHandler` | — |
+| `start` | `XML_StartDoctypeDeclHandler` | Обработчик начала объявлений типа документа. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartDoctypeDeclHandler ( XML_Parser parser , XML_StartDoctypeDeclHandler start )
@@ -2502,7 +2494,7 @@ document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_StartElementHandler` | — |
+| `handler` | `XML_StartElementHandler` | Обработчик открывающих тегов элементов и их атрибутов. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartElementHandler ( XML_Parser parser , XML_StartElementHandler handler )
@@ -2531,7 +2523,7 @@ document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `start` | `XML_StartNamespaceDeclHandler` | — |
+| `start` | `XML_StartNamespaceDeclHandler` | Обработчик начала объявлений пространств имён. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartNamespaceDeclHandler ( XML_Parser parser , XML_StartNamespaceDeclHandler start )
@@ -2560,8 +2552,8 @@ document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_UnknownEncodingHandler` | — |
-| `encodingHandlerData` | `@` | — |
+| `handler` | `XML_UnknownEncodingHandler` | Обработчик сопоставления неизвестного имени кодирования сведениям о преобразовании символов. † |
+| `encodingHandlerData` | `@` | Контекст приложения, передаваемый обработчику неизвестного кодирования. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetUnknownEncodingHandler ( XML_Parser parser , XML_UnknownEncodingHandler handler , void * encodingHandlerData )
@@ -2590,7 +2582,7 @@ document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `handler` | `XML_UnparsedEntityDeclHandler` | — |
+| `handler` | `XML_UnparsedEntityDeclHandler` | Обработчик объявлений неразбираемых сущностей. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetUnparsedEntityDeclHandler ( XML_Parser parser , XML_UnparsedEntityDeclHandler handler )
@@ -2619,7 +2611,7 @@ document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handle
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `userData` | `@` | — |
+| `userData` | `@` | Контекст приложения, передаваемый обработчикам событий разбора. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetUserData ( XML_Parser parser , void * userData )
@@ -2668,7 +2660,7 @@ document\markup\expat\XML_SetUserData(input_parser input_userData)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `xmldecl` | `XML_XmlDeclHandler` | — |
+| `xmldecl` | `XML_XmlDeclHandler` | Обработчик объявлений XML с версией, кодированием и автономностью. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetXmlDeclHandler ( XML_Parser parser , XML_XmlDeclHandler xmldecl )
@@ -2697,7 +2689,7 @@ document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `resumable` | `XML_Bool` | — |
+| `resumable` | `XML_Bool` | Истина приостанавливает разбор с возможностью продолжения, ложь окончательно прерывает его. † |
 
 **Тип результата LMX:** `enum_XML_Status`.
 
@@ -2748,7 +2740,7 @@ document\markup\expat\XML_StopParser(input_parser input_resumable)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `useDTD` | `XML_Bool` | — |
+| `useDTD` | `XML_Bool` | Истина запрашивает обработку внешнего DTD даже без объявления внешней части в документе. † |
 
 **Тип результата LMX:** `enum_XML_Error`.
 

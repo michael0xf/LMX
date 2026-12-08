@@ -41,7 +41,7 @@ Source: [bson-bcon.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bson` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `ctx` | `@bcon_append_ctx_t` | — |
+| `ctx` | `@bcon_append_ctx_t` | BCON construction context tracking the nesting stack while appending BSON documents and arrays. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -66,7 +66,7 @@ Source: [bson-bcon.h:199](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@bcon_append_ctx_t` | — |
+| `ctx` | `@bcon_append_ctx_t` | BCON construction context tracking the nesting stack while appending BSON documents and arrays. † |
 
 ```c
 BSON_EXPORT ( void ) bcon_append_ctx_init ( bcon_append_ctx_t * ctx )
@@ -84,8 +84,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:203](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L203)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -97,7 +95,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bson` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `ctx` | `@bcon_append_ctx_t` | — |
+| `ctx` | `@bcon_append_ctx_t` | BCON construction context tracking the nesting stack while appending BSON documents and arrays. † |
 | `va` | `@va_list` | Native variable-argument list used by this operation. † |
 
 ```c
@@ -129,7 +127,7 @@ db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bson-bcon.c:721](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.c#L721) · [bson-bcon.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L201) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
+Source: [bson-bcon.c:721](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.c#L721) · [bson-bcon.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L201) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27) · [bson-bcon.c:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-bcon.c#L721)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -141,7 +139,7 @@ Source: [bson-bcon.c:721](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `native_bool` | — |
+| `_t` | `native_bool` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `native_bool`.
 
@@ -161,8 +159,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L67)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -173,7 +169,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `@native_bool` | — |
+| `_t` | `@native_bool` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `@native_bool`.
 
@@ -192,8 +188,6 @@ db\document\mongo_c_driver\bcon_ensure_bool_ptr(input__t)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [bson-bcon.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L68)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -265,7 +259,7 @@ Source: [bson-bcon.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `bson_type_t` | — |
+| `_t` | `bson_type_t` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `bson_type_t`.
 
@@ -284,8 +278,6 @@ db\document\mongo_c_driver\bcon_ensure_bson_type(input__t)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [bson-bcon.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L69)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -357,7 +349,7 @@ Source: [bson-bcon.h:52](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `const_char_ptr` | — |
+| `_t` | `const_char_ptr` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -377,8 +369,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -389,7 +379,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `const_char_ptr_ptr` | — |
+| `_t` | `const_char_ptr_ptr` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `const_char_ptr_ptr`.
 
@@ -408,8 +398,6 @@ db\document\mongo_c_driver\bcon_ensure_const_char_ptr_ptr(input__t)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [bson-bcon.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L49)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -511,7 +499,7 @@ Source: [bson-bcon.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `const_uint8_t_ptr` | — |
+| `_t` | `const_uint8_t_ptr` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `const_uint8_t_ptr`.
 
@@ -531,8 +519,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -543,7 +529,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `const_uint8_t_ptr_ptr` | — |
+| `_t` | `const_uint8_t_ptr_ptr` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `const_uint8_t_ptr_ptr`.
 
@@ -563,8 +549,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -575,7 +559,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `double` | — |
+| `_t` | `double` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `double`.
 
@@ -595,8 +579,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -607,7 +589,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `@double` | — |
+| `_t` | `@double` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `@double`.
 
@@ -627,8 +609,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -639,7 +619,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `int32_t` | — |
+| `_t` | `int32_t` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `int32_t`.
 
@@ -659,8 +639,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:62](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L62)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -671,7 +649,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `@int32_t` | — |
+| `_t` | `@int32_t` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `@int32_t`.
 
@@ -691,8 +669,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L63)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -703,7 +679,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `int64_t` | — |
+| `_t` | `int64_t` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `int64_t`.
 
@@ -723,8 +699,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:64](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L64)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -735,7 +709,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `@int64_t` | — |
+| `_t` | `@int64_t` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `@int64_t`.
 
@@ -755,8 +729,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L65)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -767,7 +739,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `bson_subtype_t` | — |
+| `_t` | `bson_subtype_t` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `bson_subtype_t`.
 
@@ -787,8 +759,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -799,7 +769,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `@bson_subtype_t` | — |
+| `_t` | `@bson_subtype_t` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `@bson_subtype_t`.
 
@@ -819,8 +789,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -831,7 +799,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `uint32_t` | — |
+| `_t` | `uint32_t` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -851,8 +819,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:58](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L58)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -863,7 +829,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_t` | `@uint32_t` | — |
+| `_t` | `@uint32_t` | Value or storage address passed through the BCON compile-time C-type check; the helper returns it unchanged. † |
 
 **LMX result type:** `@uint32_t`.
 
@@ -882,8 +848,6 @@ db\document\mongo_c_driver\bcon_ensure_uint32_ptr(input__t)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [bson-bcon.h:59](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L59)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -923,7 +887,7 @@ Source: [bson-bcon.h:215](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bson` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `ctx` | `@bcon_extract_ctx_t` | — |
+| `ctx` | `@bcon_extract_ctx_t` | BCON extraction context tracking the nesting stack and current BSON traversal. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -948,7 +912,7 @@ Source: [bson-bcon.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@bcon_extract_ctx_t` | — |
+| `ctx` | `@bcon_extract_ctx_t` | BCON extraction context tracking the nesting stack and current BSON traversal. † |
 
 ```c
 BSON_EXPORT ( void ) bcon_extract_ctx_init ( bcon_extract_ctx_t * ctx )
@@ -966,8 +930,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-bcon.h:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L206)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -979,7 +941,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bson` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `ctx` | `@bcon_extract_ctx_t` | — |
+| `ctx` | `@bcon_extract_ctx_t` | BCON extraction context tracking the nesting stack and current BSON traversal. † |
 | `ap` | `@va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `native_bool`.
@@ -1016,7 +978,7 @@ db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bson-bcon.c:804](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.c#L804) · [bson-bcon.h:212](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L212) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
+Source: [bson-bcon.c:804](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.c#L804) · [bson-bcon.h:212](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L212) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27) · [bson-bcon.c:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-bcon.c#L804)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -1029,7 +991,7 @@ Source: [bson-bcon.c:804](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bson` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `ctx` | `@bcon_extract_ctx_t` | — |
+| `ctx` | `@bcon_extract_ctx_t` | BCON extraction context tracking the nesting stack and current BSON traversal. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -1056,7 +1018,7 @@ Source: [bson-bcon.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `unused` | `@` | — |
+| `unused` | `@` | Unused fixed argument that anchors the variadic BCON construction interface. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2792,7 +2754,7 @@ Source: [memory.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caa
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bson` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Receives the resulting text/string length in bytes. † |
 
 **LMX result type:** `@char`.
 
@@ -2823,7 +2785,7 @@ Source: [bson.h:551](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bson` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Receives the resulting text/string length in bytes. † |
 
 **LMX result type:** `@char`.
 
@@ -2854,7 +2816,7 @@ Source: [bson.h:541](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bson` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Receives the resulting text/string length in bytes. † |
 
 **LMX result type:** `@char`.
 
@@ -3029,9 +2991,9 @@ Source: [bson.h:616](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Incrementally constructed BSON array: accumulated BSON elements and the next numeric key index generated when another element is appended. |
-| `subtype` | `bson_subtype_t` | — |
-| `binary` | `const_uint8_t_ptr` | — |
-| `length` | `uint32_t` | — |
+| `subtype` | `bson_subtype_t` | BSON binary subtype identifying the representation of the binary payload. † |
+| `binary` | `const_uint8_t_ptr` | Source bytes to append as a BSON binary value. † |
+| `length` | `uint32_t` | Length of the BSON binary payload in bytes. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3062,9 +3024,9 @@ Source: [bson.h:638](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Incrementally constructed BSON array: accumulated BSON elements and the next numeric key index generated when another element is appended. |
-| `subtype` | `bson_subtype_t` | — |
-| `binary` | `@@uint8_t` | — |
-| `length` | `uint32_t` | — |
+| `subtype` | `bson_subtype_t` | BSON binary subtype identifying the representation of the binary payload. † |
+| `binary` | `@@uint8_t` | Receives the uninitialized payload area of the new BSON binary value for direct filling. † |
+| `length` | `uint32_t` | Length of the BSON binary payload in bytes. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3126,7 +3088,7 @@ Source: [bson.h:683](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Incrementally constructed BSON array: accumulated BSON elements and the next numeric key index generated when another element is appended. |
-| `javascript` | `const_char_ptr` | — |
+| `javascript` | `const_char_ptr` | JavaScript source text stored as the BSON code value. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3157,7 +3119,7 @@ Source: [bson.h:702](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Incrementally constructed BSON array: accumulated BSON elements and the next numeric key index generated when another element is appended. |
-| `javascript` | `const_char_ptr` | — |
+| `javascript` | `const_char_ptr` | JavaScript source text stored as the BSON code value. † |
 | `scope` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 
 **LMX result type:** `native_bool`.
@@ -3220,7 +3182,7 @@ Source: [bson.h:1189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caa
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Incrementally constructed BSON array: accumulated BSON elements and the next numeric key index generated when another element is appended. |
-| `collection` | `const_char_ptr` | — |
+| `collection` | `const_char_ptr` | Collection namespace stored in the legacy BSON DBPointer value. † |
 | `oid` | `@const_bson_oid_t` | BSON object identifier. † |
 
 **LMX result type:** `native_bool`.
@@ -3671,8 +3633,8 @@ Source: [bson.h:1017](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caa
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Incrementally constructed BSON array: accumulated BSON elements and the next numeric key index generated when another element is appended. |
-| `regex` | `const_char_ptr` | — |
-| `options` | `const_char_ptr` | — |
+| `regex` | `const_char_ptr` | Regular-expression pattern stored in the BSON regex value. † |
+| `options` | `const_char_ptr` | Regular-expression option letters stored with the pattern. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3703,9 +3665,9 @@ Source: [bson.h:1048](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caa
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Incrementally constructed BSON array: accumulated BSON elements and the next numeric key index generated when another element is appended. |
-| `regex` | `const_char_ptr` | — |
+| `regex` | `const_char_ptr` | Regular-expression pattern stored in the BSON regex value. † |
 | `regex_length` | `int` | Length or extent of the data referenced by `regex`. † |
-| `options` | `const_char_ptr` | — |
+| `options` | `const_char_ptr` | Regular-expression option letters stored with the pattern. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3737,7 +3699,7 @@ Source: [bson.h:1080](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caa
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Incrementally constructed BSON array: accumulated BSON elements and the next numeric key index generated when another element is appended. |
 | `value` | `const_char_ptr` | Value stored in the BSON field or vector element by this operation. † |
-| `length` | `int` | — |
+| `length` | `int` | Length of the source text in bytes, with the API NUL-terminated convention where supported. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3799,8 +3761,8 @@ Source: [bson.h:1151](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caa
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Incrementally constructed BSON array: accumulated BSON elements and the next numeric key index generated when another element is appended. |
-| `timestamp` | `uint32_t` | — |
-| `increment` | `uint32_t` | — |
+| `timestamp` | `uint32_t` | Seconds component of the BSON logical timestamp. † |
+| `increment` | `uint32_t` | Increment/ordinal component paired with the timestamp seconds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3893,7 +3855,7 @@ Source: [bson.h:1251](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caa
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Incrementally constructed BSON array: accumulated BSON elements and the next numeric key index generated when another element is appended. |
 | `value` | `const_char_ptr` | Value stored in the BSON field or vector element by this operation. † |
-| `length` | `int` | — |
+| `length` | `int` | Length of the source text in bytes, with the API NUL-terminated convention where supported. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4391,8 +4353,8 @@ Source: [bson.h:536](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `endptr` | `@@char` | — |
-| `base` | `int` | — |
+| `endptr` | `@@char` | Receives the position immediately after the parsed integer text. † |
+| `base` | `int` | Radix for parsing the ASCII integer text. † |
 
 **LMX result type:** `int64_t`.
 
@@ -4436,7 +4398,7 @@ document\bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_bas
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bson-string.c:400](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.c#L400) · [bson-string.h:60](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L60)
+Source: [bson-string.c:400](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.c#L400) · [bson-string.h:60](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L60) · [bson-string.c:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.c#L400)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -4508,9 +4470,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `required_major` | `int` | — |
-| `required_minor` | `int` | — |
-| `required_micro` | `int` | — |
+| `required_major` | `int` | Required version component used to test library compatibility. † |
+| `required_minor` | `int` | Required version component used to test library compatibility. † |
+| `required_micro` | `int` | Required version component used to test library compatibility. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4533,7 +4495,7 @@ document\bson\mongo_c_driver\bson_check_version(input_required_major input_requi
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bson-version-functions.c:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L65) · [bson-version-functions.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L37)
+Source: [bson-version-functions.c:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L65) · [bson-version-functions.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L37) · [bson-version-functions.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-version-functions.c#L65)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -4756,7 +4718,7 @@ Source: [bson.h:288](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 |---|---|---|
 | `src` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `dst` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `first_exclude` | `const_char_ptr` | — |
+| `first_exclude` | `const_char_ptr` | First field name to omit when copying the BSON document. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -4783,7 +4745,7 @@ Source: [bson.h:299](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 |---|---|---|
 | `src` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `dst` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `first_exclude` | `const_char_ptr` | — |
+| `first_exclude` | `const_char_ptr` | First field name to omit when copying the BSON document. † |
 | `args` | `va_list` | Native variable-argument list used by this operation. † |
 
 ```c
@@ -4874,7 +4836,7 @@ Source: [bson-decimal128.h:54](https://github.com/mongodb/mongo-c-driver/blob/78
 | Name | LMX type | Meaning |
 |---|---|---|
 | `string` | `const_char_ptr` | Character data processed by this text operation. † |
-| `len` | `int` | — |
+| `len` | `int` | Length in bytes of the decimal text to parse as Decimal128. † |
 | `dec` | `@bson_decimal128_t` | BSON decimal128 value stored in two words containing the decimal sign, exponent and coefficient encoding. † |
 
 **LMX result type:** `native_bool`.
@@ -5315,7 +5277,7 @@ Source: [bson-version-functions.c:54](https://github.com/mongodb/mongo-c-driver/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tv` | `@struct_timeval` | — |
+| `tv` | `@struct_timeval` | Receives wall-clock time as seconds and microseconds. † |
 
 **LMX result type:** `int`.
 
@@ -5334,8 +5296,6 @@ document\bson\mongo_c_driver\bson_gettimeofday(input_tv)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [bson-clock.h:35](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-clock.h#L35)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -5427,8 +5387,8 @@ Source: [bson.h:205](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bson` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `data` | `const_char_ptr` | — |
-| `len` | `native_ssize_t` | — |
+| `data` | `const_char_ptr` | UTF-8 JSON input bytes to parse into BSON. † |
+| `len` | `native_ssize_t` | Length of the JSON input in bytes, with the API terminated-string convention where supported. † |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
 **LMX result type:** `native_bool`.
@@ -5491,7 +5451,7 @@ Source: [bson.h:188](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `uint32_t` | — |
+| `v` | `uint32_t` | Unsigned integer tested for being a power of two. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5511,8 +5471,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-types.h:466](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-types.h#L466)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -5523,7 +5481,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `int` | — |
+| `c` | `int` | Character code tested for ASCII whitespace. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5542,8 +5500,6 @@ document\bson\mongo_c_driver\bson_isspace(input_c)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [bson-string.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L66)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -6142,7 +6098,7 @@ Source: [bson-iter.h:178](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@const_bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
-| `length` | `@uint32_t` | — |
+| `length` | `@uint32_t` | Receives the resulting text/string length in bytes. † |
 
 **LMX result type:** `@char`.
 
@@ -6235,7 +6191,7 @@ Source: [bson-iter.h:289](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@bson_iter_t` | INOUT |
-| `dotkey` | `const_char_ptr` | — |
+| `dotkey` | `const_char_ptr` | Dot-separated field path used to find a descendant BSON element. † |
 | `descendant` | `@bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
 
 **LMX result type:** `native_bool`.
@@ -6427,8 +6383,8 @@ Source: [bson-iter.h:210](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
-| `data` | `const_uint8_t_ptr` | — |
-| `length` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Encoded BSON document bytes to traverse. † |
+| `length` | `size_t` | Available length of the encoded BSON document in bytes. † |
 
 **LMX result type:** `native_bool`.
 
@@ -6459,9 +6415,9 @@ Source: [bson-iter.h:202](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
-| `data` | `const_uint8_t_ptr` | — |
-| `length` | `size_t` | — |
-| `offset` | `uint32_t` | — |
+| `data` | `const_uint8_t_ptr` | Encoded BSON document bytes to traverse. † |
+| `length` | `size_t` | Available length of the encoded BSON document in bytes. † |
+| `offset` | `uint32_t` | Byte offset of the BSON element within the supplied serialized document. † |
 | `keylen` | `uint32_t` | Length of the BSON field name. † |
 
 **LMX result type:** `native_bool`.
@@ -6831,7 +6787,7 @@ Source: [bson-iter.h:304](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@bson_iter_t` | A bson_iter_t |
-| `subtype` | `bson_subtype_t` | — |
+| `subtype` | `bson_subtype_t` | BSON binary subtype identifying the representation of the binary payload. † |
 | `binary_len` | `@uint32_t` | A location for the length of @binary. |
 | `binary` | `@@uint8_t` | A location for a pointer to the binary data. |
 
@@ -6862,7 +6818,7 @@ Source: [bson-iter.h:128](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
-| `value` | `native_bool` | — |
+| `value` | `native_bool` | Replacement scalar value for the BSON element at the iterator. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_overwrite_bool ( bson_iter_t * iter , bool value )
@@ -6891,7 +6847,7 @@ Source: [bson-iter.h:529](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
-| `value` | `int64_t` | — |
+| `value` | `int64_t` | BSON datetime value in milliseconds since the Unix epoch. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_overwrite_date_time ( bson_iter_t * iter , int64_t value )
@@ -6949,7 +6905,7 @@ Source: [bson-iter.h:525](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
-| `value` | `double` | — |
+| `value` | `double` | Replacement scalar value for the BSON element at the iterator. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_overwrite_double ( bson_iter_t * iter , double value )
@@ -6978,7 +6934,7 @@ Source: [bson-iter.h:521](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
-| `value` | `int32_t` | — |
+| `value` | `int32_t` | Replacement scalar value for the BSON element at the iterator. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_overwrite_int32 ( bson_iter_t * iter , int32_t value )
@@ -7007,7 +6963,7 @@ Source: [bson-iter.h:513](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
-| `value` | `int64_t` | — |
+| `value` | `int64_t` | Replacement scalar value for the BSON element at the iterator. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_overwrite_int64 ( bson_iter_t * iter , int64_t value )
@@ -7065,8 +7021,8 @@ Source: [bson-iter.h:533](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
-| `timestamp` | `uint32_t` | — |
-| `increment` | `uint32_t` | — |
+| `timestamp` | `uint32_t` | Seconds component of the BSON logical timestamp. † |
+| `increment` | `uint32_t` | Increment/ordinal component paired with the timestamp seconds. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_overwrite_timestamp ( bson_iter_t * iter , uint32_t timestamp , uint32_t increment )
@@ -7126,7 +7082,7 @@ Source: [bson-iter.h:509](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@const_bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
-| `options` | `const_char_ptr_ptr` | — |
+| `options` | `const_char_ptr_ptr` | Receives the option string associated with the BSON regular expression. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -7281,7 +7237,7 @@ Source: [bson-iter.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@const_bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
-| `tv` | `@struct_timeval` | — |
+| `tv` | `@struct_timeval` | Receives the BSON datetime converted into seconds and microseconds. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_timeval ( const bson_iter_t * iter , struct timeval * tv )
@@ -7466,7 +7422,7 @@ Source: [bson-iter.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@const_bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Receives the resulting text/string length in bytes. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -7488,7 +7444,7 @@ document\bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bson-iter.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L377) · [bson-iter.h:385](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L385) · [bson-types.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-types.h#L322)
+Source: [bson-iter.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L377) · [bson-iter.h:385](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L385) · [bson-types.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-types.h#L322) · [bson-iter.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L377)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -7531,8 +7487,8 @@ Source: [bson-iter.h:92](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@bson_iter_t` | BSON field iterator recording the current key/value positions within an encoded document buffer. |
-| `visitor` | `@const_bson_visitor_t` | — |
-| `data` | `@` | — |
+| `visitor` | `@const_bson_visitor_t` | Per-BSON-type callback table used to visit document elements. † |
+| `data` | `@` | Application context passed to the BSON visitor callbacks. † |
 
 **LMX result type:** `native_bool`.
 
@@ -7563,8 +7519,8 @@ Source: [bson-iter.h:545](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@bson_json_reader_t` | JSON reader producing BSON documents. † |
-| `data` | `const_uint8_t_ptr` | — |
-| `len` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | UTF-8 JSON input bytes to parse into BSON. † |
+| `len` | `size_t` | Length of the JSON input in bytes, with the API terminated-string convention where supported. † |
 
 ```c
 BSON_EXPORT ( void ) bson_json_data_reader_ingest ( bson_json_reader_t * reader , const uint8_t * data , size_t len )
@@ -7592,8 +7548,8 @@ Source: [bson-json.h:85](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allow_multiple` | `native_bool` | — |
-| `size` | `size_t` | — |
+| `allow_multiple` | `native_bool` | Compatibility option for accepting multiple JSON documents; the vendored JSON reader ignores this value. † |
+| `size` | `size_t` | Read-buffer size in bytes used by the in-memory JSON-to-BSON reader. † |
 
 **LMX result type:** `@bson_json_reader_t`.
 
@@ -7612,8 +7568,6 @@ document\bson\mongo_c_driver\bson_json_data_reader_new(input_allow_multiple inpu
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [bson-json.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L83)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -7653,8 +7607,8 @@ Source: [bson-json.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mode` | `bson_json_mode_t` | — |
-| `max_len` | `int32_t` | — |
+| `mode` | `bson_json_mode_t` | Extended JSON representation mode: canonical, relaxed or legacy. † |
+| `max_len` | `int32_t` | Maximum serialized JSON length requested by the output options. † |
 
 **LMX result type:** `@bson_json_opts_t`.
 
@@ -7674,8 +7628,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-json.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L61)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -7686,8 +7638,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opts` | `@bson_json_opts_t` | — |
-| `is_outermost_array` | `native_bool` | — |
+| `opts` | `@bson_json_opts_t` | Extended JSON rendering options: representation mode, output limit and outermost-array setting. † |
+| `is_outermost_array` | `native_bool` | Whether the outermost BSON container is rendered as a JSON array. † |
 
 ```c
 BSON_EXPORT ( void ) bson_json_opts_set_outermost_array ( bson_json_opts_t * opts , bool is_outermost_array )
@@ -7704,8 +7656,6 @@ document\bson\mongo_c_driver\bson_json_opts_set_outermost_array(input_opts input
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [bson-json.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L65)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -7745,11 +7695,11 @@ Source: [bson-json.h:79](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@` | — |
-| `cb` | `bson_json_reader_cb` | — |
-| `dcb` | `bson_json_destroy_cb` | — |
+| `data` | `@` | Application input-source context passed to the JSON reader callbacks. † |
+| `cb` | `bson_json_reader_cb` | Read callback supplying JSON bytes from the custom source. † |
+| `dcb` | `bson_json_destroy_cb` | Callback releasing the custom JSON input-source context. † |
 | `allow_multiple` | `native_bool` | unused |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Working input-buffer size for the JSON reader in bytes. † |
 
 **LMX result type:** `@bson_json_reader_t`.
 
@@ -7779,8 +7729,8 @@ Source: [bson-json.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `int` | — |
-| `close_on_destroy` | `native_bool` | — |
+| `fd` | `int` | File descriptor supplying JSON bytes to the reader. † |
+| `close_on_destroy` | `native_bool` | Whether destroying the reader also closes its file descriptor. † |
 
 **LMX result type:** `@bson_json_reader_t`.
 
@@ -7799,8 +7749,6 @@ document\bson\mongo_c_driver\bson_json_reader_new_from_fd(input_fd input_close_o
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [bson-json.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L75)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -7963,7 +7911,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vtable` | `@const_bson_mem_vtable_t` | — |
+| `vtable` | `@const_bson_mem_vtable_t` | Memory-allocation callback table used by BSON allocations. † |
 
 ```c
 BSON_EXPORT ( void ) bson_mem_set_vtable ( const bson_mem_vtable_t * vtable )
@@ -7994,7 +7942,7 @@ document\bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [memory.c:461](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.c#L461) · [memory.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L39)
+Source: [memory.c:461](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.c#L461) · [memory.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L39) · [memory.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L461)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -8042,8 +7990,8 @@ Source: [bson.h:155](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 |---|---|---|
 | `buf` | `@@uint8_t` | A pointer to a buffer containing a serialized bson document. |
 | `buf_len` | `@size_t` | The length of the buffer in bytes. |
-| `realloc_func` | `bson_realloc_func` | — |
-| `realloc_func_ctx` | `@` | — |
+| `realloc_func` | `bson_realloc_func` | Callback that resizes the caller-managed BSON buffer. † |
+| `realloc_func_ctx` | `@` | Application context passed to the custom BSON buffer-reallocation callback. † |
 
 **LMX result type:** `@bson_t`.
 
@@ -8104,8 +8052,8 @@ Source: [bson.h:234](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `len` | `native_ssize_t` | — |
+| `data` | `const_uint8_t_ptr` | UTF-8 JSON input bytes to parse into BSON. † |
+| `len` | `native_ssize_t` | Length of the JSON input in bytes, with the API terminated-string convention where supported. † |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
 **LMX result type:** `@bson_t`.
@@ -8482,7 +8430,7 @@ Source: [bson-oid.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `oid` | `@bson_oid_t` | BSON object identifier. † |
-| `context` | `@bson_context_t` | — |
+| `context` | `@bson_context_t` | ObjectID generation context supplying the timestamp/counter/random identity state. † |
 
 ```c
 BSON_EXPORT ( void ) bson_oid_init ( bson_oid_t * oid , bson_context_t * context )
@@ -8511,7 +8459,7 @@ Source: [bson-oid.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `oid` | `@bson_oid_t` | BSON object identifier. † |
-| `data` | `const_uint8_t_ptr` | — |
+| `data` | `const_uint8_t_ptr` | Twelve raw bytes of the ObjectID value. † |
 
 ```c
 BSON_EXPORT ( void ) bson_oid_init_from_data ( bson_oid_t * oid , const uint8_t * data )
@@ -8600,7 +8548,7 @@ Source: [bson-oid.h:199](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Length in bytes of the candidate hexadecimal ObjectID text. † |
 
 **LMX result type:** `native_bool`.
 
@@ -8663,7 +8611,7 @@ Source: [bson-oid.h:141](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 | Name | LMX type | Meaning |
 |---|---|---|
 | `oid` | `@const_bson_oid_t` | BSON object identifier. † |
-| `str` | `char_array_25_parameter` | — |
+| `str` | `char_array_25_parameter` | Destination for the 24 hexadecimal ObjectID characters plus the terminating NUL. † |
 
 ```c
 BSON_EXPORT ( void ) bson_oid_to_string ( const bson_oid_t * oid , char str [ 25 ] )
@@ -8860,7 +8808,7 @@ Source: [bson-reader.c:139](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@bson_reader_t` | Reader for BSON documents. † |
-| `reached_eof` | `@native_bool` | — |
+| `reached_eof` | `@native_bool` | Receives whether the BSON reader reached end of input. † |
 
 **LMX result type:** `@const_bson_t`.
 
@@ -8928,7 +8876,7 @@ Source: [bson-reader.c:795](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@bson_reader_t` | Reader for BSON documents. † |
-| `func` | `bson_reader_destroy_func_t` | — |
+| `func` | `bson_reader_destroy_func_t` | Callback releasing the custom BSON reader source state. † |
 
 ```c
 BSON_EXPORT ( void ) bson_reader_set_destroy_func ( bson_reader_t * reader , bson_reader_destroy_func_t func )
@@ -8957,7 +8905,7 @@ Source: [bson-reader.h:103](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@bson_reader_t` | A bson_reader_t. |
-| `func` | `bson_reader_read_func_t` | — |
+| `func` | `bson_reader_read_func_t` | Callback reading encoded BSON bytes from the custom input source. † |
 
 ```c
 BSON_EXPORT ( void ) bson_reader_set_read_func ( bson_reader_t * reader , bson_reader_read_func_t func )
@@ -9107,7 +9055,7 @@ Source: [bson.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bson` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `total_size` | `uint32_t` | — |
+| `total_size` | `uint32_t` | Total BSON buffer capacity to reserve, in bytes. † |
 
 **LMX result type:** `@uint8_t`.
 
@@ -9138,8 +9086,8 @@ Source: [bson.h:315](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
-| `domain` | `uint32_t` | — |
-| `code` | `uint32_t` | — |
+| `domain` | `uint32_t` | Error domain identifying the subsystem that produced the BSON error. † |
+| `code` | `uint32_t` | Error code within the selected BSON error domain. † |
 | `format` | `const_char_ptr` | A printf style format string. |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
@@ -9196,7 +9144,7 @@ Source: [bson.h:264](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `@char` | Character data processed by this text operation. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Destination text-buffer capacity in bytes, including terminator space. † |
 | `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
@@ -9255,8 +9203,8 @@ Source: [bson.h:318](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const_char_ptr` | — |
-| `s2` | `const_char_ptr` | — |
+| `s1` | `const_char_ptr` | One of the strings compared without ASCII case distinctions. † |
+| `s2` | `const_char_ptr` | One of the strings compared without ASCII case distinctions. † |
 
 **LMX result type:** `int`.
 
@@ -9275,8 +9223,6 @@ document\bson\mongo_c_driver\bson_strcasecmp(input_s1 input_s2)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [bson-string.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L63)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -9416,8 +9362,8 @@ Source: [bson-string.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err_code` | `int` | — |
-| `buf` | `@char` | — |
+| `err_code` | `int` | System error number to describe. † |
+| `buf` | `@char` | Destination buffer for the system error description. † |
 | `buflen` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `@char`.
@@ -9448,7 +9394,7 @@ Source: [error.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strv` | `@@char` | — |
+| `strv` | `@@char` | NULL-terminated string-pointer array whose strings and storage are released. † |
 
 ```c
 BSON_EXPORT ( void ) bson_strfreev ( char * * strv )
@@ -9466,8 +9412,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [bson-string.h:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -9480,7 +9424,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `src` | `const_char_ptr` | Source data used by the operation. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Destination text-buffer capacity in bytes, including terminator space. † |
 
 ```c
 BSON_EXPORT ( void ) bson_strncpy ( char * dst , const char * src , size_t size )
@@ -9509,7 +9453,7 @@ Source: [bson-string.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `n_bytes` | `size_t` | — |
+| `n_bytes` | `size_t` | Maximum number of source string bytes to duplicate. † |
 
 **LMX result type:** `@char`.
 
@@ -9539,8 +9483,8 @@ Source: [bson-string.h:42](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `maxlen` | `size_t` | — |
+| `s` | `const_char_ptr` | String whose bounded byte length is measured. † |
+| `maxlen` | `size_t` | Maximum number of string bytes to examine. † |
 
 **LMX result type:** `size_t`.
 
@@ -9559,8 +9503,6 @@ document\bson\mongo_c_driver\bson_strnlen(input_s input_maxlen)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [bson-string.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L57)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -9636,9 +9578,9 @@ Source: [bson-utf8.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `unichar` | `bson_unichar_t` | — |
-| `utf8` | `char_array_6_parameter` | — |
-| `len` | `@uint32_t` | — |
+| `unichar` | `bson_unichar_t` | Unicode scalar value to encode as UTF-8. † |
+| `utf8` | `char_array_6_parameter` | Destination for the encoded UTF-8 character bytes. † |
+| `len` | `@uint32_t` | Receives the number of UTF-8 bytes written. † |
 
 ```c
 BSON_EXPORT ( void ) bson_utf8_from_unichar ( bson_unichar_t unichar , char utf8 [ 6 ] , uint32_t * len )
@@ -9655,8 +9597,6 @@ document\bson\mongo_c_driver\bson_utf8_from_unichar(input_unichar input_utf8 inp
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [bson-utf8.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L40)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -9761,7 +9701,7 @@ Source: [bson-utf8.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bson` | `@const_bson_t` | A bson_t. |
-| `flags` | `bson_validate_flags_t` | — |
+| `flags` | `bson_validate_flags_t` | BSON validation rules selecting which structural/text constraints are checked. † |
 | `offset` | `@size_t` | A location for the error offset. |
 
 **LMX result type:** `native_bool`.
@@ -9793,7 +9733,7 @@ Source: [bson.h:418](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bson` | `@const_bson_t` | A bson_t. |
-| `flags` | `bson_validate_flags_t` | — |
+| `flags` | `bson_validate_flags_t` | BSON validation rules selecting which structural/text constraints are checked. † |
 | `error` | `@bson_error_t` | A location for the error info. |
 
 **LMX result type:** `native_bool`.
@@ -9825,7 +9765,7 @@ Source: [bson.h:432](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bson` | `@const_bson_t` | A bson_t. |
-| `flags` | `bson_validate_flags_t` | — |
+| `flags` | `bson_validate_flags_t` | BSON validation rules selecting which structural/text constraints are checked. † |
 | `offset` | `@size_t` | A location for the error offset. |
 | `error` | `@bson_error_t` | A location for the error info. |
 
@@ -9914,7 +9854,7 @@ Source: [bson-value.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `bson_vector_binary_view_impl_t` | — |
+| `view` | `bson_vector_binary_view_impl_t` | Writable vector-binary view to expose as a read-only view of the same header and data. † |
 
 **LMX result type:** `bson_vector_binary_const_view_impl_t`.
 
@@ -9934,7 +9874,7 @@ document\bson\mongo_c_driver\bson_vector_binary_view_impl_as_const(input_view)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bson-vector.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L65) · [bson-vector.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L67)
+Source: [bson-vector.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L65) · [bson-vector.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L67) · [bson-vector.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L65)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -10008,7 +9948,7 @@ Source: [bson-vector.h:171](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view_out` | `@bson_vector_float32_const_view_t` | View of the typed vector stored in a BSON value. † |
-| `binary_data` | `const_uint8_t_ptr` | — |
+| `binary_data` | `const_uint8_t_ptr` | Serialized BSON vector-binary data whose header and payload are exposed by the view. † |
 | `binary_data_len` | `uint32_t` | Length or extent of the data referenced by `binary_data`. † |
 
 **LMX result type:** `native_bool`.
@@ -10070,9 +10010,9 @@ Source: [bson-vector.h:322](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view` | `bson_vector_float32_const_view_t` | View of the typed vector stored in a BSON value. † |
-| `values_out` | `float_ptr_BSON_RESTRICT` | — |
+| `values_out` | `float_ptr_BSON_RESTRICT` | Destination array receiving decoded vector elements. † |
 | `element_count` | `size_t` | Number of elements in the supplied collection. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Starting offset within the BSON vector, measured in logical elements. † |
 
 **LMX result type:** `native_bool`.
 
@@ -10164,7 +10104,7 @@ Source: [bson-vector.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view_out` | `@bson_vector_float32_view_t` | View of the typed vector stored in a BSON value. † |
-| `binary_data` | `@uint8_t` | — |
+| `binary_data` | `@uint8_t` | Serialized BSON vector-binary data whose header and payload are exposed by the view. † |
 | `binary_data_len` | `uint32_t` | Length or extent of the data referenced by `binary_data`. † |
 
 **LMX result type:** `native_bool`.
@@ -10226,9 +10166,9 @@ Source: [bson-vector.h:328](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view` | `bson_vector_float32_view_t` | View of the typed vector stored in a BSON value. † |
-| `values_out` | `float_ptr_BSON_RESTRICT` | — |
+| `values_out` | `float_ptr_BSON_RESTRICT` | Destination array receiving decoded vector elements. † |
 | `element_count` | `size_t` | Number of elements in the supplied collection. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Starting offset within the BSON vector, measured in logical elements. † |
 
 **LMX result type:** `native_bool`.
 
@@ -10259,9 +10199,9 @@ Source: [bson-vector.h:454](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view` | `bson_vector_float32_view_t` | View of the typed vector stored in a BSON value. † |
-| `values` | `const_float_ptr_BSON_RESTRICT` | — |
+| `values` | `const_float_ptr_BSON_RESTRICT` | Source element array to write into the BSON vector. † |
 | `element_count` | `size_t` | Number of elements in the supplied collection. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Starting offset within the BSON vector, measured in logical elements. † |
 
 **LMX result type:** `native_bool`.
 
@@ -10353,7 +10293,7 @@ Source: [bson-vector.h:165](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view_out` | `@bson_vector_int8_const_view_t` | View of the typed vector stored in a BSON value. † |
-| `binary_data` | `const_uint8_t_ptr` | — |
+| `binary_data` | `const_uint8_t_ptr` | Serialized BSON vector-binary data whose header and payload are exposed by the view. † |
 | `binary_data_len` | `uint32_t` | Length or extent of the data referenced by `binary_data`. † |
 
 **LMX result type:** `native_bool`.
@@ -10445,9 +10385,9 @@ Source: [bson-vector.h:266](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view` | `bson_vector_int8_const_view_t` | View of the typed vector stored in a BSON value. † |
-| `values_out` | `int8_t_ptr_BSON_RESTRICT` | — |
+| `values_out` | `int8_t_ptr_BSON_RESTRICT` | Destination array receiving decoded vector elements. † |
 | `element_count` | `size_t` | Number of elements in the supplied collection. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Starting offset within the BSON vector, measured in logical elements. † |
 
 **LMX result type:** `native_bool`.
 
@@ -10539,7 +10479,7 @@ Source: [bson-vector.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view_out` | `@bson_vector_int8_view_t` | View of the typed vector stored in a BSON value. † |
-| `binary_data` | `@uint8_t` | — |
+| `binary_data` | `@uint8_t` | Serialized BSON vector-binary data whose header and payload are exposed by the view. † |
 | `binary_data_len` | `uint32_t` | Length or extent of the data referenced by `binary_data`. † |
 
 **LMX result type:** `native_bool`.
@@ -10631,9 +10571,9 @@ Source: [bson-vector.h:274](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view` | `bson_vector_int8_view_t` | View of the typed vector stored in a BSON value. † |
-| `values_out` | `int8_t_ptr_BSON_RESTRICT` | — |
+| `values_out` | `int8_t_ptr_BSON_RESTRICT` | Destination array receiving decoded vector elements. † |
 | `element_count` | `size_t` | Number of elements in the supplied collection. † |
-| `vector_offset_elements` | `uint32_t` | — |
+| `vector_offset_elements` | `uint32_t` | Starting offset within the BSON vector, measured in logical elements. † |
 
 **LMX result type:** `native_bool`.
 
@@ -10664,9 +10604,9 @@ Source: [bson-vector.h:397](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view` | `bson_vector_int8_view_t` | View of the typed vector stored in a BSON value. † |
-| `values` | `const_int8_t_ptr_BSON_RESTRICT` | — |
+| `values` | `const_int8_t_ptr_BSON_RESTRICT` | Source element array to write into the BSON vector. † |
 | `element_count` | `size_t` | Number of elements in the supplied collection. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Starting offset within the BSON vector, measured in logical elements. † |
 
 **LMX result type:** `native_bool`.
 
@@ -10758,7 +10698,7 @@ Source: [bson-vector.h:177](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view_out` | `@bson_vector_packed_bit_const_view_t` | View of the typed vector stored in a BSON value. † |
-| `binary_data` | `const_uint8_t_ptr` | — |
+| `binary_data` | `const_uint8_t_ptr` | Serialized BSON vector-binary data whose header and payload are exposed by the view. † |
 | `binary_data_len` | `uint32_t` | Length or extent of the data referenced by `binary_data`. † |
 
 **LMX result type:** `native_bool`.
@@ -10880,9 +10820,9 @@ Source: [bson-vector.h:353](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view` | `bson_vector_packed_bit_const_view_t` | View of the typed vector stored in a BSON value. † |
-| `packed_values_out` | `uint8_t_ptr_BSON_RESTRICT` | — |
+| `packed_values_out` | `uint8_t_ptr_BSON_RESTRICT` | Destination buffer receiving packed vector bits. † |
 | `byte_count` | `size_t` | Amount of data measured in bytes. † |
-| `vector_offset_bytes` | `size_t` | — |
+| `vector_offset_bytes` | `size_t` | Starting offset within the packed-bit vector, measured in bytes. † |
 
 **LMX result type:** `native_bool`.
 
@@ -10913,9 +10853,9 @@ Source: [bson-vector.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view` | `bson_vector_packed_bit_const_view_t` | View of the typed vector stored in a BSON value. † |
-| `unpacked_values_out` | `bool_ptr_BSON_RESTRICT` | — |
+| `unpacked_values_out` | `bool_ptr_BSON_RESTRICT` | Destination Boolean array receiving one value per vector bit. † |
 | `element_count` | `size_t` | Number of elements in the supplied collection. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Starting offset within the BSON vector, measured in logical elements. † |
 
 **LMX result type:** `native_bool`.
 
@@ -11007,7 +10947,7 @@ Source: [bson-vector.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view_out` | `@bson_vector_packed_bit_view_t` | View of the typed vector stored in a BSON value. † |
-| `binary_data` | `@uint8_t` | — |
+| `binary_data` | `@uint8_t` | Serialized BSON vector-binary data whose header and payload are exposed by the view. † |
 | `binary_data_len` | `uint32_t` | Length or extent of the data referenced by `binary_data`. † |
 
 **LMX result type:** `native_bool`.
@@ -11099,9 +11039,9 @@ Source: [bson-vector.h:340](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view` | `bson_vector_packed_bit_view_t` | View of the typed vector stored in a BSON value. † |
-| `unpacked_values` | `const_bool_ptr_BSON_RESTRICT` | — |
+| `unpacked_values` | `const_bool_ptr_BSON_RESTRICT` | Source Boolean array to pack into vector bits. † |
 | `element_count` | `size_t` | Number of elements in the supplied collection. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Starting offset within the BSON vector, measured in logical elements. † |
 
 **LMX result type:** `native_bool`.
 
@@ -11162,9 +11102,9 @@ Source: [bson-vector.h:361](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view` | `bson_vector_packed_bit_view_t` | View of the typed vector stored in a BSON value. † |
-| `packed_values_out` | `uint8_t_ptr_BSON_RESTRICT` | — |
+| `packed_values_out` | `uint8_t_ptr_BSON_RESTRICT` | Destination buffer receiving packed vector bits. † |
 | `byte_count` | `size_t` | Amount of data measured in bytes. † |
-| `vector_offset_bytes` | `size_t` | — |
+| `vector_offset_bytes` | `size_t` | Starting offset within the packed-bit vector, measured in bytes. † |
 
 **LMX result type:** `native_bool`.
 
@@ -11195,9 +11135,9 @@ Source: [bson-vector.h:508](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view` | `bson_vector_packed_bit_view_t` | View of the typed vector stored in a BSON value. † |
-| `unpacked_values_out` | `bool_ptr_BSON_RESTRICT` | — |
+| `unpacked_values_out` | `bool_ptr_BSON_RESTRICT` | Destination Boolean array receiving one value per vector bit. † |
 | `element_count` | `size_t` | Number of elements in the supplied collection. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Starting offset within the BSON vector, measured in logical elements. † |
 
 **LMX result type:** `native_bool`.
 
@@ -11228,9 +11168,9 @@ Source: [bson-vector.h:567](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `view` | `bson_vector_packed_bit_view_t` | View of the typed vector stored in a BSON value. † |
-| `packed_values` | `const_uint8_t_ptr_BSON_RESTRICT` | — |
+| `packed_values` | `const_uint8_t_ptr_BSON_RESTRICT` | Source packed bits to write into the vector. † |
 | `byte_count` | `size_t` | Amount of data measured in bytes. † |
-| `vector_offset_bytes` | `size_t` | — |
+| `vector_offset_bytes` | `size_t` | Starting offset within the packed-bit vector, measured in bytes. † |
 
 **LMX result type:** `native_bool`.
 
@@ -11260,7 +11200,7 @@ Source: [bson-vector.h:518](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `byte_1` | `uint8_t` | — |
+| `byte_1` | `uint8_t` | Second vector-binary header byte containing the padding-bit field. † |
 
 **LMX result type:** `size_t`.
 
@@ -11280,7 +11220,7 @@ document\bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(input_byte_1
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bson-vector.h:345](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L345) · [bson-vector.h:347](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L347)
+Source: [bson-vector.h:345](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L345) · [bson-vector.h:347](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L347) · [bson-vector.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L345)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -11293,7 +11233,7 @@ Source: [bson-vector.h:345](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `@char` | Character data processed by this text operation. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Destination text-buffer capacity in bytes, including terminator space. † |
 | `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
@@ -11446,7 +11386,7 @@ Source: [bson-writer.h:47](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 | `buflen` | `@size_t` | (inout): A pointer to the buffer length. |
 | `offset` | `size_t` | The offset in the target buffer to start from. |
 | `realloc_func` | `bson_realloc_func` | A realloc() style function or NULL. |
-| `realloc_func_ctx` | `@` | — |
+| `realloc_func_ctx` | `@` | Application context passed to the custom BSON buffer-reallocation callback. † |
 
 **LMX result type:** `@bson_writer_t`.
 
@@ -11679,7 +11619,7 @@ Source: [service-gcp.h:132](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `req` | `@gcp_request` | — |
+| `req` | `@gcp_request` | Google Cloud metadata HTTP request, with its path, host and headers, used to obtain authentication information. † |
 
 ```c
 void gcp_request_destroy ( gcp_request * req )
@@ -11697,7 +11637,7 @@ db\document\mongo_c_driver\gcp_request_destroy(input_req)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [service-gcp.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L75) · [service-gcp.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L81)
+Source: [service-gcp.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L75) · [service-gcp.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L81) · [service-gcp.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/service-gcp.h#L75)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -11861,7 +11801,7 @@ Source: [mcd-azure.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `req` | `@mcd_azure_imds_request` | — |
+| `req` | `@mcd_azure_imds_request` | Azure Instance Metadata Service HTTP request, with its path, host and headers, used to retrieve authentication information. † |
 
 ```c
 void mcd_azure_imds_request_destroy ( mcd_azure_imds_request * req )
@@ -11879,7 +11819,7 @@ db\document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-azure.h:114](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L114) · [mcd-azure.h:120](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L120)
+Source: [mcd-azure.h:114](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L114) · [mcd-azure.h:120](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L120) · [mcd-azure.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-azure.h#L114)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -11891,7 +11831,7 @@ Source: [mcd-azure.h:114](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `req` | `@mcd_azure_imds_request` | — |
+| `req` | `@mcd_azure_imds_request` | Azure Instance Metadata Service HTTP request, with its path, host and headers, used to retrieve authentication information. † |
 | `token_resource` | `const_char_ptr` | Will be percent encoded and passed as the "resource" query parameter. |
 | `opt_imds_host` | `const_char_ptr_const` | (Optional) the IP host of the IMDS server |
 | `opt_port` | `int` | (Optional) The port of the IMDS HTTP server (default is 80) |
@@ -11919,7 +11859,7 @@ db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_res
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-azure.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L91) · [mcd-azure.h:107](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L107)
+Source: [mcd-azure.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L91) · [mcd-azure.h:107](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L107) · [mcd-azure.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-azure.h#L91)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -11931,8 +11871,8 @@ Source: [mcd-azure.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@mcd_nsinfo_t` | — |
-| `ns` | `const_char_ptr` | — |
+| `self` | `@mcd_nsinfo_t` | Bulk-write namespace table mapping database.collection names to the request namespace indexes. † |
+| `ns` | `const_char_ptr` | MongoDB database.collection namespace to add or look up in the bulk-write namespace table. † |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
 **LMX result type:** `int32_t`.
@@ -11953,7 +11893,7 @@ db\document\mongo_c_driver\mcd_nsinfo_append(input_self input_ns input_error)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-nsinfo.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L33) · [mcd-nsinfo.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L37) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
+Source: [mcd-nsinfo.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L33) · [mcd-nsinfo.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L37) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [mcd-nsinfo.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-nsinfo.h#L33)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -11965,7 +11905,7 @@ Source: [mcd-nsinfo.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@const_mcd_nsinfo_t` | — |
+| `self` | `@const_mcd_nsinfo_t` | Bulk-write namespace table mapping database.collection names to the request namespace indexes. † |
 
 **LMX result type:** `@const_mongoc_buffer_t`.
 
@@ -11985,7 +11925,7 @@ db\document\mongo_c_driver\mcd_nsinfo_as_document_sequence(input_self)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-nsinfo.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L48) · [mcd-nsinfo.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L51)
+Source: [mcd-nsinfo.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L48) · [mcd-nsinfo.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L51) · [mcd-nsinfo.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-nsinfo.h#L48)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -11997,7 +11937,7 @@ Source: [mcd-nsinfo.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@mcd_nsinfo_t` | — |
+| `self` | `@mcd_nsinfo_t` | Bulk-write namespace table mapping database.collection names to the request namespace indexes. † |
 
 ```c
 void mcd_nsinfo_destroy ( mcd_nsinfo_t * self )
@@ -12015,8 +11955,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mcd-nsinfo.h:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L31)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -12027,8 +11965,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@const_mcd_nsinfo_t` | — |
-| `ns` | `const_char_ptr` | — |
+| `self` | `@const_mcd_nsinfo_t` | Bulk-write namespace table mapping database.collection names to the request namespace indexes. † |
+| `ns` | `const_char_ptr` | MongoDB database.collection namespace to add or look up in the bulk-write namespace table. † |
 
 **LMX result type:** `int32_t`.
 
@@ -12048,7 +11986,7 @@ db\document\mongo_c_driver\mcd_nsinfo_find(input_self input_ns)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-nsinfo.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L39) · [mcd-nsinfo.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L41)
+Source: [mcd-nsinfo.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L39) · [mcd-nsinfo.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L41) · [mcd-nsinfo.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-nsinfo.h#L39)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -12060,7 +11998,7 @@ Source: [mcd-nsinfo.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | MongoDB database.collection namespace to add or look up in the bulk-write namespace table. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -12080,7 +12018,7 @@ db\document\mongo_c_driver\mcd_nsinfo_get_bson_size(input_ns)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-nsinfo.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L43) · [mcd-nsinfo.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L46)
+Source: [mcd-nsinfo.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L43) · [mcd-nsinfo.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L46) · [mcd-nsinfo.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-nsinfo.h#L43)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -12253,7 +12191,7 @@ Source: [mcd-rpc.h:152](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `message_length` | `int32_t` | — |
+| `message_length` | `int32_t` | Total encoded MongoDB wire-message length in bytes, including its header. † |
 
 **LMX result type:** `int32_t`.
 
@@ -12275,7 +12213,7 @@ db\document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_mes
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L162) · [mcd-rpc.h:166](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L166)
+Source: [mcd-rpc.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L162) · [mcd-rpc.h:166](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L166) · [mcd-rpc.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L162)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_header_set_message_length](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L166)
 
@@ -12288,7 +12226,7 @@ Source: [mcd-rpc.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `op_code` | `int32_t` | — |
+| `op_code` | `int32_t` | MongoDB wire-protocol opcode identifying this message or the original compressed message. † |
 
 **LMX result type:** `int32_t`.
 
@@ -12312,7 +12250,7 @@ db\document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L180) · [mcd-rpc.h:186](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L186)
+Source: [mcd-rpc.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L180) · [mcd-rpc.h:186](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L186) · [mcd-rpc.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L180)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_header_set_op_code](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L186)
 
@@ -12325,7 +12263,7 @@ Source: [mcd-rpc.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `request_id` | `int32_t` | — |
+| `request_id` | `int32_t` | Request identifier used to associate replies with this wire message. † |
 
 **LMX result type:** `int32_t`.
 
@@ -12347,7 +12285,7 @@ db\document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L168) · [mcd-rpc.h:172](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L172)
+Source: [mcd-rpc.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L168) · [mcd-rpc.h:172](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L172) · [mcd-rpc.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L168)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_header_set_request_id](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L172)
 
@@ -12360,7 +12298,7 @@ Source: [mcd-rpc.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `response_to` | `int32_t` | — |
+| `response_to` | `int32_t` | Request identifier of the message to which this reply responds. † |
 
 **LMX result type:** `int32_t`.
 
@@ -12382,7 +12320,7 @@ db\document\mongo_c_driver\mcd_rpc_header_set_response_to(input_rpc input_respon
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L174) · [mcd-rpc.h:178](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L178)
+Source: [mcd-rpc.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L174) · [mcd-rpc.h:178](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L178) · [mcd-rpc.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L174)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_header_set_response_to](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L178)
 
@@ -12425,7 +12363,7 @@ Source: [mcd-rpc.h:131](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `const_void_ptr` | an array of `length` bytes. |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Encoded wire-message or section length in bytes. † |
 | `data_end` | `const_void_ptr_ptr` | if not `NULL`, `*data_end` is set to one past the last byte of |
 
 **LMX result type:** `@mcd_rpc_message`.
@@ -12453,7 +12391,7 @@ db\document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:84](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L84) · [mcd-rpc.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L96)
+Source: [mcd-rpc.h:84](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L84) · [mcd-rpc.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L96) · [mcd-rpc.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L84)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_message_from_data](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L96)
 
@@ -12466,9 +12404,9 @@ Source: [mcd-rpc.h:84](https://github.com/mongodb/mongo-c-driver/blob/78e3c959ca
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | an RPC message object in an initialized state. |
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Encoded MongoDB wire-message bytes parsed in place. † |
 | `length` | `size_t` | Value for the MongoDB wire-message `from_data_in_place` field. † |
-| `data_end` | `const_void_ptr_ptr` | — |
+| `data_end` | `const_void_ptr_ptr` | Receives the byte position immediately following the parsed wire message. † |
 
 **LMX result type:** `native_bool`.
 
@@ -12490,7 +12428,7 @@ db\document\mongo_c_driver\mcd_rpc_message_from_data_in_place(input_rpc input_da
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:98](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L98) · [mcd-rpc.h:104](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L104)
+Source: [mcd-rpc.h:98](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L98) · [mcd-rpc.h:104](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L104) · [mcd-rpc.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L98)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_message_from_data_in_place](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L104)
 
@@ -12594,7 +12532,7 @@ Source: [mcd-rpc.h:139](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | a valid RPC message object whose fields are in native endian. |
-| `count` | `@size_t` | — |
+| `count` | `@size_t` | Receives the number of scatter/gather buffer entries for the wire message. † |
 
 **LMX result type:** `@`.
 
@@ -12627,7 +12565,7 @@ db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:106](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L106) · [mcd-rpc.h:124](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L124)
+Source: [mcd-rpc.h:106](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L106) · [mcd-rpc.h:124](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L124) · [mcd-rpc.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L106)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_message_to_iovecs](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L124)
 
@@ -12812,7 +12750,7 @@ Source: [mcd-rpc.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `compressed_message` | `const_void_ptr` | — |
+| `compressed_message` | `const_void_ptr` | Compressed payload bytes of the MongoDB OP_COMPRESSED message. † |
 | `compressed_message_length` | `size_t` | Length or extent of the data referenced by `compressed_message`. † |
 
 **LMX result type:** `int32_t`.
@@ -12835,7 +12773,7 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:239](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L239) · [mcd-rpc.h:243](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L243)
+Source: [mcd-rpc.h:239](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L239) · [mcd-rpc.h:243](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L243) · [mcd-rpc.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L239)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_compressed_set_compressed_message](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L243)
 
@@ -12848,7 +12786,7 @@ Source: [mcd-rpc.h:239](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `compressor_id` | `uint8_t` | — |
+| `compressor_id` | `uint8_t` | Wire-protocol identifier of the compressor used for this message. † |
 
 **LMX result type:** `int32_t`.
 
@@ -12870,7 +12808,7 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L233) · [mcd-rpc.h:237](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L237)
+Source: [mcd-rpc.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L233) · [mcd-rpc.h:237](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L237) · [mcd-rpc.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L233)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_compressed_set_compressor_id](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L237)
 
@@ -12883,7 +12821,7 @@ Source: [mcd-rpc.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `original_opcode` | `int32_t` | — |
+| `original_opcode` | `int32_t` | MongoDB wire-protocol opcode identifying this message or the original compressed message. † |
 
 **LMX result type:** `int32_t`.
 
@@ -12905,7 +12843,7 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L221) · [mcd-rpc.h:225](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L225)
+Source: [mcd-rpc.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L221) · [mcd-rpc.h:225](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L225) · [mcd-rpc.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L221)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_compressed_set_original_opcode](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L225)
 
@@ -12918,7 +12856,7 @@ Source: [mcd-rpc.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `uncompressed_size` | `int32_t` | — |
+| `uncompressed_size` | `int32_t` | Byte size of the message payload before compression. † |
 
 **LMX result type:** `int32_t`.
 
@@ -12940,7 +12878,7 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(input_rpc
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L227) · [mcd-rpc.h:231](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L231)
+Source: [mcd-rpc.h:227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L227) · [mcd-rpc.h:231](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L231) · [mcd-rpc.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L227)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_compressed_set_uncompressed_size](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L231)
 
@@ -13055,7 +12993,7 @@ Source: [mcd-rpc.h:691](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `flags` | `int32_t` | — |
+| `flags` | `int32_t` | Bit flags defined by this MongoDB wire opcode for query, write or reply handling. † |
 
 **LMX result type:** `int32_t`.
 
@@ -13077,7 +13015,7 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:703](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L703) · [mcd-rpc.h:707](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L707)
+Source: [mcd-rpc.h:703](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L703) · [mcd-rpc.h:707](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L707) · [mcd-rpc.h:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L703)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_delete_set_flags](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L707)
 
@@ -13090,7 +13028,7 @@ Source: [mcd-rpc.h:703](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `full_collection_name` | `const_char_ptr` | — |
+| `full_collection_name` | `const_char_ptr` | Full database.collection namespace carried by the wire operation. † |
 
 **LMX result type:** `int32_t`.
 
@@ -13112,7 +13050,7 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L697) · [mcd-rpc.h:701](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L701)
+Source: [mcd-rpc.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L697) · [mcd-rpc.h:701](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L701) · [mcd-rpc.h:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L697)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_delete_set_full_collection_name](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L701)
 
@@ -13125,7 +13063,7 @@ Source: [mcd-rpc.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `selector` | `const_void_ptr` | — |
+| `selector` | `const_void_ptr` | Encoded BSON selection/query document for the wire operation. † |
 
 **LMX result type:** `int32_t`.
 
@@ -13147,7 +13085,7 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_selector(input_rpc input_select
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:709](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L709) · [mcd-rpc.h:713](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L713)
+Source: [mcd-rpc.h:709](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L709) · [mcd-rpc.h:713](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L713) · [mcd-rpc.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L709)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_delete_set_selector](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L713)
 
@@ -13262,7 +13200,7 @@ Source: [mcd-rpc.h:648](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `cursor_id` | `int64_t` | — |
+| `cursor_id` | `int64_t` | Server cursor identifier or array of cursor identifiers carried by the wire operation. † |
 
 **LMX result type:** `int32_t`.
 
@@ -13284,7 +13222,7 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cur
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L672) · [mcd-rpc.h:676](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L676)
+Source: [mcd-rpc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L672) · [mcd-rpc.h:676](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L676) · [mcd-rpc.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L672)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cursor (databases)](https://en.wikipedia.org/wiki/Cursor_%28databases%29) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_get_more_set_cursor_id](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L676)
 
@@ -13297,7 +13235,7 @@ Source: [mcd-rpc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `full_collection_name` | `const_char_ptr` | — |
+| `full_collection_name` | `const_char_ptr` | Full database.collection namespace carried by the wire operation. † |
 
 **LMX result type:** `int32_t`.
 
@@ -13319,7 +13257,7 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:660](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L660) · [mcd-rpc.h:664](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L664)
+Source: [mcd-rpc.h:660](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L660) · [mcd-rpc.h:664](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L664) · [mcd-rpc.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L660)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_get_more_set_full_collection_name](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L664)
 
@@ -13332,7 +13270,7 @@ Source: [mcd-rpc.h:660](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `number_to_return` | `int32_t` | — |
+| `number_to_return` | `int32_t` | Requested maximum number of result documents in the wire reply. † |
 
 **LMX result type:** `int32_t`.
 
@@ -13354,7 +13292,7 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(input_rpc in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:666](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L666) · [mcd-rpc.h:670](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L670)
+Source: [mcd-rpc.h:666](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L666) · [mcd-rpc.h:670](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L670) · [mcd-rpc.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L666)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_get_more_set_number_to_return](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L670)
 
@@ -13505,7 +13443,7 @@ Source: [mcd-rpc.h:524](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `documents` | `const_void_ptr` | — |
+| `documents` | `const_void_ptr` | Consecutive encoded BSON documents carried in this wire-message section. † |
 | `documents_len` | `size_t` | Length or extent of the data referenced by `documents`. † |
 
 **LMX result type:** `int32_t`.
@@ -13530,7 +13468,7 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_docum
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:556](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L556) · [mcd-rpc.h:562](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L562)
+Source: [mcd-rpc.h:556](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L556) · [mcd-rpc.h:562](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L562) · [mcd-rpc.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L556)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_insert_set_documents](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L562)
 
@@ -13543,7 +13481,7 @@ Source: [mcd-rpc.h:556](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `flags` | `int32_t` | — |
+| `flags` | `int32_t` | Bit flags defined by this MongoDB wire opcode for query, write or reply handling. † |
 
 **LMX result type:** `int32_t`.
 
@@ -13565,7 +13503,7 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:544](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L544) · [mcd-rpc.h:548](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L548)
+Source: [mcd-rpc.h:544](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L544) · [mcd-rpc.h:548](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L548) · [mcd-rpc.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L544)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_insert_set_flags](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L548)
 
@@ -13578,7 +13516,7 @@ Source: [mcd-rpc.h:544](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `full_collection_name` | `const_char_ptr` | — |
+| `full_collection_name` | `const_char_ptr` | Full database.collection namespace carried by the wire operation. † |
 
 **LMX result type:** `int32_t`.
 
@@ -13600,7 +13538,7 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:550](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L550) · [mcd-rpc.h:554](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L554)
+Source: [mcd-rpc.h:550](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L550) · [mcd-rpc.h:554](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L554) · [mcd-rpc.h:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L550)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_insert_set_full_collection_name](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L554)
 
@@ -13683,8 +13621,8 @@ Source: [mcd-rpc.h:716](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `cursor_ids` | `const_int64_t_ptr` | — |
-| `number_of_cursor_ids` | `int32_t` | — |
+| `cursor_ids` | `const_int64_t_ptr` | Server cursor identifier or array of cursor identifiers carried by the wire operation. † |
+| `number_of_cursor_ids` | `int32_t` | Number of server cursor identifiers in the supplied array. † |
 
 **LMX result type:** `int32_t`.
 
@@ -13706,7 +13644,7 @@ db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:730](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L730) · [mcd-rpc.h:734](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L734)
+Source: [mcd-rpc.h:730](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L730) · [mcd-rpc.h:734](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L734) · [mcd-rpc.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L730)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cursor (databases)](https://en.wikipedia.org/wiki/Cursor_%28databases%29) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_kill_cursors_set_cursor_ids](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L734)
 
@@ -13823,7 +13761,7 @@ Source: [mcd-rpc.h:363](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@const_mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Zero-based index of the OP_MSG section being accessed. † |
 
 **LMX result type:** `const_void_ptr`.
 
@@ -13847,7 +13785,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:274](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L274) · [mcd-rpc.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L281)
+Source: [mcd-rpc.h:274](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L274) · [mcd-rpc.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L281) · [mcd-rpc.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L274)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_section_get_body](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L281)
 
@@ -13860,7 +13798,7 @@ Source: [mcd-rpc.h:274](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@const_mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Zero-based index of the OP_MSG section being accessed. † |
 
 **LMX result type:** `const_void_ptr`.
 
@@ -13884,7 +13822,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:283](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L283) · [mcd-rpc.h:290](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L290)
+Source: [mcd-rpc.h:283](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L283) · [mcd-rpc.h:290](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L290) · [mcd-rpc.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L283)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_section_get_document_sequence](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L290)
 
@@ -13897,7 +13835,7 @@ Source: [mcd-rpc.h:283](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@const_mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Zero-based index of the OP_MSG section being accessed. † |
 
 **LMX result type:** `size_t`.
 
@@ -13923,7 +13861,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:292](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L292) · [mcd-rpc.h:301](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L301)
+Source: [mcd-rpc.h:292](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L292) · [mcd-rpc.h:301](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L301) · [mcd-rpc.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L292)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_section_get_document_sequence_length](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L301)
 
@@ -13936,7 +13874,7 @@ Source: [mcd-rpc.h:292](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@const_mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Zero-based index of the OP_MSG section being accessed. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -13960,7 +13898,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L265) · [mcd-rpc.h:272](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L272)
+Source: [mcd-rpc.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L265) · [mcd-rpc.h:272](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L272) · [mcd-rpc.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L265)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_section_get_identifier](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L272)
 
@@ -13973,7 +13911,7 @@ Source: [mcd-rpc.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@const_mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Zero-based index of the OP_MSG section being accessed. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -13996,7 +13934,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:248](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L248) · [mcd-rpc.h:253](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L253)
+Source: [mcd-rpc.h:248](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L248) · [mcd-rpc.h:253](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L253) · [mcd-rpc.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L248)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_section_get_kind](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L253)
 
@@ -14009,7 +13947,7 @@ Source: [mcd-rpc.h:248](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@const_mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Zero-based index of the OP_MSG section being accessed. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14035,7 +13973,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_ind
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:255](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L255) · [mcd-rpc.h:263](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L263)
+Source: [mcd-rpc.h:255](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L255) · [mcd-rpc.h:263](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L263) · [mcd-rpc.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L255)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_section_get_length](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L263)
 
@@ -14048,8 +13986,8 @@ Source: [mcd-rpc.h:255](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `index` | `size_t` | — |
-| `body` | `const_void_ptr` | — |
+| `index` | `size_t` | Zero-based index of the OP_MSG section being accessed. † |
+| `body` | `const_void_ptr` | Encoded BSON command/reply body of an OP_MSG section. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14076,7 +14014,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:330](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L330) · [mcd-rpc.h:339](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L339)
+Source: [mcd-rpc.h:330](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L330) · [mcd-rpc.h:339](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L339) · [mcd-rpc.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L330)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_section_set_body](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L339)
 
@@ -14089,8 +14027,8 @@ Source: [mcd-rpc.h:330](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `index` | `size_t` | — |
-| `document_sequence` | `const_void_ptr` | — |
+| `index` | `size_t` | Zero-based index of the OP_MSG section being accessed. † |
+| `document_sequence` | `const_void_ptr` | Consecutive encoded BSON documents carried in this wire-message section. † |
 | `document_sequence_length` | `size_t` | Length or extent of the data referenced by `document_sequence`. † |
 
 **LMX result type:** `int32_t`.
@@ -14118,7 +14056,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L341) · [mcd-rpc.h:351](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L351)
+Source: [mcd-rpc.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L341) · [mcd-rpc.h:351](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L351) · [mcd-rpc.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L341)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_section_set_document_sequence](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L351)
 
@@ -14131,8 +14069,8 @@ Source: [mcd-rpc.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `index` | `size_t` | — |
-| `identifier` | `const_char_ptr` | — |
+| `index` | `size_t` | Zero-based index of the OP_MSG section being accessed. † |
+| `identifier` | `const_char_ptr` | Document-sequence identifier naming this OP_MSG payload section. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14156,7 +14094,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:321](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L321) · [mcd-rpc.h:328](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L328)
+Source: [mcd-rpc.h:321](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L321) · [mcd-rpc.h:328](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L328) · [mcd-rpc.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L321)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_section_set_identifier](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L328)
 
@@ -14169,8 +14107,8 @@ Source: [mcd-rpc.h:321](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `index` | `size_t` | — |
-| `kind` | `uint8_t` | — |
+| `index` | `size_t` | Zero-based index of the OP_MSG section being accessed. † |
+| `kind` | `uint8_t` | OP_MSG section kind selecting a single BSON body or document sequence. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14193,7 +14131,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:303](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L303) · [mcd-rpc.h:308](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L308)
+Source: [mcd-rpc.h:303](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L303) · [mcd-rpc.h:308](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L308) · [mcd-rpc.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L303)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_section_set_kind](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L308)
 
@@ -14206,8 +14144,8 @@ Source: [mcd-rpc.h:303](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `index` | `size_t` | — |
-| `length` | `int32_t` | — |
+| `index` | `size_t` | Zero-based index of the OP_MSG section being accessed. † |
+| `length` | `int32_t` | Encoded wire-message or section length in bytes. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14234,7 +14172,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_ind
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:310](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L310) · [mcd-rpc.h:319](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L319)
+Source: [mcd-rpc.h:310](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L310) · [mcd-rpc.h:319](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L319) · [mcd-rpc.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L310)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_section_set_length](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L319)
 
@@ -14247,7 +14185,7 @@ Source: [mcd-rpc.h:310](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `checksum` | `uint32_t` | — |
+| `checksum` | `uint32_t` | Checksum value stored in the OP_MSG wire message. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14269,7 +14207,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:389](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L389) · [mcd-rpc.h:393](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L393)
+Source: [mcd-rpc.h:389](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L389) · [mcd-rpc.h:393](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L393) · [mcd-rpc.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L389)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_set_checksum](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L393)
 
@@ -14282,7 +14220,7 @@ Source: [mcd-rpc.h:389](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `flag_bits` | `uint32_t` | — |
+| `flag_bits` | `uint32_t` | Bit flags defined by this MongoDB wire opcode for query, write or reply handling. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14304,7 +14242,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bit
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L377) · [mcd-rpc.h:381](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L381)
+Source: [mcd-rpc.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L377) · [mcd-rpc.h:381](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L381) · [mcd-rpc.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L377)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_set_flag_bits](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L381)
 
@@ -14317,7 +14255,7 @@ Source: [mcd-rpc.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `section_count` | `size_t` | — |
+| `section_count` | `size_t` | Number of OP_MSG sections to allocate or expose. † |
 
 ```c
 void mcd_rpc_op_msg_set_sections_count ( mcd_rpc_message * rpc , size_t section_count )
@@ -14337,7 +14275,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(input_rpc input_sec
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:383](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L383) · [mcd-rpc.h:387](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L387)
+Source: [mcd-rpc.h:383](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L383) · [mcd-rpc.h:387](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L387) · [mcd-rpc.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L383)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_msg_set_sections_count](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L387)
 
@@ -14556,7 +14494,7 @@ Source: [mcd-rpc.h:595](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `flags` | `int32_t` | — |
+| `flags` | `int32_t` | Bit flags defined by this MongoDB wire opcode for query, write or reply handling. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14578,7 +14516,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:603](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L603) · [mcd-rpc.h:607](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L607)
+Source: [mcd-rpc.h:603](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L603) · [mcd-rpc.h:607](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L607) · [mcd-rpc.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L603)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_query_set_flags](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L607)
 
@@ -14591,7 +14529,7 @@ Source: [mcd-rpc.h:603](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `full_collection_name` | `const_char_ptr` | — |
+| `full_collection_name` | `const_char_ptr` | Full database.collection namespace carried by the wire operation. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14613,7 +14551,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:609](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L609) · [mcd-rpc.h:613](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L613)
+Source: [mcd-rpc.h:609](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L609) · [mcd-rpc.h:613](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L613) · [mcd-rpc.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L609)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_query_set_full_collection_name](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L613)
 
@@ -14626,7 +14564,7 @@ Source: [mcd-rpc.h:609](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `number_to_return` | `int32_t` | — |
+| `number_to_return` | `int32_t` | Requested maximum number of result documents in the wire reply. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14648,7 +14586,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:621](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L621) · [mcd-rpc.h:625](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L625)
+Source: [mcd-rpc.h:621](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L621) · [mcd-rpc.h:625](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L625) · [mcd-rpc.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L621)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_query_set_number_to_return](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L625)
 
@@ -14661,7 +14599,7 @@ Source: [mcd-rpc.h:621](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `number_to_skip` | `int32_t` | — |
+| `number_to_skip` | `int32_t` | Number of matching documents to skip before returning query results. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14683,7 +14621,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_n
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:615](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L615) · [mcd-rpc.h:619](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L619)
+Source: [mcd-rpc.h:615](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L615) · [mcd-rpc.h:619](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L619) · [mcd-rpc.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L615)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_query_set_number_to_skip](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L619)
 
@@ -14696,7 +14634,7 @@ Source: [mcd-rpc.h:615](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `query` | `const_void_ptr` | — |
+| `query` | `const_void_ptr` | Encoded BSON selection/query document for the wire operation. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14718,7 +14656,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:627](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L627) · [mcd-rpc.h:631](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L631)
+Source: [mcd-rpc.h:627](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L627) · [mcd-rpc.h:631](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L631) · [mcd-rpc.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L627)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_query_set_query](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L631)
 
@@ -14731,7 +14669,7 @@ Source: [mcd-rpc.h:627](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `return_fields_selector` | `const_void_ptr` | — |
+| `return_fields_selector` | `const_void_ptr` | Encoded BSON projection specifying the fields to return. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14755,7 +14693,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:633](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L633) · [mcd-rpc.h:639](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L639)
+Source: [mcd-rpc.h:633](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L633) · [mcd-rpc.h:639](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L639) · [mcd-rpc.h:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L633)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_query_set_return_fields_selector](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L639)
 
@@ -14976,7 +14914,7 @@ Source: [mcd-rpc.h:408](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `cursor_id` | `int64_t` | — |
+| `cursor_id` | `int64_t` | Server cursor identifier or array of cursor identifiers carried by the wire operation. † |
 
 **LMX result type:** `int32_t`.
 
@@ -14998,7 +14936,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:442](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L442) · [mcd-rpc.h:446](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L446)
+Source: [mcd-rpc.h:442](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L442) · [mcd-rpc.h:446](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L446) · [mcd-rpc.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L442)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cursor (databases)](https://en.wikipedia.org/wiki/Cursor_%28databases%29) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_reply_set_cursor_id](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L446)
 
@@ -15011,7 +14949,7 @@ Source: [mcd-rpc.h:442](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `documents` | `const_void_ptr` | — |
+| `documents` | `const_void_ptr` | Consecutive encoded BSON documents carried in this wire-message section. † |
 | `documents_len` | `size_t` | Length or extent of the data referenced by `documents`. † |
 
 **LMX result type:** `int32_t`.
@@ -15036,7 +14974,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_docume
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:460](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L460) · [mcd-rpc.h:466](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L466)
+Source: [mcd-rpc.h:460](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L460) · [mcd-rpc.h:466](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L466) · [mcd-rpc.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L460)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_reply_set_documents](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L466)
 
@@ -15049,7 +14987,7 @@ Source: [mcd-rpc.h:460](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `number_returned` | `int32_t` | — |
+| `number_returned` | `int32_t` | Number of result documents included in this wire reply. † |
 
 **LMX result type:** `int32_t`.
 
@@ -15071,7 +15009,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:454](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L454) · [mcd-rpc.h:458](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L458)
+Source: [mcd-rpc.h:454](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L454) · [mcd-rpc.h:458](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L458) · [mcd-rpc.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L454)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_reply_set_number_returned](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L458)
 
@@ -15084,7 +15022,7 @@ Source: [mcd-rpc.h:454](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `response_flags` | `int32_t` | — |
+| `response_flags` | `int32_t` | Bit flags defined by this MongoDB wire opcode for query, write or reply handling. † |
 
 **LMX result type:** `int32_t`.
 
@@ -15106,7 +15044,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_r
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:436](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L436) · [mcd-rpc.h:440](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L440)
+Source: [mcd-rpc.h:436](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L436) · [mcd-rpc.h:440](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L440) · [mcd-rpc.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L436)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_reply_set_response_flags](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L440)
 
@@ -15119,7 +15057,7 @@ Source: [mcd-rpc.h:436](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `starting_from` | `int32_t` | — |
+| `starting_from` | `int32_t` | Starting result-document position represented by this reply batch. † |
 
 **LMX result type:** `int32_t`.
 
@@ -15141,7 +15079,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(input_rpc input_st
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L448) · [mcd-rpc.h:452](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L452)
+Source: [mcd-rpc.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L448) · [mcd-rpc.h:452](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L452) · [mcd-rpc.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L448)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_reply_set_starting_from](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L452)
 
@@ -15290,7 +15228,7 @@ Source: [mcd-rpc.h:487](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `flags` | `int32_t` | — |
+| `flags` | `int32_t` | Bit flags defined by this MongoDB wire opcode for query, write or reply handling. † |
 
 **LMX result type:** `int32_t`.
 
@@ -15312,7 +15250,7 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:499](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L499) · [mcd-rpc.h:503](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L503)
+Source: [mcd-rpc.h:499](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L499) · [mcd-rpc.h:503](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L503) · [mcd-rpc.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L499)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_update_set_flags](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L503)
 
@@ -15325,7 +15263,7 @@ Source: [mcd-rpc.h:499](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `full_collection_name` | `const_char_ptr` | — |
+| `full_collection_name` | `const_char_ptr` | Full database.collection namespace carried by the wire operation. † |
 
 **LMX result type:** `int32_t`.
 
@@ -15347,7 +15285,7 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:493](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L493) · [mcd-rpc.h:497](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L497)
+Source: [mcd-rpc.h:493](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L493) · [mcd-rpc.h:497](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L497) · [mcd-rpc.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L493)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_update_set_full_collection_name](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L497)
 
@@ -15360,7 +15298,7 @@ Source: [mcd-rpc.h:493](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `selector` | `const_void_ptr` | — |
+| `selector` | `const_void_ptr` | Encoded BSON selection/query document for the wire operation. † |
 
 **LMX result type:** `int32_t`.
 
@@ -15382,7 +15320,7 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_select
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:505](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L505) · [mcd-rpc.h:509](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L509)
+Source: [mcd-rpc.h:505](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L505) · [mcd-rpc.h:509](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L509) · [mcd-rpc.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L505)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_update_set_selector](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L509)
 
@@ -15395,7 +15333,7 @@ Source: [mcd-rpc.h:505](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | MongoDB wire-protocol message and its fields. † |
-| `update` | `const_void_ptr` | — |
+| `update` | `const_void_ptr` | Encoded BSON update specification or replacement document. † |
 
 **LMX result type:** `int32_t`.
 
@@ -15417,7 +15355,7 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_update(input_rpc input_update)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mcd-rpc.h:511](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L511) · [mcd-rpc.h:515](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L515)
+Source: [mcd-rpc.h:511](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L511) · [mcd-rpc.h:515](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L515) · [mcd-rpc.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L511)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: mcd_rpc_op_update_set_update](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L515)
 
@@ -17860,7 +17798,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_auto_encryption_opts_t` | Options for automatic client-side field encryption. † |
-| `bypass_auto_encryption` | `native_bool` | — |
+| `bypass_auto_encryption` | `native_bool` | Whether to disable automatic encryption while retaining the configured encryption facilities. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_bypass_auto_encryption ( mongoc_auto_encryption_opts_t * opts , bool bypass_auto_encryption )
@@ -17889,7 +17827,7 @@ Source: [mongoc-client-side-encryption.h:98](https://github.com/mongodb/mongo-c-
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_auto_encryption_opts_t` | Options for automatic client-side field encryption. † |
-| `bypass_query_analysis` | `native_bool` | — |
+| `bypass_query_analysis` | `native_bool` | Whether to skip automatic query analysis for encryption. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_bypass_query_analysis ( mongoc_auto_encryption_opts_t * opts , bool bypass_query_analysis )
@@ -17976,7 +17914,7 @@ Source: [mongoc-client-side-encryption.h:105](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_auto_encryption_opts_t` | Options for automatic client-side field encryption. † |
-| `expiration` | `uint64_t` | — |
+| `expiration` | `uint64_t` | Encryption-key cache expiration interval in milliseconds. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_key_expiration ( mongoc_auto_encryption_opts_t * opts , uint64_t expiration )
@@ -18034,7 +17972,7 @@ Source: [mongoc-client-side-encryption.h:70](https://github.com/mongodb/mongo-c-
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_auto_encryption_opts_t` | Options for automatic client-side field encryption. † |
-| `pool` | `@struct__mongoc_client_pool_t` | — |
+| `pool` | `@struct__mongoc_client_pool_t` | Client pool used for key-vault collection operations during automatic encryption. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_keyvault_client_pool ( mongoc_auto_encryption_opts_t * opts , struct _mongoc_client_pool_t * pool )
@@ -18063,8 +18001,8 @@ Source: [mongoc-client-side-encryption.h:73](https://github.com/mongodb/mongo-c-
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_auto_encryption_opts_t` | Options for automatic client-side field encryption. † |
-| `db` | `const_char_ptr` | — |
-| `coll` | `const_char_ptr` | — |
+| `db` | `const_char_ptr` | MongoDB database name used as the namespace of the operation. † |
+| `coll` | `const_char_ptr` | MongoDB collection name within the selected database. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_keyvault_namespace ( mongoc_auto_encryption_opts_t * opts , const char * db , const char * coll )
@@ -18093,7 +18031,7 @@ Source: [mongoc-client-side-encryption.h:77](https://github.com/mongodb/mongo-c-
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_auto_encryption_opts_t` | Options for automatic client-side field encryption. † |
-| `fn` | `mongoc_kms_credentials_provider_callback_fn` | — |
+| `fn` | `mongoc_kms_credentials_provider_callback_fn` | Callback supplying credentials for the configured KMS provider. † |
 | `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
@@ -18543,7 +18481,7 @@ Source: [mongoc-bulk-operation.h:51](https://github.com/mongodb/mongo-c-driver/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ordered` | `native_bool` | — |
+| `ordered` | `native_bool` | Whether bulk writes execute in order and stop on the first error. † |
 
 **LMX result type:** `@mongoc_bulk_operation_t`.
 
@@ -18575,7 +18513,7 @@ db\document\mongo_c_driver\mongoc_bulk_operation_new(input_ordered)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-bulk-operation.c:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.c#L30) · [mongoc-bulk-operation.h:130](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L130)
+Source: [mongoc-bulk-operation.c:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.c#L30) · [mongoc-bulk-operation.h:130](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L130) · [mongoc-bulk-operation.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulk-operation.c#L30)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -18718,7 +18656,7 @@ Source: [mongoc-bulk-operation.h:69](https://github.com/mongodb/mongo-c-driver/b
 | `bulk` | `@mongoc_bulk_operation_t` | Pending or executed batch of write commands with database/collection, client and optional session, ordering/validation flags, write concern, command list and accumulated results. |
 | `selector` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `document` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `upsert` | `native_bool` | — |
+| `upsert` | `native_bool` | Whether an unmatched update/replacement creates a new document. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_replace_one ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * document , bool upsert )
@@ -18783,7 +18721,7 @@ Source: [mongoc-bulk-operation.h:81](https://github.com/mongodb/mongo-c-driver/b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bulk` | `@mongoc_bulk_operation_t` | Pending or executed batch of write commands with database/collection, client and optional session, ordering/validation flags, write concern, command list and accumulated results. |
-| `bypass` | `native_bool` | — |
+| `bypass` | `native_bool` | Whether to bypass server-side document validation for these writes. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_bypass_document_validation ( mongoc_bulk_operation_t * bulk , bool bypass )
@@ -18812,7 +18750,7 @@ Source: [mongoc-bulk-operation.h:114](https://github.com/mongodb/mongo-c-driver/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bulk` | `@mongoc_bulk_operation_t` | Pending or executed batch of write commands with database/collection, client and optional session, ordering/validation flags, write concern, command list and accumulated results. |
-| `client` | `@` | — |
+| `client` | `@` | MongoDB client through which this bulk operation will execute. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_client ( mongoc_bulk_operation_t * bulk , void * client )
@@ -18870,7 +18808,7 @@ Source: [mongoc-bulk-operation.h:145](https://github.com/mongodb/mongo-c-driver/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bulk` | `@mongoc_bulk_operation_t` | Pending or executed batch of write commands with database/collection, client and optional session, ordering/validation flags, write concern, command list and accumulated results. |
-| `collection` | `const_char_ptr` | — |
+| `collection` | `const_char_ptr` | MongoDB collection name within the selected database. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_collection ( mongoc_bulk_operation_t * bulk , const char * collection )
@@ -18928,7 +18866,7 @@ Source: [mongoc-bulk-operation.h:117](https://github.com/mongodb/mongo-c-driver/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bulk` | `@mongoc_bulk_operation_t` | Pending or executed batch of write commands with database/collection, client and optional session, ordering/validation flags, write concern, command list and accumulated results. |
-| `database` | `const_char_ptr` | — |
+| `database` | `const_char_ptr` | MongoDB database name used as the namespace of the operation. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_database ( mongoc_bulk_operation_t * bulk , const char * database )
@@ -18986,7 +18924,7 @@ Source: [mongoc-bulk-operation.h:120](https://github.com/mongodb/mongo-c-driver/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bulk` | `@mongoc_bulk_operation_t` | Pending or executed batch of write commands with database/collection, client and optional session, ordering/validation flags, write concern, command list and accumulated results. |
-| `server_id` | `uint32_t` | — |
+| `server_id` | `uint32_t` | Driver topology identifier of the MongoDB server selected for the operation. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_server_id ( mongoc_bulk_operation_t * bulk , uint32_t server_id )
@@ -19046,7 +18984,7 @@ Source: [mongoc-bulk-operation.h:133](https://github.com/mongodb/mongo-c-driver/
 | `bulk` | `@mongoc_bulk_operation_t` | Pending or executed batch of write commands with database/collection, client and optional session, ordering/validation flags, write concern, command list and accumulated results. |
 | `selector` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `document` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `upsert` | `native_bool` | — |
+| `upsert` | `native_bool` | Whether an unmatched update/replacement creates a new document. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_update ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * document , bool upsert )
@@ -19113,7 +19051,7 @@ Source: [mongoc-bulk-operation.h:94](https://github.com/mongodb/mongo-c-driver/b
 | `bulk` | `@mongoc_bulk_operation_t` | Pending or executed batch of write commands with database/collection, client and optional session, ordering/validation flags, write concern, command list and accumulated results. |
 | `selector` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `document` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `upsert` | `native_bool` | — |
+| `upsert` | `native_bool` | Whether an unmatched update/replacement creates a new document. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_update_one ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * document , bool upsert )
@@ -19178,7 +19116,7 @@ Source: [mongoc-bulk-operation.h:107](https://github.com/mongodb/mongo-c-driver/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_t` | MongoDB bulk-write operation builder. † |
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | MongoDB collection namespace, normally database.collection. † |
 | `filter` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `opts` | `@const_mongoc_bulkwrite_deletemanyopts_t` | May be NULL |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
@@ -19212,7 +19150,7 @@ Source: [mongoc-bulkwrite.h:234](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_t` | MongoDB bulk-write operation builder. † |
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | MongoDB collection namespace, normally database.collection. † |
 | `filter` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `opts` | `@const_mongoc_bulkwrite_deleteoneopts_t` | May be NULL |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
@@ -19246,7 +19184,7 @@ Source: [mongoc-bulkwrite.h:218](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_t` | MongoDB bulk-write operation builder. † |
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | MongoDB collection namespace, normally database.collection. † |
 | `document` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `opts` | `@const_mongoc_bulkwrite_insertoneopts_t` | May be NULL |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
@@ -19280,7 +19218,7 @@ Source: [mongoc-bulkwrite.h:137](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_t` | MongoDB bulk-write operation builder. † |
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | MongoDB collection namespace, normally database.collection. † |
 | `filter` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `replacement` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `opts` | `@const_mongoc_bulkwrite_replaceoneopts_t` | May be NULL |
@@ -19315,7 +19253,7 @@ Source: [mongoc-bulkwrite.h:201](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_t` | MongoDB bulk-write operation builder. † |
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | MongoDB collection namespace, normally database.collection. † |
 | `filter` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `update` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `opts` | `@const_mongoc_bulkwrite_updatemanyopts_t` | May be NULL |
@@ -19350,7 +19288,7 @@ Source: [mongoc-bulkwrite.h:180](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_t` | MongoDB bulk-write operation builder. † |
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | MongoDB collection namespace, normally database.collection. † |
 | `filter` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `update` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `opts` | `@const_mongoc_bulkwrite_updateoneopts_t` | May be NULL |
@@ -19940,7 +19878,7 @@ Source: [mongoc-bulkwrite.h:197](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_replaceoneopts_t` | Options for the selected MongoDB bulk-write operation. † |
-| `upsert` | `native_bool` | — |
+| `upsert` | `native_bool` | Whether an unmatched update/replacement creates a new document. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwrite_replaceoneopts_set_upsert ( mongoc_bulkwrite_replaceoneopts_t * self , bool upsert )
@@ -20203,7 +20141,7 @@ Source: [mongoc-bulkwrite.h:174](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_updatemanyopts_t` | Options for the selected MongoDB bulk-write operation. † |
-| `upsert` | `native_bool` | — |
+| `upsert` | `native_bool` | Whether an unmatched update/replacement creates a new document. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwrite_updatemanyopts_set_upsert ( mongoc_bulkwrite_updatemanyopts_t * self , bool upsert )
@@ -20406,7 +20344,7 @@ Source: [mongoc-bulkwrite.h:155](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_updateoneopts_t` | Options for the selected MongoDB bulk-write operation. † |
-| `upsert` | `native_bool` | — |
+| `upsert` | `native_bool` | Whether an unmatched update/replacement creates a new document. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwrite_updateoneopts_set_upsert ( mongoc_bulkwrite_updateoneopts_t * self , bool upsert )
@@ -20434,7 +20372,7 @@ Source: [mongoc-bulkwrite.h:153](https://github.com/mongodb/mongo-c-driver/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@mongoc_bulkwriteexception_t` | — |
+| `self` | `@mongoc_bulkwriteexception_t` | Bulk-write failure object containing the top-level error, reply, individual write errors and write-concern errors. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwriteexception_destroy ( mongoc_bulkwriteexception_t * self )
@@ -20452,8 +20390,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-bulkwrite.h:125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L125)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -20464,7 +20400,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@const_mongoc_bulkwriteexception_t` | — |
+| `self` | `@const_mongoc_bulkwriteexception_t` | Bulk-write failure object containing the top-level error, reply, individual write errors and write-concern errors. † |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
 **LMX result type:** `native_bool`.
@@ -20485,7 +20421,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteexception_error(input_self input_erro
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-bulkwrite.c:1053](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.c#L1053) · [mongoc-bulkwrite.h:102](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L102) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
+Source: [mongoc-bulkwrite.c:1053](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.c#L1053) · [mongoc-bulkwrite.h:102](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L102) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [mongoc-bulkwrite.c:1053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulkwrite.c#L1053)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -20497,7 +20433,7 @@ Source: [mongoc-bulkwrite.c:1053](https://github.com/mongodb/mongo-c-driver/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@const_mongoc_bulkwriteexception_t` | — |
+| `self` | `@const_mongoc_bulkwriteexception_t` | Bulk-write failure object containing the top-level error, reply, individual write errors and write-concern errors. † |
 
 **LMX result type:** `@const_bson_t`.
 
@@ -20517,8 +20453,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-bulkwrite.h:123](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L123)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -20529,7 +20463,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@const_mongoc_bulkwriteexception_t` | — |
+| `self` | `@const_mongoc_bulkwriteexception_t` | Bulk-write failure object containing the top-level error, reply, individual write errors and write-concern errors. † |
 
 **LMX result type:** `@const_bson_t`.
 
@@ -20549,8 +20483,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-bulkwrite.h:120](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L120)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -20561,7 +20493,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@const_mongoc_bulkwriteexception_t` | — |
+| `self` | `@const_mongoc_bulkwriteexception_t` | Bulk-write failure object containing the top-level error, reply, individual write errors and write-concern errors. † |
 
 **LMX result type:** `@const_bson_t`.
 
@@ -20580,8 +20512,6 @@ db\document\mongo_c_driver\mongoc_bulkwriteexception_writeerrors(input_self)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mongoc-bulkwrite.h:111](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L111)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -20652,7 +20582,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@mongoc_bulkwriteopts_t` | Options for the selected MongoDB bulk-write operation. † |
-| `bypassdocumentvalidation` | `native_bool` | — |
+| `bypassdocumentvalidation` | `native_bool` | Whether to bypass server-side document validation for these writes. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_bypassdocumentvalidation ( mongoc_bulkwriteopts_t * self , bool bypassdocumentvalidation )
@@ -20768,7 +20698,7 @@ Source: [mongoc-bulkwrite.h:35](https://github.com/mongodb/mongo-c-driver/blob/7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@mongoc_bulkwriteopts_t` | Options for the selected MongoDB bulk-write operation. † |
-| `ordered` | `native_bool` | — |
+| `ordered` | `native_bool` | Whether bulk writes execute in order and stop on the first error. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_ordered ( mongoc_bulkwriteopts_t * self , bool ordered )
@@ -20797,7 +20727,7 @@ Source: [mongoc-bulkwrite.h:31](https://github.com/mongodb/mongo-c-driver/blob/7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@mongoc_bulkwriteopts_t` | Options for the selected MongoDB bulk-write operation. † |
-| `serverid` | `uint32_t` | — |
+| `serverid` | `uint32_t` | Driver topology identifier of the MongoDB server selected for the operation. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_serverid ( mongoc_bulkwriteopts_t * self , uint32_t serverid )
@@ -20826,7 +20756,7 @@ Source: [mongoc-bulkwrite.h:49](https://github.com/mongodb/mongo-c-driver/blob/7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@mongoc_bulkwriteopts_t` | Options for the selected MongoDB bulk-write operation. † |
-| `verboseresults` | `native_bool` | — |
+| `verboseresults` | `native_bool` | Whether to request per-operation bulk-write results rather than only summary counts. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_verboseresults ( mongoc_bulkwriteopts_t * self , bool verboseresults )
@@ -21181,7 +21111,7 @@ Source: [mongoc-bulkwrite.h:57](https://github.com/mongodb/mongo-c-driver/blob/7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@mongoc_change_stream_t` | — |
+| `arg1` | `@mongoc_change_stream_t` | Change-stream cursor state containing the server cursor, resume token and change-event/error state. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_change_stream_destroy ( mongoc_change_stream_t * )
@@ -21197,9 +21127,7 @@ db\document\mongo_c_driver\mongoc_change_stream_destroy(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-change-stream.h:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L31)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [mongoc-change-stream.h:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L31) · [mongoc-change-stream.c:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-change-stream.c#L614)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -21211,7 +21139,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_mongoc_change_stream_t` | — |
+| `arg1` | `@const_mongoc_change_stream_t` | Change-stream cursor state containing the server cursor, resume token and change-event/error state. † |
 | `arg2` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 | `arg3` | `@@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 
@@ -21231,7 +21159,7 @@ db\document\mongo_c_driver\mongoc_change_stream_error_document(input_arg1 input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-change-stream.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L40) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
+Source: [mongoc-change-stream.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L40) · [mongoc-change-stream.c:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-change-stream.c#L593) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -21243,7 +21171,7 @@ Source: [mongoc-change-stream.h:40](https://github.com/mongodb/mongo-c-driver/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@mongoc_change_stream_t` | — |
+| `arg1` | `@mongoc_change_stream_t` | Change-stream cursor state containing the server cursor, resume token and change-event/error state. † |
 
 **LMX result type:** `@const_bson_t`.
 
@@ -21261,9 +21189,7 @@ db\document\mongo_c_driver\mongoc_change_stream_get_resume_token(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-change-stream.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L34)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [mongoc-change-stream.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L34) · [mongoc-change-stream.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-change-stream.c#L463)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -21275,7 +21201,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@mongoc_change_stream_t` | — |
+| `arg1` | `@mongoc_change_stream_t` | Change-stream cursor state containing the server cursor, resume token and change-event/error state. † |
 | `arg2` | `@@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 
 **LMX result type:** `native_bool`.
@@ -21294,7 +21220,7 @@ db\document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-change-stream.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L37) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
+Source: [mongoc-change-stream.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L37) · [mongoc-change-stream.c:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-change-stream.c#L474) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -21306,9 +21232,9 @@ Source: [mongoc-change-stream.h:37](https://github.com/mongodb/mongo-c-driver/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `required_major` | `int` | — |
-| `required_minor` | `int` | — |
-| `required_micro` | `int` | — |
+| `required_major` | `int` | Required version component used to test library compatibility. † |
+| `required_minor` | `int` | Required version component used to test library compatibility. † |
+| `required_micro` | `int` | Required version component used to test library compatibility. † |
 
 **LMX result type:** `native_bool`.
 
@@ -21331,7 +21257,7 @@ db\document\mongo_c_driver\mongoc_check_version(input_required_major input_requi
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-version-functions.c:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.c#L67) · [mongoc-version-functions.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.h#L38)
+Source: [mongoc-version-functions.c:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.c#L67) · [mongoc-version-functions.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.h#L38) · [mongoc-version-functions.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-version-functions.c#L67)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -21388,9 +21314,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `name` | `const_char_ptr` | — |
-| `version` | `const_char_ptr` | — |
-| `platform` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Driver/application metadata name included in the MongoDB handshake. † |
+| `version` | `const_char_ptr` | Driver/application version string included in handshake metadata. † |
+| `platform` | `const_char_ptr` | Platform/runtime metadata appended to the MongoDB handshake. † |
 
 **LMX result type:** `native_bool`.
 
@@ -21453,7 +21379,7 @@ Source: [mongoc-bulkwrite.c:183](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `db_name` | `const_char_ptr` | — |
+| `db_name` | `const_char_ptr` | MongoDB database name used as the namespace of the operation. † |
 | `command` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `read_prefs` | `@const_mongoc_read_prefs_t` | Read-server selection preferences: primary/secondary mode, tag sets, maximum permitted staleness and hedged-read options. |
 | `reply` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
@@ -21508,10 +21434,10 @@ Source: [mongoc-client.h:124](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `db_name` | `const_char_ptr` | — |
+| `db_name` | `const_char_ptr` | MongoDB database name used as the namespace of the operation. † |
 | `command` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `read_prefs` | `@const_mongoc_read_prefs_t` | Read-server selection preferences: primary/secondary mode, tag sets, maximum permitted staleness and hedged-read options. |
-| `server_id` | `uint32_t` | — |
+| `server_id` | `uint32_t` | Driver topology identifier of the MongoDB server selected for the operation. † |
 | `reply` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
@@ -21544,7 +21470,7 @@ Source: [mongoc-client.h:167](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `db_name` | `const_char_ptr` | — |
+| `db_name` | `const_char_ptr` | MongoDB database name used as the namespace of the operation. † |
 | `command` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `read_prefs` | `@const_mongoc_read_prefs_t` | Read-server selection preferences: primary/secondary mode, tag sets, maximum permitted staleness and hedged-read options. |
 | `opts` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
@@ -21671,7 +21597,7 @@ Source: [mongoc-client.h:268](https://github.com/mongodb/mongo-c-driver/blob/78e
 |---|---|---|
 | `client_encryption` | `@mongoc_client_encryption_t` | Client-side field-encryption context. † |
 | `keyid` | `@const_bson_value_t` | One BSON value represented by a type tag and its matching payload, such as a number, UTF-8 text, binary data, document/array, ObjectId or timestamp. |
-| `keyaltname` | `const_char_ptr` | — |
+| `keyaltname` | `const_char_ptr` | Alternate name identifying an encryption key in the key-vault collection. † |
 | `key_doc` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
@@ -21704,7 +21630,7 @@ Source: [mongoc-client-side-encryption.h:277](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client_encryption` | `@mongoc_client_encryption_t` | Client-side field-encryption context. † |
-| `kms_provider` | `const_char_ptr` | — |
+| `kms_provider` | `const_char_ptr` | KMS provider identifier used to create or rewrap data-encryption keys. † |
 | `opts` | `@const_mongoc_client_encryption_datakey_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
 | `keyid` | `@bson_value_t` | One BSON value represented by a type tag and its matching payload, such as a number, UTF-8 text, binary data, document/array, ObjectId or timestamp. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
@@ -21739,10 +21665,10 @@ Source: [mongoc-client-side-encryption.h:179](https://github.com/mongodb/mongo-c
 |---|---|---|
 | `enc` | `@mongoc_client_encryption_t` | Client-side field-encryption context. † |
 | `database` | `@struct__mongoc_database_t` | Database access descriptor containing its name, owning client, read preferences and read/write concern defaults. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Name of the database or collection created/accessed by this operation. † |
 | `in_options` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `opt_out_options` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `kms_provider` | `const_char_ptr_const` | — |
+| `kms_provider` | `const_char_ptr_const` | KMS provider identifier used to create or rewrap data-encryption keys. † |
 | `opt_masterkey` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
@@ -21833,7 +21759,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_datakey_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `keyaltnames` | `@@char` | — |
+| `keyaltnames` | `@@char` | Alternate key names to associate with the new data-encryption key. † |
 | `keyaltnames_count` | `uint32_t` | Number of entries in `keyaltnames`. † |
 
 ```c
@@ -21863,8 +21789,8 @@ Source: [mongoc-client-side-encryption.h:395](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_datakey_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `data` | `const_uint8_t_ptr` | — |
-| `len` | `uint32_t` | — |
+| `data` | `const_uint8_t_ptr` | Raw data-encryption key material to install in the key options. † |
+| `len` | `uint32_t` | Size of the supplied key material in bytes. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_datakey_opts_set_keymaterial ( mongoc_client_encryption_datakey_opts_t * opts , const uint8_t * data , uint32_t len )
@@ -22142,7 +22068,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `algorithm` | `const_char_ptr` | — |
+| `algorithm` | `const_char_ptr` | Client-side encryption algorithm selected for this value. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_algorithm ( mongoc_client_encryption_encrypt_opts_t * opts , const char * algorithm )
@@ -22171,7 +22097,7 @@ Source: [mongoc-client-side-encryption.h:331](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `contention_factor` | `int64_t` | — |
+| `contention_factor` | `int64_t` | Contention factor controlling the number of encrypted index contention slots. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_contention_factor ( mongoc_client_encryption_encrypt_opts_t * opts , int64_t contention_factor )
@@ -22200,7 +22126,7 @@ Source: [mongoc-client-side-encryption.h:335](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `keyaltname` | `const_char_ptr` | — |
+| `keyaltname` | `const_char_ptr` | Alternate name identifying an encryption key in the key-vault collection. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_keyaltname ( mongoc_client_encryption_encrypt_opts_t * opts , const char * keyaltname )
@@ -22258,7 +22184,7 @@ Source: [mongoc-client-side-encryption.h:323](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `query_type` | `const_char_ptr` | — |
+| `query_type` | `const_char_ptr` | Queryable-encryption query kind for which the encrypted value is prepared. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_query_type ( mongoc_client_encryption_encrypt_opts_t * opts , const char * query_type )
@@ -22486,7 +22412,7 @@ Source: [mongoc-client-side-encryption.h:369](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `range_opts` | `@mongoc_client_encryption_encrypt_range_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `precision` | `int32_t` | — |
+| `precision` | `int32_t` | Decimal precision setting used by encrypted numeric range indexing. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_range_opts_set_precision ( mongoc_client_encryption_encrypt_range_opts_t * range_opts , int32_t precision )
@@ -22515,7 +22441,7 @@ Source: [mongoc-client-side-encryption.h:377](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `range_opts` | `@mongoc_client_encryption_encrypt_range_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `sparsity` | `int64_t` | — |
+| `sparsity` | `int64_t` | Sparsity setting controlling the density of the encrypted range index. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_range_opts_set_sparsity ( mongoc_client_encryption_encrypt_range_opts_t * range_opts , int64_t sparsity )
@@ -22544,7 +22470,7 @@ Source: [mongoc-client-side-encryption.h:365](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `range_opts` | `@mongoc_client_encryption_encrypt_range_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `trim_factor` | `int32_t` | — |
+| `trim_factor` | `int32_t` | Range-index trim factor controlling omission of upper index levels. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_range_opts_set_trim_factor ( mongoc_client_encryption_encrypt_range_opts_t * range_opts , int32_t trim_factor )
@@ -22631,7 +22557,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `case_sensitive` | `native_bool` | — |
+| `case_sensitive` | `native_bool` | Whether encrypted text matching distinguishes letter case. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_opts_set_case_sensitive ( mongoc_client_encryption_encrypt_string_opts_t * opts , bool case_sensitive )
@@ -22660,7 +22586,7 @@ Source: [mongoc-client-side-encryption.h:343](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `diacritic_sensitive` | `native_bool` | — |
+| `diacritic_sensitive` | `native_bool` | Whether encrypted text matching distinguishes diacritical marks. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive ( mongoc_client_encryption_encrypt_string_opts_t * opts , bool diacritic_sensitive )
@@ -22836,7 +22762,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_prefix_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_max_query_length` | `int32_t` | — |
+| `str_max_query_length` | `int32_t` | Maximum supported length of the text query used by this encrypted prefix/suffix/substring index. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length ( mongoc_client_encryption_encrypt_string_prefix_opts_t * opts , int32_t str_max_query_length )
@@ -22865,7 +22791,7 @@ Source: [mongoc-client-side-encryption.h:225](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_prefix_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_min_query_length` | `int32_t` | — |
+| `str_min_query_length` | `int32_t` | Minimum supported length of the text query used by this encrypted prefix/suffix/substring index. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length ( mongoc_client_encryption_encrypt_string_prefix_opts_t * opts , int32_t str_min_query_length )
@@ -22952,7 +22878,7 @@ Source: [mongoc-client-side-encryption.c:579](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_substring_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_max_length` | `int32_t` | — |
+| `str_max_length` | `int32_t` | Maximum indexed source-text length for encrypted substring matching. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length ( mongoc_client_encryption_encrypt_string_substring_opts_t * opts , int32_t str_max_length )
@@ -22981,7 +22907,7 @@ Source: [mongoc-client-side-encryption.h:241](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_substring_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_max_query_length` | `int32_t` | — |
+| `str_max_query_length` | `int32_t` | Maximum supported length of the text query used by this encrypted prefix/suffix/substring index. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length ( mongoc_client_encryption_encrypt_string_substring_opts_t * opts , int32_t str_max_query_length )
@@ -23010,7 +22936,7 @@ Source: [mongoc-client-side-encryption.h:245](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_substring_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_min_query_length` | `int32_t` | — |
+| `str_min_query_length` | `int32_t` | Minimum supported length of the text query used by this encrypted prefix/suffix/substring index. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length ( mongoc_client_encryption_encrypt_string_substring_opts_t * opts , int32_t str_min_query_length )
@@ -23097,7 +23023,7 @@ Source: [mongoc-client-side-encryption.c:548](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_suffix_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_max_query_length` | `int32_t` | — |
+| `str_max_query_length` | `int32_t` | Maximum supported length of the text query used by this encrypted prefix/suffix/substring index. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length ( mongoc_client_encryption_encrypt_string_suffix_opts_t * opts , int32_t str_max_query_length )
@@ -23126,7 +23052,7 @@ Source: [mongoc-client-side-encryption.h:233](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_suffix_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_min_query_length` | `int32_t` | — |
+| `str_min_query_length` | `int32_t` | Minimum supported length of the text query used by this encrypted prefix/suffix/substring index. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length ( mongoc_client_encryption_encrypt_string_suffix_opts_t * opts , int32_t str_min_query_length )
@@ -23199,7 +23125,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `case_sensitive` | `native_bool` | — |
+| `case_sensitive` | `native_bool` | Whether encrypted text matching distinguishes letter case. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_opts_set_case_sensitive ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_opts_set_case_sensitive ( mongoc_client_encryption_encrypt_string_opts_t * opts , bool case_sensitive )
@@ -23222,7 +23148,7 @@ Source: [mongoc-client-side-encryption.h:502](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `diacritic_sensitive` | `native_bool` | — |
+| `diacritic_sensitive` | `native_bool` | Whether encrypted text matching distinguishes diacritical marks. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_opts_set_diacritic_sensitive ( mongoc_client_encryption_encrypt_string_opts_t * opts , bool diacritic_sensitive )
@@ -23358,7 +23284,7 @@ Source: [mongoc-client-side-encryption.c:672](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_prefix_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_max_query_length` | `int32_t` | — |
+| `str_max_query_length` | `int32_t` | Maximum supported length of the text query used by this encrypted prefix/suffix/substring index. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_prefix_opts_set_str_max_query_length ( mongoc_client_encryption_encrypt_string_prefix_opts_t * opts , int32_t str_max_query_length )
@@ -23381,7 +23307,7 @@ Source: [mongoc-client-side-encryption.h:446](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_prefix_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_min_query_length` | `int32_t` | — |
+| `str_min_query_length` | `int32_t` | Minimum supported length of the text query used by this encrypted prefix/suffix/substring index. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_prefix_opts_set_str_min_query_length ( mongoc_client_encryption_encrypt_string_prefix_opts_t * opts , int32_t str_min_query_length )
@@ -23448,7 +23374,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_substring_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_max_length` | `int32_t` | — |
+| `str_max_length` | `int32_t` | Maximum indexed source-text length for encrypted substring matching. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_length ( mongoc_client_encryption_encrypt_string_substring_opts_t * opts , int32_t str_max_length )
@@ -23471,7 +23397,7 @@ Source: [mongoc-client-side-encryption.h:462](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_substring_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_max_query_length` | `int32_t` | — |
+| `str_max_query_length` | `int32_t` | Maximum supported length of the text query used by this encrypted prefix/suffix/substring index. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_query_length ( mongoc_client_encryption_encrypt_string_substring_opts_t * opts , int32_t str_max_query_length )
@@ -23494,7 +23420,7 @@ Source: [mongoc-client-side-encryption.h:466](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_substring_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_min_query_length` | `int32_t` | — |
+| `str_min_query_length` | `int32_t` | Minimum supported length of the text query used by this encrypted prefix/suffix/substring index. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_substring_opts_set_str_min_query_length ( mongoc_client_encryption_encrypt_string_substring_opts_t * opts , int32_t str_min_query_length )
@@ -23561,7 +23487,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_suffix_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_max_query_length` | `int32_t` | — |
+| `str_max_query_length` | `int32_t` | Maximum supported length of the text query used by this encrypted prefix/suffix/substring index. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_suffix_opts_set_str_max_query_length ( mongoc_client_encryption_encrypt_string_suffix_opts_t * opts , int32_t str_max_query_length )
@@ -23584,7 +23510,7 @@ Source: [mongoc-client-side-encryption.h:454](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_suffix_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `str_min_query_length` | `int32_t` | — |
+| `str_min_query_length` | `int32_t` | Minimum supported length of the text query used by this encrypted prefix/suffix/substring index. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_suffix_opts_set_str_min_query_length ( mongoc_client_encryption_encrypt_string_suffix_opts_t * opts , int32_t str_min_query_length )
@@ -23670,7 +23596,7 @@ Source: [mongoc-client-side-encryption.h:200](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client_encryption` | `@mongoc_client_encryption_t` | Client-side field-encryption context. † |
-| `keyaltname` | `const_char_ptr` | — |
+| `keyaltname` | `const_char_ptr` | Alternate name identifying an encryption key in the key-vault collection. † |
 | `key_doc` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
@@ -23823,7 +23749,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `cache_expiration_ms` | `uint64_t` | — |
+| `cache_expiration_ms` | `uint64_t` | Time limit or expiration interval for the operation named by this API, in milliseconds. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_opts_set_key_expiration ( mongoc_client_encryption_opts_t * opts , uint64_t cache_expiration_ms )
@@ -23881,8 +23807,8 @@ Source: [mongoc-client-side-encryption.h:139](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `db` | `const_char_ptr` | — |
-| `coll` | `const_char_ptr` | — |
+| `db` | `const_char_ptr` | MongoDB database name used as the namespace of the operation. † |
+| `coll` | `const_char_ptr` | MongoDB collection name within the selected database. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_opts_set_keyvault_namespace ( mongoc_client_encryption_opts_t * opts , const char * db , const char * coll )
@@ -23911,7 +23837,7 @@ Source: [mongoc-client-side-encryption.h:143](https://github.com/mongodb/mongo-c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `fn` | `mongoc_kms_credentials_provider_callback_fn` | — |
+| `fn` | `mongoc_kms_credentials_provider_callback_fn` | Callback supplying credentials for the configured KMS provider. † |
 | `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
@@ -24000,7 +23926,7 @@ Source: [mongoc-client-side-encryption.h:151](https://github.com/mongodb/mongo-c
 |---|---|---|
 | `client_encryption` | `@mongoc_client_encryption_t` | Client-side field-encryption context. † |
 | `keyid` | `@const_bson_value_t` | One BSON value represented by a type tag and its matching payload, such as a number, UTF-8 text, binary data, document/array, ObjectId or timestamp. |
-| `keyaltname` | `const_char_ptr` | — |
+| `keyaltname` | `const_char_ptr` | Alternate name identifying an encryption key in the key-vault collection. † |
 | `key_doc` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
@@ -24034,7 +23960,7 @@ Source: [mongoc-client-side-encryption.h:284](https://github.com/mongodb/mongo-c
 |---|---|---|
 | `client_encryption` | `@mongoc_client_encryption_t` | Client-side field-encryption context. † |
 | `filter` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `provider` | `const_char_ptr` | — |
+| `provider` | `const_char_ptr` | KMS provider identifier used to create or rewrap data-encryption keys. † |
 | `master_key` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `result` | `@mongoc_client_encryption_rewrap_many_datakey_result_t` | Result object of the MongoDB data-key rewrapping operation. † |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
@@ -24210,8 +24136,8 @@ Source: [mongoc-client.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `db` | `const_char_ptr` | — |
-| `collection` | `const_char_ptr` | — |
+| `db` | `const_char_ptr` | MongoDB database name used as the namespace of the operation. † |
+| `collection` | `const_char_ptr` | MongoDB collection name within the selected database. † |
 
 **LMX result type:** `@mongoc_collection_t`.
 
@@ -24269,7 +24195,7 @@ db\document\mongo_c_driver\mongoc_client_get_collection(input_client input_db in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-client.c:1404](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1404) · [mongoc-client.h:193](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L193) · [example-client.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L51) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
+Source: [mongoc-client.c:1404](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1404) · [mongoc-client.h:193](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L193) · [example-client.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L51) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101) · [mongoc-client.c:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client.c#L1404)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -24312,7 +24238,7 @@ Source: [mongoc-client.h:271](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Name of the database or collection created/accessed by this operation. † |
 
 **LMX result type:** `@mongoc_database_t`.
 
@@ -24367,7 +24293,7 @@ db\document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-client.c:1336](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1336) · [mongoc-client.h:183](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L183) · [mongoc-ping.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/mongoc-ping.c#L71) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
+Source: [mongoc-client.c:1336](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1336) · [mongoc-client.h:183](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L183) · [mongoc-ping.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/mongoc-ping.c#L71) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101) · [mongoc-client.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client.c#L1336)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -24480,8 +24406,8 @@ Source: [mongoc-client.c:1368](https://github.com/mongodb/mongo-c-driver/blob/78
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `db` | `const_char_ptr` | — |
-| `prefix` | `const_char_ptr` | — |
+| `db` | `const_char_ptr` | MongoDB database name used as the namespace of the operation. † |
+| `prefix` | `const_char_ptr` | GridFS collection-name prefix identifying the files and chunks collections. † |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
 **LMX result type:** `@mongoc_gridfs_t`.
@@ -24518,7 +24444,7 @@ db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-client.c:1441](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1441) · [mongoc-client.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L189) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
+Source: [mongoc-client.c:1441](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1441) · [mongoc-client.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L189) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101) · [mongoc-client.c:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client.c#L1441) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -24531,7 +24457,7 @@ Source: [mongoc-client.c:1441](https://github.com/mongodb/mongo-c-driver/blob/78
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `server_id` | `uint32_t` | — |
+| `server_id` | `uint32_t` | Driver topology identifier of the MongoDB server selected for the operation. † |
 | `opts` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
@@ -24646,7 +24572,7 @@ Source: [mongoc-client.c:1592](https://github.com/mongodb/mongo-c-driver/blob/78
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `server_id` | `uint32_t` | — |
+| `server_id` | `uint32_t` | Driver topology identifier of the MongoDB server selected for the operation. † |
 
 **LMX result type:** `@mongoc_server_description_t`.
 
@@ -24677,7 +24603,7 @@ Source: [mongoc-client.h:241](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@const_mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `n` | `@size_t` | — |
+| `n` | `@size_t` | Number of server-description records returned or supplied for destruction. † |
 
 **LMX result type:** `@@mongoc_server_description_t`.
 
@@ -24789,7 +24715,7 @@ Source: [mongoc-client.c:1482](https://github.com/mongodb/mongo-c-driver/blob/78
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri_string` | `const_char_ptr` | — |
+| `uri_string` | `const_char_ptr` | MongoDB connection URI containing hosts, credentials and connection options. † |
 
 **LMX result type:** `@mongoc_client_t`.
 
@@ -24808,8 +24734,6 @@ db\document\mongo_c_driver\mongoc_client_new(input_uri_string)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mongoc-client.h:106](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L106)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -24903,9 +24827,9 @@ Source: [mongoc-client.h:112](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Pool of MongoDB client connections. † |
-| `name` | `const_char_ptr` | — |
-| `version` | `const_char_ptr` | — |
-| `platform` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Driver/application metadata name included in the MongoDB handshake. † |
+| `version` | `const_char_ptr` | Driver/application version string included in handshake metadata. † |
+| `platform` | `const_char_ptr` | Platform/runtime metadata appended to the MongoDB handshake. † |
 
 **LMX result type:** `native_bool`.
 
@@ -24996,7 +24920,7 @@ Source: [mongoc-client-pool.h:77](https://github.com/mongodb/mongo-c-driver/blob
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Pool of MongoDB client connections. † |
-| `max_pool_size` | `uint32_t` | — |
+| `max_pool_size` | `uint32_t` | Maximum number of clients managed by the connection pool. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_pool_max_size ( mongoc_client_pool_t * pool , uint32_t max_pool_size )
@@ -25146,7 +25070,7 @@ Source: [mongoc-client-pool.h:54](https://github.com/mongodb/mongo-c-driver/blob
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Pool of MongoDB client connections. † |
 | `callbacks` | `@mongoc_apm_callbacks_t` | Set of MongoDB command and topology monitoring callbacks. † |
-| `context` | `@` | — |
+| `context` | `@` | Application context passed to command/server/topology monitoring callbacks. † |
 
 **LMX result type:** `native_bool`.
 
@@ -25177,7 +25101,7 @@ Source: [mongoc-client-pool.h:68](https://github.com/mongodb/mongo-c-driver/blob
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Pool of MongoDB client connections. † |
-| `appname` | `const_char_ptr` | — |
+| `appname` | `const_char_ptr` | Application name reported to MongoDB in connection metadata. † |
 
 **LMX result type:** `native_bool`.
 
@@ -25208,7 +25132,7 @@ Source: [mongoc-client-pool.h:74](https://github.com/mongodb/mongo-c-driver/blob
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Pool of MongoDB client connections. † |
-| `version` | `int32_t` | — |
+| `version` | `int32_t` | MongoDB driver error-reporting API version to use. † |
 
 **LMX result type:** `native_bool`.
 
@@ -25239,7 +25163,7 @@ Source: [mongoc-client-pool.h:71](https://github.com/mongodb/mongo-c-driver/blob
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Pool of MongoDB client connections. † |
-| `callback` | `@const_mongoc_oidc_callback_t` | — |
+| `callback` | `@const_mongoc_oidc_callback_t` | OIDC callback registration with its token-acquisition function and application data. † |
 
 **LMX result type:** `native_bool`.
 
@@ -25302,7 +25226,7 @@ Source: [mongoc-client-pool.h:82](https://github.com/mongodb/mongo-c-driver/blob
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Pool of MongoDB client connections. † |
-| `opts` | `@const_mongoc_ssl_opt_t` | — |
+| `opts` | `@const_mongoc_ssl_opt_t` | TLS client settings for certificates, private keys, trust roots and validation policy. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_pool_set_ssl_opts ( mongoc_client_pool_t * pool , const mongoc_ssl_opt_t * opts )
@@ -25392,7 +25316,7 @@ Source: [mongoc-client-pool.h:57](https://github.com/mongodb/mongo-c-driver/blob
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `db_name` | `const_char_ptr` | — |
+| `db_name` | `const_char_ptr` | MongoDB database name used as the namespace of the operation. † |
 | `command` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `read_prefs` | `@const_mongoc_read_prefs_t` | Read-server selection preferences: primary/secondary mode, tag sets, maximum permitted staleness and hedged-read options. |
 | `opts` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
@@ -25428,7 +25352,7 @@ Source: [mongoc-client.h:132](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `db_name` | `const_char_ptr` | — |
+| `db_name` | `const_char_ptr` | MongoDB database name used as the namespace of the operation. † |
 | `command` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `read_prefs` | `@const_mongoc_read_prefs_t` | IGNORED |
 | `opts` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
@@ -25492,7 +25416,7 @@ Source: [mongoc-client.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `for_writes` | `native_bool` | — |
+| `for_writes` | `native_bool` | Whether server selection must choose a server suitable for writes. † |
 | `prefs` | `@const_mongoc_read_prefs_t` | Read-server selection preferences: primary/secondary mode, tag sets, maximum permitted staleness and hedged-read options. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
@@ -25585,8 +25509,8 @@ Source: [mongoc-client-session.h:128](https://github.com/mongodb/mongo-c-driver/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@mongoc_client_session_t` | Logical database session state: owning client and server session, transaction/options, cluster and operation times, selected server, recovery token and snapshot timestamp. |
-| `timestamp` | `uint32_t` | — |
-| `increment` | `uint32_t` | — |
+| `timestamp` | `uint32_t` | Seconds component of the BSON logical timestamp used for operation/snapshot time. † |
+| `increment` | `uint32_t` | Increment component ordering events within the BSON logical timestamp second. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_session_advance_operation_time ( mongoc_client_session_t * session , uint32_t timestamp , uint32_t increment )
@@ -25827,8 +25751,8 @@ Source: [mongoc-client-session.h:122](https://github.com/mongodb/mongo-c-driver/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@const_mongoc_client_session_t` | Logical database session state: owning client and server session, transaction/options, cluster and operation times, selected server, recovery token and snapshot timestamp. |
-| `timestamp` | `@uint32_t` | — |
-| `increment` | `@uint32_t` | — |
+| `timestamp` | `@uint32_t` | Receives the seconds component of the session logical timestamp. † |
+| `increment` | `@uint32_t` | Receives the increment component of the session logical timestamp. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_session_get_operation_time ( const mongoc_client_session_t * session , uint32_t * timestamp , uint32_t * increment )
@@ -25917,8 +25841,8 @@ Source: [mongoc-client-session.h:142](https://github.com/mongodb/mongo-c-driver/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@const_mongoc_client_session_t` | Logical database session state: owning client and server session, transaction/options, cluster and operation times, selected server, recovery token and snapshot timestamp. |
-| `timestamp` | `@uint32_t` | — |
-| `increment` | `@uint32_t` | — |
+| `timestamp` | `@uint32_t` | Receives the seconds component of the session logical timestamp. † |
+| `increment` | `@uint32_t` | Receives the increment component of the session logical timestamp. † |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
 **LMX result type:** `native_bool`.
@@ -26042,9 +25966,9 @@ Source: [mongoc-client-session.h:156](https://github.com/mongodb/mongo-c-driver/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@mongoc_client_session_t` | Logical database session state: owning client and server session, transaction/options, cluster and operation times, selected server, recovery token and snapshot timestamp. |
-| `cb` | `mongoc_client_session_with_transaction_cb_t` | — |
+| `cb` | `mongoc_client_session_with_transaction_cb_t` | Application transaction body invoked with the active client session and retried according to the transaction helper contract. † |
 | `opts` | `@const_mongoc_transaction_opt_t` | Options for a MongoDB transaction. † |
-| `ctx` | `@` | — |
+| `ctx` | `@` | Application context passed to the transaction body callback. † |
 | `reply` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
@@ -26078,7 +26002,7 @@ Source: [mongoc-client-session.h:148](https://github.com/mongodb/mongo-c-driver/
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
 | `callbacks` | `@mongoc_apm_callbacks_t` | Set of MongoDB command and topology monitoring callbacks. † |
-| `context` | `@` | — |
+| `context` | `@` | Application context passed to command/server/topology monitoring callbacks. † |
 
 **LMX result type:** `native_bool`.
 
@@ -26109,7 +26033,7 @@ Source: [mongoc-client.h:235](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `appname` | `const_char_ptr` | — |
+| `appname` | `const_char_ptr` | Application name reported to MongoDB in connection metadata. † |
 
 **LMX result type:** `native_bool`.
 
@@ -26160,7 +26084,7 @@ Source: [mongoc-client.h:259](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `version` | `int32_t` | — |
+| `version` | `int32_t` | MongoDB driver error-reporting API version to use. † |
 
 **LMX result type:** `native_bool`.
 
@@ -26211,7 +26135,7 @@ Source: [mongoc-client.h:256](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `callback` | `@const_mongoc_oidc_callback_t` | — |
+| `callback` | `@const_mongoc_oidc_callback_t` | OIDC callback registration with its token-acquisition function and application data. † |
 
 **LMX result type:** `native_bool`.
 
@@ -26354,7 +26278,7 @@ Source: [mongoc-client.h:274](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `timeoutms` | `int32_t` | — |
+| `timeoutms` | `int32_t` | Time limit or expiration interval for the operation named by this API, in milliseconds. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_set_sockettimeoutms ( mongoc_client_t * client , int32_t timeoutms )
@@ -26383,7 +26307,7 @@ Source: [mongoc-client.h:115](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `opts` | `@const_mongoc_ssl_opt_t` | — |
+| `opts` | `@const_mongoc_ssl_opt_t` | TLS client settings for certificates, private keys, trust roots and validation policy. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_set_ssl_opts ( mongoc_client_t * client , const mongoc_ssl_opt_t * opts )
@@ -26412,7 +26336,7 @@ Source: [mongoc-client.h:231](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `initiator` | `mongoc_stream_initiator_t` | — |
+| `initiator` | `mongoc_stream_initiator_t` | Callback that creates the transport stream for a MongoDB server connection. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
@@ -26621,7 +26545,7 @@ Source: [mongoc-client.h:262](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `client` | `@mongoc_client_t` | MongoDB client connection state: URI, cluster/topology and stream setup, read/write defaults, server API settings and active logical sessions. |
-| `db_name` | `const_char_ptr` | — |
+| `db_name` | `const_char_ptr` | MongoDB database name used as the namespace of the operation. † |
 | `command` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `opts` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `reply` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
@@ -26656,7 +26580,7 @@ Source: [mongoc-client.h:141](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Collection access descriptor binding a client to database/collection names and namespace, with the collection read preferences and read/write concerns. |
-| `flags` | `mongoc_query_flags_t` | — |
+| `flags` | `mongoc_query_flags_t` | Legacy query flags applied to the aggregation cursor. † |
 | `pipeline` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `opts` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `read_prefs` | `@const_mongoc_read_prefs_t` | Read-server selection preferences: primary/secondary mode, tag sets, maximum permitted staleness and hedged-read options. |
@@ -26855,7 +26779,7 @@ Source: [mongoc-collection.h:229](https://github.com/mongodb/mongo-c-driver/blob
 | Name | LMX type | Meaning |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Collection access descriptor binding a client to database/collection names and namespace, with the collection read preferences and read/write concerns. |
-| `models` | `@mongoc_index_model_t_ptr_const` | — |
+| `models` | `@mongoc_index_model_t_ptr_const` | Array of index models containing key patterns and index options. † |
 | `n_models` | `size_t` | Number of entries in `models`. † |
 | `opts` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `reply` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
@@ -27036,7 +26960,7 @@ Source: [mongoc-collection.h:89](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Collection access descriptor binding a client to database/collection names and namespace, with the collection read preferences and read/write concerns. |
-| `index_name` | `const_char_ptr` | — |
+| `index_name` | `const_char_ptr` | Name of the collection index to remove. † |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
 **LMX result type:** `native_bool`.
@@ -27068,7 +26992,7 @@ Source: [mongoc-collection.h:95](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Collection access descriptor binding a client to database/collection names and namespace, with the collection read preferences and read/write concerns. |
-| `index_name` | `const_char_ptr` | — |
+| `index_name` | `const_char_ptr` | Name of the collection index to remove. † |
 | `opts` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
@@ -27171,9 +27095,9 @@ Source: [mongoc-collection.h:269](https://github.com/mongodb/mongo-c-driver/blob
 | `sort` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `update` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `fields` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `_remove` | `native_bool` | — |
-| `upsert` | `native_bool` | — |
-| `_new` | `native_bool` | — |
+| `_remove` | `native_bool` | Whether the matched document is removed instead of updated. † |
+| `upsert` | `native_bool` | Whether an unmatched update/replacement creates a new document. † |
+| `_new` | `native_bool` | Whether to return the document after modification instead of its previous contents. † |
 | `reply` | `@bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
@@ -27220,7 +27144,7 @@ db\document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-collection.c:2450](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2450) · [mongoc-collection.h:217](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L217) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
+Source: [mongoc-collection.c:2450](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2450) · [mongoc-collection.h:217](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L217) · [mongoc-collection.c:2450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection.c#L2450) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -27551,7 +27475,7 @@ Source: [mongoc-collection.c:1996](https://github.com/mongodb/mongo-c-driver/blo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Collection access descriptor binding a client to database/collection names and namespace, with the collection read preferences and read/write concerns. |
-| `flags` | `mongoc_insert_flags_t` | — |
+| `flags` | `mongoc_insert_flags_t` | Insert-operation flags controlling insertion behaviour. † |
 | `document` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `write_concern` | `@const_mongoc_write_concern_t` | Write-acknowledgment policy: required acknowledgment count or tag, journal requirement and wait timeout, with its cached BSON representation. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
@@ -27802,7 +27726,7 @@ Source: [mongoc-collection.h:66](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Collection access descriptor binding a client to database/collection names and namespace, with the collection read preferences and read/write concerns. |
-| `flags` | `mongoc_remove_flags_t` | — |
+| `flags` | `mongoc_remove_flags_t` | Delete-operation flags, including whether only one matching document is removed. † |
 | `selector` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `write_concern` | `@const_mongoc_write_concern_t` | Write-acknowledgment policy: required acknowledgment count or tag, journal requirement and wait timeout, with its cached BSON representation. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
@@ -27836,9 +27760,9 @@ Source: [mongoc-collection.h:180](https://github.com/mongodb/mongo-c-driver/blob
 | Name | LMX type | Meaning |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Collection access descriptor binding a client to database/collection names and namespace, with the collection read preferences and read/write concerns. |
-| `new_db` | `const_char_ptr` | — |
-| `new_name` | `const_char_ptr` | — |
-| `drop_target_before_rename` | `native_bool` | — |
+| `new_db` | `const_char_ptr` | Destination MongoDB database name for the renamed collection. † |
+| `new_name` | `const_char_ptr` | New collection name within the destination database. † |
+| `drop_target_before_rename` | `native_bool` | Whether to remove an existing destination collection before renaming. † |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
 **LMX result type:** `native_bool`.
@@ -27875,7 +27799,7 @@ db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_d
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-collection.c:2078](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2078) · [mongoc-collection.h:195](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L195) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
+Source: [mongoc-collection.c:2078](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2078) · [mongoc-collection.h:195](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L195) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33) · [mongoc-collection.c:2078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection.c#L2078) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -27888,9 +27812,9 @@ Source: [mongoc-collection.c:2078](https://github.com/mongodb/mongo-c-driver/blo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Collection access descriptor binding a client to database/collection names and namespace, with the collection read preferences and read/write concerns. |
-| `new_db` | `const_char_ptr` | — |
-| `new_name` | `const_char_ptr` | — |
-| `drop_target_before_rename` | `native_bool` | — |
+| `new_db` | `const_char_ptr` | Destination MongoDB database name for the renamed collection. † |
+| `new_name` | `const_char_ptr` | New collection name within the destination database. † |
+| `drop_target_before_rename` | `native_bool` | Whether to remove an existing destination collection before renaming. † |
 | `opts` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
@@ -28078,7 +28002,7 @@ Source: [mongoc-collection.c:2021](https://github.com/mongodb/mongo-c-driver/blo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Collection access descriptor binding a client to database/collection names and namespace, with the collection read preferences and read/write concerns. |
-| `flags` | `mongoc_update_flags_t` | — |
+| `flags` | `mongoc_update_flags_t` | Update-operation flags, including upsert and multi-document update. † |
 | `selector` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `update` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `write_concern` | `@const_mongoc_write_concern_t` | Write-acknowledgment policy: required acknowledgment count or tag, journal requirement and wait timeout, with its cached BSON representation. |
@@ -28492,7 +28416,7 @@ Source: [mongoc-cursor.h:82](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cursor` | `@mongoc_cursor_t` | Query-result traversal state: client/server and namespace, cursor ID, current document and batch position, query options, session/consistency settings and recorded errors. |
-| `host` | `@mongoc_host_list_t` | — |
+| `host` | `@mongoc_host_list_t` | Receives the server host/address associated with the cursor. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_cursor_get_host ( mongoc_cursor_t * cursor , mongoc_host_list_t * host )
@@ -28754,7 +28678,7 @@ Source: [mongoc-cursor.h:47](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cursor` | `@mongoc_cursor_t` | Query-result traversal state: client/server and namespace, cursor ID, current document and batch position, query options, session/consistency settings and recorded errors. |
-| `batch_size` | `uint32_t` | — |
+| `batch_size` | `uint32_t` | Requested number of documents per cursor batch. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_cursor_set_batch_size ( mongoc_cursor_t * cursor , uint32_t batch_size )
@@ -28783,7 +28707,7 @@ Source: [mongoc-cursor.h:62](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cursor` | `@mongoc_cursor_t` | Query-result traversal state: client/server and namespace, cursor ID, current document and batch position, query options, session/consistency settings and recorded errors. |
-| `server_id` | `uint32_t` | — |
+| `server_id` | `uint32_t` | Driver topology identifier of the MongoDB server selected for the operation. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_cursor_set_server_id ) MONGOC_EXPORT ( bool ) mongoc_cursor_set_hint ( mongoc_cursor_t * cursor , uint32_t server_id )
@@ -28806,7 +28730,7 @@ Source: [mongoc-cursor.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cursor` | `@mongoc_cursor_t` | Query-result traversal state: client/server and namespace, cursor ID, current document and batch position, query options, session/consistency settings and recorded errors. |
-| `limit` | `int64_t` | — |
+| `limit` | `int64_t` | Maximum number of documents the cursor should return. † |
 
 **LMX result type:** `native_bool`.
 
@@ -28837,7 +28761,7 @@ Source: [mongoc-cursor.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cursor` | `@mongoc_cursor_t` | Query-result traversal state: client/server and namespace, cursor ID, current document and batch position, query options, session/consistency settings and recorded errors. |
-| `max_await_time_ms` | `uint32_t` | — |
+| `max_await_time_ms` | `uint32_t` | Time limit or expiration interval for the operation named by this API, in milliseconds. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_cursor_set_max_await_time_ms ( mongoc_cursor_t * cursor , uint32_t max_await_time_ms )
@@ -28866,7 +28790,7 @@ Source: [mongoc-cursor.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cursor` | `@mongoc_cursor_t` | Query-result traversal state: client/server and namespace, cursor ID, current document and batch position, query options, session/consistency settings and recorded errors. |
-| `server_id` | `uint32_t` | — |
+| `server_id` | `uint32_t` | Driver topology identifier of the MongoDB server selected for the operation. † |
 
 **LMX result type:** `native_bool`.
 
@@ -29099,7 +29023,7 @@ Source: [mongoc-database.c:152](https://github.com/mongodb/mongo-c-driver/blob/7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `database` | `@mongoc_database_t` | Database access descriptor containing its name, owning client, read preferences and read/write concern defaults. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Name of the database or collection created/accessed by this operation. † |
 | `options` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
@@ -29298,7 +29222,7 @@ Source: [mongoc-database.h:137](https://github.com/mongodb/mongo-c-driver/blob/7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `database` | `@mongoc_database_t` | Database access descriptor containing its name, owning client, read preferences and read/write concern defaults. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Name of the database or collection created/accessed by this operation. † |
 
 **LMX result type:** `@mongoc_collection_t`.
 
@@ -29856,7 +29780,7 @@ Source: [mongoc-database.h:77](https://github.com/mongodb/mongo-c-driver/blob/78
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reply` | `@const_bson_t` | BSON document object managing the encoded document buffer; its fields can be transformed or traversed with a BSON iterator. |
-| `label` | `const_char_ptr` | — |
+| `label` | `const_char_ptr` | Server/driver error-label name whose presence is tested. † |
 
 **LMX result type:** `native_bool`.
 
@@ -30187,7 +30111,7 @@ Source: [mongoc-find-and-modify.c:27](https://github.com/mongodb/mongo-c-driver/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_find_and_modify_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `bypass` | `native_bool` | — |
+| `bypass` | `native_bool` | Whether to bypass server-side document validation for these writes. † |
 
 **LMX result type:** `native_bool`.
 
@@ -30249,7 +30173,7 @@ Source: [mongoc-find-and-modify.h:53](https://github.com/mongodb/mongo-c-driver/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_find_and_modify_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `flags` | `const_mongoc_find_and_modify_flags_t` | — |
+| `flags` | `const_mongoc_find_and_modify_flags_t` | Find-and-modify options selecting removal, upsert or return of the modified document. † |
 
 **LMX result type:** `native_bool`.
 
@@ -30280,7 +30204,7 @@ Source: [mongoc-find-and-modify.h:59](https://github.com/mongodb/mongo-c-driver/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_find_and_modify_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `max_time_ms` | `uint32_t` | — |
+| `max_time_ms` | `uint32_t` | Time limit or expiration interval for the operation named by this API, in milliseconds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -30884,7 +30808,7 @@ Source: [mongoc-gridfs-bucket.h:61](https://github.com/mongodb/mongo-c-driver/bl
 | Name | LMX type | Meaning |
 |---|---|---|
 | `gridfs` | `@mongoc_gridfs_t` | GridFS storage context. † |
-| `opt` | `@mongoc_gridfs_file_opt_t` | — |
+| `opt` | `@mongoc_gridfs_file_opt_t` | GridFS file-creation metadata: file name, content type, aliases, metadata and chunk-size choice. † |
 
 **LMX result type:** `@mongoc_gridfs_file_t`.
 
@@ -30904,7 +30828,7 @@ db\document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-gridfs.c:295](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.c#L295) · [mongoc-gridfs.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L41)
+Source: [mongoc-gridfs.c:295](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.c#L295) · [mongoc-gridfs.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L41) · [mongoc-gridfs.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-gridfs.c#L295)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -30918,7 +30842,7 @@ Source: [mongoc-gridfs.c:295](https://github.com/mongodb/mongo-c-driver/blob/78e
 |---|---|---|
 | `gridfs` | `@mongoc_gridfs_t` | GridFS storage context. † |
 | `stream` | `@mongoc_stream_t` | MongoDB driver I/O stream. † |
-| `opt` | `@mongoc_gridfs_file_opt_t` | — |
+| `opt` | `@mongoc_gridfs_file_opt_t` | GridFS file-creation metadata: file name, content type, aliases, metadata and chunk-size choice. † |
 
 **LMX result type:** `@mongoc_gridfs_file_t`.
 
@@ -30940,7 +30864,7 @@ db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-gridfs.c:240](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.c#L240) · [mongoc-gridfs.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L37)
+Source: [mongoc-gridfs.c:240](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.c#L240) · [mongoc-gridfs.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L37) · [mongoc-gridfs.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-gridfs.c#L240)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -31332,7 +31256,7 @@ Source: [mongoc-gridfs-file.h:69](https://github.com/mongodb/mongo-c-driver/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@mongoc_gridfs_file_list_t` | — |
+| `list` | `@mongoc_gridfs_file_list_t` | GridFS file-query cursor used to iterate matching stored-file metadata. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_gridfs_file_list_destroy ( mongoc_gridfs_file_list_t * list )
@@ -31350,8 +31274,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-gridfs-file-list.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file-list.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -31362,7 +31284,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@mongoc_gridfs_file_list_t` | — |
+| `list` | `@mongoc_gridfs_file_list_t` | GridFS file-query cursor used to iterate matching stored-file metadata. † |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
 **LMX result type:** `native_bool`.
@@ -31393,7 +31315,7 @@ Source: [mongoc-gridfs-file-list.h:39](https://github.com/mongodb/mongo-c-driver
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@mongoc_gridfs_file_list_t` | — |
+| `list` | `@mongoc_gridfs_file_list_t` | GridFS file-query cursor used to iterate matching stored-file metadata. † |
 
 **LMX result type:** `@mongoc_gridfs_file_t`.
 
@@ -31413,8 +31335,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-gridfs-file-list.h:35](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file-list.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -31426,10 +31346,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@mongoc_gridfs_file_t` | GridFS file object and its file-operation state. † |
-| `iov` | `@mongoc_iovec_t` | — |
-| `iovcnt` | `size_t` | — |
-| `min_bytes` | `size_t` | — |
-| `timeout_msec` | `uint32_t` | — |
+| `iov` | `@mongoc_iovec_t` | Scatter buffers receiving bytes read from the GridFS file. † |
+| `iovcnt` | `size_t` | Number of buffer entries in the GridFS I/O vector. † |
+| `min_bytes` | `size_t` | Minimum number of bytes the read attempts to obtain before returning normally. † |
+| `timeout_msec` | `uint32_t` | Maximum wait for this stream or GridFS I/O operation, in milliseconds. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -31449,7 +31369,7 @@ db\document\mongo_c_driver\mongoc_gridfs_file_readv(input_file input_iov input_i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-gridfs-file.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L429) · [mongoc-gridfs-file.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L74)
+Source: [mongoc-gridfs-file.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L429) · [mongoc-gridfs-file.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L74) · [mongoc-gridfs-file.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L429)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -31781,9 +31701,9 @@ Source: [mongoc-gridfs-file.h:80](https://github.com/mongodb/mongo-c-driver/blob
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@mongoc_gridfs_file_t` | GridFS file object and its file-operation state. † |
-| `iov` | `@const_mongoc_iovec_t` | — |
-| `iovcnt` | `size_t` | — |
-| `timeout_msec` | `uint32_t` | — |
+| `iov` | `@const_mongoc_iovec_t` | Gather buffers containing bytes to write to the GridFS file. † |
+| `iovcnt` | `size_t` | Number of buffer entries in the GridFS I/O vector. † |
+| `timeout_msec` | `uint32_t` | Maximum wait for this stream or GridFS I/O operation, in milliseconds. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -31803,7 +31723,7 @@ db\document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-gridfs-file.c:497](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L497) · [mongoc-gridfs-file.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L72)
+Source: [mongoc-gridfs-file.c:497](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L497) · [mongoc-gridfs-file.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L72) · [mongoc-gridfs-file.c:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L497)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -32012,9 +31932,9 @@ Source: [mongoc-gridfs.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `driver_name` | `const_char_ptr` | — |
-| `driver_version` | `const_char_ptr` | — |
-| `platform` | `const_char_ptr` | — |
+| `driver_name` | `const_char_ptr` | Driver/application metadata name included in the MongoDB handshake. † |
+| `driver_version` | `const_char_ptr` | Driver/application version string included in handshake metadata. † |
+| `platform` | `const_char_ptr` | Platform/runtime metadata appended to the MongoDB handshake. † |
 
 **LMX result type:** `native_bool`.
 
@@ -32030,7 +31950,7 @@ All arguments are optional.
 
 **Call form `mongoc_handshake_data_append`:** the extracted source declaration is unresolved
 
-Source: [mongoc-handshake.c:882](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.c#L882) · [mongoc-handshake.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.h#L32)
+Source: [mongoc-handshake.c:882](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.c#L882) · [mongoc-handshake.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.h#L32) · [mongoc-handshake.c:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-handshake.c#L882)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -32042,7 +31962,7 @@ Source: [mongoc-handshake.c:882](https://github.com/mongodb/mongo-c-driver/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `model` | `@mongoc_index_model_t` | — |
+| `model` | `@mongoc_index_model_t` | Index model containing key fields and index options. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_index_model_destroy ( mongoc_index_model_t * model )
@@ -32059,8 +31979,6 @@ db\document\mongo_c_driver\mongoc_index_model_destroy(input_model)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mongoc-collection.h:112](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L112)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -32145,8 +32063,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `log_level` | `mongoc_log_level_t` | — |
-| `log_domain` | `const_char_ptr` | — |
+| `log_level` | `mongoc_log_level_t` | Severity level assigned to the log message. † |
+| `log_domain` | `const_char_ptr` | Subsystem/domain name attached to the log message. † |
 | `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
@@ -32172,9 +32090,9 @@ Source: [mongoc-log.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `log_level` | `mongoc_log_level_t` | — |
-| `log_domain` | `const_char_ptr` | — |
-| `message` | `const_char_ptr` | — |
+| `log_level` | `mongoc_log_level_t` | Severity level assigned to the log message. † |
+| `log_domain` | `const_char_ptr` | Subsystem/domain name attached to the log message. † |
+| `message` | `const_char_ptr` | Human-readable text of the log entry. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
@@ -32318,7 +32236,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `callback` | `@mongoc_oidc_callback_t` | — |
+| `callback` | `@mongoc_oidc_callback_t` | OIDC callback registration with its token-acquisition function and application data. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_oidc_callback_destroy ( mongoc_oidc_callback_t * callback )
@@ -32336,8 +32254,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32348,7 +32264,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `callback` | `@const_mongoc_oidc_callback_t` | — |
+| `callback` | `@const_mongoc_oidc_callback_t` | OIDC callback registration with its token-acquisition function and application data. † |
 
 **LMX result type:** `mongoc_oidc_callback_fn_t`.
 
@@ -32368,8 +32284,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L46)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32380,7 +32294,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `callback` | `@const_mongoc_oidc_callback_t` | — |
+| `callback` | `@const_mongoc_oidc_callback_t` | OIDC callback registration with its token-acquisition function and application data. † |
 
 **LMX result type:** `@`.
 
@@ -32400,8 +32314,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32412,7 +32324,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `mongoc_oidc_callback_fn_t` | — |
+| `fn` | `mongoc_oidc_callback_fn_t` | Callback obtaining an OIDC access credential for MongoDB authentication. † |
 
 **LMX result type:** `@mongoc_oidc_callback_t`.
 
@@ -32432,8 +32344,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32444,7 +32354,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `mongoc_oidc_callback_fn_t` | — |
+| `fn` | `mongoc_oidc_callback_fn_t` | Callback obtaining an OIDC access credential for MongoDB authentication. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `@mongoc_oidc_callback_t`.
@@ -32475,7 +32385,7 @@ Source: [mongoc-oidc-callback.h:40](https://github.com/mongodb/mongo-c-driver/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `@mongoc_oidc_callback_params_t` | — |
+| `params` | `@mongoc_oidc_callback_params_t` | OIDC callback request containing the requested username, timeout, API version and application data. † |
 
 **LMX result type:** `@mongoc_oidc_credential_t`.
 
@@ -32495,8 +32405,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L67)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32507,7 +32415,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `@const_mongoc_oidc_callback_params_t` | — |
+| `params` | `@const_mongoc_oidc_callback_params_t` | OIDC callback request containing the requested username, timeout, API version and application data. † |
 
 **LMX result type:** `const_int64_t_ptr`.
 
@@ -32527,8 +32435,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L61)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32539,7 +32445,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `@const_mongoc_oidc_callback_params_t` | — |
+| `params` | `@const_mongoc_oidc_callback_params_t` | OIDC callback request containing the requested username, timeout, API version and application data. † |
 
 **LMX result type:** `@`.
 
@@ -32559,8 +32465,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:58](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L58)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32571,7 +32475,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `@const_mongoc_oidc_callback_params_t` | — |
+| `params` | `@const_mongoc_oidc_callback_params_t` | OIDC callback request containing the requested username, timeout, API version and application data. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -32591,8 +32495,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:64](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L64)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32603,7 +32505,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `@const_mongoc_oidc_callback_params_t` | — |
+| `params` | `@const_mongoc_oidc_callback_params_t` | OIDC callback request containing the requested username, timeout, API version and application data. † |
 
 **LMX result type:** `int32_t`.
 
@@ -32623,8 +32525,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32635,7 +32535,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `callback` | `@mongoc_oidc_callback_t` | — |
+| `callback` | `@mongoc_oidc_callback_t` | OIDC callback registration with its token-acquisition function and application data. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
@@ -32664,7 +32564,7 @@ Source: [mongoc-oidc-callback.h:52](https://github.com/mongodb/mongo-c-driver/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cred` | `@mongoc_oidc_credential_t` | — |
+| `cred` | `@mongoc_oidc_credential_t` | OIDC authentication credential containing the access token and optional expiration interval. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_oidc_credential_destroy ( mongoc_oidc_credential_t * cred )
@@ -32682,8 +32582,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:76](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L76)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32694,7 +32592,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cred` | `@const_mongoc_oidc_credential_t` | — |
+| `cred` | `@const_mongoc_oidc_credential_t` | OIDC authentication credential containing the access token and optional expiration interval. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -32714,8 +32612,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:79](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L79)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32726,7 +32622,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cred` | `@const_mongoc_oidc_credential_t` | — |
+| `cred` | `@const_mongoc_oidc_credential_t` | OIDC authentication credential containing the access token and optional expiration interval. † |
 
 **LMX result type:** `const_int64_t_ptr`.
 
@@ -32746,8 +32642,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:82](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32758,7 +32652,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `access_token` | `const_char_ptr` | — |
+| `access_token` | `const_char_ptr` | OIDC bearer access token used for MongoDB authentication. † |
 
 **LMX result type:** `@mongoc_oidc_credential_t`.
 
@@ -32778,8 +32672,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:70](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L70)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32790,8 +32682,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `access_token` | `const_char_ptr` | — |
-| `expires_in` | `int64_t` | — |
+| `access_token` | `const_char_ptr` | OIDC bearer access token used for MongoDB authentication. † |
+| `expires_in` | `int64_t` | Lifetime of the OIDC access token in seconds. † |
 
 **LMX result type:** `@mongoc_oidc_credential_t`.
 
@@ -32811,8 +32703,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-oidc-callback.h:73](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L73)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32824,7 +32714,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `source` | `@const_mongoc_optional_t` | Source data used by the operation. † |
-| `copy` | `@mongoc_optional_t` | — |
+| `copy` | `@mongoc_optional_t` | Optional Boolean value storing both the Boolean and whether it was explicitly set. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_optional_copy ( const mongoc_optional_t * source , mongoc_optional_t * copy )
@@ -32852,7 +32742,7 @@ Source: [mongoc-optional.h:46](https://github.com/mongodb/mongo-c-driver/blob/78
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@mongoc_optional_t` | — |
+| `opt` | `@mongoc_optional_t` | Optional Boolean value storing both the Boolean and whether it was explicitly set. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_optional_init ( mongoc_optional_t * opt )
@@ -32870,8 +32760,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-optional.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-optional.h#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32882,7 +32770,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_mongoc_optional_t` | — |
+| `opt` | `@const_mongoc_optional_t` | Optional Boolean value storing both the Boolean and whether it was explicitly set. † |
 
 **LMX result type:** `native_bool`.
 
@@ -32902,8 +32790,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-optional.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-optional.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32914,8 +32800,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@mongoc_optional_t` | — |
-| `val` | `native_bool` | — |
+| `opt` | `@mongoc_optional_t` | Optional Boolean value storing both the Boolean and whether it was explicitly set. † |
+| `val` | `native_bool` | Boolean value to store while marking the optional setting as present. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_optional_set_value ( mongoc_optional_t * opt , bool val )
@@ -32933,8 +32819,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-optional.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-optional.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32945,7 +32829,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_mongoc_optional_t` | — |
+| `opt` | `@const_mongoc_optional_t` | Optional Boolean value storing both the Boolean and whether it was explicitly set. † |
 
 **LMX result type:** `native_bool`.
 
@@ -32965,8 +32849,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-optional.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-optional.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32977,9 +32859,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const_void_ptr` | — |
-| `num` | `int` | — |
-| `entropy` | `double` | — |
+| `buf` | `const_void_ptr` | Entropy/seed bytes supplied to the cryptographic random generator. † |
+| `num` | `int` | Number of supplied entropy/seed bytes. † |
+| `entropy` | `double` | Estimated entropy contribution of the supplied bytes for the random-generator backend. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_rand_add ( const void * buf , int num , double entropy )
@@ -32997,8 +32879,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-rand.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-rand.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -33009,8 +32889,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const_void_ptr` | — |
-| `num` | `int` | — |
+| `buf` | `const_void_ptr` | Entropy/seed bytes supplied to the cryptographic random generator. † |
+| `num` | `int` | Number of supplied entropy/seed bytes. † |
 
 ```c
 BSON_BEGIN_DECLS MONGOC_EXPORT ( void ) mongoc_rand_seed ( const void * buf , int num )
@@ -33021,8 +32901,6 @@ BSON_BEGIN_DECLS MONGOC_EXPORT ( void ) mongoc_rand_seed ( const void * buf , in
 **Call form `mongoc_rand_seed`:** the extracted source declaration is unresolved
 
 Source: [mongoc-rand.h:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-rand.h#L31)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -33514,7 +33392,7 @@ Source: [mongoc-read-prefs.h:87](https://github.com/mongodb/mongo-c-driver/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `read_mode` | `mongoc_read_mode_t` | — |
+| `read_mode` | `mongoc_read_mode_t` | MongoDB read-preference mode selecting primary/secondary read routing. † |
 
 **LMX result type:** `@mongoc_read_prefs_t`.
 
@@ -33533,8 +33411,6 @@ db\document\mongo_c_driver\mongoc_read_prefs_new(input_read_mode)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mongoc-read-prefs.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-read-prefs.h#L51)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -33570,7 +33446,7 @@ Source: [mongoc-read-prefs.h:84](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `read_prefs` | `@mongoc_read_prefs_t` | Read-server selection preferences: primary/secondary mode, tag sets, maximum permitted staleness and hedged-read options. |
-| `max_staleness_seconds` | `int64_t` | — |
+| `max_staleness_seconds` | `int64_t` | Maximum permitted staleness of secondary reads, in seconds. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_read_prefs_set_max_staleness_seconds ( mongoc_read_prefs_t * read_prefs , int64_t max_staleness_seconds )
@@ -33599,7 +33475,7 @@ Source: [mongoc-read-prefs.h:78](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `read_prefs` | `@mongoc_read_prefs_t` | Read-server selection preferences: primary/secondary mode, tag sets, maximum permitted staleness and hedged-read options. |
-| `mode` | `mongoc_read_mode_t` | — |
+| `mode` | `mongoc_read_mode_t` | MongoDB read-preference mode selecting primary/secondary read routing. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_read_prefs_set_mode ( mongoc_read_prefs_t * read_prefs , mongoc_read_mode_t mode )
@@ -33687,7 +33563,7 @@ Source: [mongoc-server-api.h:43](https://github.com/mongodb/mongo-c-driver/blob/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `api` | `@mongoc_server_api_t` | MongoDB stable-server-API version and behavior settings. † |
-| `deprecation_errors` | `native_bool` | — |
+| `deprecation_errors` | `native_bool` | Whether use of deprecated server-API features should cause an error. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_server_api_deprecation_errors ( mongoc_server_api_t * api , bool deprecation_errors )
@@ -33833,7 +33709,7 @@ Source: [mongoc-server-api.h:61](https://github.com/mongodb/mongo-c-driver/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `version` | `mongoc_server_api_version_t` | — |
+| `version` | `mongoc_server_api_version_t` | MongoDB stable server API version to configure or format. † |
 
 **LMX result type:** `@mongoc_server_api_t`.
 
@@ -33853,8 +33729,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-server-api.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-api.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -33866,7 +33740,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `api` | `@mongoc_server_api_t` | MongoDB stable-server-API version and behavior settings. † |
-| `strict` | `native_bool` | — |
+| `strict` | `native_bool` | Whether commands outside the selected stable server API are rejected. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_server_api_strict ( mongoc_server_api_t * api , bool strict )
@@ -33894,8 +33768,8 @@ Source: [mongoc-server-api.h:49](https://github.com/mongodb/mongo-c-driver/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `version` | `const_char_ptr` | — |
-| `out` | `@mongoc_server_api_version_t` | — |
+| `version` | `const_char_ptr` | Textual stable server API version to parse. † |
+| `out` | `@mongoc_server_api_version_t` | Receives the parsed stable server API version enum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -33915,8 +33789,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-server-api.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-api.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -33927,7 +33799,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `version` | `mongoc_server_api_version_t` | — |
+| `version` | `mongoc_server_api_version_t` | MongoDB stable server API version to configure or format. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -33946,8 +33818,6 @@ db\document\mongo_c_driver\mongoc_server_api_version_to_string(input_version)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mongoc-server-api.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-api.h#L34)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -34298,7 +34168,7 @@ Source: [mongoc-server-description.c:329](https://github.com/mongodb/mongo-c-dri
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sds` | `@@mongoc_server_description_t` | Description of a MongoDB server and its observed topology state. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Number of server-description records returned or supplied for destruction. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_server_descriptions_destroy_all ( mongoc_server_description_t * * sds , size_t n )
@@ -34475,8 +34345,8 @@ Source: [mongoc-client-session.h:92](https://github.com/mongodb/mongo-c-driver/b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@const_mongoc_session_opt_t` | Options for a MongoDB logical session. † |
-| `timestamp` | `@uint32_t` | — |
-| `increment` | `@uint32_t` | — |
+| `timestamp` | `@uint32_t` | Receives the seconds component of the session logical timestamp. † |
+| `increment` | `@uint32_t` | Receives the increment component of the session logical timestamp. † |
 
 **LMX result type:** `native_bool`.
 
@@ -34567,7 +34437,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_session_opt_t` | Options for a MongoDB logical session. † |
-| `causal_consistency` | `native_bool` | — |
+| `causal_consistency` | `native_bool` | Whether the logical session enforces causal consistency. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_session_opts_set_causal_consistency ( mongoc_session_opt_t * opts , bool causal_consistency )
@@ -34625,7 +34495,7 @@ Source: [mongoc-client-session.h:101](https://github.com/mongodb/mongo-c-driver/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_session_opt_t` | Options for a MongoDB logical session. † |
-| `snapshot` | `native_bool` | — |
+| `snapshot` | `native_bool` | Whether the logical session uses snapshot reads. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_session_opts_set_snapshot ( mongoc_session_opt_t * opts , bool snapshot )
@@ -34654,8 +34524,8 @@ Source: [mongoc-client-session.h:89](https://github.com/mongodb/mongo-c-driver/b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_session_opt_t` | Options for a MongoDB logical session. † |
-| `timestamp` | `uint32_t` | — |
-| `increment` | `uint32_t` | — |
+| `timestamp` | `uint32_t` | Seconds component of the BSON logical timestamp used for operation/snapshot time. † |
+| `increment` | `uint32_t` | Increment component ordering events within the BSON logical timestamp second. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_session_opts_set_snapshot_time ( mongoc_session_opt_t * opts , uint32_t timestamp , uint32_t increment )
@@ -34684,7 +34554,7 @@ Source: [mongoc-client-session.h:95](https://github.com/mongodb/mongo-c-driver/b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | MongoDB driver socket object. † |
-| `expire_at` | `int64_t` | — |
+| `expire_at` | `int64_t` | Absolute expiration time on the monotonic microsecond clock; zero is nonblocking and -1 requests no time limit. † |
 
 **LMX result type:** `@mongoc_socket_t`.
 
@@ -34715,7 +34585,7 @@ Source: [mongoc-socket.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | MongoDB driver socket object. † |
-| `addr` | `@const_struct_sockaddr` | — |
+| `addr` | `@const_struct_sockaddr` | Socket address to bind locally or connect to remotely. † |
 | `addrlen` | `mongoc_socklen_t` | Length or extent of the data referenced by `addr`. † |
 
 **LMX result type:** `int`.
@@ -34807,9 +34677,9 @@ Source: [mongoc-socket.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | MongoDB driver socket object. † |
-| `addr` | `@const_struct_sockaddr` | — |
+| `addr` | `@const_struct_sockaddr` | Socket address to bind locally or connect to remotely. † |
 | `addrlen` | `mongoc_socklen_t` | Length or extent of the data referenced by `addr`. † |
-| `expire_at` | `int64_t` | — |
+| `expire_at` | `int64_t` | Absolute expiration time on the monotonic microsecond clock; zero is nonblocking and -1 requests no time limit. † |
 
 **LMX result type:** `int`.
 
@@ -34928,7 +34798,7 @@ Source: [mongoc-socket.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | MongoDB driver socket object. † |
-| `addr` | `@struct_sockaddr` | — |
+| `addr` | `@struct_sockaddr` | Destination for the socket local address. † |
 | `addrlen` | `@mongoc_socklen_t` | Length or extent of the data referenced by `addr`. † |
 
 **LMX result type:** `int`.
@@ -34959,7 +34829,7 @@ Source: [mongoc-socket.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rp` | `@struct_addrinfo` | — |
+| `rp` | `@struct_addrinfo` | Resolved address record whose numeric IP address is formatted. † |
 | `buf` | `@char` | INOUT |
 | `buflen` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
@@ -34990,7 +34860,7 @@ Source: [mongoc-socket.h:93](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | MongoDB driver socket object. † |
-| `backlog` | `uint` | — |
+| `backlog` | `uint` | Maximum pending-connection queue length requested from the socket implementation. † |
 
 **LMX result type:** `int`.
 
@@ -35020,9 +34890,9 @@ Source: [mongoc-socket.h:79](https://github.com/mongodb/mongo-c-driver/blob/78e3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `domain` | `int` | — |
-| `type` | `int` | — |
-| `protocol` | `int` | — |
+| `domain` | `int` | Socket address family, such as IPv4 or IPv6. † |
+| `type` | `int` | Socket communication type, such as a stream socket. † |
+| `protocol` | `int` | Transport protocol number for the new socket. † |
 
 **LMX result type:** `@mongoc_socket_t`.
 
@@ -35042,8 +34912,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-socket.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L81)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -35054,9 +34922,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sds` | `@mongoc_socket_poll_t` | — |
+| `sds` | `@mongoc_socket_poll_t` | Array of sockets with requested readiness events and returned event bits. † |
 | `nsds` | `size_t` | Number of entries in `sds`. † |
-| `timeout` | `int32_t` | — |
+| `timeout` | `int32_t` | Maximum poll wait in milliseconds. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -35087,10 +34955,10 @@ Source: [mongoc-socket.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | MongoDB driver socket object. † |
-| `buf` | `@` | — |
+| `buf` | `@` | Destination for received socket bytes. † |
 | `buflen` | `size_t` | Length or extent of the data referenced by `buf`. † |
-| `flags` | `int` | — |
-| `expire_at` | `int64_t` | — |
+| `flags` | `int` | Native receive flags controlling this socket read. † |
+| `expire_at` | `int64_t` | Absolute expiration time on the monotonic microsecond clock; zero is nonblocking and -1 requests no time limit. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -35121,9 +34989,9 @@ Source: [mongoc-socket.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | MongoDB driver socket object. † |
-| `buf` | `const_void_ptr` | — |
+| `buf` | `const_void_ptr` | Source bytes to transmit through the socket. † |
 | `buflen` | `size_t` | Length or extent of the data referenced by `buf`. † |
-| `expire_at` | `int64_t` | — |
+| `expire_at` | `int64_t` | Absolute expiration time on the monotonic microsecond clock; zero is nonblocking and -1 requests no time limit. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -35154,9 +35022,9 @@ Source: [mongoc-socket.h:87](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | MongoDB driver socket object. † |
-| `iov` | `@mongoc_iovec_t` | — |
-| `iovcnt` | `size_t` | — |
-| `expire_at` | `int64_t` | — |
+| `iov` | `@mongoc_iovec_t` | Vector of source buffers to transmit through the socket. † |
+| `iovcnt` | `size_t` | Number of source buffers in the socket send vector. † |
+| `expire_at` | `int64_t` | Absolute expiration time on the monotonic microsecond clock; zero is nonblocking and -1 requests no time limit. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -35187,10 +35055,10 @@ Source: [mongoc-socket.h:89](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | MongoDB driver socket object. † |
-| `level` | `int` | — |
-| `optname` | `int` | — |
-| `optval` | `const_void_ptr` | — |
-| `optlen` | `mongoc_socklen_t` | — |
+| `level` | `int` | Protocol layer to which the socket option belongs. † |
+| `optname` | `int` | Identifier of the socket option to set. † |
+| `optval` | `const_void_ptr` | Input value of the selected socket option. † |
+| `optlen` | `mongoc_socklen_t` | Size of the socket-option value in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -35251,7 +35119,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base_stream` | `@mongoc_stream_t` | MongoDB driver I/O stream. † |
-| `buffer_size` | `size_t` | — |
+| `buffer_size` | `size_t` | Size in bytes of the buffering layer around the underlying stream. † |
 
 **LMX result type:** `@mongoc_stream_t`.
 
@@ -35397,7 +35265,7 @@ Source: [mongoc-stream.c:73](https://github.com/mongodb/mongo-c-driver/blob/78e3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@mongoc_stream_file_t` | — |
+| `stream` | `@mongoc_stream_file_t` | File-backed MongoDB stream whose native file descriptor is requested. † |
 
 **LMX result type:** `int`.
 
@@ -35417,8 +35285,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-stream-file.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-file.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -35429,7 +35295,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `int` | — |
+| `fd` | `int` | Native file descriptor to wrap as a MongoDB stream. † |
 
 **LMX result type:** `@mongoc_stream_t`.
 
@@ -35449,8 +35315,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-stream-file.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-file.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -35462,8 +35326,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `flags` | `int` | — |
-| `mode` | `int` | — |
+| `flags` | `int` | Native file-open flags selecting access and creation behaviour. † |
+| `mode` | `int` | Filesystem permission mode used when creating the local stream file. † |
 
 **LMX result type:** `@mongoc_stream_t`.
 
@@ -35645,7 +35509,7 @@ Source: [mongoc-stream.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3
 | `buf` | `@` | A buffer to write into. |
 | `count` | `size_t` | The number of bytes to write into @buf. |
 | `min_bytes` | `size_t` | The minimum number of bytes to receive  Simplified access to mongoc_stream_readv(). Creates a single iovec with the buffer provided.  If @min_bytes is specified, then at least min_bytes will be returned unless eof is encountered.  This may result in ETIMEDOUT |
-| `timeout_msec` | `int32_t` | — |
+| `timeout_msec` | `int32_t` | Maximum wait for this stream or GridFS I/O operation, in milliseconds. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -35665,7 +35529,7 @@ db\document\mongo_c_driver\mongoc_stream_read(input_stream input_buf input_count
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-stream.c:243](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L243) · [mongoc-stream.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L77)
+Source: [mongoc-stream.c:243](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L243) · [mongoc-stream.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L77) · [mongoc-stream.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-stream.c#L243)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -35681,7 +35545,7 @@ Source: [mongoc-stream.c:243](https://github.com/mongodb/mongo-c-driver/blob/78e
 | `iov` | `@mongoc_iovec_t` | An array of iovec containing the location and sizes to read. |
 | `iovcnt` | `size_t` | the number of elements in @iov. |
 | `min_bytes` | `size_t` | the minimum number of bytes to return, or -1.  Reads into the various buffers pointed to by @iov and associated buffer lengths.  If @min_bytes is specified, then at least min_bytes will be returned unless eof is encountered.  This may result in ETIMEDOUT |
-| `timeout_msec` | `int32_t` | — |
+| `timeout_msec` | `int32_t` | Maximum wait for this stream or GridFS I/O operation, in milliseconds. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -35701,7 +35565,7 @@ db\document\mongo_c_driver\mongoc_stream_readv(input_stream input_iov input_iovc
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-stream.c:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L206) · [mongoc-stream.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L74)
+Source: [mongoc-stream.c:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L206) · [mongoc-stream.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L74) · [mongoc-stream.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-stream.c#L206)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -35714,10 +35578,10 @@ Source: [mongoc-stream.c:206](https://github.com/mongodb/mongo-c-driver/blob/78e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@mongoc_stream_t` | MongoDB driver I/O stream. † |
-| `level` | `int` | — |
-| `optname` | `int` | — |
-| `optval` | `@` | — |
-| `optlen` | `mongoc_socklen_t` | — |
+| `level` | `int` | Protocol layer to which the socket option belongs. † |
+| `optname` | `int` | Identifier of the socket option to set. † |
+| `optval` | `@` | Input value of the selected socket option. † |
+| `optlen` | `mongoc_socklen_t` | Size of the socket-option value in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -35777,7 +35641,7 @@ Source: [mongoc-stream.h:85](https://github.com/mongodb/mongo-c-driver/blob/78e3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@mongoc_stream_socket_t` | — |
+| `stream` | `@mongoc_stream_socket_t` | Socket-backed MongoDB stream whose underlying socket is requested. † |
 
 **LMX result type:** `@mongoc_socket_t`.
 
@@ -35796,8 +35660,6 @@ db\document\mongo_c_driver\mongoc_stream_socket_get_socket(input_stream)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mongoc-stream-socket.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-socket.h#L36)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -35871,8 +35733,8 @@ Source: [mongoc-stream.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3
 |---|---|---|
 | `stream` | `@mongoc_stream_t` | MongoDB driver I/O stream. † |
 | `host` | `const_char_ptr` | Host name or network address of the peer. † |
-| `timeout_msec` | `int32_t` | — |
-| `events` | `@int` | — |
+| `timeout_msec` | `int32_t` | Maximum wait for this stream or GridFS I/O operation, in milliseconds. † |
+| `events` | `@int` | Receives the socket readiness events needed to continue the TLS handshake. † |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
 **LMX result type:** `native_bool`.
@@ -35895,7 +35757,7 @@ db\document\mongo_c_driver\mongoc_stream_tls_handshake(input_stream input_host i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-stream-tls.c:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.c#L55) · [mongoc-stream-tls.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.h#L34) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
+Source: [mongoc-stream-tls.c:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.c#L55) · [mongoc-stream-tls.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.h#L34) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [mongoc-stream-tls.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-stream-tls.c#L55)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -35909,7 +35771,7 @@ Source: [mongoc-stream-tls.c:55](https://github.com/mongodb/mongo-c-driver/blob/
 |---|---|---|
 | `stream` | `@mongoc_stream_t` | MongoDB driver I/O stream. † |
 | `host` | `const_char_ptr` | Host name or network address of the peer. † |
-| `timeout_msec` | `int32_t` | — |
+| `timeout_msec` | `int32_t` | Maximum wait for this stream or GridFS I/O operation, in milliseconds. † |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
 **LMX result type:** `native_bool`.
@@ -35981,8 +35843,8 @@ Source: [mongoc-stream-tls.c:130](https://github.com/mongodb/mongo-c-driver/blob
 |---|---|---|
 | `base_stream` | `@mongoc_stream_t` | MongoDB driver I/O stream. † |
 | `host` | `const_char_ptr` | Host name or network address of the peer. † |
-| `opt` | `@mongoc_ssl_opt_t` | — |
-| `client` | `int` | — |
+| `opt` | `@mongoc_ssl_opt_t` | TLS client settings for certificates, private keys, trust roots and validation policy. † |
+| `client` | `int` | Whether the TLS stream acts as a client rather than a server. † |
 
 **LMX result type:** `@mongoc_stream_t`.
 
@@ -36009,7 +35871,7 @@ None.
 
 **Call form `mongoc_stream_tls_openssl_new`:** the extracted source declaration is unresolved
 
-Source: [mongoc-stream-tls-openssl.c:811](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls-openssl.c#L811) · [mongoc-stream-tls-openssl.h:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls-openssl.h#L30)
+Source: [mongoc-stream-tls-openssl.c:811](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls-openssl.c#L811) · [mongoc-stream-tls-openssl.h:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls-openssl.h#L30) · [mongoc-stream-tls-openssl.c:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-stream-tls-openssl.c#L811)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -36023,8 +35885,8 @@ Source: [mongoc-stream-tls-openssl.c:811](https://github.com/mongodb/mongo-c-dri
 |---|---|---|
 | `base_stream` | `@mongoc_stream_t` | MongoDB driver I/O stream. † |
 | `host` | `const_char_ptr` | Host name or network address of the peer. † |
-| `opt` | `@mongoc_ssl_opt_t` | — |
-| `client` | `int` | — |
+| `opt` | `@mongoc_ssl_opt_t` | TLS client settings for certificates, private keys, trust roots and validation policy. † |
+| `client` | `int` | Whether the TLS stream acts as a client rather than a server. † |
 
 **LMX result type:** `@mongoc_stream_t`.
 
@@ -36050,8 +35912,8 @@ Source: [mongoc-stream-tls-secure-channel.h:33](https://github.com/mongodb/mongo
 |---|---|---|
 | `base_stream` | `@mongoc_stream_t` | MongoDB driver I/O stream. † |
 | `host` | `const_char_ptr` | Host name or network address of the peer. † |
-| `opt` | `@mongoc_ssl_opt_t` | — |
-| `client` | `int` | — |
+| `opt` | `@mongoc_ssl_opt_t` | TLS client settings for certificates, private keys, trust roots and validation policy. † |
+| `client` | `int` | Whether the TLS stream acts as a client rather than a server. † |
 
 **LMX result type:** `@mongoc_stream_t`.
 
@@ -36078,7 +35940,7 @@ Source: [mongoc-stream-tls-secure-transport.h:33](https://github.com/mongodb/mon
 | `stream` | `@mongoc_stream_t` | A mongoc_stream_t. |
 | `buf` | `@` | A buffer to write. |
 | `count` | `size_t` | The number of bytes to write into @buf.  Simplified access to mongoc_stream_writev(). Creates a single iovec with the buffer provided. |
-| `timeout_msec` | `int32_t` | — |
+| `timeout_msec` | `int32_t` | Maximum wait for this stream or GridFS I/O operation, in milliseconds. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -36098,7 +35960,7 @@ db\document\mongo_c_driver\mongoc_stream_write(input_stream input_buf input_coun
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-stream.c:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L174) · [mongoc-stream.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L72)
+Source: [mongoc-stream.c:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L174) · [mongoc-stream.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L72) · [mongoc-stream.c:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-stream.c#L174)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -36113,7 +35975,7 @@ Source: [mongoc-stream.c:174](https://github.com/mongodb/mongo-c-driver/blob/78e
 | `stream` | `@mongoc_stream_t` | A mongoc_stream_t. |
 | `iov` | `@mongoc_iovec_t` | An array of iovec to write to the stream. |
 | `iovcnt` | `size_t` | The number of elements in @iov.  Writes an array of iovec buffers to the underlying stream. |
-| `timeout_msec` | `int32_t` | — |
+| `timeout_msec` | `int32_t` | Maximum wait for this stream or GridFS I/O operation, in milliseconds. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -36133,7 +35995,7 @@ db\document\mongo_c_driver\mongoc_stream_writev(input_stream input_iov input_iov
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-stream.c:140](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L140) · [mongoc-stream.h:70](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L70)
+Source: [mongoc-stream.c:140](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L140) · [mongoc-stream.h:70](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L70) · [mongoc-stream.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-stream.c#L140)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -36145,7 +36007,7 @@ Source: [mongoc-stream.c:140](https://github.com/mongodb/mongo-c-driver/blob/78e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `entry` | `@const_mongoc_structured_log_entry_t` | — |
+| `entry` | `@const_mongoc_structured_log_entry_t` | Structured log entry containing the driver component, severity and message fields. † |
 
 **LMX result type:** `mongoc_structured_log_component_t`.
 
@@ -36165,8 +36027,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-structured-log.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L96)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36177,7 +36037,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `entry` | `@const_mongoc_structured_log_entry_t` | — |
+| `entry` | `@const_mongoc_structured_log_entry_t` | Structured log entry containing the driver component, severity and message fields. † |
 
 **LMX result type:** `mongoc_structured_log_level_t`.
 
@@ -36197,8 +36057,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-structured-log.h:93](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L93)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36209,7 +36067,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `entry` | `@const_mongoc_structured_log_entry_t` | — |
+| `entry` | `@const_mongoc_structured_log_entry_t` | Structured log entry containing the driver component, severity and message fields. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -36229,8 +36087,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-structured-log.h:99](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L99)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36241,7 +36097,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `entry` | `@const_mongoc_structured_log_entry_t` | — |
+| `entry` | `@const_mongoc_structured_log_entry_t` | Structured log entry containing the driver component, severity and message fields. † |
 
 **LMX result type:** `@bson_t`.
 
@@ -36261,8 +36117,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-structured-log.h:90](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L90)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36273,7 +36127,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `component` | `mongoc_structured_log_component_t` | — |
+| `component` | `mongoc_structured_log_component_t` | Structured-log component/category whose name or verbosity is selected. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -36293,8 +36147,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-structured-log.h:108](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L108)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36305,7 +36157,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `level` | `mongoc_structured_log_level_t` | — |
+| `level` | `mongoc_structured_log_level_t` | Structured-log severity/verbosity level to select or format. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -36325,8 +36177,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-structured-log.h:102](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L102)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36337,8 +36187,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `out` | `@mongoc_structured_log_component_t` | — |
+| `name` | `const_char_ptr` | Text name of the structured-log component to parse. † |
+| `out` | `@mongoc_structured_log_component_t` | Receives the parsed structured-log component identifier. † |
 
 **LMX result type:** `native_bool`.
 
@@ -36358,8 +36208,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-structured-log.h:111](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L111)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36370,8 +36218,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `out` | `@mongoc_structured_log_level_t` | — |
+| `name` | `const_char_ptr` | Text name of the structured-log severity level to parse. † |
+| `out` | `@mongoc_structured_log_level_t` | Receives the parsed structured-log severity level. † |
 
 **LMX result type:** `native_bool`.
 
@@ -36390,8 +36238,6 @@ db\document\mongo_c_driver\mongoc_structured_log_get_named_level(input_name inpu
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mongoc-structured-log.h:105](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L105)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -36462,7 +36308,7 @@ Source: [mongoc-structured-log.h:81](https://github.com/mongodb/mongo-c-driver/b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@const_mongoc_structured_log_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `component` | `mongoc_structured_log_component_t` | — |
+| `component` | `mongoc_structured_log_component_t` | Structured-log component/category whose name or verbosity is selected. † |
 
 **LMX result type:** `mongoc_structured_log_level_t`.
 
@@ -36523,7 +36369,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_structured_log_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `log_func` | `mongoc_structured_log_func_t` | — |
+| `log_func` | `mongoc_structured_log_func_t` | Application callback receiving structured MongoDB driver log entries. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
@@ -36553,7 +36399,7 @@ Source: [mongoc-structured-log.h:60](https://github.com/mongodb/mongo-c-driver/b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_structured_log_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `max_document_length` | `size_t` | — |
+| `max_document_length` | `size_t` | Maximum serialized document length allowed in structured log records. † |
 
 **LMX result type:** `native_bool`.
 
@@ -36614,7 +36460,7 @@ Source: [mongoc-structured-log.h:84](https://github.com/mongodb/mongo-c-driver/b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_structured_log_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `level` | `mongoc_structured_log_level_t` | — |
+| `level` | `mongoc_structured_log_level_t` | Structured-log severity/verbosity level to select or format. † |
 
 **LMX result type:** `native_bool`.
 
@@ -36645,8 +36491,8 @@ Source: [mongoc-structured-log.h:70](https://github.com/mongodb/mongo-c-driver/b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_structured_log_opts_t` | Prepared MongoDB operation configuration supplied to this operation. † |
-| `component` | `mongoc_structured_log_component_t` | — |
-| `level` | `mongoc_structured_log_level_t` | — |
+| `component` | `mongoc_structured_log_component_t` | Structured-log component/category whose name or verbosity is selected. † |
+| `level` | `mongoc_structured_log_level_t` | Structured-log severity/verbosity level to select or format. † |
 
 **LMX result type:** `native_bool`.
 
@@ -36747,7 +36593,7 @@ Source: [mongoc-topology-description.c:239](https://github.com/mongodb/mongo-c-d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `td` | `@const_mongoc_topology_description_t` | Description of the MongoDB server topology. † |
-| `n` | `@size_t` | — |
+| `n` | `@size_t` | Number of server-description records returned or supplied for destruction. † |
 
 **LMX result type:** `@@mongoc_server_description_t`.
 
@@ -37156,7 +37002,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@mongoc_transaction_opt_t` | Options for a MongoDB transaction. † |
-| `max_commit_time_ms` | `int64_t` | — |
+| `max_commit_time_ms` | `int64_t` | Time limit or expiration interval for the operation named by this API, in milliseconds. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_transaction_opts_set_max_commit_time_ms ( mongoc_transaction_opt_t * opts , int64_t max_commit_time_ms )
@@ -37589,8 +37435,8 @@ Source: [mongoc-uri.h:213](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@const_mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `option` | `const_char_ptr` | — |
-| `fallback` | `native_bool` | — |
+| `option` | `const_char_ptr` | MongoDB connection-string option name to retrieve or change. † |
+| `fallback` | `native_bool` | Default value returned when the connection-string option is absent. † |
 
 **LMX result type:** `native_bool`.
 
@@ -37620,7 +37466,7 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(input_uri input_option 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-uri.c:3318](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3318) · [mongoc-uri.h:159](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L159) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Source: [mongoc-uri.c:3318](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3318) · [mongoc-uri.h:159](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L159) · [mongoc-uri.c:3318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3318) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -37633,8 +37479,8 @@ Source: [mongoc-uri.c:3318](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@const_mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `option` | `const_char_ptr` | — |
-| `fallback` | `int32_t` | — |
+| `option` | `const_char_ptr` | MongoDB connection-string option name to retrieve or change. † |
+| `fallback` | `int32_t` | Default value returned when the connection-string option is absent. † |
 
 **LMX result type:** `int32_t`.
 
@@ -37669,7 +37515,7 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-uri.c:2951](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L2951) · [mongoc-uri.h:153](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L153) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Source: [mongoc-uri.c:2951](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L2951) · [mongoc-uri.h:153](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L153) · [mongoc-uri.c:2951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L2951) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -37682,8 +37528,8 @@ Source: [mongoc-uri.c:2951](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@const_mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `option` | `const_char_ptr` | — |
-| `fallback` | `int64_t` | — |
+| `option` | `const_char_ptr` | MongoDB connection-string option name to retrieve or change. † |
+| `fallback` | `int64_t` | Default value returned when the connection-string option is absent. † |
 
 **LMX result type:** `int64_t`.
 
@@ -37719,7 +37565,7 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-uri.c:3165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3165) · [mongoc-uri.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L156) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Source: [mongoc-uri.c:3165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3165) · [mongoc-uri.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L156) · [mongoc-uri.c:3165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3165) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -37732,8 +37578,8 @@ Source: [mongoc-uri.c:3165](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@const_mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `option` | `const_char_ptr` | — |
-| `fallback` | `const_char_ptr` | — |
+| `option` | `const_char_ptr` | MongoDB connection-string option name to retrieve or change. † |
+| `fallback` | `const_char_ptr` | Default value returned when the connection-string option is absent. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -37763,7 +37609,7 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-uri.c:3405](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3405) · [mongoc-uri.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L162) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Source: [mongoc-uri.c:3405](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3405) · [mongoc-uri.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L162) · [mongoc-uri.c:3405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3405) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -38136,7 +37982,7 @@ Source: [mongoc-uri.h:231](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@const_mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | MongoDB connection-string option name whose presence or value type is tested. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38166,7 +38012,7 @@ Source: [mongoc-uri.h:138](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri_string` | `const_char_ptr` | — |
+| `uri_string` | `const_char_ptr` | MongoDB connection URI containing hosts, credentials and connection options. † |
 
 **LMX result type:** `@mongoc_uri_t`.
 
@@ -38185,8 +38031,6 @@ db\document\mongo_c_driver\mongoc_uri_new(input_uri_string)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mongoc-uri.h:102](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L102)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -38229,7 +38073,7 @@ Source: [mongoc-uri.h:108](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri_string` | `const_char_ptr` | — |
+| `uri_string` | `const_char_ptr` | MongoDB connection URI containing hosts, credentials and connection options. † |
 | `error` | `@bson_error_t` | Error information containing a domain/category code, error code within that domain and a fixed-size human-readable message. |
 
 **LMX result type:** `@mongoc_uri_t`.
@@ -38280,7 +38124,7 @@ Source: [mongoc-uri.h:105](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | MongoDB connection-string option name whose presence or value type is tested. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38300,8 +38144,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-uri.h:147](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L147)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -38312,7 +38154,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | MongoDB connection-string option name whose presence or value type is tested. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38332,8 +38174,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-uri.h:141](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L141)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -38344,7 +38184,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | MongoDB connection-string option name whose presence or value type is tested. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38364,8 +38204,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-uri.h:144](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L144)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -38376,7 +38214,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | MongoDB connection-string option name whose presence or value type is tested. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38396,8 +38234,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-uri.h:150](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L150)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -38409,7 +38245,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Application name reported to the MongoDB server. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38440,7 +38276,7 @@ Source: [mongoc-uri.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Authentication mechanism name to select for this connection URI. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38471,7 +38307,7 @@ Source: [mongoc-uri.h:210](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Authentication database name used to verify the credentials. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38502,7 +38338,7 @@ Source: [mongoc-uri.h:195](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Comma-separated compression algorithms offered for the MongoDB wire protocol. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38533,7 +38369,7 @@ Source: [mongoc-uri.h:204](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `database` | `const_char_ptr` | — |
+| `database` | `const_char_ptr` | MongoDB database name used as the namespace of the operation. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38595,8 +38431,8 @@ Source: [mongoc-uri.h:216](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `option` | `const_char_ptr` | — |
-| `value` | `native_bool` | — |
+| `option` | `const_char_ptr` | MongoDB connection-string option name to retrieve or change. † |
+| `value` | `native_bool` | New typed value of the named connection-string option. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38635,7 +38471,7 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-uri.c:3351](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3351) · [mongoc-uri.h:171](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L171) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Source: [mongoc-uri.c:3351](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3351) · [mongoc-uri.h:171](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L171) · [mongoc-uri.c:3351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3351) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -38648,8 +38484,8 @@ Source: [mongoc-uri.c:3351](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `option` | `const_char_ptr` | — |
-| `value` | `int32_t` | — |
+| `option` | `const_char_ptr` | MongoDB connection-string option name to retrieve or change. † |
+| `value` | `int32_t` | New typed value of the named connection-string option. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38688,7 +38524,7 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-uri.c:3004](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3004) · [mongoc-uri.h:165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L165) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Source: [mongoc-uri.c:3004](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3004) · [mongoc-uri.h:165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L165) · [mongoc-uri.c:3004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3004) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -38701,8 +38537,8 @@ Source: [mongoc-uri.c:3004](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `option` | `const_char_ptr` | — |
-| `value` | `int64_t` | — |
+| `option` | `const_char_ptr` | MongoDB connection-string option name to retrieve or change. † |
+| `value` | `int64_t` | New typed value of the named connection-string option. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38741,7 +38577,7 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-uri.c:3208](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3208) · [mongoc-uri.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L168) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Source: [mongoc-uri.c:3208](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3208) · [mongoc-uri.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L168) · [mongoc-uri.c:3208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3208) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -38754,8 +38590,8 @@ Source: [mongoc-uri.c:3208](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `option` | `const_char_ptr` | — |
-| `value` | `const_char_ptr` | — |
+| `option` | `const_char_ptr` | MongoDB connection-string option name to retrieve or change. † |
+| `value` | `const_char_ptr` | New typed value of the named connection-string option. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38798,7 +38634,7 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mongoc-uri.c:3438](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3438) · [mongoc-uri.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L174) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Source: [mongoc-uri.c:3438](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3438) · [mongoc-uri.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L174) · [mongoc-uri.c:3438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3438) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -38900,7 +38736,7 @@ Source: [mongoc-uri.h:228](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Parsed MongoDB connection settings: server/SRV hosts, database and authentication credentials, canonical options, compression choices and read/write concern defaults. |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Server-monitoring mode name configured in the connection URI. † |
 
 **LMX result type:** `native_bool`.
 
@@ -38990,7 +38826,7 @@ Source: [mongoc-uri.h:234](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `escaped_string` | `const_char_ptr` | — |
+| `escaped_string` | `const_char_ptr` | URI component text whose percent escapes are decoded. † |
 
 **LMX result type:** `@char`.
 
@@ -39010,8 +38846,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mongoc-uri.h:222](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L222)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -39022,7 +38856,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `usec` | `int64_t` | — |
+| `usec` | `int64_t` | Requested sleep interval in microseconds. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
@@ -39577,7 +39411,7 @@ Source: [mongoc-write-concern.c:191](https://github.com/mongodb/mongo-c-driver/b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `write_concern` | `@mongoc_write_concern_t` | Write-acknowledgment policy: required acknowledgment count or tag, journal requirement and wait timeout, with its cached BSON representation. |
-| `tag` | `const_char_ptr` | — |
+| `tag` | `const_char_ptr` | Write-concern tag identifying the required acknowledgement group. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_set_wtag ( mongoc_write_concern_t * write_concern , const char * tag )
@@ -39606,7 +39440,7 @@ Source: [mongoc-write-concern.h:66](https://github.com/mongodb/mongo-c-driver/bl
 | Name | LMX type | Meaning |
 |---|---|---|
 | `write_concern` | `@mongoc_write_concern_t` | Write-acknowledgment policy: required acknowledgment count or tag, journal requirement and wait timeout, with its cached BSON representation. |
-| `wtimeout_msec` | `int32_t` | — |
+| `wtimeout_msec` | `int32_t` | Time limit or expiration interval for the operation named by this API, in milliseconds. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_set_wtimeout ( mongoc_write_concern_t * write_concern , int32_t wtimeout_msec )
@@ -39635,7 +39469,7 @@ Source: [mongoc-write-concern.h:75](https://github.com/mongodb/mongo-c-driver/bl
 | Name | LMX type | Meaning |
 |---|---|---|
 | `write_concern` | `@mongoc_write_concern_t` | Write-acknowledgment policy: required acknowledgment count or tag, journal requirement and wait timeout, with its cached BSON representation. |
-| `wtimeout_msec` | `int64_t` | — |
+| `wtimeout_msec` | `int64_t` | Time limit or expiration interval for the operation named by this API, in milliseconds. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_set_wtimeout_int64 ( mongoc_write_concern_t * write_concern , int64_t wtimeout_msec )
@@ -39663,7 +39497,7 @@ Source: [mongoc-write-concern.h:78](https://github.com/mongodb/mongo-c-driver/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | UTF-8 text to decode, normalize or transform according to this Unicode operation. † |
 
 **LMX result type:** `@UTF8PROC_DLLEXPORT_utf8proc_uint8_t`.
 
@@ -39683,7 +39517,7 @@ db\document\mongo_c_driver\utf8proc_NFC(input_str)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:783](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L783) · [utf8proc.h:784](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L784)
+Source: [utf8proc.h:783](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L783) · [utf8proc.h:784](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L784) · [utf8proc.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L783)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39695,7 +39529,7 @@ Source: [utf8proc.h:783](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | UTF-8 text to decode, normalize or transform according to this Unicode operation. † |
 
 **LMX result type:** `@UTF8PROC_DLLEXPORT_utf8proc_uint8_t`.
 
@@ -39715,7 +39549,7 @@ db\document\mongo_c_driver\utf8proc_NFD(input_str)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:781](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L781) · [utf8proc.h:782](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L782)
+Source: [utf8proc.h:781](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L781) · [utf8proc.h:782](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L782) · [utf8proc.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L781)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39727,7 +39561,7 @@ Source: [utf8proc.h:781](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | UTF-8 text to decode, normalize or transform according to this Unicode operation. † |
 
 **LMX result type:** `@UTF8PROC_DLLEXPORT_utf8proc_uint8_t`.
 
@@ -39747,7 +39581,7 @@ db\document\mongo_c_driver\utf8proc_NFKC(input_str)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:787](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L787) · [utf8proc.h:788](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L788)
+Source: [utf8proc.h:787](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L787) · [utf8proc.h:788](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L788) · [utf8proc.h:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L787)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39759,7 +39593,7 @@ Source: [utf8proc.h:787](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | UTF-8 text to decode, normalize or transform according to this Unicode operation. † |
 
 **LMX result type:** `@UTF8PROC_DLLEXPORT_utf8proc_uint8_t`.
 
@@ -39779,7 +39613,7 @@ db\document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:789](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L789) · [utf8proc.h:793](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L793)
+Source: [utf8proc.h:789](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L789) · [utf8proc.h:793](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L793) · [utf8proc.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L789)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39791,7 +39625,7 @@ Source: [utf8proc.h:789](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | UTF-8 text to decode, normalize or transform according to this Unicode operation. † |
 
 **LMX result type:** `@UTF8PROC_DLLEXPORT_utf8proc_uint8_t`.
 
@@ -39811,7 +39645,7 @@ db\document\mongo_c_driver\utf8proc_NFKD(input_str)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:785](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L785) · [utf8proc.h:786](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L786)
+Source: [utf8proc.h:785](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L785) · [utf8proc.h:786](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L786) · [utf8proc.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L785)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39823,7 +39657,7 @@ Source: [utf8proc.h:785](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `utf8proc_int32_t` | — |
+| `codepoint` | `utf8proc_int32_t` | Unicode code point whose validity, case, category or display width is processed. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_utf8proc_category_t`.
 
@@ -39843,7 +39677,7 @@ db\document\mongo_c_driver\utf8proc_category(input_codepoint)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:723](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L723) · [utf8proc.h:727](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L727)
+Source: [utf8proc.h:723](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L723) · [utf8proc.h:727](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L727) · [utf8proc.h:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L723)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39855,7 +39689,7 @@ Source: [utf8proc.h:723](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `utf8proc_int32_t` | — |
+| `codepoint` | `utf8proc_int32_t` | Unicode code point whose validity, case, category or display width is processed. † |
 
 **LMX result type:** `@UTF8PROC_DLLEXPORT_const_char`.
 
@@ -39875,7 +39709,7 @@ db\document\mongo_c_driver\utf8proc_category_string(input_codepoint)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:729](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L729) · [utf8proc.h:733](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L733)
+Source: [utf8proc.h:729](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L729) · [utf8proc.h:733](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L733) · [utf8proc.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L729)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39887,7 +39721,7 @@ Source: [utf8proc.h:729](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `utf8proc_int32_t` | — |
+| `codepoint` | `utf8proc_int32_t` | Unicode code point whose validity, case, category or display width is processed. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_int`.
 
@@ -39914,7 +39748,7 @@ db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.c#L429) · [utf8proc.h:705](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L705) · [utf8proc.h:713](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L713)
+Source: [utf8proc.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.c#L429) · [utf8proc.h:705](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L705) · [utf8proc.h:713](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L713) · [utf8proc.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.c#L429) · [utf8proc.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L705)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39926,7 +39760,7 @@ Source: [utf8proc.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `utf8proc_int32_t` | — |
+| `codepoint` | `utf8proc_int32_t` | Unicode code point whose validity, case, category or display width is processed. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_utf8proc_bool`.
 
@@ -39949,7 +39783,7 @@ db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:715](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L715) · [utf8proc.h:721](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L721)
+Source: [utf8proc.h:715](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L715) · [utf8proc.h:721](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L721) · [utf8proc.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L715)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39961,7 +39795,7 @@ Source: [utf8proc.h:715](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `utf8proc_int32_t` | — |
+| `codepoint` | `utf8proc_int32_t` | Unicode code point whose validity, case, category or display width is processed. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_utf8proc_bool`.
 
@@ -39981,7 +39815,7 @@ db\document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:483](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L483) · [utf8proc.h:489](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L489)
+Source: [utf8proc.h:483](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L483) · [utf8proc.h:489](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L489) · [utf8proc.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L483)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39993,11 +39827,11 @@ Source: [utf8proc.h:483](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | UTF-8 text to decode, normalize or transform according to this Unicode operation. † |
 | `strlen` | `utf8proc_ssize_t` | Length or extent of the data referenced by `str`. † |
-| `buffer` | `@utf8proc_int32_t` | — |
-| `bufsize` | `utf8proc_ssize_t` | — |
-| `options` | `utf8proc_option_t` | — |
+| `buffer` | `@utf8proc_int32_t` | Destination array of decomposed Unicode code points. † |
+| `bufsize` | `utf8proc_ssize_t` | Capacity of the decomposition destination, measured in Unicode code-point entries. † |
+| `options` | `utf8proc_option_t` | Unicode processing flags selecting normalization, decomposition, case folding and filtering. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_utf8proc_ssize_t`.
 
@@ -40030,7 +39864,7 @@ db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffe
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:555](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L555) · [utf8proc.h:572](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L572)
+Source: [utf8proc.h:555](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L555) · [utf8proc.h:572](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L572) · [utf8proc.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L555)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40083,13 +39917,13 @@ Source: [utf8proc.h:516](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | UTF-8 text to decode, normalize or transform according to this Unicode operation. † |
 | `strlen` | `utf8proc_ssize_t` | Length or extent of the data referenced by `str`. † |
-| `buffer` | `@utf8proc_int32_t` | — |
-| `bufsize` | `utf8proc_ssize_t` | — |
-| `options` | `utf8proc_option_t` | — |
-| `custom_func` | `utf8proc_custom_func` | — |
-| `custom_data` | `@` | — |
+| `buffer` | `@utf8proc_int32_t` | Destination array of decomposed Unicode code points. † |
+| `bufsize` | `utf8proc_ssize_t` | Capacity of the decomposition destination, measured in Unicode code-point entries. † |
+| `options` | `utf8proc_option_t` | Unicode processing flags selecting normalization, decomposition, case folding and filtering. † |
+| `custom_func` | `utf8proc_custom_func` | Application callback mapping individual Unicode code points before normalization. † |
+| `custom_data` | `@` | Application context passed to the custom Unicode mapping callback. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_utf8proc_ssize_t`.
 
@@ -40109,7 +39943,7 @@ db\document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L577) · [utf8proc.h:583](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L583)
+Source: [utf8proc.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L577) · [utf8proc.h:583](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L583) · [utf8proc.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L577)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40121,7 +39955,7 @@ Source: [utf8proc.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `utf8proc_int32_t` | — |
+| `codepoint` | `utf8proc_int32_t` | Unicode code point whose validity, case, category or display width is processed. † |
 | `dst` | `@utf8proc_uint8_t` | Destination storage for the operation result. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_utf8proc_ssize_t`.
@@ -40147,7 +39981,7 @@ db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L491) · [utf8proc.h:500](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L500)
+Source: [utf8proc.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L491) · [utf8proc.h:500](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L500) · [utf8proc.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L491)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40159,7 +39993,7 @@ Source: [utf8proc.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `errcode` | `utf8proc_ssize_t` | — |
+| `errcode` | `utf8proc_ssize_t` | utf8proc error code whose message is requested. † |
 
 **LMX result type:** `@UTF8PROC_DLLEXPORT_const_char`.
 
@@ -40179,7 +40013,7 @@ db\document\mongo_c_driver\utf8proc_errmsg(input_errcode)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:465](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L465) · [utf8proc.h:469](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L469)
+Source: [utf8proc.h:465](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L465) · [utf8proc.h:469](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L469) · [utf8proc.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L465)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40227,8 +40061,8 @@ Source: [utf8proc.h:502](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint1` | `utf8proc_int32_t` | — |
-| `codepoint2` | `utf8proc_int32_t` | — |
+| `codepoint1` | `utf8proc_int32_t` | Adjacent Unicode code point used to test the grapheme-cluster boundary between the pair. † |
+| `codepoint2` | `utf8proc_int32_t` | Adjacent Unicode code point used to test the grapheme-cluster boundary between the pair. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_utf8proc_bool`.
 
@@ -40248,7 +40082,7 @@ db\document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepo
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:664](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L664) · [utf8proc.h:668](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L668)
+Source: [utf8proc.h:664](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L664) · [utf8proc.h:668](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L668) · [utf8proc.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L664)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40298,7 +40132,7 @@ Source: [utf8proc.h:644](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `utf8proc_int32_t` | — |
+| `c` | `utf8proc_int32_t` | Unicode code point whose validity, case, category or display width is processed. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_int`.
 
@@ -40318,7 +40152,7 @@ db\document\mongo_c_driver\utf8proc_islower(input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:693](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L693) · [utf8proc.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L697)
+Source: [utf8proc.h:693](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L693) · [utf8proc.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L697) · [utf8proc.h:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L693)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40330,7 +40164,7 @@ Source: [utf8proc.h:693](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `utf8proc_int32_t` | — |
+| `c` | `utf8proc_int32_t` | Unicode code point whose validity, case, category or display width is processed. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_int`.
 
@@ -40350,7 +40184,7 @@ db\document\mongo_c_driver\utf8proc_isupper(input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:699](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L699) · [utf8proc.h:703](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L703)
+Source: [utf8proc.h:699](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L699) · [utf8proc.h:703](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L703) · [utf8proc.h:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L699)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40362,9 +40196,9 @@ Source: [utf8proc.h:699](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | UTF-8 text to decode, normalize or transform according to this Unicode operation. † |
 | `strlen` | `utf8proc_ssize_t` | Length or extent of the data referenced by `str`. † |
-| `codepoint_ref` | `@utf8proc_int32_t` | — |
+| `codepoint_ref` | `@utf8proc_int32_t` | Receives the Unicode code point decoded from the next UTF-8 sequence. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_utf8proc_ssize_t`.
 
@@ -40389,7 +40223,7 @@ db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoi
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:471](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L471) · [utf8proc.h:481](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L481)
+Source: [utf8proc.h:471](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L471) · [utf8proc.h:481](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L481) · [utf8proc.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L471)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40401,10 +40235,10 @@ Source: [utf8proc.h:471](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | UTF-8 text to decode, normalize or transform according to this Unicode operation. † |
 | `strlen` | `utf8proc_ssize_t` | Length or extent of the data referenced by `str`. † |
-| `dstptr` | `@@utf8proc_uint8_t` | — |
-| `options` | `utf8proc_option_t` | — |
+| `dstptr` | `@@utf8proc_uint8_t` | Receives the allocated transformed UTF-8 string. † |
+| `options` | `utf8proc_option_t` | Unicode processing flags selecting normalization, decomposition, case folding and filtering. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_utf8proc_ssize_t`.
 
@@ -40443,7 +40277,7 @@ db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:735](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L735) · [utf8proc.h:758](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L758)
+Source: [utf8proc.h:735](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L735) · [utf8proc.h:758](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L758) · [utf8proc.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L735)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40455,12 +40289,12 @@ Source: [utf8proc.h:735](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | UTF-8 text to decode, normalize or transform according to this Unicode operation. † |
 | `strlen` | `utf8proc_ssize_t` | Length or extent of the data referenced by `str`. † |
-| `dstptr` | `@@utf8proc_uint8_t` | — |
-| `options` | `utf8proc_option_t` | — |
-| `custom_func` | `utf8proc_custom_func` | — |
-| `custom_data` | `@` | — |
+| `dstptr` | `@@utf8proc_uint8_t` | Receives the allocated transformed UTF-8 string. † |
+| `options` | `utf8proc_option_t` | Unicode processing flags selecting normalization, decomposition, case folding and filtering. † |
+| `custom_func` | `utf8proc_custom_func` | Application callback mapping individual Unicode code points before normalization. † |
+| `custom_data` | `@` | Application context passed to the custom Unicode mapping callback. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_utf8proc_ssize_t`.
 
@@ -40480,7 +40314,7 @@ db\document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:762](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L762) · [utf8proc.h:768](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L768)
+Source: [utf8proc.h:762](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L762) · [utf8proc.h:768](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L768) · [utf8proc.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L762)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40571,7 +40405,7 @@ Source: [utf8proc.h:614](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `utf8proc_int32_t` | — |
+| `c` | `utf8proc_int32_t` | Unicode code point whose validity, case, category or display width is processed. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_utf8proc_int32_t`.
 
@@ -40591,7 +40425,7 @@ db\document\mongo_c_driver\utf8proc_tolower(input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L672) · [utf8proc.h:677](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L677)
+Source: [utf8proc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L672) · [utf8proc.h:677](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L677) · [utf8proc.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L672)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40603,7 +40437,7 @@ Source: [utf8proc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `utf8proc_int32_t` | — |
+| `c` | `utf8proc_int32_t` | Unicode code point whose validity, case, category or display width is processed. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_utf8proc_int32_t`.
 
@@ -40623,7 +40457,7 @@ db\document\mongo_c_driver\utf8proc_totitle(input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:686](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L686) · [utf8proc.h:691](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L691)
+Source: [utf8proc.h:686](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L686) · [utf8proc.h:691](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L691) · [utf8proc.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L686)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40635,7 +40469,7 @@ Source: [utf8proc.h:686](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `utf8proc_int32_t` | — |
+| `c` | `utf8proc_int32_t` | Unicode code point whose validity, case, category or display width is processed. † |
 
 **LMX result type:** `UTF8PROC_DLLEXPORT_utf8proc_int32_t`.
 
@@ -40655,7 +40489,7 @@ db\document\mongo_c_driver\utf8proc_toupper(input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utf8proc.h:679](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L679) · [utf8proc.h:684](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L684)
+Source: [utf8proc.h:679](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L679) · [utf8proc.h:684](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L684) · [utf8proc.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L679)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40731,7 +40565,7 @@ Source: [utf8proc.c:94](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `bson_error_reset` | — |
+| `arg1` | `bson_error_reset` | The token bson_error_reset is the function name in void (bson_error_reset)(bson_error_t **error, bson_error_t *localptr). It was misparsed as this slot; it is not a real argument. The real function clears an error object, using localptr when *error is NULL. † |
 
 ```c
 static inline void ( bson_error_reset ) ( bson_error_t * * error , bson_error_t * localptr )

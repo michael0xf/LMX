@@ -556,7 +556,7 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [quirc.h:57](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L57)
+  Source: [quirc.h:57](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L57) · [quirc.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h#L57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8de134e55c0f39b8).
 

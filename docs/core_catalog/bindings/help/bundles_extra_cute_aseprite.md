@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aseprite` | `@ase_t` | — |
+| `aseprite` | `@ase_t` | Loaded Aseprite document owning frames, layers, cels and animation metadata. † |
 
 ```c
 void cute_aseprite_free ( ase_t * aseprite )
@@ -33,8 +33,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_aseprite.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h#L109)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_aseprite](https://github.com/RandyGaul/cute_headers)
 
 
@@ -46,7 +44,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `mem_ctx` | `@` | — |
+| `mem_ctx` | `@` | Application context forwarded to the Aseprite loader's allocation callbacks. † |
 
 **LMX result type:** `@ase_t`.
 
@@ -76,9 +74,9 @@ Source: [cute_aseprite.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memory` | `const_void_ptr` | — |
-| `size` | `int` | — |
-| `mem_ctx` | `@` | — |
+| `memory` | `const_void_ptr` | Encoded Aseprite file bytes to parse from memory. † |
+| `size` | `int` | Number of encoded Aseprite input bytes. † |
+| `mem_ctx` | `@` | Application context forwarded to the Aseprite loader's allocation callbacks. † |
 
 **LMX result type:** `@ase_t`.
 
@@ -97,7 +95,5 @@ image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_siz
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_aseprite.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h#L108)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_aseprite](https://github.com/RandyGaul/cute_headers)

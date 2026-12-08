@@ -15,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pfilefunc` | `@const_zlib_filefunc64_32_def` | — |
-| `filename` | `const_void_ptr` | — |
-| `mode` | `int` | — |
+| `pfilefunc` | `@const_zlib_filefunc64_32_def` | File I/O callback table combining 32-bit and 64-bit open, seek and tell operations and their opaque context. † |
+| `filename` | `const_void_ptr` | File name passed unchanged to the selected open callback; its representation is defined by that backend. † |
+| `mode` | `int` | ZLIB_FILEFUNC_MODE bitmask selecting read/write access and existing/create behaviour. † |
 
 **LMX result type:** `voidpf`.
 
@@ -51,10 +51,10 @@ Source: [ioapi.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pfilefunc` | `@const_zlib_filefunc64_32_def` | — |
-| `filestream` | `voidpf` | — |
-| `offset` | `ZPOS64_T` | — |
-| `origin` | `int` | — |
+| `pfilefunc` | `@const_zlib_filefunc64_32_def` | File I/O callback table combining 32-bit and 64-bit open, seek and tell operations and their opaque context. † |
+| `filestream` | `voidpf` | Stream handle returned by the configured open callback. † |
+| `offset` | `ZPOS64_T` | Byte displacement passed to the seek callback relative to origin. † |
+| `origin` | `int` | Seek reference: beginning, current position or end using ZLIB_FILEFUNC_SEEK constants. † |
 
 **LMX result type:** `long`.
 
@@ -74,8 +74,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ioapi.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L170)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
@@ -86,8 +84,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pfilefunc` | `@const_zlib_filefunc64_32_def` | — |
-| `filestream` | `voidpf` | — |
+| `pfilefunc` | `@const_zlib_filefunc64_32_def` | File I/O callback table combining 32-bit and 64-bit open, seek and tell operations and their opaque context. † |
+| `filestream` | `voidpf` | Stream handle returned by the configured open callback. † |
 
 **LMX result type:** `ZPOS64_T`.
 
@@ -107,8 +105,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ioapi.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L171)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
@@ -119,7 +115,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | — |
+| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | Output callback table populated with standard C FILE-based operations. † |
 
 ```c
 void fill_fopen64_filefunc ( zlib_filefunc64_def * pzlib_filefunc_def )
@@ -137,8 +133,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ioapi.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L149)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
@@ -149,7 +143,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pzlib_filefunc_def` | `@zlib_filefunc_def` | — |
+| `pzlib_filefunc_def` | `@zlib_filefunc_def` | Output callback table populated with standard C FILE-based operations. † |
 
 ```c
 void fill_fopen_filefunc ( zlib_filefunc_def * pzlib_filefunc_def )
@@ -167,8 +161,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ioapi.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L150)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
@@ -179,8 +171,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p_filefunc64_32` | `@zlib_filefunc64_32_def` | — |
-| `p_filefunc32` | `@const_zlib_filefunc_def` | — |
+| `p_filefunc64_32` | `@zlib_filefunc64_32_def` | Output mixed-width callback table initialized from the 32-bit interface. † |
+| `p_filefunc32` | `@const_zlib_filefunc_def` | Input 32-bit file I/O callbacks to adapt. † |
 
 ```c
 void fill_zlib_filefunc64_32_def_from_filefunc32 ( zlib_filefunc64_32_def * p_filefunc64_32 , const zlib_filefunc_def * p_filefunc32 )
@@ -197,8 +189,6 @@ archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_3
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ioapi.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L173)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -283,13 +273,13 @@ Source: [unzip.c:1863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `pfile_info` | `@unz_file_info` | — |
-| `szFileName` | `@char` | — |
-| `fileNameBufferSize` | `uLong` | — |
-| `extraField` | `@` | — |
-| `extraFieldBufferSize` | `uLong` | — |
-| `szComment` | `@char` | — |
-| `commentBufferSize` | `uLong` | — |
+| `pfile_info` | `@unz_file_info` | Optional output metadata for the current member: method, sizes, CRC, timestamps and attributes. † |
+| `szFileName` | `@char` | Output buffer receiving the current archive member name. † |
+| `fileNameBufferSize` | `uLong` | Capacity in bytes of the member-name output buffer. † |
+| `extraField` | `@` | Output buffer receiving the member extra field from the central directory. † |
+| `extraFieldBufferSize` | `uLong` | Capacity in bytes of the central-directory extra-field output buffer. † |
+| `szComment` | `@char` | Output buffer receiving the comment of the current archive member. † |
+| `commentBufferSize` | `uLong` | Capacity in bytes of the member-comment output buffer. † |
 
 **LMX result type:** `int`.
 
@@ -320,13 +310,13 @@ Source: [unzip.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `pfile_info` | `@unz_file_info64` | — |
-| `szFileName` | `@char` | — |
-| `fileNameBufferSize` | `uLong` | — |
-| `extraField` | `@` | — |
-| `extraFieldBufferSize` | `uLong` | — |
-| `szComment` | `@char` | — |
-| `commentBufferSize` | `uLong` | — |
+| `pfile_info` | `@unz_file_info64` | Optional output metadata for the current member: method, sizes, CRC, timestamps and attributes. † |
+| `szFileName` | `@char` | Output buffer receiving the current archive member name. † |
+| `fileNameBufferSize` | `uLong` | Capacity in bytes of the member-name output buffer. † |
+| `extraField` | `@` | Output buffer receiving the member extra field from the central directory. † |
+| `extraFieldBufferSize` | `uLong` | Capacity in bytes of the central-directory extra-field output buffer. † |
+| `szComment` | `@char` | Output buffer receiving the comment of the current archive member. † |
+| `commentBufferSize` | `uLong` | Capacity in bytes of the member-comment output buffer. † |
 
 **LMX result type:** `int`.
 
@@ -391,7 +381,7 @@ Source: [unzip.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `file_pos` | `@unz_file_pos` | — |
+| `file_pos` | `@unz_file_pos` | Receives the current central-directory position and member number for later restoration. † |
 
 **LMX result type:** `int`.
 
@@ -422,7 +412,7 @@ Source: [unzip.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `file_pos` | `@unz64_file_pos` | — |
+| `file_pos` | `@unz64_file_pos` | Receives the current central-directory position and member number for later restoration. † |
 
 **LMX result type:** `int`.
 
@@ -455,8 +445,8 @@ Source: [unzip.c:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `szComment` | `@char` | — |
-| `uSizeBuf` | `uLong` | — |
+| `szComment` | `@char` | Output buffer receiving the archive-wide comment. † |
+| `uSizeBuf` | `uLong` | Capacity in bytes of the archive-comment output buffer. † |
 
 **LMX result type:** `int`.
 
@@ -493,7 +483,7 @@ Source: [unzip.c:1908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `pglobal_info` | `@unz_global_info` | — |
+| `pglobal_info` | `@unz_global_info` | Receives the number of archive members and the archive-comment length. † |
 
 **LMX result type:** `int`.
 
@@ -526,7 +516,7 @@ Source: [unzip.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `pglobal_info` | `@unz_global_info64` | — |
+| `pglobal_info` | `@unz_global_info64` | Receives the number of archive members and the archive-comment length. † |
 
 **LMX result type:** `int`.
 
@@ -559,8 +549,8 @@ Source: [unzip.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `buf` | `voidp` | — |
-| `len` | `uint` | — |
+| `buf` | `voidp` | Output buffer for the local-header extra field; NULL requests its size without copying. † |
+| `len` | `uint` | Capacity in bytes of the local extra-field output buffer. † |
 
 **LMX result type:** `int`.
 
@@ -668,7 +658,7 @@ Source: [unzip.c:1939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `file_pos` | `@unz_file_pos` | — |
+| `file_pos` | `@unz_file_pos` | Previously saved central-directory position and member number to restore. † |
 
 **LMX result type:** `int`.
 
@@ -699,7 +689,7 @@ Source: [unzip.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `file_pos` | `@const_unz64_file_pos` | — |
+| `file_pos` | `@const_unz64_file_pos` | Previously saved central-directory position and member number to restore. † |
 
 **LMX result type:** `int`.
 
@@ -801,8 +791,8 @@ Source: [unzip.c:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `szFileName` | `const_char_ptr` | — |
-| `iCaseSensitivity` | `int` | — |
+| `szFileName` | `const_char_ptr` | Archive member name searched in the central directory, not a host filesystem path. † |
+| `iCaseSensitivity` | `int` | Name comparison mode: 1 is case-sensitive, 2 ignores case, 0 uses the platform default. † |
 
 **LMX result type:** `int`.
 
@@ -871,7 +861,7 @@ Source: [unzip.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `pzlib_filefunc_def` | `@zlib_filefunc_def` | — |
+| `pzlib_filefunc_def` | `@zlib_filefunc_def` | Optional file I/O callbacks and context used to access the archive. † |
 
 **LMX result type:** `unzFile`.
 
@@ -903,8 +893,8 @@ Source: [unzip.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_void_ptr` | — |
-| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | — |
+| `path` | `const_void_ptr` | Archive name passed to the configured file backend; the void-pointer form permits backend-specific path representations. † |
+| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | Optional file I/O callbacks and context used to access the archive. † |
 
 **LMX result type:** `unzFile`.
 
@@ -936,7 +926,7 @@ Source: [unzip.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_void_ptr` | — |
+| `path` | `const_void_ptr` | Archive name passed to the configured file backend; the void-pointer form permits backend-specific path representations. † |
 
 **LMX result type:** `unzFile`.
 
@@ -955,8 +945,6 @@ archive\minizip\unzOpen64(input_path)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [unzip.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L168)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1001,9 +989,9 @@ Source: [unzip.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `method` | `@int` | — |
-| `level` | `@int` | — |
-| `raw` | `int` | — |
+| `method` | `@int` | Receives the stored compression method of the current member. † |
+| `level` | `@int` | Optional output for the compression level inferred from the member flags. † |
+| `raw` | `int` | If nonzero, read the compressed member bytes without inflating them. † |
 
 **LMX result type:** `int`.
 
@@ -1036,9 +1024,9 @@ Source: [unzip.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `method` | `@int` | — |
-| `level` | `@int` | — |
-| `raw` | `int` | — |
+| `method` | `@int` | Receives the stored compression method of the current member. † |
+| `level` | `@int` | Optional output for the compression level inferred from the member flags. † |
+| `raw` | `int` | If nonzero, read the compressed member bytes without inflating them. † |
 | `password` | `const_char_ptr` | Password supplied to the authentication or key-derivation operation. † |
 
 **LMX result type:** `int`.
@@ -1108,8 +1096,8 @@ Source: [unzip.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `buf` | `voidp` | — |
-| `len` | `uint` | — |
+| `buf` | `voidp` | Destination buffer for bytes read from the opened archive member. † |
+| `len` | `uint` | Maximum number of member bytes to copy to the output buffer. † |
 
 **LMX result type:** `int`.
 
@@ -1153,8 +1141,8 @@ Source: [unzip.c:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `file` | `const_char_ptr` | file to recover |
 | `fileOut` | `const_char_ptr` | output file after recovery |
 | `fileOutTmp` | `const_char_ptr` | temporary file name used for recovery |
-| `nRecovered` | `@uLong` | — |
-| `bytesRecovered` | `@uLong` | — |
+| `nRecovered` | `@uLong` | Receives the number of archive entries recovered. † |
+| `bytesRecovered` | `@uLong` | Receives the number of compressed data bytes recovered from member records. † |
 
 **LMX result type:** `int`.
 
@@ -1187,7 +1175,7 @@ Source: [mztools.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `pos` | `uLong` | — |
+| `pos` | `uLong` | Central-directory byte offset identifying the member to make current. † |
 
 **LMX result type:** `int`.
 
@@ -1218,7 +1206,7 @@ Source: [unzip.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
-| `pos` | `ZPOS64_T` | — |
+| `pos` | `ZPOS64_T` | Central-directory byte offset identifying the member to make current. † |
 
 **LMX result type:** `int`.
 
@@ -1250,9 +1238,9 @@ Source: [unzip.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fileName1` | `const_char_ptr` | — |
-| `fileName2` | `const_char_ptr` | — |
-| `iCaseSensitivity` | `int` | — |
+| `fileName1` | `const_char_ptr` | One of the two archive member names being compared. † |
+| `fileName2` | `const_char_ptr` | One of the two archive member names being compared. † |
+| `iCaseSensitivity` | `int` | Name comparison mode: 1 is case-sensitive, 2 ignores case, 0 uses the platform default. † |
 
 **LMX result type:** `int`.
 
@@ -1388,7 +1376,7 @@ Source: [unzip.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Archive member name searched in the central directory, not a host filesystem path. † |
 
 **LMX result type:** `int`.
 
@@ -1421,7 +1409,7 @@ Source: [zip.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
-| `global_comment` | `const_char_ptr` | — |
+| `global_comment` | `const_char_ptr` | Archive-wide comment to write when finalizing the ZIP. † |
 
 **LMX result type:** `int`.
 
@@ -1486,8 +1474,8 @@ Source: [zip.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
-| `uncompressed_size` | `uLong` | — |
-| `crc32` | `uLong` | — |
+| `uncompressed_size` | `uLong` | Original uncompressed size in bytes of the member supplied in raw compressed form. † |
+| `crc32` | `uLong` | CRC-32 of the original uncompressed member data for the final ZIP metadata. † |
 
 **LMX result type:** `int`.
 
@@ -1520,8 +1508,8 @@ Source: [zip.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
-| `uncompressed_size` | `ZPOS64_T` | — |
-| `crc32` | `uLong` | — |
+| `uncompressed_size` | `ZPOS64_T` | Original uncompressed size in bytes of the member supplied in raw compressed form. † |
+| `crc32` | `uLong` | CRC-32 of the original uncompressed member data for the final ZIP metadata. † |
 
 **LMX result type:** `int`.
 
@@ -1552,7 +1540,7 @@ Source: [zip.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pathname` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `append` | `int` | — |
+| `append` | `int` | Archive opening mode: 0 creates a new archive, 1 appends a new archive after existing bytes, 2 adds members to an existing ZIP. † |
 
 **LMX result type:** `zipFile`.
 
@@ -1583,9 +1571,9 @@ Source: [zip.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pathname` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `append` | `int` | — |
-| `globalcomment` | `@zipcharpc` | — |
-| `pzlib_filefunc_def` | `@zlib_filefunc_def` | — |
+| `append` | `int` | Archive opening mode: 0 creates a new archive, 1 appends a new archive after existing bytes, 2 adds members to an existing ZIP. † |
+| `globalcomment` | `@zipcharpc` | Optional output pointer to the existing archive comment when opening an archive for append. † |
+| `pzlib_filefunc_def` | `@zlib_filefunc_def` | Optional file I/O callbacks and context used to access the archive. † |
 
 **LMX result type:** `zipFile`.
 
@@ -1617,10 +1605,10 @@ Source: [zip.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pathname` | `const_void_ptr` | — |
-| `append` | `int` | — |
-| `globalcomment` | `@zipcharpc` | — |
-| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | — |
+| `pathname` | `const_void_ptr` | Archive name passed to the configured file backend; the void-pointer form permits backend-specific path representations. † |
+| `append` | `int` | Archive opening mode: 0 creates a new archive, 1 appends a new archive after existing bytes, 2 adds members to an existing ZIP. † |
+| `globalcomment` | `@zipcharpc` | Optional output pointer to the existing archive comment when opening an archive for append. † |
+| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | Optional file I/O callbacks and context used to access the archive. † |
 
 **LMX result type:** `zipFile`.
 
@@ -1640,8 +1628,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L143)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
@@ -1652,10 +1638,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pathname` | `const_void_ptr` | — |
-| `append` | `int` | — |
-| `globalcomment` | `@zipcharpc` | — |
-| `pzlib_filefunc64_32_def` | `@zlib_filefunc64_32_def` | — |
+| `pathname` | `const_void_ptr` | Archive name passed to the configured file backend; the void-pointer form permits backend-specific path representations. † |
+| `append` | `int` | Archive opening mode: 0 creates a new archive, 1 appends a new archive after existing bytes, 2 adds members to an existing ZIP. † |
+| `globalcomment` | `@zipcharpc` | Optional output pointer to the existing archive comment when opening an archive for append. † |
+| `pzlib_filefunc64_32_def` | `@zlib_filefunc64_32_def` | Optional file I/O callbacks and context used to access the archive. † |
 
 **LMX result type:** `zipFile`.
 
@@ -1675,8 +1661,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L148)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
@@ -1687,8 +1671,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pathname` | `const_void_ptr` | — |
-| `append` | `int` | — |
+| `pathname` | `const_void_ptr` | Archive name passed to the configured file backend; the void-pointer form permits backend-specific path representations. † |
+| `append` | `int` | Archive opening mode: 0 creates a new archive, 1 appends a new archive after existing bytes, 2 adds members to an existing ZIP. † |
 
 **LMX result type:** `zipFile`.
 
@@ -1708,8 +1692,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L118)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
@@ -1722,14 +1704,14 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Optional member timestamp and internal/external file attributes. † |
+| `extrafield_local` | `const_void_ptr` | Extra-field bytes written in the member local header. † |
+| `size_extrafield_local` | `uInt` | Byte length of the local-header extra field. † |
+| `extrafield_global` | `const_void_ptr` | Extra-field bytes written in the central-directory entry. † |
+| `size_extrafield_global` | `uInt` | Byte length of the central-directory extra field. † |
+| `comment` | `const_char_ptr` | Optional comment stored for this archive member. † |
+| `method` | `int` | Compression method: 0 stores bytes unchanged; Z_DEFLATED uses DEFLATE. † |
+| `level` | `int` | Compression level passed to the member compressor, including Z_DEFAULT_COMPRESSION. † |
 
 **LMX result type:** `int`.
 
@@ -1761,15 +1743,15 @@ Source: [zip.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `filename` | `const_char_ptr` | the filename in zip (if NULL, '-' without quote will be used |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `raw` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Optional member timestamp and internal/external file attributes. † |
+| `extrafield_local` | `const_void_ptr` | Extra-field bytes written in the member local header. † |
+| `size_extrafield_local` | `uInt` | Byte length of the local-header extra field. † |
+| `extrafield_global` | `const_void_ptr` | Extra-field bytes written in the central-directory entry. † |
+| `size_extrafield_global` | `uInt` | Byte length of the central-directory extra field. † |
+| `comment` | `const_char_ptr` | Optional comment stored for this archive member. † |
+| `method` | `int` | Compression method: 0 stores bytes unchanged; Z_DEFLATED uses DEFLATE. † |
+| `level` | `int` | Compression level passed to the member compressor, including Z_DEFAULT_COMPRESSION. † |
+| `raw` | `int` | If nonzero, caller supplies already-compressed bytes and later supplies the original size and CRC. † |
 
 **LMX result type:** `int`.
 
@@ -1803,16 +1785,16 @@ Source: [zip.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `raw` | `int` | — |
-| `zip64` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Optional member timestamp and internal/external file attributes. † |
+| `extrafield_local` | `const_void_ptr` | Extra-field bytes written in the member local header. † |
+| `size_extrafield_local` | `uInt` | Byte length of the local-header extra field. † |
+| `extrafield_global` | `const_void_ptr` | Extra-field bytes written in the central-directory entry. † |
+| `size_extrafield_global` | `uInt` | Byte length of the central-directory extra field. † |
+| `comment` | `const_char_ptr` | Optional comment stored for this archive member. † |
+| `method` | `int` | Compression method: 0 stores bytes unchanged; Z_DEFLATED uses DEFLATE. † |
+| `level` | `int` | Compression level passed to the member compressor, including Z_DEFAULT_COMPRESSION. † |
+| `raw` | `int` | If nonzero, caller supplies already-compressed bytes and later supplies the original size and CRC. † |
+| `zip64` | `int` | Requests a ZIP64 extended local-header field; required when the uncompressed size reaches 0xffffffff bytes. † |
 
 **LMX result type:** `int`.
 
@@ -1844,20 +1826,20 @@ Source: [zip.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `raw` | `int` | — |
-| `windowBits` | `int` | — |
-| `memLevel` | `int` | — |
-| `strategy` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Optional member timestamp and internal/external file attributes. † |
+| `extrafield_local` | `const_void_ptr` | Extra-field bytes written in the member local header. † |
+| `size_extrafield_local` | `uInt` | Byte length of the local-header extra field. † |
+| `extrafield_global` | `const_void_ptr` | Extra-field bytes written in the central-directory entry. † |
+| `size_extrafield_global` | `uInt` | Byte length of the central-directory extra field. † |
+| `comment` | `const_char_ptr` | Optional comment stored for this archive member. † |
+| `method` | `int` | Compression method: 0 stores bytes unchanged; Z_DEFLATED uses DEFLATE. † |
+| `level` | `int` | Compression level passed to the member compressor, including Z_DEFAULT_COMPRESSION. † |
+| `raw` | `int` | If nonzero, caller supplies already-compressed bytes and later supplies the original size and CRC. † |
+| `windowBits` | `int` | DEFLATE history-window setting passed to deflateInit2; raw ZIP member streams omit zlib framing. † |
+| `memLevel` | `int` | Compressor memory level passed to deflateInit2. † |
+| `strategy` | `int` | DEFLATE compression strategy passed to deflateInit2. † |
 | `password` | `const_char_ptr` | Password supplied to the authentication or key-derivation operation. † |
-| `crcForCrypting` | `uLong` | — |
+| `crcForCrypting` | `uLong` | CRC-32 of the uncompressed member, used to construct the traditional ZIP encryption header. † |
 
 **LMX result type:** `int`.
 
@@ -1891,21 +1873,21 @@ Source: [zip.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `raw` | `int` | — |
-| `windowBits` | `int` | — |
-| `memLevel` | `int` | — |
-| `strategy` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Optional member timestamp and internal/external file attributes. † |
+| `extrafield_local` | `const_void_ptr` | Extra-field bytes written in the member local header. † |
+| `size_extrafield_local` | `uInt` | Byte length of the local-header extra field. † |
+| `extrafield_global` | `const_void_ptr` | Extra-field bytes written in the central-directory entry. † |
+| `size_extrafield_global` | `uInt` | Byte length of the central-directory extra field. † |
+| `comment` | `const_char_ptr` | Optional comment stored for this archive member. † |
+| `method` | `int` | Compression method: 0 stores bytes unchanged; Z_DEFLATED uses DEFLATE. † |
+| `level` | `int` | Compression level passed to the member compressor, including Z_DEFAULT_COMPRESSION. † |
+| `raw` | `int` | If nonzero, caller supplies already-compressed bytes and later supplies the original size and CRC. † |
+| `windowBits` | `int` | DEFLATE history-window setting passed to deflateInit2; raw ZIP member streams omit zlib framing. † |
+| `memLevel` | `int` | Compressor memory level passed to deflateInit2. † |
+| `strategy` | `int` | DEFLATE compression strategy passed to deflateInit2. † |
 | `password` | `const_char_ptr` | Password supplied to the authentication or key-derivation operation. † |
-| `crcForCrypting` | `uLong` | — |
-| `zip64` | `int` | — |
+| `crcForCrypting` | `uLong` | CRC-32 of the uncompressed member, used to construct the traditional ZIP encryption header. † |
+| `zip64` | `int` | Requests a ZIP64 extended local-header field; required when the uncompressed size reaches 0xffffffff bytes. † |
 
 **LMX result type:** `int`.
 
@@ -1937,22 +1919,22 @@ Source: [zip.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `raw` | `int` | — |
-| `windowBits` | `int` | — |
-| `memLevel` | `int` | — |
-| `strategy` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Optional member timestamp and internal/external file attributes. † |
+| `extrafield_local` | `const_void_ptr` | Extra-field bytes written in the member local header. † |
+| `size_extrafield_local` | `uInt` | Byte length of the local-header extra field. † |
+| `extrafield_global` | `const_void_ptr` | Extra-field bytes written in the central-directory entry. † |
+| `size_extrafield_global` | `uInt` | Byte length of the central-directory extra field. † |
+| `comment` | `const_char_ptr` | Optional comment stored for this archive member. † |
+| `method` | `int` | Compression method: 0 stores bytes unchanged; Z_DEFLATED uses DEFLATE. † |
+| `level` | `int` | Compression level passed to the member compressor, including Z_DEFAULT_COMPRESSION. † |
+| `raw` | `int` | If nonzero, caller supplies already-compressed bytes and later supplies the original size and CRC. † |
+| `windowBits` | `int` | DEFLATE history-window setting passed to deflateInit2; raw ZIP member streams omit zlib framing. † |
+| `memLevel` | `int` | Compressor memory level passed to deflateInit2. † |
+| `strategy` | `int` | DEFLATE compression strategy passed to deflateInit2. † |
 | `password` | `const_char_ptr` | crypting password (NULL for no crypting) |
 | `crcForCrypting` | `uLong` | crc of file to compress (needed for crypting) |
-| `versionMadeBy` | `uLong` | — |
-| `flagBase` | `uLong` | — |
+| `versionMadeBy` | `uLong` | Value stored in the ZIP central-directory Version made by field. † |
+| `flagBase` | `uLong` | Base general-purpose ZIP flags, combined with flags derived from compression and encryption. † |
 
 **LMX result type:** `int`.
 
@@ -1986,23 +1968,23 @@ Source: [zip.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `raw` | `int` | — |
-| `windowBits` | `int` | — |
-| `memLevel` | `int` | — |
-| `strategy` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Optional member timestamp and internal/external file attributes. † |
+| `extrafield_local` | `const_void_ptr` | Extra-field bytes written in the member local header. † |
+| `size_extrafield_local` | `uInt` | Byte length of the local-header extra field. † |
+| `extrafield_global` | `const_void_ptr` | Extra-field bytes written in the central-directory entry. † |
+| `size_extrafield_global` | `uInt` | Byte length of the central-directory extra field. † |
+| `comment` | `const_char_ptr` | Optional comment stored for this archive member. † |
+| `method` | `int` | Compression method: 0 stores bytes unchanged; Z_DEFLATED uses DEFLATE. † |
+| `level` | `int` | Compression level passed to the member compressor, including Z_DEFAULT_COMPRESSION. † |
+| `raw` | `int` | If nonzero, caller supplies already-compressed bytes and later supplies the original size and CRC. † |
+| `windowBits` | `int` | DEFLATE history-window setting passed to deflateInit2; raw ZIP member streams omit zlib framing. † |
+| `memLevel` | `int` | Compressor memory level passed to deflateInit2. † |
+| `strategy` | `int` | DEFLATE compression strategy passed to deflateInit2. † |
 | `password` | `const_char_ptr` | Password supplied to the authentication or key-derivation operation. † |
-| `crcForCrypting` | `uLong` | — |
-| `versionMadeBy` | `uLong` | — |
-| `flagBase` | `uLong` | — |
-| `zip64` | `int` | — |
+| `crcForCrypting` | `uLong` | CRC-32 of the uncompressed member, used to construct the traditional ZIP encryption header. † |
+| `versionMadeBy` | `uLong` | Value stored in the ZIP central-directory Version made by field. † |
+| `flagBase` | `uLong` | Base general-purpose ZIP flags, combined with flags derived from compression and encryption. † |
+| `zip64` | `int` | Requests a ZIP64 extended local-header field; required when the uncompressed size reaches 0xffffffff bytes. † |
 
 **LMX result type:** `int`.
 
@@ -2039,15 +2021,15 @@ Source: [zip.c:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `zip64` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Optional member timestamp and internal/external file attributes. † |
+| `extrafield_local` | `const_void_ptr` | Extra-field bytes written in the member local header. † |
+| `size_extrafield_local` | `uInt` | Byte length of the local-header extra field. † |
+| `extrafield_global` | `const_void_ptr` | Extra-field bytes written in the central-directory entry. † |
+| `size_extrafield_global` | `uInt` | Byte length of the central-directory extra field. † |
+| `comment` | `const_char_ptr` | Optional comment stored for this archive member. † |
+| `method` | `int` | Compression method: 0 stores bytes unchanged; Z_DEFLATED uses DEFLATE. † |
+| `level` | `int` | Compression level passed to the member compressor, including Z_DEFAULT_COMPRESSION. † |
+| `zip64` | `int` | Requests a ZIP64 extended local-header field; required when the uncompressed size reaches 0xffffffff bytes. † |
 
 **LMX result type:** `int`.
 
@@ -2077,9 +2059,9 @@ Source: [zip.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pData` | `@char` | — |
-| `dataLen` | `@int` | — |
-| `sHeader` | `short` | — |
+| `pData` | `@char` | Extra-field buffer edited in place to remove blocks with the requested header identifier. † |
+| `dataLen` | `@int` | Extra-field byte length on entry, updated after matching blocks are removed. † |
+| `sHeader` | `short` | Extra-field header identifier to remove, such as 0x0001 for ZIP64. † |
 
 **LMX result type:** `int`.
 
@@ -2112,8 +2094,8 @@ Source: [zip.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
-| `buf` | `const_void_ptr` | — |
-| `len` | `uint` | — |
+| `buf` | `const_void_ptr` | Input member data to write; already compressed when the member was opened in raw mode. † |
+| `len` | `uint` | Number of input bytes to write to the current member. † |
 
 **LMX result type:** `int`.
 

@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_a98b7ab22c3a203c"></a>
 ## `msf_gif_begin`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@MsfGifState` | — |
+| `handle` | `@MsfGifState` | Состояние кодировщика GIF для создаваемой анимации. † |
 | `width` | `int` | Ширина изображения в пикселях. |
 | `height` | `int` | Высота изображения в пикселях. |
 
@@ -33,7 +35,7 @@ image\msf_gif\msf_gif_begin(input_handle input_width input_height)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [msf_gif.h:114](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L114) · [msf_gif.h:119](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119)
+Источник: [msf_gif.h:114](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L114) · [msf_gif.h:119](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119) · [msf_gif.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L119)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Репозиторий: msf_gif: msf_gif_begin](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119)
 
@@ -45,11 +47,11 @@ image\msf_gif\msf_gif_begin(input_handle input_width input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@MsfGifState` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
-| `func` | `MsfGifFileWriteFunc` | — |
-| `filePointer` | `@` | — |
+| `handle` | `@MsfGifState` | Состояние кодировщика GIF для создаваемой анимации. † |
+| `width` | `int` | Ширина изображения анимации в пикселях. † |
+| `height` | `int` | Высота изображения анимации в пикселях. † |
+| `func` | `MsfGifFileWriteFunc` | Функция обратного вызова, записывающая закодированные байты GIF в выходной поток. † |
+| `filePointer` | `@` | Контекст выходного потока, передаваемый функции записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -69,7 +71,7 @@ image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [msf_gif.h:162](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L162) · [msf_gif.h:176](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L176)
+Источник: [msf_gif.h:162](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L162) · [msf_gif.h:176](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L176) · [msf_gif.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L176)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Репозиторий: msf_gif: msf_gif_begin_to_file](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L176)
 
@@ -81,7 +83,7 @@ image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@MsfGifState` | — |
+| `handle` | `@MsfGifState` | Состояние кодировщика GIF для создаваемой анимации. † |
 
 **Тип результата LMX:** `MsfGifResult`.
 
@@ -100,7 +102,7 @@ image\msf_gif\msf_gif_end(input_handle)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [msf_gif.h:140](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L140) · [msf_gif.h:144](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L144)
+Источник: [msf_gif.h:140](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L140) · [msf_gif.h:144](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L144) · [msf_gif.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L144)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Репозиторий: msf_gif: msf_gif_end](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L144)
 
@@ -112,7 +114,7 @@ image\msf_gif\msf_gif_end(input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@MsfGifState` | — |
+| `handle` | `@MsfGifState` | Состояние кодировщика GIF для создаваемой анимации. † |
 
 **Тип результата LMX:** `int`.
 
@@ -130,9 +132,7 @@ image\msf_gif\msf_gif_end_to_file(input_handle)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [msf_gif.h:178](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L178)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [msf_gif.h:178](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L178) · [msf_gif.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L178)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Репозиторий: msf_gif: msf_gif_end_to_file](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L178)
 
@@ -144,7 +144,7 @@ image\msf_gif\msf_gif_end_to_file(input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@MsfGifState` | — |
+| `handle` | `@MsfGifState` | Состояние кодировщика GIF для создаваемой анимации. † |
 | `pixelData` | `@uint8_t` | pointer на необработанные данные framebuffer. Строки должны быть смежными в memory в format RGBA8 (или BGRA8, если вы установили `msf_gif_bgra_flag = true`). Примечание. Эта function не освобождает `pixelData`. После этого вы должны освободить его самостоятельно. |
 | `centiSecondsPerFrame` | `int` | Сколько сотых секунды должен отображаться этот frame. Примечание. Указание в сантисекундах является ограничением format GIF. |
 | `quality` | `int` | Этот parameter ограничивает максимальную точность цвета при квантовании. Фактическая точность цветопередачи динамически меняется в зависимости от количества цветов, используемых в frame. `quality` зажимается между 1 и 16. Рекомендуемое значение по умолчанию — 16. Уменьшение этого значения может привести к уменьшению размера GIF-файлов и немного более быстрому экспорту, но полученные GIF-файлы могут выглядеть заметно хуже при более сильном шаблоне сглаживания. |
@@ -166,7 +166,7 @@ image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFr
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [msf_gif.h:121](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L121) · [msf_gif.h:138](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L138)
+Источник: [msf_gif.h:121](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L121) · [msf_gif.h:138](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L138) · [msf_gif.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L138)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Репозиторий: msf_gif: msf_gif_frame](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L138)
 
@@ -178,11 +178,11 @@ image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@MsfGifState` | — |
-| `pixelData` | `@uint8_t` | — |
-| `centiSecondsPerFrame` | `int` | — |
-| `quality` | `int` | — |
-| `pitchInBytes` | `int` | — |
+| `handle` | `@MsfGifState` | Состояние кодировщика GIF для создаваемой анимации. † |
+| `pixelData` | `@uint8_t` | Пиксели кадра в RGBA8 либо BGRA8 при включённом флаге BGRA библиотеки. † |
+| `centiSecondsPerFrame` | `int` | Время показа этого кадра в сотых долях секунды. † |
+| `quality` | `int` | Запрошенное качество квантования цветов GIF. † |
+| `pitchInBytes` | `int` | Расстояние в байтах между последовательными строками пикселей кадра. † |
 
 **Тип результата LMX:** `int`.
 
@@ -200,9 +200,7 @@ image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSeco
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [msf_gif.h:177](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L177)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [msf_gif.h:177](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L177) · [msf_gif.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L177)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Репозиторий: msf_gif: msf_gif_frame_to_file](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L177)
 

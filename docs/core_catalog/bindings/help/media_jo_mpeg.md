@@ -16,10 +16,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fp` | `@FILE` | C file stream used by the operation. † |
-| `rgbx` | `const_uchar_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
-| `fps` | `int` | — |
+| `rgbx` | `const_uchar_ptr` | Input frame pixels stored as four bytes per pixel with red, green and blue followed by an unused byte. † |
+| `width` | `int` | Input frame width in pixels. † |
+| `height` | `int` | Input frame height in pixels. † |
+| `fps` | `int` | Requested MPEG video frame rate in frames per second. † |
 
 ```c
 extern void jo_write_mpeg ( FILE * fp , const unsigned char * rgbx , int width , int height , int fps )

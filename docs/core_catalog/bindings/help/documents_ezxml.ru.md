@@ -15,9 +15,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `name` | `const_char_ptr` | — |
-| `off` | `size_t` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
+| `name` | `const_char_ptr` | Имя тега элемента для создания либо поиска. † |
+| `off` | `size_t` | Байтовое смещение в тексте родителя, в котором вставляется дочерний элемент. † |
 
 **Тип результата LMX:** `ezxml_t`.
 
@@ -49,8 +49,8 @@ document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `attr` | `const_char_ptr` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
+| `attr` | `const_char_ptr` | Имя атрибута, значение которого запрашивается. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -84,8 +84,8 @@ document\markup\ezxml\ezxml_attr(input_xml input_attr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `name` | `const_char_ptr` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
+| `name` | `const_char_ptr` | Имя тега элемента для создания либо поиска. † |
 
 **Тип результата LMX:** `ezxml_t`.
 
@@ -117,7 +117,7 @@ document\markup\ezxml\ezxml_child(input_xml input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
 
 **Тип результата LMX:** `ezxml_t`.
 
@@ -149,7 +149,7 @@ document\markup\ezxml\ezxml_cut(input_xml)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -183,7 +183,7 @@ document\markup\ezxml\ezxml_error(input_xml)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
 
 ```c
 void ezxml_free ( ezxml_t xml )
@@ -215,7 +215,7 @@ document\markup\ezxml\ezxml_free(input_xml)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -244,8 +244,8 @@ ezxml_t ezxml_get ( ezxml_t xml , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `idx` | `int` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
+| `idx` | `int` | Индекс вхождения среди соседних элементов одного имени, начиная с нуля. † |
 
 **Тип результата LMX:** `ezxml_t`.
 
@@ -279,9 +279,9 @@ document\markup\ezxml\ezxml_idx(input_xml input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `dest` | `ezxml_t` | — |
-| `off` | `size_t` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
+| `dest` | `ezxml_t` | Родительский узел, под который вставляется существующий узел XML. † |
+| `off` | `size_t` | Байтовое смещение в тексте родителя, в котором вставляется дочерний элемент. † |
 
 **Тип результата LMX:** `ezxml_t`.
 
@@ -313,7 +313,7 @@ document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Имя тега элемента для создания либо поиска. † |
 
 **Тип результата LMX:** `ezxml_t`.
 
@@ -345,7 +345,7 @@ document\markup\ezxml\ezxml_new(input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `int` | — |
+| `fd` | `int` | Открытый системный файловый дескриптор с входом XML. † |
 
 **Тип результата LMX:** `ezxml_t`.
 
@@ -377,7 +377,7 @@ document\markup\ezxml\ezxml_parse_fd(input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `const_char_ptr` | — |
+| `file` | `const_char_ptr` | Путь файла XML-документа для чтения. † |
 
 **Тип результата LMX:** `ezxml_t`.
 
@@ -443,8 +443,8 @@ document\markup\ezxml\ezxml_parse_fp(input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@char` | — |
-| `len` | `size_t` | — |
+| `s` | `@char` | Изменяемый входной буфер XML, используемый разборщиком и строками полученных узлов. † |
+| `len` | `size_t` | Число входных байтов XML в переданном буфере. † |
 
 **Тип результата LMX:** `ezxml_t`.
 
@@ -478,8 +478,8 @@ document\markup\ezxml\ezxml_parse_str(input_s input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `target` | `const_char_ptr` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
+| `target` | `const_char_ptr` | Имя цели инструкции обработки, инструкции которой запрашиваются. † |
 
 **Тип результата LMX:** `const_char_ptr_ptr`.
 
@@ -513,9 +513,9 @@ document\markup\ezxml\ezxml_pi(input_xml input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `name` | `const_char_ptr` | — |
-| `value` | `const_char_ptr` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
+| `name` | `const_char_ptr` | Имя устанавливаемого либо удаляемого атрибута. † |
+| `value` | `const_char_ptr` | Текстовое значение атрибута либо ноль для его удаления. † |
 
 **Тип результата LMX:** `ezxml_t`.
 
@@ -547,8 +547,8 @@ document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `flag` | `short` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
+| `flag` | `short` | Учётные флаги узла, управляющие владением памятью имени и текста. † |
 
 **Тип результата LMX:** `ezxml_t`.
 
@@ -580,8 +580,8 @@ document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `txt` | `const_char_ptr` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
+| `txt` | `const_char_ptr` | Символьное содержимое, назначаемое элементу. † |
 
 **Тип результата LMX:** `ezxml_t`.
 
@@ -613,7 +613,7 @@ document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
+| `xml` | `ezxml_t` | Узел XML с тегом, атрибутами, текстом и связями родителя, потомков и соседей. † |
 
 **Тип результата LMX:** `@char`.
 

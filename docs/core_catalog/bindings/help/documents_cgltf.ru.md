@@ -15,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_accessor` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_accessor` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -36,8 +36,6 @@ image\scene\cgltf\cgltf_accessor_index(input_data input_object)
 
 Источник: [cgltf.h:891](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L891)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_accessor_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L891)
 
 
@@ -48,10 +46,10 @@ image\scene\cgltf\cgltf_accessor_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | — |
-| `index` | `cgltf_size` | — |
-| `out` | `@cgltf_float` | — |
-| `element_size` | `cgltf_size` | — |
+| `accessor` | `@const_cgltf_accessor` | Описание доступа к данным с видом буфера, типами элементов и компонентов, шагом, нормализацией и необязательными разреженными заменами. † |
+| `index` | `cgltf_size` | Индекс элемента внутри описания доступа, начиная с нуля. † |
+| `out` | `@cgltf_float` | Выходной массив преобразованных компонентов с плавающей точкой. † |
+| `element_size` | `cgltf_size` | Число доступных мест скалярных компонентов для возвращаемого элемента. † |
 
 **Тип результата LMX:** `cgltf_bool`.
 
@@ -71,8 +69,6 @@ image\scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out
 
 Источник: [cgltf.h:875](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L875)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_accessor_read_float](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L875)
 
 
@@ -83,8 +79,8 @@ image\scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | — |
-| `index` | `cgltf_size` | — |
+| `accessor` | `@const_cgltf_accessor` | Описание доступа к данным с видом буфера, типами элементов и компонентов, шагом, нормализацией и необязательными разреженными заменами. † |
+| `index` | `cgltf_size` | Индекс элемента внутри описания доступа, начиная с нуля. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -104,8 +100,6 @@ image\scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
 
 Источник: [cgltf.h:877](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L877)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_accessor_read_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L877)
 
 
@@ -116,10 +110,10 @@ image\scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | — |
-| `index` | `cgltf_size` | — |
-| `out` | `@cgltf_uint` | — |
-| `element_size` | `cgltf_size` | — |
+| `accessor` | `@const_cgltf_accessor` | Описание доступа к данным с видом буфера, типами элементов и компонентов, шагом, нормализацией и необязательными разреженными заменами. † |
+| `index` | `cgltf_size` | Индекс элемента внутри описания доступа, начиная с нуля. † |
+| `out` | `@cgltf_uint` | Выходной массив беззнаковых целочисленных компонентов. † |
+| `element_size` | `cgltf_size` | Число доступных мест скалярных компонентов для возвращаемого элемента. † |
 
 **Тип результата LMX:** `cgltf_bool`.
 
@@ -139,8 +133,6 @@ image\scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out 
 
 Источник: [cgltf.h:876](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L876)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_accessor_read_uint](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L876)
 
 
@@ -151,9 +143,9 @@ image\scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | — |
-| `out` | `@cgltf_float` | — |
-| `float_count` | `cgltf_size` | — |
+| `accessor` | `@const_cgltf_accessor` | Описание доступа к данным с видом буфера, типами элементов и компонентов, шагом, нормализацией и необязательными разреженными заменами. † |
+| `out` | `@cgltf_float` | Выходной массив преобразованных компонентов с плавающей точкой. † |
+| `float_count` | `cgltf_size` | Вместимость цели, измеренная скалярными значениями с плавающей точкой. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -173,8 +165,6 @@ image\scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_fl
 
 Источник: [cgltf.h:883](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L883)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_accessor_unpack_floats](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L883)
 
 
@@ -185,10 +175,10 @@ image\scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_fl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | — |
+| `accessor` | `@const_cgltf_accessor` | Описание доступа к данным с видом буфера, типами элементов и компонентов, шагом, нормализацией и необязательными разреженными заменами. † |
 | `out` | `@` | Место для результата операции. † |
-| `out_component_size` | `cgltf_size` | — |
-| `index_count` | `cgltf_size` | — |
+| `out_component_size` | `cgltf_size` | Ширина одного значения индекса в выходном представлении в байтах. † |
+| `index_count` | `cgltf_size` | Максимальное число значений индексов, помещающихся в цели. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -218,8 +208,8 @@ image\scene\cgltf\cgltf_accessor_unpack_indices(input_accessor input_out input_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `animation` | `@const_cgltf_animation` | — |
-| `object` | `@const_cgltf_animation_channel` | — |
+| `animation` | `@const_cgltf_animation` | Объект анимации, массив каналов либо интерполяторов которого содержит выбранный объект. † |
+| `object` | `@const_cgltf_animation_channel` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -239,8 +229,6 @@ image\scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
 
 Источник: [cgltf.h:904](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L904)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_animation_channel_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L904)
 
 
@@ -251,8 +239,8 @@ image\scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_animation` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_animation` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -272,8 +260,6 @@ image\scene\cgltf\cgltf_animation_index(input_data input_object)
 
 Источник: [cgltf.h:902](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L902)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_animation_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L902)
 
 
@@ -284,8 +270,8 @@ image\scene\cgltf\cgltf_animation_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `animation` | `@const_cgltf_animation` | — |
-| `object` | `@const_cgltf_animation_sampler` | — |
+| `animation` | `@const_cgltf_animation` | Объект анимации, массив каналов либо интерполяторов которого содержит выбранный объект. † |
+| `object` | `@const_cgltf_animation_sampler` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -305,8 +291,6 @@ image\scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
 
 Источник: [cgltf.h:903](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L903)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_animation_sampler_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L903)
 
 
@@ -317,8 +301,8 @@ image\scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_buffer` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_buffer` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -338,8 +322,6 @@ image\scene\cgltf\cgltf_buffer_index(input_data input_object)
 
 Источник: [cgltf.h:893](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L893)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_buffer_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L893)
 
 
@@ -350,7 +332,7 @@ image\scene\cgltf\cgltf_buffer_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `@const_cgltf_buffer_view` | — |
+| `view` | `@const_cgltf_buffer_view` | Срез буфера с родительским буфером, смещением и длиной в байтах, необязательным шагом. † |
 
 **Тип результата LMX:** `const_uint8_t_ptr`.
 
@@ -370,8 +352,6 @@ image\scene\cgltf\cgltf_buffer_view_data(input_view)
 
 Источник: [cgltf.h:871](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L871)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_buffer_view_data](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L871)
 
 
@@ -382,8 +362,8 @@ image\scene\cgltf\cgltf_buffer_view_data(input_view)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_buffer_view` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_buffer_view` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -403,8 +383,6 @@ image\scene\cgltf\cgltf_buffer_view_index(input_data input_object)
 
 Источник: [cgltf.h:892](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L892)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_buffer_view_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L892)
 
 
@@ -415,8 +393,8 @@ image\scene\cgltf\cgltf_buffer_view_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `cgltf_type` | — |
-| `component_type` | `cgltf_component_type` | — |
+| `type` | `cgltf_type` | Форма элемента доступа, например скаляр, вектор либо матрица. † |
+| `component_type` | `cgltf_component_type` | Числовое представление каждого скалярного компонента, определяющее его ширину в байтах. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -436,8 +414,6 @@ image\scene\cgltf\cgltf_calc_size(input_type input_component_type)
 
 Источник: [cgltf.h:881](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L881)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_calc_size](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L881)
 
 
@@ -448,8 +424,8 @@ image\scene\cgltf\cgltf_calc_size(input_type input_component_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_camera` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_camera` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -469,8 +445,6 @@ image\scene\cgltf\cgltf_camera_index(input_data input_object)
 
 Источник: [cgltf.h:898](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L898)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_camera_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L898)
 
 
@@ -481,7 +455,7 @@ image\scene\cgltf\cgltf_camera_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `component_type` | `cgltf_component_type` | — |
+| `component_type` | `cgltf_component_type` | Числовое представление каждого скалярного компонента, определяющее его ширину в байтах. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -501,8 +475,6 @@ image\scene\cgltf\cgltf_component_size(input_component_type)
 
 Источник: [cgltf.h:880](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L880)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_component_size](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L880)
 
 
@@ -513,8 +485,8 @@ image\scene\cgltf\cgltf_component_size(input_component_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `extras` | `@const_cgltf_extras` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `extras` | `@const_cgltf_extras` | Метаданные расположения пользовательского JSON extras объекта. † |
 | `dest` | `@char` | Целевое хранилище результата операции. † |
 | `dest_size` | `@cgltf_size` | Длина или размер данных, на которые ссылается `dest`. † |
 
@@ -608,9 +580,9 @@ image\scene\cgltf\cgltf_decode_uri(input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prim` | `@const_cgltf_primitive` | — |
-| `type` | `cgltf_attribute_type` | — |
-| `index` | `cgltf_int` | — |
+| `prim` | `@const_cgltf_primitive` | Примитив сетки, именованные атрибуты вершин которого просматриваются. † |
+| `type` | `cgltf_attribute_type` | Смысл атрибута, например позиция, нормаль, текстурная координата либо цвет. † |
+| `index` | `cgltf_int` | Номер набора атрибута, различающий повторяющиеся назначения, например несколько наборов текстурных координат. † |
 
 **Тип результата LMX:** `@const_cgltf_accessor`.
 
@@ -630,8 +602,6 @@ image\scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
 
 Источник: [cgltf.h:873](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L873)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_find_accessor](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L873)
 
 
@@ -642,7 +612,7 @@ image\scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@cgltf_data` | — |
+| `data` | `@cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
 
 ```c
 void cgltf_free ( cgltf_data * data )
@@ -660,8 +630,6 @@ image\scene\cgltf\cgltf_free(input_data)
 
 Источник: [cgltf.h:866](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L866)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_free](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L866)
 
 
@@ -672,8 +640,8 @@ image\scene\cgltf\cgltf_free(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_image` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_image` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -693,8 +661,6 @@ image\scene\cgltf\cgltf_image_index(input_data input_object)
 
 Источник: [cgltf.h:894](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L894)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_image_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L894)
 
 
@@ -705,8 +671,8 @@ image\scene\cgltf\cgltf_image_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_light` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_light` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -726,8 +692,6 @@ image\scene\cgltf\cgltf_light_index(input_data input_object)
 
 Источник: [cgltf.h:899](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L899)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_light_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L899)
 
 
@@ -738,10 +702,10 @@ image\scene\cgltf\cgltf_light_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `@const_cgltf_options` | — |
-| `size` | `cgltf_size` | — |
-| `base64` | `const_char_ptr` | — |
-| `out_data` | `@@` | — |
+| `options` | `@const_cgltf_options` | Настройки обработки ресурса с выбором типа файла и пользовательскими обработчиками памяти и файлов. † |
+| `size` | `cgltf_size` | Ожидаемая длина декодированного буфера в байтах. † |
+| `base64` | `const_char_ptr` | Текст содержимого Base64 для декодирования в двоичные данные буфера. † |
+| `out_data` | `@@` | Принимает выделенный декодированный двоичный буфер. † |
 
 **Тип результата LMX:** `cgltf_result`.
 
@@ -761,8 +725,6 @@ image\scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64
 
 Источник: [cgltf.h:859](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L859)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_load_buffer_base64](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L859)
 
 
@@ -773,9 +735,9 @@ image\scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `@const_cgltf_options` | — |
-| `data` | `@cgltf_data` | — |
-| `gltf_path` | `const_char_ptr` | — |
+| `options` | `@const_cgltf_options` | Настройки обработки ресурса с выбором типа файла и пользовательскими обработчиками памяти и файлов. † |
+| `data` | `@cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `gltf_path` | `const_char_ptr` | Путь файла ресурса, используемый как база разрешения URI внешних буферов. † |
 
 **Тип результата LMX:** `cgltf_result`.
 
@@ -795,8 +757,6 @@ image\scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
 
 Источник: [cgltf.h:854](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L854)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_load_buffers](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L854)
 
 
@@ -807,8 +767,8 @@ image\scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_material` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_material` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -828,8 +788,6 @@ image\scene\cgltf\cgltf_material_index(input_data input_object)
 
 Источник: [cgltf.h:890](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L890)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_material_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L890)
 
 
@@ -840,8 +798,8 @@ image\scene\cgltf\cgltf_material_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_mesh` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_mesh` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -861,8 +819,6 @@ image\scene\cgltf\cgltf_mesh_index(input_data input_object)
 
 Источник: [cgltf.h:889](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L889)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_mesh_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L889)
 
 
@@ -873,8 +829,8 @@ image\scene\cgltf\cgltf_mesh_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_node` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_node` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -894,8 +850,6 @@ image\scene\cgltf\cgltf_node_index(input_data input_object)
 
 Источник: [cgltf.h:900](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L900)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_node_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L900)
 
 
@@ -906,8 +860,8 @@ image\scene\cgltf\cgltf_node_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `@const_cgltf_node` | — |
-| `out_matrix` | `@cgltf_float` | — |
+| `node` | `@const_cgltf_node` | Узел сцены с матрицей либо переносом, поворотом и масштабом, а также связью с родителем. † |
+| `out_matrix` | `@cgltf_float` | Буфер локального преобразования узла 4×4 с хранением по столбцам. † |
 
 ```c
 void cgltf_node_transform_local ( const cgltf_node * node , cgltf_float * out_matrix )
@@ -925,8 +879,6 @@ image\scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
 
 Источник: [cgltf.h:868](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L868)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_node_transform_local](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L868)
 
 
@@ -937,8 +889,8 @@ image\scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `@const_cgltf_node` | — |
-| `out_matrix` | `@cgltf_float` | — |
+| `node` | `@const_cgltf_node` | Узел сцены с матрицей либо переносом, поворотом и масштабом, а также связью с родителем. † |
+| `out_matrix` | `@cgltf_float` | Буфер мирового преобразования 4×4 с учётом родителей и хранением по столбцам. † |
 
 ```c
 void cgltf_node_transform_world ( const cgltf_node * node , cgltf_float * out_matrix )
@@ -956,8 +908,6 @@ image\scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
 
 Источник: [cgltf.h:869](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L869)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_node_transform_world](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L869)
 
 
@@ -968,7 +918,7 @@ image\scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `cgltf_type` | — |
+| `type` | `cgltf_type` | Форма элемента доступа, например скаляр, вектор либо матрица. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -988,8 +938,6 @@ image\scene\cgltf\cgltf_num_components(input_type)
 
 Источник: [cgltf.h:879](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L879)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_num_components](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L879)
 
 
@@ -1000,10 +948,10 @@ image\scene\cgltf\cgltf_num_components(input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `@const_cgltf_options` | — |
-| `data` | `const_void_ptr` | — |
-| `size` | `cgltf_size` | — |
-| `out_data` | `@@cgltf_data` | — |
+| `options` | `@const_cgltf_options` | Настройки обработки ресурса с выбором типа файла и пользовательскими обработчиками памяти и файлов. † |
+| `data` | `const_void_ptr` | Байты закодированного файла glTF JSON либо GLB для разбора. † |
+| `size` | `cgltf_size` | Число доступных закодированных байтов ресурса во входе. † |
+| `out_data` | `@@cgltf_data` | Принимает выделенный разобранный граф ресурса glTF. † |
 
 **Тип результата LMX:** `cgltf_result`.
 
@@ -1023,8 +971,6 @@ image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data
 
 Источник: [cgltf.h:843](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L843)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_parse](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L843)
 
 
@@ -1035,9 +981,9 @@ image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `@const_cgltf_options` | — |
+| `options` | `@const_cgltf_options` | Настройки обработки ресурса с выбором типа файла и пользовательскими обработчиками памяти и файлов. † |
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `out_data` | `@@cgltf_data` | — |
+| `out_data` | `@@cgltf_data` | Принимает выделенный разобранный граф ресурса glTF. † |
 
 **Тип результата LMX:** `cgltf_result`.
 
@@ -1067,8 +1013,8 @@ image\scene\cgltf\cgltf_parse_file(input_options input_path input_out_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_sampler` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_sampler` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -1088,8 +1034,6 @@ image\scene\cgltf\cgltf_sampler_index(input_data input_object)
 
 Источник: [cgltf.h:896](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L896)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_sampler_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L896)
 
 
@@ -1100,8 +1044,8 @@ image\scene\cgltf\cgltf_sampler_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_scene` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_scene` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -1121,8 +1065,6 @@ image\scene\cgltf\cgltf_scene_index(input_data input_object)
 
 Источник: [cgltf.h:901](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L901)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_scene_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L901)
 
 
@@ -1133,8 +1075,8 @@ image\scene\cgltf\cgltf_scene_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_skin` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_skin` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -1154,8 +1096,6 @@ image\scene\cgltf\cgltf_skin_index(input_data input_object)
 
 Источник: [cgltf.h:897](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L897)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_skin_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L897)
 
 
@@ -1166,8 +1106,8 @@ image\scene\cgltf\cgltf_skin_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_texture` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
+| `object` | `@const_cgltf_texture` | Объект внутри массива ресурса либо анимации, индекс которого начиная с нуля запрашивается. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -1187,8 +1127,6 @@ image\scene\cgltf\cgltf_texture_index(input_data input_object)
 
 Источник: [cgltf.h:895](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L895)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_texture_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L895)
 
 
@@ -1199,7 +1137,7 @@ image\scene\cgltf\cgltf_texture_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@cgltf_data` | — |
+| `data` | `@cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
 
 **Тип результата LMX:** `cgltf_result`.
 
@@ -1219,8 +1157,6 @@ image\scene\cgltf\cgltf_validate(input_data)
 
 Источник: [cgltf.h:864](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L864)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_validate](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L864)
 
 
@@ -1231,10 +1167,10 @@ image\scene\cgltf\cgltf_validate(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `@const_cgltf_options` | — |
-| `buffer` | `@char` | — |
-| `size` | `cgltf_size` | — |
-| `data` | `@const_cgltf_data` | — |
+| `options` | `@const_cgltf_options` | Параметр настроек, сохраняемый интерфейсом записи и не используемый реализацией записи JSON. † |
+| `buffer` | `@char` | Буфер для сериализованного JSON либо ноль для запроса только требуемого размера. † |
+| `size` | `cgltf_size` | Вместимость выходного буфера в байтах, включая завершающий ноль. † |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
 
 **Тип результата LMX:** `cgltf_size`.
 
@@ -1254,8 +1190,6 @@ image\scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
 
 Источник: [cgltf_write.h:43](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf_write.h#L43)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_write](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf_write.h#L43)
 
 
@@ -1266,9 +1200,9 @@ image\scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `@const_cgltf_options` | — |
+| `options` | `@const_cgltf_options` | Настройки обработки ресурса с выбором типа файла и пользовательскими обработчиками памяти и файлов. † |
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `data` | `@const_cgltf_data` | — |
+| `data` | `@const_cgltf_data` | Разобранный граф ресурса glTF со сценами, узлами, сетками, материалами, способами доступа и буферами. † |
 
 **Тип результата LMX:** `cgltf_result`.
 

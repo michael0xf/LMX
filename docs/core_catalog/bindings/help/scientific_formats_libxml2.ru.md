@@ -15,9 +15,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_htmlElemDesc` | — |
-| `arg2` | `@const_xmlChar` | — |
-| `arg3` | `int` | — |
+| `arg1` | `@const_htmlElemDesc` | Прежнее поле «описание элемента»; данная устаревшая заглушка совместимости игнорирует его и всегда возвращает HTML_VALID. † |
+| `arg2` | `@const_xmlChar` | Прежнее поле «имя атрибута»; данная устаревшая заглушка совместимости игнорирует его и всегда возвращает HTML_VALID. † |
+| `arg3` | `int` | Прежнее поле «флаг разрешения устаревших атрибутов»; данная устаревшая заглушка совместимости игнорирует его и всегда возвращает HTML_VALID. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_htmlStatus`.
 
@@ -37,7 +37,7 @@ document\html\libxml2\htmlAttrAllowed(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [HTMLparser.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L380) · [HTMLparser.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L384)
+Источник: [HTMLparser.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L380) · [HTMLparser.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L384) · [HTMLparser.c:5457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5457)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -570,10 +570,10 @@ document\html\libxml2\htmlDefaultSAXHandlerInit()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@xmlOutputBuffer` | — |
-| `cur` | `@xmlDoc` | — |
-| `encoding` | `const_char_ptr` | — |
-| `format` | `int` | — |
+| `buf` | `@xmlOutputBuffer` | Приёмник вывода XML/HTML с буфером байтов, преобразованием кодировки и обработчиками записи и закрытия. † |
+| `cur` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `encoding` | `const_char_ptr` | Имя кодировки символов для сериализации XML/HTML-вывода. † |
+| `format` | `int` | Признак форматированного вывода документа с отступами. † |
 
 ```c
 XMLPUBFUN void htmlDocContentDumpFormatOutput ( xmlOutputBuffer * buf , xmlDoc * cur , const char * encoding , int format )
@@ -591,8 +591,6 @@ document\html\libxml2\htmlDocContentDumpFormatOutput(input_buf input_cur input_e
 
 Источник: [HTMLtree.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L104)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -603,9 +601,9 @@ document\html\libxml2\htmlDocContentDumpFormatOutput(input_buf input_cur input_e
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@xmlOutputBuffer` | — |
-| `cur` | `@xmlDoc` | — |
-| `encoding` | `const_char_ptr` | — |
+| `buf` | `@xmlOutputBuffer` | Приёмник вывода XML/HTML с буфером байтов, преобразованием кодировки и обработчиками записи и закрытия. † |
+| `cur` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `encoding` | `const_char_ptr` | Имя кодировки символов для сериализации XML/HTML-вывода. † |
 
 ```c
 XMLPUBFUN void htmlDocContentDumpOutput ( xmlOutputBuffer * buf , xmlDoc * cur , const char * encoding )
@@ -622,8 +620,6 @@ document\html\libxml2\htmlDocContentDumpOutput(input_buf input_cur input_encodin
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [HTMLtree.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L100)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -742,8 +738,8 @@ document\html\libxml2\htmlDocDumpMemoryFormat(input_cur input_mem input_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_htmlElemDesc` | — |
-| `arg2` | `@const_xmlChar` | — |
+| `arg1` | `@const_htmlElemDesc` | Прежнее поле «описание родительского элемента»; данная устаревшая заглушка совместимости игнорирует его и всегда возвращает 1. † |
+| `arg2` | `@const_xmlChar` | Прежнее поле «имя дочернего элемента»; данная устаревшая заглушка совместимости игнорирует его и всегда возвращает 1. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -761,9 +757,7 @@ document\html\libxml2\htmlElementAllowedHere(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [HTMLparser.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L386)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [HTMLparser.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L386) · [HTMLparser.c:5430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5430)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -775,8 +769,8 @@ document\html\libxml2\htmlElementAllowedHere(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_htmlElemDesc` | — |
-| `arg2` | `@const_htmlElemDesc` | — |
+| `arg1` | `@const_htmlElemDesc` | Прежнее поле «описание родительского элемента»; данная устаревшая заглушка совместимости игнорирует его и всегда возвращает HTML_VALID. † |
+| `arg2` | `@const_htmlElemDesc` | Прежнее поле «описание дочернего элемента»; данная устаревшая заглушка совместимости игнорирует его и всегда возвращает HTML_VALID. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_htmlStatus`.
 
@@ -794,9 +788,7 @@ document\html\libxml2\htmlElementStatusHere(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [HTMLparser.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L388)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [HTMLparser.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L388) · [HTMLparser.c:5443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5443)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -1363,10 +1355,10 @@ document\html\libxml2\htmlNodeDumpFile(input_out input_doc input_cur)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `doc` | `@xmlDoc` | — |
-| `cur` | `@xmlNode` | — |
-| `encoding` | `const_char_ptr` | — |
-| `format` | `int` | — |
+| `doc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `cur` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
+| `encoding` | `const_char_ptr` | Имя кодировки символов для сериализации XML/HTML-вывода. † |
+| `format` | `int` | Признак форматированного вывода документа с отступами. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1396,11 +1388,11 @@ document\html\libxml2\htmlNodeDumpFileFormat(input_out input_doc input_cur input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@xmlOutputBuffer` | — |
-| `doc` | `@xmlDoc` | — |
-| `cur` | `@xmlNode` | — |
-| `encoding` | `const_char_ptr` | — |
-| `format` | `int` | — |
+| `buf` | `@xmlOutputBuffer` | Приёмник вывода XML/HTML с буфером байтов, преобразованием кодировки и обработчиками записи и закрытия. † |
+| `doc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `cur` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
+| `encoding` | `const_char_ptr` | Имя кодировки символов для сериализации XML/HTML-вывода. † |
+| `format` | `int` | Признак форматированного вывода документа с отступами. † |
 
 ```c
 XMLPUBFUN void htmlNodeDumpFormatOutput ( xmlOutputBuffer * buf , xmlDoc * doc , xmlNode * cur , const char * encoding , int format )
@@ -1418,8 +1410,6 @@ document\html\libxml2\htmlNodeDumpFormatOutput(input_buf input_doc input_cur inp
 
 Источник: [HTMLtree.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L94)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -1430,10 +1420,10 @@ document\html\libxml2\htmlNodeDumpFormatOutput(input_buf input_doc input_cur inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@xmlOutputBuffer` | — |
-| `doc` | `@xmlDoc` | — |
-| `cur` | `@xmlNode` | — |
-| `encoding` | `const_char_ptr` | — |
+| `buf` | `@xmlOutputBuffer` | Приёмник вывода XML/HTML с буфером байтов, преобразованием кодировки и обработчиками записи и закрытия. † |
+| `doc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `cur` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
+| `encoding` | `const_char_ptr` | Имя кодировки символов для сериализации XML/HTML-вывода. † |
 
 ```c
 XMLPUBFUN void htmlNodeDumpOutput ( xmlOutputBuffer * buf , xmlDoc * doc , xmlNode * cur , const char * encoding )
@@ -1451,8 +1441,6 @@ document\html\libxml2\htmlNodeDumpOutput(input_buf input_doc input_cur input_enc
 
 Источник: [HTMLtree.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L89)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -1463,8 +1451,8 @@ document\html\libxml2\htmlNodeDumpOutput(input_buf input_doc input_cur input_enc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@xmlNode` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
+| `arg2` | `int` | Прежнее поле «флаг разрешения устаревших элементов»; данная устаревшая заглушка совместимости игнорирует его и всегда возвращает HTML_VALID. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_htmlStatus`.
 
@@ -1482,9 +1470,7 @@ document\html\libxml2\htmlNodeStatus(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [HTMLparser.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L390)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [HTMLparser.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L390) · [HTMLparser.c:5472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5472)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -1496,7 +1482,7 @@ document\html\libxml2\htmlNodeStatus(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@htmlParserCtxt` | — |
+| `ctxt` | `@htmlParserCtxt` | Контекст разборщика с входным потоком, построением текущего документа и дерева, настройками разбора и состоянием ошибки. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -1515,8 +1501,6 @@ document\html\libxml2\htmlParseCharRef(input_ctxt)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [HTMLparser.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L135)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -1675,8 +1659,8 @@ document\html\libxml2\htmlParseElement(input_ctxt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@htmlParserCtxt` | — |
-| `str` | `@@const_xmlChar` | — |
+| `ctxt` | `@htmlParserCtxt` | Контекст разборщика с входным потоком, построением текущего документа и дерева, настройками разбора и состоянием ошибки. † |
+| `str` | `@@const_xmlChar` | Принимает разобранное имя ссылки на сущность. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_const_htmlEntityDesc`.
 
@@ -1695,8 +1679,6 @@ document\html\libxml2\htmlParseEntityRef(input_ctxt input_str)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [HTMLparser.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L131)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -3306,10 +3288,10 @@ document\xml\libxml2\xmlAllocParserInputBuffer(input_enc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@xmlBuffer` | — |
-| `doc` | `@xmlDoc` | — |
-| `attr` | `@xmlAttr` | — |
-| `string` | `@const_xmlChar` | — |
+| `buf` | `@xmlBuffer` | Расширяемый буфер байтов с содержимым, занятой длиной и правилом выделения памяти. † |
+| `doc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `attr` | `@xmlAttr` | Узел атрибута XML с именем, пространством имён и текстовым значением. † |
+| `string` | `@const_xmlChar` | Текст значения атрибута для экранирования в буфере сериализации. † |
 
 ```c
 XMLPUBFUN void xmlAttrSerializeTxtContent ( xmlBuffer * buf , xmlDoc * doc , xmlAttr * attr , const xmlChar * string )
@@ -3326,8 +3308,6 @@ document\xml\libxml2\xmlAttrSerializeTxtContent(input_buf input_doc input_attr i
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tree.h:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1310)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -4683,8 +4663,8 @@ document\xml\libxml2\xmlBufferResize(input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@xmlBuffer` | — |
-| `scheme` | `xmlBufferAllocationScheme` | — |
+| `buf` | `@xmlBuffer` | Расширяемый буфер байтов с содержимым, занятой длиной и правилом выделения памяти. † |
+| `scheme` | `xmlBufferAllocationScheme` | Стратегия роста и выделения памяти буфера libxml. † |
 
 ```c
 XMLPUBFUN void xmlBufferSetAllocationScheme ( xmlBuffer * buf , xmlBufferAllocationScheme scheme )
@@ -4701,8 +4681,6 @@ document\xml\libxml2\xmlBufferSetAllocationScheme(input_buf input_scheme)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tree.h:1546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1546)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -6245,8 +6223,8 @@ document\xml\libxml2\xmlCheckFilename(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlParserCtxt` | — |
-| `ret` | `@xmlParserInput` | — |
+| `ctxt` | `@xmlParserCtxt` | Контекст разборщика с входным потоком, построением текущего документа и дерева, настройками разбора и состоянием ошибки. † |
+| `ret` | `@xmlParserInput` | Входной поток разборщика с буфером байтов, текущей позицией, кодировкой и местом источника. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_xmlParserInput`.
 
@@ -6265,8 +6243,6 @@ document\xml\libxml2\xmlCheckHTTPInput(input_ctxt input_ret)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xmlIO.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L322)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -6884,9 +6860,9 @@ document\xml\libxml2\xmlCopyAttributeTable(input_table)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `int` | — |
-| `out` | `@xmlChar` | — |
-| `val` | `int` | — |
+| `len` | `int` | Устаревший параметр длины закодированного символа API копирования символа. † |
+| `out` | `@xmlChar` | Место записи байтов UTF-8 переданного символа. † |
+| `val` | `int` | Значение символа Unicode для кодирования. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -6905,8 +6881,6 @@ document\xml\libxml2\xmlCopyChar(input_len input_out input_val)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [parserInternals.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L533)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -9644,14 +9618,14 @@ document\xml\libxml2\xmlDOMWrapAdoptNode(input_ctxt input_sourceDoc input_node i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlDOMWrapCtxt` | — |
-| `sourceDoc` | `@xmlDoc` | — |
-| `node` | `@xmlNode` | — |
-| `clonedNode` | `@@xmlNode` | — |
-| `destDoc` | `@xmlDoc` | — |
-| `destParent` | `@xmlNode` | — |
-| `deep` | `int` | — |
-| `options` | `int` | — |
+| `ctxt` | `@xmlDOMWrapCtxt` | Контекст DOM-обёртки для клонирования, удаления или согласования узлов между документами и пространствами имён. † |
+| `sourceDoc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `node` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
+| `clonedNode` | `@@xmlNode` | Принимает клонированный узел, созданный для целевого документа. † |
+| `destDoc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `destParent` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
+| `deep` | `int` | Признак клонирования дочерних узлов вместе с выбранным узлом. † |
+| `options` | `int` | Флаги управления этой операцией согласования узлов или пространств имён DOM. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9670,8 +9644,6 @@ document\xml\libxml2\xmlDOMWrapCloneNode(input_ctxt input_sourceDoc input_node i
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tree.h:1453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1453)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -9745,9 +9717,9 @@ document\xml\libxml2\xmlDOMWrapNewCtxt()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlDOMWrapCtxt` | — |
-| `elem` | `@xmlNode` | — |
-| `options` | `int` | — |
+| `ctxt` | `@xmlDOMWrapCtxt` | Контекст DOM-обёртки для клонирования, удаления или согласования узлов между документами и пространствами имён. † |
+| `elem` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
+| `options` | `int` | Флаги управления этой операцией согласования узлов или пространств имён DOM. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9767,8 +9739,6 @@ document\xml\libxml2\xmlDOMWrapReconcileNamespaces(input_ctxt input_elem input_o
 
 Источник: [tree.h:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1437)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -9779,10 +9749,10 @@ document\xml\libxml2\xmlDOMWrapReconcileNamespaces(input_ctxt input_elem input_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlDOMWrapCtxt` | — |
-| `doc` | `@xmlDoc` | — |
-| `node` | `@xmlNode` | — |
-| `options` | `int` | — |
+| `ctxt` | `@xmlDOMWrapCtxt` | Контекст DOM-обёртки для клонирования, удаления или согласования узлов между документами и пространствами имён. † |
+| `doc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `node` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
+| `options` | `int` | Флаги управления этой операцией согласования узлов или пространств имён DOM. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9801,8 +9771,6 @@ document\xml\libxml2\xmlDOMWrapRemoveNode(input_ctxt input_doc input_node input_
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tree.h:1448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1448)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -10693,9 +10661,9 @@ document\xml\libxml2\xmlDictSize(input_dict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hinstDLL` | `@` | — |
-| `fdwReason` | `ulong` | — |
-| `lpvReserved` | `@` | — |
+| `hinstDLL` | `@` | Параметр экземпляра модуля обработчика DLL Windows; эта точка входа его не использует. † |
+| `fdwReason` | `ulong` | Причина уведомления DLL Windows, например присоединение или отсоединение процесса либо потока. † |
+| `lpvReserved` | `@` | Зарезервированный параметр обработчика DLL Windows; не используется этой точкой входа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10714,8 +10682,6 @@ document\xml\libxml2\xmlDllMain(input_hinstDLL input_fdwReason input_lpvReserved
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [threads.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/threads.h#L70)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -11447,7 +11413,7 @@ document\xml\libxml2\xmlEncodeEntitiesReentrant(input_doc input_input)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@const_xmlDoc` | — |
+| `doc` | `@const_xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
 | `input` | `@const_xmlChar` | Входные данные, используемые операцией. † |
 
 **Тип результата LMX:** `@xmlChar`.
@@ -13526,9 +13492,9 @@ document\xml\libxml2\xmlGetNsList(input_doc input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@const_xmlDoc` | — |
-| `node` | `@const_xmlNode` | — |
-| `out` | `@@@xmlNs` | — |
+| `doc` | `@const_xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `node` | `@const_xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
+| `out` | `@@@xmlNs` | Принимает список объявлений пространств имён, действующих для выбранного узла. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13547,8 +13513,6 @@ document\xml\libxml2\xmlGetNsListSafe(input_doc input_node input_out)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tree.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1187)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -14248,8 +14212,8 @@ document\xml\libxml2\xmlHashCreateDict(input_size input_dict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `entry` | `@` | — |
-| `name` | `@const_xmlChar` | — |
+| `entry` | `@` | Выделенная память полезных данных элемента хеш-таблицы для освобождения. † |
+| `name` | `@const_xmlChar` | Имя элемента, переданное интерфейсом обработчика освобождения хеш-таблицы. † |
 
 ```c
 XMLPUBFUN void xmlHashDefaultDeallocator ( void * entry , const xmlChar * name )
@@ -14266,8 +14230,6 @@ document\xml\libxml2\xmlHashDefaultDeallocator(input_entry input_name)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [hash.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L103)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -14912,7 +14874,7 @@ document\xml\libxml2\xmlHashUpdateEntry3(input_hash input_name input_name2 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@` | — |
+| `context` | `@` | Прежнее поле «контекст HTTP-клиента»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -14930,9 +14892,7 @@ document\xml\libxml2\xmlIOHTTPClose(input_context)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [xmlIO.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L378)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [xmlIO.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L378) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -15006,8 +14966,8 @@ document\xml\libxml2\xmlIOHTTPOpen(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `post_uri` | `const_char_ptr` | — |
-| `compression` | `int` | — |
+| `post_uri` | `const_char_ptr` | Прежнее поле «URI назначения отправки HTTP»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
+| `compression` | `int` | Прежнее поле «настройка сжатия отправки HTTP»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_void`.
 
@@ -15025,9 +14985,7 @@ document\xml\libxml2\xmlIOHTTPOpenW(input_post_uri input_compression)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [xmlIO.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L368)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [xmlIO.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L368) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -15039,9 +14997,9 @@ document\xml\libxml2\xmlIOHTTPOpenW(input_post_uri input_compression)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@` | — |
-| `buffer` | `@char` | — |
-| `len` | `int` | — |
+| `context` | `@` | Прежнее поле «контекст HTTP-клиента»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
+| `buffer` | `@char` | Прежнее поле «буфер приёма HTTP»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
+| `len` | `int` | Прежнее поле «вместимость буфера приёма в байтах»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -15059,9 +15017,7 @@ document\xml\libxml2\xmlIOHTTPRead(input_context input_buffer input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [xmlIO.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L373)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [xmlIO.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L373) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -16009,7 +15965,7 @@ document\xml\libxml2\xmlLastElementChild(input_parent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `val` | `int` | — |
+| `val` | `int` | Признак включения записи номеров строк по умолчанию. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -16028,8 +15984,6 @@ document\xml\libxml2\xmlLineNumbersDefault(input_val)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [parser.h:1425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1425)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -17129,9 +17083,9 @@ document\xml\libxml2\xmlLookupCharEncodingHandler(input_enc input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | — |
-| `file` | `const_char_ptr` | — |
-| `line` | `int` | — |
+| `size` | `size_t` | Запрошенный размер выделения памяти в байтах, записываемый с диагностикой места исходника. † |
+| `file` | `const_char_ptr` | Имя исходного файла, присоединяемое к диагностике памяти или ошибки. † |
+| `line` | `int` | Номер строки исходника, присоединяемый к диагностике памяти или ошибки. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_void`.
 
@@ -17151,8 +17105,6 @@ document\xml\libxml2\xmlMallocAtomicLoc(input_size input_file input_line)
 
 Источник: [xmlmemory.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L193)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -17163,9 +17115,9 @@ document\xml\libxml2\xmlMallocAtomicLoc(input_size input_file input_line)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | — |
-| `file` | `const_char_ptr` | — |
-| `line` | `int` | — |
+| `size` | `size_t` | Запрошенный размер выделения памяти в байтах, записываемый с диагностикой места исходника. † |
+| `file` | `const_char_ptr` | Имя исходного файла, присоединяемое к диагностике памяти или ошибки. † |
+| `line` | `int` | Номер строки исходника, присоединяемый к диагностике памяти или ошибки. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_void`.
 
@@ -17184,8 +17136,6 @@ document\xml\libxml2\xmlMallocLoc(input_size input_file input_line)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xmlmemory.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L187)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -17258,7 +17208,7 @@ document\xml\libxml2\xmlMemDisplay(input_fp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fp` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `nbBytes` | `long` | — |
+| `nbBytes` | `long` | Объём недавно выделенной памяти для включения в диагностический вывод. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_void`.
 
@@ -17458,7 +17408,7 @@ document\xml\libxml2\xmlMemSetup(input_freeFunc input_mallocFunc input_reallocFu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fp` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `nr` | `int` | — |
+| `nr` | `int` | Максимальное число записей выделения памяти для вывода. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_void`.
 
@@ -17521,8 +17471,8 @@ document\xml\libxml2\xmlMemSize(input_ptr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `file` | `const_char_ptr` | — |
-| `line` | `int` | — |
+| `file` | `const_char_ptr` | Имя исходного файла, присоединяемое к диагностике памяти или ошибки. † |
+| `line` | `int` | Номер строки исходника, присоединяемый к диагностике памяти или ошибки. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_char`.
 
@@ -17713,7 +17663,7 @@ document\xml\libxml2\xmlModuleFree(input_module)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `options` | `int` | — |
+| `options` | `int` | Флаги режима загрузки динамического модуля. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_xmlModule`.
 
@@ -17841,7 +17791,7 @@ document\xml\libxml2\xmlMutexUnlock(input_tok)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Прежнее поле «контекст HTTP-клиента»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_const_char`.
 
@@ -17859,9 +17809,7 @@ document\xml\libxml2\xmlNanoHTTPAuthHeader(input_ctx)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L69)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nanohttp.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L69) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -17903,7 +17851,7 @@ document\xml\libxml2\xmlNanoHTTPCleanup()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Прежнее поле «контекст HTTP-клиента»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_void`.
 
@@ -17921,9 +17869,7 @@ document\xml\libxml2\xmlNanoHTTPClose(input_ctx)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L95)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nanohttp.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L95) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -17935,7 +17881,7 @@ document\xml\libxml2\xmlNanoHTTPClose(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Прежнее поле «контекст HTTP-клиента»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -17953,9 +17899,7 @@ document\xml\libxml2\xmlNanoHTTPContentLength(input_ctx)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L75)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nanohttp.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L75) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -17967,7 +17911,7 @@ document\xml\libxml2\xmlNanoHTTPContentLength(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Прежнее поле «контекст HTTP-клиента»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_const_char`.
 
@@ -17985,9 +17929,7 @@ document\xml\libxml2\xmlNanoHTTPEncoding(input_ctx)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L78)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nanohttp.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L78) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -17999,9 +17941,9 @@ document\xml\libxml2\xmlNanoHTTPEncoding(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `URL` | `const_char_ptr` | — |
+| `URL` | `const_char_ptr` | Прежнее поле «URL запроса или прокси»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `contentType` | `@@char` | — |
+| `contentType` | `@@char` | Выход совместимости для Content-Type; данная сохранённая заглушка HTTP очищает переданное место результата до NULL. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -18019,7 +17961,7 @@ document\xml\libxml2\xmlNanoHTTPFetch(input_URL input_filename input_contentType
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L35)
+Источник: [nanohttp.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L35) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18061,12 +18003,12 @@ document\xml\libxml2\xmlNanoHTTPInit()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `URL` | `const_char_ptr` | — |
-| `method` | `const_char_ptr` | — |
-| `input` | `const_char_ptr` | — |
-| `contentType` | `@@char` | — |
-| `headers` | `const_char_ptr` | — |
-| `ilen` | `int` | — |
+| `URL` | `const_char_ptr` | Прежнее поле «URL запроса или прокси»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
+| `method` | `const_char_ptr` | Прежнее поле «метод HTTP-запроса»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
+| `input` | `const_char_ptr` | Прежнее поле «текст тела HTTP-запроса»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
+| `contentType` | `@@char` | Выход совместимости для Content-Type; данная сохранённая заглушка HTTP очищает переданное место результата до NULL. † |
+| `headers` | `const_char_ptr` | Прежнее поле «дополнительные заголовки HTTP-запроса»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
+| `ilen` | `int` | Прежнее поле «длина тела запроса в байтах»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_void`.
 
@@ -18084,9 +18026,7 @@ document\xml\libxml2\xmlNanoHTTPMethod(input_URL input_method input_input input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L40)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nanohttp.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L40) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18098,13 +18038,13 @@ document\xml\libxml2\xmlNanoHTTPMethod(input_URL input_method input_input input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `URL` | `const_char_ptr` | — |
-| `method` | `const_char_ptr` | — |
-| `input` | `const_char_ptr` | — |
-| `contentType` | `@@char` | — |
-| `redir` | `@@char` | — |
-| `headers` | `const_char_ptr` | — |
-| `ilen` | `int` | — |
+| `URL` | `const_char_ptr` | Прежнее поле «URL запроса или прокси»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
+| `method` | `const_char_ptr` | Прежнее поле «метод HTTP-запроса»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
+| `input` | `const_char_ptr` | Прежнее поле «текст тела HTTP-запроса»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
+| `contentType` | `@@char` | Выход совместимости для Content-Type; данная сохранённая заглушка HTTP очищает переданное место результата до NULL. † |
+| `redir` | `@@char` | Выход совместимости для URL перенаправления; данная сохранённая заглушка HTTP очищает переданное место результата до NULL. † |
+| `headers` | `const_char_ptr` | Прежнее поле «дополнительные заголовки HTTP-запроса»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
+| `ilen` | `int` | Прежнее поле «длина тела запроса в байтах»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_void`.
 
@@ -18122,9 +18062,7 @@ document\xml\libxml2\xmlNanoHTTPMethodRedir(input_URL input_method input_input i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L48)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nanohttp.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L48) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18136,7 +18074,7 @@ document\xml\libxml2\xmlNanoHTTPMethodRedir(input_URL input_method input_input i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Прежнее поле «контекст HTTP-клиента»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_const_char`.
 
@@ -18154,9 +18092,7 @@ document\xml\libxml2\xmlNanoHTTPMimeType(input_ctx)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L81)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nanohttp.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L81) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18168,8 +18104,8 @@ document\xml\libxml2\xmlNanoHTTPMimeType(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `URL` | `const_char_ptr` | — |
-| `contentType` | `@@char` | — |
+| `URL` | `const_char_ptr` | Прежнее поле «URL запроса или прокси»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
+| `contentType` | `@@char` | Выход совместимости для Content-Type; данная сохранённая заглушка HTTP очищает переданное место результата до NULL. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_void`.
 
@@ -18187,9 +18123,7 @@ document\xml\libxml2\xmlNanoHTTPOpen(input_URL input_contentType)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L57)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nanohttp.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L57) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18201,9 +18135,9 @@ document\xml\libxml2\xmlNanoHTTPOpen(input_URL input_contentType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `URL` | `const_char_ptr` | — |
-| `contentType` | `@@char` | — |
-| `redir` | `@@char` | — |
+| `URL` | `const_char_ptr` | Прежнее поле «URL запроса или прокси»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
+| `contentType` | `@@char` | Выход совместимости для Content-Type; данная сохранённая заглушка HTTP очищает переданное место результата до NULL. † |
+| `redir` | `@@char` | Выход совместимости для URL перенаправления; данная сохранённая заглушка HTTP очищает переданное место результата до NULL. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_void`.
 
@@ -18221,9 +18155,7 @@ document\xml\libxml2\xmlNanoHTTPOpenRedir(input_URL input_contentType input_redi
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L61)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nanohttp.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L61) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18235,9 +18167,9 @@ document\xml\libxml2\xmlNanoHTTPOpenRedir(input_URL input_contentType input_redi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Прежнее поле «контекст HTTP-клиента»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 | `dest` | `@` | Целевое хранилище результата операции. † |
-| `len` | `int` | — |
+| `len` | `int` | Прежнее поле «вместимость буфера приёма в байтах»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -18255,7 +18187,7 @@ document\xml\libxml2\xmlNanoHTTPRead(input_ctx input_dest input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L84)
+Источник: [nanohttp.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L84) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18267,7 +18199,7 @@ document\xml\libxml2\xmlNanoHTTPRead(input_ctx input_dest input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Прежнее поле «контекст HTTP-клиента»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_const_char`.
 
@@ -18285,9 +18217,7 @@ document\xml\libxml2\xmlNanoHTTPRedir(input_ctx)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L72)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nanohttp.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L72) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18299,7 +18229,7 @@ document\xml\libxml2\xmlNanoHTTPRedir(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Прежнее поле «контекст HTTP-клиента»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -18317,9 +18247,7 @@ document\xml\libxml2\xmlNanoHTTPReturnCode(input_ctx)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L66)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nanohttp.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L66) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18331,7 +18259,7 @@ document\xml\libxml2\xmlNanoHTTPReturnCode(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@` | — |
+| `ctxt` | `@` | Прежнее поле «контекст HTTP-клиента»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
@@ -18350,7 +18278,7 @@ document\xml\libxml2\xmlNanoHTTPSave(input_ctxt input_filename)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L90)
+Источник: [nanohttp.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L90) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18362,7 +18290,7 @@ document\xml\libxml2\xmlNanoHTTPSave(input_ctxt input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `URL` | `const_char_ptr` | — |
+| `URL` | `const_char_ptr` | Прежнее поле «URL запроса или прокси»; сохранённая реализация совместимости игнорирует его, поскольку HTTP-клиент удалён. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_void`.
 
@@ -18380,9 +18308,7 @@ document\xml\libxml2\xmlNanoHTTPScanProxy(input_URL)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nanohttp.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L32)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nanohttp.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L32) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -19300,10 +19226,10 @@ document\xml\libxml2\xmlNewInputFromFile(input_ctxt input_filename)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `url` | `const_char_ptr` | URI или URL ресурса, используемого операцией. † |
-| `ioRead` | `xmlInputReadCallback` | — |
-| `ioClose` | `xmlInputCloseCallback` | — |
-| `ioCtxt` | `@` | — |
-| `flags` | `xmlParserInputFlags` | — |
+| `ioRead` | `xmlInputReadCallback` | Обработчик предоставления очередных входных байтов разборщику XML. † |
+| `ioClose` | `xmlInputCloseCallback` | Обработчик закрытия пользовательского источника XML-ввода. † |
+| `ioCtxt` | `@` | Состояние источника ввода приложения для обработчиков чтения и закрытия. † |
+| `flags` | `xmlParserInputFlags` | Флаги ввода разборщика, управляющие трактовкой пользовательского источника. † |
 
 **Тип результата LMX:** `@xmlParserInput`.
 
@@ -20236,8 +20162,8 @@ document\xml\libxml2\xmlNewTextWriterFilename(input_uri input_compression)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@xmlBuffer` | — |
-| `compression` | `int` | — |
+| `buf` | `@xmlBuffer` | Расширяемый буфер байтов с содержимым, занятой длиной и правилом выделения памяти. † |
+| `compression` | `int` | Запрошенный уровень сжатия вывода для выбранного приёмника сериализации. † |
 
 **Тип результата LMX:** `@xmlTextWriter`.
 
@@ -20257,8 +20183,6 @@ document\xml\libxml2\xmlNewTextWriterMemory(input_buf input_compression)
 
 Источник: [xmlwriter.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -20269,8 +20193,8 @@ document\xml\libxml2\xmlNewTextWriterMemory(input_buf input_compression)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlParserCtxt` | — |
-| `compression` | `int` | — |
+| `ctxt` | `@xmlParserCtxt` | Контекст разборщика с входным потоком, построением текущего документа и дерева, настройками разбора и состоянием ошибки. † |
+| `compression` | `int` | Запрошенный уровень сжатия вывода для выбранного приёмника сериализации. † |
 
 **Тип результата LMX:** `@xmlTextWriter`.
 
@@ -20289,8 +20213,6 @@ document\xml\libxml2\xmlNewTextWriterPushParser(input_ctxt input_compression)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xmlwriter.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L43)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -20909,9 +20831,9 @@ document\xml\libxml2\xmlNodeIsText(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@const_xmlDoc` | — |
-| `list` | `@const_xmlNode` | — |
-| `inLine` | `int` | — |
+| `doc` | `@const_xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `list` | `@const_xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
+| `inLine` | `int` | Признак подстановки ссылок на сущности при сборке текста значения атрибута. † |
 
 **Тип результата LMX:** `@xmlChar`.
 
@@ -20930,8 +20852,6 @@ document\xml\libxml2\xmlNodeListGetRawString(input_doc input_list input_inLine)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tree.h:1248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1248)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -21433,9 +21353,9 @@ document\xml\libxml2\xmlOutputBufferCreateFile(input_file input_encoder)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `URI` | `const_char_ptr` | — |
-| `encoder` | `@xmlCharEncodingHandler` | — |
-| `compression` | `int` | — |
+| `URI` | `const_char_ptr` | URI или имя файла назначения сериализованного XML-вывода. † |
+| `encoder` | `@xmlCharEncodingHandler` | Обработчик преобразования кодировки символов сериализованного вывода. † |
+| `compression` | `int` | Запрошенный уровень сжатия вывода для выбранного приёмника сериализации. † |
 
 **Тип результата LMX:** `@xmlOutputBuffer`.
 
@@ -21454,8 +21374,6 @@ document\xml\libxml2\xmlOutputBufferCreateFilename(input_URI input_encoder input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xmlIO.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L263)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -22097,8 +22015,8 @@ document\xml\libxml2\xmlParseCatalogFile(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlParserCtxt` | — |
-| `cdata` | `int` | — |
+| `ctxt` | `@xmlParserCtxt` | Контекст разборщика с входным потоком, построением текущего документа и дерева, настройками разбора и состоянием ошибки. † |
+| `cdata` | `int` | Признак разбора символов в контексте секции CDATA. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_void`.
 
@@ -22117,8 +22035,6 @@ document\xml\libxml2\xmlParseCharData(input_ctxt input_cdata)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [parserInternals.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L356)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -24248,8 +24164,8 @@ document\xml\libxml2\xmlParserAddNodeInfo(input_ctxt input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
-| `msg` | `const_char_ptr` | — |
+| `ctx` | `@` | Контекст разбора или проверки, связанный с этим диагностическим обработчиком. † |
+| `msg` | `const_char_ptr` | Диагностическое сообщение в стиле printf для предупреждения или ошибки разборщика. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -24840,8 +24756,8 @@ document\xml\libxml2\xmlParserInputGrow(input_in input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `@xmlParserInput` | — |
-| `len` | `int` | — |
+| `in` | `@xmlParserInput` | Входной поток разборщика с буфером байтов, текущей позицией, кодировкой и местом источника. † |
+| `len` | `int` | Запрошенный дополнительный размер ввода в байтах. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -24971,8 +24887,8 @@ document\xml\libxml2\xmlParserPrintFileInfo(input_input)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
-| `msg` | `const_char_ptr` | — |
+| `ctx` | `@` | Контекст разбора или проверки, связанный с этим диагностическим обработчиком. † |
+| `msg` | `const_char_ptr` | Диагностическое сообщение в стиле printf для предупреждения или ошибки разборщика. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -24997,8 +24913,8 @@ XMLPUBFUN void xmlParserValidityError ( void * ctx , const char * msg , ... ) LI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
-| `msg` | `const_char_ptr` | — |
+| `ctx` | `@` | Контекст разбора или проверки, связанный с этим диагностическим обработчиком. † |
+| `msg` | `const_char_ptr` | Диагностическое сообщение в стиле printf для предупреждения или ошибки разборщика. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -25023,8 +24939,8 @@ XMLPUBFUN void xmlParserValidityWarning ( void * ctx , const char * msg , ... ) 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
-| `msg` | `const_char_ptr` | — |
+| `ctx` | `@` | Контекст разбора или проверки, связанный с этим диагностическим обработчиком. † |
+| `msg` | `const_char_ptr` | Диагностическое сообщение в стиле printf для предупреждения или ошибки разборщика. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -25603,7 +25519,7 @@ document\xml\libxml2\xmlRMutexLock(input_tok)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tok` | `@xmlRMutex` | — |
+| `tok` | `@xmlRMutex` | Рекурсивный мьютекс для защиты общего состояния libxml. † |
 
 ```c
 XMLPUBFUN void xmlRMutexUnlock ( xmlRMutex * tok )
@@ -25620,8 +25536,6 @@ document\xml\libxml2\xmlRMutexUnlock(input_tok)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [threads.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/threads.h#L48)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -26251,10 +26165,10 @@ document\xml\libxml2\xmlReaderWalker(input_doc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
-| `size` | `size_t` | — |
-| `file` | `const_char_ptr` | — |
-| `line` | `int` | — |
+| `ptr` | `@` | Существующий выделенный блок для изменения размера. † |
+| `size` | `size_t` | Запрошенный размер выделения памяти в байтах, записываемый с диагностикой места исходника. † |
+| `file` | `const_char_ptr` | Имя исходного файла, присоединяемое к диагностике памяти или ошибки. † |
+| `line` | `int` | Номер строки исходника, присоединяемый к диагностике памяти или ошибки. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_void`.
 
@@ -26273,8 +26187,6 @@ document\xml\libxml2\xmlReallocLoc(input_ptr input_size input_file input_line)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xmlmemory.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L190)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -26791,7 +26703,7 @@ document\xml\libxml2\xmlRegexpIsDeterminist(input_comp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `output` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `regexp` | `@xmlRegexp` | — |
+| `regexp` | `@xmlRegexp` | Скомпилированное регулярное выражение XML, автомат которого исследуется или выводится. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_void`.
 
@@ -27727,9 +27639,9 @@ document\schema\libxml2\xmlRelaxNGValidateDoc(input_ctxt input_doc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlRelaxNGValidCtxt` | — |
-| `doc` | `@xmlDoc` | — |
-| `elem` | `@xmlNode` | — |
+| `ctxt` | `@xmlRelaxNGValidCtxt` | Состояние проверки Relax NG со скомпилированной схемой, состоянием обхода и обработчиками ошибок. † |
+| `doc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `elem` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
 
 **Тип результата LMX:** `int`.
 
@@ -27749,8 +27661,6 @@ document\schema\libxml2\xmlRelaxNGValidateFullElement(input_ctxt input_doc input
 
 Источник: [relaxng.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L217)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: RELAX NG](https://ru.wikipedia.org/wiki/RELAX_NG) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -27761,9 +27671,9 @@ document\schema\libxml2\xmlRelaxNGValidateFullElement(input_ctxt input_doc input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlRelaxNGValidCtxt` | — |
-| `doc` | `@xmlDoc` | — |
-| `elem` | `@xmlNode` | — |
+| `ctxt` | `@xmlRelaxNGValidCtxt` | Состояние проверки Relax NG со скомпилированной схемой, состоянием обхода и обработчиками ошибок. † |
+| `doc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `elem` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
 
 **Тип результата LMX:** `int`.
 
@@ -27783,8 +27693,6 @@ document\schema\libxml2\xmlRelaxNGValidatePopElement(input_ctxt input_doc input_
 
 Источник: [relaxng.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L213)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: RELAX NG](https://ru.wikipedia.org/wiki/RELAX_NG) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -27795,9 +27703,9 @@ document\schema\libxml2\xmlRelaxNGValidatePopElement(input_ctxt input_doc input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlRelaxNGValidCtxt` | — |
-| `data` | `@const_xmlChar` | — |
-| `len` | `int` | — |
+| `ctxt` | `@xmlRelaxNGValidCtxt` | Состояние проверки Relax NG со скомпилированной схемой, состоянием обхода и обработчиками ошибок. † |
+| `data` | `@const_xmlChar` | Символьные данные для пошаговой проверки Relax NG. † |
+| `len` | `int` | Длина переданного участка символьных данных в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -27817,8 +27725,6 @@ document\schema\libxml2\xmlRelaxNGValidatePushCData(input_ctxt input_data input_
 
 Источник: [relaxng.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L209)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: RELAX NG](https://ru.wikipedia.org/wiki/RELAX_NG) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -27829,9 +27735,9 @@ document\schema\libxml2\xmlRelaxNGValidatePushCData(input_ctxt input_data input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlRelaxNGValidCtxt` | — |
-| `doc` | `@xmlDoc` | — |
-| `elem` | `@xmlNode` | — |
+| `ctxt` | `@xmlRelaxNGValidCtxt` | Состояние проверки Relax NG со скомпилированной схемой, состоянием обхода и обработчиками ошибок. † |
+| `doc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `elem` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
 
 **Тип результата LMX:** `int`.
 
@@ -28326,8 +28232,8 @@ document\xml\libxml2\xmlSAX2EndDocument(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
-| `name` | `@const_xmlChar` | — |
+| `ctx` | `@` | Контекст обработчика SAX, определяющий состояние разборщика и построения документа. † |
+| `name` | `@const_xmlChar` | Квалифицированное имя элемента, закрывающая граница которого разобрана. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_void`.
 
@@ -28347,8 +28253,6 @@ document\xml\libxml2\xmlSAX2EndElement(input_ctx input_name)
 
 Источник: [SAX2.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L108)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: SAX](https://ru.wikipedia.org/wiki/SAX) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -28359,10 +28263,10 @@ document\xml\libxml2\xmlSAX2EndElement(input_ctx input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
-| `localname` | `@const_xmlChar` | — |
-| `prefix` | `@const_xmlChar` | — |
-| `URI` | `@const_xmlChar` | — |
+| `ctx` | `@` | Контекст обработчика SAX, определяющий состояние разборщика и построения документа. † |
+| `localname` | `@const_xmlChar` | Локальная часть имени закрываемого элемента. † |
+| `prefix` | `@const_xmlChar` | Префикс пространства имён закрываемого элемента. † |
+| `URI` | `@const_xmlChar` | URI пространства имён закрываемого элемента. † |
 
 ```c
 XMLPUBFUN void xmlSAX2EndElementNs ( void * ctx , const xmlChar * localname , const xmlChar * prefix , const xmlChar * URI )
@@ -28379,8 +28283,6 @@ document\xml\libxml2\xmlSAX2EndElementNs(input_ctx input_localname input_prefix 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [SAX2.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L121)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: SAX](https://ru.wikipedia.org/wiki/SAX) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -28590,7 +28492,7 @@ document\xml\libxml2\xmlSAX2GetParameterEntity(input_ctx input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Контекст обработчика SAX, определяющий состояние разборщика и построения документа. † |
 
 **Тип результата LMX:** `@const_xmlChar`.
 
@@ -28609,8 +28511,6 @@ document\xml\libxml2\xmlSAX2GetPublicId(input_ctx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [SAX2.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L25)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: SAX](https://ru.wikipedia.org/wiki/SAX) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -28718,9 +28618,9 @@ document\xml\libxml2\xmlSAX2HasInternalSubset(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
-| `ch` | `@const_xmlChar` | — |
-| `len` | `int` | — |
+| `ctx` | `@` | Контекст обработчика SAX, определяющий состояние разборщика и построения документа. † |
+| `ch` | `@const_xmlChar` | Байты пробельных символов, сообщённые разборщиком SAX. † |
+| `len` | `int` | Длина сообщённого участка пробелов в байтах. † |
 
 ```c
 XMLPUBFUN void xmlSAX2IgnorableWhitespace ( void * ctx , const xmlChar * ch , int len )
@@ -28737,8 +28637,6 @@ document\xml\libxml2\xmlSAX2IgnorableWhitespace(input_ctx input_ch input_len)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [SAX2.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L133)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: SAX](https://ru.wikipedia.org/wiki/SAX) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -29006,8 +28904,8 @@ document\xml\libxml2\xmlSAX2ResolveEntity(input_ctx input_publicId input_systemI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
-| `loc` | `@xmlSAXLocator` | — |
+| `ctx` | `@` | Контекст обработчика SAX, определяющий состояние разборщика и построения документа. † |
+| `loc` | `@xmlSAXLocator` | Обработчики определения позиции исходного документа для обработчиков SAX. † |
 
 ```c
 XMLPUBFUN void xmlSAX2SetDocumentLocator ( void * ctx , xmlSAXLocator * loc )
@@ -29024,8 +28922,6 @@ document\xml\libxml2\xmlSAX2SetDocumentLocator(input_ctx input_loc)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [SAX2.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L29)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: SAX](https://ru.wikipedia.org/wiki/SAX) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -29946,8 +29842,8 @@ document\xml\libxml2\xmlSaveFormatFileTo(input_buf input_cur input_encoding inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlSaveCtxt` | — |
-| `escape` | `xmlCharEncodingOutputFunc` | — |
+| `ctxt` | `@xmlSaveCtxt` | Контекст сериализации XML/HTML с выходной кодировкой, приёмником и настройками форматирования. † |
+| `escape` | `xmlCharEncodingOutputFunc` | Обработчик экранирования текста атрибутов при сериализации XML. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -29966,8 +29862,6 @@ document\xml\libxml2\xmlSaveSetAttrEscape(input_ctxt input_escape)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xmlsave.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L136)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -30270,10 +30164,10 @@ document\xml\libxml2\xmlSaveUri(input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `facet` | `@xmlSchemaFacet` | — |
-| `typeDecl` | `@xmlSchemaType` | — |
-| `ctxt` | `@xmlSchemaParserCtxt` | — |
-| `name` | `@const_xmlChar` | — |
+| `facet` | `@xmlSchemaFacet` | Ограничение facet XML Schema с видом и значением условия. † |
+| `typeDecl` | `@xmlSchemaType` | Объявление типа XML Schema, к которому относится ограничение facet. † |
+| `ctxt` | `@xmlSchemaParserCtxt` | Контекст разбора XML Schema для построения и проверки компонентов схемы. † |
+| `name` | `@const_xmlChar` | Диагностическое имя проверяемого компонента схемы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -30292,8 +30186,6 @@ document\schema\libxml2\xmlSchemaCheckFacet(input_facet input_typeDecl input_ctx
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xmlschemastypes.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L73)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML Schema (W3C)](https://ru.wikipedia.org/wiki/XML_Schema_%28W3C%29) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -31909,9 +31801,9 @@ document\schema\libxml2\xmlSchemaValidateFacetWhtsp(input_facet input_fws input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlSchemaValidCtxt` | — |
+| `ctxt` | `@xmlSchemaValidCtxt` | Состояние проверки XML Schema со схемой, настройками проверки и диагностикой. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `options` | `int` | — |
+| `options` | `int` | Настройки разбора документа при чтении для проверки по схеме. † |
 
 **Тип результата LMX:** `int`.
 
@@ -32701,9 +32593,9 @@ document\schema\libxml2\xmlSchematronValidateDoc(input_ctxt input_instance)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@xmlDoc` | — |
-| `node` | `@xmlNode` | — |
-| `nameSpace` | `@const_xmlChar` | — |
+| `doc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `node` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
+| `nameSpace` | `@const_xmlChar` | Префикс пространства имён для поиска среди действующих объявлений. † |
 
 **Тип результата LMX:** `@xmlNs`.
 
@@ -32735,9 +32627,9 @@ document\xml\libxml2\xmlSearchNs(input_doc input_node input_nameSpace)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@xmlDoc` | — |
-| `node` | `@xmlNode` | — |
-| `href` | `@const_xmlChar` | — |
+| `doc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `node` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
+| `href` | `@const_xmlChar` | URI пространства имён для поиска среди действующих объявлений. † |
 
 **Тип результата LMX:** `@xmlNs`.
 
@@ -32757,8 +32649,6 @@ document\xml\libxml2\xmlSearchNsByHref(input_doc input_node input_href)
 
 Источник: [tree.h:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1183)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -32769,7 +32659,7 @@ document\xml\libxml2\xmlSearchNsByHref(input_doc input_node input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `scheme` | `xmlBufferAllocationScheme` | — |
+| `scheme` | `xmlBufferAllocationScheme` | Стратегия роста и выделения памяти буфера libxml. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_void`.
 
@@ -33406,9 +33296,9 @@ document\xml\libxml2\xmlSplitQName3(input_name input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@char` | — |
-| `content` | `@xmlElementContent` | — |
-| `englob` | `int` | — |
+| `buf` | `@char` | Прежнее поле форматирования модели содержимого элемента; эта устаревшая сохранённая функция является пустой заглушкой совместимости и не использует его. † |
+| `content` | `@xmlElementContent` | Прежнее поле форматирования модели содержимого элемента; эта устаревшая сохранённая функция является пустой заглушкой совместимости и не использует его. † |
+| `englob` | `int` | Прежнее поле форматирования модели содержимого элемента; эта устаревшая сохранённая функция является пустой заглушкой совместимости и не использует его. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_void`.
 
@@ -33426,9 +33316,7 @@ document\xml\libxml2\xmlSprintfElementContent(input_buf input_content input_engl
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [valid.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L166)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [valid.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L166) · [valid.c:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L955)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -33972,9 +33860,9 @@ document\xml\libxml2\xmlStreamWantsAnyNode(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlParserCtxt` | — |
-| `cur` | `@const_xmlChar` | — |
-| `len` | `@int` | — |
+| `ctxt` | `@xmlParserCtxt` | Контекст разборщика с входным потоком, построением текущего документа и дерева, настройками разбора и состоянием ошибки. † |
+| `cur` | `@const_xmlChar` | Текущая байтовая позиция в строке символов XML. † |
+| `len` | `@int` | Принимает длину в байтах символа, декодированного в текущей позиции. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -33994,8 +33882,6 @@ document\xml\libxml2\xmlStringCurrentChar(input_ctxt input_cur input_len)
 
 Источник: [parserInternals.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L515)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -34006,12 +33892,12 @@ document\xml\libxml2\xmlStringCurrentChar(input_ctxt input_cur input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlParserCtxt` | — |
-| `str` | `@const_xmlChar` | — |
-| `what` | `int` | — |
-| `end` | `xmlChar` | — |
-| `end2` | `xmlChar` | — |
-| `end3` | `xmlChar` | — |
+| `ctxt` | `@xmlParserCtxt` | Контекст разборщика с входным потоком, построением текущего документа и дерева, настройками разбора и состоянием ошибки. † |
+| `str` | `@const_xmlChar` | XML-текст со ссылками на сущности для декодирования. † |
+| `what` | `int` | Режим подстановки сущностей, выбирающий разворачиваемые виды ссылок. † |
+| `end` | `xmlChar` | Символ завершения, на котором останавливается декодирование сущностей. † |
+| `end2` | `xmlChar` | Символ завершения, на котором останавливается декодирование сущностей. † |
+| `end3` | `xmlChar` | Символ завершения, на котором останавливается декодирование сущностей. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_xmlChar`.
 
@@ -34030,8 +33916,6 @@ document\xml\libxml2\xmlStringDecodeEntities(input_ctxt input_str input_what inp
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [parserInternals.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L490) · [parserInternals.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L493)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -34080,13 +33964,13 @@ document\xml\libxml2\xmlStringGetNodeList(input_doc input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlParserCtxt` | — |
-| `str` | `@const_xmlChar` | — |
-| `len` | `int` | — |
-| `what` | `int` | — |
-| `end` | `xmlChar` | — |
-| `end2` | `xmlChar` | — |
-| `end3` | `xmlChar` | — |
+| `ctxt` | `@xmlParserCtxt` | Контекст разборщика с входным потоком, построением текущего документа и дерева, настройками разбора и состоянием ошибки. † |
+| `str` | `@const_xmlChar` | XML-текст со ссылками на сущности для декодирования. † |
+| `len` | `int` | Длина исходного XML-текста в байтах. † |
+| `what` | `int` | Режим подстановки сущностей, выбирающий разворачиваемые виды ссылок. † |
+| `end` | `xmlChar` | Символ завершения, на котором останавливается декодирование сущностей. † |
+| `end2` | `xmlChar` | Символ завершения, на котором останавливается декодирование сущностей. † |
+| `end3` | `xmlChar` | Символ завершения, на котором останавливается декодирование сущностей. † |
 
 **Тип результата LMX:** `@XML_DEPRECATED_xmlChar`.
 
@@ -34105,8 +33989,6 @@ document\xml\libxml2\xmlStringLenDecodeEntities(input_ctxt input_str input_len i
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [parserInternals.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L501)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -39762,7 +39644,7 @@ document\xml\libxml2\xmlThrDefKeepBlanksDefaultValue(input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `int` | — |
+| `v` | `int` | Признак включения записи номеров строк по умолчанию. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -39781,8 +39663,6 @@ document\xml\libxml2\xmlThrDefLineNumbersDefaultValue(input_v)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [parser.h:1438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1438)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -41414,9 +41294,9 @@ document\xml\libxml2\xmlValidateNmtokensValue(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlValidCtxt` | — |
-| `doc` | `@xmlDoc` | — |
-| `nota` | `@xmlNotation` | — |
+| `ctxt` | `@xmlValidCtxt` | Контекст проверки DTD с состоянием обхода и диагностикой допустимости. † |
+| `doc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `nota` | `@xmlNotation` | Объявление нотации DTD, обозначающее внешний формат данных вне XML. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -41435,8 +41315,6 @@ document\xml\libxml2\xmlValidateNotationDecl(input_ctxt input_doc input_nota)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [valid.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L323)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -41626,10 +41504,10 @@ document\xml\libxml2\xmlValidateOneNamespace(input_ctxt input_doc input_elem inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlValidCtxt` | — |
-| `doc` | `@xmlDoc` | — |
-| `elem` | `@xmlNode` | — |
-| `qname` | `@const_xmlChar` | — |
+| `ctxt` | `@xmlValidCtxt` | Контекст проверки DTD с состоянием обхода и диагностикой допустимости. † |
+| `doc` | `@xmlDoc` | Документ XML/HTML с деревом, метаданными документа и связями пространств имён и DTD. † |
+| `elem` | `@xmlNode` | Узел дерева XML/HTML с именем, содержимым, атрибутами, пространствами имён и связями с родителем и соседями. † |
+| `qname` | `@const_xmlChar` | Квалифицированное имя элемента, область проверки которого закрывается. † |
 
 **Тип результата LMX:** `XML_DEPRECATED_int`.
 
@@ -41648,8 +41526,6 @@ document\xml\libxml2\xmlValidatePopElement(input_ctxt input_doc input_elem input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [valid.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L441)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -46128,7 +46004,7 @@ document\xpath\libxml2\xmlXPathPositionFunction(input_ctxt input_nargs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlXPathContext` | — |
+| `ctxt` | `@xmlXPathContext` | Окружение вычисления XPath с документом и текущим узлом, пространствами имён, переменными и реестром функций. † |
 
 ```c
 XMLPUBFUN void xmlXPathRegisterAllFunctions ( xmlXPathContext * ctxt )
@@ -46145,8 +46021,6 @@ document\xpath\libxml2\xmlXPathRegisterAllFunctions(input_ctxt)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xpathInternals.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L511)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XPath](https://ru.wikipedia.org/wiki/XPath) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -47330,10 +47204,10 @@ document\xpath\libxml2\xmlXPathWrapString(input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctxt` | `@xmlXPathParserContext` | — |
-| `file` | `const_char_ptr` | — |
-| `line` | `int` | — |
-| `no` | `int` | — |
+| `ctxt` | `@xmlXPathParserContext` | Состояние разбора и вычисления XPath с текущей позицией выражения и состоянием ошибки. † |
+| `file` | `const_char_ptr` | Имя исходного файла, присоединяемое к диагностике памяти или ошибки. † |
+| `line` | `int` | Номер строки исходника, присоединяемый к диагностике памяти или ошибки. † |
+| `no` | `int` | Код ошибки XPath для сообщения в переданной позиции исходника. † |
 
 ```c
 XMLPUBFUN void xmlXPatherror ( xmlXPathParserContext * ctxt , const char * file , int line , int no )

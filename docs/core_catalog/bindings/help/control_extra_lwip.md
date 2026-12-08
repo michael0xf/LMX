@@ -284,7 +284,7 @@ Source: [altcp.h:110](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `accept` | `altcp_accept_fn` | — |
+| `accept` | `altcp_accept_fn` | Callback handling newly accepted incoming connections. † |
 
 ```c
 void altcp_accept ( struct altcp_pcb * conn , altcp_accept_fn accept )
@@ -313,7 +313,7 @@ Source: [altcp.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `arg` | `@` | — |
+| `arg` | `@` | Application connection context passed to the registered altcp callbacks. † |
 
 ```c
 void altcp_arg ( struct altcp_pcb * conn , void * arg )
@@ -406,7 +406,7 @@ Source: [altcp.h:114](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
 | `ipaddr` | `@const_ip_addr_t` | IP address used by this network operation. † |
 | `port` | `u16_t` | Network port number for the endpoint. † |
-| `connected` | `altcp_connected_fn` | — |
+| `connected` | `altcp_connected_fn` | Callback notified when the outgoing connection completes. † |
 
 **LMX result type:** `err_t`.
 
@@ -467,7 +467,7 @@ Source: [altcp.h:139](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `err` | `altcp_err_fn` | — |
+| `err` | `altcp_err_fn` | Callback notified when the connection fails or is aborted. † |
 
 ```c
 void altcp_err ( struct altcp_pcb * conn , altcp_err_fn err )
@@ -496,7 +496,7 @@ Source: [altcp.h:101](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `local` | `int` | — |
+| `local` | `int` | Whether to query the local endpoint rather than the remote endpoint. † |
 
 **LMX result type:** `@ip_addr_t`.
 
@@ -527,7 +527,7 @@ Source: [altcp.h:130](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `local` | `int` | — |
+| `local` | `int` | Whether to query the local endpoint rather than the remote endpoint. † |
 
 **LMX result type:** `u16_t`.
 
@@ -558,9 +558,9 @@ Source: [altcp.h:131](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `local` | `int` | — |
+| `local` | `int` | Whether to query the local endpoint rather than the remote endpoint. † |
 | `addr` | `@ip_addr_t` | IP address used by this network operation. † |
-| `port` | `@u16_t` | — |
+| `port` | `@u16_t` | Receives the queried local or remote transport port. † |
 
 **LMX result type:** `err_t`.
 
@@ -619,9 +619,9 @@ Source: [altcp.h:134](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `idle` | `u32_t` | — |
-| `intvl` | `u32_t` | — |
-| `count` | `u32_t` | — |
+| `idle` | `u32_t` | Idle period in milliseconds before TCP keepalive probing begins. † |
+| `intvl` | `u32_t` | Interval in milliseconds between TCP keepalive probes. † |
+| `count` | `u32_t` | Number of unanswered keepalive probes allowed before the connection is considered failed. † |
 
 ```c
 void altcp_keepalive_enable ( struct altcp_pcb * conn , u32_t idle , u32_t intvl , u32_t count )
@@ -650,8 +650,8 @@ Source: [altcp.h:135](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `backlog` | `u8_t` | — |
-| `err` | `@err_t` | — |
+| `backlog` | `u8_t` | Maximum number of pending incoming TCP connections. † |
+| `err` | `@err_t` | Receives the reason conversion to a listening connection failed. † |
 
 **LMX result type:** `@struct_altcp_pcb`.
 
@@ -671,7 +671,7 @@ net\lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp.h:107](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L107) · [altcp.h:108](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L108)
+Source: [altcp.h:107](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L107) · [altcp.h:108](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L108) · [altcp.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp.h#L107)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip: altcp_listen_with_backlog_and_err](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L108)
 
@@ -799,7 +799,7 @@ Source: [altcp.h:124](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `@altcp_allocator_t` | — |
+| `allocator` | `@altcp_allocator_t` | altcp connection-construction callback and its allocator context. † |
 
 **LMX result type:** `@struct_altcp_pcb`.
 
@@ -819,8 +819,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [altcp.h:92](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L92)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip: altcp_new](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L92)
 
 
@@ -831,7 +829,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `@altcp_allocator_t` | — |
+| `allocator` | `@altcp_allocator_t` | altcp connection-construction callback and its allocator context. † |
 
 **LMX result type:** `@struct_altcp_pcb`.
 
@@ -850,8 +848,6 @@ net\lwip\altcp_new_ip6(input_allocator)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [altcp.h:93](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L93)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip: altcp_new_ip6](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L93)
 
@@ -925,8 +921,8 @@ Source: [altcp.h:118](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `poll` | `altcp_poll_fn` | — |
-| `interval` | `u8_t` | — |
+| `poll` | `altcp_poll_fn` | Callback run periodically while the TCP connection is idle. † |
+| `interval` | `u8_t` | Polling interval measured in coarse TCP timer ticks. † |
 
 ```c
 void altcp_poll ( struct altcp_pcb * conn , altcp_poll_fn poll , u8_t interval )
@@ -955,7 +951,7 @@ Source: [altcp.h:100](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `recv` | `altcp_recv_fn` | — |
+| `recv` | `altcp_recv_fn` | Callback receiving incoming packet-buffer data or the end-of-stream indication. † |
 
 ```c
 void altcp_recv ( struct altcp_pcb * conn , altcp_recv_fn recv )
@@ -984,7 +980,7 @@ Source: [altcp.h:98](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `len` | `u16_t` | — |
+| `len` | `u16_t` | Number of received bytes consumed by the application and returned to the TCP receive window. † |
 
 ```c
 void altcp_recved ( struct altcp_pcb * conn , u16_t len )
@@ -1013,7 +1009,7 @@ Source: [altcp.h:103](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `sent` | `altcp_sent_fn` | — |
+| `sent` | `altcp_sent_fn` | Callback notified when transmitted TCP bytes are acknowledged. † |
 
 ```c
 void altcp_sent ( struct altcp_pcb * conn , altcp_sent_fn sent )
@@ -1042,7 +1038,7 @@ Source: [altcp.h:99](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `prio` | `u8_t` | — |
+| `prio` | `u8_t` | TCP connection priority used when reclaiming connection resources. † |
 
 ```c
 void altcp_setprio ( struct altcp_pcb * conn , u8_t prio )
@@ -1071,8 +1067,8 @@ Source: [altcp.h:127](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `shut_rx` | `int` | — |
-| `shut_tx` | `int` | — |
+| `shut_rx` | `int` | Whether to stop receiving data on this connection. † |
+| `shut_tx` | `int` | Whether to stop transmitting data on this connection. † |
 
 **LMX result type:** `err_t`.
 
@@ -1162,8 +1158,8 @@ Source: [altcp.h:122](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg` | `@` | — |
-| `ip_type` | `u8_t` | — |
+| `arg` | `@` | Unused allocator-context slot in the plain TCP altcp allocator. † |
+| `ip_type` | `u8_t` | IP address-family mode used to create the connection. † |
 
 **LMX result type:** `@struct_altcp_pcb`.
 
@@ -1185,7 +1181,7 @@ net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_tcp.c:213](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_tcp.c#L213) · [altcp_tcp.h:61](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tcp.h#L61)
+Source: [altcp_tcp.c:213](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_tcp.c#L213) · [altcp_tcp.h:61](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tcp.h#L61) · [altcp_tcp.c:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/altcp_tcp.c#L213)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1197,7 +1193,7 @@ Source: [altcp_tcp.c:213](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip_type` | `u8_t` | — |
+| `ip_type` | `u8_t` | IP address-family mode used to create the connection. † |
 
 **LMX result type:** `@struct_altcp_pcb`.
 
@@ -1216,8 +1212,6 @@ net\lwip\altcp_tcp_new_ip_type(input_ip_type)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [altcp_tcp.h:56](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tcp.h#L56)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1259,8 +1253,8 @@ Source: [altcp_tcp.h:64](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg` | `@` | — |
-| `ip_type` | `u8_t` | — |
+| `arg` | `@` | TLS configuration passed through the generic altcp allocator context. † |
+| `ip_type` | `u8_t` | IP address-family mode used to create the connection. † |
 
 **LMX result type:** `@struct_altcp_pcb`.
 
@@ -1283,7 +1277,7 @@ net\lwip\altcp_tls_alloc(input_arg input_ip_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_alloc.c:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_alloc.c#L77) · [altcp_tls.h:139](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L139) · [altcp_tls.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L145)
+Source: [altcp_alloc.c:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_alloc.c#L77) · [altcp_tls.h:139](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L139) · [altcp_tls.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L145) · [altcp_alloc.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/altcp_alloc.c#L77) · [altcp_tls.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L139)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1295,12 +1289,12 @@ Source: [altcp_alloc.c:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@struct_altcp_tls_config` | — |
-| `privkey` | `@const_u8_t` | — |
+| `config` | `@struct_altcp_tls_config` | TLS configuration containing endpoint credentials, trusted certificates and negotiated-protocol settings. † |
+| `privkey` | `@const_u8_t` | Encoded private-key bytes for the TLS endpoint identity. † |
 | `privkey_len` | `size_t` | Length or extent of the data referenced by `privkey`. † |
-| `privkey_pass` | `@const_u8_t` | — |
+| `privkey_pass` | `@const_u8_t` | Password bytes used to decrypt the encoded TLS private key. † |
 | `privkey_pass_len` | `size_t` | Length or extent of the data referenced by `privkey_pass`. † |
-| `cert` | `@const_u8_t` | — |
+| `cert` | `@const_u8_t` | Encoded certificate or trusted-CA certificate bytes required by this TLS configuration operation. † |
 | `cert_len` | `size_t` | Length or extent of the data referenced by `cert`. † |
 
 **LMX result type:** `err_t`.
@@ -1319,7 +1313,7 @@ net\lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_tls.h:75](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L75) · [altcp_tls.h:78](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L78)
+Source: [altcp_tls.h:75](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L75) · [altcp_tls.h:78](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L78) · [altcp_tls.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L75)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1331,8 +1325,8 @@ Source: [altcp_tls.h:75](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conf` | `@struct_altcp_tls_config` | — |
-| `protos` | `const_char_ptr_ptr` | — |
+| `conf` | `@struct_altcp_tls_config` | TLS configuration containing endpoint credentials, trusted certificates and negotiated-protocol settings. † |
+| `protos` | `const_char_ptr_ptr` | ALPN protocol-name list offered/accepted during TLS negotiation. † |
 
 **LMX result type:** `int`.
 
@@ -1350,9 +1344,7 @@ net\lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_tls.h:104](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L104) · [altcp_tls.h:111](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L111)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [altcp_tls.h:104](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L104) · [altcp_tls.h:111](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L111) · [altcp_tls.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L104)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1394,7 +1386,7 @@ Source: [altcp_tls.h:147](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cert` | `@const_u8_t` | — |
+| `cert` | `@const_u8_t` | Encoded certificate or trusted-CA certificate bytes required by this TLS configuration operation. † |
 | `cert_len` | `size_t` | Length or extent of the data referenced by `cert`. † |
 
 **LMX result type:** `@struct_altcp_tls_config`.
@@ -1413,7 +1405,7 @@ net\lwip\altcp_tls_create_config_client(input_cert input_cert_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_tls.h:92](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L92) · [altcp_tls.h:95](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L95)
+Source: [altcp_tls.h:92](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L92) · [altcp_tls.h:95](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L95) · [altcp_tls.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L92)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1425,13 +1417,13 @@ Source: [altcp_tls.h:92](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ca` | `@const_u8_t` | — |
+| `ca` | `@const_u8_t` | Encoded certificate or trusted-CA certificate bytes required by this TLS configuration operation. † |
 | `ca_len` | `size_t` | Length or extent of the data referenced by `ca`. † |
-| `privkey` | `@const_u8_t` | — |
+| `privkey` | `@const_u8_t` | Encoded private-key bytes for the TLS endpoint identity. † |
 | `privkey_len` | `size_t` | Length or extent of the data referenced by `privkey`. † |
-| `privkey_pass` | `@const_u8_t` | — |
+| `privkey_pass` | `@const_u8_t` | Password bytes used to decrypt the encoded TLS private key. † |
 | `privkey_pass_len` | `size_t` | Length or extent of the data referenced by `privkey_pass`. † |
-| `cert` | `@const_u8_t` | — |
+| `cert` | `@const_u8_t` | Encoded certificate or trusted-CA certificate bytes required by this TLS configuration operation. † |
 | `cert_len` | `size_t` | Length or extent of the data referenced by `cert`. † |
 
 **LMX result type:** `@struct_altcp_tls_config`.
@@ -1450,7 +1442,7 @@ net\lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_pri
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_tls.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L97) · [altcp_tls.h:100](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L100)
+Source: [altcp_tls.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L97) · [altcp_tls.h:100](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L100) · [altcp_tls.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L97)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1462,7 +1454,7 @@ Source: [altcp_tls.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cert_count` | `u8_t` | — |
+| `cert_count` | `u8_t` | Number of server certificate/key pairs for which configuration space is reserved. † |
 
 **LMX result type:** `@struct_altcp_tls_config`.
 
@@ -1480,9 +1472,7 @@ net\lwip\altcp_tls_create_config_server(input_cert_count)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_tls.h:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L70) · [altcp_tls.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L73)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [altcp_tls.h:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L70) · [altcp_tls.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L73) · [altcp_tls.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L70)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1494,11 +1484,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privkey` | `@const_u8_t` | — |
+| `privkey` | `@const_u8_t` | Encoded private-key bytes for the TLS endpoint identity. † |
 | `privkey_len` | `size_t` | Length or extent of the data referenced by `privkey`. † |
-| `privkey_pass` | `@const_u8_t` | — |
+| `privkey_pass` | `@const_u8_t` | Password bytes used to decrypt the encoded TLS private key. † |
 | `privkey_pass_len` | `size_t` | Length or extent of the data referenced by `privkey_pass`. † |
-| `cert` | `@const_u8_t` | — |
+| `cert` | `@const_u8_t` | Encoded certificate or trusted-CA certificate bytes required by this TLS configuration operation. † |
 | `cert_len` | `size_t` | Length or extent of the data referenced by `cert`. † |
 
 **LMX result type:** `@struct_altcp_tls_config`.
@@ -1519,7 +1509,7 @@ net\lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_tls.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L83) · [altcp_tls.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L88)
+Source: [altcp_tls.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L83) · [altcp_tls.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L88) · [altcp_tls.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L83)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1531,7 +1521,7 @@ Source: [altcp_tls.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conf` | `@struct_altcp_tls_config` | — |
+| `conf` | `@struct_altcp_tls_config` | TLS configuration containing endpoint credentials, trusted certificates and negotiated-protocol settings. † |
 
 ```c
 void altcp_tls_free_config ( struct altcp_tls_config * conf )
@@ -1547,9 +1537,7 @@ net\lwip\altcp_tls_free_config(input_conf)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_tls.h:113](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L113) · [altcp_tls.h:116](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L116)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [altcp_tls.h:113](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L113) · [altcp_tls.h:116](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L116) · [altcp_tls.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L113)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1589,7 +1577,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@struct_altcp_tls_session` | — |
+| `dest` | `@struct_altcp_tls_session` | TLS session-cache object initialized, populated or released by this operation. † |
 
 ```c
 void altcp_tls_free_session ( struct altcp_tls_session * dest )
@@ -1605,9 +1593,7 @@ net\lwip\altcp_tls_free_session(input_dest)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_tls.h:184](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L184) · [altcp_tls.h:188](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L188)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [altcp_tls.h:184](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L184) · [altcp_tls.h:188](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L188) · [altcp_tls.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L184)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1620,7 +1606,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `dest` | `@struct_altcp_tls_session` | — |
+| `dest` | `@struct_altcp_tls_session` | TLS session-cache object initialized, populated or released by this operation. † |
 
 **LMX result type:** `err_t`.
 
@@ -1638,7 +1624,7 @@ net\lwip\altcp_tls_get_session(input_conn input_dest)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_tls.h:170](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L170) · [altcp_tls.h:175](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L175)
+Source: [altcp_tls.h:170](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L170) · [altcp_tls.h:175](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L175) · [altcp_tls.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L170)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1650,7 +1636,7 @@ Source: [altcp_tls.h:170](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@struct_altcp_tls_session` | — |
+| `dest` | `@struct_altcp_tls_session` | TLS session-cache object initialized, populated or released by this operation. † |
 
 ```c
 void altcp_tls_init_session ( struct altcp_tls_session * dest )
@@ -1666,9 +1652,7 @@ net\lwip\altcp_tls_init_session(input_dest)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_tls.h:164](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L164) · [altcp_tls.h:168](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L168)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [altcp_tls.h:164](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L164) · [altcp_tls.h:168](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L168) · [altcp_tls.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L164)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1680,8 +1664,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@struct_altcp_tls_config` | — |
-| `ip_type` | `u8_t` | — |
+| `config` | `@struct_altcp_tls_config` | TLS configuration containing endpoint credentials, trusted certificates and negotiated-protocol settings. † |
+| `ip_type` | `u8_t` | IP address-family mode used to create the connection. † |
 
 **LMX result type:** `@struct_altcp_pcb`.
 
@@ -1701,7 +1685,7 @@ net\lwip\altcp_tls_new(input_config input_ip_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_alloc.c:58](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_alloc.c#L58) · [altcp_tls.h:134](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L134) · [altcp_tls.h:137](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L137)
+Source: [altcp_alloc.c:58](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_alloc.c#L58) · [altcp_tls.h:134](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L134) · [altcp_tls.h:137](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L137) · [altcp_alloc.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/altcp_alloc.c#L58) · [altcp_tls.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L134)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1714,7 +1698,7 @@ Source: [altcp_alloc.c:58](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `from` | `@struct_altcp_tls_session` | — |
+| `from` | `@struct_altcp_tls_session` | Saved TLS session state supplied for session resumption. † |
 
 **LMX result type:** `err_t`.
 
@@ -1732,7 +1716,7 @@ net\lwip\altcp_tls_set_session(input_conn input_from)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_tls.h:177](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L177) · [altcp_tls.h:182](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L182)
+Source: [altcp_tls.h:177](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L177) · [altcp_tls.h:182](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L182) · [altcp_tls.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L177)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1744,7 +1728,7 @@ Source: [altcp_tls.h:177](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@struct_altcp_tls_config` | — |
+| `config` | `@struct_altcp_tls_config` | TLS configuration containing endpoint credentials, trusted certificates and negotiated-protocol settings. † |
 | `inner_pcb` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
 
 **LMX result type:** `@struct_altcp_pcb`.
@@ -1763,7 +1747,7 @@ net\lwip\altcp_tls_wrap(input_config input_inner_pcb)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [altcp_tls.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L129) · [altcp_tls.h:132](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L132)
+Source: [altcp_tls.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L129) · [altcp_tls.h:132](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L132) · [altcp_tls.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L129)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1776,9 +1760,9 @@ Source: [altcp_tls.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `dataptr` | `const_void_ptr` | — |
-| `len` | `u16_t` | — |
-| `apiflags` | `u8_t` | — |
+| `dataptr` | `const_void_ptr` | Application bytes to queue for TCP transmission. † |
+| `len` | `u16_t` | Number of application bytes offered for TCP transmission. † |
+| `apiflags` | `u8_t` | lwIP write/receive flags controlling copying, continuation and blocking behaviour for this operation. † |
 
 **LMX result type:** `err_t`.
 
@@ -2177,8 +2161,8 @@ Source: [dhcp6.h:82](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `netif` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
-| `managed_addr_config` | `u8_t` | — |
-| `other_config` | `u8_t` | — |
+| `managed_addr_config` | `u8_t` | IPv6 router-advertisement managed-address flag controlling DHCPv6 address configuration. † |
+| `other_config` | `u8_t` | IPv6 router-advertisement other-configuration flag controlling DHCPv6 configuration requests. † |
 
 ```c
 void dhcp6_nd6_ra_trigger ( struct netif * netif , u8_t managed_addr_config , u8_t other_config )
@@ -2196,7 +2180,7 @@ net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dhcp6.c:582](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/dhcp6.c#L582) · [dhcp6.h:87](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L87)
+Source: [dhcp6.c:582](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/dhcp6.c#L582) · [dhcp6.h:87](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L87) · [dhcp6.c:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv6/dhcp6.c#L582)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2208,7 +2192,7 @@ Source: [dhcp6.c:582](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `num_ntp_servers` | `u8_t` | — |
+| `num_ntp_servers` | `u8_t` | Number of NTP server addresses supplied by DHCP. † |
 | `ntp_server_addrs` | `@const_ip_addr_t` | IP address used by this network operation. † |
 
 ```c
@@ -2227,7 +2211,7 @@ net\lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dhcp6.h:90](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L90) · [dhcp6.h:93](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L93)
+Source: [dhcp6.h:90](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L90) · [dhcp6.h:93](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L93) · [dhcp6.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/dhcp6.h#L90)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2543,7 +2527,7 @@ Source: [dhcp.c:1151](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `num_ntp_servers` | `u8_t` | — |
+| `num_ntp_servers` | `u8_t` | Number of NTP server addresses supplied by DHCP. † |
 | `ntp_server_addrs` | `@const_ip4_addr_t` | IP address used by this network operation. † |
 
 ```c
@@ -2562,7 +2546,7 @@ net\lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dhcp.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L141) · [dhcp.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L144)
+Source: [dhcp.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L141) · [dhcp.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L144) · [dhcp.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/dhcp.h#L141)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3004,7 +2988,7 @@ Source: [dns.c:390](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `err_t` | — |
+| `err` | `err_t` | lwIP error code to translate to errno or a diagnostic string. † |
 
 **LMX result type:** `int`.
 
@@ -3023,8 +3007,6 @@ net\lwip\err_to_errno(input_err)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [err.h:110](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/err.h#L110)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3518,8 +3500,8 @@ Source: [ethip6.c:59](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `cmd` | `int` | — |
+| `s` | `int` | Socket descriptor whose descriptor flags are inspected or changed. † |
+| `cmd` | `int` | Descriptor-control operation, such as querying or changing nonblocking flags. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -3536,7 +3518,7 @@ This helps code parsers/code completion by not having the COMPAT functions as de
 
 **Call form `fcntl`:** variadic arguments require a finite typed specialization
 
-Source: [sockets.h:552](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L552) · [sockets.h:588](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L588)
+Source: [sockets.h:552](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L552) · [sockets.h:588](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L588) · [sockets.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sockets.h#L552)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4305,7 +4287,7 @@ Source: [inet_chksum.c:297](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 | `p` | `@struct_pbuf` | chain of pbufs over that a checksum should be calculated (ip data part) |
 | `proto` | `u8_t` | ip protocol (used for checksum of pseudo header) |
 | `proto_len` | `u16_t` | length of the ip data part (used for checksum of pseudo header) |
-| `chksum_len` | `u16_t` | — |
+| `chksum_len` | `u16_t` | Number of payload bytes included in the partial transport checksum. † |
 | `src` | `@const_ip4_addr_t` | source ip address (used for checksum of pseudo header) |
 | `dest` | `@const_ip4_addr_t` | IP address used by this network operation. † |
 
@@ -4330,7 +4312,7 @@ net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_ch
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [inet_chksum.c:443](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L443) · [inet_chksum.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L83)
+Source: [inet_chksum.c:443](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L443) · [inet_chksum.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L83) · [inet_chksum.c:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/inet_chksum.c#L443)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4635,12 +4617,12 @@ Source: [ip4.c:795](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | `p` | `@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
 | `src` | `@const_ip4_addr_t` | IP address used by this network operation. † |
 | `dest` | `@const_ip4_addr_t` | IP address used by this network operation. † |
-| `ttl` | `u8_t` | — |
-| `tos` | `u8_t` | — |
-| `proto` | `u8_t` | — |
+| `ttl` | `u8_t` | IPv4 time-to-live hop limit written into the outgoing packet. † |
+| `tos` | `u8_t` | IPv4 type-of-service/traffic-class byte for the outgoing packet. † |
+| `proto` | `u8_t` | IPv4 protocol number identifying the encapsulated transport payload. † |
 | `netif` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
-| `ip_options` | `@` | — |
-| `optlen` | `u16_t` | — |
+| `ip_options` | `@` | IPv4 header option bytes to include in the packet. † |
+| `optlen` | `u16_t` | Length of the IPv4 options in bytes. † |
 
 **LMX result type:** `err_t`.
 
@@ -4663,7 +4645,7 @@ net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [ip4.c:829](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L829) · [ip4.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L83)
+Source: [ip4.c:829](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L829) · [ip4.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L83) · [ip4.c:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/ip4.c#L829)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4678,12 +4660,12 @@ Source: [ip4.c:829](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | `p` | `@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
 | `src` | `@const_ip4_addr_t` | IP address used by this network operation. † |
 | `dest` | `@const_ip4_addr_t` | IP address used by this network operation. † |
-| `ttl` | `u8_t` | — |
-| `tos` | `u8_t` | — |
-| `proto` | `u8_t` | — |
+| `ttl` | `u8_t` | IPv4 time-to-live hop limit written into the outgoing packet. † |
+| `tos` | `u8_t` | IPv4 type-of-service/traffic-class byte for the outgoing packet. † |
+| `proto` | `u8_t` | IPv4 protocol number identifying the encapsulated transport payload. † |
 | `netif` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
-| `ip_options` | `@` | — |
-| `optlen` | `u16_t` | — |
+| `ip_options` | `@` | IPv4 header option bytes to include in the packet. † |
+| `optlen` | `u16_t` | Length of the IPv4 options in bytes. † |
 
 **LMX result type:** `err_t`.
 
@@ -4703,7 +4685,7 @@ net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [ip4.c:869](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L869) · [ip4.h:86](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L86)
+Source: [ip4.c:869](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L869) · [ip4.h:86](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L86) · [ip4.c:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/ip4.c#L869)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4718,9 +4700,9 @@ Source: [ip4.c:869](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | `p` | `@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
 | `src` | `@const_ip4_addr_t` | IP address used by this network operation. † |
 | `dest` | `@const_ip4_addr_t` | IP address used by this network operation. † |
-| `ttl` | `u8_t` | — |
-| `tos` | `u8_t` | — |
-| `proto` | `u8_t` | — |
+| `ttl` | `u8_t` | IPv4 time-to-live hop limit written into the outgoing packet. † |
+| `tos` | `u8_t` | IPv4 type-of-service/traffic-class byte for the outgoing packet. † |
+| `proto` | `u8_t` | IPv4 protocol number identifying the encapsulated transport payload. † |
 | `netif` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
 
 **LMX result type:** `err_t`.
@@ -4741,7 +4723,7 @@ net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [ip4.c:856](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L856) · [ip4.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L76)
+Source: [ip4.c:856](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L856) · [ip4.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L76) · [ip4.c:856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/ip4.c#L856)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5314,9 +5296,9 @@ Source: [ip6.c:1123](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 | `p` | `@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
 | `src` | `@const_ip6_addr_t` | IP address used by this network operation. † |
 | `dest` | `@const_ip6_addr_t` | IP address used by this network operation. † |
-| `hl` | `u8_t` | — |
-| `tc` | `u8_t` | — |
-| `nexth` | `u8_t` | — |
+| `hl` | `u8_t` | IPv6 hop limit for the outgoing packet. † |
+| `tc` | `u8_t` | IPv6 traffic-class field for the outgoing packet. † |
+| `nexth` | `u8_t` | IPv6 next-header protocol number identifying the payload. † |
 | `netif` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
 
 **LMX result type:** `err_t`.
@@ -5337,7 +5319,7 @@ net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [ip6.c:1169](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L1169) · [ip6.h:67](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L67)
+Source: [ip6.c:1169](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L1169) · [ip6.h:67](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L67) · [ip6.c:1169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv6/ip6.c#L1169)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5623,7 +5605,7 @@ Source: [inet_chksum.c:366](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 | `p` | `@struct_pbuf` | chain of pbufs over that a checksum should be calculated (ip data part) |
 | `proto` | `u8_t` | ip protocol (used for checksum of pseudo header) |
 | `proto_len` | `u16_t` | length of the ip data part (used for checksum of pseudo header) |
-| `chksum_len` | `u16_t` | — |
+| `chksum_len` | `u16_t` | Number of payload bytes included in the partial transport checksum. † |
 | `src` | `@const_ip_addr_t` | source ip address (used for checksum of pseudo header) |
 | `dest` | `@const_ip_addr_t` | IP address used by this network operation. † |
 
@@ -5647,7 +5629,7 @@ net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chks
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [inet_chksum.c:514](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L514) · [inet_chksum.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L97)
+Source: [inet_chksum.c:514](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L514) · [inet_chksum.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L97) · [inet_chksum.c:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/inet_chksum.c#L514)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5878,8 +5860,8 @@ Source: [ip.c:91](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d787
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `addr` | `@struct_sockaddr` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `addr` | `@struct_sockaddr` | Receives the peer, sender or local socket address queried by this operation. † |
 | `addrlen` | `@socklen_t` | Length or extent of the data referenced by `addr`. † |
 
 **LMX result type:** `int`.
@@ -5910,8 +5892,8 @@ Source: [sockets.h:595](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `name` | `@const_struct_sockaddr` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `name` | `@const_struct_sockaddr` | Local socket address to bind. † |
 | `namelen` | `socklen_t` | Length or extent of the data referenced by `name`. † |
 
 **LMX result type:** `int`.
@@ -5944,7 +5926,7 @@ Source: [sockets.h:596](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 |---|---|---|
 | `dst` | `@` | Destination storage for the operation result. † |
 | `src` | `const_void_ptr` | Source data used by the operation. † |
-| `len` | `u16_t` | — |
+| `len` | `u16_t` | Number of bytes copied while computing the checksum. † |
 
 **LMX result type:** `u16_t`.
 
@@ -5964,7 +5946,7 @@ net\lwip\lwip_chksum_copy(input_dst input_src input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [inet_chksum.c:598](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L598) · [inet_chksum.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L77)
+Source: [inet_chksum.c:598](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L598) · [inet_chksum.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L77) · [inet_chksum.c:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/inet_chksum.c#L598)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5976,7 +5958,7 @@ Source: [inet_chksum.c:598](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
 
 **LMX result type:** `int`.
 
@@ -5996,8 +5978,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:602](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L602)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6008,8 +5988,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `name` | `@const_struct_sockaddr` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `name` | `@const_struct_sockaddr` | Remote socket address to connect to. † |
 | `namelen` | `socklen_t` | Length or extent of the data referenced by `name`. † |
 
 **LMX result type:** `int`.
@@ -6070,9 +6050,9 @@ Source: [timeouts.c:223](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `cmd` | `int` | — |
-| `val` | `int` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `cmd` | `int` | Descriptor-control operation, such as querying or changing nonblocking flags. † |
+| `val` | `int` | Command-specific descriptor flags/value to apply. † |
 
 **LMX result type:** `int`.
 
@@ -6092,8 +6072,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:626](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L626)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6104,7 +6082,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ai` | `@struct_addrinfo` | — |
+| `ai` | `@struct_addrinfo` | Resolved socket-address list to release. † |
 
 ```c
 void lwip_freeaddrinfo ( struct addrinfo * ai )
@@ -6121,8 +6099,6 @@ net\lwip\lwip_freeaddrinfo(input_ai)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [netdb.h:125](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netdb.h#L125)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6164,10 +6140,10 @@ Source: [arch.h:385](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nodename` | `const_char_ptr` | — |
-| `servname` | `const_char_ptr` | — |
-| `hints` | `@const_struct_addrinfo` | — |
-| `res` | `@@struct_addrinfo` | — |
+| `nodename` | `const_char_ptr` | Host name or textual address to resolve. † |
+| `servname` | `const_char_ptr` | Service name or numeric port text to combine with the resolved address. † |
+| `hints` | `@const_struct_addrinfo` | Constraints on returned addresses: family, socket type, protocol and lookup flags. † |
+| `res` | `@@struct_addrinfo` | Receives the linked list of matching socket addresses and protocol information. † |
 
 **LMX result type:** `int`.
 
@@ -6187,8 +6163,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netdb.h:126](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netdb.h#L126)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6199,7 +6173,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Host name to resolve to an IP address. † |
 
 **LMX result type:** `@struct_hostent`.
 
@@ -6219,8 +6193,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netdb.h:122](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netdb.h#L122)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6231,12 +6203,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `ret` | `@struct_hostent` | — |
-| `buf` | `@char` | — |
+| `name` | `const_char_ptr` | Host name to resolve to an IP address. † |
+| `ret` | `@struct_hostent` | Caller-owned hostent structure receiving resolved host information. † |
+| `buf` | `@char` | Caller-owned storage backing strings and address lists in the returned hostent. † |
 | `buflen` | `size_t` | Length or extent of the data referenced by `buf`. † |
-| `result` | `@@struct_hostent` | — |
-| `h_errnop` | `@int` | — |
+| `result` | `@@struct_hostent` | Receives the resulting hostent pointer or failure indication. † |
+| `h_errnop` | `@int` | Receives the host-name resolution error code. † |
 
 **LMX result type:** `int`.
 
@@ -6266,8 +6238,8 @@ Source: [netdb.h:123](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `name` | `@struct_sockaddr` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `name` | `@struct_sockaddr` | Receives the peer, sender or local socket address queried by this operation. † |
 | `namelen` | `@socklen_t` | Length or extent of the data referenced by `name`. † |
 
 **LMX result type:** `int`.
@@ -6298,8 +6270,8 @@ Source: [sockets.h:598](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `name` | `@struct_sockaddr` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `name` | `@struct_sockaddr` | Receives the peer, sender or local socket address queried by this operation. † |
 | `namelen` | `@socklen_t` | Length or extent of the data referenced by `name`. † |
 
 **LMX result type:** `int`.
@@ -6330,11 +6302,11 @@ Source: [sockets.h:599](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `level` | `int` | — |
-| `optname` | `int` | — |
-| `optval` | `@` | — |
-| `optlen` | `@socklen_t` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `level` | `int` | Protocol layer at which the socket option is interpreted. † |
+| `optname` | `int` | Identifier of the socket option being queried or configured. † |
+| `optval` | `@` | Destination receiving the selected socket-option value. † |
+| `optlen` | `@socklen_t` | On entry, capacity of option storage in bytes; receives the returned option length. † |
 
 **LMX result type:** `int`.
 
@@ -6353,8 +6325,6 @@ net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_op
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sockets.h:600](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L600)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6430,8 +6400,8 @@ Source: [def.c:69](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ifindex` | `uint` | — |
-| `ifname` | `@char` | — |
+| `ifindex` | `uint` | Network-interface index to resolve to its name. † |
+| `ifname` | `@char` | Destination buffer for the network-interface name. † |
 
 **LMX result type:** `@char`.
 
@@ -6451,8 +6421,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [if_api.h:56](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/if_api.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6463,7 +6431,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ifname` | `const_char_ptr` | — |
+| `ifname` | `const_char_ptr` | Network-interface name whose index is requested. † |
 
 **LMX result type:** `uint`.
 
@@ -6483,8 +6451,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [if_api.h:57](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/if_api.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6495,10 +6461,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_void_ptr` | — |
-| `dst` | `@char` | — |
-| `size` | `socklen_t` | — |
+| `af` | `int` | Address family determining the IPv4 or IPv6 representation. † |
+| `src` | `const_void_ptr` | Binary network address to format as text. † |
+| `dst` | `@char` | Destination buffer for the textual network address. † |
+| `size` | `socklen_t` | Capacity of the destination address-text buffer in bytes. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -6518,8 +6484,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:627](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L627)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6530,9 +6494,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@` | — |
+| `af` | `int` | Address family determining the IPv4 or IPv6 representation. † |
+| `src` | `const_char_ptr` | Textual IPv4/IPv6 address to parse. † |
+| `dst` | `@` | Destination for the parsed binary IP address. † |
 
 **LMX result type:** `int`.
 
@@ -6551,8 +6515,6 @@ net\lwip\lwip_inet_pton(input_af input_src input_dst)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sockets.h:628](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L628)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6592,9 +6554,9 @@ Source: [init.h:93](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `cmd` | `long` | — |
-| `argp` | `@` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `cmd` | `long` | Socket I/O-control request selecting the queried or changed property. † |
+| `argp` | `@` | Request-specific control storage, read or written according to cmd. † |
 
 **LMX result type:** `int`.
 
@@ -6614,8 +6576,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:625](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L625)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6626,9 +6586,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `@char` | — |
-| `bufsize` | `size_t` | — |
-| `number` | `int` | — |
+| `result` | `@char` | Destination for the decimal integer text. † |
+| `bufsize` | `size_t` | Destination capacity in bytes. † |
+| `number` | `int` | Signed integer to format as text. † |
 
 ```c
 void lwip_itoa ( char * result , size_t bufsize , int number )
@@ -6646,7 +6606,7 @@ net\lwip\lwip_itoa(input_result input_bufsize input_number)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [def.h:132](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L132) · [def.h:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L133)
+Source: [def.h:132](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L132) · [def.h:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L133) · [def.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/def.h#L132)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6658,8 +6618,8 @@ Source: [def.h:132](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `backlog` | `int` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `backlog` | `int` | Requested limit for pending connections on the listening socket. † |
 
 **LMX result type:** `int`.
 
@@ -6679,8 +6639,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:604](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L604)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6691,9 +6649,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const_void_ptr` | — |
-| `s2` | `const_void_ptr` | — |
-| `len` | `size_t` | — |
+| `s1` | `const_void_ptr` | One of the two byte sequences compared without data-dependent early termination. † |
+| `s2` | `const_void_ptr` | One of the two byte sequences compared without data-dependent early termination. † |
+| `len` | `size_t` | Number of bytes to compare in each sequence. † |
 
 **LMX result type:** `int`.
 
@@ -6713,7 +6671,7 @@ net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [def.h:152](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L152) · [def.h:159](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L159)
+Source: [def.h:152](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L152) · [def.h:159](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L159) · [def.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/def.h#L152)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6725,9 +6683,9 @@ Source: [def.h:152](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fds` | `@struct_pollfd` | — |
+| `fds` | `@struct_pollfd` | Socket descriptor array with requested events and returned readiness flags. † |
 | `nfds` | `nfds_t` | Number of entries in `fds`. † |
-| `timeout` | `int` | — |
+| `timeout` | `int` | Maximum polling wait in milliseconds, using the platform negative value for an indefinite wait. † |
 
 **LMX result type:** `int`.
 
@@ -6757,9 +6715,9 @@ Source: [sockets.h:623](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `mem` | `@` | — |
-| `len` | `size_t` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `mem` | `@` | Destination memory for bytes received from the socket; vector forms contain the destination segments. † |
+| `len` | `size_t` | Maximum number of received bytes to store in the destination buffer. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -6779,8 +6737,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:606](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L606)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6791,9 +6747,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `iov` | `@const_struct_iovec` | — |
-| `iovcnt` | `int` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `iov` | `@const_struct_iovec` | Vector of destination buffers receiving socket data. † |
+| `iovcnt` | `int` | Number of scatter/gather buffer entries in the I/O vector. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -6813,8 +6769,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:607](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L607)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6825,10 +6779,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `mem` | `@` | — |
-| `len` | `size_t` | — |
-| `flags` | `int` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `mem` | `@` | Destination memory for bytes received from the socket; vector forms contain the destination segments. † |
+| `len` | `size_t` | Maximum number of received bytes to store in the destination buffer. † |
+| `flags` | `int` | Socket message flags controlling this receive/send operation, such as peeking or nonblocking handling where supported. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -6848,8 +6802,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:605](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L605)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6860,11 +6812,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `mem` | `@` | — |
-| `len` | `size_t` | — |
-| `flags` | `int` | — |
-| `from` | `@struct_sockaddr` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `mem` | `@` | Destination memory for bytes received from the socket; vector forms contain the destination segments. † |
+| `len` | `size_t` | Maximum number of received bytes to store in the destination buffer. † |
+| `flags` | `int` | Socket message flags controlling this receive/send operation, such as peeking or nonblocking handling where supported. † |
+| `from` | `@struct_sockaddr` | Receives the peer, sender or local socket address queried by this operation. † |
 | `fromlen` | `@socklen_t` | Length or extent of the data referenced by `from`. † |
 
 **LMX result type:** `native_ssize_t`.
@@ -6895,9 +6847,9 @@ Source: [sockets.h:608](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `message` | `@struct_msghdr` | — |
-| `flags` | `int` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `message` | `@struct_msghdr` | Receive-message descriptor with destination buffers, peer-address storage and ancillary-data storage. † |
+| `flags` | `int` | Socket message flags controlling this receive/send operation, such as peeking or nonblocking handling where supported. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -6917,8 +6869,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:610](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L610)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6929,11 +6879,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `maxfdp1` | `int` | — |
-| `readset` | `@fd_set` | — |
-| `writeset` | `@fd_set` | — |
-| `exceptset` | `@fd_set` | — |
-| `timeout` | `@struct_timeval` | — |
+| `maxfdp1` | `int` | One greater than the highest descriptor examined by select. † |
+| `readset` | `@fd_set` | Set of sockets to test for readable data; updated with the ready subset. † |
+| `writeset` | `@fd_set` | Set of sockets to test for write readiness; updated with the ready subset. † |
+| `exceptset` | `@fd_set` | Set of sockets to test for exceptional conditions; updated with the ready subset. † |
+| `timeout` | `@struct_timeval` | Maximum select wait expressed as seconds and microseconds. † |
 
 **LMX result type:** `int`.
 
@@ -6953,8 +6903,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:619](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L619)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6965,10 +6913,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `dataptr` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `flags` | `int` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `dataptr` | `const_void_ptr` | Source bytes to transmit through the socket; vector forms contain the source segments. † |
+| `size` | `size_t` | Number of source bytes to transmit. † |
+| `flags` | `int` | Socket message flags controlling this receive/send operation, such as peeking or nonblocking handling where supported. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -6988,8 +6936,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:611](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L611)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -7000,9 +6946,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `message` | `@const_struct_msghdr` | — |
-| `flags` | `int` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `message` | `@const_struct_msghdr` | Send-message descriptor containing source buffers, destination address and ancillary data. † |
+| `flags` | `int` | Socket message flags controlling this receive/send operation, such as peeking or nonblocking handling where supported. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -7022,8 +6968,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:612](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L612)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -7034,11 +6978,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `dataptr` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `flags` | `int` | — |
-| `to` | `@const_struct_sockaddr` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `dataptr` | `const_void_ptr` | Source bytes to transmit through the socket; vector forms contain the source segments. † |
+| `size` | `size_t` | Number of source bytes to transmit. † |
+| `flags` | `int` | Socket message flags controlling this receive/send operation, such as peeking or nonblocking handling where supported. † |
+| `to` | `@const_struct_sockaddr` | Destination address for the outgoing datagram. † |
 | `tolen` | `socklen_t` | Length or extent of the data referenced by `to`. † |
 
 **LMX result type:** `native_ssize_t`.
@@ -7069,11 +7013,11 @@ Source: [sockets.h:613](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `level` | `int` | — |
-| `optname` | `int` | — |
-| `optval` | `const_void_ptr` | — |
-| `optlen` | `socklen_t` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `level` | `int` | Protocol layer at which the socket option is interpreted. † |
+| `optname` | `int` | Identifier of the socket option being queried or configured. † |
+| `optval` | `const_void_ptr` | New value for the selected socket option. † |
+| `optlen` | `socklen_t` | Size of the supplied socket-option value in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -7093,8 +7037,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:601](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L601)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -7105,8 +7047,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `how` | `int` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `how` | `int` | Which communication direction to disable: receiving, sending or both. † |
 
 **LMX result type:** `int`.
 
@@ -7126,8 +7068,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:597](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L597)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -7138,9 +7078,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `domain` | `int` | — |
-| `type` | `int` | — |
-| `protocol` | `int` | — |
+| `domain` | `int` | Address family for the new socket, such as IPv4 or IPv6. † |
+| `type` | `int` | Socket communication type, such as stream or datagram. † |
+| `protocol` | `int` | Protocol number selecting the transport within the chosen socket family/type. † |
 
 **LMX result type:** `int`.
 
@@ -7159,8 +7099,6 @@ net\lwip\lwip_socket(input_domain input_type input_protocol)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sockets.h:615](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L615)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7228,7 +7166,7 @@ Source: [sockets.h:548](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `err_t` | — |
+| `err` | `err_t` | lwIP error code to translate to errno or a diagnostic string. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -7248,8 +7186,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [err.h:104](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/err.h#L104)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -7260,8 +7196,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `const_char_ptr` | — |
-| `str2` | `const_char_ptr` | — |
+| `str1` | `const_char_ptr` | One of the two strings compared without regard to case. † |
+| `str2` | `const_char_ptr` | One of the two strings compared without regard to case. † |
 
 **LMX result type:** `int`.
 
@@ -7281,7 +7217,7 @@ net\lwip\lwip_stricmp(input_str1 input_str2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [def.h:140](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L140) · [def.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L141)
+Source: [def.h:140](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L140) · [def.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L141) · [def.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/def.h#L140)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7293,9 +7229,9 @@ Source: [def.h:140](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `const_char_ptr` | — |
-| `str2` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `str1` | `const_char_ptr` | One of the two strings compared without regard to case. † |
+| `str2` | `const_char_ptr` | One of the two strings compared without regard to case. † |
+| `len` | `size_t` | Maximum number of string bytes to compare. † |
 
 **LMX result type:** `int`.
 
@@ -7315,7 +7251,7 @@ net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [def.h:136](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L136) · [def.h:137](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L137)
+Source: [def.h:136](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L136) · [def.h:137](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L137) · [def.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/def.h#L136)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7327,9 +7263,9 @@ Source: [def.h:136](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_char_ptr` | — |
-| `token` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `buffer` | `const_char_ptr` | Text buffer in which to search for the substring. † |
+| `token` | `const_char_ptr` | Substring to search for in the bounded text. † |
+| `n` | `size_t` | Maximum number of source-buffer bytes to examine. † |
 
 **LMX result type:** `@char`.
 
@@ -7349,7 +7285,7 @@ net\lwip\lwip_strnistr(input_buffer input_token input_n)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [def.h:148](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L148) · [def.h:149](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L149)
+Source: [def.h:148](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L148) · [def.h:149](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L149) · [def.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/def.h#L148)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7361,9 +7297,9 @@ Source: [def.h:148](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_char_ptr` | — |
-| `token` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `buffer` | `const_char_ptr` | Text buffer in which to search for the substring. † |
+| `token` | `const_char_ptr` | Substring to search for in the bounded text. † |
+| `n` | `size_t` | Maximum number of source-buffer bytes to examine. † |
 
 **LMX result type:** `@char`.
 
@@ -7383,7 +7319,7 @@ net\lwip\lwip_strnstr(input_buffer input_token input_n)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [def.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L144) · [def.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L145)
+Source: [def.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L144) · [def.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L145) · [def.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/def.h#L144)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7395,12 +7331,12 @@ Source: [def.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg` | `@` | — |
+| `arg` | `@` | Application callback context associated with the TCP control block. † |
 | `pcb` | `@struct_tcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `arg3` | `enum_lwip_event` | — |
+| `arg3` | `enum_lwip_event` | TCP event kind selecting the callback event semantics. † |
 | `p` | `@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
-| `size` | `u16_t` | — |
-| `err` | `err_t` | — |
+| `size` | `u16_t` | Byte count associated with the TCP event, such as acknowledged sent data. † |
+| `err` | `err_t` | lwIP status/error associated with this TCP event. † |
 
 **LMX result type:** `err_t`.
 
@@ -7430,9 +7366,9 @@ Source: [tcp.h:402](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `dataptr` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `dataptr` | `const_void_ptr` | Source bytes to transmit through the socket; vector forms contain the source segments. † |
+| `size` | `size_t` | Number of source bytes to transmit. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -7452,8 +7388,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockets.h:616](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L616)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -7464,9 +7398,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | — |
-| `iov` | `@const_struct_iovec` | — |
-| `iovcnt` | `int` | — |
+| `s` | `int` | Socket descriptor on which the network operation is performed. † |
+| `iov` | `@const_struct_iovec` | Vector of source buffers containing socket data to send. † |
+| `iovcnt` | `int` | Number of scatter/gather buffer entries in the I/O vector. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -7485,8 +7419,6 @@ net\lwip\lwip_writev(input_s input_iov input_iovcnt)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sockets.h:617](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L617)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7561,7 +7493,7 @@ Source: [mem.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@` | — |
+| `m` | `@` | Heap allocation to release through the TCP/IP-thread callback mechanism. † |
 
 **LMX result type:** `err_t`.
 
@@ -7580,8 +7512,6 @@ net\lwip\mem_free_callback(input_m)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tcpip.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L97)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7743,7 +7673,7 @@ Source: [memp.c:217](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `memp_t` | — |
+| `type` | `memp_t` | Fixed-size lwIP memory-pool category from which an element is allocated. † |
 
 **LMX result type:** `@`.
 
@@ -7763,8 +7693,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [memp.h:147](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/memp.h#L147)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -7775,9 +7703,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `memp_t` | — |
-| `file` | `const_char_ptr` | — |
-| `line` | `const_int` | — |
+| `type` | `memp_t` | Fixed-size lwIP memory-pool category from which an element is allocated. † |
+| `file` | `const_char_ptr` | Source-file name recorded for allocation diagnostics. † |
+| `line` | `const_int` | Source-line number recorded for allocation diagnostics. † |
 
 **LMX result type:** `@`.
 
@@ -7796,8 +7724,6 @@ net\lwip\memp_malloc_fn(input_type input_file input_line)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [memp.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/memp.h#L144)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7870,7 +7796,7 @@ Source: [snmp.h:158](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dflt` | `u8_t` | — |
+| `dflt` | `u8_t` | Whether the MIB-II route entry represents the default IPv4 route. † |
 | `ni` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
 
 ```c
@@ -8014,7 +7940,7 @@ Source: [snmp.h:161](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dflt` | `u8_t` | — |
+| `dflt` | `u8_t` | Whether the MIB-II route entry represents the default IPv4 route. † |
 | `ni` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
 
 ```c
@@ -8712,7 +8638,7 @@ Source: [nd6.c:977](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@struct_netbuf` | Network data buffer used by the lwIP sequential API. † |
-| `size` | `u16_t` | — |
+| `size` | `u16_t` | Payload byte capacity to allocate for the network buffer. † |
 
 **LMX result type:** `@`.
 
@@ -8772,8 +8698,8 @@ Source: [netbuf.h:80](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@struct_netbuf` | Network data buffer used by the lwIP sequential API. † |
-| `dataptr` | `@@` | — |
-| `len` | `@u16_t` | — |
+| `dataptr` | `@@` | Receives the address of the current network-buffer payload segment. † |
+| `len` | `@u16_t` | Receives the byte length of the current network-buffer payload segment. † |
 
 **LMX result type:** `err_t`.
 
@@ -8948,8 +8874,8 @@ Source: [netbuf.h:84](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@struct_netbuf` | Network data buffer used by the lwIP sequential API. † |
-| `dataptr` | `const_void_ptr` | — |
-| `size` | `u16_t` | — |
+| `dataptr` | `const_void_ptr` | External payload bytes referenced by the network buffer. † |
+| `size` | `u16_t` | Length of the referenced network payload in bytes. † |
 
 **LMX result type:** `err_t`.
 
@@ -9043,7 +8969,7 @@ Source: [api.h:323](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_netconn` | lwIP connection object for the sequential network API. † |
-| `if_idx` | `u8_t` | — |
+| `if_idx` | `u8_t` | Network-interface index selecting the interface used by this connection/group operation. † |
 
 **LMX result type:** `err_t`.
 
@@ -9227,8 +9153,8 @@ Source: [api.h:369](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 |---|---|---|
 | `conn` | `@struct_netconn` | lwIP connection object for the sequential network API. † |
 | `addr` | `@ip_addr_t` | IP address used by this network operation. † |
-| `port` | `@u16_t` | — |
-| `local` | `u8_t` | — |
+| `port` | `@u16_t` | Receives the queried local or remote transport port. † |
+| `local` | `u8_t` | Whether to query the local endpoint rather than the remote endpoint. † |
 
 **LMX result type:** `err_t`.
 
@@ -9248,7 +9174,7 @@ net\lwip\netconn_getaddr(input_conn input_addr input_port input_local)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [api.h:316](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L316) · [api.h:319](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L319)
+Source: [api.h:316](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L316) · [api.h:319](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L319) · [api.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/api.h#L316)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9260,7 +9186,7 @@ Source: [api.h:316](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Host name to resolve to an IP address. † |
 | `addr` | `@ip_addr_t` | IP address used by this network operation. † |
 
 **LMX result type:** `err_t`.
@@ -9291,9 +9217,9 @@ Source: [api.h:364](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Host name to resolve to an IP address. † |
 | `addr` | `@ip_addr_t` | IP address used by this network operation. † |
-| `dns_addrtype` | `u8_t` | — |
+| `dns_addrtype` | `u8_t` | IPv4/IPv6 lookup preference for the DNS result. † |
 
 **LMX result type:** `err_t`.
 
@@ -9326,7 +9252,7 @@ Source: [api.h:361](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | `conn` | `@struct_netconn` | lwIP connection object for the sequential network API. † |
 | `multiaddr` | `@const_ip_addr_t` | IP address used by this network operation. † |
 | `netif_addr` | `@const_ip_addr_t` | IP address used by this network operation. † |
-| `join_or_leave` | `enum_netconn_igmp` | — |
+| `join_or_leave` | `enum_netconn_igmp` | Whether to join or leave the selected multicast group. † |
 
 **LMX result type:** `err_t`.
 
@@ -9358,8 +9284,8 @@ Source: [api.h:354](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 |---|---|---|
 | `conn` | `@struct_netconn` | lwIP connection object for the sequential network API. † |
 | `multiaddr` | `@const_ip_addr_t` | IP address used by this network operation. † |
-| `if_idx` | `u8_t` | — |
-| `join_or_leave` | `enum_netconn_igmp` | — |
+| `if_idx` | `u8_t` | Network-interface index selecting the interface used by this connection/group operation. † |
+| `join_or_leave` | `enum_netconn_igmp` | Whether to join or leave the selected multicast group. † |
 
 **LMX result type:** `err_t`.
 
@@ -9390,7 +9316,7 @@ Source: [api.h:356](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_netconn` | lwIP connection object for the sequential network API. † |
-| `backlog` | `u8_t` | — |
+| `backlog` | `u8_t` | Maximum number of pending incoming TCP connections. † |
 
 **LMX result type:** `err_t`.
 
@@ -9421,8 +9347,8 @@ Source: [api.h:330](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `enum_netconn_type` | `netconn_type` |
-| `proto` | `u8_t` | — |
-| `callback` | `netconn_callback` | — |
+| `proto` | `u8_t` | IP protocol number for the new raw/network connection. † |
+| `callback` | `netconn_callback` | Callback notified of connection send/receive readiness and errors. † |
 
 **LMX result type:** `@struct_netconn`.
 
@@ -9440,7 +9366,7 @@ net\lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [api.h:307](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L307) · [api.h:312](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L312)
+Source: [api.h:307](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L307) · [api.h:312](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L312) · [api.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/api.h#L307)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9546,7 +9472,7 @@ Source: [api.h:337](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 |---|---|---|
 | `conn` | `@struct_netconn` | lwIP connection object for the sequential network API. † |
 | `new_buf` | `@@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
-| `apiflags` | `u8_t` | — |
+| `apiflags` | `u8_t` | lwIP write/receive flags controlling copying, continuation and blocking behaviour for this operation. † |
 
 **LMX result type:** `err_t`.
 
@@ -9609,7 +9535,7 @@ Source: [api.h:335](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 |---|---|---|
 | `conn` | `@struct_netconn` | lwIP connection object for the sequential network API. † |
 | `new_buf` | `@@struct_netbuf` | Network data buffer used by the lwIP sequential API. † |
-| `apiflags` | `u8_t` | — |
+| `apiflags` | `u8_t` | lwIP write/receive flags controlling copying, continuation and blocking behaviour for this operation. † |
 
 **LMX result type:** `err_t`.
 
@@ -9704,8 +9630,8 @@ Source: [api.h:340](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_netconn` | lwIP connection object for the sequential network API. † |
-| `shut_rx` | `u8_t` | — |
-| `shut_tx` | `u8_t` | — |
+| `shut_rx` | `u8_t` | Whether to stop receiving data on this connection. † |
+| `shut_tx` | `u8_t` | Whether to stop transmitting data on this connection. † |
 
 **LMX result type:** `err_t`.
 
@@ -9736,7 +9662,7 @@ Source: [api.h:351](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_netconn` | lwIP connection object for the sequential network API. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Number of received bytes consumed by the application and returned to the TCP receive window. † |
 
 **LMX result type:** `err_t`.
 
@@ -9823,10 +9749,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_netconn` | lwIP connection object for the sequential network API. † |
-| `dataptr` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `apiflags` | `u8_t` | — |
-| `bytes_written` | `@size_t` | — |
+| `dataptr` | `const_void_ptr` | Application bytes to queue for TCP transmission. † |
+| `size` | `size_t` | Number of application bytes offered for TCP transmission. † |
+| `apiflags` | `u8_t` | lwIP write/receive flags controlling copying, continuation and blocking behaviour for this operation. † |
+| `bytes_written` | `@size_t` | Receives the number of input bytes accepted for transmission. † |
 
 **LMX result type:** `err_t`.
 
@@ -9857,10 +9783,10 @@ Source: [api.h:343](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@struct_netconn` | lwIP connection object for the sequential network API. † |
-| `vectors` | `@struct_netvector` | — |
-| `vectorcnt` | `u16_t` | — |
-| `apiflags` | `u8_t` | — |
-| `bytes_written` | `@size_t` | — |
+| `vectors` | `@struct_netvector` | Array of source byte spans to queue as a TCP write. † |
+| `vectorcnt` | `u16_t` | Number of source byte spans in the vectors array. † |
+| `apiflags` | `u8_t` | lwIP write/receive flags controlling copying, continuation and blocking behaviour for this operation. † |
+| `bytes_written` | `@size_t` | Receives the number of input bytes accepted for transmission. † |
 
 **LMX result type:** `err_t`.
 
@@ -9894,9 +9820,9 @@ Source: [api.h:345](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | `ipaddr` | `@const_ip4_addr_t` | IP address used by this network operation. † |
 | `netmask` | `@const_ip4_addr_t` | IP address used by this network operation. † |
 | `gw` | `@const_ip4_addr_t` | IP address used by this network operation. † |
-| `state` | `@` | — |
-| `init` | `netif_init_fn` | — |
-| `input` | `netif_input_fn` | — |
+| `state` | `@` | Network-interface driver state retained by the netif object. † |
+| `init` | `netif_init_fn` | Callback initializing the network-interface driver and link-layer settings. † |
+| `input` | `netif_input_fn` | Callback delivering received packet buffers from the interface into the IP stack. † |
 
 **LMX result type:** `@struct_netif`.
 
@@ -9988,9 +9914,9 @@ Source: [netif.c:1610](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `netif` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
-| `state` | `@` | — |
-| `init` | `netif_init_fn` | — |
-| `input` | `netif_input_fn` | — |
+| `state` | `@` | Network-interface driver state retained by the netif object. † |
+| `init` | `netif_init_fn` | Callback initializing the network-interface driver and link-layer settings. † |
+| `input` | `netif_input_fn` | Callback delivering received packet buffers from the interface into the IP stack. † |
 
 **LMX result type:** `@struct_netif`.
 
@@ -10755,7 +10681,7 @@ Source: [netif.c:512](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `netif` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
-| `link_callback` | `netif_status_callback_fn` | — |
+| `link_callback` | `netif_status_callback_fn` | Callback notified when the selected interface link/removal/status condition changes. † |
 
 ```c
 void netif_set_link_callback ( struct netif * netif , netif_status_callback_fn link_callback )
@@ -10773,7 +10699,7 @@ net\lwip\netif_set_link_callback(input_netif input_link_callback)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [netif.h:490](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L490) · [netif.h:494](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L494)
+Source: [netif.h:490](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L490) · [netif.h:494](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L494) · [netif.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/netif.h#L490)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip: netif_set_link_callback](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L494)
 
@@ -10874,7 +10800,7 @@ Source: [netif.c:572](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `netif` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
-| `remove_callback` | `netif_status_callback_fn` | — |
+| `remove_callback` | `netif_status_callback_fn` | Callback notified when the selected interface link/removal/status condition changes. † |
 
 ```c
 void netif_set_remove_callback ( struct netif * netif , netif_status_callback_fn remove_callback )
@@ -10903,7 +10829,7 @@ Source: [netif.h:485](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `netif` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
-| `status_callback` | `netif_status_callback_fn` | — |
+| `status_callback` | `netif_status_callback_fn` | Callback notified when the selected interface link/removal/status condition changes. † |
 
 ```c
 void netif_set_status_callback ( struct netif * netif , netif_status_callback_fn status_callback )
@@ -10919,7 +10845,7 @@ net\lwip\netif_set_status_callback(input_netif input_status_callback)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [netif.h:476](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L476) · [netif.h:482](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L482)
+Source: [netif.h:476](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L476) · [netif.h:482](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L482) · [netif.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/netif.h#L476)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip: netif_set_status_callback](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L482)
 
@@ -10960,8 +10886,8 @@ Source: [netif.h:474](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ipaddr` | `@const_ip4_addr_t` | IP address used by this network operation. † |
-| `ethaddr` | `@struct_eth_addr` | — |
-| `type` | `enum_netifapi_arp_entry` | — |
+| `ethaddr` | `@struct_eth_addr` | Ethernet hardware address to associate with the IP address in ARP. † |
+| `type` | `enum_netifapi_arp_entry` | ARP entry kind controlling the permanence/handling of the mapping. † |
 
 **LMX result type:** `err_t`.
 
@@ -10979,7 +10905,7 @@ net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [netifapi.h:65](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L65) · [netifapi.h:66](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L66)
+Source: [netifapi.h:65](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L65) · [netifapi.h:66](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L66) · [netifapi.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/netifapi.h#L65)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -10992,7 +10918,7 @@ Source: [netifapi.h:65](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ipaddr` | `@const_ip4_addr_t` | IP address used by this network operation. † |
-| `type` | `enum_netifapi_arp_entry` | — |
+| `type` | `enum_netifapi_arp_entry` | ARP entry kind controlling the permanence/handling of the mapping. † |
 
 **LMX result type:** `err_t`.
 
@@ -11010,7 +10936,7 @@ net\lwip\netifapi_arp_remove(input_ipaddr input_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [netifapi.h:67](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L67) · [netifapi.h:68](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L68)
+Source: [netifapi.h:67](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L67) · [netifapi.h:68](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L68) · [netifapi.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/netifapi.h#L67)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -11026,9 +10952,9 @@ Source: [netifapi.h:67](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 | `ipaddr` | `@const_ip4_addr_t` | IP address used by this network operation. † |
 | `netmask` | `@const_ip4_addr_t` | IP address used by this network operation. † |
 | `gw` | `@const_ip4_addr_t` | IP address used by this network operation. † |
-| `state` | `@` | — |
-| `init` | `netif_init_fn` | — |
-| `input` | `netif_input_fn` | — |
+| `state` | `@` | Network-interface driver state retained by the netif object. † |
+| `init` | `netif_init_fn` | Callback initializing the network-interface driver and link-layer settings. † |
+| `input` | `netif_input_fn` | Callback delivering received packet buffers from the interface into the IP stack. † |
 
 **LMX result type:** `err_t`.
 
@@ -11059,8 +10985,8 @@ Source: [netifapi.h:71](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `netif` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
-| `voidfunc` | `netifapi_void_fn` | — |
-| `errtfunc` | `netifapi_errt_fn` | — |
+| `voidfunc` | `netifapi_void_fn` | Network-interface operation executed in the TCP/IP thread, with the corresponding void/error-return signature. † |
+| `errtfunc` | `netifapi_errt_fn` | Network-interface operation executed in the TCP/IP thread, with the corresponding void/error-return signature. † |
 
 **LMX result type:** `err_t`.
 
@@ -11090,8 +11016,8 @@ Source: [netifapi.h:82](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `index` | `u8_t` | — |
-| `name` | `@char` | — |
+| `index` | `u8_t` | Network-interface index to resolve to its name. † |
+| `name` | `@char` | Destination buffer for the network-interface name. † |
 
 **LMX result type:** `err_t`.
 
@@ -11109,9 +11035,7 @@ net\lwip\netifapi_netif_index_to_name(input_index input_name)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [netifapi.h:87](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L87) · [netifapi.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L88)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [netifapi.h:87](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L87) · [netifapi.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L88) · [netifapi.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/netifapi.h#L87)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -11123,8 +11047,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `index` | `@u8_t` | — |
+| `name` | `const_char_ptr` | Network-interface name whose index is requested. † |
+| `index` | `@u8_t` | Receives the network-interface index. † |
 
 **LMX result type:** `err_t`.
 
@@ -11142,9 +11066,7 @@ net\lwip\netifapi_netif_name_to_index(input_name input_index)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [netifapi.h:85](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L85) · [netifapi.h:86](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L86)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [netifapi.h:85](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L85) · [netifapi.h:86](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L86) · [netifapi.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/netifapi.h#L85)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -11228,7 +11150,7 @@ Source: [pbuf.c:535](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
-| `header_size_increment` | `size_t` | — |
+| `header_size_increment` | `size_t` | Number of bytes to expose before the current pbuf payload as a header. † |
 
 **LMX result type:** `u8_t`.
 
@@ -11248,7 +11170,7 @@ net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pbuf.c:561](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L561) · [pbuf.h:289](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L289)
+Source: [pbuf.c:561](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L561) · [pbuf.h:289](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L289) · [pbuf.c:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/pbuf.c#L561)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip: pbuf_add_header_force](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L289)
 
@@ -11946,7 +11868,7 @@ Source: [pbuf.c:630](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
-| `header_size` | `s16_t` | — |
+| `header_size` | `s16_t` | Signed header-size change: positive exposes preceding bytes, negative removes them from the visible payload. † |
 
 **LMX result type:** `u8_t`.
 
@@ -11966,7 +11888,7 @@ net\lwip\pbuf_header_force(input_p input_header_size)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pbuf.c:656](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L656) · [pbuf.h:287](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L287)
+Source: [pbuf.c:656](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L656) · [pbuf.h:287](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L287) · [pbuf.c:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/pbuf.c#L656)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip: pbuf_header_force](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L287)
 
@@ -12563,8 +12485,8 @@ Source: [raw.c:620](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pcb` | `@struct_raw_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `recv` | `raw_recv_fn` | — |
-| `recv_arg` | `@` | — |
+| `recv` | `raw_recv_fn` | Callback receiving packets delivered to the raw IP connection. † |
+| `recv_arg` | `@` | Application context passed to the raw packet-receive callback. † |
 
 ```c
 void raw_recv ( struct raw_pcb * pcb , raw_recv_fn recv , void * recv_arg )
@@ -12983,8 +12905,8 @@ Source: [stats.h:473](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `igmp` | `@struct_stats_igmp` | — |
-| `name` | `const_char_ptr` | — |
+| `igmp` | `@struct_stats_igmp` | IGMP multicast-membership protocol counters to display. † |
+| `name` | `const_char_ptr` | Label identifying the protocol or memory-pool statistics in the report. † |
 
 ```c
 void stats_display_igmp ( struct stats_igmp * igmp , const char * name )
@@ -13002,8 +12924,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stats.h:477](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L477)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -13014,8 +12934,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `@struct_stats_mem` | — |
-| `name` | `const_char_ptr` | — |
+| `mem` | `@struct_stats_mem` | Memory-pool usage, maximum-use and allocation-error counters to display. † |
+| `name` | `const_char_ptr` | Label identifying the protocol or memory-pool statistics in the report. † |
 
 ```c
 void stats_display_mem ( struct stats_mem * mem , const char * name )
@@ -13033,8 +12953,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stats.h:478](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L478)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -13045,8 +12963,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `@struct_stats_mem` | — |
-| `index` | `int` | — |
+| `mem` | `@struct_stats_mem` | Memory-pool usage, maximum-use and allocation-error counters to display. † |
+| `index` | `int` | Memory-pool index used to label the statistics. † |
 
 ```c
 void stats_display_memp ( struct stats_mem * mem , int index )
@@ -13064,8 +12982,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stats.h:479](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L479)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -13076,8 +12992,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `proto` | `@struct_stats_proto` | — |
-| `name` | `const_char_ptr` | — |
+| `proto` | `@struct_stats_proto` | Protocol packet, error and drop counters to display. † |
+| `name` | `const_char_ptr` | Label identifying the protocol or memory-pool statistics in the report. † |
 
 ```c
 void stats_display_proto ( struct stats_proto * proto , const char * name )
@@ -13095,8 +13011,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stats.h:476](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L476)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -13107,7 +13021,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sys` | `@struct_stats_sys` | — |
+| `sys` | `@struct_stats_sys` | System semaphore, mutex and mailbox usage statistics to display. † |
 
 ```c
 void stats_display_sys ( struct stats_sys * sys )
@@ -13124,8 +13038,6 @@ net\lwip\stats_display_sys(input_sys)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stats.h:480](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L480)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13304,7 +13216,7 @@ Source: [sys_arch.c:96](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pval` | `sys_prot_t` | — |
+| `pval` | `sys_prot_t` | Previous protection/interrupt state returned by sys_arch_protect, to restore. † |
 
 ```c
 void sys_arch_unprotect ( sys_prot_t pval )
@@ -13327,7 +13239,7 @@ net\lwip\sys_arch_unprotect(input_pval)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sys_arch.c:806](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/contrib/ports/unix/port/sys_arch.c#L806) · [sys.h:508](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L508)
+Source: [sys_arch.c:806](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/contrib/ports/unix/port/sys_arch.c#L806) · [sys.h:508](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L508) · [sys_arch.c:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/contrib/ports/unix/port/sys_arch.c#L806)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13509,7 +13421,7 @@ Source: [sys.h:286](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mbox` | `@sys_mbox_t` | — |
+| `mbox` | `@sys_mbox_t` | System mailbox, mutex or semaphore handle whose validity state is queried or cleared. † |
 
 ```c
 void sys_mbox_set_invalid ( sys_mbox_t * mbox )
@@ -13525,9 +13437,7 @@ net\lwip\sys_mbox_set_invalid(input_mbox)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sys.h:382](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L382) · [sys.h:389](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L389)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [sys.h:382](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L382) · [sys.h:389](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L389) · [sys.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sys.h#L382)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13601,7 +13511,7 @@ Source: [sys.h:305](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mbox` | `@sys_mbox_t` | — |
+| `mbox` | `@sys_mbox_t` | System mailbox, mutex or semaphore handle whose validity state is queried or cleared. † |
 
 **LMX result type:** `int`.
 
@@ -13619,9 +13529,7 @@ net\lwip\sys_mbox_valid(input_mbox)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sys.h:372](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L372) · [sys.h:379](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L379)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [sys.h:372](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L372) · [sys.h:379](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L379) · [sys.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sys.h#L372)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13751,7 +13659,7 @@ Source: [sys_arch.c:198](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@sys_mutex_t` | — |
+| `mutex` | `@sys_mutex_t` | System mailbox, mutex or semaphore handle whose validity state is queried or cleared. † |
 
 ```c
 void sys_mutex_set_invalid ( sys_mutex_t * mutex )
@@ -13767,9 +13675,7 @@ net\lwip\sys_mutex_set_invalid(input_mutex)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sys.h:167](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L167) · [sys.h:174](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L174)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [sys.h:167](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L167) · [sys.h:174](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L174) · [sys.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sys.h#L167)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13809,7 +13715,7 @@ Source: [sys.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@sys_mutex_t` | — |
+| `mutex` | `@sys_mutex_t` | System mailbox, mutex or semaphore handle whose validity state is queried or cleared. † |
 
 **LMX result type:** `int`.
 
@@ -13827,9 +13733,7 @@ net\lwip\sys_mutex_valid(input_mutex)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sys.h:157](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L157) · [sys.h:164](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L164)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [sys.h:157](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L157) · [sys.h:164](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L164) · [sys.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sys.h#L157)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13952,7 +13856,7 @@ Source: [sys.h:180](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sem` | `@sys_sem_t` | — |
+| `sem` | `@sys_sem_t` | System mailbox, mutex or semaphore handle whose validity state is queried or cleared. † |
 
 ```c
 void sys_sem_set_invalid ( sys_sem_t * sem )
@@ -13968,9 +13872,7 @@ net\lwip\sys_sem_set_invalid(input_sem)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sys.h:239](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L239) · [sys.h:246](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L246)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [sys.h:239](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L239) · [sys.h:246](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L246) · [sys.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sys.h#L239)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14010,7 +13912,7 @@ Source: [sys.h:196](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sem` | `@sys_sem_t` | — |
+| `sem` | `@sys_sem_t` | System mailbox, mutex or semaphore handle whose validity state is queried or cleared. † |
 
 **LMX result type:** `int`.
 
@@ -14028,9 +13930,7 @@ net\lwip\sys_sem_valid(input_sem)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sys.h:229](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L229) · [sys.h:236](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L236)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [sys.h:229](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L229) · [sys.h:236](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L236) · [sys.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sys.h#L229)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14076,9 +13976,9 @@ Source: [sys.h:405](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `msecs` | `u32_t` | — |
-| `handler` | `sys_timeout_handler` | — |
-| `arg` | `@` | — |
+| `msecs` | `u32_t` | Delay before invoking the timeout callback, in milliseconds. † |
+| `handler` | `sys_timeout_handler` | Timeout callback scheduled in or removed from the TCP/IP timer queue. † |
+| `arg` | `@` | Application context passed to the scheduled timeout/initialization callback. † |
 
 ```c
 void sys_timeout ( u32_t msecs , sys_timeout_handler handler , void * arg )
@@ -14096,8 +13996,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [timeouts.h:109](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L109)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -14108,10 +14006,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `msecs` | `u32_t` | — |
-| `handler` | `sys_timeout_handler` | — |
-| `arg` | `@` | — |
-| `handler_name` | `const_char_ptr` | — |
+| `msecs` | `u32_t` | Delay before invoking the timeout callback, in milliseconds. † |
+| `handler` | `sys_timeout_handler` | Timeout callback scheduled in or removed from the TCP/IP timer queue. † |
+| `arg` | `@` | Application context passed to the scheduled timeout/initialization callback. † |
+| `handler_name` | `const_char_ptr` | Diagnostic name of the scheduled timeout callback. † |
 
 ```c
 void sys_timeout_debug ( u32_t msecs , sys_timeout_handler handler , void * arg , const char * handler_name )
@@ -14128,8 +14026,6 @@ net\lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_nam
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [timeouts.h:106](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L106)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14531,7 +14427,7 @@ Source: [tcp.c:1041](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `enum_tcp_state` | — |
+| `s` | `enum_tcp_state` | TCP connection-state enum value whose diagnostic name is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -14551,7 +14447,7 @@ net\lwip\tcp_debug_state_str(input_s)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tcpbase.h:72](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpbase.h#L72) · [tcpbase.h:80](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpbase.h#L80)
+Source: [tcpbase.h:72](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpbase.h#L72) · [tcpbase.h:80](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpbase.h#L80) · [tcpbase.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/tcpbase.h#L72)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14876,8 +14772,8 @@ Source: [tcp_out.c:1232](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pcb` | `@struct_tcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `poll` | `tcp_poll_fn` | — |
-| `interval` | `u8_t` | — |
+| `poll` | `tcp_poll_fn` | Callback run periodically while the TCP connection is idle. † |
+| `interval` | `u8_t` | Polling interval measured in coarse TCP timer ticks. † |
 
 ```c
 void tcp_poll ( struct tcp_pcb * pcb , tcp_poll_fn poll , u8_t interval )
@@ -15055,9 +14951,9 @@ Source: [tcp.c:501](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pcb` | `@struct_tcp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
-| `local` | `int` | — |
+| `local` | `int` | Whether to query the local endpoint rather than the remote endpoint. † |
 | `addr` | `@ip_addr_t` | IP address used by this network operation. † |
-| `port` | `@u16_t` | — |
+| `port` | `@u16_t` | Receives the queried local or remote transport port. † |
 
 **LMX result type:** `err_t`.
 
@@ -15120,8 +15016,8 @@ Source: [tcp_out.c:353](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | — |
-| `ctx` | `@` | — |
+| `function` | `tcpip_callback_fn` | Application callback executed in the TCP/IP core thread. † |
+| `ctx` | `@` | Application context passed to the TCP/IP-thread callback. † |
 
 **LMX result type:** `err_t`.
 
@@ -15141,8 +15037,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tcpip.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L83)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15153,8 +15047,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | — |
-| `ctx` | `@` | — |
+| `function` | `tcpip_callback_fn` | Application callback executed in the TCP/IP core thread. † |
+| `ctx` | `@` | Application context passed to the TCP/IP-thread callback. † |
 
 **LMX result type:** `err_t`.
 
@@ -15174,8 +15068,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tcpip.h:84](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L84)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15186,7 +15078,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `msg` | `@struct_tcpip_callback_msg` | — |
+| `msg` | `@struct_tcpip_callback_msg` | Preallocated callback message carrying a function and its context for the TCP/IP thread. † |
 
 ```c
 void tcpip_callbackmsg_delete ( struct tcpip_callback_msg * msg )
@@ -15204,8 +15096,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tcpip.h:91](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L91)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15216,8 +15106,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | — |
-| `ctx` | `@` | — |
+| `function` | `tcpip_callback_fn` | Application callback executed in the TCP/IP core thread. † |
+| `ctx` | `@` | Application context passed to the TCP/IP-thread callback. † |
 
 **LMX result type:** `@struct_tcpip_callback_msg`.
 
@@ -15235,9 +15125,7 @@ net\lwip\tcpip_callbackmsg_new(input_function input_ctx)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tcpip.h:85](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L85) · [tcpip.h:90](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L90)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tcpip.h:85](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L85) · [tcpip.h:90](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L90) · [tcpip.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/tcpip.h#L85)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15249,7 +15137,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `msg` | `@struct_tcpip_callback_msg` | — |
+| `msg` | `@struct_tcpip_callback_msg` | Preallocated callback message carrying a function and its context for the TCP/IP thread. † |
 
 **LMX result type:** `err_t`.
 
@@ -15269,8 +15157,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tcpip.h:92](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L92)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15281,7 +15167,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `msg` | `@struct_tcpip_callback_msg` | — |
+| `msg` | `@struct_tcpip_callback_msg` | Preallocated callback message carrying a function and its context for the TCP/IP thread. † |
 
 **LMX result type:** `err_t`.
 
@@ -15301,8 +15187,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tcpip.h:93](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L93)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15313,8 +15197,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tcpip_init_done` | `tcpip_init_done_fn` | — |
-| `arg` | `@` | — |
+| `tcpip_init_done` | `tcpip_init_done_fn` | Callback notified when TCP/IP thread initialization has completed. † |
+| `arg` | `@` | Application context passed to the scheduled timeout/initialization callback. † |
 
 ```c
 void tcpip_init ( tcpip_init_done_fn tcpip_init_done , void * arg )
@@ -15332,8 +15216,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tcpip.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15346,7 +15228,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `p` | `@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
 | `inp` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
-| `input_fn` | `netif_input_fn` | — |
+| `input_fn` | `netif_input_fn` | Protocol input function used to process the submitted packet in the TCP/IP thread. † |
 
 **LMX result type:** `err_t`.
 
@@ -15437,9 +15319,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `msecs` | `u32_t` | — |
-| `h` | `sys_timeout_handler` | — |
-| `arg` | `@` | — |
+| `msecs` | `u32_t` | Delay before invoking the timeout callback, in milliseconds. † |
+| `h` | `sys_timeout_handler` | Timeout callback scheduled in or removed from the TCP/IP timer queue. † |
+| `arg` | `@` | Application context passed to the scheduled timeout/initialization callback. † |
 
 **LMX result type:** `err_t`.
 
@@ -15459,8 +15341,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tcpip.h:100](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L100)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15471,8 +15351,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | — |
-| `ctx` | `@` | — |
+| `function` | `tcpip_callback_fn` | Application callback executed in the TCP/IP core thread. † |
+| `ctx` | `@` | Application context passed to the TCP/IP-thread callback. † |
 
 **LMX result type:** `err_t`.
 
@@ -15492,8 +15372,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tcpip.h:82](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15504,8 +15382,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `sys_timeout_handler` | — |
-| `arg` | `@` | — |
+| `h` | `sys_timeout_handler` | Timeout callback scheduled in or removed from the TCP/IP timer queue. † |
+| `arg` | `@` | Application context passed to the scheduled timeout/initialization callback. † |
 
 **LMX result type:** `err_t`.
 
@@ -15524,8 +15402,6 @@ net\lwip\tcpip_untimeout(input_h input_arg)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tcpip.h:101](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L101)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15961,8 +15837,8 @@ Source: [udp.c:448](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 |---|---|---|
 | `pcb` | `@struct_udp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
 | `p` | `@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
-| `have_chksum` | `u8_t` | — |
-| `chksum` | `u16_t` | — |
+| `have_chksum` | `u8_t` | Whether a payload checksum has already been computed and supplied. † |
+| `chksum` | `u16_t` | Precomputed payload checksum used to build the UDP checksum. † |
 
 **LMX result type:** `err_t`.
 
@@ -16030,9 +15906,9 @@ Source: [udp.c:504](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | `pcb` | `@struct_udp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
 | `p` | `@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
 | `dst_ip` | `@const_ip_addr_t` | IP address used by this network operation. † |
-| `dst_port` | `u16_t` | — |
-| `have_chksum` | `u8_t` | — |
-| `chksum` | `u16_t` | — |
+| `dst_port` | `u16_t` | Destination UDP port for the outgoing datagram. † |
+| `have_chksum` | `u8_t` | Whether a payload checksum has already been computed and supplied. † |
+| `chksum` | `u16_t` | Precomputed payload checksum used to build the UDP checksum. † |
 
 **LMX result type:** `err_t`.
 
@@ -16101,10 +15977,10 @@ Source: [udp.c:606](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | `pcb` | `@struct_udp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
 | `p` | `@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
 | `dst_ip` | `@const_ip_addr_t` | IP address used by this network operation. † |
-| `dst_port` | `u16_t` | — |
+| `dst_port` | `u16_t` | Destination UDP port for the outgoing datagram. † |
 | `netif` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
-| `have_chksum` | `u8_t` | — |
-| `chksum` | `u16_t` | — |
+| `have_chksum` | `u8_t` | Whether a payload checksum has already been computed and supplied. † |
+| `chksum` | `u16_t` | Precomputed payload checksum used to build the UDP checksum. † |
 
 **LMX result type:** `err_t`.
 
@@ -16124,7 +16000,7 @@ net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [udp.c:634](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L634) · [udp.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L141)
+Source: [udp.c:634](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L634) · [udp.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L141) · [udp.c:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/udp.c#L634)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16139,7 +16015,7 @@ Source: [udp.c:634](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | `pcb` | `@struct_udp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
 | `p` | `@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
 | `dst_ip` | `@const_ip_addr_t` | IP address used by this network operation. † |
-| `dst_port` | `u16_t` | — |
+| `dst_port` | `u16_t` | Destination UDP port for the outgoing datagram. † |
 | `netif` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
 | `src_ip` | `@const_ip_addr_t` | IP address used by this network operation. † |
 
@@ -16174,10 +16050,10 @@ Source: [udp.h:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 | `pcb` | `@struct_udp_pcb` | Protocol control block containing the state of the lwIP connection or endpoint. † |
 | `p` | `@struct_pbuf` | Network packet buffer, possibly linked to additional packet-buffer segments. † |
 | `dst_ip` | `@const_ip_addr_t` | IP address used by this network operation. † |
-| `dst_port` | `u16_t` | — |
+| `dst_port` | `u16_t` | Destination UDP port for the outgoing datagram. † |
 | `netif` | `@struct_netif` | Network-interface descriptor used by the lwIP stack. † |
-| `have_chksum` | `u8_t` | — |
-| `chksum` | `u16_t` | — |
+| `have_chksum` | `u8_t` | Whether a payload checksum has already been computed and supplied. † |
+| `chksum` | `u16_t` | Precomputed payload checksum used to build the UDP checksum. † |
 | `src_ip` | `@const_ip_addr_t` | IP address used by this network operation. † |
 
 **LMX result type:** `err_t`.
@@ -16198,6 +16074,6 @@ net\lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [udp.c:709](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L709) · [udp.h:150](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L150)
+Source: [udp.c:709](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L709) · [udp.h:150](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L150) · [udp.c:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/udp.c#L709)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)

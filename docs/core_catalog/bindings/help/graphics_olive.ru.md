@@ -15,17 +15,17 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `xp` | `int` | — |
-| `yp` | `int` | — |
-| `u1` | `@int` | — |
-| `u2` | `@int` | — |
-| `det` | `@int` | — |
+| `x1` | `int` | Горизонтальная координата вершины 1. † |
+| `y1` | `int` | Вертикальная координата вершины 1. † |
+| `x2` | `int` | Горизонтальная координата вершины 2. † |
+| `y2` | `int` | Вертикальная координата вершины 2. † |
+| `x3` | `int` | Горизонтальная координата вершины 3. † |
+| `y3` | `int` | Вертикальная координата вершины 3. † |
+| `xp` | `int` | Горизонтальная координата точки, проверяемой относительно треугольника. † |
+| `yp` | `int` | Вертикальная координата точки, проверяемой относительно треугольника. † |
+| `u1` | `@int` | Место возврата первого ненормализованного барицентрического числителя. † |
+| `u2` | `@int` | Место возврата второго ненормализованного барицентрического числителя. † |
+| `det` | `@int` | Место возврата определителя треугольника, нормирующего барицентрические координаты. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -45,7 +45,7 @@ image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:743](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L743) · [olive.c:427](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L427)
+Источник: [olive.c:743](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L743) · [olive.c:427](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L427) · [olive.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L427)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_barycentric](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L427)
 
@@ -57,8 +57,8 @@ image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c1` | `@uint32_t` | — |
-| `c2` | `uint32_t` | — |
+| `c1` | `@uint32_t` | Целевой упакованный цвет, обновляемый альфа-смешиванием. † |
+| `c2` | `uint32_t` | Исходный упакованный цвет, накладываемый на целевой. † |
 
 ```c
 static inline void olivec_blend_color ( uint32_t * c1 , uint32_t c2 )
@@ -95,7 +95,7 @@ image\olive\olivec_blend_color(input_c1 input_c2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:527](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L527) · [olive.c:418](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L418) · [triangle3d.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle3d.c#L108)
+Источник: [olive.c:527](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L527) · [olive.c:418](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L418) · [triangle3d.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle3d.c#L108) · [olive.c:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L418)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_blend_color](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L418)
 
@@ -107,10 +107,10 @@ image\olive\olivec_blend_color(input_c1 input_c2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pixels` | `@uint32_t` | — |
-| `width` | `size_t` | — |
-| `height` | `size_t` | — |
-| `stride` | `size_t` | — |
+| `pixels` | `@uint32_t` | Память пикселей, предоставляемая новым представлением холста. † |
+| `width` | `size_t` | Ширина холста в пикселях. † |
+| `height` | `size_t` | Высота холста в пикселях. † |
+| `stride` | `size_t` | Расстояние между началами строк, измеренное в элементах-пикселях uint32_t. † |
 
 **Тип результата LMX:** `Olivec_Canvas`.
 
@@ -148,9 +148,7 @@ image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:415](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415) · [dots3d.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L27)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:415](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415) · [dots3d.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L27) · [olive.c:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L415)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_canvas](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415)
 
@@ -162,11 +160,11 @@ image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `cx` | `int` | — |
-| `cy` | `int` | — |
-| `r` | `int` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `cx` | `int` | Горизонтальная координата центра фигуры. † |
+| `cy` | `int` | Вертикальная координата центра фигуры. † |
+| `r` | `int` | Радиус окружности. † |
+| `color` | `uint32_t` | Упакованное значение цвета рисования. † |
 
 ```c
 static inline void olivec_circle ( Olivec_Canvas oc , int cx , int cy , int r , uint32_t color )
@@ -202,9 +200,7 @@ image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:422](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L422) · [dots3d.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L59)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:422](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L422) · [dots3d.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L59) · [olive.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L422)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_circle](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L422)
 
@@ -216,12 +212,12 @@ image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `cx` | `int` | — |
-| `cy` | `int` | — |
-| `rx` | `int` | — |
-| `ry` | `int` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `cx` | `int` | Горизонтальная координата центра фигуры. † |
+| `cy` | `int` | Вертикальная координата центра фигуры. † |
+| `rx` | `int` | Горизонтальный радиус эллипса. † |
+| `ry` | `int` | Вертикальный радиус эллипса. † |
+| `color` | `uint32_t` | Упакованное значение цвета рисования. † |
 
 ```c
 static inline void olivec_ellipse ( Olivec_Canvas oc , int cx , int cy , int rx , int ry , uint32_t color )
@@ -237,9 +233,7 @@ image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_co
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:423](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L423)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:423](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L423) · [olive.c:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L423)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_ellipse](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L423)
 
@@ -251,8 +245,8 @@ image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_co
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `color` | `uint32_t` | Упакованное значение цвета рисования. † |
 
 ```c
 static inline void olivec_fill ( Olivec_Canvas oc , uint32_t color )
@@ -288,9 +282,7 @@ image\olive\olivec_fill(input_oc input_color)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:419](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L419) · [dots3d.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L29)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:419](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L419) · [dots3d.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L29) · [olive.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L419)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_fill](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L419)
 
@@ -302,13 +294,13 @@ image\olive\olivec_fill(input_oc input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `thiccness` | `size_t` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `x` | `int` | Горизонтальная координата положения или начала прямоугольника. † |
+| `y` | `int` | Вертикальная координата положения или начала прямоугольника. † |
+| `w` | `int` | Запрошенная ширина прямоугольника или масштабируемого спрайта. † |
+| `h` | `int` | Запрошенная высота прямоугольника или масштабируемого спрайта. † |
+| `thiccness` | `size_t` | Толщина прямоугольной рамки. † |
+| `color` | `uint32_t` | Упакованное значение цвета рисования. † |
 
 ```c
 static inline void olivec_frame ( Olivec_Canvas oc , int x , int y , int w , int h , size_t thiccness , uint32_t color )
@@ -324,9 +316,7 @@ image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccnes
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:421](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L421)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:421](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L421) · [olive.c:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L421)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_frame](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L421)
 
@@ -338,9 +328,9 @@ image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccnes
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `x` | `int` | Горизонтальная координата положения или начала прямоугольника. † |
+| `y` | `int` | Вертикальная координата положения или начала прямоугольника. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -358,9 +348,7 @@ image\olive\olivec_in_bounds(input_oc input_x input_y)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:417](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L417)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:417](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L417) · [olive.c:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L417)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_in_bounds](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L417)
 
@@ -372,12 +360,12 @@ image\olive\olivec_in_bounds(input_oc input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `x1` | `int` | Горизонтальная координата вершины 1. † |
+| `y1` | `int` | Вертикальная координата вершины 1. † |
+| `x2` | `int` | Горизонтальная координата вершины 2. † |
+| `y2` | `int` | Вертикальная координата вершины 2. † |
+| `color` | `uint32_t` | Упакованное значение цвета рисования. † |
 
 ```c
 static inline void olivec_line ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , uint32_t color )
@@ -397,7 +385,7 @@ image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:643](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L643) · [olive.c:424](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L424) · [olive.c:425](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L425)
+Источник: [olive.c:643](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L643) · [olive.c:424](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L424) · [olive.c:425](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L425) · [olive.c:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L425)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_line](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L425)
 
@@ -409,13 +397,13 @@ image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `canvas_width` | `size_t` | — |
-| `canvas_height` | `size_t` | — |
-| `nr` | `@Olivec_Normalized_Rect` | — |
+| `x` | `int` | Горизонтальная координата положения или начала прямоугольника. † |
+| `y` | `int` | Вертикальная координата положения или начала прямоугольника. † |
+| `w` | `int` | Запрошенная ширина прямоугольника или масштабируемого спрайта. † |
+| `h` | `int` | Запрошенная высота прямоугольника или масштабируемого спрайта. † |
+| `canvas_width` | `size_t` | Ширина холста, используемая при отсечении. † |
+| `canvas_height` | `size_t` | Высота холста, используемая при отсечении. † |
+| `nr` | `@Olivec_Normalized_Rect` | Структура результата для нормализованного и отсечённого прямоугольника. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -437,7 +425,7 @@ image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_w
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:449](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L449) · [olive.c:461](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L461)
+Источник: [olive.c:449](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L449) · [olive.c:461](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L461) · [olive.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L461)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_normalize_rect](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L461)
 
@@ -449,18 +437,18 @@ image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_w
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `width` | `size_t` | — |
-| `height` | `size_t` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `lx` | `@int` | — |
-| `hx` | `@int` | — |
-| `ly` | `@int` | — |
-| `hy` | `@int` | — |
+| `width` | `size_t` | Ширина холста отсечения. † |
+| `height` | `size_t` | Высота холста отсечения. † |
+| `x1` | `int` | Горизонтальная координата вершины 1. † |
+| `y1` | `int` | Вертикальная координата вершины 1. † |
+| `x2` | `int` | Горизонтальная координата вершины 2. † |
+| `y2` | `int` | Вертикальная координата вершины 2. † |
+| `x3` | `int` | Горизонтальная координата вершины 3. † |
+| `y3` | `int` | Вертикальная координата вершины 3. † |
+| `lx` | `@int` | Место возврата отсечённой минимальной координаты x. † |
+| `hx` | `@int` | Место возврата отсечённой максимальной координаты x. † |
+| `ly` | `@int` | Место возврата отсечённой минимальной координаты y. † |
+| `hy` | `@int` | Место возврата отсечённой максимальной координаты y. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -478,9 +466,7 @@ image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:426](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L426)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:426](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L426) · [olive.c:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L426)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_normalize_triangle](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L426)
 
@@ -492,11 +478,11 @@ image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sprite` | `Olivec_Canvas` | — |
-| `nx` | `int` | — |
-| `ny` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `sprite` | `Olivec_Canvas` | Исходный холст с пикселями спрайта. † |
+| `nx` | `int` | Горизонтальное положение в сетке масштабируемого спрайта. † |
+| `ny` | `int` | Вертикальное положение в сетке масштабируемого спрайта. † |
+| `w` | `int` | Запрошенная ширина прямоугольника или масштабируемого спрайта. † |
+| `h` | `int` | Запрошенная высота прямоугольника или масштабируемого спрайта. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -516,7 +502,7 @@ image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:955](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L955) · [olive.c:437](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L437)
+Источник: [olive.c:955](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L955) · [olive.c:437](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L437) · [olive.c:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L437)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_pixel_bilinear](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L437)
 
@@ -528,12 +514,12 @@ image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `x` | `int` | Горизонтальная координата положения или начала прямоугольника. † |
+| `y` | `int` | Вертикальная координата положения или начала прямоугольника. † |
+| `w` | `int` | Запрошенная ширина прямоугольника или масштабируемого спрайта. † |
+| `h` | `int` | Запрошенная высота прямоугольника или масштабируемого спрайта. † |
+| `color` | `uint32_t` | Упакованное значение цвета рисования. † |
 
 ```c
 static inline void olivec_rect ( Olivec_Canvas oc , int x , int y , int w , int h , uint32_t color )
@@ -549,9 +535,7 @@ image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:420](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L420)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:420](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L420) · [olive.c:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L420)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_rect](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L420)
 
@@ -563,12 +547,12 @@ image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `sprite` | `Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `x` | `int` | Горизонтальная координата положения или начала прямоугольника. † |
+| `y` | `int` | Вертикальная координата положения или начала прямоугольника. † |
+| `w` | `int` | Запрошенная ширина прямоугольника или масштабируемого спрайта. † |
+| `h` | `int` | Запрошенная высота прямоугольника или масштабируемого спрайта. † |
+| `sprite` | `Olivec_Canvas` | Исходный холст с пикселями спрайта. † |
 
 ```c
 static inline void olivec_sprite_blend ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
@@ -584,9 +568,7 @@ image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_s
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:434](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L434)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:434](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L434) · [olive.c:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L434)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_sprite_blend](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L434)
 
@@ -598,12 +580,12 @@ image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `sprite` | `Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `x` | `int` | Горизонтальная координата положения или начала прямоугольника. † |
+| `y` | `int` | Вертикальная координата положения или начала прямоугольника. † |
+| `w` | `int` | Запрошенная ширина прямоугольника или масштабируемого спрайта. † |
+| `h` | `int` | Запрошенная высота прямоугольника или масштабируемого спрайта. † |
+| `sprite` | `Olivec_Canvas` | Исходный холст с пикселями спрайта. † |
 
 ```c
 static inline void olivec_sprite_copy ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
@@ -619,9 +601,7 @@ image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:435](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L435)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:435](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L435) · [olive.c:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L435)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_sprite_copy](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L435)
 
@@ -633,12 +613,12 @@ image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `sprite` | `Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `x` | `int` | Горизонтальная координата положения или начала прямоугольника. † |
+| `y` | `int` | Вертикальная координата положения или начала прямоугольника. † |
+| `w` | `int` | Запрошенная ширина прямоугольника или масштабируемого спрайта. † |
+| `h` | `int` | Запрошенная высота прямоугольника или масштабируемого спрайта. † |
+| `sprite` | `Olivec_Canvas` | Исходный холст с пикселями спрайта. † |
 
 ```c
 static inline void olivec_sprite_copy_bilinear ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
@@ -654,9 +634,7 @@ image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:436](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L436)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:436](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L436) · [olive.c:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L436)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_sprite_copy_bilinear](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L436)
 
@@ -668,11 +646,11 @@ image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `x` | `int` | Горизонтальная координата положения или начала прямоугольника. † |
+| `y` | `int` | Вертикальная координата положения или начала прямоугольника. † |
+| `w` | `int` | Запрошенная ширина прямоугольника или масштабируемого спрайта. † |
+| `h` | `int` | Запрошенная высота прямоугольника или масштабируемого спрайта. † |
 
 **Тип результата LMX:** `Olivec_Canvas`.
 
@@ -710,9 +688,7 @@ image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:416](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L416) · [vc.c:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/vc.c#L528)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:416](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L416) · [vc.c:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/vc.c#L528) · [olive.c:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L416)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_subcanvas](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L416)
 
@@ -724,13 +700,13 @@ image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
 | `text` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `font` | `Olivec_Font` | — |
-| `size` | `size_t` | — |
-| `color` | `uint32_t` | — |
+| `x` | `int` | Горизонтальная координата положения или начала прямоугольника. † |
+| `y` | `int` | Вертикальная координата положения или начала прямоугольника. † |
+| `font` | `Olivec_Font` | Растровый шрифт и размеры его глифов. † |
+| `size` | `size_t` | Масштаб, применяемый к пикселям глифов растрового шрифта. † |
+| `color` | `uint32_t` | Упакованное значение цвета рисования. † |
 
 ```c
 static inline void olivec_text ( Olivec_Canvas oc , const char * text , int x , int y , Olivec_Font font , size_t size , uint32_t color )
@@ -762,7 +738,7 @@ image\olive\olivec_text(input_oc input_text input_x input_y input_font input_siz
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:433](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L433) · [dots3d.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L65)
+Источник: [olive.c:433](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L433) · [dots3d.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L65) · [olive.c:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L433)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_text](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L433)
 
@@ -774,14 +750,14 @@ image\olive\olivec_text(input_oc input_text input_x input_y input_font input_siz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `x1` | `int` | Горизонтальная координата вершины 1. † |
+| `y1` | `int` | Вертикальная координата вершины 1. † |
+| `x2` | `int` | Горизонтальная координата вершины 2. † |
+| `y2` | `int` | Вертикальная координата вершины 2. † |
+| `x3` | `int` | Горизонтальная координата вершины 3. † |
+| `y3` | `int` | Вертикальная координата вершины 3. † |
+| `color` | `uint32_t` | Упакованное значение цвета рисования. † |
 
 ```c
 static inline void olivec_triangle ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t color )
@@ -799,7 +775,7 @@ image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:875](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L875) · [olive.c:428](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L428)
+Источник: [olive.c:875](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L875) · [olive.c:428](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L428) · [olive.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L428)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_triangle](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L428)
 
@@ -811,16 +787,16 @@ image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `c1` | `uint32_t` | — |
-| `c2` | `uint32_t` | — |
-| `c3` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `x1` | `int` | Горизонтальная координата вершины 1. † |
+| `y1` | `int` | Вертикальная координата вершины 1. † |
+| `x2` | `int` | Горизонтальная координата вершины 2. † |
+| `y2` | `int` | Вертикальная координата вершины 2. † |
+| `x3` | `int` | Горизонтальная координата вершины 3. † |
+| `y3` | `int` | Вертикальная координата вершины 3. † |
+| `c1` | `uint32_t` | Упакованное значение цвета вершины 1. † |
+| `c2` | `uint32_t` | Упакованное значение цвета вершины 2. † |
+| `c3` | `uint32_t` | Упакованное значение цвета вершины 3. † |
 
 ```c
 static inline void olivec_triangle3c ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t c1 , uint32_t c2 , uint32_t c3 )
@@ -856,9 +832,7 @@ image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:429](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L429) · [triangle.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle.c#L49)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:429](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L429) · [triangle.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle.c#L49) · [olive.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L429)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_triangle3c](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L429)
 
@@ -870,23 +844,23 @@ image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `tx1` | `float` | — |
-| `ty1` | `float` | — |
-| `tx2` | `float` | — |
-| `ty2` | `float` | — |
-| `tx3` | `float` | — |
-| `ty3` | `float` | — |
-| `z1` | `float` | — |
-| `z2` | `float` | — |
-| `z3` | `float` | — |
-| `texture` | `Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `x1` | `int` | Горизонтальная координата вершины 1. † |
+| `y1` | `int` | Вертикальная координата вершины 1. † |
+| `x2` | `int` | Горизонтальная координата вершины 2. † |
+| `y2` | `int` | Вертикальная координата вершины 2. † |
+| `x3` | `int` | Горизонтальная координата вершины 3. † |
+| `y3` | `int` | Вертикальная координата вершины 3. † |
+| `tx1` | `float` | Горизонтальная текстурная координата вершины 1. † |
+| `ty1` | `float` | Вертикальная текстурная координата вершины 1. † |
+| `tx2` | `float` | Горизонтальная текстурная координата вершины 2. † |
+| `ty2` | `float` | Вертикальная текстурная координата вершины 2. † |
+| `tx3` | `float` | Горизонтальная текстурная координата вершины 3. † |
+| `ty3` | `float` | Вертикальная текстурная координата вершины 3. † |
+| `z1` | `float` | Значение глубины вершины 1, используемое при интерполяции. † |
+| `z2` | `float` | Значение глубины вершины 2, используемое при интерполяции. † |
+| `z3` | `float` | Значение глубины вершины 3, используемое при интерполяции. † |
+| `texture` | `Olivec_Canvas` | Исходный холст, используемый как текстура треугольника. † |
 
 ```c
 static inline void olivec_triangle3uv ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float tx1 , float ty1 , float tx2 , float ty2 , float tx3 , float ty3 , float z1 , float z2 , float z3 , Olivec_Canvas texture )
@@ -902,9 +876,7 @@ image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:431](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L431)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:431](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L431) · [olive.c:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L431)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_triangle3uv](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L431)
 
@@ -916,23 +888,23 @@ image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `tx1` | `float` | — |
-| `ty1` | `float` | — |
-| `tx2` | `float` | — |
-| `ty2` | `float` | — |
-| `tx3` | `float` | — |
-| `ty3` | `float` | — |
-| `z1` | `float` | — |
-| `z2` | `float` | — |
-| `z3` | `float` | — |
-| `texture` | `Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `x1` | `int` | Горизонтальная координата вершины 1. † |
+| `y1` | `int` | Вертикальная координата вершины 1. † |
+| `x2` | `int` | Горизонтальная координата вершины 2. † |
+| `y2` | `int` | Вертикальная координата вершины 2. † |
+| `x3` | `int` | Горизонтальная координата вершины 3. † |
+| `y3` | `int` | Вертикальная координата вершины 3. † |
+| `tx1` | `float` | Горизонтальная текстурная координата вершины 1. † |
+| `ty1` | `float` | Вертикальная текстурная координата вершины 1. † |
+| `tx2` | `float` | Горизонтальная текстурная координата вершины 2. † |
+| `ty2` | `float` | Вертикальная текстурная координата вершины 2. † |
+| `tx3` | `float` | Горизонтальная текстурная координата вершины 3. † |
+| `ty3` | `float` | Вертикальная текстурная координата вершины 3. † |
+| `z1` | `float` | Значение глубины вершины 1, используемое при интерполяции. † |
+| `z2` | `float` | Значение глубины вершины 2, используемое при интерполяции. † |
+| `z3` | `float` | Значение глубины вершины 3, используемое при интерполяции. † |
+| `texture` | `Olivec_Canvas` | Исходный холст, используемый как текстура треугольника. † |
 
 ```c
 static inline void olivec_triangle3uv_bilinear ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float tx1 , float ty1 , float tx2 , float ty2 , float tx3 , float ty3 , float z1 , float z2 , float z3 , Olivec_Canvas texture )
@@ -948,9 +920,7 @@ image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:432](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L432)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:432](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L432) · [olive.c:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L432)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_triangle3uv_bilinear](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L432)
 
@@ -962,16 +932,16 @@ image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `z1` | `float` | — |
-| `z2` | `float` | — |
-| `z3` | `float` | — |
+| `oc` | `Olivec_Canvas` | Представление холста с целевыми пикселями, размерами и шагом строки. † |
+| `x1` | `int` | Горизонтальная координата вершины 1. † |
+| `y1` | `int` | Вертикальная координата вершины 1. † |
+| `x2` | `int` | Горизонтальная координата вершины 2. † |
+| `y2` | `int` | Вертикальная координата вершины 2. † |
+| `x3` | `int` | Горизонтальная координата вершины 3. † |
+| `y3` | `int` | Вертикальная координата вершины 3. † |
+| `z1` | `float` | Значение глубины вершины 1, используемое при интерполяции. † |
+| `z2` | `float` | Значение глубины вершины 2, используемое при интерполяции. † |
+| `z3` | `float` | Значение глубины вершины 3, используемое при интерполяции. † |
 
 ```c
 static inline void olivec_triangle3z ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float z1 , float z2 , float z3 )
@@ -1007,8 +977,6 @@ image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [olive.c:430](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L430) · [triangle3d.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle3d.c#L73)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [olive.c:430](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L430) · [triangle3d.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle3d.c#L73) · [olive.c:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L430)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_triangle3z](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L430)

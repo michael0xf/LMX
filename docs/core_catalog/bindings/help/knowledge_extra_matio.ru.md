@@ -1981,7 +1981,7 @@ document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_us
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mat` | `@mat_t` | pointer на файл MAT. |
-| `pred` | `mat_iter_pred_t` | — |
+| `pred` | `mat_iter_pred_t` | Необязательный обработчик отбора переменных по имени и пользовательскому контексту; нулевой результат пропускает переменную, а нулевой указатель принимает все. † |
 | `user_data` | `const_void_ptr` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `@EXTERN_matvar_t`.

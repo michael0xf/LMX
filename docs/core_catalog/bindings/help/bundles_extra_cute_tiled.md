@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tileset` | `@cute_tiled_tileset_t` | — |
+| `tileset` | `@cute_tiled_tileset_t` | Parsed external tileset with tile definitions, image information and properties to release. † |
 
 ```c
 void cute_tiled_free_external_tileset ( cute_tiled_tileset_t * tileset )
@@ -45,7 +45,7 @@ Source: [cute_tiled.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `@cute_tiled_map_t` | — |
+| `map` | `@cute_tiled_map_t` | Parsed tile map containing map dimensions, tile sets, layers and object/property data. † |
 
 ```c
 void cute_tiled_free_map ( cute_tiled_map_t * map )
@@ -75,10 +75,10 @@ Source: [cute_tiled.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tile_data_gid` | `int` | — |
-| `flip_horizontal` | `@int` | — |
-| `flip_vertical` | `@int` | — |
-| `flip_diagonal` | `@int` | — |
+| `tile_data_gid` | `int` | Packed global tile identifier containing the tile number and flip bits. † |
+| `flip_horizontal` | `@int` | Receives whether the tile is reflected horizontally. † |
+| `flip_vertical` | `@int` | Receives whether the tile is reflected vertically. † |
+| `flip_diagonal` | `@int` | Receives whether the tile has the diagonal-flip flag. † |
 
 ```c
 static CUTE_TILED_INLINE void cute_tiled_get_flags ( int tile_data_gid , int * flip_horizontal , int * flip_vertical , int * flip_diagonal )
@@ -109,7 +109,7 @@ Source: [cute_tiled.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `mem_ctx` | `@` | — |
+| `mem_ctx` | `@` | Application context forwarded to the tile loader's allocation callbacks. † |
 
 **LMX result type:** `@cute_tiled_tileset_t`.
 
@@ -145,9 +145,9 @@ Source: [cute_tiled.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memory` | `const_void_ptr` | — |
-| `size_in_bytes` | `int` | — |
-| `mem_ctx` | `@` | — |
+| `memory` | `const_void_ptr` | JSON bytes of the tile map or external tileset to parse. † |
+| `size_in_bytes` | `int` | Number of available JSON input bytes. † |
+| `mem_ctx` | `@` | Application context forwarded to the tile loader's allocation callbacks. † |
 
 **LMX result type:** `@cute_tiled_tileset_t`.
 
@@ -184,7 +184,7 @@ Source: [cute_tiled.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `mem_ctx` | `@` | — |
+| `mem_ctx` | `@` | Application context forwarded to the tile loader's allocation callbacks. † |
 
 **LMX result type:** `@cute_tiled_map_t`.
 
@@ -216,9 +216,9 @@ Source: [cute_tiled.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memory` | `const_void_ptr` | — |
-| `size_in_bytes` | `int` | — |
-| `mem_ctx` | `@` | — |
+| `memory` | `const_void_ptr` | JSON bytes of the tile map or external tileset to parse. † |
+| `size_in_bytes` | `int` | Number of available JSON input bytes. † |
+| `mem_ctx` | `@` | Application context forwarded to the tile loader's allocation callbacks. † |
 
 **LMX result type:** `@cute_tiled_map_t`.
 
@@ -250,7 +250,7 @@ Source: [cute_tiled.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `@cute_tiled_map_t` | — |
+| `map` | `@cute_tiled_map_t` | Parsed tile map containing map dimensions, tile sets, layers and object/property data. † |
 
 ```c
 void cute_tiled_reverse_layers ( cute_tiled_map_t * map )
@@ -280,7 +280,7 @@ Source: [cute_tiled.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tile_data_gid` | `int` | — |
+| `tile_data_gid` | `int` | Packed global tile identifier containing the tile number and flip bits. † |
 
 **LMX result type:** `int`.
 

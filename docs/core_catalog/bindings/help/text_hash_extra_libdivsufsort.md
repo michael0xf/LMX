@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_af48fd6d7626511a"></a>
 ## `bw_transform`
 
@@ -367,7 +369,7 @@ Source: [divsufsort64.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | `Psize` | `saidx_t` | The length of the given pattern string. |
 | `SA` | `@const_saidx_t` | [0..SAsize-1] The input suffix array. |
 | `SAsize` | `saidx_t` | The length of the given suffix array. |
-| `left` | `@saidx_t` | — |
+| `left` | `@saidx_t` | Optional output receiving the left boundary of the matching suffix-array interval, or the insertion position when no suffix matches. † |
 
 **LMX result type:** `saidx_t`.
 
@@ -405,7 +407,7 @@ Source: [utils.c:257](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 | `Psize` | `saidx64_t` | The length of the given pattern string. |
 | `SA` | `@const_saidx64_t` | [0..SAsize-1] The input suffix array. |
 | `SAsize` | `saidx64_t` | The length of the given suffix array. |
-| `left` | `@saidx64_t` | — |
+| `left` | `@saidx64_t` | Optional output receiving the left boundary of the matching suffix-array interval, or the insertion position when no suffix matches. † |
 
 **LMX result type:** `saidx64_t`.
 
@@ -442,7 +444,7 @@ Source: [divsufsort64.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | `SA` | `@const_saidx_t` | [0..SAsize-1] The input suffix array. |
 | `SAsize` | `saidx_t` | The length of the given suffix array. |
 | `c` | `saint_t` | The input character. |
-| `left` | `@saidx_t` | — |
+| `left` | `@saidx_t` | Optional output receiving the left boundary of the matching suffix-array interval, or the insertion position when no suffix matches. † |
 
 **LMX result type:** `saidx_t`.
 
@@ -479,7 +481,7 @@ Source: [utils.c:327](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 | `SA` | `@const_saidx64_t` | [0..SAsize-1] The input suffix array. |
 | `SAsize` | `saidx64_t` | The length of the given suffix array. |
 | `c` | `saint_t` | The input character. |
-| `left` | `@saidx64_t` | — |
+| `left` | `@saidx64_t` | Optional output receiving the left boundary of the matching suffix-array interval, or the insertion position when no suffix matches. † |
 
 **LMX result type:** `saidx64_t`.
 

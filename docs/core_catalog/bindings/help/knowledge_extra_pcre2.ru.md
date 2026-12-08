@@ -376,10 +376,10 @@ text\regex\pcre2\pcre2_code_free_8(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `PCRE2_SPTR16` | Шаблон регулярного выражения для компиляции или преобразования. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Длина шаблона в кодовых единицах либо PCRE2_ZERO_TERMINATED для шаблона с завершающим нулём. † |
 | `arg3` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
-| `arg4` | `@int` | — |
-| `arg5` | `@size_t` | — |
+| `arg4` | `@int` | Принимает код ошибки компиляции, если шаблон невозможно скомпилировать. † |
+| `arg5` | `@size_t` | Принимает позицию ошибки как смещение в кодовых единицах шаблона. † |
 | `arg6` | `@pcre2_compile_context_16` | Настройки компиляции шаблона регулярного выражения. † |
 
 **Тип результата LMX:** `@pcre2_code_16`.
@@ -411,10 +411,10 @@ text\regex\pcre2\pcre2_compile_16(input_arg1 input_arg2 input_arg3 input_arg4 in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `PCRE2_SPTR32` | Шаблон регулярного выражения для компиляции или преобразования. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Длина шаблона в кодовых единицах либо PCRE2_ZERO_TERMINATED для шаблона с завершающим нулём. † |
 | `arg3` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
-| `arg4` | `@int` | — |
-| `arg5` | `@size_t` | — |
+| `arg4` | `@int` | Принимает код ошибки компиляции, если шаблон невозможно скомпилировать. † |
+| `arg5` | `@size_t` | Принимает позицию ошибки как смещение в кодовых единицах шаблона. † |
 | `arg6` | `@pcre2_compile_context_32` | Настройки компиляции шаблона регулярного выражения. † |
 
 **Тип результата LMX:** `@pcre2_code_32`.
@@ -446,10 +446,10 @@ text\regex\pcre2\pcre2_compile_32(input_arg1 input_arg2 input_arg3 input_arg4 in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `PCRE2_SPTR8` | Шаблон регулярного выражения для компиляции или преобразования. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Длина шаблона в кодовых единицах либо PCRE2_ZERO_TERMINATED для шаблона с завершающим нулём. † |
 | `arg3` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
-| `arg4` | `@int` | — |
-| `arg5` | `@size_t` | — |
+| `arg4` | `@int` | Принимает код ошибки компиляции, если шаблон невозможно скомпилировать. † |
+| `arg5` | `@size_t` | Принимает позицию ошибки как смещение в кодовых единицах шаблона. † |
 | `arg6` | `@pcre2_compile_context_8` | Настройки компиляции шаблона регулярного выражения. † |
 
 **Тип результата LMX:** `@pcre2_code_8`.
@@ -744,8 +744,8 @@ text\regex\pcre2\pcre2_compile_context_free_8(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint32_t` | — |
-| `arg2` | `@` | — |
+| `arg1` | `uint32_t` | Выбор запрашиваемой настройки библиотеки либо свойства скомпилированного шаблона. † |
+| `arg2` | `@` | Цель, тип содержимого которой должен соответствовать выбранному свойству. † |
 
 **Тип результата LMX:** `int`.
 
@@ -763,9 +763,7 @@ text\regex\pcre2\pcre2_config_16(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_config.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_config.c#L71) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -777,8 +775,8 @@ text\regex\pcre2\pcre2_config_16(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint32_t` | — |
-| `arg2` | `@` | — |
+| `arg1` | `uint32_t` | Выбор запрашиваемой настройки библиотеки либо свойства скомпилированного шаблона. † |
+| `arg2` | `@` | Цель, тип содержимого которой должен соответствовать выбранному свойству. † |
 
 **Тип результата LMX:** `int`.
 
@@ -796,9 +794,7 @@ text\regex\pcre2\pcre2_config_32(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_config.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_config.c#L71) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -810,8 +806,8 @@ text\regex\pcre2\pcre2_config_32(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint32_t` | — |
-| `arg2` | `@` | — |
+| `arg1` | `uint32_t` | Выбор запрашиваемой настройки библиотеки либо свойства скомпилированного шаблона. † |
+| `arg2` | `@` | Цель, тип содержимого которой должен соответствовать выбранному свойству. † |
 
 **Тип результата LMX:** `int`.
 
@@ -829,9 +825,7 @@ text\regex\pcre2\pcre2_config_8(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_config.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_config.c#L71) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -843,7 +837,7 @@ text\regex\pcre2\pcre2_config_8(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_16` | — |
+| `arg1` | `@pcre2_convert_context_16` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
 
 **Тип результата LMX:** `@pcre2_convert_context_16`.
 
@@ -861,9 +855,7 @@ text\regex\pcre2\pcre2_convert_context_copy_16(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_context.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L267) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -875,7 +867,7 @@ text\regex\pcre2\pcre2_convert_context_copy_16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_32` | — |
+| `arg1` | `@pcre2_convert_context_32` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
 
 **Тип результата LMX:** `@pcre2_convert_context_32`.
 
@@ -893,9 +885,7 @@ text\regex\pcre2\pcre2_convert_context_copy_32(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_context.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L267) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -907,7 +897,7 @@ text\regex\pcre2\pcre2_convert_context_copy_32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_8` | — |
+| `arg1` | `@pcre2_convert_context_8` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
 
 **Тип результата LMX:** `@pcre2_convert_context_8`.
 
@@ -925,9 +915,7 @@ text\regex\pcre2\pcre2_convert_context_copy_8(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_context.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L267) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1029,7 +1017,7 @@ text\regex\pcre2\pcre2_convert_context_create_8(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_16` | — |
+| `arg1` | `@pcre2_convert_context_16` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
 
 ```c
 extern void pcre2_convert_context_free_16 ( pcre2_convert_context_16 * )
@@ -1045,9 +1033,7 @@ text\regex\pcre2\pcre2_convert_context_free_16(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_context.c:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L307) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1059,7 +1045,7 @@ text\regex\pcre2\pcre2_convert_context_free_16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_32` | — |
+| `arg1` | `@pcre2_convert_context_32` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
 
 ```c
 extern void pcre2_convert_context_free_32 ( pcre2_convert_context_32 * )
@@ -1075,9 +1061,7 @@ text\regex\pcre2\pcre2_convert_context_free_32(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_context.c:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L307) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1089,7 +1073,7 @@ text\regex\pcre2\pcre2_convert_context_free_32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_8` | — |
+| `arg1` | `@pcre2_convert_context_8` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
 
 ```c
 extern void pcre2_convert_context_free_8 ( pcre2_convert_context_8 * )
@@ -1105,9 +1089,7 @@ text\regex\pcre2\pcre2_convert_context_free_8(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_context.c:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L307) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1119,7 +1101,7 @@ text\regex\pcre2\pcre2_convert_context_free_8(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@PCRE2_UCHAR16` | — |
+| `arg1` | `@PCRE2_UCHAR16` | Буфер преобразованного шаблона, выделенный PCRE2, для освобождения. † |
 
 ```c
 extern void pcre2_converted_pattern_free_16 ( PCRE2_UCHAR16 * )
@@ -1135,9 +1117,7 @@ text\regex\pcre2\pcre2_converted_pattern_free_16(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_convert.c:1253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_convert.c#L1253) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1149,7 +1129,7 @@ text\regex\pcre2\pcre2_converted_pattern_free_16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@PCRE2_UCHAR32` | — |
+| `arg1` | `@PCRE2_UCHAR32` | Буфер преобразованного шаблона, выделенный PCRE2, для освобождения. † |
 
 ```c
 extern void pcre2_converted_pattern_free_32 ( PCRE2_UCHAR32 * )
@@ -1165,9 +1145,7 @@ text\regex\pcre2\pcre2_converted_pattern_free_32(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_convert.c:1253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_convert.c#L1253) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1179,7 +1157,7 @@ text\regex\pcre2\pcre2_converted_pattern_free_32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@PCRE2_UCHAR8` | — |
+| `arg1` | `@PCRE2_UCHAR8` | Буфер преобразованного шаблона, выделенный PCRE2, для освобождения. † |
 
 ```c
 extern void pcre2_converted_pattern_free_8 ( PCRE2_UCHAR8 * )
@@ -1195,9 +1173,7 @@ text\regex\pcre2\pcre2_converted_pattern_free_8(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_convert.c:1253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_convert.c#L1253) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1211,13 +1187,13 @@ text\regex\pcre2\pcre2_converted_pattern_free_8(input_arg1)
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Скомпилированный шаблон регулярного выражения. † |
 | `arg2` | `PCRE2_SPTR16` | Текст, в котором ищет совпадение регулярное выражение. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Длина исследуемого текста в кодовых единицах либо поддерживаемое специальное значение для завершающего нуля. † |
+| `arg4` | `size_t` | Смещение в кодовых единицах исследуемого текста, с которого начинается поиск совпадений. † |
 | `arg5` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
 | `arg6` | `@pcre2_match_data_16` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
 | `arg7` | `@pcre2_match_context_16` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg8` | `@int` | — |
-| `arg9` | `size_t` | — |
+| `arg8` | `@int` | Предоставленный вызывающим кодом целочисленный рабочий массив для активных состояний поиска DFA. † |
+| `arg9` | `size_t` | Число целочисленных элементов, доступных в рабочем массиве DFA. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1249,13 +1225,13 @@ text\regex\pcre2\pcre2_dfa_match_16(input_arg1 input_arg2 input_arg3 input_arg4 
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Скомпилированный шаблон регулярного выражения. † |
 | `arg2` | `PCRE2_SPTR32` | Текст, в котором ищет совпадение регулярное выражение. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Длина исследуемого текста в кодовых единицах либо поддерживаемое специальное значение для завершающего нуля. † |
+| `arg4` | `size_t` | Смещение в кодовых единицах исследуемого текста, с которого начинается поиск совпадений. † |
 | `arg5` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
 | `arg6` | `@pcre2_match_data_32` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
 | `arg7` | `@pcre2_match_context_32` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg8` | `@int` | — |
-| `arg9` | `size_t` | — |
+| `arg8` | `@int` | Предоставленный вызывающим кодом целочисленный рабочий массив для активных состояний поиска DFA. † |
+| `arg9` | `size_t` | Число целочисленных элементов, доступных в рабочем массиве DFA. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1287,13 +1263,13 @@ text\regex\pcre2\pcre2_dfa_match_32(input_arg1 input_arg2 input_arg3 input_arg4 
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Скомпилированный шаблон регулярного выражения. † |
 | `arg2` | `PCRE2_SPTR8` | Текст, в котором ищет совпадение регулярное выражение. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Длина исследуемого текста в кодовых единицах либо поддерживаемое специальное значение для завершающего нуля. † |
+| `arg4` | `size_t` | Смещение в кодовых единицах исследуемого текста, с которого начинается поиск совпадений. † |
 | `arg5` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
 | `arg6` | `@pcre2_match_data_8` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
 | `arg7` | `@pcre2_match_context_8` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg8` | `@int` | — |
-| `arg9` | `size_t` | — |
+| `arg8` | `@int` | Предоставленный вызывающим кодом целочисленный рабочий массив для активных состояний поиска DFA. † |
+| `arg9` | `size_t` | Число целочисленных элементов, доступных в рабочем массиве DFA. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1593,9 +1569,9 @@ text\regex\pcre2\pcre2_general_context_free_8(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `@PCRE2_UCHAR16` | — |
-| `arg3` | `size_t` | — |
+| `arg1` | `int` | Код ошибки PCRE2 для преобразования в поясняющий текст. † |
+| `arg2` | `@PCRE2_UCHAR16` | Буфер для сообщения об ошибке с выбранной шириной кодовой единицы. † |
+| `arg3` | `size_t` | Вместимость буфера сообщения об ошибке в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1613,9 +1589,7 @@ text\regex\pcre2\pcre2_get_error_message_16(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_error.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_error.c#L333) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1627,9 +1601,9 @@ text\regex\pcre2\pcre2_get_error_message_16(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `@PCRE2_UCHAR32` | — |
-| `arg3` | `size_t` | — |
+| `arg1` | `int` | Код ошибки PCRE2 для преобразования в поясняющий текст. † |
+| `arg2` | `@PCRE2_UCHAR32` | Буфер для сообщения об ошибке с выбранной шириной кодовой единицы. † |
+| `arg3` | `size_t` | Вместимость буфера сообщения об ошибке в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1647,9 +1621,7 @@ text\regex\pcre2\pcre2_get_error_message_32(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_error.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_error.c#L333) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1661,9 +1633,9 @@ text\regex\pcre2\pcre2_get_error_message_32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `@PCRE2_UCHAR8` | — |
-| `arg3` | `size_t` | — |
+| `arg1` | `int` | Код ошибки PCRE2 для преобразования в поясняющий текст. † |
+| `arg2` | `@PCRE2_UCHAR8` | Буфер для сообщения об ошибке с выбранной шириной кодовой единицы. † |
+| `arg3` | `size_t` | Вместимость буфера сообщения об ошибке в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1681,9 +1653,7 @@ text\regex\pcre2\pcre2_get_error_message_8(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_error.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_error.c#L333) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -2236,7 +2206,7 @@ text\regex\pcre2\pcre2_get_startchar_8(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_code_16` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Настройки JIT-компиляции, выбирающие режимы полного либо частичного совпадения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2254,7 +2224,7 @@ text\regex\pcre2\pcre2_jit_compile_16(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_jit_compile.c:14304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_jit_compile.c#L14304) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -2267,7 +2237,7 @@ text\regex\pcre2\pcre2_jit_compile_16(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_code_32` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Настройки JIT-компиляции, выбирающие режимы полного либо частичного совпадения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2285,7 +2255,7 @@ text\regex\pcre2\pcre2_jit_compile_32(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_jit_compile.c:14304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_jit_compile.c#L14304) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -2298,7 +2268,7 @@ text\regex\pcre2\pcre2_jit_compile_32(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_code_8` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Настройки JIT-компиляции, выбирающие режимы полного либо частичного совпадения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2316,7 +2286,7 @@ text\regex\pcre2\pcre2_jit_compile_8(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_jit_compile.c:14304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_jit_compile.c#L14304) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -2414,8 +2384,8 @@ text\regex\pcre2\pcre2_jit_free_unused_memory_8(input_arg1)
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Скомпилированный шаблон регулярного выражения. † |
 | `arg2` | `PCRE2_SPTR16` | Текст, в котором ищет совпадение регулярное выражение. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Длина исследуемого текста в кодовых единицах либо поддерживаемое специальное значение для завершающего нуля. † |
+| `arg4` | `size_t` | Смещение в кодовых единицах исследуемого текста, с которого начинается поиск совпадений. † |
 | `arg5` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
 | `arg6` | `@pcre2_match_data_16` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
 | `arg7` | `@pcre2_match_context_16` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
@@ -2450,8 +2420,8 @@ text\regex\pcre2\pcre2_jit_match_16(input_arg1 input_arg2 input_arg3 input_arg4 
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Скомпилированный шаблон регулярного выражения. † |
 | `arg2` | `PCRE2_SPTR32` | Текст, в котором ищет совпадение регулярное выражение. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Длина исследуемого текста в кодовых единицах либо поддерживаемое специальное значение для завершающего нуля. † |
+| `arg4` | `size_t` | Смещение в кодовых единицах исследуемого текста, с которого начинается поиск совпадений. † |
 | `arg5` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
 | `arg6` | `@pcre2_match_data_32` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
 | `arg7` | `@pcre2_match_context_32` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
@@ -2486,8 +2456,8 @@ text\regex\pcre2\pcre2_jit_match_32(input_arg1 input_arg2 input_arg3 input_arg4 
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Скомпилированный шаблон регулярного выражения. † |
 | `arg2` | `PCRE2_SPTR8` | Текст, в котором ищет совпадение регулярное выражение. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Длина исследуемого текста в кодовых единицах либо поддерживаемое специальное значение для завершающего нуля. † |
+| `arg4` | `size_t` | Смещение в кодовых единицах исследуемого текста, с которого начинается поиск совпадений. † |
 | `arg5` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
 | `arg6` | `@pcre2_match_data_8` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
 | `arg7` | `@pcre2_match_context_8` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
@@ -2969,8 +2939,8 @@ text\regex\pcre2\pcre2_maketables_free_8(input_arg1 input_arg2)
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Скомпилированный шаблон регулярного выражения. † |
 | `arg2` | `PCRE2_SPTR16` | Текст, в котором ищет совпадение регулярное выражение. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Длина исследуемого текста в кодовых единицах либо поддерживаемое специальное значение для завершающего нуля. † |
+| `arg4` | `size_t` | Смещение в кодовых единицах исследуемого текста, с которого начинается поиск совпадений. † |
 | `arg5` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
 | `arg6` | `@pcre2_match_data_16` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
 | `arg7` | `@pcre2_match_context_16` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
@@ -3005,8 +2975,8 @@ text\regex\pcre2\pcre2_match_16(input_arg1 input_arg2 input_arg3 input_arg4 inpu
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Скомпилированный шаблон регулярного выражения. † |
 | `arg2` | `PCRE2_SPTR32` | Текст, в котором ищет совпадение регулярное выражение. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Длина исследуемого текста в кодовых единицах либо поддерживаемое специальное значение для завершающего нуля. † |
+| `arg4` | `size_t` | Смещение в кодовых единицах исследуемого текста, с которого начинается поиск совпадений. † |
 | `arg5` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
 | `arg6` | `@pcre2_match_data_32` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
 | `arg7` | `@pcre2_match_context_32` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
@@ -3041,8 +3011,8 @@ text\regex\pcre2\pcre2_match_32(input_arg1 input_arg2 input_arg3 input_arg4 inpu
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Скомпилированный шаблон регулярного выражения. † |
 | `arg2` | `PCRE2_SPTR8` | Текст, в котором ищет совпадение регулярное выражение. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Длина исследуемого текста в кодовых единицах либо поддерживаемое специальное значение для завершающего нуля. † |
+| `arg4` | `size_t` | Смещение в кодовых единицах исследуемого текста, с которого начинается поиск совпадений. † |
 | `arg5` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
 | `arg6` | `@pcre2_match_data_8` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
 | `arg7` | `@pcre2_match_context_8` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
@@ -3610,8 +3580,8 @@ text\regex\pcre2\pcre2_match_data_free_8(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `@size_t` | — |
-| `arg3` | `@uint32_t` | — |
+| `arg2` | `@size_t` | Входное и выходное смещение текста, изменяемое для следующего неперекрывающегося совпадения. † |
+| `arg3` | `@uint32_t` | Входные и выходные настройки поиска, изменяемые для продолжения после прежнего совпадения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3642,8 +3612,8 @@ text\regex\pcre2\pcre2_next_match_16(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `@size_t` | — |
-| `arg3` | `@uint32_t` | — |
+| `arg2` | `@size_t` | Входное и выходное смещение текста, изменяемое для следующего неперекрывающегося совпадения. † |
+| `arg3` | `@uint32_t` | Входные и выходные настройки поиска, изменяемые для продолжения после прежнего совпадения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3674,8 +3644,8 @@ text\regex\pcre2\pcre2_next_match_32(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `@size_t` | — |
-| `arg3` | `@uint32_t` | — |
+| `arg2` | `@size_t` | Входное и выходное смещение текста, изменяемое для следующего неперекрывающегося совпадения. † |
+| `arg3` | `@uint32_t` | Входные и выходные настройки поиска, изменяемые для продолжения после прежнего совпадения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3706,11 +3676,11 @@ text\regex\pcre2\pcre2_next_match_8(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `PCRE2_SPTR16` | Шаблон регулярного выражения для компиляции или преобразования. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Длина входного шаблона в кодовых единицах. † |
 | `arg3` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
-| `arg4` | `@@PCRE2_UCHAR16` | — |
-| `arg5` | `@size_t` | — |
-| `arg6` | `@pcre2_convert_context_16` | — |
+| `arg4` | `@@PCRE2_UCHAR16` | Входной и выходной указатель для выбора предоставленного буфера либо получения выделенного преобразованного шаблона. † |
+| `arg5` | `@size_t` | Входная и выходная вместимость буфера и длина полученного преобразованного шаблона в кодовых единицах. † |
+| `arg6` | `@pcre2_convert_context_16` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3741,11 +3711,11 @@ text\regex\pcre2\pcre2_pattern_convert_16(input_arg1 input_arg2 input_arg3 input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `PCRE2_SPTR32` | Шаблон регулярного выражения для компиляции или преобразования. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Длина входного шаблона в кодовых единицах. † |
 | `arg3` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
-| `arg4` | `@@PCRE2_UCHAR32` | — |
-| `arg5` | `@size_t` | — |
-| `arg6` | `@pcre2_convert_context_32` | — |
+| `arg4` | `@@PCRE2_UCHAR32` | Входной и выходной указатель для выбора предоставленного буфера либо получения выделенного преобразованного шаблона. † |
+| `arg5` | `@size_t` | Входная и выходная вместимость буфера и длина полученного преобразованного шаблона в кодовых единицах. † |
+| `arg6` | `@pcre2_convert_context_32` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3776,11 +3746,11 @@ text\regex\pcre2\pcre2_pattern_convert_32(input_arg1 input_arg2 input_arg3 input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `PCRE2_SPTR8` | Шаблон регулярного выражения для компиляции или преобразования. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Длина входного шаблона в кодовых единицах. † |
 | `arg3` | `uint32_t` | Флаги настройки выбранной операции PCRE2. † |
-| `arg4` | `@@PCRE2_UCHAR8` | — |
-| `arg5` | `@size_t` | — |
-| `arg6` | `@pcre2_convert_context_8` | — |
+| `arg4` | `@@PCRE2_UCHAR8` | Входной и выходной указатель для выбора предоставленного буфера либо получения выделенного преобразованного шаблона. † |
+| `arg5` | `@size_t` | Входная и выходная вместимость буфера и длина полученного преобразованного шаблона в кодовых единицах. † |
+| `arg6` | `@pcre2_convert_context_8` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3811,8 +3781,8 @@ text\regex\pcre2\pcre2_pattern_convert_8(input_arg1 input_arg2 input_arg3 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@` | — |
+| `arg2` | `uint32_t` | Выбор запрашиваемой настройки библиотеки либо свойства скомпилированного шаблона. † |
+| `arg3` | `@` | Цель, тип содержимого которой должен соответствовать выбранному свойству. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3843,8 +3813,8 @@ text\regex\pcre2\pcre2_pattern_info_16(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@` | — |
+| `arg2` | `uint32_t` | Выбор запрашиваемой настройки библиотеки либо свойства скомпилированного шаблона. † |
+| `arg3` | `@` | Цель, тип содержимого которой должен соответствовать выбранному свойству. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3875,8 +3845,8 @@ text\regex\pcre2\pcre2_pattern_info_32(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@` | — |
+| `arg2` | `uint32_t` | Выбор запрашиваемой настройки библиотеки либо свойства скомпилированного шаблона. † |
+| `arg3` | `@` | Цель, тип содержимого которой должен соответствовать выбранному свойству. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3943,9 +3913,9 @@ text\regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `@const_regex_t` | — |
-| `arg3` | `@char` | — |
+| `arg1` | `int` | Код ошибки регулярного выражения POSIX для форматирования в текст. † |
+| `arg2` | `@const_regex_t` | Объект регулярного выражения POSIX со скомпилированным шаблоном и сведениями об ошибке. † |
+| `arg3` | `@char` | Буфер для сообщения об ошибке с завершающим нулём. † |
 | `arg4` | `size_t` | Длина или размер данных, на которые ссылается `errbuf`. † |
 
 **Тип результата LMX:** `size_t_PCRE2_CALL_CONVENTION`.
@@ -3978,11 +3948,11 @@ text\regex\pcre2\pcre2_regerror(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_regex_t` | — |
+| `arg1` | `@const_regex_t` | Объект регулярного выражения POSIX со скомпилированным шаблоном и сведениями об ошибке. † |
 | `arg2` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `@regmatch_t` | — |
-| `arg5` | `int` | — |
+| `arg3` | `size_t` | Число записей диапазонов совпадения, доступных в pmatch. † |
+| `arg4` | `@regmatch_t` | Выходной массив смещений текста для полного совпадения и захваченных подвыражений. † |
+| `arg5` | `int` | Флаги выполнения POSIX, управляющие границами и поведением поиска. † |
 
 **Тип результата LMX:** `int_PCRE2_CALL_CONVENTION`.
 
@@ -4012,7 +3982,7 @@ text\regex\pcre2\pcre2_regexec(input_arg1 input_arg2 input_arg3 input_arg4 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@regex_t` | — |
+| `arg1` | `@regex_t` | Объект регулярного выражения POSIX со скомпилированным шаблоном и сведениями об ошибке. † |
 
 **Тип результата LMX:** `void_PCRE2_CALL_CONVENTION`.
 
@@ -4032,7 +4002,7 @@ text\regex\pcre2\pcre2_regfree(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2posix.c:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.c#L250) · [pcre2posix.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.h#L163)
+Источник: [pcre2posix.c:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.c#L250) · [pcre2posix.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.h#L163) · [pcre2posix.c:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.c#L255)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4045,8 +4015,8 @@ text\regex\pcre2\pcre2_regfree(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@@pcre2_code_16` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `int32_t` | — |
-| `arg3` | `const_uint8_t_ptr` | — |
+| `arg2` | `int32_t` | Число объектов скомпилированных шаблонов для восстановления либо сериализации. † |
+| `arg3` | `const_uint8_t_ptr` | Сериализованные данные шаблонов PCRE2 для декодирования либо просмотра. † |
 | `arg4` | `@pcre2_general_context_16` | Контекст выделения памяти PCRE2 для объектов шаблонов и сопоставления. † |
 
 **Тип результата LMX:** `int32_t`.
@@ -4078,8 +4048,8 @@ text\regex\pcre2\pcre2_serialize_decode_16(input_arg1 input_arg2 input_arg3 inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@@pcre2_code_32` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `int32_t` | — |
-| `arg3` | `const_uint8_t_ptr` | — |
+| `arg2` | `int32_t` | Число объектов скомпилированных шаблонов для восстановления либо сериализации. † |
+| `arg3` | `const_uint8_t_ptr` | Сериализованные данные шаблонов PCRE2 для декодирования либо просмотра. † |
 | `arg4` | `@pcre2_general_context_32` | Контекст выделения памяти PCRE2 для объектов шаблонов и сопоставления. † |
 
 **Тип результата LMX:** `int32_t`.
@@ -4111,8 +4081,8 @@ text\regex\pcre2\pcre2_serialize_decode_32(input_arg1 input_arg2 input_arg3 inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@@pcre2_code_8` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `int32_t` | — |
-| `arg3` | `const_uint8_t_ptr` | — |
+| `arg2` | `int32_t` | Число объектов скомпилированных шаблонов для восстановления либо сериализации. † |
+| `arg3` | `const_uint8_t_ptr` | Сериализованные данные шаблонов PCRE2 для декодирования либо просмотра. † |
 | `arg4` | `@pcre2_general_context_8` | Контекст выделения памяти PCRE2 для объектов шаблонов и сопоставления. † |
 
 **Тип результата LMX:** `int32_t`.
@@ -4144,9 +4114,9 @@ text\regex\pcre2\pcre2_serialize_decode_8(input_arg1 input_arg2 input_arg3 input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@@const_pcre2_code_16` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `int32_t` | — |
-| `arg3` | `@@uint8_t` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `int32_t` | Число объектов скомпилированных шаблонов для восстановления либо сериализации. † |
+| `arg3` | `@@uint8_t` | Принимает выделенный байтовый буфер сериализованных шаблонов. † |
+| `arg4` | `@size_t` | Принимает длину сериализованного буфера в байтах. † |
 | `arg5` | `@pcre2_general_context_16` | Контекст выделения памяти PCRE2 для объектов шаблонов и сопоставления. † |
 
 **Тип результата LMX:** `int32_t`.
@@ -4165,7 +4135,7 @@ text\regex\pcre2\pcre2_serialize_encode_16(input_arg1 input_arg2 input_arg3 inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_serialize.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L70) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4178,9 +4148,9 @@ text\regex\pcre2\pcre2_serialize_encode_16(input_arg1 input_arg2 input_arg3 inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@@const_pcre2_code_32` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `int32_t` | — |
-| `arg3` | `@@uint8_t` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `int32_t` | Число объектов скомпилированных шаблонов для восстановления либо сериализации. † |
+| `arg3` | `@@uint8_t` | Принимает выделенный байтовый буфер сериализованных шаблонов. † |
+| `arg4` | `@size_t` | Принимает длину сериализованного буфера в байтах. † |
 | `arg5` | `@pcre2_general_context_32` | Контекст выделения памяти PCRE2 для объектов шаблонов и сопоставления. † |
 
 **Тип результата LMX:** `int32_t`.
@@ -4199,7 +4169,7 @@ text\regex\pcre2\pcre2_serialize_encode_32(input_arg1 input_arg2 input_arg3 inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_serialize.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L70) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4212,9 +4182,9 @@ text\regex\pcre2\pcre2_serialize_encode_32(input_arg1 input_arg2 input_arg3 inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@@const_pcre2_code_8` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `int32_t` | — |
-| `arg3` | `@@uint8_t` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `int32_t` | Число объектов скомпилированных шаблонов для восстановления либо сериализации. † |
+| `arg3` | `@@uint8_t` | Принимает выделенный байтовый буфер сериализованных шаблонов. † |
+| `arg4` | `@size_t` | Принимает длину сериализованного буфера в байтах. † |
 | `arg5` | `@pcre2_general_context_8` | Контекст выделения памяти PCRE2 для объектов шаблонов и сопоставления. † |
 
 **Тип результата LMX:** `int32_t`.
@@ -4233,7 +4203,7 @@ text\regex\pcre2\pcre2_serialize_encode_8(input_arg1 input_arg2 input_arg3 input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_serialize.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L70) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4245,7 +4215,7 @@ text\regex\pcre2\pcre2_serialize_encode_8(input_arg1 input_arg2 input_arg3 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@uint8_t` | — |
+| `arg1` | `@uint8_t` | Буфер сериализованных шаблонов, выделенный PCRE2, для освобождения. † |
 
 ```c
 extern void pcre2_serialize_free_16 ( uint8_t * )
@@ -4261,9 +4231,7 @@ text\regex\pcre2\pcre2_serialize_free_16(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_serialize.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L286) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4275,7 +4243,7 @@ text\regex\pcre2\pcre2_serialize_free_16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@uint8_t` | — |
+| `arg1` | `@uint8_t` | Буфер сериализованных шаблонов, выделенный PCRE2, для освобождения. † |
 
 ```c
 extern void pcre2_serialize_free_32 ( uint8_t * )
@@ -4291,9 +4259,7 @@ text\regex\pcre2\pcre2_serialize_free_32(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_serialize.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L286) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4305,7 +4271,7 @@ text\regex\pcre2\pcre2_serialize_free_32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@uint8_t` | — |
+| `arg1` | `@uint8_t` | Буфер сериализованных шаблонов, выделенный PCRE2, для освобождения. † |
 
 ```c
 extern void pcre2_serialize_free_8 ( uint8_t * )
@@ -4321,9 +4287,7 @@ text\regex\pcre2\pcre2_serialize_free_8(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_serialize.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L286) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4335,7 +4299,7 @@ text\regex\pcre2\pcre2_serialize_free_8(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_uint8_t_ptr` | — |
+| `arg1` | `const_uint8_t_ptr` | Сериализованные данные шаблонов PCRE2 для декодирования либо просмотра. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -4353,9 +4317,7 @@ text\regex\pcre2\pcre2_serialize_get_number_of_codes_16(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_serialize.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L268) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4367,7 +4329,7 @@ text\regex\pcre2\pcre2_serialize_get_number_of_codes_16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_uint8_t_ptr` | — |
+| `arg1` | `const_uint8_t_ptr` | Сериализованные данные шаблонов PCRE2 для декодирования либо просмотра. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -4385,9 +4347,7 @@ text\regex\pcre2\pcre2_serialize_get_number_of_codes_32(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_serialize.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L268) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4399,7 +4359,7 @@ text\regex\pcre2\pcre2_serialize_get_number_of_codes_32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_uint8_t_ptr` | — |
+| `arg1` | `const_uint8_t_ptr` | Сериализованные данные шаблонов PCRE2 для декодирования либо просмотра. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -4417,9 +4377,7 @@ text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_serialize.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L268) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4432,7 +4390,7 @@ text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_16` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Соглашение перевода строки для обратной косой черты с R: переводы строк Unicode либо ограниченный набор CR/LF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4463,7 +4421,7 @@ text\regex\pcre2\pcre2_set_bsr_16(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_32` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Соглашение перевода строки для обратной косой черты с R: переводы строк Unicode либо ограниченный набор CR/LF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4494,7 +4452,7 @@ text\regex\pcre2\pcre2_set_bsr_32(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_8` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Соглашение перевода строки для обратной косой черты с R: переводы строк Unicode либо ограниченный набор CR/LF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4995,8 +4953,8 @@ text\regex\pcre2\pcre2_set_depth_limit_8(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_16` | — |
-| `arg2` | `uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_16` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
+| `arg2` | `uint32_t` | Символ экранирования метасимволов glob при преобразовании. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5014,9 +4972,7 @@ text\regex\pcre2\pcre2_set_glob_escape_16(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_context.c:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L548) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -5028,8 +4984,8 @@ text\regex\pcre2\pcre2_set_glob_escape_16(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_32` | — |
-| `arg2` | `uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_32` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
+| `arg2` | `uint32_t` | Символ экранирования метасимволов glob при преобразовании. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5047,9 +5003,7 @@ text\regex\pcre2\pcre2_set_glob_escape_32(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_context.c:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L548) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -5061,8 +5015,8 @@ text\regex\pcre2\pcre2_set_glob_escape_32(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_8` | — |
-| `arg2` | `uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_8` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
+| `arg2` | `uint32_t` | Символ экранирования метасимволов glob при преобразовании. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5080,9 +5034,7 @@ text\regex\pcre2\pcre2_set_glob_escape_8(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_context.c:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L548) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -5094,8 +5046,8 @@ text\regex\pcre2\pcre2_set_glob_escape_8(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_16` | — |
-| `arg2` | `uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_16` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
+| `arg2` | `uint32_t` | Символ разделителя пути, распознаваемый при преобразовании glob. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5113,9 +5065,7 @@ text\regex\pcre2\pcre2_set_glob_separator_16(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_context.c:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L529) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -5127,8 +5077,8 @@ text\regex\pcre2\pcre2_set_glob_separator_16(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_32` | — |
-| `arg2` | `uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_32` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
+| `arg2` | `uint32_t` | Символ разделителя пути, распознаваемый при преобразовании glob. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5146,9 +5096,7 @@ text\regex\pcre2\pcre2_set_glob_separator_32(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_context.c:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L529) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -5160,8 +5108,8 @@ text\regex\pcre2\pcre2_set_glob_separator_32(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_8` | — |
-| `arg2` | `uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_8` | Контекст преобразования шаблонов с обработчиками памяти, правилами экранирования glob и разделителем пути. † |
+| `arg2` | `uint32_t` | Символ разделителя пути, распознаваемый при преобразовании glob. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5179,9 +5127,7 @@ text\regex\pcre2\pcre2_set_glob_separator_8(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_context.c:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L529) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -5380,7 +5326,7 @@ text\regex\pcre2\pcre2_set_match_limit_8(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_16` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Максимальный разрешённый размер выделения скомпилированного шаблона в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5411,7 +5357,7 @@ text\regex\pcre2\pcre2_set_max_pattern_compiled_length_16(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_32` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Максимальный разрешённый размер выделения скомпилированного шаблона в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5442,7 +5388,7 @@ text\regex\pcre2\pcre2_set_max_pattern_compiled_length_32(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_8` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Максимальный разрешённый размер выделения скомпилированного шаблона в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5473,7 +5419,7 @@ text\regex\pcre2\pcre2_set_max_pattern_compiled_length_8(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_16` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Максимальная разрешённая длина входного шаблона в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5504,7 +5450,7 @@ text\regex\pcre2\pcre2_set_max_pattern_length_16(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_32` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Максимальная разрешённая длина входного шаблона в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5535,7 +5481,7 @@ text\regex\pcre2\pcre2_set_max_pattern_length_32(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_8` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Максимальная разрешённая длина входного шаблона в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5566,7 +5512,7 @@ text\regex\pcre2\pcre2_set_max_pattern_length_8(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_16` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Максимальная длина в символах для проверок назад переменной длины. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5597,7 +5543,7 @@ text\regex\pcre2\pcre2_set_max_varlookbehind_16(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_32` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Максимальная длина в символах для проверок назад переменной длины. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5628,7 +5574,7 @@ text\regex\pcre2\pcre2_set_max_varlookbehind_32(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_8` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Максимальная длина в символах для проверок назад переменной длины. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5659,7 +5605,7 @@ text\regex\pcre2\pcre2_set_max_varlookbehind_8(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_16` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Соглашение перевода строки, используемое при компиляции шаблона. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5690,7 +5636,7 @@ text\regex\pcre2\pcre2_set_newline_16(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_32` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Соглашение перевода строки, используемое при компиляции шаблона. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5721,7 +5667,7 @@ text\regex\pcre2\pcre2_set_newline_32(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_8` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Соглашение перевода строки, используемое при компиляции шаблона. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5752,7 +5698,7 @@ text\regex\pcre2\pcre2_set_newline_8(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_16` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Максимальное смещение текста, с которого может начаться непривязанное совпадение. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5783,7 +5729,7 @@ text\regex\pcre2\pcre2_set_offset_limit_16(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_32` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Максимальное смещение текста, с которого может начаться непривязанное совпадение. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5814,7 +5760,7 @@ text\regex\pcre2\pcre2_set_offset_limit_32(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_8` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Максимальное смещение текста, с которого может начаться непривязанное совпадение. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5845,7 +5791,7 @@ text\regex\pcre2\pcre2_set_offset_limit_8(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_16` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Директива оптимизации, включающая либо выключающая выбранную оптимизацию компиляции. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5876,7 +5822,7 @@ text\regex\pcre2\pcre2_set_optimize_16(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_32` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Директива оптимизации, включающая либо выключающая выбранную оптимизацию компиляции. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5907,7 +5853,7 @@ text\regex\pcre2\pcre2_set_optimize_32(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_8` | Настройки компиляции шаблона регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Директива оптимизации, включающая либо выключающая выбранную оптимизацию компиляции. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6031,7 +5977,7 @@ text\regex\pcre2\pcre2_set_parens_nest_limit_8(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_16` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Предел глубины поиска, задаваемый через прежний интерфейс ограничения рекурсии. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6062,7 +6008,7 @@ text\regex\pcre2\pcre2_set_recursion_limit_16(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_32` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Предел глубины поиска, задаваемый через прежний интерфейс ограничения рекурсии. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6093,7 +6039,7 @@ text\regex\pcre2\pcre2_set_recursion_limit_32(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_8` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Предел глубины поиска, задаваемый через прежний интерфейс ограничения рекурсии. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6319,8 +6265,8 @@ text\regex\pcre2\pcre2_set_substitute_callout_8(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_16` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg2` | `pcre2_set_substitute_case_callout_16_arg2_callback` | — |
-| `arg3` | `@` | — |
+| `arg2` | `pcre2_set_substitute_case_callout_16_arg2_callback` | Обработчик преобразования регистра текста замены во время подстановки. † |
+| `arg3` | `@` | Контекст приложения, передаваемый обработчику преобразования регистра при подстановке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6351,8 +6297,8 @@ text\regex\pcre2\pcre2_set_substitute_case_callout_16(input_arg1 input_arg2 inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_32` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg2` | `pcre2_set_substitute_case_callout_32_arg2_callback` | — |
-| `arg3` | `@` | — |
+| `arg2` | `pcre2_set_substitute_case_callout_32_arg2_callback` | Обработчик преобразования регистра текста замены во время подстановки. † |
+| `arg3` | `@` | Контекст приложения, передаваемый обработчику преобразования регистра при подстановке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6383,8 +6329,8 @@ text\regex\pcre2\pcre2_set_substitute_case_callout_32(input_arg1 input_arg2 inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_8` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg2` | `pcre2_set_substitute_case_callout_8_arg2_callback` | — |
-| `arg3` | `@` | — |
+| `arg2` | `pcre2_set_substitute_case_callout_8_arg2_callback` | Обработчик преобразования регистра текста замены во время подстановки. † |
+| `arg3` | `@` | Контекст приложения, передаваемый обработчику преобразования регистра при подстановке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6415,16 +6361,16 @@ text\regex\pcre2\pcre2_set_substitute_case_callout_8(input_arg1 input_arg2 input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `PCRE2_SPTR16` | — |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
-| `arg5` | `uint32_t` | — |
+| `arg2` | `PCRE2_SPTR16` | Исходный исследуемый текст, в котором заменяются совпадения. † |
+| `arg3` | `size_t` | Длина исследуемого текста в кодовых единицах либо PCRE2_ZERO_TERMINATED. † |
+| `arg4` | `size_t` | Начальное смещение поиска совпадений в кодовых единицах исследуемого текста. † |
+| `arg5` | `uint32_t` | Флаги поиска и подстановки, выбирающие глобальную замену и интерпретацию текста замены. † |
 | `arg6` | `@pcre2_match_data_16` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
 | `arg7` | `@pcre2_match_context_16` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg8` | `PCRE2_SPTR16` | — |
-| `arg9` | `size_t` | — |
-| `arg10` | `@PCRE2_UCHAR16` | — |
-| `arg11` | `@size_t` | — |
+| `arg8` | `PCRE2_SPTR16` | Шаблон замены с буквальным текстом и поддерживаемыми ссылками на группы захвата. † |
+| `arg9` | `size_t` | Длина шаблона замены в кодовых единицах либо PCRE2_ZERO_TERMINATED. † |
+| `arg10` | `@PCRE2_UCHAR16` | Буфер для текста, полученного подстановкой. † |
+| `arg11` | `@size_t` | Входная и выходная вместимость выходного буфера и длина результата в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6442,7 +6388,7 @@ text\regex\pcre2\pcre2_substitute_16(input_arg1 input_arg2 input_arg3 input_arg4
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_substitute.c:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substitute.c#L743) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -6455,16 +6401,16 @@ text\regex\pcre2\pcre2_substitute_16(input_arg1 input_arg2 input_arg3 input_arg4
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `PCRE2_SPTR32` | — |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
-| `arg5` | `uint32_t` | — |
+| `arg2` | `PCRE2_SPTR32` | Исходный исследуемый текст, в котором заменяются совпадения. † |
+| `arg3` | `size_t` | Длина исследуемого текста в кодовых единицах либо PCRE2_ZERO_TERMINATED. † |
+| `arg4` | `size_t` | Начальное смещение поиска совпадений в кодовых единицах исследуемого текста. † |
+| `arg5` | `uint32_t` | Флаги поиска и подстановки, выбирающие глобальную замену и интерпретацию текста замены. † |
 | `arg6` | `@pcre2_match_data_32` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
 | `arg7` | `@pcre2_match_context_32` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg8` | `PCRE2_SPTR32` | — |
-| `arg9` | `size_t` | — |
-| `arg10` | `@PCRE2_UCHAR32` | — |
-| `arg11` | `@size_t` | — |
+| `arg8` | `PCRE2_SPTR32` | Шаблон замены с буквальным текстом и поддерживаемыми ссылками на группы захвата. † |
+| `arg9` | `size_t` | Длина шаблона замены в кодовых единицах либо PCRE2_ZERO_TERMINATED. † |
+| `arg10` | `@PCRE2_UCHAR32` | Буфер для текста, полученного подстановкой. † |
+| `arg11` | `@size_t` | Входная и выходная вместимость выходного буфера и длина результата в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6482,7 +6428,7 @@ text\regex\pcre2\pcre2_substitute_32(input_arg1 input_arg2 input_arg3 input_arg4
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_substitute.c:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substitute.c#L743) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -6495,16 +6441,16 @@ text\regex\pcre2\pcre2_substitute_32(input_arg1 input_arg2 input_arg3 input_arg4
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `PCRE2_SPTR8` | — |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
-| `arg5` | `uint32_t` | — |
+| `arg2` | `PCRE2_SPTR8` | Исходный исследуемый текст, в котором заменяются совпадения. † |
+| `arg3` | `size_t` | Длина исследуемого текста в кодовых единицах либо PCRE2_ZERO_TERMINATED. † |
+| `arg4` | `size_t` | Начальное смещение поиска совпадений в кодовых единицах исследуемого текста. † |
+| `arg5` | `uint32_t` | Флаги поиска и подстановки, выбирающие глобальную замену и интерпретацию текста замены. † |
 | `arg6` | `@pcre2_match_data_8` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
 | `arg7` | `@pcre2_match_context_8` | Настройки, ограничения и обработчики сопоставления регулярного выражения. † |
-| `arg8` | `PCRE2_SPTR8` | — |
-| `arg9` | `size_t` | — |
-| `arg10` | `@PCRE2_UCHAR8` | — |
-| `arg11` | `@size_t` | — |
+| `arg8` | `PCRE2_SPTR8` | Шаблон замены с буквальным текстом и поддерживаемыми ссылками на группы захвата. † |
+| `arg9` | `size_t` | Длина шаблона замены в кодовых единицах либо PCRE2_ZERO_TERMINATED. † |
+| `arg10` | `@PCRE2_UCHAR8` | Буфер для текста, полученного подстановкой. † |
+| `arg11` | `@size_t` | Входная и выходная вместимость выходного буфера и длина результата в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6522,7 +6468,7 @@ text\regex\pcre2\pcre2_substitute_8(input_arg1 input_arg2 input_arg3 input_arg4 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_substitute.c:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substitute.c#L743) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -6535,9 +6481,9 @@ text\regex\pcre2\pcre2_substitute_8(input_arg1 input_arg2 input_arg3 input_arg4 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `PCRE2_SPTR16` | — |
-| `arg3` | `@PCRE2_UCHAR16` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR16` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
+| `arg3` | `@PCRE2_UCHAR16` | Предоставленный вызывающим кодом буфер для захваченной подстроки и завершающего нуля. † |
+| `arg4` | `@size_t` | Входная и выходная вместимость цели и длина скопированной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6568,9 +6514,9 @@ text\regex\pcre2\pcre2_substring_copy_byname_16(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `PCRE2_SPTR32` | — |
-| `arg3` | `@PCRE2_UCHAR32` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR32` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
+| `arg3` | `@PCRE2_UCHAR32` | Предоставленный вызывающим кодом буфер для захваченной подстроки и завершающего нуля. † |
+| `arg4` | `@size_t` | Входная и выходная вместимость цели и длина скопированной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6601,9 +6547,9 @@ text\regex\pcre2\pcre2_substring_copy_byname_32(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `PCRE2_SPTR8` | — |
-| `arg3` | `@PCRE2_UCHAR8` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR8` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
+| `arg3` | `@PCRE2_UCHAR8` | Предоставленный вызывающим кодом буфер для захваченной подстроки и завершающего нуля. † |
+| `arg4` | `@size_t` | Входная и выходная вместимость цели и длина скопированной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6634,9 +6580,9 @@ text\regex\pcre2\pcre2_substring_copy_byname_8(input_arg1 input_arg2 input_arg3 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@PCRE2_UCHAR16` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `uint32_t` | Номер группы захвата, причём ноль выбирает полное совпадение. † |
+| `arg3` | `@PCRE2_UCHAR16` | Предоставленный вызывающим кодом буфер для захваченной подстроки и завершающего нуля. † |
+| `arg4` | `@size_t` | Входная и выходная вместимость цели и длина скопированной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6667,9 +6613,9 @@ text\regex\pcre2\pcre2_substring_copy_bynumber_16(input_arg1 input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@PCRE2_UCHAR32` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `uint32_t` | Номер группы захвата, причём ноль выбирает полное совпадение. † |
+| `arg3` | `@PCRE2_UCHAR32` | Предоставленный вызывающим кодом буфер для захваченной подстроки и завершающего нуля. † |
+| `arg4` | `@size_t` | Входная и выходная вместимость цели и длина скопированной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6700,9 +6646,9 @@ text\regex\pcre2\pcre2_substring_copy_bynumber_32(input_arg1 input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@PCRE2_UCHAR8` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `uint32_t` | Номер группы захвата, причём ноль выбирает полное совпадение. † |
+| `arg3` | `@PCRE2_UCHAR8` | Предоставленный вызывающим кодом буфер для захваченной подстроки и завершающего нуля. † |
+| `arg4` | `@size_t` | Входная и выходная вместимость цели и длина скопированной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6732,7 +6678,7 @@ text\regex\pcre2\pcre2_substring_copy_bynumber_8(input_arg1 input_arg2 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@PCRE2_UCHAR16` | — |
+| `arg1` | `@PCRE2_UCHAR16` | Буфер захваченной подстроки, выделенный PCRE2, для освобождения. † |
 
 ```c
 extern void pcre2_substring_free_16 ( PCRE2_UCHAR16 * )
@@ -6748,9 +6694,7 @@ text\regex\pcre2\pcre2_substring_free_16(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_substring.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substring.c#L238) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -6762,7 +6706,7 @@ text\regex\pcre2\pcre2_substring_free_16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@PCRE2_UCHAR32` | — |
+| `arg1` | `@PCRE2_UCHAR32` | Буфер захваченной подстроки, выделенный PCRE2, для освобождения. † |
 
 ```c
 extern void pcre2_substring_free_32 ( PCRE2_UCHAR32 * )
@@ -6778,9 +6722,7 @@ text\regex\pcre2\pcre2_substring_free_32(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_substring.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substring.c#L238) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -6792,7 +6734,7 @@ text\regex\pcre2\pcre2_substring_free_32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@PCRE2_UCHAR8` | — |
+| `arg1` | `@PCRE2_UCHAR8` | Буфер захваченной подстроки, выделенный PCRE2, для освобождения. † |
 
 ```c
 extern void pcre2_substring_free_8 ( PCRE2_UCHAR8 * )
@@ -6808,9 +6750,7 @@ text\regex\pcre2\pcre2_substring_free_8(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_substring.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substring.c#L238) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -6823,9 +6763,9 @@ text\regex\pcre2\pcre2_substring_free_8(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `PCRE2_SPTR16` | — |
-| `arg3` | `@@PCRE2_UCHAR16` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR16` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
+| `arg3` | `@@PCRE2_UCHAR16` | Принимает выделенную копию захваченной подстроки. † |
+| `arg4` | `@size_t` | Принимает длину захваченной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6856,9 +6796,9 @@ text\regex\pcre2\pcre2_substring_get_byname_16(input_arg1 input_arg2 input_arg3 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `PCRE2_SPTR32` | — |
-| `arg3` | `@@PCRE2_UCHAR32` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR32` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
+| `arg3` | `@@PCRE2_UCHAR32` | Принимает выделенную копию захваченной подстроки. † |
+| `arg4` | `@size_t` | Принимает длину захваченной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6889,9 +6829,9 @@ text\regex\pcre2\pcre2_substring_get_byname_32(input_arg1 input_arg2 input_arg3 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `PCRE2_SPTR8` | — |
-| `arg3` | `@@PCRE2_UCHAR8` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR8` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
+| `arg3` | `@@PCRE2_UCHAR8` | Принимает выделенную копию захваченной подстроки. † |
+| `arg4` | `@size_t` | Принимает длину захваченной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6922,9 +6862,9 @@ text\regex\pcre2\pcre2_substring_get_byname_8(input_arg1 input_arg2 input_arg3 i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@@PCRE2_UCHAR16` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `uint32_t` | Номер группы захвата, причём ноль выбирает полное совпадение. † |
+| `arg3` | `@@PCRE2_UCHAR16` | Принимает выделенную копию захваченной подстроки. † |
+| `arg4` | `@size_t` | Принимает длину захваченной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6955,9 +6895,9 @@ text\regex\pcre2\pcre2_substring_get_bynumber_16(input_arg1 input_arg2 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@@PCRE2_UCHAR32` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `uint32_t` | Номер группы захвата, причём ноль выбирает полное совпадение. † |
+| `arg3` | `@@PCRE2_UCHAR32` | Принимает выделенную копию захваченной подстроки. † |
+| `arg4` | `@size_t` | Принимает длину захваченной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6988,9 +6928,9 @@ text\regex\pcre2\pcre2_substring_get_bynumber_32(input_arg1 input_arg2 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@@PCRE2_UCHAR8` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `uint32_t` | Номер группы захвата, причём ноль выбирает полное совпадение. † |
+| `arg3` | `@@PCRE2_UCHAR8` | Принимает выделенную копию захваченной подстроки. † |
+| `arg4` | `@size_t` | Принимает длину захваченной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7021,8 +6961,8 @@ text\regex\pcre2\pcre2_substring_get_bynumber_8(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `PCRE2_SPTR16` | — |
-| `arg3` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR16` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
+| `arg3` | `@size_t` | Принимает длину захваченной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7053,8 +6993,8 @@ text\regex\pcre2\pcre2_substring_length_byname_16(input_arg1 input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `PCRE2_SPTR32` | — |
-| `arg3` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR32` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
+| `arg3` | `@size_t` | Принимает длину захваченной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7085,8 +7025,8 @@ text\regex\pcre2\pcre2_substring_length_byname_32(input_arg1 input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `PCRE2_SPTR8` | — |
-| `arg3` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR8` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
+| `arg3` | `@size_t` | Принимает длину захваченной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7117,8 +7057,8 @@ text\regex\pcre2\pcre2_substring_length_byname_8(input_arg1 input_arg2 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@size_t` | — |
+| `arg2` | `uint32_t` | Номер группы захвата, причём ноль выбирает полное совпадение. † |
+| `arg3` | `@size_t` | Принимает длину захваченной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7149,8 +7089,8 @@ text\regex\pcre2\pcre2_substring_length_bynumber_16(input_arg1 input_arg2 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@size_t` | — |
+| `arg2` | `uint32_t` | Номер группы захвата, причём ноль выбирает полное совпадение. † |
+| `arg3` | `@size_t` | Принимает длину захваченной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7181,8 +7121,8 @@ text\regex\pcre2\pcre2_substring_length_bynumber_32(input_arg1 input_arg2 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@size_t` | — |
+| `arg2` | `uint32_t` | Номер группы захвата, причём ноль выбирает полное совпадение. † |
+| `arg3` | `@size_t` | Принимает длину захваченной подстроки в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7212,7 +7152,7 @@ text\regex\pcre2\pcre2_substring_length_bynumber_8(input_arg1 input_arg2 input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@@PCRE2_UCHAR16` | — |
+| `arg1` | `@@PCRE2_UCHAR16` | Выделенный список копий захваченных подстрок для освобождения. † |
 
 ```c
 extern void pcre2_substring_list_free_16 ( PCRE2_UCHAR16 * * )
@@ -7228,9 +7168,7 @@ text\regex\pcre2\pcre2_substring_list_free_16(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_substring.c:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substring.c#L452) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -7242,7 +7180,7 @@ text\regex\pcre2\pcre2_substring_list_free_16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@@PCRE2_UCHAR32` | — |
+| `arg1` | `@@PCRE2_UCHAR32` | Выделенный список копий захваченных подстрок для освобождения. † |
 
 ```c
 extern void pcre2_substring_list_free_32 ( PCRE2_UCHAR32 * * )
@@ -7258,9 +7196,7 @@ text\regex\pcre2\pcre2_substring_list_free_32(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_substring.c:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substring.c#L452) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -7272,7 +7208,7 @@ text\regex\pcre2\pcre2_substring_list_free_32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@@PCRE2_UCHAR8` | — |
+| `arg1` | `@@PCRE2_UCHAR8` | Выделенный список копий захваченных подстрок для освобождения. † |
 
 ```c
 extern void pcre2_substring_list_free_8 ( PCRE2_UCHAR8 * * )
@@ -7288,9 +7224,7 @@ text\regex\pcre2\pcre2_substring_list_free_8(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_substring.c:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substring.c#L452) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -7303,8 +7237,8 @@ text\regex\pcre2\pcre2_substring_list_free_8(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `@@@PCRE2_UCHAR16` | — |
-| `arg3` | `@@size_t` | — |
+| `arg2` | `@@@PCRE2_UCHAR16` | Принимает выделенный массив указателей на копии захваченных подстрок. † |
+| `arg3` | `@@size_t` | Принимает соответствующий массив длин подстрок в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7335,8 +7269,8 @@ text\regex\pcre2\pcre2_substring_list_get_16(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `@@@PCRE2_UCHAR32` | — |
-| `arg3` | `@@size_t` | — |
+| `arg2` | `@@@PCRE2_UCHAR32` | Принимает выделенный массив указателей на копии захваченных подстрок. † |
+| `arg3` | `@@size_t` | Принимает соответствующий массив длин подстрок в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7367,8 +7301,8 @@ text\regex\pcre2\pcre2_substring_list_get_32(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Результаты сопоставления регулярного выражения, включая смещения захваченных подстрок. † |
-| `arg2` | `@@@PCRE2_UCHAR8` | — |
-| `arg3` | `@@size_t` | — |
+| `arg2` | `@@@PCRE2_UCHAR8` | Принимает выделенный массив указателей на копии захваченных подстрок. † |
+| `arg3` | `@@size_t` | Принимает соответствующий массив длин подстрок в кодовых единицах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7399,9 +7333,9 @@ text\regex\pcre2\pcre2_substring_list_get_8(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `PCRE2_SPTR16` | — |
-| `arg3` | `@PCRE2_SPTR16` | — |
-| `arg4` | `@PCRE2_SPTR16` | — |
+| `arg2` | `PCRE2_SPTR16` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
+| `arg3` | `@PCRE2_SPTR16` | Принимает первую запись таблицы имён, соответствующую требуемому имени группы захвата. † |
+| `arg4` | `@PCRE2_SPTR16` | Принимает последнюю запись таблицы имён, соответствующую требуемому имени группы захвата. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7432,9 +7366,9 @@ text\regex\pcre2\pcre2_substring_nametable_scan_16(input_arg1 input_arg2 input_a
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `PCRE2_SPTR32` | — |
-| `arg3` | `@PCRE2_SPTR32` | — |
-| `arg4` | `@PCRE2_SPTR32` | — |
+| `arg2` | `PCRE2_SPTR32` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
+| `arg3` | `@PCRE2_SPTR32` | Принимает первую запись таблицы имён, соответствующую требуемому имени группы захвата. † |
+| `arg4` | `@PCRE2_SPTR32` | Принимает последнюю запись таблицы имён, соответствующую требуемому имени группы захвата. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7465,9 +7399,9 @@ text\regex\pcre2\pcre2_substring_nametable_scan_32(input_arg1 input_arg2 input_a
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `PCRE2_SPTR8` | — |
-| `arg3` | `@PCRE2_SPTR8` | — |
-| `arg4` | `@PCRE2_SPTR8` | — |
+| `arg2` | `PCRE2_SPTR8` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
+| `arg3` | `@PCRE2_SPTR8` | Принимает первую запись таблицы имён, соответствующую требуемому имени группы захвата. † |
+| `arg4` | `@PCRE2_SPTR8` | Принимает последнюю запись таблицы имён, соответствующую требуемому имени группы захвата. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7498,7 +7432,7 @@ text\regex\pcre2\pcre2_substring_nametable_scan_8(input_arg1 input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `PCRE2_SPTR16` | — |
+| `arg2` | `PCRE2_SPTR16` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7529,7 +7463,7 @@ text\regex\pcre2\pcre2_substring_number_from_name_16(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `PCRE2_SPTR32` | — |
+| `arg2` | `PCRE2_SPTR32` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7560,7 +7494,7 @@ text\regex\pcre2\pcre2_substring_number_from_name_32(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Скомпилированный шаблон регулярного выражения. † |
-| `arg2` | `PCRE2_SPTR8` | — |
+| `arg2` | `PCRE2_SPTR8` | Имя захваченной группы для поиска в шаблоне либо результате совпадения. † |
 
 **Тип результата LMX:** `int`.
 

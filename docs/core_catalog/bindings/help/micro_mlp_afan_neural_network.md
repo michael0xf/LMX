@@ -15,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `double` | — |
-| `func` | `ActivationFunction` | — |
+| `x` | `double` | Scalar pre-activation value to transform. † |
+| `func` | `ActivationFunction` | Activation enum selecting ReLU, sigmoid, tanh, linear, or leaky ReLU behavior. † |
 
 **LMX result type:** `double`.
 
@@ -36,8 +36,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [neural_network.h:52](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -48,8 +46,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `double` | — |
-| `func` | `ActivationFunction` | — |
+| `x` | `double` | Activation output used by the sigmoid/tanh derivative formulas; rectifiers use its sign. † |
+| `func` | `ActivationFunction` | Activation enum selecting ReLU, sigmoid, tanh, linear, or leaky ReLU behavior. † |
 
 **LMX result type:** `double`.
 
@@ -69,8 +67,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [neural_network.h:53](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -81,9 +77,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `@NeuralNetwork` | — |
-| `expected_output` | `@double` | — |
-| `learning_rate` | `double` | — |
+| `network` | `@NeuralNetwork` | Network containing layers of neurons, their weights/biases, outputs/deltas, and selected activation/loss functions. † |
+| `expected_output` | `@double` | Target value for each network output, compared with the predicted values. † |
+| `learning_rate` | `double` | Step size used to update weights and biases from the backward gradients. † |
 
 ```c
 void backward_propagation ( NeuralNetwork * network , double * expected_output , double learning_rate )
@@ -101,8 +97,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [neural_network.h:51](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -113,8 +107,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `output` | `double` | — |
-| `expected_output` | `double` | — |
+| `output` | `double` | Predicted output value whose discrepancy or loss derivative is evaluated. † |
+| `expected_output` | `double` | Target value corresponding to the predicted scalar output. † |
 
 **LMX result type:** `double`.
 
@@ -142,8 +136,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [neural_network.h:56](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -155,9 +147,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `output` | `@double` | Predicted network outputs compared with the target values when computing the loss. † |
-| `expected_output` | `@double` | — |
-| `length` | `int` | — |
-| `loss_function` | `LossFunction` | — |
+| `expected_output` | `@double` | Target value for each network output, compared with the predicted values. † |
+| `length` | `int` | Number of predicted/target value pairs included in the loss. † |
+| `loss_function` | `LossFunction` | Loss enum selecting MSE, cross-entropy, binary cross-entropy, or absolute error. † |
 
 **LMX result type:** `double`.
 
@@ -187,9 +179,9 @@ Source: [neural_network.h:54](https://github.com/afan0918/Neural-Network/blob/73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `output` | `double` | — |
-| `expected_output` | `double` | — |
-| `loss_function` | `LossFunction` | — |
+| `output` | `double` | Predicted output value whose discrepancy or loss derivative is evaluated. † |
+| `expected_output` | `double` | Target value corresponding to the predicted scalar output. † |
+| `loss_function` | `LossFunction` | Loss enum selecting MSE, cross-entropy, binary cross-entropy, or absolute error. † |
 
 **LMX result type:** `double`.
 
@@ -209,8 +201,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [neural_network.h:55](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -221,10 +211,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `num_layers` | `int` | — |
-| `neurons_per_layer` | `const_int_ptr` | — |
-| `activation` | `ActivationFunction` | — |
-| `lossFunction` | `LossFunction` | — |
+| `num_layers` | `int` | Total number of layers, including the input and output layers. † |
+| `neurons_per_layer` | `const_int_ptr` | Number of neurons in each of the num_layers layers. † |
+| `activation` | `ActivationFunction` | Activation function selected for the network's computed neuron outputs. † |
+| `lossFunction` | `LossFunction` | Loss enum selecting MSE, cross-entropy, binary cross-entropy, or absolute error. † |
 
 **LMX result type:** `@NeuralNetwork`.
 
@@ -256,8 +246,8 @@ Source: [neural_network.c:1](https://github.com/afan0918/Neural-Network/blob/739
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `@NeuralNetwork` | — |
-| `input` | `const_double_ptr` | — |
+| `network` | `@NeuralNetwork` | Network containing layers of neurons, their weights/biases, outputs/deltas, and selected activation/loss functions. † |
+| `input` | `const_double_ptr` | Feature values assigned to the input-layer neuron outputs. † |
 
 ```c
 void forward_propagation ( NeuralNetwork * network , const double * input )
@@ -275,8 +265,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [neural_network.h:50](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -287,7 +275,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `@NeuralNetwork` | — |
+| `network` | `@NeuralNetwork` | Network containing layers of neurons, their weights/biases, outputs/deltas, and selected activation/loss functions. † |
 
 ```c
 void free_network ( NeuralNetwork * network )
@@ -305,8 +293,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [neural_network.h:48](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -317,9 +303,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `@NeuralNetwork` | — |
-| `min` | `double` | — |
-| `max` | `double` | — |
+| `network` | `@NeuralNetwork` | Network containing layers of neurons, their weights/biases, outputs/deltas, and selected activation/loss functions. † |
+| `min` | `double` | Lower bound of random bias initialization; weight scaling is selected separately from the activation kind. † |
+| `max` | `double` | Upper bound of random bias initialization; not a bound on the initialized weights. † |
 
 ```c
 void initialize_weights ( NeuralNetwork * network , double min , double max )
@@ -335,9 +321,7 @@ ml\afan_neural_network\initialize_weights(input_network input_min input_max)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [neural_network.h:49](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L49)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [neural_network.h:49](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L49) · [neural_network.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c#L47)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -379,7 +363,7 @@ Source: [neural_network.h:58](https://github.com/afan0918/Neural-Network/blob/73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `@NeuralNetwork` | — |
+| `network` | `@NeuralNetwork` | Network containing layers of neurons, their weights/biases, outputs/deltas, and selected activation/loss functions. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 ```c

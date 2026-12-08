@@ -15,9 +15,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `adler` | `mz_ulong` | — |
-| `ptr` | `const_uchar_ptr` | — |
-| `buf_len` | `size_t` | — |
+| `adler` | `mz_ulong` | Предыдущее значение Adler-32, дополняемое указанными байтами. † |
+| `ptr` | `const_uchar_ptr` | Входные байты для контрольной суммы; NULL запрашивает её начальное значение. † |
+| `buf_len` | `size_t` | Число входных байтов для контрольной суммы. † |
 
 **Тип результата LMX:** `mz_ulong`.
 
@@ -37,8 +37,6 @@ archive\miniz\adler32(input_adler input_ptr input_buf_len)
 
 Источник: [miniz.h:583](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L583)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Adler-32](https://ru.wikipedia.org/wiki/Adler-32) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz: adler32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L583)
 
 
@@ -52,7 +50,7 @@ archive\miniz\adler32(input_adler input_ptr input_buf_len)
 | `pDest` | `@uchar` | Целевое хранилище результата операции. † |
 | `pDest_len` | `@mz_ulong` | Длина или размер данных, на которые ссылается `pDest`. † |
 | `pSource` | `const_uchar_ptr` | Исходные данные операции. † |
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Размер несжатого входа в байтах для сжатия либо оценки размера результата. † |
 
 **Тип результата LMX:** `int`.
 
@@ -85,8 +83,8 @@ archive\miniz\compress(input_pDest input_pDest_len input_pSource input_source_le
 | `pDest` | `@uchar` | Целевое хранилище результата операции. † |
 | `pDest_len` | `@mz_ulong` | Длина или размер данных, на которые ссылается `pDest`. † |
 | `pSource` | `const_uchar_ptr` | Исходные данные операции. † |
-| `source_len` | `mz_ulong` | — |
-| `level` | `int` | — |
+| `source_len` | `mz_ulong` | Размер несжатого входа в байтах для сжатия либо оценки размера результата. † |
+| `level` | `int` | Уровень усилий сжатия: ноль сохраняет данные, большие уровни выполняют более тщательный поиск, значение по умолчанию выбирает уровень 6. † |
 
 **Тип результата LMX:** `int`.
 
@@ -116,7 +114,7 @@ archive\miniz\compress2(input_pDest input_pDest_len input_pSource input_source_l
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Размер несжатого входа в байтах для сжатия либо оценки размера результата. † |
 
 **Тип результата LMX:** `mz_ulong`.
 
@@ -136,8 +134,6 @@ archive\miniz\compressBound(input_source_len)
 
 Источник: [miniz.h:534](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L534)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz: compressBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L534)
 
 
@@ -148,9 +144,9 @@ archive\miniz\compressBound(input_source_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `mz_ulong` | — |
-| `ptr` | `const_uchar_ptr` | — |
-| `buf_len` | `size_t` | — |
+| `crc` | `mz_ulong` | Предыдущее значение CRC-32, дополняемое указанными байтами. † |
+| `ptr` | `const_uchar_ptr` | Входные байты для контрольной суммы; NULL запрашивает её начальное значение. † |
+| `buf_len` | `size_t` | Число входных байтов для контрольной суммы. † |
 
 **Тип результата LMX:** `mz_ulong`.
 
@@ -170,8 +166,6 @@ archive\miniz\crc32(input_crc input_ptr input_buf_len)
 
 Источник: [miniz.h:578](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L578)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Циклический избыточный код](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%B4) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz: crc32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L578)
 
 
@@ -183,7 +177,7 @@ archive\miniz\crc32(input_crc input_ptr input_buf_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pStream` | `mz_streamp` | Stream для чтения и записи. Нужно инициализировать/обновлять поля next_in, avail_in, next_out и avail_out. flush может быть MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH или MZ_FINISH. |
-| `flush` | `int` | — |
+| `flush` | `int` | Управляет продолжением, выдачей накопленных данных, сбросом истории либо завершением сжатого потока. † |
 
 **Тип результата LMX:** `int`.
 
@@ -214,7 +208,7 @@ archive\miniz\deflate(input_pStream input_flush)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pStream` | `mz_streamp` | Поток сжатия или распаковки: входные и выходные данные и внутреннее состояние. † |
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Размер несжатого входа в байтах для сжатия либо оценки размера результата. † |
 
 **Тип результата LMX:** `mz_ulong`.
 
@@ -308,11 +302,11 @@ archive\miniz\deflateInit(input_pStream input_level)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pStream` | `mz_streamp` | Поток сжатия или распаковки: входные и выходные данные и внутреннее состояние. † |
-| `level` | `int` | — |
-| `method` | `int` | — |
-| `window_bits` | `int` | — |
-| `mem_level` | `int` | — |
-| `strategy` | `int` | — |
+| `level` | `int` | Уровень усилий сжатия: ноль сохраняет данные, большие уровни выполняют более тщательный поиск, значение по умолчанию выбирает уровень 6. † |
+| `method` | `int` | Метод сжатия; требуется MZ_DEFLATED. † |
+| `window_bits` | `int` | 15 выбирает заголовок zlib и заключительную Adler-32; -15 выбирает чистый поток DEFLATE. † |
+| `mem_level` | `int` | Совместимый параметр, проверяемый на диапазон 1–9, но далее игнорируемый данной реализацией miniz. † |
+| `strategy` | `int` | Стратегия сжатия: обычная, для фильтрованных данных, только Хаффман, серии повторов либо фиксированные коды Хаффмана. † |
 
 **Тип результата LMX:** `int`.
 
@@ -373,7 +367,7 @@ archive\miniz\deflateReset(input_pStream)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pStream` | `mz_streamp` | Stream для чтения и записи. Нужно инициализировать/обновлять поля next_in, avail_in, next_out и avail_out. flush может быть MZ_NO_FLUSH, MZ_SYNC_FLUSH или MZ_FINISH. Если при первом вызове flush равен MZ_FINISH, предполагается, что input buffer и output buffer вмещают весь stream для распаковки за один вызов; это немного быстрее. MZ_FINISH означает, что кроме уже находящихся в input buffer source bytes больше нет, а output buffer вмещает все оставшиеся распакованные данные. |
-| `flush` | `int` | — |
+| `flush` | `int` | Режим распаковки; MZ_FINISH означает, что передан весь оставшийся вход и достаточно выходного места. † |
 
 **Тип результата LMX:** `int`.
 
@@ -466,7 +460,7 @@ archive\miniz\inflateInit(input_pStream)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pStream` | `mz_streamp` | Поток сжатия или распаковки: входные и выходные данные и внутреннее состояние. † |
-| `window_bits` | `int` | — |
+| `window_bits` | `int` | 15 выбирает заголовок zlib и заключительную Adler-32; -15 выбирает чистый поток DEFLATE. † |
 
 **Тип результата LMX:** `int`.
 
@@ -527,8 +521,8 @@ archive\miniz\inflateReset(input_pStream)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opaque` | `@` | Место контекста аллокатора; данная стандартная реализация аллокатора его не использует. † |
-| `items` | `size_t` | — |
-| `size` | `size_t` | — |
+| `items` | `size_t` | Число элементов запрашиваемой памяти; общий размер в байтах равен items × size. † |
+| `size` | `size_t` | Размер каждого выделяемого элемента в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -559,7 +553,7 @@ archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opaque` | `@` | Место контекста аллокатора; данная стандартная реализация аллокатора его не использует. † |
-| `address` | `@` | — |
+| `address` | `@` | Ранее выделенный блок, освобождаемый стандартной реализацией free. † |
 
 ```c
 extern MINIZ_EXPORT void miniz_def_free_func ( void * opaque , void * address )
@@ -588,9 +582,9 @@ archive\miniz\miniz_def_free_func(input_opaque input_address)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opaque` | `@` | Место контекста аллокатора; данная стандартная реализация аллокатора его не использует. † |
-| `address` | `@` | — |
-| `items` | `size_t` | — |
-| `size` | `size_t` | — |
+| `address` | `@` | Имеющийся блок для изменения размера либо NULL для нового выделения. † |
+| `items` | `size_t` | Число элементов запрашиваемой памяти; общий размер в байтах равен items × size. † |
+| `size` | `size_t` | Размер каждого выделяемого элемента в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -620,9 +614,9 @@ archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `adler` | `mz_ulong` | — |
-| `ptr` | `const_uchar_ptr` | — |
-| `buf_len` | `size_t` | — |
+| `adler` | `mz_ulong` | Предыдущее значение Adler-32, дополняемое указанными байтами. † |
+| `ptr` | `const_uchar_ptr` | Входные байты для контрольной суммы; NULL запрашивает её начальное значение. † |
+| `buf_len` | `size_t` | Число входных байтов для контрольной суммы. † |
 
 **Тип результата LMX:** `mz_ulong`.
 
@@ -659,7 +653,7 @@ archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
 | `pDest` | `@uchar` | Целевое хранилище результата операции. † |
 | `pDest_len` | `@mz_ulong` | Длина или размер данных, на которые ссылается `pDest`. † |
 | `pSource` | `const_uchar_ptr` | Исходные данные операции. † |
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Размер несжатого входа в байтах для сжатия либо оценки размера результата. † |
 
 **Тип результата LMX:** `int`.
 
@@ -694,8 +688,8 @@ archive\miniz\mz_compress(input_pDest input_pDest_len input_pSource input_source
 | `pDest` | `@uchar` | Целевое хранилище результата операции. † |
 | `pDest_len` | `@mz_ulong` | Длина или размер данных, на которые ссылается `pDest`. † |
 | `pSource` | `const_uchar_ptr` | Исходные данные операции. † |
-| `source_len` | `mz_ulong` | — |
-| `level` | `int` | — |
+| `source_len` | `mz_ulong` | Размер несжатого входа в байтах для сжатия либо оценки размера результата. † |
+| `level` | `int` | Уровень усилий сжатия: ноль сохраняет данные, большие уровни выполняют более тщательный поиск, значение по умолчанию выбирает уровень 6. † |
 
 **Тип результата LMX:** `int`.
 
@@ -725,7 +719,7 @@ archive\miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_sourc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Размер несжатого входа в байтах для сжатия либо оценки размера результата. † |
 
 **Тип результата LMX:** `mz_ulong`.
 
@@ -757,9 +751,9 @@ archive\miniz\mz_compressBound(input_source_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `mz_ulong` | — |
-| `ptr` | `const_uchar_ptr` | — |
-| `buf_len` | `size_t` | — |
+| `crc` | `mz_ulong` | Предыдущее значение CRC-32, дополняемое указанными байтами. † |
+| `ptr` | `const_uchar_ptr` | Входные байты для контрольной суммы; NULL запрашивает её начальное значение. † |
+| `buf_len` | `size_t` | Число входных байтов для контрольной суммы. † |
 
 **Тип результата LMX:** `mz_ulong`.
 
@@ -792,7 +786,7 @@ archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pStream` | `mz_streamp` | Stream для чтения и записи. Нужно инициализировать/обновлять поля next_in, avail_in, next_out и avail_out. flush может быть MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH или MZ_FINISH. |
-| `flush` | `int` | — |
+| `flush` | `int` | Управляет продолжением, выдачей накопленных данных, сбросом истории либо завершением сжатого потока. † |
 
 **Тип результата LMX:** `int`.
 
@@ -825,7 +819,7 @@ archive\miniz\mz_deflate(input_pStream input_flush)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pStream` | `mz_streamp` | Поток сжатия или распаковки: входные и выходные данные и внутреннее состояние. † |
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Размер несжатого входа в байтах для сжатия либо оценки размера результата. † |
 
 **Тип результата LMX:** `mz_ulong`.
 
@@ -923,11 +917,11 @@ archive\miniz\mz_deflateInit(input_pStream input_level)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pStream` | `mz_streamp` | Поток сжатия или распаковки: входные и выходные данные и внутреннее состояние. † |
-| `level` | `int` | — |
-| `method` | `int` | — |
-| `window_bits` | `int` | — |
-| `mem_level` | `int` | — |
-| `strategy` | `int` | — |
+| `level` | `int` | Уровень усилий сжатия: ноль сохраняет данные, большие уровни выполняют более тщательный поиск, значение по умолчанию выбирает уровень 6. † |
+| `method` | `int` | Метод сжатия; требуется MZ_DEFLATED. † |
+| `window_bits` | `int` | 15 выбирает заголовок zlib и заключительную Adler-32; -15 выбирает чистый поток DEFLATE. † |
+| `mem_level` | `int` | Совместимый параметр, проверяемый на диапазон 1–9, но далее игнорируемый данной реализацией miniz. † |
+| `strategy` | `int` | Стратегия сжатия: обычная, для фильтрованных данных, только Хаффман, серии повторов либо фиксированные коды Хаффмана. † |
 
 **Тип результата LMX:** `int`.
 
@@ -991,7 +985,7 @@ archive\miniz\mz_deflateReset(input_pStream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `int` | — |
+| `err` | `int` | Код состояния miniz/zlib для преобразования в строку ошибки. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -1023,7 +1017,7 @@ archive\miniz\mz_error(input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@` | — |
+| `p` | `@` | Блок памяти, возвращённый функцией miniz с выделением памяти и освобождаемый настроенной операцией free. † |
 
 ```c
 MINIZ_EXPORT void mz_free ( void * p )
@@ -1054,7 +1048,7 @@ archive\miniz\mz_free(input_p)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pStream` | `mz_streamp` | Stream для чтения и записи. Нужно инициализировать/обновлять поля next_in, avail_in, next_out и avail_out. flush может быть MZ_NO_FLUSH, MZ_SYNC_FLUSH или MZ_FINISH. Если при первом вызове flush равен MZ_FINISH, предполагается, что input buffer и output buffer вмещают весь stream для распаковки за один вызов; это немного быстрее. MZ_FINISH означает, что кроме уже находящихся в input buffer source bytes больше нет, а output buffer вмещает все оставшиеся распакованные данные. |
-| `flush` | `int` | — |
+| `flush` | `int` | Режим распаковки; MZ_FINISH означает, что передан весь оставшийся вход и достаточно выходного места. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1151,7 +1145,7 @@ archive\miniz\mz_inflateInit(input_pStream)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pStream` | `mz_streamp` | Поток сжатия или распаковки: входные и выходные данные и внутреннее состояние. † |
-| `window_bits` | `int` | — |
+| `window_bits` | `int` | 15 выбирает заголовок zlib и заключительную Adler-32; -15 выбирает чистый поток DEFLATE. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1218,7 +1212,7 @@ archive\miniz\mz_inflateReset(input_pStream)
 | `pDest` | `@uchar` | Целевое хранилище результата операции. † |
 | `pDest_len` | `@mz_ulong` | Длина или размер данных, на которые ссылается `pDest`. † |
 | `pSource` | `const_uchar_ptr` | Исходные данные операции. † |
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Размер сжатого входа в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1313,12 +1307,12 @@ archive\miniz\mz_version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip_filename` | `const_char_ptr` | — |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pBuf` | `const_void_ptr` | — |
-| `buf_size` | `size_t` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
+| `pZip_filename` | `const_char_ptr` | Путь файловой системы к ZIP-архиву, открываемому функцией. † |
+| `pArchive_name` | `const_char_ptr` | Имя члена внутри ZIP-архива, отдельное от пути исходного или выходного файла. † |
+| `pBuf` | `const_void_ptr` | Входные байты члена архива; уже сжатые только при выборе MZ_ZIP_FLAG_COMPRESSED_DATA. † |
+| `buf_size` | `size_t` | Число байтов, передаваемых во входном буфере члена архива. † |
+| `pComment` | `const_void_ptr` | Байты комментария, сохраняемые для нового члена архива. † |
+| `comment_size` | `mz_uint16` | Длина комментария члена архива в байтах. † |
 | `level_and_flags` | `mz_uint` | Compression level (0–10; см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION и др.), объединённый побитовым OR с нулём или несколькими mz_zip_flags; либо MZ_DEFAULT_COMPRESSION. |
 
 **Тип результата LMX:** `mz_bool`.
@@ -1351,14 +1345,14 @@ archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip_filename` | `const_char_ptr` | — |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pBuf` | `const_void_ptr` | — |
-| `buf_size` | `size_t` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
-| `level_and_flags` | `mz_uint` | — |
-| `pErr` | `@mz_zip_error` | — |
+| `pZip_filename` | `const_char_ptr` | Путь файловой системы к ZIP-архиву, открываемому функцией. † |
+| `pArchive_name` | `const_char_ptr` | Имя члена внутри ZIP-архива, отдельное от пути исходного или выходного файла. † |
+| `pBuf` | `const_void_ptr` | Входные байты члена архива; уже сжатые только при выборе MZ_ZIP_FLAG_COMPRESSED_DATA. † |
+| `buf_size` | `size_t` | Число байтов, передаваемых во входном буфере члена архива. † |
+| `pComment` | `const_void_ptr` | Байты комментария, сохраняемые для нового члена архива. † |
+| `comment_size` | `mz_uint16` | Длина комментария члена архива в байтах. † |
+| `level_and_flags` | `mz_uint` | Уровень сжатия, объединённый с mz_zip_flags, включая уже сжатый вход и настройки имени или заголовка. † |
+| `pErr` | `@mz_zip_error` | Необязательный выходной параметр для кода ошибки операции ZIP. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -1377,8 +1371,6 @@ archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename inp
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [miniz_zip.h:438](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L438)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz: mz_zip_add_mem_to_archive_file_in_place_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L438)
 
@@ -1452,10 +1444,10 @@ archive\miniz\mz_zip_end(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip_filename` | `const_char_ptr` | — |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pSize` | `@size_t` | — |
-| `flags` | `mz_uint` | — |
+| `pZip_filename` | `const_char_ptr` | Путь файловой системы к ZIP-архиву, открываемому функцией. † |
+| `pArchive_name` | `const_char_ptr` | Имя члена внутри ZIP-архива, отдельное от пути исходного или выходного файла. † |
+| `pSize` | `@size_t` | Получает длину возвращённых извлечённых данных в байтах. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1487,12 +1479,12 @@ archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip_filename` | `const_char_ptr` | — |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pComment` | `const_char_ptr` | — |
-| `pSize` | `@size_t` | — |
-| `flags` | `mz_uint` | — |
-| `pErr` | `@mz_zip_error` | — |
+| `pZip_filename` | `const_char_ptr` | Путь файловой системы к ZIP-архиву, открываемому функцией. † |
+| `pArchive_name` | `const_char_ptr` | Имя члена внутри ZIP-архива, отдельное от пути исходного или выходного файла. † |
+| `pComment` | `const_char_ptr` | Необязательный точный комментарий члена архива как дополнительное условие поиска. † |
+| `pSize` | `@size_t` | Получает длину возвращённых извлечённых данных в байтах. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
+| `pErr` | `@mz_zip_error` | Необязательный выходной параметр для кода ошибки операции ZIP. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1511,8 +1503,6 @@ archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_p
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [miniz_zip.h:445](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L445)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz: mz_zip_extract_archive_file_to_heap_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L445)
 
@@ -1646,7 +1636,7 @@ archive\miniz\mz_zip_get_cfile(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mz_err` | `mz_zip_error` | — |
+| `mz_err` | `mz_zip_error` | Код ошибки ZIP для получения текстового описания. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -1665,8 +1655,6 @@ archive\miniz\mz_zip_get_error_string(input_mz_err)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [miniz_zip.h:260](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L260)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz: mz_zip_get_error_string](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L260)
 
@@ -1835,9 +1823,9 @@ archive\miniz\mz_zip_peek_last_error(input_pZip)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_ofs` | `mz_uint64` | — |
-| `pBuf` | `@` | — |
-| `n` | `size_t` | — |
+| `file_ofs` | `mz_uint64` | Смещение читаемых байтов внутри исходного ZIP-архива. † |
+| `pBuf` | `@` | Выходной буфер для исходных байтов архива без распаковки членов. † |
+| `n` | `size_t` | Максимальное число читаемых исходных байтов архива. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1903,7 +1891,7 @@ archive\miniz\mz_zip_reader_end(input_pZip)
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
 | `pFilename` | `const_char_ptr` | Имя выбираемого элемента внутри ZIP-архива. † |
-| `flags` | `mz_uint` | — |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
 
 **Тип результата LMX:** `@mz_zip_reader_extract_iter_state`.
 
@@ -1935,9 +1923,9 @@ archive\miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename inp
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
 | `pFilename` | `const_char_ptr` | Имя выбираемого элемента внутри ZIP-архива. † |
-| `pCallback` | `mz_file_write_func` | — |
-| `pOpaque` | `@` | — |
-| `flags` | `mz_uint` | — |
+| `pCallback` | `mz_file_write_func` | Функция приёмника извлечённых блоков с выходным смещением и числом байтов. † |
+| `pOpaque` | `@` | Контекст вызывающей стороны, без изменений передаваемый функции приёмника при извлечении. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -1968,9 +1956,9 @@ archive\miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `pArchive_filename` | `const_char_ptr` | — |
-| `pFile` | `@MZ_FILE` | — |
-| `flags` | `mz_uint` | — |
+| `pArchive_filename` | `const_char_ptr` | Имя извлекаемого члена в каталоге ZIP. † |
+| `pFile` | `@MZ_FILE` | Уже открытый поток C FILE, принимающий извлечённые байты члена архива. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2001,9 +1989,9 @@ archive\miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_file
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `pArchive_filename` | `const_char_ptr` | — |
-| `pDst_filename` | `const_char_ptr` | — |
-| `flags` | `mz_uint` | — |
+| `pArchive_filename` | `const_char_ptr` | Имя извлекаемого члена в каталоге ZIP. † |
+| `pDst_filename` | `const_char_ptr` | Путь файловой системы, куда извлекается член архива. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2035,8 +2023,8 @@ archive\miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filen
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
 | `pFilename` | `const_char_ptr` | Имя выбираемого элемента внутри ZIP-архива. † |
-| `pSize` | `@size_t` | — |
-| `flags` | `mz_uint` | — |
+| `pSize` | `@size_t` | Получает длину возвращённых извлечённых данных в байтах. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
 
 **Тип результата LMX:** `@`.
 
@@ -2068,9 +2056,9 @@ archive\miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename inpu
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
 | `pFilename` | `const_char_ptr` | Имя выбираемого элемента внутри ZIP-архива. † |
-| `pBuf` | `@` | — |
-| `buf_size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
+| `pBuf` | `@` | Память назначения для извлечённых байтов члена архива. † |
+| `buf_size` | `size_t` | Вместимость памяти назначения при извлечении члена архива в байтах. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2102,11 +2090,11 @@ archive\miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
 | `pFilename` | `const_char_ptr` | Имя выбираемого элемента внутри ZIP-архива. † |
-| `pBuf` | `@` | — |
-| `buf_size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
-| `pUser_read_buf` | `@` | — |
-| `user_read_buf_size` | `size_t` | — |
+| `pBuf` | `@` | Память назначения для извлечённых байтов члена архива. † |
+| `buf_size` | `size_t` | Вместимость памяти назначения при извлечении члена архива в байтах. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
+| `pUser_read_buf` | `@` | Рабочий буфер вызывающей стороны для чтения сжатых блоков архива при извлечении. † |
+| `user_read_buf_size` | `size_t` | Вместимость пользовательского буфера чтения сжатых данных в байтах. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2136,7 +2124,7 @@ archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pState` | `@mz_zip_reader_extract_iter_state` | — |
+| `pState` | `@mz_zip_reader_extract_iter_state` | Состояние пошагового извлечения с позицией в члене архива, состоянием распаковки и накопленными буферами. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2156,8 +2144,6 @@ archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
 
 Источник: [miniz_zip.h:315](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L315)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz: mz_zip_reader_extract_iter_free](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L315)
 
 
@@ -2169,8 +2155,8 @@ archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_index` | `mz_uint` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Индекс члена архива в центральном каталоге ZIP, начиная с нуля. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
 
 **Тип результата LMX:** `@mz_zip_reader_extract_iter_state`.
 
@@ -2202,9 +2188,9 @@ archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pState` | `@mz_zip_reader_extract_iter_state` | — |
-| `pvBuf` | `@` | — |
-| `buf_size` | `size_t` | — |
+| `pState` | `@mz_zip_reader_extract_iter_state` | Состояние пошагового извлечения с позицией в члене архива, состоянием распаковки и накопленными буферами. † |
+| `pvBuf` | `@` | Выходной буфер следующей порции извлечённых данных члена архива. † |
+| `buf_size` | `size_t` | Максимальное число извлечённых байтов, возвращаемых этим вызовом. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2224,8 +2210,6 @@ archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf
 
 Источник: [miniz_zip.h:314](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L314)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz: mz_zip_reader_extract_iter_read](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L314)
 
 
@@ -2237,10 +2221,10 @@ archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_index` | `mz_uint` | — |
-| `pCallback` | `mz_file_write_func` | — |
-| `pOpaque` | `@` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Индекс члена архива в центральном каталоге ZIP, начиная с нуля. † |
+| `pCallback` | `mz_file_write_func` | Функция приёмника извлечённых блоков с выходным смещением и числом байтов. † |
+| `pOpaque` | `@` | Контекст вызывающей стороны, без изменений передаваемый функции приёмника при извлечении. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2273,9 +2257,9 @@ archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_index` | `mz_uint` | — |
-| `File` | `@MZ_FILE` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Индекс члена архива в центральном каталоге ZIP, начиная с нуля. † |
+| `File` | `@MZ_FILE` | Уже открытый поток C FILE, принимающий извлечённые байты члена архива. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2308,9 +2292,9 @@ archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_F
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_index` | `mz_uint` | — |
-| `pDst_filename` | `const_char_ptr` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Индекс члена архива в центральном каталоге ZIP, начиная с нуля. † |
+| `pDst_filename` | `const_char_ptr` | Путь файловой системы, куда извлекается член архива. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2343,9 +2327,9 @@ archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pD
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_index` | `mz_uint` | — |
-| `pSize` | `@size_t` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Индекс члена архива в центральном каталоге ZIP, начиная с нуля. † |
+| `pSize` | `@size_t` | Получает длину возвращённых извлечённых данных в байтах. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
 
 **Тип результата LMX:** `@`.
 
@@ -2378,10 +2362,10 @@ archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pS
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_index` | `mz_uint` | — |
-| `pBuf` | `@` | — |
-| `buf_size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Индекс члена архива в центральном каталоге ZIP, начиная с нуля. † |
+| `pBuf` | `@` | Память назначения для извлечённых байтов члена архива. † |
+| `buf_size` | `size_t` | Вместимость памяти назначения при извлечении члена архива в байтах. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2414,12 +2398,12 @@ archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_index` | `mz_uint` | — |
-| `pBuf` | `@` | — |
-| `buf_size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
-| `pUser_read_buf` | `@` | — |
-| `user_read_buf_size` | `size_t` | — |
+| `file_index` | `mz_uint` | Индекс члена архива в центральном каталоге ZIP, начиная с нуля. † |
+| `pBuf` | `@` | Память назначения для извлечённых байтов члена архива. † |
+| `buf_size` | `size_t` | Вместимость памяти назначения при извлечении члена архива в байтах. † |
+| `flags` | `mz_uint` | Флаги извлечения, включая выдачу сжатых данных без распаковки и применимые настройки поиска по имени. † |
+| `pUser_read_buf` | `@` | Рабочий буфер вызывающей стороны для чтения сжатых блоков архива при извлечении. † |
+| `user_read_buf_size` | `size_t` | Вместимость пользовательского буфера чтения сжатых данных в байтах. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2452,8 +2436,8 @@ archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_index` | `mz_uint` | — |
-| `pStat` | `@mz_zip_archive_file_stat` | — |
+| `file_index` | `mz_uint` | Индекс члена архива в центральном каталоге ZIP, начиная с нуля. † |
+| `pStat` | `@mz_zip_archive_file_stat` | Выходная запись с размерами, CRC, методом, именем, временем и метаданными центрального каталога члена архива. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2486,9 +2470,9 @@ archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_index` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Индекс члена архива в центральном каталоге ZIP, начиная с нуля. † |
 | `pFilename` | `@char` | Место для получаемого имени элемента ZIP-архива. † |
-| `filename_buf_size` | `mz_uint` | — |
+| `filename_buf_size` | `mz_uint` | Вместимость выходного буфера имени члена архива в байтах. † |
 
 **Тип результата LMX:** `mz_uint`.
 
@@ -2553,8 +2537,8 @@ archive\miniz\mz_zip_reader_get_num_files(input_pZip)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `size` | `mz_uint64` | — |
-| `flags` | `mz_uint` | — |
+| `size` | `mz_uint64` | Общий размер читаемого или проверяемого ZIP-архива в байтах. † |
+| `flags` | `mz_uint` | Настройки инициализации чтения, например сохранение несортированного центрального каталога и разрешение записи. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2587,9 +2571,9 @@ archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `pFile` | `@MZ_FILE` | — |
-| `archive_size` | `mz_uint64` | — |
-| `flags` | `mz_uint` | — |
+| `pFile` | `@MZ_FILE` | Уже открытый C FILE с архивом от текущей позиции; завершение чтения архива не закрывает этот FILE. † |
+| `archive_size` | `mz_uint64` | Размер архива в байтах; ноль выбирает доступную длину файла. † |
+| `flags` | `mz_uint` | Настройки инициализации чтения, например сохранение несортированного центрального каталога и разрешение записи. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2623,7 +2607,7 @@ archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
 | `pFilename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `flags` | `mz_uint32` | — |
+| `flags` | `mz_uint32` | Настройки инициализации чтения, например сохранение несортированного центрального каталога и разрешение записи. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2657,9 +2641,9 @@ archive\miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
 | `pFilename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `flags` | `mz_uint` | — |
-| `file_start_ofs` | `mz_uint64` | — |
-| `archive_size` | `mz_uint64` | — |
+| `flags` | `mz_uint` | Настройки инициализации чтения, например сохранение несортированного центрального каталога и разрешение записи. † |
+| `file_start_ofs` | `mz_uint64` | Смещение в байтах начала ZIP-архива в файле. † |
+| `archive_size` | `mz_uint64` | Размер архива в байтах; ноль выбирает доступную длину файла. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2690,9 +2674,9 @@ archive\miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `pMem` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
+| `pMem` | `const_void_ptr` | Входная память с полным ZIP-архивом. † |
+| `size` | `size_t` | Общий размер читаемого или проверяемого ZIP-архива в байтах. † |
+| `flags` | `mz_uint` | Настройки инициализации чтения, например сохранение несортированного центрального каталога и разрешение записи. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2723,7 +2707,7 @@ archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flag
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_index` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Индекс члена архива в центральном каталоге ZIP, начиная с нуля. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2756,7 +2740,7 @@ archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_index` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Индекс члена архива в центральном каталоге ZIP, начиная с нуля. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2789,7 +2773,7 @@ archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_index` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Индекс члена архива в центральном каталоге ZIP, начиная с нуля. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2822,9 +2806,9 @@ archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `pName` | `const_char_ptr` | — |
-| `pComment` | `const_char_ptr` | — |
-| `flags` | `mz_uint` | — |
+| `pName` | `const_char_ptr` | Имя члена архива для поиска в центральном каталоге. † |
+| `pComment` | `const_char_ptr` | Необязательный точный комментарий члена архива как дополнительное условие поиска. † |
+| `flags` | `mz_uint` | Флаги поиска, задающие учёт регистра и игнорирование составляющих пути. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2857,10 +2841,10 @@ archive\miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `pName` | `const_char_ptr` | — |
-| `pComment` | `const_char_ptr` | — |
-| `flags` | `mz_uint` | — |
-| `file_index` | `@mz_uint32` | — |
+| `pName` | `const_char_ptr` | Имя члена архива для поиска в центральном каталоге. † |
+| `pComment` | `const_char_ptr` | Необязательный точный комментарий члена архива как дополнительное условие поиска. † |
+| `flags` | `mz_uint` | Флаги поиска, задающие учёт регистра и игнорирование составляющих пути. † |
+| `file_index` | `@mz_uint32` | Получает индекс найденного члена архива в центральном каталоге. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2891,7 +2875,7 @@ archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `err_num` | `mz_zip_error` | — |
+| `err_num` | `mz_zip_error` | Код ошибки, записываемый как последнее состояние ошибки архива. † |
 
 **Тип результата LMX:** `mz_zip_error`.
 
@@ -2924,7 +2908,7 @@ archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `flags` | `mz_uint` | — |
+| `flags` | `mz_uint` | Настройки проверки, включая проверку только заголовков и согласованности поиска членов архива. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2957,8 +2941,8 @@ archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `file_index` | `mz_uint` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Индекс члена архива в центральном каталоге ZIP, начиная с нуля. † |
+| `flags` | `mz_uint` | Настройки проверки, включая проверку только заголовков и согласованности поиска членов архива. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -2991,8 +2975,8 @@ archive\miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pFilename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `flags` | `mz_uint` | — |
-| `pErr` | `@mz_zip_error` | — |
+| `flags` | `mz_uint` | Настройки проверки, включая проверку только заголовков и согласованности поиска членов архива. † |
+| `pErr` | `@mz_zip_error` | Необязательный выходной параметр для кода ошибки операции ZIP. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3022,10 +3006,10 @@ archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pEr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMem` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
-| `pErr` | `@mz_zip_error` | — |
+| `pMem` | `const_void_ptr` | Входная память с полным ZIP-архивом. † |
+| `size` | `size_t` | Общий размер читаемого или проверяемого ZIP-архива в байтах. † |
+| `flags` | `mz_uint` | Настройки проверки, включая проверку только заголовков и согласованности поиска членов архива. † |
+| `pErr` | `@mz_zip_error` | Необязательный выходной параметр для кода ошибки операции ZIP. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3058,16 +3042,16 @@ archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pSrc_file` | `@MZ_FILE` | — |
-| `max_size` | `mz_uint64` | — |
-| `pFile_time` | `@const_MZ_TIME_T` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
-| `level_and_flags` | `mz_uint` | — |
-| `user_extra_data_local` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | Имя члена внутри ZIP-архива, отдельное от пути исходного или выходного файла. † |
+| `pSrc_file` | `@MZ_FILE` | Открытый поток C FILE, поставляющий входные байты члена архива от текущей позиции. † |
+| `max_size` | `mz_uint64` | Верхний предел числа байтов данных члена архива, читаемых из источника. † |
+| `pFile_time` | `@const_MZ_TIME_T` | Необязательное время изменения, записываемое для нового члена архива. † |
+| `pComment` | `const_void_ptr` | Байты комментария, сохраняемые для нового члена архива. † |
+| `comment_size` | `mz_uint16` | Длина комментария члена архива в байтах. † |
+| `level_and_flags` | `mz_uint` | Уровень сжатия, объединённый с mz_zip_flags, включая уже сжатый вход и настройки имени или заголовка. † |
+| `user_extra_data_local` | `const_char_ptr` | Дополнительные байты вызывающей стороны для локального заголовка члена архива. † |
 | `user_extra_data_local_len` | `mz_uint` | Длина или размер данных, на которые ссылается `user_extra_data_local`. † |
-| `user_extra_data_central` | `const_char_ptr` | — |
+| `user_extra_data_central` | `const_char_ptr` | Дополнительные байты вызывающей стороны для заголовка члена архива в центральном каталоге. † |
 | `user_extra_data_central_len` | `mz_uint` | Длина или размер данных, на которые ссылается `user_extra_data_central`. † |
 
 **Тип результата LMX:** `mz_bool`.
@@ -3101,10 +3085,10 @@ archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pSrc_filename` | `const_char_ptr` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
+| `pArchive_name` | `const_char_ptr` | Имя члена внутри ZIP-архива, отдельное от пути исходного или выходного файла. † |
+| `pSrc_filename` | `const_char_ptr` | Путь исходного файла файловой системы, содержимое которого добавляется как член архива. † |
+| `pComment` | `const_void_ptr` | Байты комментария, сохраняемые для нового члена архива. † |
+| `comment_size` | `mz_uint16` | Длина комментария члена архива в байтах. † |
 | `level_and_flags` | `mz_uint` | Compression level (0–10; см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION и др.), объединённый побитовым OR с нулём или несколькими mz_zip_flags; либо MZ_DEFAULT_COMPRESSION. |
 
 **Тип результата LMX:** `mz_bool`.
@@ -3139,7 +3123,7 @@ archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_f
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
 | `pSource_zip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `src_file_index` | `mz_uint` | — |
+| `src_file_index` | `mz_uint` | Индекс члена исходного архива, копируемого вместе со сжатыми данными и метаданными. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3174,9 +3158,9 @@ archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pBuf` | `const_void_ptr` | — |
-| `buf_size` | `size_t` | — |
+| `pArchive_name` | `const_char_ptr` | Имя члена внутри ZIP-архива, отдельное от пути исходного или выходного файла. † |
+| `pBuf` | `const_void_ptr` | Входные байты члена архива; уже сжатые только при выборе MZ_ZIP_FLAG_COMPRESSED_DATA. † |
+| `buf_size` | `size_t` | Число байтов, передаваемых во входном буфере члена архива. † |
 | `level_and_flags` | `mz_uint` | Compression level (0–10; см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION и др.), объединённый побитовым OR с нулём или несколькими mz_zip_flags; либо MZ_DEFAULT_COMPRESSION. |
 
 **Тип результата LMX:** `mz_bool`.
@@ -3212,14 +3196,14 @@ archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pBuf` | `const_void_ptr` | — |
-| `buf_size` | `size_t` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
-| `level_and_flags` | `mz_uint` | — |
-| `uncomp_size` | `mz_uint64` | — |
-| `uncomp_crc32` | `mz_uint32` | — |
+| `pArchive_name` | `const_char_ptr` | Имя члена внутри ZIP-архива, отдельное от пути исходного или выходного файла. † |
+| `pBuf` | `const_void_ptr` | Входные байты члена архива; уже сжатые только при выборе MZ_ZIP_FLAG_COMPRESSED_DATA. † |
+| `buf_size` | `size_t` | Число байтов, передаваемых во входном буфере члена архива. † |
+| `pComment` | `const_void_ptr` | Байты комментария, сохраняемые для нового члена архива. † |
+| `comment_size` | `mz_uint16` | Длина комментария члена архива в байтах. † |
+| `level_and_flags` | `mz_uint` | Уровень сжатия, объединённый с mz_zip_flags, включая уже сжатый вход и настройки имени или заголовка. † |
+| `uncomp_size` | `mz_uint64` | Исходная несжатая длина в байтах, используемая при передаче уже сжатого входа. † |
+| `uncomp_crc32` | `mz_uint32` | CRC-32 исходных несжатых байтов при передаче уже сжатого входа. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3252,18 +3236,18 @@ archive\miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pBuf` | `const_void_ptr` | — |
-| `buf_size` | `size_t` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
-| `level_and_flags` | `mz_uint` | — |
-| `uncomp_size` | `mz_uint64` | — |
-| `uncomp_crc32` | `mz_uint32` | — |
-| `last_modified` | `@MZ_TIME_T` | — |
-| `user_extra_data_local` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | Имя члена внутри ZIP-архива, отдельное от пути исходного или выходного файла. † |
+| `pBuf` | `const_void_ptr` | Входные байты члена архива; уже сжатые только при выборе MZ_ZIP_FLAG_COMPRESSED_DATA. † |
+| `buf_size` | `size_t` | Число байтов, передаваемых во входном буфере члена архива. † |
+| `pComment` | `const_void_ptr` | Байты комментария, сохраняемые для нового члена архива. † |
+| `comment_size` | `mz_uint16` | Длина комментария члена архива в байтах. † |
+| `level_and_flags` | `mz_uint` | Уровень сжатия, объединённый с mz_zip_flags, включая уже сжатый вход и настройки имени или заголовка. † |
+| `uncomp_size` | `mz_uint64` | Исходная несжатая длина в байтах, используемая при передаче уже сжатого входа. † |
+| `uncomp_crc32` | `mz_uint32` | CRC-32 исходных несжатых байтов при передаче уже сжатого входа. † |
+| `last_modified` | `@MZ_TIME_T` | Необязательное время изменения члена архива, создаваемого из памяти. † |
+| `user_extra_data_local` | `const_char_ptr` | Дополнительные байты вызывающей стороны для локального заголовка члена архива. † |
 | `user_extra_data_local_len` | `mz_uint` | Длина или размер данных, на которые ссылается `user_extra_data_local`. † |
-| `user_extra_data_central` | `const_char_ptr` | — |
+| `user_extra_data_central` | `const_char_ptr` | Дополнительные байты вызывающей стороны для заголовка члена архива в центральном каталоге. † |
 | `user_extra_data_central_len` | `mz_uint` | Длина или размер данных, на которые ссылается `user_extra_data_central`. † |
 
 **Тип результата LMX:** `mz_bool`.
@@ -3295,17 +3279,17 @@ archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_p
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `pArchive_name` | `const_char_ptr` | — |
-| `read_callback` | `mz_file_read_func` | — |
-| `callback_opaque` | `@` | — |
-| `max_size` | `mz_uint64` | — |
-| `pFile_time` | `@const_MZ_TIME_T` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
-| `level_and_flags` | `mz_uint` | — |
-| `user_extra_data_local` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | Имя члена внутри ZIP-архива, отдельное от пути исходного или выходного файла. † |
+| `read_callback` | `mz_file_read_func` | Функция источника, читающая байты члена архива с запрошенного смещения в указанный буфер. † |
+| `callback_opaque` | `@` | Контекст вызывающей стороны для функции чтения члена архива. † |
+| `max_size` | `mz_uint64` | Верхний предел числа байтов данных члена архива, читаемых из источника. † |
+| `pFile_time` | `@const_MZ_TIME_T` | Необязательное время изменения, записываемое для нового члена архива. † |
+| `pComment` | `const_void_ptr` | Байты комментария, сохраняемые для нового члена архива. † |
+| `comment_size` | `mz_uint16` | Длина комментария члена архива в байтах. † |
+| `level_and_flags` | `mz_uint` | Уровень сжатия, объединённый с mz_zip_flags, включая уже сжатый вход и настройки имени или заголовка. † |
+| `user_extra_data_local` | `const_char_ptr` | Дополнительные байты вызывающей стороны для локального заголовка члена архива. † |
 | `user_extra_data_local_len` | `mz_uint` | Длина или размер данных, на которые ссылается `user_extra_data_local`. † |
-| `user_extra_data_central` | `const_char_ptr` | — |
+| `user_extra_data_central` | `const_char_ptr` | Дополнительные байты вызывающей стороны для заголовка члена архива в центральном каталоге. † |
 | `user_extra_data_central_len` | `mz_uint` | Длина или размер данных, на которые ссылается `user_extra_data_central`. † |
 
 **Тип результата LMX:** `mz_bool`.
@@ -3403,8 +3387,8 @@ archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `ppBuf` | `@@` | — |
-| `pSize` | `@size_t` | — |
+| `ppBuf` | `@@` | Получает выделенный блок памяти с завершённым ZIP-архивом. † |
+| `pSize` | `@size_t` | Получает размер завершённого архива в байтах. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3437,7 +3421,7 @@ archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_p
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `existing_size` | `mz_uint64` | — |
+| `existing_size` | `mz_uint64` | Начальная длина в байтах, уже существующая перед записью новых записей ZIP. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3470,8 +3454,8 @@ archive\miniz\mz_zip_writer_init(input_pZip input_existing_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `pFile` | `@MZ_FILE` | — |
-| `flags` | `mz_uint` | — |
+| `pFile` | `@MZ_FILE` | Уже открытый C FILE для выходного потока архива. † |
+| `flags` | `mz_uint` | Настройки инициализации записи, включая принудительный ZIP64 и разрешение чтения результата. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3503,7 +3487,7 @@ archive\miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
 | `pFilename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `size_to_reserve_at_beginning` | `mz_uint64` | — |
+| `size_to_reserve_at_beginning` | `mz_uint64` | Число байтов, резервируемых в начале перед записями членов ZIP. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3535,8 +3519,8 @@ archive\miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_r
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
 | `pFilename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `size_to_reserve_at_beginning` | `mz_uint64` | — |
-| `flags` | `mz_uint` | — |
+| `size_to_reserve_at_beginning` | `mz_uint64` | Число байтов, резервируемых в начале перед записями членов ZIP. † |
+| `flags` | `mz_uint` | Настройки инициализации записи, включая принудительный ZIP64 и разрешение чтения результата. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3601,7 +3585,7 @@ archive\miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
 | `pFilename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `flags` | `mz_uint` | — |
+| `flags` | `mz_uint` | Настройки инициализации записи, включая принудительный ZIP64 и разрешение чтения результата. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3632,8 +3616,8 @@ archive\miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `size_to_reserve_at_beginning` | `size_t` | — |
-| `initial_allocation_size` | `size_t` | — |
+| `size_to_reserve_at_beginning` | `size_t` | Число байтов, резервируемых в начале перед записями членов ZIP. † |
+| `initial_allocation_size` | `size_t` | Начальная вместимость растущего буфера архива в куче в байтах. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3664,9 +3648,9 @@ archive\miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginn
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `size_to_reserve_at_beginning` | `size_t` | — |
-| `initial_allocation_size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
+| `size_to_reserve_at_beginning` | `size_t` | Число байтов, резервируемых в начале перед записями членов ZIP. † |
+| `initial_allocation_size` | `size_t` | Начальная вместимость растущего буфера архива в куче в байтах. † |
+| `flags` | `mz_uint` | Настройки инициализации записи, включая принудительный ZIP64 и разрешение чтения результата. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3697,8 +3681,8 @@ archive\miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | Объект ZIP-архива и состояние его чтения или записи. † |
-| `existing_size` | `mz_uint64` | — |
-| `flags` | `mz_uint` | — |
+| `existing_size` | `mz_uint64` | Начальная длина в байтах, уже существующая перед записью новых записей ZIP. † |
+| `flags` | `mz_uint` | Настройки инициализации записи, включая принудительный ZIP64 и разрешение чтения результата. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3758,12 +3742,12 @@ archive\miniz\mz_zip_zero_struct(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@tdefl_compressor` | — |
-| `pIn_buf` | `const_void_ptr` | — |
+| `d` | `@tdefl_compressor` | Состояние компрессора DEFLATE с историей LZ, хеш-цепочками, таблицами Хаффмана, накопителем битов и выходной функцией. † |
+| `pIn_buf` | `const_void_ptr` | Несжатые входные байты, обрабатываемые компрессором DEFLATE. † |
 | `pIn_buf_size` | `@size_t` | Длина или размер данных, на которые ссылается `pIn_buf`. † |
-| `pOut_buf` | `@` | — |
+| `pOut_buf` | `@` | Буфер назначения сжатых байтов, когда выходная функция не настроена. † |
 | `pOut_buf_size` | `@size_t` | Длина или размер данных, на которые ссылается `pOut_buf`. † |
-| `flush` | `tdefl_flush` | — |
+| `flush` | `tdefl_flush` | Режим TDEFL: продолжение входа, синхронизация, сброс истории либо завершение потока. † |
 
 **Тип результата LMX:** `tdefl_status`.
 
@@ -3795,10 +3779,10 @@ archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@tdefl_compressor` | — |
-| `pIn_buf` | `const_void_ptr` | — |
-| `in_buf_size` | `size_t` | — |
-| `flush` | `tdefl_flush` | — |
+| `d` | `@tdefl_compressor` | Состояние компрессора DEFLATE с историей LZ, хеш-цепочками, таблицами Хаффмана, накопителем битов и выходной функцией. † |
+| `pIn_buf` | `const_void_ptr` | Несжатые входные байты, обрабатываемые компрессором DEFLATE. † |
+| `in_buf_size` | `size_t` | Число несжатых входных байтов; функция с выходным обработчиком потребляет их полностью. † |
+| `flush` | `tdefl_flush` | Режим TDEFL: продолжение входа, синхронизация, сброс истории либо завершение потока. † |
 
 **Тип результата LMX:** `tdefl_status`.
 
@@ -3832,7 +3816,7 @@ archive\miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size inpu
 |---|---|---|
 | `pSrc_buf` | `const_void_ptr` | Указатель на исходный блок для сжатия; 1-й параметр группы `pSrc_buf, src_buf_len` (указатель и размер). |
 | `src_buf_len` | `size_t` | Размер исходного блока для сжатия; 2-й параметр группы `pSrc_buf, src_buf_len` (указатель и размер). |
-| `pOut_len` | `@size_t` | — |
+| `pOut_len` | `@size_t` | Получает размер выделенного сжатого результата в байтах. † |
 | `flags` | `int` | Максимальное число probes match finder (по умолчанию 128), объединённое побитовым OR с перечисленными flags. Большее число probes замедляет работу, но повышает степень сжатия. |
 
 **Тип результата LMX:** `@`.
@@ -3865,11 +3849,11 @@ archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut_buf` | `@` | — |
-| `out_buf_len` | `size_t` | — |
-| `pSrc_buf` | `const_void_ptr` | — |
-| `src_buf_len` | `size_t` | — |
-| `flags` | `int` | — |
+| `pOut_buf` | `@` | Буфер назначения для сжатого потока DEFLATE или zlib. † |
+| `out_buf_len` | `size_t` | Вместимость буфера сжатого результата в байтах. † |
+| `pSrc_buf` | `const_void_ptr` | Исходные несжатые байты для кодирования. † |
+| `src_buf_len` | `size_t` | Число исходных несжатых байтов. † |
+| `flags` | `int` | Настройки TDEFL, объединяющие интенсивность поиска по словарю с обрамлением zlib, контрольной суммой и выбором разбора или кодов Хаффмана. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -3901,11 +3885,11 @@ archive\miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pBuf` | `const_void_ptr` | — |
-| `buf_len` | `size_t` | — |
-| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | — |
-| `pPut_buf_user` | `@` | — |
-| `flags` | `int` | — |
+| `pBuf` | `const_void_ptr` | Исходные несжатые байты для кодирования. † |
+| `buf_len` | `size_t` | Число исходных несжатых байтов. † |
+| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | Функция приёмника сжатых блоков, возвращающая признак успешного приёма байтов. † |
+| `pPut_buf_user` | `@` | Контекст вызывающей стороны, передаваемый без изменений функции приёма сжатых данных. † |
+| `flags` | `int` | Настройки TDEFL, объединяющие интенсивность поиска по словарю с обрамлением zlib, контрольной суммой и выбором разбора или кодов Хаффмана. † |
 
 **Тип результата LMX:** `mz_bool`.
 
@@ -3967,7 +3951,7 @@ archive\miniz\tdefl_compressor_alloc()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pComp` | `@tdefl_compressor` | — |
+| `pComp` | `@tdefl_compressor` | Состояние компрессора DEFLATE с историей LZ, хеш-цепочками, таблицами Хаффмана, накопителем битов и выходной функцией. † |
 
 ```c
 MINIZ_EXPORT void tdefl_compressor_free ( tdefl_compressor * pComp )
@@ -3985,8 +3969,6 @@ archive\miniz\tdefl_compressor_free(input_pComp)
 
 Источник: [miniz_tdef.h:192](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L192)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz: tdefl_compressor_free](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L192)
 
 
@@ -3997,9 +3979,9 @@ archive\miniz\tdefl_compressor_free(input_pComp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `level` | `int` | — |
-| `window_bits` | `int` | — |
-| `strategy` | `int` | — |
+| `level` | `int` | Уровень усилий сжатия: ноль сохраняет данные, большие уровни выполняют более тщательный поиск, значение по умолчанию выбирает уровень 6. † |
+| `window_bits` | `int` | 15 выбирает заголовок zlib и заключительную Adler-32; -15 выбирает чистый поток DEFLATE. † |
+| `strategy` | `int` | Стратегия сжатия: обычная, для фильтрованных данных, только Хаффман, серии повторов либо фиксированные коды Хаффмана. † |
 
 **Тип результата LMX:** `mz_uint`.
 
@@ -4033,7 +4015,7 @@ archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@tdefl_compressor` | — |
+| `d` | `@tdefl_compressor` | Состояние компрессора DEFLATE с историей LZ, хеш-цепочками, таблицами Хаффмана, накопителем битов и выходной функцией. † |
 
 **Тип результата LMX:** `mz_uint32`.
 
@@ -4053,8 +4035,6 @@ archive\miniz\tdefl_get_adler32(input_d)
 
 Источник: [miniz_tdef.h:179](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L179)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Adler-32](https://ru.wikipedia.org/wiki/Adler-32) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz: tdefl_get_adler32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L179)
 
 
@@ -4065,7 +4045,7 @@ archive\miniz\tdefl_get_adler32(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@tdefl_compressor` | — |
+| `d` | `@tdefl_compressor` | Состояние компрессора DEFLATE с историей LZ, хеш-цепочками, таблицами Хаффмана, накопителем битов и выходной функцией. † |
 
 **Тип результата LMX:** `tdefl_status`.
 
@@ -4085,8 +4065,6 @@ archive\miniz\tdefl_get_prev_return_status(input_d)
 
 Источник: [miniz_tdef.h:178](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L178)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz: tdefl_get_prev_return_status](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L178)
 
 
@@ -4097,9 +4075,9 @@ archive\miniz\tdefl_get_prev_return_status(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@tdefl_compressor` | — |
-| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | — |
-| `pPut_buf_user` | `@` | — |
+| `d` | `@tdefl_compressor` | Состояние компрессора DEFLATE с историей LZ, хеш-цепочками, таблицами Хаффмана, накопителем битов и выходной функцией. † |
+| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | Функция приёмника сжатых блоков, возвращающая признак успешного приёма байтов. † |
+| `pPut_buf_user` | `@` | Контекст вызывающей стороны, передаваемый без изменений функции приёма сжатых данных. † |
 | `flags` | `int` | См. приведенные выше перечисления (TDEFL_HUFFMAN_ONLY, TDEFL_WRITE_ZLIB_HEADER, etc.) |
 
 **Тип результата LMX:** `tdefl_status`.
@@ -4130,11 +4108,11 @@ archive\miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pImage` | `const_void_ptr` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `num_chans` | `int` | — |
-| `pLen_out` | `@size_t` | — |
+| `pImage` | `const_void_ptr` | Входные пиксели с плотно упакованными 8-битными каналами: w × num_chans байтов на строку. † |
+| `w` | `int` | Ширина изображения в пикселях. † |
+| `h` | `int` | Высота изображения в пикселях. † |
+| `num_chans` | `int` | Число каналов пикселя: 1 — серый, 2 — серый с альфа-каналом, 3 — RGB, 4 — RGBA. † |
+| `pLen_out` | `@size_t` | Получает длину закодированного PNG-файла в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -4154,8 +4132,6 @@ archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input
 
 Источник: [miniz_tdef.h:73](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L73)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz: tdefl_write_image_to_png_file_in_memory](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L73)
 
 
@@ -4166,13 +4142,13 @@ archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pImage` | `const_void_ptr` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `num_chans` | `int` | — |
-| `pLen_out` | `@size_t` | — |
-| `level` | `mz_uint` | — |
-| `flip` | `mz_bool` | — |
+| `pImage` | `const_void_ptr` | Входные пиксели с плотно упакованными 8-битными каналами: w × num_chans байтов на строку. † |
+| `w` | `int` | Ширина изображения в пикселях. † |
+| `h` | `int` | Высота изображения в пикселях. † |
+| `num_chans` | `int` | Число каналов пикселя: 1 — серый, 2 — серый с альфа-каналом, 3 — RGB, 4 — RGBA. † |
+| `pLen_out` | `@size_t` | Получает длину закодированного PNG-файла в байтах. † |
+| `level` | `mz_uint` | Уровень сжатия DEFLATE для данных изображения PNG. † |
+| `flip` | `mz_bool` | Истина включает чтение строк изображения в обратном порядке для вертикального переворота PNG. † |
 
 **Тип результата LMX:** `@`.
 
@@ -4206,13 +4182,13 @@ archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@tinfl_decompressor` | — |
-| `pIn_buf_next` | `@const_mz_uint8` | — |
-| `pIn_buf_size` | `@size_t` | — |
-| `pOut_buf_start` | `@mz_uint8` | — |
-| `pOut_buf_next` | `@mz_uint8` | — |
-| `pOut_buf_size` | `@size_t` | — |
-| `decomp_flags` | `const_mz_uint32` | — |
+| `r` | `@tinfl_decompressor` | Состояние распаковки с позицией битового буфера, таблицами декодирования Хаффмана, расстояниями словаря и контрольной суммой. † |
+| `pIn_buf_next` | `@const_mz_uint8` | Следующие сжатые входные байты потока DEFLATE или zlib. † |
+| `pIn_buf_size` | `@size_t` | Число доступных входных байтов на входе; получает число потреблённых байтов. † |
+| `pOut_buf_start` | `@mz_uint8` | Начало выходной памяти и словаря для разрешения обратных ссылок DEFLATE. † |
+| `pOut_buf_next` | `@mz_uint8` | Следующая позиция записи в выходном буфере и словаре. † |
+| `pOut_buf_size` | `@size_t` | Число доступных для записи выходных байтов на входе; получает число произведённых байтов. † |
+| `decomp_flags` | `const_mz_uint32` | Настройки TINFL: обрамление zlib, наличие дальнейшего входа, кольцевой выходной буфер и вычисление Adler-32. † |
 
 **Тип результата LMX:** `tinfl_status`.
 
@@ -4244,11 +4220,11 @@ archive\miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIn_buf` | `const_void_ptr` | — |
+| `pIn_buf` | `const_void_ptr` | Следующие сжатые входные байты потока DEFLATE или zlib. † |
 | `pIn_buf_size` | `@size_t` | Длина или размер данных, на которые ссылается `pIn_buf`. † |
-| `pPut_buf_func` | `tinfl_put_buf_func_ptr` | — |
-| `pPut_buf_user` | `@` | — |
-| `flags` | `int` | — |
+| `pPut_buf_func` | `tinfl_put_buf_func_ptr` | Функция приёмника распакованных блоков из внутреннего выходного буфера. † |
+| `pPut_buf_user` | `@` | Контекст вызывающей стороны, без изменений передаваемый функции приёма распакованных данных. † |
+| `flags` | `int` | Настройки TINFL: обрамление zlib, наличие дальнейшего входа, кольцевой выходной буфер и вычисление Adler-32. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4280,8 +4256,8 @@ archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size 
 |---|---|---|
 | `pSrc_buf` | `const_void_ptr` | Указатель на исходные данные Deflate или zlib для распаковки; 1-й параметр группы `pSrc_buf, src_buf_len` (указатель и размер). |
 | `src_buf_len` | `size_t` | Размер исходных данных Deflate или zlib для распаковки; 2-й параметр группы `pSrc_buf, src_buf_len` (указатель и размер). |
-| `pOut_len` | `@size_t` | — |
-| `flags` | `int` | — |
+| `pOut_len` | `@size_t` | Получает длину распакованного результата в байтах. † |
+| `flags` | `int` | Настройки TINFL: обрамление zlib, наличие дальнейшего входа, кольцевой выходной буфер и вычисление Adler-32. † |
 
 **Тип результата LMX:** `@`.
 
@@ -4315,11 +4291,11 @@ archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut_buf` | `@` | — |
-| `out_buf_len` | `size_t` | — |
-| `pSrc_buf` | `const_void_ptr` | — |
-| `src_buf_len` | `size_t` | — |
-| `flags` | `int` | — |
+| `pOut_buf` | `@` | Буфер назначения распакованных байтов. † |
+| `out_buf_len` | `size_t` | Вместимость буфера распакованного результата в байтах. † |
+| `pSrc_buf` | `const_void_ptr` | Входные байты сжатого потока DEFLATE или zlib. † |
+| `src_buf_len` | `size_t` | Размер сжатого входа в байтах. † |
+| `flags` | `int` | Настройки TINFL: обрамление zlib, наличие дальнейшего входа, кольцевой выходной буфер и вычисление Adler-32. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4381,7 +4357,7 @@ archive\miniz\tinfl_decompressor_alloc()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDecomp` | `@tinfl_decompressor` | — |
+| `pDecomp` | `@tinfl_decompressor` | Состояние распаковки с позицией битового буфера, таблицами декодирования Хаффмана, расстояниями словаря и контрольной суммой. † |
 
 ```c
 MINIZ_EXPORT void tinfl_decompressor_free ( tinfl_decompressor * pDecomp )
@@ -4399,8 +4375,6 @@ archive\miniz\tinfl_decompressor_free(input_pDecomp)
 
 Источник: [miniz_tinfl.h:52](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L52)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz](https://github.com/richgel999/miniz)
 
 
@@ -4414,7 +4388,7 @@ archive\miniz\tinfl_decompressor_free(input_pDecomp)
 | `pDest` | `@uchar` | Целевое хранилище результата операции. † |
 | `pDest_len` | `@mz_ulong` | Длина или размер данных, на которые ссылается `pDest`. † |
 | `pSource` | `const_uchar_ptr` | Исходные данные операции. † |
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Размер сжатого входа в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4477,7 +4451,7 @@ archive\miniz\uncompress2(input_pDest input_pDest_len input_pSource input_pSourc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `int` | — |
+| `err` | `int` | Код состояния miniz/zlib для преобразования в строку ошибки. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4496,7 +4470,5 @@ archive\miniz\zError(input_err)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [miniz.h:591](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L591)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Репозиторий: miniz: zError](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L591)

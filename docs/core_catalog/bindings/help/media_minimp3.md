@@ -83,7 +83,7 @@ Source: [minimp3_ex.h:128](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const_uint8_t_ptr` | — |
+| `buf` | `const_uint8_t_ptr` | Input memory containing compressed MPEG audio frames. † |
 | `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `int`.
@@ -116,8 +116,8 @@ Source: [minimp3_ex.h:111](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `io` | `@mp3dec_io_t` | — |
-| `buf` | `@uint8_t` | — |
+| `io` | `@mp3dec_io_t` | Read and seek callbacks, with separate application contexts for each callback. † |
+| `buf` | `@uint8_t` | Working input buffer filled with compressed bytes read through the I/O callbacks. † |
 | `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `int`.
@@ -148,7 +148,7 @@ Source: [minimp3_ex.h:113](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const_wchar_t_ptr` | — |
+| `file_name` | `const_wchar_t_ptr` | Filesystem path of the MPEG audio file as a wide-character string. † |
 
 **LMX result type:** `int`.
 
@@ -168,8 +168,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:134](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L134)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_detect_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L134)
 
 
@@ -180,7 +178,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@mp3dec_ex_t` | — |
+| `dec` | `@mp3dec_ex_t` | Streaming MP3 decoder with its input source, seek index, sample positions and buffered PCM output. † |
 
 ```c
 void mp3dec_ex_close ( mp3dec_ex_t * dec )
@@ -198,8 +196,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:123](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L123)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_close](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L123)
 
 
@@ -210,9 +206,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@mp3dec_ex_t` | — |
+| `dec` | `@mp3dec_ex_t` | Streaming MP3 decoder with its input source, seek index, sample positions and buffered PCM output. † |
 | `file_name` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Decoder option mask selecting byte-based or sample-based seeking and whether the initial duration scan is skipped. † |
 
 **LMX result type:** `int`.
 
@@ -242,10 +238,10 @@ Source: [minimp3_ex.h:132](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@mp3dec_ex_t` | — |
-| `buf` | `const_uint8_t_ptr` | — |
+| `dec` | `@mp3dec_ex_t` | Streaming MP3 decoder with its input source, seek index, sample positions and buffered PCM output. † |
+| `buf` | `const_uint8_t_ptr` | Input memory containing compressed MPEG audio frames. † |
 | `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Decoder option mask selecting byte-based or sample-based seeking and whether the initial duration scan is skipped. † |
 
 **LMX result type:** `int`.
 
@@ -277,9 +273,9 @@ Source: [minimp3_ex.h:120](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@mp3dec_ex_t` | — |
-| `io` | `@mp3dec_io_t` | — |
-| `flags` | `int` | — |
+| `dec` | `@mp3dec_ex_t` | Streaming MP3 decoder with its input source, seek index, sample positions and buffered PCM output. † |
+| `io` | `@mp3dec_io_t` | Read and seek callbacks, with separate application contexts for each callback. † |
+| `flags` | `int` | Decoder option mask selecting byte-based or sample-based seeking and whether the initial duration scan is skipped. † |
 
 **LMX result type:** `int`.
 
@@ -299,8 +295,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:122](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L122)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_open_cb](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L122)
 
 
@@ -311,9 +305,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@mp3dec_ex_t` | — |
-| `file_name` | `const_wchar_t_ptr` | — |
-| `flags` | `int` | — |
+| `dec` | `@mp3dec_ex_t` | Streaming MP3 decoder with its input source, seek index, sample positions and buffered PCM output. † |
+| `file_name` | `const_wchar_t_ptr` | Filesystem path of the MPEG audio file as a wide-character string. † |
+| `flags` | `int` | Decoder option mask selecting byte-based or sample-based seeking and whether the initial duration scan is skipped. † |
 
 **LMX result type:** `int`.
 
@@ -333,8 +327,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:137](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L137)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_open_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L137)
 
 
@@ -345,9 +337,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@mp3dec_ex_t` | — |
-| `buf` | `@mp3d_sample_t` | — |
-| `samples` | `size_t` | — |
+| `dec` | `@mp3dec_ex_t` | Streaming MP3 decoder with its input source, seek index, sample positions and buffered PCM output. † |
+| `buf` | `@mp3d_sample_t` | Destination array for decoded PCM samples, with capacity for the requested sample count. † |
+| `samples` | `size_t` | Requested number of individual PCM samples, including the samples of all channels. † |
 
 **LMX result type:** `size_t`.
 
@@ -367,8 +359,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:126](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L126)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_read](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L126)
 
 
@@ -379,10 +369,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@mp3dec_ex_t` | — |
-| `buf` | `@@mp3d_sample_t` | — |
-| `frame_info` | `@mp3dec_frame_info_t` | — |
-| `max_samples` | `size_t` | — |
+| `dec` | `@mp3dec_ex_t` | Streaming MP3 decoder with its input source, seek index, sample positions and buffered PCM output. † |
+| `buf` | `@@mp3d_sample_t` | Receives a pointer to the decoder's available PCM sample segment for the current frame. † |
+| `frame_info` | `@mp3dec_frame_info_t` | Receives the frame byte span, channels, sample rate, MPEG layer and bitrate. † |
+| `max_samples` | `size_t` | Maximum number of individual PCM samples to expose from this frame, including all channels. † |
 
 **LMX result type:** `size_t`.
 
@@ -402,8 +392,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:125](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L125)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_read_frame](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L125)
 
 
@@ -414,8 +402,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@mp3dec_ex_t` | — |
-| `position` | `uint64_t` | — |
+| `dec` | `@mp3dec_ex_t` | Streaming MP3 decoder with its input source, seek index, sample positions and buffered PCM output. † |
+| `position` | `uint64_t` | Target stream byte offset or decoded-sample index, according to the seek mode selected when the decoder was opened. † |
 
 **LMX result type:** `int`.
 
@@ -435,8 +423,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:124](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L124)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_seek](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L124)
 
 
@@ -447,9 +433,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `const_float_ptr` | — |
-| `out` | `@int16_t` | — |
-| `num_samples` | `int` | — |
+| `in` | `const_float_ptr` | Input floating-point audio samples. † |
+| `out` | `@int16_t` | Destination signed 16-bit PCM sample array. † |
+| `num_samples` | `int` | Number of individual samples to convert. † |
 
 ```c
 void mp3dec_f32_to_s16 ( const float * in , int16_t * out , int num_samples )
@@ -467,8 +453,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3.h:34](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_f32_to_s16](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L34)
 
 
@@ -479,7 +463,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@mp3dec_t` | — |
+| `dec` | `@mp3dec_t` | MP3 synthesis state containing the sample-history filters and compressed-data reservoir. † |
 
 ```c
 void mp3dec_init ( mp3dec_t * dec )
@@ -497,8 +481,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3.h:29](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_init](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L29)
 
 
@@ -510,7 +492,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file_name` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `callback` | `MP3D_ITERATE_CB` | — |
+| `callback` | `MP3D_ITERATE_CB` | Callback receiving each encoded frame, its byte offset and size, and parsed MPEG audio format information. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
@@ -541,9 +523,9 @@ Source: [minimp3_ex.h:131](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const_uint8_t_ptr` | — |
+| `buf` | `const_uint8_t_ptr` | Input memory containing compressed MPEG audio frames. † |
 | `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
-| `callback` | `MP3D_ITERATE_CB` | — |
+| `callback` | `MP3D_ITERATE_CB` | Callback receiving each encoded frame, its byte offset and size, and parsed MPEG audio format information. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
@@ -576,10 +558,10 @@ Source: [minimp3_ex.h:117](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `io` | `@mp3dec_io_t` | — |
-| `buf` | `@uint8_t` | — |
+| `io` | `@mp3dec_io_t` | Read and seek callbacks, with separate application contexts for each callback. † |
+| `buf` | `@uint8_t` | Working input buffer filled with compressed bytes read through the I/O callbacks. † |
 | `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
-| `callback` | `MP3D_ITERATE_CB` | — |
+| `callback` | `MP3D_ITERATE_CB` | Callback receiving each encoded frame, its byte offset and size, and parsed MPEG audio format information. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
@@ -610,8 +592,8 @@ Source: [minimp3_ex.h:119](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const_wchar_t_ptr` | — |
-| `callback` | `MP3D_ITERATE_CB` | — |
+| `file_name` | `const_wchar_t_ptr` | Filesystem path of the MPEG audio file as a wide-character string. † |
+| `callback` | `MP3D_ITERATE_CB` | Callback receiving each encoded frame, its byte offset and size, and parsed MPEG audio format information. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
@@ -642,10 +624,10 @@ Source: [minimp3_ex.h:136](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@mp3dec_t` | — |
+| `dec` | `@mp3dec_t` | MP3 synthesis state containing the sample-history filters and compressed-data reservoir. † |
 | `file_name` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `info` | `@mp3dec_file_info_t` | — |
-| `progress_cb` | `MP3D_PROGRESS_CB` | — |
+| `info` | `@mp3dec_file_info_t` | Receives the allocated decoded sample buffer, total sample count including channels, and audio format information. † |
+| `progress_cb` | `MP3D_PROGRESS_CB` | Progress callback receiving the input size, current byte offset and frame format information. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
@@ -676,11 +658,11 @@ Source: [minimp3_ex.h:130](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@mp3dec_t` | — |
-| `buf` | `const_uint8_t_ptr` | — |
+| `dec` | `@mp3dec_t` | MP3 synthesis state containing the sample-history filters and compressed-data reservoir. † |
+| `buf` | `const_uint8_t_ptr` | Input memory containing compressed MPEG audio frames. † |
 | `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
-| `info` | `@mp3dec_file_info_t` | — |
-| `progress_cb` | `MP3D_PROGRESS_CB` | — |
+| `info` | `@mp3dec_file_info_t` | Receives the allocated decoded sample buffer, total sample count including channels, and audio format information. † |
+| `progress_cb` | `MP3D_PROGRESS_CB` | Progress callback receiving the input size, current byte offset and frame format information. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
@@ -713,12 +695,12 @@ Source: [minimp3_ex.h:114](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@mp3dec_t` | — |
-| `io` | `@mp3dec_io_t` | — |
-| `buf` | `@uint8_t` | — |
+| `dec` | `@mp3dec_t` | MP3 synthesis state containing the sample-history filters and compressed-data reservoir. † |
+| `io` | `@mp3dec_io_t` | Read and seek callbacks, with separate application contexts for each callback. † |
+| `buf` | `@uint8_t` | Working input buffer filled with compressed bytes read through the I/O callbacks. † |
 | `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
-| `info` | `@mp3dec_file_info_t` | — |
-| `progress_cb` | `MP3D_PROGRESS_CB` | — |
+| `info` | `@mp3dec_file_info_t` | Receives the allocated decoded sample buffer, total sample count including channels, and audio format information. † |
+| `progress_cb` | `MP3D_PROGRESS_CB` | Progress callback receiving the input size, current byte offset and frame format information. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
@@ -749,10 +731,10 @@ Source: [minimp3_ex.h:116](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@mp3dec_t` | — |
-| `file_name` | `const_wchar_t_ptr` | — |
-| `info` | `@mp3dec_file_info_t` | — |
-| `progress_cb` | `MP3D_PROGRESS_CB` | — |
+| `dec` | `@mp3dec_t` | MP3 synthesis state containing the sample-history filters and compressed-data reservoir. † |
+| `file_name` | `const_wchar_t_ptr` | Filesystem path of the MPEG audio file as a wide-character string. † |
+| `info` | `@mp3dec_file_info_t` | Receives the allocated decoded sample buffer, total sample count including channels, and audio format information. † |
+| `progress_cb` | `MP3D_PROGRESS_CB` | Progress callback receiving the input size, current byte offset and frame format information. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.

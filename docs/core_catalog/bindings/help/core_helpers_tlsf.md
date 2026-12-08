@@ -15,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | — |
-| `mem` | `@` | — |
+| `tlsf` | `tlsf_t` | Allocator control object holding the free-list indexes and registered memory pools. † |
+| `mem` | `@` | Aligned backing storage to register as an additional allocation pool. † |
 | `bytes` | `size_t` | Amount of data measured in bytes. † |
 
 **LMX result type:** `pool_t`.
@@ -117,7 +117,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Allocated block whose internal usable block size is requested. † |
 
 **LMX result type:** `size_t`.
 
@@ -209,7 +209,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | — |
+| `tlsf` | `tlsf_t` | Allocator control object holding the free-list indexes and registered memory pools. † |
 
 **LMX result type:** `int`.
 
@@ -241,7 +241,7 @@ Source: [tlsf.h:82](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `pool_t` | — |
+| `pool` | `pool_t` | Registered memory-pool region whose blocks are checked, removed or visited. † |
 
 **LMX result type:** `int`.
 
@@ -261,8 +261,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tlsf.h:84](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L84)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
 
@@ -273,7 +271,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `@` | — |
+| `mem` | `@` | Caller-provided storage for the allocator's control structure. † |
 
 **LMX result type:** `tlsf_t`.
 
@@ -305,7 +303,7 @@ Source: [tlsf.h:52](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `@` | — |
+| `mem` | `@` | Caller-provided storage containing both allocator control data and its initial pool. † |
 | `bytes` | `size_t` | Amount of data measured in bytes. † |
 
 **LMX result type:** `tlsf_t`.
@@ -336,7 +334,7 @@ Source: [tlsf.h:54](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | — |
+| `tlsf` | `tlsf_t` | Allocator control object holding the free-list indexes and registered memory pools. † |
 
 ```c
 void tlsf_destroy ( tlsf_t tlsf )
@@ -354,8 +352,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tlsf.h:55](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
 
@@ -366,8 +362,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | — |
-| `ptr` | `@` | — |
+| `tlsf` | `tlsf_t` | Allocator control object holding the free-list indexes and registered memory pools. † |
+| `ptr` | `@` | Allocated block to return to this allocator. † |
 
 ```c
 void tlsf_free ( tlsf_t tlsf , void * ptr )
@@ -385,8 +381,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tlsf.h:66](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
 
@@ -397,7 +391,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | — |
+| `tlsf` | `tlsf_t` | Allocator control object holding the free-list indexes and registered memory pools. † |
 
 **LMX result type:** `pool_t`.
 
@@ -417,8 +411,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tlsf.h:56](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
 
@@ -429,7 +421,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | — |
+| `tlsf` | `tlsf_t` | Allocator control object holding the free-list indexes and registered memory pools. † |
 | `bytes` | `size_t` | Amount of data measured in bytes. † |
 
 **LMX result type:** `@`.
@@ -462,8 +454,8 @@ Source: [tlsf.h:62](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | — |
-| `align` | `size_t` | — |
+| `tlsf` | `tlsf_t` | Allocator control object holding the free-list indexes and registered memory pools. † |
+| `align` | `size_t` | Required power-of-two byte alignment of the returned allocation. † |
 | `bytes` | `size_t` | Amount of data measured in bytes. † |
 
 **LMX result type:** `@`.
@@ -524,9 +516,9 @@ Source: [tlsf.c:965](https://github.com/mattconte/tlsf/blob/deff9ab509341f264add
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | — |
-| `ptr` | `@` | — |
-| `size` | `size_t` | — |
+| `tlsf` | `tlsf_t` | Allocator control object holding the free-list indexes and registered memory pools. † |
+| `ptr` | `@` | Existing allocated block to resize, or null to request a new allocation. † |
+| `size` | `size_t` | Requested new payload size in bytes; zero releases a non-null block. † |
 
 **LMX result type:** `@`.
 
@@ -558,8 +550,8 @@ Source: [tlsf.c:1195](https://github.com/mattconte/tlsf/blob/deff9ab509341f264ad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `tlsf_t` | — |
-| `pool` | `pool_t` | — |
+| `tlsf` | `tlsf_t` | Allocator control object holding the free-list indexes and registered memory pools. † |
+| `pool` | `pool_t` | Registered memory-pool region whose blocks are checked, removed or visited. † |
 
 ```c
 void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )
@@ -576,8 +568,6 @@ os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tlsf.h:60](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L60)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -622,9 +612,9 @@ Source: [tlsf.c:941](https://github.com/mattconte/tlsf/blob/deff9ab509341f264add
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `pool_t` | — |
-| `walker` | `tlsf_walker` | — |
-| `user` | `@` | — |
+| `pool` | `pool_t` | Registered memory-pool region whose blocks are checked, removed or visited. † |
+| `walker` | `tlsf_walker` | Callback receiving each pool block's address, size and allocation status. † |
+| `user` | `@` | Application context forwarded to the block-walking callback. † |
 
 ```c
 void tlsf_walk_pool ( pool_t pool , tlsf_walker walker , void * user )
@@ -641,7 +631,5 @@ os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tlsf.h:81](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L81)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)

@@ -16,10 +16,10 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fp` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `rgbx` | `const_uchar_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
-| `fps` | `int` | — |
+| `rgbx` | `const_uchar_ptr` | Пиксели входного кадра по четыре байта на пиксель: красный, зелёный и синий, затем неиспользуемый байт. † |
+| `width` | `int` | Ширина входного кадра в пикселях. † |
+| `height` | `int` | Высота входного кадра в пикселях. † |
+| `fps` | `int` | Запрошенная частота кадров видео MPEG в кадрах в секунду. † |
 
 ```c
 extern void jo_write_mpeg ( FILE * fp , const unsigned char * rgbx , int width , int height , int fps )

@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_1f7619bffab42ace"></a>
 ## `c2AABBtoAABB`
 
@@ -13,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2AABB` | — |
-| `B` | `c2AABB` | — |
+| `A` | `c2AABB` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `c2AABB` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
 
 **Тип результата LMX:** `int`.
 
@@ -34,8 +36,6 @@ geo\collision\cute_c2\c2AABBtoAABB(input_A input_B)
 
 Источник: [cute_c2.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L289)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -46,9 +46,9 @@ geo\collision\cute_c2\c2AABBtoAABB(input_A input_B)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2AABB` | — |
-| `B` | `c2AABB` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2AABB` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `c2AABB` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `m` | `@c2Manifold` | Выходное описание контакта с точками, глубинами проникновения и нормалью от A к B. † |
 
 ```c
 CUTE_C2_API void c2AABBtoAABBManifold ( c2AABB A , c2AABB B , c2Manifold * m )
@@ -66,8 +66,6 @@ geo\collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
 
 Источник: [cute_c2.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L314)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -78,8 +76,8 @@ geo\collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2AABB` | — |
-| `B` | `c2Capsule` | — |
+| `A` | `c2AABB` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `c2Capsule` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
 
 **Тип результата LMX:** `int`.
 
@@ -99,8 +97,6 @@ geo\collision\cute_c2\c2AABBtoCapsule(input_A input_B)
 
 Источник: [cute_c2.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L290)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -111,9 +107,9 @@ geo\collision\cute_c2\c2AABBtoCapsule(input_A input_B)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2AABB` | — |
-| `B` | `c2Capsule` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2AABB` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `c2Capsule` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `m` | `@c2Manifold` | Выходное описание контакта с точками, глубинами проникновения и нормалью от A к B. † |
 
 ```c
 CUTE_C2_API void c2AABBtoCapsuleManifold ( c2AABB A , c2Capsule B , c2Manifold * m )
@@ -131,8 +127,6 @@ geo\collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
 
 Источник: [cute_c2.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L315)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -143,9 +137,9 @@ geo\collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2AABB` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
+| `A` | `c2AABB` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `@const_c2Poly` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `bx` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры B в общее пространство проверки столкновений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -165,8 +159,6 @@ geo\collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
 
 Источник: [cute_c2.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L293)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -177,10 +169,10 @@ geo\collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2AABB` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2AABB` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `@const_c2Poly` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `bx` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры B в общее пространство проверки столкновений. † |
+| `m` | `@c2Manifold` | Выходное описание контакта с точками, глубинами проникновения и нормалью от A к B. † |
 
 ```c
 CUTE_C2_API void c2AABBtoPolyManifold ( c2AABB A , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -210,7 +202,7 @@ geo\collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Двумерный вектор для преобразования, нормализации либо свёртки выбранной операцией. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -230,8 +222,6 @@ geo\collision\cute_c2\c2Absv(input_a)
 
 Источник: [cute_c2.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L474)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -242,8 +232,8 @@ geo\collision\cute_c2\c2Absv(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | Первый двумерный векторный операнд. † |
+| `b` | `c2v` | Второй двумерный векторный операнд. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -263,8 +253,6 @@ geo\collision\cute_c2\c2Add(input_a input_b)
 
 Источник: [cute_c2.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L462)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -275,8 +263,8 @@ geo\collision\cute_c2\c2Add(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@c2v` | — |
-| `bb` | `@c2AABB` | — |
+| `out` | `@c2v` | Буфер для четырёх угловых вершин прямоугольника с осями, параллельными координатным. † |
+| `bb` | `@c2AABB` | Прямоугольник с осями, параллельными координатным, заданный минимальным и максимальным углами. † |
 
 ```c
 C2_INLINE void c2BBVerts ( c2v * out , c2AABB * bb )
@@ -294,8 +282,6 @@ geo\collision\cute_c2\c2BBVerts(input_out input_bb)
 
 Источник: [cute_c2.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L521)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -306,7 +292,7 @@ geo\collision\cute_c2\c2BBVerts(input_out input_bb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Двумерный вектор для преобразования, нормализации либо свёртки выбранной операцией. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -326,8 +312,6 @@ geo\collision\cute_c2\c2CCW90(input_a)
 
 Источник: [cute_c2.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L469)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -338,8 +322,8 @@ geo\collision\cute_c2\c2CCW90(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Capsule` | — |
-| `B` | `c2Capsule` | — |
+| `A` | `c2Capsule` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `c2Capsule` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
 
 **Тип результата LMX:** `int`.
 
@@ -359,8 +343,6 @@ geo\collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
 
 Источник: [cute_c2.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L291)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -371,9 +353,9 @@ geo\collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Capsule` | — |
-| `B` | `c2Capsule` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2Capsule` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `c2Capsule` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `m` | `@c2Manifold` | Выходное описание контакта с точками, глубинами проникновения и нормалью от A к B. † |
 
 ```c
 CUTE_C2_API void c2CapsuletoCapsuleManifold ( c2Capsule A , c2Capsule B , c2Manifold * m )
@@ -391,8 +373,6 @@ geo\collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
 
 Источник: [cute_c2.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L316)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -403,9 +383,9 @@ geo\collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Capsule` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
+| `A` | `c2Capsule` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `@const_c2Poly` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `bx` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры B в общее пространство проверки столкновений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -425,8 +405,6 @@ geo\collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
 
 Источник: [cute_c2.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L294)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -437,10 +415,10 @@ geo\collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Capsule` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2Capsule` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `@const_c2Poly` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `bx` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры B в общее пространство проверки столкновений. † |
+| `m` | `@c2Manifold` | Выходное описание контакта с точками, глубинами проникновения и нормалью от A к B. † |
 
 ```c
 CUTE_C2_API void c2CapsuletoPolyManifold ( c2Capsule A , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -458,8 +436,6 @@ geo\collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
 
 Источник: [cute_c2.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L319)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -470,11 +446,11 @@ geo\collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Ray` | — |
-| `B` | `const_void_ptr` | — |
-| `bx` | `@const_c2x` | — |
-| `typeB` | `C2_TYPE` | — |
-| `out` | `@c2Raycast` | — |
+| `A` | `c2Ray` | Луч с началом, направлением и максимальным параметром продвижения. † |
+| `B` | `const_void_ptr` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `bx` | `@const_c2x` | Необязательное преобразование многоугольника B из локальных координат в мировые; для прямоугольников, окружностей и капсул игнорируется, ноль выбирает тождественное преобразование. † |
+| `typeB` | `C2_TYPE` | Признак вида фигуры, определяющий интерпретацию указателя B. † |
+| `out` | `@c2Raycast` | Принимает параметр расстояния попадания луча и единичную нормаль поверхности в месте контакта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -494,8 +470,6 @@ geo\collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
 
 Источник: [cute_c2.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L429)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -506,8 +480,8 @@ geo\collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `c2AABB` | — |
+| `A` | `c2Circle` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `c2AABB` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
 
 **Тип результата LMX:** `int`.
 
@@ -527,8 +501,6 @@ geo\collision\cute_c2\c2CircletoAABB(input_A input_B)
 
 Источник: [cute_c2.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L287)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -539,9 +511,9 @@ geo\collision\cute_c2\c2CircletoAABB(input_A input_B)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `c2AABB` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2Circle` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `c2AABB` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `m` | `@c2Manifold` | Выходное описание контакта с точками, глубинами проникновения и нормалью от A к B. † |
 
 ```c
 CUTE_C2_API void c2CircletoAABBManifold ( c2Circle A , c2AABB B , c2Manifold * m )
@@ -559,8 +531,6 @@ geo\collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
 
 Источник: [cute_c2.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L312)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -571,8 +541,8 @@ geo\collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `c2Capsule` | — |
+| `A` | `c2Circle` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `c2Capsule` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
 
 **Тип результата LMX:** `int`.
 
@@ -604,9 +574,9 @@ geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `c2Capsule` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2Circle` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `c2Capsule` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `m` | `@c2Manifold` | Выходное описание контакта с точками, глубинами проникновения и нормалью от A к B. † |
 
 ```c
 CUTE_C2_API void c2CircletoCapsuleManifold ( c2Circle A , c2Capsule B , c2Manifold * m )
@@ -624,8 +594,6 @@ geo\collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
 
 Источник: [cute_c2.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L313)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -636,8 +604,8 @@ geo\collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `c2Circle` | — |
+| `A` | `c2Circle` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `c2Circle` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
 
 **Тип результата LMX:** `int`.
 
@@ -669,9 +637,9 @@ geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `c2Circle` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2Circle` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `c2Circle` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `m` | `@c2Manifold` | Выходное описание контакта с точками, глубинами проникновения и нормалью от A к B. † |
 
 ```c
 CUTE_C2_API void c2CircletoCircleManifold ( c2Circle A , c2Circle B , c2Manifold * m )
@@ -701,9 +669,9 @@ geo\collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
+| `A` | `c2Circle` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `@const_c2Poly` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `bx` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры B в общее пространство проверки столкновений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -723,8 +691,6 @@ geo\collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
 
 Источник: [cute_c2.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L292)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -735,10 +701,10 @@ geo\collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2Circle` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `B` | `@const_c2Poly` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `bx` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры B в общее пространство проверки столкновений. † |
+| `m` | `@c2Manifold` | Выходное описание контакта с точками, глубинами проникновения и нормалью от A к B. † |
 
 ```c
 CUTE_C2_API void c2CircletoPolyManifold ( c2Circle A , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -756,8 +722,6 @@ geo\collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
 
 Источник: [cute_c2.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L317)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -768,9 +732,9 @@ geo\collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
-| `lo` | `c2v` | — |
-| `hi` | `c2v` | — |
+| `a` | `c2v` | Вектор, координаты которого ограничиваются независимо. † |
+| `lo` | `c2v` | Покомпонентные нижние границы разрешённого диапазона вектора. † |
+| `hi` | `c2v` | Покомпонентные верхние границы разрешённого диапазона вектора. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -790,8 +754,6 @@ geo\collision\cute_c2\c2Clampv(input_a input_lo input_hi)
 
 Источник: [cute_c2.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L473)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -802,13 +764,13 @@ geo\collision\cute_c2\c2Clampv(input_a input_lo input_hi)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `const_void_ptr` | — |
-| `ax` | `@const_c2x` | — |
-| `typeA` | `C2_TYPE` | — |
-| `B` | `const_void_ptr` | — |
-| `bx` | `@const_c2x` | — |
-| `typeB` | `C2_TYPE` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `const_void_ptr` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `ax` | `@const_c2x` | Необязательное преобразование многоугольника A из локальных координат в мировые; для прямоугольников, окружностей и капсул игнорируется, ноль выбирает тождественное преобразование. † |
+| `typeA` | `C2_TYPE` | Признак вида фигуры, определяющий интерпретацию указателя A. † |
+| `B` | `const_void_ptr` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `bx` | `@const_c2x` | Необязательное преобразование многоугольника B из локальных координат в мировые; для прямоугольников, окружностей и капсул игнорируется, ноль выбирает тождественное преобразование. † |
+| `typeB` | `C2_TYPE` | Признак вида фигуры, определяющий интерпретацию указателя B. † |
+| `m` | `@c2Manifold` | Выходное описание контакта с точками, глубинами проникновения и нормалью от A к B. † |
 
 ```c
 CUTE_C2_API void c2Collide ( const void * A , const c2x * ax , C2_TYPE typeA , const void * B , const c2x * bx , C2_TYPE typeB , c2Manifold * m )
@@ -826,8 +788,6 @@ geo\collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx in
 
 Источник: [cute_c2.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L428)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -838,12 +798,12 @@ geo\collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `const_void_ptr` | — |
-| `ax` | `@const_c2x` | — |
-| `typeA` | `C2_TYPE` | — |
-| `B` | `const_void_ptr` | — |
-| `bx` | `@const_c2x` | — |
-| `typeB` | `C2_TYPE` | — |
+| `A` | `const_void_ptr` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `ax` | `@const_c2x` | Необязательное преобразование многоугольника A из локальных координат в мировые; для прямоугольников, окружностей и капсул игнорируется, ноль выбирает тождественное преобразование. † |
+| `typeA` | `C2_TYPE` | Признак вида фигуры, определяющий интерпретацию указателя A. † |
+| `B` | `const_void_ptr` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `bx` | `@const_c2x` | Необязательное преобразование многоугольника B из локальных координат в мировые; для прямоугольников, окружностей и капсул игнорируется, ноль выбирает тождественное преобразование. † |
+| `typeB` | `C2_TYPE` | Признак вида фигуры, определяющий интерпретацию указателя B. † |
 
 **Тип результата LMX:** `int`.
 
@@ -875,8 +835,8 @@ geo\collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | Первый двумерный векторный операнд. † |
+| `b` | `c2v` | Второй двумерный векторный операнд. † |
 
 **Тип результата LMX:** `float`.
 
@@ -896,8 +856,6 @@ geo\collision\cute_c2\c2Det2(input_a input_b)
 
 Источник: [cute_c2.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L470)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -908,8 +866,8 @@ geo\collision\cute_c2\c2Det2(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c2h` | — |
-| `p` | `c2v` | — |
+| `h` | `c2h` | Граница полуплоскости, заданная нормалью и знаковым смещением от начала координат. † |
+| `p` | `c2v` | Точка для расчёта знакового расстояния либо проекции на границу. † |
 
 **Тип результата LMX:** `float`.
 
@@ -929,8 +887,6 @@ geo\collision\cute_c2\c2Dist(input_h input_p)
 
 Источник: [cute_c2.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L515)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -941,8 +897,8 @@ geo\collision\cute_c2\c2Dist(input_h input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `float` | — |
+| `a` | `c2v` | Двумерный вектор для деления либо умножения на скаляр. † |
+| `b` | `float` | Скалярный делитель обеих координат вектора. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -962,8 +918,6 @@ geo\collision\cute_c2\c2Div(input_a input_b)
 
 Источник: [cute_c2.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L467)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -974,8 +928,8 @@ geo\collision\cute_c2\c2Div(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | Первый двумерный векторный операнд. † |
+| `b` | `c2v` | Второй двумерный векторный операнд. † |
 
 **Тип результата LMX:** `float`.
 
@@ -995,8 +949,6 @@ geo\collision\cute_c2\c2Dot(input_a input_b)
 
 Источник: [cute_c2.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L464)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1007,17 +959,17 @@ geo\collision\cute_c2\c2Dot(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `const_void_ptr` | — |
-| `typeA` | `C2_TYPE` | — |
-| `ax_ptr` | `@const_c2x` | — |
-| `B` | `const_void_ptr` | — |
-| `typeB` | `C2_TYPE` | — |
-| `bx_ptr` | `@const_c2x` | — |
-| `outA` | `@c2v` | — |
-| `outB` | `@c2v` | — |
-| `use_radius` | `int` | — |
-| `iterations` | `@int` | — |
-| `cache` | `@c2GJKCache` | — |
+| `A` | `const_void_ptr` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `typeA` | `C2_TYPE` | Признак вида фигуры, определяющий интерпретацию указателя A. † |
+| `ax_ptr` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры A в общее пространство проверки столкновений. † |
+| `B` | `const_void_ptr` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `typeB` | `C2_TYPE` | Признак вида фигуры, определяющий интерпретацию указателя B. † |
+| `bx_ptr` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры B в общее пространство проверки столкновений. † |
+| `outA` | `@c2v` | Необязательная цель для ближайшей точки фигуры A. † |
+| `outB` | `@c2v` | Необязательная цель для ближайшей точки фигуры B. † |
+| `use_radius` | `int` | Ненулевое значение учитывает радиус окружностей и капсул при расчёте расстояния либо контакта. † |
+| `iterations` | `@int` | Необязательная цель для числа выполненных итераций GJK. † |
+| `cache` | `@c2GJKCache` | Входной и выходной кеш симплекса с индексами опорных точек и метриками для повторных запросов расстояния. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1057,7 +1009,7 @@ geo\collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Двумерный вектор для преобразования, нормализации либо свёртки выбранной операцией. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1077,8 +1029,6 @@ geo\collision\cute_c2\c2Hmax(input_a)
 
 Источник: [cute_c2.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L476)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1089,7 +1039,7 @@ geo\collision\cute_c2\c2Hmax(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Двумерный вектор для преобразования, нормализации либо свёртки выбранной операцией. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1109,8 +1059,6 @@ geo\collision\cute_c2\c2Hmin(input_a)
 
 Источник: [cute_c2.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L475)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1121,8 +1069,8 @@ geo\collision\cute_c2\c2Hmin(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verts` | `@c2v` | — |
-| `count` | `int` | — |
+| `verts` | `@c2v` | Входной и выходной массив вершин, переставляемый для представления выпуклой оболочки. † |
+| `count` | `int` | Число вершин в переданном массиве многоугольника. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1154,9 +1102,9 @@ geo\collision\cute_c2\c2Hull(input_verts input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shape` | `@` | — |
-| `type` | `C2_TYPE` | — |
-| `skin_factor` | `float` | — |
+| `shape` | `@` | Изменяемая фигура столкновения для увеличения либо уменьшения. † |
+| `type` | `C2_TYPE` | Признак вида фигуры, выбирающий способ увеличения. † |
+| `skin_factor` | `float` | Знаковое расстояние, добавляемое к радиусу либо опорным границам фигуры. † |
 
 ```c
 CUTE_C2_API void c2Inflate ( void * shape , C2_TYPE type , float skin_factor )
@@ -1192,10 +1140,10 @@ geo\collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
-| `da` | `float` | — |
-| `db` | `float` | — |
+| `a` | `c2v` | Один конец отрезка, пересекающего границу отсечения. † |
+| `b` | `c2v` | Один конец отрезка, пересекающего границу отсечения. † |
+| `da` | `float` | Знаковое расстояние конца a до границы. † |
+| `db` | `float` | Знаковое расстояние конца b до границы. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1215,8 +1163,6 @@ geo\collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
 
 Источник: [cute_c2.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L519)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1227,7 +1173,7 @@ geo\collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Двумерный вектор для преобразования, нормализации либо свёртки выбранной операцией. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1247,8 +1193,6 @@ geo\collision\cute_c2\c2Len(input_a)
 
 Источник: [cute_c2.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L477)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1259,9 +1203,9 @@ geo\collision\cute_c2\c2Len(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
-| `t` | `float` | — |
+| `a` | `c2v` | Первый двумерный векторный операнд. † |
+| `b` | `c2v` | Второй двумерный векторный операнд. † |
+| `t` | `float` | Доля интерполяции: 0 выбирает a, 1 выбирает b. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1281,8 +1225,6 @@ geo\collision\cute_c2\c2Lerp(input_a input_b input_t)
 
 Источник: [cute_c2.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L481)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1293,7 +1235,7 @@ geo\collision\cute_c2\c2Lerp(input_a input_b input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c2Poly` | — |
+| `p` | `@c2Poly` | Входной и выходной многоугольник, переданные вершины которого преобразуются в выпуклую оболочку с нормалями рёбер. † |
 
 ```c
 CUTE_C2_API void c2MakePoly ( c2Poly * p )
@@ -1323,8 +1265,8 @@ geo\collision\cute_c2\c2MakePoly(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | Первый двумерный векторный операнд. † |
+| `b` | `c2v` | Второй двумерный векторный операнд. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1344,8 +1286,6 @@ geo\collision\cute_c2\c2Maxv(input_a input_b)
 
 Источник: [cute_c2.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L472)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1356,8 +1296,8 @@ geo\collision\cute_c2\c2Maxv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | Первый двумерный векторный операнд. † |
+| `b` | `c2v` | Второй двумерный векторный операнд. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1377,8 +1317,6 @@ geo\collision\cute_c2\c2Minv(input_a input_b)
 
 Источник: [cute_c2.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L471)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1389,8 +1327,8 @@ geo\collision\cute_c2\c2Minv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2m` | — |
-| `b` | `c2m` | — |
+| `a` | `c2m` | матрица 2×2; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2m` | Правый матричный множитель. † |
 
 **Тип результата LMX:** `c2m`.
 
@@ -1410,8 +1348,6 @@ geo\collision\cute_c2\c2Mulmm(input_a input_b)
 
 Источник: [cute_c2.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L502)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1422,8 +1358,8 @@ geo\collision\cute_c2\c2Mulmm(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2m` | — |
-| `b` | `c2m` | — |
+| `a` | `c2m` | матрица 2×2; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2m` | Правый матричный множитель. † |
 
 **Тип результата LMX:** `c2m`.
 
@@ -1443,8 +1379,6 @@ geo\collision\cute_c2\c2MulmmT(input_a input_b)
 
 Источник: [cute_c2.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L503)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1455,8 +1389,8 @@ geo\collision\cute_c2\c2MulmmT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2m` | — |
-| `b` | `c2v` | — |
+| `a` | `c2m` | матрица 2×2; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2v` | Преобразуемый вектор. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1476,8 +1410,6 @@ geo\collision\cute_c2\c2Mulmv(input_a input_b)
 
 Источник: [cute_c2.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L500)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1488,8 +1420,8 @@ geo\collision\cute_c2\c2Mulmv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2m` | — |
-| `b` | `c2v` | — |
+| `a` | `c2m` | матрица 2×2; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2v` | Преобразуемый вектор. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1509,8 +1441,6 @@ geo\collision\cute_c2\c2MulmvT(input_a input_b)
 
 Источник: [cute_c2.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L501)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1521,8 +1451,8 @@ geo\collision\cute_c2\c2MulmvT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2r` | — |
-| `b` | `c2r` | — |
+| `a` | `c2r` | Поворот, представленный синусом и косинусом; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2r` | Правый множитель поворота. † |
 
 **Тип результата LMX:** `c2r`.
 
@@ -1542,8 +1472,6 @@ geo\collision\cute_c2\c2Mulrr(input_a input_b)
 
 Источник: [cute_c2.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L497)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1554,8 +1482,8 @@ geo\collision\cute_c2\c2Mulrr(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2r` | — |
-| `b` | `c2r` | — |
+| `a` | `c2r` | Поворот, представленный синусом и косинусом; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2r` | Правый множитель поворота. † |
 
 **Тип результата LMX:** `c2r`.
 
@@ -1575,8 +1503,6 @@ geo\collision\cute_c2\c2MulrrT(input_a input_b)
 
 Источник: [cute_c2.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L498)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1587,8 +1513,8 @@ geo\collision\cute_c2\c2MulrrT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2r` | — |
-| `b` | `c2v` | — |
+| `a` | `c2r` | Поворот, представленный синусом и косинусом; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2v` | Преобразуемый вектор. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1608,8 +1534,6 @@ geo\collision\cute_c2\c2Mulrv(input_a input_b)
 
 Источник: [cute_c2.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L495)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1620,8 +1544,8 @@ geo\collision\cute_c2\c2Mulrv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2r` | — |
-| `b` | `c2v` | — |
+| `a` | `c2r` | Поворот, представленный синусом и косинусом; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2v` | Преобразуемый вектор. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1641,8 +1565,6 @@ geo\collision\cute_c2\c2MulrvT(input_a input_b)
 
 Источник: [cute_c2.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L496)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1653,8 +1575,8 @@ geo\collision\cute_c2\c2MulrvT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `float` | — |
+| `a` | `c2v` | Двумерный вектор для деления либо умножения на скаляр. † |
+| `b` | `float` | Скалярный множитель обеих координат вектора. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1674,8 +1596,6 @@ geo\collision\cute_c2\c2Mulvs(input_a input_b)
 
 Источник: [cute_c2.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L465)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1686,8 +1606,8 @@ geo\collision\cute_c2\c2Mulvs(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | Первый двумерный векторный операнд. † |
+| `b` | `c2v` | Второй двумерный векторный операнд. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1707,8 +1627,6 @@ geo\collision\cute_c2\c2Mulvv(input_a input_b)
 
 Источник: [cute_c2.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L466)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1719,8 +1637,8 @@ geo\collision\cute_c2\c2Mulvv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2x` | — |
-| `b` | `c2h` | — |
+| `a` | `c2x` | Жёсткое преобразование с поворотом и переносом; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2h` | Преобразуемая граница полуплоскости. † |
 
 **Тип результата LMX:** `c2h`.
 
@@ -1740,8 +1658,6 @@ geo\collision\cute_c2\c2Mulxh(input_a input_b)
 
 Источник: [cute_c2.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L517)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1752,8 +1668,8 @@ geo\collision\cute_c2\c2Mulxh(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2x` | — |
-| `b` | `c2h` | — |
+| `a` | `c2x` | Жёсткое преобразование с поворотом и переносом; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2h` | Преобразуемая граница полуплоскости. † |
 
 **Тип результата LMX:** `c2h`.
 
@@ -1773,8 +1689,6 @@ geo\collision\cute_c2\c2MulxhT(input_a input_b)
 
 Источник: [cute_c2.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L518)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1785,8 +1699,8 @@ geo\collision\cute_c2\c2MulxhT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2x` | — |
-| `b` | `c2v` | — |
+| `a` | `c2x` | Жёсткое преобразование с поворотом и переносом; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2v` | Преобразуемый вектор. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1806,8 +1720,6 @@ geo\collision\cute_c2\c2Mulxv(input_a input_b)
 
 Источник: [cute_c2.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L507)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1818,8 +1730,8 @@ geo\collision\cute_c2\c2Mulxv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2x` | — |
-| `b` | `c2v` | — |
+| `a` | `c2x` | Жёсткое преобразование с поворотом и переносом; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2v` | Преобразуемый вектор. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1839,8 +1751,6 @@ geo\collision\cute_c2\c2MulxvT(input_a input_b)
 
 Источник: [cute_c2.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L508)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1851,8 +1761,8 @@ geo\collision\cute_c2\c2MulxvT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2x` | — |
-| `b` | `c2x` | — |
+| `a` | `c2x` | Жёсткое преобразование с поворотом и переносом; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2x` | Правый множитель жёсткого преобразования. † |
 
 **Тип результата LMX:** `c2x`.
 
@@ -1872,8 +1782,6 @@ geo\collision\cute_c2\c2Mulxx(input_a input_b)
 
 Источник: [cute_c2.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L509)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1884,8 +1792,8 @@ geo\collision\cute_c2\c2Mulxx(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2x` | — |
-| `b` | `c2x` | — |
+| `a` | `c2x` | Жёсткое преобразование с поворотом и переносом; задаёт преобразование правого операнда, обратное либо транспонированное в варианте T. † |
+| `b` | `c2x` | Правый множитель жёсткого преобразования. † |
 
 **Тип результата LMX:** `c2x`.
 
@@ -1905,8 +1813,6 @@ geo\collision\cute_c2\c2MulxxT(input_a input_b)
 
 Источник: [cute_c2.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L510)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1917,7 +1823,7 @@ geo\collision\cute_c2\c2MulxxT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Двумерный вектор для преобразования, нормализации либо свёртки выбранной операцией. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1937,8 +1843,6 @@ geo\collision\cute_c2\c2Neg(input_a)
 
 Источник: [cute_c2.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L480)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1949,7 +1853,7 @@ geo\collision\cute_c2\c2Neg(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Двумерный вектор для преобразования, нормализации либо свёртки выбранной операцией. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -1969,8 +1873,6 @@ geo\collision\cute_c2\c2Norm(input_a)
 
 Источник: [cute_c2.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L478)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1981,9 +1883,9 @@ geo\collision\cute_c2\c2Norm(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verts` | `@c2v` | — |
-| `norms` | `@c2v` | — |
-| `count` | `int` | — |
+| `verts` | `@c2v` | Упорядоченные вершины многоугольника для расчёта нормалей рёбер. † |
+| `norms` | `@c2v` | Выходной массив для одной нормали на ребро многоугольника. † |
+| `count` | `int` | Число вершин в переданном массиве многоугольника. † |
 
 ```c
 CUTE_C2_API void c2Norms ( c2v * verts , c2v * norms , int count )
@@ -2001,8 +1903,6 @@ geo\collision\cute_c2\c2Norms(input_verts input_norms input_count)
 
 Источник: [cute_c2.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L418)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2013,7 +1913,7 @@ geo\collision\cute_c2\c2Norms(input_verts input_norms input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c2h` | — |
+| `h` | `c2h` | Граница полуплоскости, заданная нормалью и знаковым смещением от начала координат. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -2045,9 +1945,9 @@ geo\collision\cute_c2\c2Origin(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
-| `kTol` | `float` | — |
+| `a` | `c2v` | Первый двумерный векторный операнд. † |
+| `b` | `c2v` | Второй двумерный векторный операнд. † |
+| `kTol` | `float` | Покомпонентный допуск после приведения векторов к одинаковой длине. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2067,8 +1967,6 @@ geo\collision\cute_c2\c2Parallel(input_a input_b input_kTol)
 
 Источник: [cute_c2.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L482)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2079,10 +1977,10 @@ geo\collision\cute_c2\c2Parallel(input_a input_b input_kTol)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `@const_c2Poly` | — |
-| `ax` | `@const_c2x` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
+| `A` | `@const_c2Poly` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `ax` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры A в общее пространство проверки столкновений. † |
+| `B` | `@const_c2Poly` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `bx` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры B в общее пространство проверки столкновений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2102,8 +2000,6 @@ geo\collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
 
 Источник: [cute_c2.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L295)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2114,11 +2010,11 @@ geo\collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `@const_c2Poly` | — |
-| `ax` | `@const_c2x` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `@const_c2Poly` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `ax` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры A в общее пространство проверки столкновений. † |
+| `B` | `@const_c2Poly` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `bx` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры B в общее пространство проверки столкновений. † |
+| `m` | `@c2Manifold` | Выходное описание контакта с точками, глубинами проникновения и нормалью от A к B. † |
 
 ```c
 CUTE_C2_API void c2PolytoPolyManifold ( const c2Poly * A , const c2x * ax , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -2148,8 +2044,8 @@ geo\collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c2h` | — |
-| `p` | `c2v` | — |
+| `h` | `c2h` | Граница полуплоскости, заданная нормалью и знаковым смещением от начала координат. † |
+| `p` | `c2v` | Точка для расчёта знакового расстояния либо проекции на границу. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -2169,8 +2065,6 @@ geo\collision\cute_c2\c2Project(input_h input_p)
 
 Источник: [cute_c2.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L516)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2181,9 +2075,9 @@ geo\collision\cute_c2\c2Project(input_h input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Ray` | — |
-| `B` | `c2AABB` | — |
-| `out` | `@c2Raycast` | — |
+| `A` | `c2Ray` | Луч с началом, направлением и максимальным параметром продвижения. † |
+| `B` | `c2AABB` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `out` | `@c2Raycast` | Принимает параметр расстояния попадания луча и единичную нормаль поверхности в месте контакта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2203,8 +2097,6 @@ geo\collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
 
 Источник: [cute_c2.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L302)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2215,9 +2107,9 @@ geo\collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Ray` | — |
-| `B` | `c2Capsule` | — |
-| `out` | `@c2Raycast` | — |
+| `A` | `c2Ray` | Луч с началом, направлением и максимальным параметром продвижения. † |
+| `B` | `c2Capsule` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `out` | `@c2Raycast` | Принимает параметр расстояния попадания луча и единичную нормаль поверхности в месте контакта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2237,8 +2129,6 @@ geo\collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
 
 Источник: [cute_c2.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L303)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2249,9 +2139,9 @@ geo\collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Ray` | — |
-| `B` | `c2Circle` | — |
-| `out` | `@c2Raycast` | — |
+| `A` | `c2Ray` | Луч с началом, направлением и максимальным параметром продвижения. † |
+| `B` | `c2Circle` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `out` | `@c2Raycast` | Принимает параметр расстояния попадания луча и единичную нормаль поверхности в месте контакта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2283,10 +2173,10 @@ geo\collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c2Ray` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx_ptr` | `@const_c2x` | — |
-| `out` | `@c2Raycast` | — |
+| `A` | `c2Ray` | Луч с началом, направлением и максимальным параметром продвижения. † |
+| `B` | `@const_c2Poly` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `bx_ptr` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры B в общее пространство проверки столкновений. † |
+| `out` | `@c2Raycast` | Принимает параметр расстояния попадания луча и единичную нормаль поверхности в месте контакта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2306,8 +2196,6 @@ geo\collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
 
 Источник: [cute_c2.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L304)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2318,7 +2206,7 @@ geo\collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `radians` | `float` | — |
+| `radians` | `float` | Угол поворота, измеренный в радианах. † |
 
 **Тип результата LMX:** `c2r`.
 
@@ -2380,7 +2268,7 @@ geo\collision\cute_c2\c2RotIdentity()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c2r` | — |
+| `r` | `c2r` | Поворот, представленный синусом и косинусом. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -2400,8 +2288,6 @@ geo\collision\cute_c2\c2RotX(input_r)
 
 Источник: [cute_c2.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L493)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2412,7 +2298,7 @@ geo\collision\cute_c2\c2RotX(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c2r` | — |
+| `r` | `c2r` | Поворот, представленный синусом и косинусом. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -2432,8 +2318,6 @@ geo\collision\cute_c2\c2RotY(input_r)
 
 Источник: [cute_c2.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L494)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2444,7 +2328,7 @@ geo\collision\cute_c2\c2RotY(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Двумерный вектор для преобразования, нормализации либо свёртки выбранной операцией. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -2464,8 +2348,6 @@ geo\collision\cute_c2\c2SafeNorm(input_a)
 
 Источник: [cute_c2.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L479)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2476,9 +2358,9 @@ geo\collision\cute_c2\c2SafeNorm(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `radians` | `float` | — |
-| `s` | `@float` | — |
-| `c` | `@float` | — |
+| `radians` | `float` | Угол поворота, измеренный в радианах. † |
+| `s` | `@float` | Принимает синус переданного угла. † |
+| `c` | `@float` | Принимает косинус переданного угла. † |
 
 ```c
 C2_INLINE void c2SinCos ( float radians , float * s , float * c )
@@ -2496,8 +2378,6 @@ geo\collision\cute_c2\c2SinCos(input_radians input_s input_c)
 
 Источник: [cute_c2.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L447)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2508,7 +2388,7 @@ geo\collision\cute_c2\c2SinCos(input_radians input_s input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Двумерный вектор для преобразования, нормализации либо свёртки выбранной операцией. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -2528,8 +2408,6 @@ geo\collision\cute_c2\c2Skew(input_a)
 
 Источник: [cute_c2.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L468)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2540,8 +2418,8 @@ geo\collision\cute_c2\c2Skew(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | Первый двумерный векторный операнд. † |
+| `b` | `c2v` | Второй двумерный векторный операнд. † |
 
 **Тип результата LMX:** `c2v`.
 
@@ -2561,8 +2439,6 @@ geo\collision\cute_c2\c2Sub(input_a input_b)
 
 Источник: [cute_c2.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L463)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2573,15 +2449,15 @@ geo\collision\cute_c2\c2Sub(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `const_void_ptr` | — |
-| `typeA` | `C2_TYPE` | — |
-| `ax_ptr` | `@const_c2x` | — |
-| `vA` | `c2v` | — |
-| `B` | `const_void_ptr` | — |
-| `typeB` | `C2_TYPE` | — |
-| `bx_ptr` | `@const_c2x` | — |
-| `vB` | `c2v` | — |
-| `use_radius` | `int` | — |
+| `A` | `const_void_ptr` | Первая проверяемая фигура, представленная границами, центром и радиусом, концами капсулы либо вершинами многоугольника. † |
+| `typeA` | `C2_TYPE` | Признак вида фигуры, определяющий интерпретацию указателя A. † |
+| `ax_ptr` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры A в общее пространство проверки столкновений. † |
+| `vA` | `c2v` | Линейное перемещение фигуры A за нормированный интервал движения. † |
+| `B` | `const_void_ptr` | Вторая фигура столкновения либо цель проверки луча в представлении выбранного типа фигуры. † |
+| `typeB` | `C2_TYPE` | Признак вида фигуры, определяющий интерпретацию указателя B. † |
+| `bx_ptr` | `@const_c2x` | Необязательные поворот и перенос из локальных координат фигуры B в общее пространство проверки столкновений. † |
+| `vB` | `c2v` | Линейное перемещение фигуры B за нормированный интервал движения. † |
+| `use_radius` | `int` | Ненулевое значение учитывает радиус окружностей и капсул при расчёте расстояния либо контакта. † |
 
 **Тип результата LMX:** `c2TOIResult`.
 
@@ -2629,8 +2505,8 @@ geo\collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c2v` | — |
-| `radians` | `float` | — |
+| `p` | `c2v` | Вектор переноса создаваемого жёсткого преобразования. † |
+| `radians` | `float` | Угол поворота, измеренный в радианах. † |
 
 **Тип результата LMX:** `c2x`.
 
@@ -2650,8 +2526,6 @@ geo\collision\cute_c2\c2Transform(input_p input_radians)
 
 Источник: [cute_c2.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L511)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2662,8 +2536,8 @@ geo\collision\cute_c2\c2Transform(input_p input_radians)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | — |
-| `y` | `float` | — |
+| `x` | `float` | Горизонтальная координата создаваемого вектора. † |
+| `y` | `float` | Вертикальная координата создаваемого вектора. † |
 
 **Тип результата LMX:** `c2v`.
 

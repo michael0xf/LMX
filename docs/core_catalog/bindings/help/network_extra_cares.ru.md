@@ -45,14 +45,14 @@ net\dns\cares\ares_cancel(input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `dnsclass` | `int` | — |
-| `type` | `int` | — |
-| `id` | `ushort` | — |
-| `rd` | `int` | — |
-| `buf` | `@@uchar` | — |
+| `name` | `const_char_ptr` | DNS-имя, записи или адреса узла которого запрашиваются. † |
+| `dnsclass` | `int` | Класс DNS-вопроса, например Internet IN. † |
+| `type` | `int` | Тип ресурсной записи DNS, запрошенный вопросом. † |
+| `id` | `ushort` | Идентификатор транзакции, записываемый в заголовок DNS-запроса. † |
+| `rd` | `int` | Признак установки флага запроса рекурсии DNS. † |
+| `buf` | `@@uchar` | Принимает выделенный закодированный пакет DNS-запроса. † |
 | `buflen` | `@int` | Длина или размер данных, на которые ссылается `buf`. † |
-| `max_udp_size` | `int` | — |
+| `max_udp_size` | `int` | Максимальный размер полезных данных DNS по UDP, объявляемый запросом. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_create_query ( const char * name , int dnsclass , int type , unsigned short id , int rd , unsigned char * * buf , int * buflen , int max_udp_size )
@@ -102,7 +102,7 @@ net\dns\cares\ares_destroy(input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `@struct_ares_options` | — |
+| `options` | `@struct_ares_options` | Настройки резолвера: тайм-ауты, повторы, серверы, домены поиска и обработчики. † |
 
 ```c
 CARES_EXTERN void ares_destroy_options ( struct ares_options * options )
@@ -119,8 +119,6 @@ net\dns\cares\ares_destroy_options(input_options)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L505)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
@@ -2237,11 +2235,11 @@ net\dns\cares\ares_dup(input_dest input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoded` | `const_uchar_ptr` | — |
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `s` | `@@char` | — |
-| `enclen` | `@long` | — |
+| `encoded` | `const_uchar_ptr` | Начало имени или строки в кодировании DNS внутри исходного пакета. † |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `s` | `@@char` | Принимает выделенную декодированную строку или DNS-имя. † |
+| `enclen` | `@long` | Принимает число байтов исходного пакета, занятых закодированным именем или строкой. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2261,8 +2259,6 @@ net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input
 
 Источник: [ares.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L973)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2273,11 +2269,11 @@ net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoded` | `const_uchar_ptr` | — |
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `s` | `@@uchar` | — |
-| `enclen` | `@long` | — |
+| `encoded` | `const_uchar_ptr` | Начало имени или строки в кодировании DNS внутри исходного пакета. † |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `s` | `@@uchar` | Принимает выделенную декодированную строку или DNS-имя. † |
+| `enclen` | `@long` | Принимает число байтов исходного пакета, занятых закодированным именем или строкой. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2297,8 +2293,6 @@ net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s inp
 
 Источник: [ares.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L977)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2310,8 +2304,8 @@ net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `read_fds` | `@fd_set` | — |
-| `write_fds` | `@fd_set` | — |
+| `read_fds` | `@fd_set` | Принимает сокеты резолвера для наблюдения за выбранной готовностью чтения или записи. † |
+| `write_fds` | `@fd_set` | Принимает сокеты резолвера для наблюдения за выбранной готовностью чтения или записи. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int ares_fds ( const ares_channel_t * channel , fd_set * read_fds , fd_set * write_fds )
@@ -2333,7 +2327,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dataptr` | `@` | — |
+| `dataptr` | `@` | Освобождаемые данные результата c-ares. † |
 
 ```c
 CARES_EXTERN void ares_free_data ( void * dataptr )
@@ -2363,7 +2357,7 @@ net\dns\cares\ares_free_data(input_dataptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `host` | `@struct_hostent` | — |
+| `host` | `@struct_hostent` | Освобождаемая структура результата адресов узла. † |
 
 ```c
 CARES_EXTERN void ares_free_hostent ( struct hostent * host )
@@ -2381,8 +2375,6 @@ net\dns\cares\ares_free_hostent(input_host)
 
 Источник: [ares.h:1147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1147)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2393,7 +2385,7 @@ net\dns\cares\ares_free_hostent(input_host)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@` | — |
+| `str` | `@` | Строка, выделенная c-ares и теперь освобождаемая. † |
 
 ```c
 CARES_EXTERN void ares_free_string ( void * str )
@@ -2411,8 +2403,6 @@ net\dns\cares\ares_free_string(input_str)
 
 Источник: [ares.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1145)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2423,7 +2413,7 @@ net\dns\cares\ares_free_string(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ai` | `@struct_ares_addrinfo` | — |
+| `ai` | `@struct_ares_addrinfo` | Освобождаемый список разрешённых адресов. † |
 
 ```c
 CARES_EXTERN void ares_freeaddrinfo ( struct ares_addrinfo * ai )
@@ -2441,8 +2431,6 @@ net\dns\cares\ares_freeaddrinfo(input_ai)
 
 Источник: [ares.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L556)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2454,7 +2442,7 @@ net\dns\cares\ares_freeaddrinfo(input_ai)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `servers` | `@@struct_ares_addr_node` | — |
+| `servers` | `@@struct_ares_addr_node` | Принимает список настроенных DNS-серверов, включая порты, если они запрошены. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers ( const ares_channel_t * channel , struct ares_addr_node * * servers )
@@ -2507,7 +2495,7 @@ net\dns\cares\ares_get_servers_csv(input_channel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `servers` | `@@struct_ares_addr_port_node` | — |
+| `servers` | `@@struct_ares_addr_port_node` | Принимает список настроенных DNS-серверов, включая порты, если они запрошены. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers_ports ( const ares_channel_t * channel , struct ares_addr_port_node * * servers )
@@ -2530,11 +2518,11 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `node` | `const_char_ptr` | — |
-| `service` | `const_char_ptr` | — |
-| `hints` | `@const_struct_ares_addrinfo_hints` | — |
-| `callback` | `ares_addrinfo_callback` | — |
-| `arg` | `@` | — |
+| `node` | `const_char_ptr` | Имя узла или текстовый адрес для разрешения. † |
+| `service` | `const_char_ptr` | Имя сервиса или текстовый номер порта для разрешаемого адреса. † |
+| `hints` | `@const_struct_ares_addrinfo_hints` | Ограничения разрешения адресов: семейство адресов, тип сокета и протокол. † |
+| `callback` | `ares_addrinfo_callback` | Обработчик резолвера, вызываемый при завершении запрошенной асинхронной операции или изменении её состояния. † |
+| `arg` | `@` | Контекст приложения, передаваемый соответствующему обработчику резолвера. † |
 
 ```c
 CARES_EXTERN void ares_getaddrinfo ( ares_channel_t * channel , const char * node , const char * service , const struct ares_addrinfo_hints * hints , ares_addrinfo_callback callback , void * arg )
@@ -2563,11 +2551,11 @@ net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hint
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `addr` | `const_void_ptr` | — |
+| `addr` | `const_void_ptr` | Двоичный IP-адрес, для которого запрашиваются обратные DNS-сведения об узле. † |
 | `addrlen` | `int` | Длина или размер данных, на которые ссылается `addr`. † |
-| `family` | `int` | — |
-| `callback` | `ares_host_callback` | — |
-| `arg` | `@` | — |
+| `family` | `int` | Семейство адресов, выбирающее трактовку IPv4 или IPv6. † |
+| `callback` | `ares_host_callback` | Обработчик резолвера, вызываемый при завершении запрошенной асинхронной операции или изменении её состояния. † |
+| `arg` | `@` | Контекст приложения, передаваемый соответствующему обработчику резолвера. † |
 
 ```c
 CARES_EXTERN void ares_gethostbyaddr ( ares_channel_t * channel , const void * addr , int addrlen , int family , ares_host_callback callback , void * arg )
@@ -2596,10 +2584,10 @@ net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_fa
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `name` | `const_char_ptr` | — |
-| `family` | `int` | — |
-| `callback` | `ares_host_callback` | — |
-| `arg` | `@` | — |
+| `name` | `const_char_ptr` | DNS-имя, записи или адреса узла которого запрашиваются. † |
+| `family` | `int` | Семейство адресов, выбирающее трактовку IPv4 или IPv6. † |
+| `callback` | `ares_host_callback` | Обработчик резолвера, вызываемый при завершении запрошенной асинхронной операции или изменении её состояния. † |
+| `arg` | `@` | Контекст приложения, передаваемый соответствующему обработчику резолвера. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void ares_gethostbyname ( ares_channel_t * channel , const char * name , int family , ares_host_callback callback , void * arg )
@@ -2622,9 +2610,9 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void ares_gethostbyname (
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `name` | `const_char_ptr` | — |
-| `family` | `int` | — |
-| `host` | `@@struct_hostent` | — |
+| `name` | `const_char_ptr` | DNS-имя, записи или адреса узла которого запрашиваются. † |
+| `family` | `int` | Семейство адресов, выбирающее трактовку IPv4 или IPv6. † |
+| `host` | `@@struct_hostent` | Принимает сведения об узле и адресах из локального файла hosts. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2655,11 +2643,11 @@ net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `sa` | `@const_struct_sockaddr` | — |
+| `sa` | `@const_struct_sockaddr` | Адрес сокета, для которого запрашиваются имена узла и сервиса. † |
 | `salen` | `ares_socklen_t` | Длина или размер данных, на которые ссылается `sa`. † |
-| `flags` | `int` | — |
-| `callback` | `ares_nameinfo_callback` | — |
-| `arg` | `@` | — |
+| `flags` | `int` | Флаги получения имён, управляющие числовыми формами и обязательным разрешением узла или сервиса. † |
+| `callback` | `ares_nameinfo_callback` | Обработчик резолвера, вызываемый при завершении запрошенной асинхронной операции или изменении её состояния. † |
+| `arg` | `@` | Контекст приложения, передаваемый соответствующему обработчику резолвера. † |
 
 ```c
 CARES_EXTERN void ares_getnameinfo ( ares_channel_t * channel , const struct sockaddr * sa , ares_socklen_t salen , int flags , ares_nameinfo_callback callback , void * arg )
@@ -2688,7 +2676,7 @@ net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `socks` | `@ares_socket_t` | — |
+| `socks` | `@ares_socket_t` | Массив для сокетов резолвера, участвующих в ожидающих запросах. † |
 | `numsocks` | `int` | Количество элементов `socks`. † |
 
 ```c
@@ -2711,10 +2699,10 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_void_ptr` | — |
-| `dst` | `@char` | — |
-| `size` | `ares_socklen_t` | — |
+| `af` | `int` | Семейство адресов, выбирающее трактовку IPv4 или IPv6. † |
+| `src` | `const_void_ptr` | Двоичный сетевой адрес для текстового форматирования. † |
+| `dst` | `@char` | Целевой буфер для текстового сетевого адреса. † |
+| `size` | `ares_socklen_t` | Вместимость целевого буфера текстового адреса в байтах. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -2748,9 +2736,9 @@ net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@` | — |
+| `af` | `int` | Семейство адресов, выбирающее трактовку IPv4 или IPv6. † |
+| `src` | `const_char_ptr` | Текстовый адрес IPv4/IPv6 для разбора. † |
+| `dst` | `@` | Место записи разобранного двоичного IP-адреса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2808,8 +2796,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_init_options ) int ares_init ( ares_cha
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channelptr` | `@@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `options` | `@const_struct_ares_options` | — |
-| `optmask` | `int` | — |
+| `options` | `@const_struct_ares_options` | Настройки резолвера: тайм-ауты, повторы, серверы, домены поиска и обработчики. † |
+| `optmask` | `int` | Маска полей переданных настроек резолвера, содержащих действующие значения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2897,7 +2885,7 @@ net\dns\cares\ares_library_cleanup()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `int` | — |
+| `flags` | `int` | Флаги инициализации библиотеки для настройки сетевой поддержки платформы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2917,8 +2905,6 @@ net\dns\cares\ares_library_init(input_flags)
 
 Источник: [ares.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L473)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2929,7 +2915,7 @@ net\dns\cares\ares_library_init(input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `connectivity_manager` | `jobject` | — |
+| `connectivity_manager` | `jobject` | Объект Android ConnectivityManager для получения настроек DNS и сети. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2949,8 +2935,6 @@ net\dns\cares\ares_library_init_android(input_connectivity_manager)
 
 Источник: [ares.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L482)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2961,7 +2945,7 @@ net\dns\cares\ares_library_init_android(input_connectivity_manager)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jvm` | `@JavaVM` | — |
+| `jvm` | `@JavaVM` | Java VM для доступа к настройкам DNS через Android/JNI. † |
 
 ```c
 CARES_EXTERN void ares_library_init_jvm ( JavaVM * jvm )
@@ -2979,8 +2963,6 @@ net\dns\cares\ares_library_init_jvm(input_jvm)
 
 Источник: [ares.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L481)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2991,10 +2973,10 @@ net\dns\cares\ares_library_init_jvm(input_jvm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `int` | — |
-| `amalloc` | `ares_library_init_mem_amalloc_callback` | — |
-| `afree` | `ares_library_init_mem_afree_callback` | — |
-| `arealloc` | `ares_library_init_mem_arealloc_callback` | — |
+| `flags` | `int` | Флаги инициализации библиотеки для настройки сетевой поддержки платформы. † |
+| `amalloc` | `ares_library_init_mem_amalloc_callback` | Обработчик выделения блоков памяти c-ares. † |
+| `afree` | `ares_library_init_mem_afree_callback` | Обработчик освобождения блоков памяти c-ares. † |
+| `arealloc` | `ares_library_init_mem_arealloc_callback` | Обработчик изменения размера блоков памяти c-ares. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3013,8 +2995,6 @@ net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L475)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
@@ -3056,12 +3036,12 @@ net\dns\cares\ares_library_initialized()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `dnsclass` | `int` | — |
-| `type` | `int` | — |
-| `id` | `ushort` | — |
-| `rd` | `int` | — |
-| `buf` | `@@uchar` | — |
+| `name` | `const_char_ptr` | DNS-имя, записи или адреса узла которого запрашиваются. † |
+| `dnsclass` | `int` | Класс DNS-вопроса, например Internet IN. † |
+| `type` | `int` | Тип ресурсной записи DNS, запрошенный вопросом. † |
+| `id` | `ushort` | Идентификатор транзакции, записываемый в заголовок DNS-запроса. † |
+| `rd` | `int` | Признак установки флага запроса рекурсии DNS. † |
+| `buf` | `@@uchar` | Принимает выделенный закодированный пакет DNS-запроса. † |
 | `buflen` | `@int` | Длина или размер данных, на которые ссылается `buf`. † |
 
 ```c
@@ -3084,10 +3064,10 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `host` | `@@struct_hostent` | — |
-| `addrttls` | `@struct_ares_addrttl` | — |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `host` | `@@struct_hostent` | Принимает список разобранных DNS-записей или результат адресов узла для данного типа ответа. † |
+| `addrttls` | `@struct_ares_addrttl` | Массив для разрешённых IP-адресов вместе со значениями времени жизни DNS. † |
 | `naddrttls` | `@int` | Количество элементов `addrttls`. † |
 
 ```c
@@ -3112,10 +3092,10 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( co
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `host` | `@@struct_hostent` | — |
-| `addrttls` | `@struct_ares_addr6ttl` | — |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `host` | `@@struct_hostent` | Принимает список разобранных DNS-записей или результат адресов узла для данного типа ответа. † |
+| `addrttls` | `@struct_ares_addr6ttl` | Массив для разрешённых IP-адресов вместе со значениями времени жизни DNS. † |
 | `naddrttls` | `@int` | Количество элементов `addrttls`. † |
 
 ```c
@@ -3138,9 +3118,9 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_aaaa_reply (
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `caa_out` | `@@struct_ares_caa_reply` | — |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `caa_out` | `@@struct_ares_caa_reply` | Принимает список разобранных DNS-записей или результат адресов узла для данного типа ответа. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( const unsigned char * abuf , int alen , struct ares_caa_reply * * caa_out )
@@ -3152,8 +3132,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( 
 
 Источник: [ares.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1114)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3164,9 +3142,9 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `mx_out` | `@@struct_ares_mx_reply` | — |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `mx_out` | `@@struct_ares_mx_reply` | Принимает список разобранных DNS-записей или результат адресов узла для данного типа ответа. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( const unsigned char * abuf , int alen , struct ares_mx_reply * * mx_out )
@@ -3178,8 +3156,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( c
 
 Источник: [ares.h:1127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1127)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3190,9 +3166,9 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `naptr_out` | `@@struct_ares_naptr_reply` | — |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `naptr_out` | `@@struct_ares_naptr_reply` | Принимает список разобранных DNS-записей или результат адресов узла для данного типа ответа. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply ( const unsigned char * abuf , int alen , struct ares_naptr_reply * * naptr_out )
@@ -3204,8 +3180,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply 
 
 Источник: [ares.h:1136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1136)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3216,9 +3190,9 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `host` | `@@struct_hostent` | — |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `host` | `@@struct_hostent` | Принимает список разобранных DNS-записей или результат адресов узла для данного типа ответа. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( const unsigned char * abuf , int alen , struct hostent * * host )
@@ -3230,8 +3204,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( c
 
 Источник: [ares.h:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1121)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3242,12 +3214,12 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `addr` | `const_void_ptr` | — |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `addr` | `const_void_ptr` | Двоичный IP-адрес, для которого запрашиваются обратные DNS-сведения об узле. † |
 | `addrlen` | `int` | Длина или размер данных, на которые ссылается `addr`. † |
-| `family` | `int` | — |
-| `host` | `@@struct_hostent` | — |
+| `family` | `int` | Семейство адресов, выбирающее трактовку IPv4 или IPv6. † |
+| `host` | `@@struct_hostent` | Принимает список разобранных DNS-записей или результат адресов узла для данного типа ответа. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ptr_reply ( const unsigned char * abuf , int alen , const void * addr , int addrlen , int family , struct hostent * * host )
@@ -3269,9 +3241,9 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ptr_reply ( 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `soa_out` | `@@struct_ares_soa_reply` | — |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `soa_out` | `@@struct_ares_soa_reply` | Принимает список разобранных DNS-записей или результат адресов узла для данного типа ответа. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( const unsigned char * abuf , int alen , struct ares_soa_reply * * soa_out )
@@ -3283,8 +3255,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( 
 
 Источник: [ares.h:1139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1139)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3295,9 +3265,9 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `srv_out` | `@@struct_ares_srv_reply` | — |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `srv_out` | `@@struct_ares_srv_reply` | Принимает список разобранных DNS-записей или результат адресов узла для данного типа ответа. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( const unsigned char * abuf , int alen , struct ares_srv_reply * * srv_out )
@@ -3309,8 +3279,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( 
 
 Источник: [ares.h:1124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1124)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3321,9 +3289,9 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `txt_out` | `@@struct_ares_txt_reply` | — |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `txt_out` | `@@struct_ares_txt_reply` | Принимает список разобранных DNS-записей или результат адресов узла для данного типа ответа. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( const unsigned char * abuf , int alen , struct ares_txt_reply * * txt_out )
@@ -3335,8 +3303,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( 
 
 Источник: [ares.h:1130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1130)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3347,9 +3313,9 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `txt_out` | `@@struct_ares_txt_ext` | — |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `txt_out` | `@@struct_ares_txt_ext` | Принимает список разобранных DNS-записей или результат адресов узла для данного типа ответа. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ext ( const unsigned char * abuf , int alen , struct ares_txt_ext * * txt_out )
@@ -3361,8 +3327,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ex
 
 Источник: [ares.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1133)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3373,9 +3337,9 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ex
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `uri_out` | `@@struct_ares_uri_reply` | — |
+| `abuf` | `const_uchar_ptr` | Полный закодированный пакет DNS-ответа для разрешения меток и ссылок сжатия имён. † |
+| `alen` | `int` | Длина закодированного пакета DNS-ответа в байтах. † |
+| `uri_out` | `@@struct_ares_uri_reply` | Принимает список разобранных DNS-записей или результат адресов узла для данного типа ответа. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( const unsigned char * abuf , int alen , struct ares_uri_reply * * uri_out )
@@ -3386,8 +3350,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( 
 **Форма вызова `ares_parse_uri_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares.h:1142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1142)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
@@ -3400,8 +3362,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `read_fds` | `@fd_set` | — |
-| `write_fds` | `@fd_set` | — |
+| `read_fds` | `@fd_set` | Набор готовых сокетов, возвращённый циклом событий для ожидающей работы DNS. † |
+| `write_fds` | `@fd_set` | Набор готовых сокетов, возвращённый циклом событий для ожидающей работы DNS. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_channel_t * channel , fd_set * read_fds , fd_set * write_fds )
@@ -3426,8 +3388,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `read_fd` | `ares_socket_t` | — |
-| `write_fd` | `ares_socket_t` | — |
+| `read_fd` | `ares_socket_t` | Сокет резолвера, сообщённый как готовый к чтению. † |
+| `write_fd` | `ares_socket_t` | Сокет резолвера, сообщённый как готовый к записи. † |
 
 ```c
 CARES_EXTERN void ares_process_fd ( ares_channel_t * channel , ares_socket_t read_fd , ares_socket_t write_fd )
@@ -3519,11 +3481,11 @@ net\dns\cares\ares_process_pending_write(input_channel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `name` | `const_char_ptr` | — |
-| `dnsclass` | `int` | — |
-| `type` | `int` | — |
-| `callback` | `ares_callback` | — |
-| `arg` | `@` | — |
+| `name` | `const_char_ptr` | DNS-имя, записи или адреса узла которого запрашиваются. † |
+| `dnsclass` | `int` | Класс DNS-вопроса, например Internet IN. † |
+| `type` | `int` | Тип ресурсной записи DNS, запрошенный вопросом. † |
+| `callback` | `ares_callback` | Обработчик резолвера, вызываемый при завершении запрошенной асинхронной операции или изменении её состояния. † |
+| `arg` | `@` | Контекст приложения, передаваемый соответствующему обработчику резолвера. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void ares_query ( ares_channel_t * channel , const char * name , int dnsclass , int type , ares_callback callback , void * arg )
@@ -3681,8 +3643,8 @@ net\dns\cares\ares_reinit(input_channel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `options` | `@struct_ares_options` | — |
-| `optmask` | `@int` | — |
+| `options` | `@struct_ares_options` | Настройки резолвера: тайм-ауты, повторы, серверы, домены поиска и обработчики. † |
+| `optmask` | `@int` | Принимает маску полей настроек, заполненных резолвером. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3713,11 +3675,11 @@ net\dns\cares\ares_save_options(input_channel input_options input_optmask)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `name` | `const_char_ptr` | — |
-| `dnsclass` | `int` | — |
-| `type` | `int` | — |
-| `callback` | `ares_callback` | — |
-| `arg` | `@` | — |
+| `name` | `const_char_ptr` | DNS-имя, записи или адреса узла которого запрашиваются. † |
+| `dnsclass` | `int` | Класс DNS-вопроса, например Internet IN. † |
+| `type` | `int` | Тип ресурсной записи DNS, запрошенный вопросом. † |
+| `callback` | `ares_callback` | Обработчик резолвера, вызываемый при завершении запрошенной асинхронной операции или изменении её состояния. † |
+| `arg` | `@` | Контекст приложения, передаваемый соответствующему обработчику резолвера. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares_channel_t * channel , const char * name , int dnsclass , int type , ares_callback callback , void * arg )
@@ -3779,10 +3741,10 @@ net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `qbuf` | `const_uchar_ptr` | — |
-| `qlen` | `int` | — |
-| `callback` | `ares_callback` | — |
-| `arg` | `@` | — |
+| `qbuf` | `const_uchar_ptr` | Закодированный пакет DNS-запроса для передачи. † |
+| `qlen` | `int` | Длина закодированного пакета DNS-запроса в байтах. † |
+| `callback` | `ares_callback` | Обработчик резолвера, вызываемый при завершении запрошенной асинхронной операции или изменении её состояния. † |
+| `arg` | `@` | Контекст приложения, передаваемый соответствующему обработчику резолвера. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void ares_send ( ares_channel_t * channel , const unsigned char * qbuf , int qlen , ares_callback callback , void * arg )
@@ -3841,7 +3803,7 @@ net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_a
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `local_dev_name` | `const_char_ptr` | — |
+| `local_dev_name` | `const_char_ptr` | Имя локального сетевого устройства для привязки исходящих DNS-запросов. † |
 
 ```c
 CARES_EXTERN void ares_set_local_dev ( ares_channel_t * channel , const char * local_dev_name )
@@ -3872,7 +3834,7 @@ net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `local_ip` | `uint` | — |
+| `local_ip` | `uint` | Локальный IPv4-адрес источника DNS-запросов. † |
 
 ```c
 CARES_EXTERN void ares_set_local_ip4 ( ares_channel_t * channel , unsigned int local_ip )
@@ -3903,7 +3865,7 @@ net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `local_ip6` | `const_uchar_ptr` | — |
+| `local_ip6` | `const_uchar_ptr` | Байты локального IPv6-адреса источника DNS-запросов. † |
 
 ```c
 CARES_EXTERN void ares_set_local_ip6 ( ares_channel_t * channel , const unsigned char * local_ip6 )
@@ -3934,7 +3896,7 @@ net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `callback` | `ares_pending_write_cb` | — |
+| `callback` | `ares_pending_write_cb` | Обработчик резолвера, вызываемый при завершении запрошенной асинхронной операции или изменении её состояния. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -3964,7 +3926,7 @@ net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `callback` | `ares_server_state_callback` | — |
+| `callback` | `ares_server_state_callback` | Обработчик резолвера, вызываемый при завершении запрошенной асинхронной операции или изменении её состояния. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -3994,7 +3956,7 @@ net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `servers` | `@const_struct_ares_addr_node` | — |
+| `servers` | `@const_struct_ares_addr_node` | Адреса DNS-серверов и при необходимости порты для установки в настройки резолвера. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers ( ares_channel_t * channel , const struct ares_addr_node * servers )
@@ -4017,7 +3979,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `servers` | `const_char_ptr` | — |
+| `servers` | `const_char_ptr` | Адреса DNS-серверов и при необходимости порты для установки в настройки резолвера. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4052,7 +4014,7 @@ net\dns\cares\ares_set_servers_csv(input_channel input_servers)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `servers` | `@const_struct_ares_addr_port_node` | — |
+| `servers` | `@const_struct_ares_addr_port_node` | Адреса DNS-серверов и при необходимости порты для установки в настройки резолвера. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_servers_ports ( ares_channel_t * channel , const struct ares_addr_port_node * servers )
@@ -4075,7 +4037,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_se
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `servers` | `const_char_ptr` | — |
+| `servers` | `const_char_ptr` | Адреса DNS-серверов и при необходимости порты для установки в настройки резолвера. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4106,7 +4068,7 @@ net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `callback` | `ares_sock_create_callback` | — |
+| `callback` | `ares_sock_create_callback` | Обработчик резолвера, вызываемый при завершении запрошенной асинхронной операции или изменении её состояния. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -4136,7 +4098,7 @@ net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_d
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `callback` | `ares_sock_config_callback` | — |
+| `callback` | `ares_sock_config_callback` | Обработчик резолвера, вызываемый при завершении запрошенной асинхронной операции или изменении её состояния. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -4166,7 +4128,7 @@ net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `funcs` | `@const_struct_ares_socket_functions` | — |
+| `funcs` | `@const_struct_ares_socket_functions` | Пользовательская таблица операций сокетов для сетевого ввода-вывода DNS. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -4224,7 +4186,7 @@ net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `sortstr` | `const_char_ptr` | — |
+| `sortstr` | `const_char_ptr` | Спецификация сортировки адресов, управляющая порядком возвращаемых адресов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4254,7 +4216,7 @@ net\dns\cares\ares_set_sortlist(input_channel input_sortstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `int` | — |
+| `code` | `int` | Код ошибки или состояния c-ares, описание которого запрашивается. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4273,8 +4235,6 @@ net\dns\cares\ares_strerror(input_code)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1151)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
@@ -4317,8 +4277,8 @@ net\dns\cares\ares_threadsafety()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `channel` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
-| `maxtv` | `@struct_timeval` | — |
-| `tv` | `@struct_timeval` | — |
+| `maxtv` | `@struct_timeval` | Предельный интервал ожидания вызывающей стороны, ограничивающий следующий тайм-аут резолвера. † |
+| `tv` | `@struct_timeval` | Место записи timeval с вычисленным интервалом ожидания резолвера. † |
 
 **Тип результата LMX:** `@struct_timeval`.
 
@@ -4348,7 +4308,7 @@ net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `version` | `@int` | — |
+| `version` | `@int` | Принимает числовой идентификатор версии c-ares. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4367,7 +4327,5 @@ net\dns\cares\ares_version(input_version)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L493)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)

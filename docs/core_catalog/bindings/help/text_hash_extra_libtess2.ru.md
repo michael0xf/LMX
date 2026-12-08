@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_978eb2430789b8f5"></a>
 ## `tessAddContour`
 
@@ -77,7 +79,7 @@ geo\tessellation\libtess2\tessDeleteTess(input_tess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Состояние тесселятора с входными контурами, созданными вершинами и элементами, настройками и статусом операции. † |
 
 **Тип результата LMX:** `int`.
 
@@ -109,7 +111,7 @@ geo\tessellation\libtess2\tessGetElementCount(input_tess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Состояние тесселятора с входными контурами, созданными вершинами и элементами, настройками и статусом операции. † |
 
 **Тип результата LMX:** `@const_TESSindex`.
 
@@ -141,7 +143,7 @@ geo\tessellation\libtess2\tessGetElements(input_tess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Состояние тесселятора с входными контурами, созданными вершинами и элементами, настройками и статусом операции. † |
 
 **Тип результата LMX:** `TESSstatus`.
 
@@ -173,7 +175,7 @@ geo\tessellation\libtess2\tessGetStatus(input_tess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Состояние тесселятора с входными контурами, созданными вершинами и элементами, настройками и статусом операции. † |
 
 **Тип результата LMX:** `int`.
 
@@ -205,7 +207,7 @@ geo\tessellation\libtess2\tessGetVertexCount(input_tess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Состояние тесселятора с входными контурами, созданными вершинами и элементами, настройками и статусом операции. † |
 
 **Тип результата LMX:** `@const_TESSindex`.
 
@@ -237,7 +239,7 @@ geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Состояние тесселятора с входными контурами, созданными вершинами и элементами, настройками и статусом операции. † |
 
 **Тип результата LMX:** `@const_TESSreal`.
 
@@ -306,7 +308,7 @@ geo\tessellation\libtess2\tessNewTess(input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Состояние тесселятора с входными контурами, созданными вершинами и элементами, настройками и статусом операции. † |
 | `option` | `int` | Одно из значений TessOption. |
 | `value` | `int` | 1 — включено, 0 — выключено. |
 

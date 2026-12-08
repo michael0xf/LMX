@@ -15,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mode` | `enum_qrcodegen_Mode` | — |
-| `numChars` | `size_t` | — |
+| `mode` | `enum_qrcodegen_Mode` | QR data mode for the proposed segment. † |
+| `numChars` | `size_t` | Number of segment characters; in byte mode this is the number of bytes, and in ECI mode it is zero. † |
 
 **LMX result type:** `size_t`.
 
@@ -58,7 +58,7 @@ image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qrcodegen.c:831](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L831) · [qrcodegen.h:321](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L321) · [qrcodegen.h:332](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L332) · [qrcodegen-demo.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L144)
+Source: [qrcodegen.c:831](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L831) · [qrcodegen.h:321](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L321) · [qrcodegen.h:332](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L332) · [qrcodegen-demo.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L144) · [qrcodegen.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L332)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_calcSegmentBufferSize](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L332)
 
@@ -70,14 +70,14 @@ Source: [qrcodegen.c:831](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dataAndTemp` | `uint8_t_array_parameter` | — |
-| `dataLen` | `size_t` | — |
-| `qrcode` | `uint8_t_array_parameter` | — |
-| `ecl` | `enum_qrcodegen_Ecc` | — |
-| `minVersion` | `int` | — |
-| `maxVersion` | `int` | — |
-| `mask` | `enum_qrcodegen_Mask` | — |
-| `boostEcl` | `native_bool` | — |
+| `dataAndTemp` | `uint8_t_array_parameter` | Input binary data buffer, subsequently reused as working storage by the encoder. † |
+| `dataLen` | `size_t` | Number of input bytes in dataAndTemp. † |
+| `qrcode` | `uint8_t_array_parameter` | Output buffer for the encoded QR symbol, including the module grid. † |
+| `ecl` | `enum_qrcodegen_Ecc` | Requested minimum QR error-correction level. † |
+| `minVersion` | `int` | Smallest permitted QR version for the generated symbol. † |
+| `maxVersion` | `int` | Largest permitted QR version for the generated symbol. † |
+| `mask` | `enum_qrcodegen_Mask` | QR masking pattern, or qrcodegen_Mask_AUTO to select it automatically. † |
+| `boostEcl` | `native_bool` | Whether to increase the error-correction level when the chosen QR version can accommodate it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -129,7 +129,7 @@ image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L166) · [qrcodegen.h:191](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L191) · [qrcodegen.h:226](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L226)
+Source: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L166) · [qrcodegen.h:191](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L191) · [qrcodegen.h:226](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L226) · [qrcodegen.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L226)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeBinary](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L226)
 
@@ -141,11 +141,11 @@ Source: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `segs` | `const_struct_qrcodegen_Segment_array` | — |
-| `len` | `size_t` | — |
-| `ecl` | `enum_qrcodegen_Ecc` | — |
-| `tempBuffer` | `uint8_t_array_parameter` | — |
-| `qrcode` | `uint8_t_array_parameter` | — |
+| `segs` | `const_struct_qrcodegen_Segment_array` | Ordered QR data segments to encode. † |
+| `len` | `size_t` | Number of QR data segments in segs. † |
+| `ecl` | `enum_qrcodegen_Ecc` | Requested minimum QR error-correction level. † |
+| `tempBuffer` | `uint8_t_array_parameter` | Scratch buffer used while constructing the QR symbol. † |
+| `qrcode` | `uint8_t_array_parameter` | Output buffer for the encoded QR symbol, including the module grid. † |
 
 **LMX result type:** `native_bool`.
 
@@ -213,7 +213,7 @@ image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qrcodegen.c:195](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L195) · [qrcodegen.h:232](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L232) · [qrcodegen.h:263](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L263) · [qrcodegen-demo.c:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L154)
+Source: [qrcodegen.c:195](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L195) · [qrcodegen.h:232](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L232) · [qrcodegen.h:263](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L263) · [qrcodegen-demo.c:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L154) · [qrcodegen.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L263)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeSegments](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L263)
 
@@ -225,15 +225,15 @@ Source: [qrcodegen.c:195](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `segs` | `const_struct_qrcodegen_Segment_array` | — |
-| `len` | `size_t` | — |
-| `ecl` | `enum_qrcodegen_Ecc` | — |
-| `minVersion` | `int` | — |
-| `maxVersion` | `int` | — |
-| `mask` | `enum_qrcodegen_Mask` | — |
-| `boostEcl` | `native_bool` | — |
-| `tempBuffer` | `uint8_t_array_parameter` | — |
-| `qrcode` | `uint8_t_array_parameter` | — |
+| `segs` | `const_struct_qrcodegen_Segment_array` | Ordered QR data segments to encode. † |
+| `len` | `size_t` | Number of QR data segments in segs. † |
+| `ecl` | `enum_qrcodegen_Ecc` | Requested minimum QR error-correction level. † |
+| `minVersion` | `int` | Smallest permitted QR version for the generated symbol. † |
+| `maxVersion` | `int` | Largest permitted QR version for the generated symbol. † |
+| `mask` | `enum_qrcodegen_Mask` | QR masking pattern, or qrcodegen_Mask_AUTO to select it automatically. † |
+| `boostEcl` | `native_bool` | Whether to increase the error-correction level when the chosen QR version can accommodate it. † |
+| `tempBuffer` | `uint8_t_array_parameter` | Scratch buffer used while constructing the QR symbol. † |
+| `qrcode` | `uint8_t_array_parameter` | Output buffer for the encoded QR symbol, including the module grid. † |
 
 **LMX result type:** `native_bool`.
 
@@ -285,7 +285,7 @@ image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qrcodegen.c:203](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L203) · [qrcodegen.h:267](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L267) · [qrcodegen.h:302](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L302)
+Source: [qrcodegen.c:203](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L203) · [qrcodegen.h:267](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L267) · [qrcodegen.h:302](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L302) · [qrcodegen.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L302)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeSegmentsAdvanced](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L302)
 
@@ -298,13 +298,13 @@ Source: [qrcodegen.c:203](https://github.com/nayuki/QR-Code-generator/blob/720f6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text` | `const_char_ptr` | Character data processed by this text operation. † |
-| `tempBuffer` | `uint8_t_array_parameter` | — |
-| `qrcode` | `uint8_t_array_parameter` | — |
-| `ecl` | `enum_qrcodegen_Ecc` | — |
-| `minVersion` | `int` | — |
-| `maxVersion` | `int` | — |
-| `mask` | `enum_qrcodegen_Mask` | — |
-| `boostEcl` | `native_bool` | — |
+| `tempBuffer` | `uint8_t_array_parameter` | Scratch buffer used while constructing the QR symbol. † |
+| `qrcode` | `uint8_t_array_parameter` | Output buffer for the encoded QR symbol, including the module grid. † |
+| `ecl` | `enum_qrcodegen_Ecc` | Requested minimum QR error-correction level. † |
+| `minVersion` | `int` | Smallest permitted QR version for the generated symbol. † |
+| `maxVersion` | `int` | Largest permitted QR version for the generated symbol. † |
+| `mask` | `enum_qrcodegen_Mask` | QR masking pattern, or qrcodegen_Mask_AUTO to select it automatically. † |
+| `boostEcl` | `native_bool` | Whether to increase the error-correction level when the chosen QR version can accommodate it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -378,7 +378,7 @@ image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrco
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L128) · [qrcodegen.h:150](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L150) · [qrcodegen.h:187](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187) · [qrcodegen-demo.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L64)
+Source: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L128) · [qrcodegen.h:150](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L150) · [qrcodegen.h:187](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187) · [qrcodegen-demo.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L64) · [qrcodegen.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L187)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeText](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187)
 
@@ -390,9 +390,9 @@ Source: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `qrcode` | `const_uint8_t_array_parameter` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `qrcode` | `const_uint8_t_array_parameter` | Encoded QR symbol whose module grid is inspected. † |
+| `x` | `int` | Horizontal module index in the QR grid. † |
+| `y` | `int` | Vertical module index in the QR grid. † |
 
 **LMX result type:** `native_bool`.
 
@@ -432,7 +432,7 @@ image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L761) · [qrcodegen.h:375](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L375) · [qrcodegen.h:380](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L380) · [qrcodegen-demo.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L330)
+Source: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L761) · [qrcodegen.h:375](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L375) · [qrcodegen.h:380](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L380) · [qrcodegen-demo.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L330) · [qrcodegen.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L380)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_getModule](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L380)
 
@@ -444,7 +444,7 @@ Source: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `qrcode` | `const_uint8_t_array_parameter` | — |
+| `qrcode` | `const_uint8_t_array_parameter` | Encoded QR symbol whose module grid is inspected. † |
 
 **LMX result type:** `int`.
 
@@ -486,7 +486,7 @@ image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qrcodegen.c:751](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L751) · [qrcodegen.h:366](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L366) · [qrcodegen.h:372](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L372) · [qrcodegen-demo.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L326)
+Source: [qrcodegen.c:751](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L751) · [qrcodegen.h:366](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L366) · [qrcodegen.h:372](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L372) · [qrcodegen-demo.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L326) · [qrcodegen.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L372)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_getSize](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L372)
 
@@ -567,7 +567,7 @@ Source: [qrcodegen.c:809](https://github.com/nayuki/QR-Code-generator/blob/720f6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text` | `const_char_ptr` | Character data processed by this text operation. † |
-| `buf` | `uint8_t_array_parameter` | — |
+| `buf` | `uint8_t_array_parameter` | Storage for the encoded bit data of the constructed segment. † |
 
 **LMX result type:** `struct_qrcodegen_Segment`.
 
@@ -609,7 +609,7 @@ image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L924) · [qrcodegen.h:349](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L349) · [qrcodegen.h:354](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L354) · [qrcodegen-demo.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L151)
+Source: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L924) · [qrcodegen.h:349](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L349) · [qrcodegen.h:354](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L354) · [qrcodegen-demo.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L151) · [qrcodegen.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L354)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_makeAlphanumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L354)
 
@@ -621,9 +621,9 @@ Source: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_array_parameter` | — |
-| `len` | `size_t` | — |
-| `buf` | `uint8_t_array_parameter` | — |
+| `data` | `const_uint8_t_array_parameter` | Input bytes for a QR byte-mode segment. † |
+| `len` | `size_t` | Number of input bytes for the segment. † |
+| `buf` | `uint8_t_array_parameter` | Storage for the encoded bit data of the constructed segment. † |
 
 **LMX result type:** `struct_qrcodegen_Segment`.
 
@@ -665,7 +665,7 @@ image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qrcodegen.c:875](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L875) · [qrcodegen.h:335](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L335) · [qrcodegen.h:340](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L340) · [qrcodegen-demo.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L200)
+Source: [qrcodegen.c:875](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L875) · [qrcodegen.h:335](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L335) · [qrcodegen.h:340](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L340) · [qrcodegen-demo.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L200) · [qrcodegen.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L340)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_makeBytes](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L340)
 
@@ -677,8 +677,8 @@ Source: [qrcodegen.c:875](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `assignVal` | `long` | — |
-| `buf` | `uint8_t_array_parameter` | — |
+| `assignVal` | `long` | Extended Channel Interpretation assignment number to encode. † |
+| `buf` | `uint8_t_array_parameter` | Storage for the encoded bit data of the constructed segment. † |
 
 **LMX result type:** `struct_qrcodegen_Segment`.
 
@@ -700,7 +700,7 @@ image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qrcodegen.c:958](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L958) · [qrcodegen.h:357](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L357) · [qrcodegen.h:361](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L361)
+Source: [qrcodegen.c:958](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L958) · [qrcodegen.h:357](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L357) · [qrcodegen.h:361](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L361) · [qrcodegen.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L361)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_makeEci](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L361)
 
@@ -712,8 +712,8 @@ Source: [qrcodegen.c:958](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `digits` | `const_char_ptr` | — |
-| `buf` | `uint8_t_array_parameter` | — |
+| `digits` | `const_char_ptr` | Decimal digit string for a QR numeric-mode segment. † |
+| `buf` | `uint8_t_array_parameter` | Storage for the encoded bit data of the constructed segment. † |
 
 **LMX result type:** `struct_qrcodegen_Segment`.
 
@@ -755,6 +755,6 @@ image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qrcodegen.c:890](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L890) · [qrcodegen.h:343](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L343) · [qrcodegen.h:346](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L346) · [qrcodegen-demo.c:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L152)
+Source: [qrcodegen.c:890](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L890) · [qrcodegen.h:343](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L343) · [qrcodegen.h:346](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L346) · [qrcodegen-demo.c:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L152) · [qrcodegen.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L346)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_makeNumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L346)

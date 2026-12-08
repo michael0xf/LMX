@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_1b3155b96ef3418e"></a>
 ## `pdfioArrayAppendArray`
 
@@ -326,7 +328,7 @@ Source: [pdfio.h:141](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `@pdfio_array_t`.
 
@@ -345,8 +347,6 @@ document\pdf\pdfio\pdfioArrayCreate(input_pdf)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio.h:142](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L142)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioArrayCreate](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L142)
 
@@ -780,7 +780,7 @@ Source: [pdfio.h:150](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@pdfio_array_t` | — |
+| `a` | `@pdfio_array_t` | PDF array whose number of stored values is requested. † |
 
 **LMX result type:** `size_t`.
 
@@ -799,8 +799,6 @@ document\pdf\pdfio\pdfioArrayGetSize(input_a)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio.h:151](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L151)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioArrayGetSize](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L151)
 
@@ -1357,7 +1355,7 @@ Source: [pdfio-content.h:85](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | Writable PDF content stream receiving drawing or text operators and their operands. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1376,8 +1374,6 @@ document\pdf\pdfio\pdfioContentPathEnd(input_st)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio-content.h:86](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L86)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioContentPathEnd](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L86)
 
@@ -1517,7 +1513,7 @@ Source: [pdfio-content.h:90](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | Writable PDF content stream receiving drawing or text operators and their operands. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1536,8 +1532,6 @@ document\pdf\pdfio\pdfioContentSave(input_st)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio-content.h:91](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L91)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioContentSave](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L91)
 
@@ -2372,7 +2366,7 @@ Source: [pdfio-content.h:117](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | Writable PDF content stream receiving drawing or text operators and their operands. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2391,8 +2385,6 @@ document\pdf\pdfio\pdfioContentStroke(input_st)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio-content.h:118](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L118)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioContentStroke](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L118)
 
@@ -2434,7 +2426,7 @@ Source: [pdfio-content.h:119](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | Writable PDF content stream receiving drawing or text operators and their operands. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2453,8 +2445,6 @@ document\pdf\pdfio\pdfioContentTextEnd(input_st)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio-content.h:120](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L120)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Typography](https://en.wikipedia.org/wiki/Typography) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioContentTextEnd](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L120)
 
@@ -2844,7 +2834,7 @@ Source: [pdfio.h:157](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `@pdfio_dict_t`.
 
@@ -2863,8 +2853,6 @@ document\pdf\pdfio\pdfioDictCreate(input_pdf)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio.h:158](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L158)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioDictCreate](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L158)
 
@@ -3094,7 +3082,7 @@ Source: [pdfio.h:165](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@pdfio_dict_t` | — |
+| `dict` | `@pdfio_dict_t` | PDF dictionary whose number of name-value pairs is requested. † |
 
 **LMX result type:** `size_t`.
 
@@ -3113,8 +3101,6 @@ document\pdf\pdfio\pdfioDictGetNumPairs(input_dict)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio.h:166](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L166)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioDictGetNumPairs](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L166)
 
@@ -3729,7 +3715,7 @@ Source: [pdfio-content.h:132](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3748,8 +3734,6 @@ document\pdf\pdfio\pdfioFileClose(input_pdf)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio.h:186](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L186)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioFileClose](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L186)
 
@@ -4317,7 +4301,7 @@ Source: [pdfio.h:197](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4337,8 +4321,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio.h:198](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L198)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioFileGetAuthor](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L198)
 
 
@@ -4349,7 +4331,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `@pdfio_dict_t`.
 
@@ -4368,8 +4350,6 @@ document\pdf\pdfio\pdfioFileGetCatalog(input_pdf)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio.h:199](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L199)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioFileGetCatalog](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L199)
 
@@ -4411,7 +4391,7 @@ Source: [pdfio.h:200](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4431,8 +4411,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio.h:201](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L201)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioFileGetCreator](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L201)
 
 
@@ -4443,7 +4421,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `@pdfio_array_t`.
 
@@ -4463,8 +4441,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio.h:202](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L202)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioFileGetID](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L202)
 
 
@@ -4475,7 +4451,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4495,8 +4471,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio.h:203](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L203)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioFileGetKeywords](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L203)
 
 
@@ -4507,7 +4481,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4526,8 +4500,6 @@ document\pdf\pdfio\pdfioFileGetLanguage(input_pdf)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio.h:204](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L204)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioFileGetLanguage](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L204)
 
@@ -4569,7 +4541,7 @@ Source: [pdfio.h:205](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4588,8 +4560,6 @@ document\pdf\pdfio\pdfioFileGetName(input_pdf)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio.h:206](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L206)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioFileGetName](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L206)
 
@@ -4631,7 +4601,7 @@ Source: [pdfio.h:207](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `size_t`.
 
@@ -4650,8 +4620,6 @@ document\pdf\pdfio\pdfioFileGetNumPages(input_pdf)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio.h:208](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L208)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioFileGetNumPages](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L208)
 
@@ -4756,7 +4724,7 @@ Source: [pdfio.h:211](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4776,8 +4744,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio.h:212](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L212)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioFileGetProducer](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L212)
 
 
@@ -4788,7 +4754,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4808,8 +4774,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio.h:213](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L213)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioFileGetSubject](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L213)
 
 
@@ -4820,7 +4784,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | Open PDF document holding its object table, pages, metadata and file state. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4839,8 +4803,6 @@ document\pdf\pdfio\pdfioFileGetTitle(input_pdf)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio.h:214](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L214)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioFileGetTitle](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L214)
 
@@ -4884,7 +4846,7 @@ Source: [pdfio.h:215](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 |---|---|---|
 | `filename` | `const_char_ptr` | [in] Filename |
 | `password_cb` | `pdfio_password_cb_t` | [in] Password callback or `NULL` for none |
-| `password_data` | `@` | — |
+| `password_data` | `@` | Application context passed to the password callback when opening an encrypted PDF. † |
 | `error_cb` | `pdfio_error_cb_t` | [in] Error callback or `NULL` for default |
 | `error_data` | `@` | [in] Error callback data, if any |
 
@@ -5214,7 +5176,7 @@ Source: [pdfio-content.h:142](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | PDF image object containing its pixel dimensions and encoded image stream. † |
 
 **LMX result type:** `double`.
 
@@ -5234,8 +5196,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio-content.h:144](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L144)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioImageGetHeight](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L144)
 
 
@@ -5246,7 +5206,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | PDF image object containing its pixel dimensions and encoded image stream. † |
 
 **LMX result type:** `double`.
 
@@ -5266,8 +5226,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio-content.h:145](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L145)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioImageGetWidth](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L145)
 
 
@@ -5278,7 +5236,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Indirect PDF object carrying its object number, generation and stored value or stream. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5297,8 +5255,6 @@ document\pdf\pdfio\pdfioObjClose(input_obj)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio.h:227](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L227)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioObjClose](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L227)
 
@@ -5372,7 +5328,7 @@ Source: [pdfio.h:229](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Indirect PDF object carrying its object number, generation and stored value or stream. † |
 
 **LMX result type:** `@pdfio_array_t`.
 
@@ -5392,8 +5348,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio.h:230](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L230)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioObjGetArray](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L230)
 
 
@@ -5404,7 +5358,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Indirect PDF object carrying its object number, generation and stored value or stream. † |
 
 **LMX result type:** `@pdfio_dict_t`.
 
@@ -5424,8 +5378,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio.h:231](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L231)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioObjGetDict](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L231)
 
 
@@ -5436,7 +5388,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Indirect PDF object carrying its object number, generation and stored value or stream. † |
 
 **LMX result type:** `ushort`.
 
@@ -5456,8 +5408,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio.h:232](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L232)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioObjGetGeneration](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L232)
 
 
@@ -5468,7 +5418,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Indirect PDF object carrying its object number, generation and stored value or stream. † |
 
 **LMX result type:** `size_t`.
 
@@ -5488,8 +5438,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio.h:233](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L233)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioObjGetLength](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L233)
 
 
@@ -5500,7 +5448,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Indirect PDF object carrying its object number, generation and stored value or stream. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -5520,8 +5468,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio.h:234](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L234)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioObjGetName](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L234)
 
 
@@ -5532,7 +5478,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Indirect PDF object carrying its object number, generation and stored value or stream. † |
 
 **LMX result type:** `size_t`.
 
@@ -5552,8 +5498,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio.h:235](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L235)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioObjGetNumber](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L235)
 
 
@@ -5564,7 +5508,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Indirect PDF object carrying its object number, generation and stored value or stream. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -5584,8 +5528,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pdfio.h:236](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L236)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioObjGetSubtype](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L236)
 
 
@@ -5596,7 +5538,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | Indirect PDF object carrying its object number, generation and stored value or stream. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -5615,8 +5557,6 @@ document\pdf\pdfio\pdfioObjGetType(input_obj)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio.h:237](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L237)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioObjGetType](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L237)
 
@@ -5850,7 +5790,7 @@ Source: [pdfio.h:242](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | Open PDF object stream whose read or write resources are finalized and released. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5869,8 +5809,6 @@ document\pdf\pdfio\pdfioStreamClose(input_st)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pdfio.h:244](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L244)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioStreamClose](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L244)
 
@@ -6259,7 +6197,7 @@ Source: [ttf.h:84](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 ```c
 extern void ttfDelete ( ttf_t * font )
@@ -6277,8 +6215,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ttf.h:85](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L85)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfDelete](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L85)
 
 
@@ -6289,7 +6225,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `int`.
 
@@ -6308,8 +6244,6 @@ document\pdf\pdfio\ttfGetAscent(input_font)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ttf.h:86](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L86)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetAscent](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L86)
 
@@ -6383,7 +6317,7 @@ Source: [ttf.h:88](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `int`.
 
@@ -6403,8 +6337,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ttf.h:89](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L89)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetCapHeight](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L89)
 
 
@@ -6415,7 +6347,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -6435,8 +6367,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ttf.h:90](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L90)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetCopyright](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L90)
 
 
@@ -6447,7 +6377,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `int`.
 
@@ -6466,8 +6396,6 @@ document\pdf\pdfio\ttfGetDescent(input_font)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ttf.h:91](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L91)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetDescent](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L91)
 
@@ -6512,7 +6440,7 @@ Source: [ttf.h:92](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -6532,8 +6460,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ttf.h:93](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L93)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetFamily](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L93)
 
 
@@ -6544,7 +6470,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `float`.
 
@@ -6564,8 +6490,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ttf.h:94](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L94)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetItalicAngle](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L94)
 
 
@@ -6576,7 +6500,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `int`.
 
@@ -6596,8 +6520,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ttf.h:95](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L95)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetMaxChar](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L95)
 
 
@@ -6608,7 +6530,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `int`.
 
@@ -6628,8 +6550,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ttf.h:96](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L96)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetMinChar](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L96)
 
 
@@ -6640,7 +6560,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `size_t`.
 
@@ -6659,8 +6579,6 @@ document\pdf\pdfio\ttfGetNumFonts(input_font)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ttf.h:97](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L97)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Typography](https://en.wikipedia.org/wiki/Typography) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetNumFonts](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L97)
 
@@ -6702,7 +6620,7 @@ Source: [ttf.h:98](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `ttf_stretch_t`.
 
@@ -6722,8 +6640,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ttf.h:99](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L99)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetStretch](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L99)
 
 
@@ -6734,7 +6650,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `ttf_style_t`.
 
@@ -6754,8 +6670,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ttf.h:100](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L100)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetStyle](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L100)
 
 
@@ -6766,7 +6680,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -6786,8 +6700,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ttf.h:101](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L101)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetVersion](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L101)
 
 
@@ -6798,7 +6710,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `ttf_weight_t`.
 
@@ -6817,8 +6729,6 @@ document\pdf\pdfio\ttfGetWeight(input_font)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ttf.h:103](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L103)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetWeight](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L103)
 
@@ -6861,7 +6771,7 @@ Source: [ttf.h:102](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `int`.
 
@@ -6881,8 +6791,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ttf.h:104](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L104)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfGetXHeight](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L104)
 
 
@@ -6893,7 +6801,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@ttf_t` | — |
+| `font` | `@ttf_t` | Loaded font object retaining its naming tables, glyph coverage, style and metric information. † |
 
 **LMX result type:** `native_bool`.
 
@@ -6912,7 +6820,5 @@ document\pdf\pdfio\ttfIsFixedPitch(input_font)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ttf.h:105](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L105)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: ttfIsFixedPitch](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L105)

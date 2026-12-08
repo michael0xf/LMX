@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_e17f29fd21dfb122"></a>
 ## `rtree_clone`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
+| `tr` | `@struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
 
 **Тип результата LMX:** `@struct_rtree`.
 
@@ -47,7 +49,7 @@ geo\rtree\rtree_clone(input_tr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@const_struct_rtree` | — |
+| `tr` | `@const_struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -79,10 +81,10 @@ geo\rtree\rtree_count(input_tr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
-| `min` | `const_double_ptr` | — |
-| `max` | `const_double_ptr` | — |
-| `data` | `const_void_ptr` | — |
+| `tr` | `@struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
+| `min` | `const_double_ptr` | Минимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `max` | `const_double_ptr` | Максимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `data` | `const_void_ptr` | Объект приложения для определения удаляемой записи по равенству указателя либо переданному сравнению. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -118,12 +120,12 @@ geo\rtree\rtree_delete(input_tr input_min input_max input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
-| `min` | `const_double_ptr` | — |
-| `max` | `const_double_ptr` | — |
-| `data` | `const_void_ptr` | — |
-| `compare` | `rtree_delete_with_comparator_compare_callback` | — |
-| `udata` | `@` | — |
+| `tr` | `@struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
+| `min` | `const_double_ptr` | Минимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `max` | `const_double_ptr` | Максимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `data` | `const_void_ptr` | Объект приложения для определения удаляемой записи по равенству указателя либо переданному сравнению. † |
+| `compare` | `rtree_delete_with_comparator_compare_callback` | Обработчик сравнения сохранённого кандидата с запрошенным для удаления объектом. † |
+| `udata` | `@` | Контекст приложения, передаваемый обработчику обхода либо сравнения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -157,7 +159,7 @@ geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
+| `tr` | `@struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
 
 ```c
 void rtree_free ( struct rtree * tr )
@@ -187,10 +189,10 @@ geo\rtree\rtree_free(input_tr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
-| `min` | `const_double_ptr` | — |
-| `max` | `const_double_ptr` | — |
-| `data` | `const_void_ptr` | — |
+| `tr` | `@struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
+| `min` | `const_double_ptr` | Минимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `max` | `const_double_ptr` | Максимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `data` | `const_void_ptr` | Указатель объекта приложения, связываемый со вставляемым ограничивающим прямоугольником. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -260,8 +262,8 @@ geo\rtree\rtree_new()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `malloc` | `allocator` | — |
-| `free` | `rtree_new_with_allocator_free_callback` | — |
+| `malloc` | `allocator` | Обработчик выделения динамической памяти для дерева и его узлов. † |
+| `free` | `rtree_new_with_allocator_free_callback` | Обработчик освобождения памяти, согласованный с обработчиком выделения памяти дерева. † |
 
 **Тип результата LMX:** `@struct_rtree`.
 
@@ -295,7 +297,7 @@ geo\rtree\rtree_new_with_allocator(input_malloc input_free)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
+| `tr` | `@struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
 
 ```c
 void rtree_opt_relaxed_atomics ( struct rtree * tr )
@@ -325,9 +327,9 @@ geo\rtree\rtree_opt_relaxed_atomics(input_tr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
-| `min` | `@double` | — |
-| `max` | `@double` | — |
+| `tr` | `@struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
+| `min` | `@double` | Принимает минимальную координату по каждой оси общей ограничивающей области дерева. † |
+| `max` | `@double` | Принимает максимальную координату по каждой оси общей ограничивающей области дерева. † |
 
 ```c
 void rtree_rect ( struct rtree * tr , double * min , double * max )
@@ -357,9 +359,9 @@ geo\rtree\rtree_rect(input_tr input_min input_max)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@const_struct_rtree` | — |
-| `iter` | `rtree_scan_iter_callback` | — |
-| `udata` | `@` | — |
+| `tr` | `@const_struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
+| `iter` | `rtree_scan_iter_callback` | Обработчик получения каждого выбранного прямоугольника и объекта; ложь прекращает обход. † |
+| `udata` | `@` | Контекст приложения, передаваемый обработчику обхода либо сравнения. † |
 
 ```c
 void rtree_scan ( const struct rtree * tr , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )
@@ -391,11 +393,11 @@ geo\rtree\rtree_scan(input_tr input_iter input_udata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@const_struct_rtree` | — |
-| `min` | `const_double_ptr` | — |
-| `max` | `const_double_ptr` | — |
-| `iter` | `rtree_search_iter_callback` | — |
-| `udata` | `@` | — |
+| `tr` | `@const_struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
+| `min` | `const_double_ptr` | Минимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `max` | `const_double_ptr` | Максимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `iter` | `rtree_search_iter_callback` | Обработчик получения каждого выбранного прямоугольника и объекта; ложь прекращает обход. † |
+| `udata` | `@` | Контекст приложения, передаваемый обработчику обхода либо сравнения. † |
 
 ```c
 void rtree_search ( const struct rtree * tr , const double * min , const double * max , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )
@@ -427,9 +429,9 @@ geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
-| `clone` | `rtree_set_item_callbacks_clone_callback` | — |
-| `free` | `rtree_set_item_callbacks_free_callback` | — |
+| `tr` | `@struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
+| `clone` | `rtree_set_item_callbacks_clone_callback` | Обработчик копирования объекта в принадлежащее дереву хранилище с сообщением об успехе копирования. † |
+| `free` | `rtree_set_item_callbacks_free_callback` | Обработчик освобождения объекта, когда дерево перестаёт его хранить. † |
 
 ```c
 void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const void * item , void * * into , void * udata ) , void ( * free ) ( const void * item , void * udata ) )
@@ -463,8 +465,8 @@ geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
-| `udata` | `@` | — |
+| `tr` | `@struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
+| `udata` | `@` | Контекст приложения, сохраняемый для обработчиков копирования и освобождения объектов дерева. † |
 
 ```c
 void rtree_set_udata ( struct rtree * tr , void * udata )

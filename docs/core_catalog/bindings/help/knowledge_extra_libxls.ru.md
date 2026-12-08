@@ -15,9 +15,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
-| `pWB` | `@xlsWorkBook` | — |
+| `s` | `const_char_ptr` | Закодированные байты исходной строки для преобразования в запрошенную выходную кодировку. † |
+| `len` | `size_t` | Число доступных исходных байтов, включая заголовок строки, если его читает get_string. † |
+| `pWB` | `@xlsWorkBook` | Состояние книги с версией BIFF, кодировками текста, общими строками, листами и таблицами форматирования. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -49,10 +49,10 @@ document\sheet\libxls\codepage_decode(input_s input_len input_pWB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
-| `is2` | `BYTE` | — |
-| `pWB` | `@xlsWorkBook` | — |
+| `s` | `const_char_ptr` | Запись строки BIFF, начинающаяся с закодированных полей длины и формата. † |
+| `len` | `size_t` | Число доступных исходных байтов, включая заголовок строки, если его читает get_string. † |
+| `is2` | `BYTE` | Ненулевое значение выбирает двухбайтовое поле длины строки, ноль — однобайтовое. † |
+| `pWB` | `@xlsWorkBook` | Состояние книги с версией BIFF, кодировками текста, общими строками, листами и таблицами форматирования. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -84,8 +84,8 @@ document\sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `s` | `const_char_ptr` | Закодированные байты исходной строки для преобразования в запрошенную выходную кодировку. † |
+| `len` | `size_t` | Число доступных исходных байтов, включая заголовок строки, если его читает get_string. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -117,9 +117,9 @@ document\sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
-| `pWB` | `@xlsWorkBook` | — |
+| `s` | `const_char_ptr` | Закодированные байты исходной строки для преобразования в запрошенную выходную кодировку. † |
+| `len` | `size_t` | Число доступных исходных байтов, включая заголовок строки, если его читает get_string. † |
+| `pWB` | `@xlsWorkBook` | Состояние книги с версией BIFF, кодировками текста, общими строками, листами и таблицами форматирования. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -181,7 +181,7 @@ document\sheet\libxls\verbose(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `debug` | `int` | — |
+| `debug` | `int` | Уровень подробности диагностического вывода библиотеки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -201,8 +201,6 @@ document\sheet\libxls\xls(input_debug)
 
 Источник: [xls.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -213,9 +211,9 @@ document\sheet\libxls\xls(input_debug)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWS` | `@xlsWorkSheet` | — |
-| `cellRow` | `WORD` | — |
-| `cellCol` | `WORD` | — |
+| `pWS` | `@xlsWorkSheet` | Состояние листа с записями строк, столбцов и ячеек, связанными с книгой. † |
+| `cellRow` | `WORD` | Индекс строки листа, начиная с нуля. † |
+| `cellCol` | `WORD` | Индекс столбца листа, начиная с нуля. † |
 
 **Тип результата LMX:** `@xlsCell`.
 
@@ -235,8 +233,6 @@ document\sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
 
 Источник: [xls.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L94)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -247,7 +243,7 @@ document\sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | Состояние книги с версией BIFF, кодировками текста, общими строками, листами и таблицами форматирования. † |
 
 ```c
 void xls_close_WB ( xlsWorkBook * pWB )
@@ -265,8 +261,6 @@ document\sheet\libxls\xls_close_WB(input_pWB)
 
 Источник: [xls.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L80)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -277,7 +271,7 @@ document\sheet\libxls\xls_close_WB(input_pWB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWS` | `@xlsWorkSheet` | — |
+| `pWS` | `@xlsWorkSheet` | Состояние листа с записями строк, столбцов и ячеек, связанными с книгой. † |
 
 ```c
 void xls_close_WS ( xlsWorkSheet * pWS )
@@ -295,8 +289,6 @@ document\sheet\libxls\xls_close_WS(input_pWS)
 
 Источник: [xls.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L87)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -307,7 +299,7 @@ document\sheet\libxls\xls_close_WS(input_pWS)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSI` | `@xlsSummaryInfo` | — |
+| `pSI` | `@xlsSummaryInfo` | Загруженные сводные свойства документа, включая автора, заголовок и связанные метаданные, для освобождения. † |
 
 ```c
 void xls_close_summaryInfo ( xlsSummaryInfo * pSI )
@@ -325,8 +317,6 @@ document\sheet\libxls\xls_close_summaryInfo(input_pSI)
 
 Источник: [xls.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L90)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -337,7 +327,7 @@ document\sheet\libxls\xls_close_summaryInfo(input_pSI)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | Состояние книги с версией BIFF, кодировками текста, общими строками, листами и таблицами форматирования. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -357,8 +347,6 @@ document\sheet\libxls\xls_getCSS(input_pWB)
 
 Источник: [xlstool.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -369,8 +357,8 @@ document\sheet\libxls\xls_getCSS(input_pWB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `color` | `const_WORD` | — |
-| `def` | `WORD` | — |
+| `color` | `const_WORD` | Индекс цвета палитры книги для определения цвета. † |
+| `def` | `WORD` | Индекс палитры по умолчанию, используемый при выходе запрошенного индекса за обычную палитру. † |
 
 **Тип результата LMX:** `DWORD`.
 
@@ -390,8 +378,6 @@ document\sheet\libxls\xls_getColor(input_color input_def)
 
 Источник: [xlstool.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L46)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -402,7 +388,7 @@ document\sheet\libxls\xls_getColor(input_color input_def)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `xls_error_t` | — |
+| `code` | `xls_error_t` | Код ошибки библиотеки, для которого запрашивается читаемое пояснение. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -421,8 +407,6 @@ document\sheet\libxls\xls_getError(input_code)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xls.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L67)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
@@ -464,8 +448,8 @@ document\sheet\libxls\xls_getVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
-| `num` | `int` | — |
+| `pWB` | `@xlsWorkBook` | Состояние книги с версией BIFF, кодировками текста, общими строками, листами и таблицами форматирования. † |
+| `num` | `int` | Индекс открываемого листа в книге, начиная с нуля. † |
 
 **Тип результата LMX:** `@xlsWorkSheet`.
 
@@ -485,8 +469,6 @@ document\sheet\libxls\xls_getWorkSheet(input_pWB input_num)
 
 Источник: [xls.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L86)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -497,9 +479,9 @@ document\sheet\libxls\xls_getWorkSheet(input_pWB input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
-| `cell` | `@struct_st_cell_data` | — |
-| `label` | `@BYTE` | — |
+| `pWB` | `@xlsWorkBook` | Состояние книги с версией BIFF, кодировками текста, общими строками, листами и таблицами форматирования. † |
+| `cell` | `@struct_st_cell_data` | Разобранная запись ячейки с видом ячейки, числовым значением и индексом форматирования. † |
+| `label` | `@BYTE` | Закодированное содержимое метки BIFF либо индекс общей строки для записей строковых ячеек. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -519,8 +501,6 @@ document\sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
 
 Источник: [xlstool.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -531,8 +511,8 @@ document\sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `const_char_ptr` | — |
-| `charset` | `const_char_ptr` | — |
+| `file` | `const_char_ptr` | Путь двоичной книги XLS для открытия. † |
+| `charset` | `const_char_ptr` | Запрошенная выходная кодировка декодированных строк книги, обычно UTF-8. † |
 
 **Тип результата LMX:** `@xlsWorkBook`.
 
@@ -564,10 +544,10 @@ document\sheet\libxls\xls_open(input_file input_charset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uchar_ptr` | — |
+| `data` | `const_uchar_ptr` | Байты двоичной книги XLS в памяти для открытия. † |
 | `data_len` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `charset` | `const_char_ptr` | — |
-| `outError` | `@xls_error_t` | — |
+| `charset` | `const_char_ptr` | Запрошенная выходная кодировка декодированных строк книги, обычно UTF-8. † |
+| `outError` | `@xls_error_t` | Необязательное место записи кода ошибки открытия книги. † |
 
 **Тип результата LMX:** `@xlsWorkBook`.
 
@@ -597,9 +577,9 @@ document\sheet\libxls\xls_open_buffer(input_data input_data_len input_charset in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `const_char_ptr` | — |
+| `file` | `const_char_ptr` | Путь двоичной книги XLS для открытия. † |
 | `charset` | `const_char_ptr` | 8-битный encoding для преобразования 16-битных strings spreadsheet; по умолчанию UTF-8. |
-| `outError` | `@xls_error_t` | — |
+| `outError` | `@xls_error_t` | Необязательное место записи кода ошибки открытия книги. † |
 
 **Тип результата LMX:** `@xlsWorkBook`.
 
@@ -631,7 +611,7 @@ document\sheet\libxls\xls_open_file(input_file input_charset input_outError)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | Состояние книги с версией BIFF, кодировками текста, общими строками, листами и таблицами форматирования. † |
 
 **Тип результата LMX:** `xls_error_t`.
 
@@ -651,8 +631,6 @@ document\sheet\libxls\xls_parseWorkBook(input_pWB)
 
 Источник: [xls.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L72)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -663,7 +641,7 @@ document\sheet\libxls\xls_parseWorkBook(input_pWB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWS` | `@xlsWorkSheet` | — |
+| `pWS` | `@xlsWorkSheet` | Состояние листа с записями строк, столбцов и ячеек, связанными с книгой. † |
 
 **Тип результата LMX:** `xls_error_t`.
 
@@ -683,8 +661,6 @@ document\sheet\libxls\xls_parseWorkSheet(input_pWS)
 
 Источник: [xls.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L73)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -695,8 +671,8 @@ document\sheet\libxls\xls_parseWorkSheet(input_pWS)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWS` | `@xlsWorkSheet` | — |
-| `cellRow` | `WORD` | — |
+| `pWS` | `@xlsWorkSheet` | Состояние листа с записями строк, столбцов и ячеек, связанными с книгой. † |
+| `cellRow` | `WORD` | Индекс строки листа, начиная с нуля. † |
 
 **Тип результата LMX:** `@xlsRow`.
 
@@ -728,7 +704,7 @@ document\sheet\libxls\xls_row(input_pWS input_cellRow)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handler` | `xls_formula_handler` | — |
+| `handler` | `xls_formula_handler` | Обработчик приложения, получающий записи формул при разборе листа. † |
 
 ```c
 void xls_set_formula_hander ( xls_formula_handler handler )
@@ -746,8 +722,6 @@ document\sheet\libxls\xls_set_formula_hander(input_handler)
 
 Источник: [xls.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -758,7 +732,7 @@ document\sheet\libxls\xls_set_formula_hander(input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bof` | `@BOF` | — |
+| `bof` | `@BOF` | Заголовок записи BIFF, идентификатор и размер содержимого которого выводятся. † |
 
 ```c
 void xls_showBOF ( BOF * bof )
@@ -776,8 +750,6 @@ document\sheet\libxls\xls_showBOF(input_bof)
 
 Источник: [xlstool.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -788,7 +760,7 @@ document\sheet\libxls\xls_showBOF(input_bof)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | Состояние книги с версией BIFF, кодировками текста, общими строками, листами и таблицами форматирования. † |
 
 ```c
 void xls_showBookInfo ( xlsWorkBook * pWB )
@@ -806,8 +778,6 @@ document\sheet\libxls\xls_showBookInfo(input_pWB)
 
 Источник: [xlstool.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -818,7 +788,7 @@ document\sheet\libxls\xls_showBookInfo(input_pWB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `@struct_st_cell_data` | — |
+| `cell` | `@struct_st_cell_data` | Разобранная запись ячейки, координаты, значение и сведения о формате которой выводятся. † |
 
 ```c
 void xls_showCell ( struct st_cell_data * cell )
@@ -836,8 +806,6 @@ document\sheet\libxls\xls_showCell(input_cell)
 
 Источник: [xlstool.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -848,7 +816,7 @@ document\sheet\libxls\xls_showCell(input_cell)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@struct_st_colinfo_data` | — |
+| `col` | `@struct_st_colinfo_data` | Запись формата столбцов, диапазон, ширина и сведения о форматировании которой выводятся. † |
 
 ```c
 void xls_showColinfo ( struct st_colinfo_data * col )
@@ -866,8 +834,6 @@ document\sheet\libxls\xls_showColinfo(input_col)
 
 Источник: [xlstool.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L50)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -878,7 +844,7 @@ document\sheet\libxls\xls_showColinfo(input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@struct_st_font_data` | — |
+| `font` | `@struct_st_font_data` | Запись шрифта книги, имя и атрибуты начертания которой выводятся. † |
 
 ```c
 void xls_showFont ( struct st_font_data * font )
@@ -896,8 +862,6 @@ document\sheet\libxls\xls_showFont(input_font)
 
 Источник: [xlstool.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L52)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -908,7 +872,7 @@ document\sheet\libxls\xls_showFont(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `@struct_st_format_data` | — |
+| `format` | `@struct_st_format_data` | Запись числового формата, идентификатор и строка формата которой выводятся. † |
 
 ```c
 void xls_showFormat ( struct st_format_data * format )
@@ -926,8 +890,6 @@ document\sheet\libxls\xls_showFormat(input_format)
 
 Источник: [xlstool.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -938,7 +900,7 @@ document\sheet\libxls\xls_showFormat(input_format)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `row` | `@struct_st_row_data` | — |
+| `row` | `@struct_st_row_data` | Запись строки листа, границы и атрибуты которой выводятся. † |
 
 ```c
 void xls_showROW ( struct st_row_data * row )
@@ -956,8 +918,6 @@ document\sheet\libxls\xls_showROW(input_row)
 
 Источник: [xlstool.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L49)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -968,7 +928,7 @@ document\sheet\libxls\xls_showROW(input_row)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xf` | `@XF8` | — |
+| `xf` | `@XF8` | Запись расширенного формата BIFF с атрибутами шрифта, числового формата и стиля ячейки для вывода. † |
 
 ```c
 void xls_showXF ( XF8 * xf )
@@ -986,8 +946,6 @@ document\sheet\libxls\xls_showXF(input_xf)
 
 Источник: [xlstool.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
 
 
@@ -998,7 +956,7 @@ document\sheet\libxls\xls_showXF(input_xf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | Состояние книги с версией BIFF, кодировками текста, общими строками, листами и таблицами форматирования. † |
 
 **Тип результата LMX:** `@xlsSummaryInfo`.
 

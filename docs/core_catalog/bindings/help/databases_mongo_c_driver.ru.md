@@ -41,7 +41,7 @@ BSON_EXPORT ( void ) bcon_append ( bson_t * bson , ... ) BSON_GNUC_NULL_TERMINAT
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bson` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `ctx` | `@bcon_append_ctx_t` | — |
+| `ctx` | `@bcon_append_ctx_t` | Контекст построения BCON со стеком вложенности при добавлении документов и массивов BSON. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -66,7 +66,7 @@ BSON_EXPORT ( void ) bcon_append_ctx ( bson_t * bson , bcon_append_ctx_t * ctx ,
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@bcon_append_ctx_t` | — |
+| `ctx` | `@bcon_append_ctx_t` | Контекст построения BCON со стеком вложенности при добавлении документов и массивов BSON. † |
 
 ```c
 BSON_EXPORT ( void ) bcon_append_ctx_init ( bcon_append_ctx_t * ctx )
@@ -84,8 +84,6 @@ db\document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
 
 Источник: [bson-bcon.h:203](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L203)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -97,7 +95,7 @@ db\document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bson` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `ctx` | `@bcon_append_ctx_t` | — |
+| `ctx` | `@bcon_append_ctx_t` | Контекст построения BCON со стеком вложенности при добавлении документов и массивов BSON. † |
 | `va` | `@va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 ```c
@@ -122,7 +120,7 @@ db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bson-bcon.c:721](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.c#L721) · [bson-bcon.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L201) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
+Источник: [bson-bcon.c:721](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.c#L721) · [bson-bcon.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L201) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27) · [bson-bcon.c:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-bcon.c#L721)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -134,7 +132,7 @@ db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `native_bool` | — |
+| `_t` | `native_bool` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -154,8 +152,6 @@ db\document\mongo_c_driver\bcon_ensure_bool(input__t)
 
 Источник: [bson-bcon.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L67)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -166,7 +162,7 @@ db\document\mongo_c_driver\bcon_ensure_bool(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `@native_bool` | — |
+| `_t` | `@native_bool` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `@native_bool`.
 
@@ -185,8 +181,6 @@ db\document\mongo_c_driver\bcon_ensure_bool_ptr(input__t)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [bson-bcon.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L68)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -258,7 +252,7 @@ db\document\mongo_c_driver\bcon_ensure_bson_ptr(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `bson_type_t` | — |
+| `_t` | `bson_type_t` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `bson_type_t`.
 
@@ -277,8 +271,6 @@ db\document\mongo_c_driver\bcon_ensure_bson_type(input__t)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [bson-bcon.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L69)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -350,7 +342,7 @@ db\document\mongo_c_driver\bcon_ensure_const_bson_ptr(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `const_char_ptr` | — |
+| `_t` | `const_char_ptr` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -370,8 +362,6 @@ db\document\mongo_c_driver\bcon_ensure_const_char_ptr(input__t)
 
 Источник: [bson-bcon.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -382,7 +372,7 @@ db\document\mongo_c_driver\bcon_ensure_const_char_ptr(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `const_char_ptr_ptr` | — |
+| `_t` | `const_char_ptr_ptr` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `const_char_ptr_ptr`.
 
@@ -401,8 +391,6 @@ db\document\mongo_c_driver\bcon_ensure_const_char_ptr_ptr(input__t)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [bson-bcon.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L49)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -504,7 +492,7 @@ db\document\mongo_c_driver\bcon_ensure_const_oid_ptr_ptr(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `const_uint8_t_ptr` | — |
+| `_t` | `const_uint8_t_ptr` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `const_uint8_t_ptr`.
 
@@ -524,8 +512,6 @@ db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr(input__t)
 
 Источник: [bson-bcon.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -536,7 +522,7 @@ db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `const_uint8_t_ptr_ptr` | — |
+| `_t` | `const_uint8_t_ptr_ptr` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `const_uint8_t_ptr_ptr`.
 
@@ -556,8 +542,6 @@ db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr_ptr(input__t)
 
 Источник: [bson-bcon.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -568,7 +552,7 @@ db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr_ptr(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `double` | — |
+| `_t` | `double` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `double`.
 
@@ -588,8 +572,6 @@ db\document\mongo_c_driver\bcon_ensure_double(input__t)
 
 Источник: [bson-bcon.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L50)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -600,7 +582,7 @@ db\document\mongo_c_driver\bcon_ensure_double(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `@double` | — |
+| `_t` | `@double` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `@double`.
 
@@ -620,8 +602,6 @@ db\document\mongo_c_driver\bcon_ensure_double_ptr(input__t)
 
 Источник: [bson-bcon.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -632,7 +612,7 @@ db\document\mongo_c_driver\bcon_ensure_double_ptr(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `int32_t` | — |
+| `_t` | `int32_t` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -652,8 +632,6 @@ db\document\mongo_c_driver\bcon_ensure_int32(input__t)
 
 Источник: [bson-bcon.h:62](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L62)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -664,7 +642,7 @@ db\document\mongo_c_driver\bcon_ensure_int32(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `@int32_t` | — |
+| `_t` | `@int32_t` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `@int32_t`.
 
@@ -684,8 +662,6 @@ db\document\mongo_c_driver\bcon_ensure_int32_ptr(input__t)
 
 Источник: [bson-bcon.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L63)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -696,7 +672,7 @@ db\document\mongo_c_driver\bcon_ensure_int32_ptr(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `int64_t` | — |
+| `_t` | `int64_t` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -716,8 +692,6 @@ db\document\mongo_c_driver\bcon_ensure_int64(input__t)
 
 Источник: [bson-bcon.h:64](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L64)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -728,7 +702,7 @@ db\document\mongo_c_driver\bcon_ensure_int64(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `@int64_t` | — |
+| `_t` | `@int64_t` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `@int64_t`.
 
@@ -748,8 +722,6 @@ db\document\mongo_c_driver\bcon_ensure_int64_ptr(input__t)
 
 Источник: [bson-bcon.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L65)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -760,7 +732,7 @@ db\document\mongo_c_driver\bcon_ensure_int64_ptr(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `bson_subtype_t` | — |
+| `_t` | `bson_subtype_t` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `bson_subtype_t`.
 
@@ -780,8 +752,6 @@ db\document\mongo_c_driver\bcon_ensure_subtype(input__t)
 
 Источник: [bson-bcon.h:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -792,7 +762,7 @@ db\document\mongo_c_driver\bcon_ensure_subtype(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `@bson_subtype_t` | — |
+| `_t` | `@bson_subtype_t` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `@bson_subtype_t`.
 
@@ -812,8 +782,6 @@ db\document\mongo_c_driver\bcon_ensure_subtype_ptr(input__t)
 
 Источник: [bson-bcon.h:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -824,7 +792,7 @@ db\document\mongo_c_driver\bcon_ensure_subtype_ptr(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `uint32_t` | — |
+| `_t` | `uint32_t` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -844,8 +812,6 @@ db\document\mongo_c_driver\bcon_ensure_uint32(input__t)
 
 Источник: [bson-bcon.h:58](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L58)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -856,7 +822,7 @@ db\document\mongo_c_driver\bcon_ensure_uint32(input__t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_t` | `@uint32_t` | — |
+| `_t` | `@uint32_t` | Значение или адрес памяти, проходящий проверку C-типа BCON при компиляции; помощник возвращает его без изменения. † |
 
 **Тип результата LMX:** `@uint32_t`.
 
@@ -875,8 +841,6 @@ db\document\mongo_c_driver\bcon_ensure_uint32_ptr(input__t)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [bson-bcon.h:59](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L59)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -916,7 +880,7 @@ BSON_EXPORT ( bool ) bcon_extract ( bson_t * bson , ... ) BSON_GNUC_NULL_TERMINA
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bson` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `ctx` | `@bcon_extract_ctx_t` | — |
+| `ctx` | `@bcon_extract_ctx_t` | Контекст извлечения BCON со стеком вложенности и текущим обходом BSON. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -941,7 +905,7 @@ BSON_EXPORT ( void ) bcon_extract_ctx ( bson_t * bson , bcon_extract_ctx_t * ctx
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@bcon_extract_ctx_t` | — |
+| `ctx` | `@bcon_extract_ctx_t` | Контекст извлечения BCON со стеком вложенности и текущим обходом BSON. † |
 
 ```c
 BSON_EXPORT ( void ) bcon_extract_ctx_init ( bcon_extract_ctx_t * ctx )
@@ -959,8 +923,6 @@ db\document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
 
 Источник: [bson-bcon.h:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L206)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -972,7 +934,7 @@ db\document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bson` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `ctx` | `@bcon_extract_ctx_t` | — |
+| `ctx` | `@bcon_extract_ctx_t` | Контекст извлечения BCON со стеком вложенности и текущим обходом BSON. † |
 | `ap` | `@va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -1001,7 +963,7 @@ db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bson-bcon.c:804](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.c#L804) · [bson-bcon.h:212](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L212) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
+Источник: [bson-bcon.c:804](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.c#L804) · [bson-bcon.h:212](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L212) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27) · [bson-bcon.c:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-bcon.c#L804)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -1014,7 +976,7 @@ db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bson` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `ctx` | `@bcon_extract_ctx_t` | — |
+| `ctx` | `@bcon_extract_ctx_t` | Контекст извлечения BCON со стеком вложенности и текущим обходом BSON. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -1041,7 +1003,7 @@ BSON_EXPORT ( bool ) bcon_extract_va ( bson_t * bson , bcon_extract_ctx_t * ctx 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `unused` | `@` | — |
+| `unused` | `@` | Неиспользуемый фиксированный аргумент, задающий начало вариативного интерфейса построения BCON. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -2777,7 +2739,7 @@ document\bson\mongo_c_driver\bson_array_alloc0(input_num_elems input_elem_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bson` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Принимает длину результирующего текста или строки в байтах. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2808,7 +2770,7 @@ document\bson\mongo_c_driver\bson_array_as_canonical_extended_json(input_bson in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bson` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Принимает длину результирующего текста или строки в байтах. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2839,7 +2801,7 @@ document\bson\mongo_c_driver\bson_array_as_legacy_extended_json(input_bson input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bson` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Принимает длину результирующего текста или строки в байтах. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -3014,9 +2976,9 @@ document\bson\mongo_c_driver\bson_array_builder_append_array_from_vector(input_b
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Постепенно собираемый массив BSON: накопленные элементы и следующий числовой индекс ключа, используемый при добавлении элемента. |
-| `subtype` | `bson_subtype_t` | — |
-| `binary` | `const_uint8_t_ptr` | — |
-| `length` | `uint32_t` | — |
+| `subtype` | `bson_subtype_t` | Подтип двоичного значения BSON, определяющий представление полезных данных. † |
+| `binary` | `const_uint8_t_ptr` | Исходные байты для добавления как двоичного значения BSON. † |
+| `length` | `uint32_t` | Длина двоичных полезных данных BSON в байтах. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -3047,9 +3009,9 @@ document\bson\mongo_c_driver\bson_array_builder_append_binary(input_bab input_su
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Постепенно собираемый массив BSON: накопленные элементы и следующий числовой индекс ключа, используемый при добавлении элемента. |
-| `subtype` | `bson_subtype_t` | — |
-| `binary` | `@@uint8_t` | — |
-| `length` | `uint32_t` | — |
+| `subtype` | `bson_subtype_t` | Подтип двоичного значения BSON, определяющий представление полезных данных. † |
+| `binary` | `@@uint8_t` | Принимает неинициализированную область полезных данных нового двоичного значения BSON для прямого заполнения. † |
+| `length` | `uint32_t` | Длина двоичных полезных данных BSON в байтах. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -3111,7 +3073,7 @@ document\bson\mongo_c_driver\bson_array_builder_append_bool(input_bab input_valu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Постепенно собираемый массив BSON: накопленные элементы и следующий числовой индекс ключа, используемый при добавлении элемента. |
-| `javascript` | `const_char_ptr` | — |
+| `javascript` | `const_char_ptr` | Исходный JavaScript-текст, сохраняемый как значение BSON code. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -3142,7 +3104,7 @@ document\bson\mongo_c_driver\bson_array_builder_append_code(input_bab input_java
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Постепенно собираемый массив BSON: накопленные элементы и следующий числовой индекс ключа, используемый при добавлении элемента. |
-| `javascript` | `const_char_ptr` | — |
+| `javascript` | `const_char_ptr` | Исходный JavaScript-текст, сохраняемый как значение BSON code. † |
 | `scope` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 
 **Тип результата LMX:** `native_bool`.
@@ -3205,7 +3167,7 @@ document\bson\mongo_c_driver\bson_array_builder_append_date_time(input_bab input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Постепенно собираемый массив BSON: накопленные элементы и следующий числовой индекс ключа, используемый при добавлении элемента. |
-| `collection` | `const_char_ptr` | — |
+| `collection` | `const_char_ptr` | Пространство имён коллекции, сохраняемое в устаревшем значении BSON DBPointer. † |
 | `oid` | `@const_bson_oid_t` | Идентификатор объекта BSON. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -3656,8 +3618,8 @@ document\bson\mongo_c_driver\bson_array_builder_append_oid(input_bab input_oid)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Постепенно собираемый массив BSON: накопленные элементы и следующий числовой индекс ключа, используемый при добавлении элемента. |
-| `regex` | `const_char_ptr` | — |
-| `options` | `const_char_ptr` | — |
+| `regex` | `const_char_ptr` | Шаблон регулярного выражения, сохраняемый как значение BSON regex. † |
+| `options` | `const_char_ptr` | Буквы параметров регулярного выражения, сохраняемые с шаблоном. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -3688,9 +3650,9 @@ document\bson\mongo_c_driver\bson_array_builder_append_regex(input_bab input_reg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Постепенно собираемый массив BSON: накопленные элементы и следующий числовой индекс ключа, используемый при добавлении элемента. |
-| `regex` | `const_char_ptr` | — |
+| `regex` | `const_char_ptr` | Шаблон регулярного выражения, сохраняемый как значение BSON regex. † |
 | `regex_length` | `int` | Длина или размер данных, на которые ссылается `regex`. † |
-| `options` | `const_char_ptr` | — |
+| `options` | `const_char_ptr` | Буквы параметров регулярного выражения, сохраняемые с шаблоном. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -3722,7 +3684,7 @@ document\bson\mongo_c_driver\bson_array_builder_append_regex_w_len(input_bab inp
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Постепенно собираемый массив BSON: накопленные элементы и следующий числовой индекс ключа, используемый при добавлении элемента. |
 | `value` | `const_char_ptr` | Значение, записываемое операцией в поле BSON или элемент вектора. † |
-| `length` | `int` | — |
+| `length` | `int` | Длина исходного текста в байтах с соглашением API о завершающем NUL, если оно поддержано. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -3784,8 +3746,8 @@ document\bson\mongo_c_driver\bson_array_builder_append_time_t(input_bab input_va
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Постепенно собираемый массив BSON: накопленные элементы и следующий числовой индекс ключа, используемый при добавлении элемента. |
-| `timestamp` | `uint32_t` | — |
-| `increment` | `uint32_t` | — |
+| `timestamp` | `uint32_t` | Компонент секунд логической временной метки BSON. † |
+| `increment` | `uint32_t` | Компонент приращения или порядка, сопровождающий секунды временной метки. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -3878,7 +3840,7 @@ document\bson\mongo_c_driver\bson_array_builder_append_undefined(input_bab)
 |---|---|---|
 | `bab` | `@bson_array_builder_t` | Постепенно собираемый массив BSON: накопленные элементы и следующий числовой индекс ключа, используемый при добавлении элемента. |
 | `value` | `const_char_ptr` | Значение, записываемое операцией в поле BSON или элемент вектора. † |
-| `length` | `int` | — |
+| `length` | `int` | Длина исходного текста в байтах с соглашением API о завершающем NUL, если оно поддержано. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -4376,8 +4338,8 @@ document\bson\mongo_c_driver\bson_as_relaxed_extended_json(input_bson input_leng
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `endptr` | `@@char` | — |
-| `base` | `int` | — |
+| `endptr` | `@@char` | Принимает позицию сразу после разобранного текста целого. † |
+| `base` | `int` | Основание системы счисления для разбора ASCII-текста целого. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -4417,7 +4379,7 @@ document\bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_bas
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bson-string.c:400](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.c#L400) · [bson-string.h:60](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L60)
+Источник: [bson-string.c:400](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.c#L400) · [bson-string.h:60](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L60) · [bson-string.c:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.c#L400)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -4489,9 +4451,9 @@ document\bson\mongo_c_driver\bson_bcone_magic()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `required_major` | `int` | — |
-| `required_minor` | `int` | — |
-| `required_micro` | `int` | — |
+| `required_major` | `int` | Требуемый компонент версии для проверки совместимости библиотеки. † |
+| `required_minor` | `int` | Требуемый компонент версии для проверки совместимости библиотеки. † |
+| `required_micro` | `int` | Требуемый компонент версии для проверки совместимости библиотеки. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -4513,7 +4475,7 @@ document\bson\mongo_c_driver\bson_check_version(input_required_major input_requi
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bson-version-functions.c:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L65) · [bson-version-functions.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L37)
+Источник: [bson-version-functions.c:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L65) · [bson-version-functions.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L37) · [bson-version-functions.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-version-functions.c#L65)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -4736,7 +4698,7 @@ document\bson\mongo_c_driver\bson_copy_to(input_src input_dst)
 |---|---|---|
 | `src` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `dst` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `first_exclude` | `const_char_ptr` | — |
+| `first_exclude` | `const_char_ptr` | Первое имя поля, исключаемого при копировании BSON-документа. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -4763,7 +4725,7 @@ BSON_EXPORT ( void ) bson_copy_to_excluding_noinit ( const bson_t * src , bson_t
 |---|---|---|
 | `src` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `dst` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `first_exclude` | `const_char_ptr` | — |
+| `first_exclude` | `const_char_ptr` | Первое имя поля, исключаемого при копировании BSON-документа. † |
 | `args` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 ```c
@@ -4854,7 +4816,7 @@ document\bson\mongo_c_driver\bson_decimal128_from_string(input_string input_dec)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `len` | `int` | — |
+| `len` | `int` | Длина десятичного текста в байтах для разбора в Decimal128. † |
 | `dec` | `@bson_decimal128_t` | Значение BSON decimal128, сохранённое в двух словах с кодировкой знака, показателя степени и десятичного коэффициента. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -5295,7 +5257,7 @@ document\bson\mongo_c_driver\bson_get_version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tv` | `@struct_timeval` | — |
+| `tv` | `@struct_timeval` | Принимает время часов реального времени в секундах и микросекундах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5314,8 +5276,6 @@ document\bson\mongo_c_driver\bson_gettimeofday(input_tv)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [bson-clock.h:35](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-clock.h#L35)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -5407,8 +5367,8 @@ document\bson\mongo_c_driver\bson_init(input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bson` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `data` | `const_char_ptr` | — |
-| `len` | `native_ssize_t` | — |
+| `data` | `const_char_ptr` | Входные байты JSON в UTF-8 для разбора в BSON. † |
+| `len` | `native_ssize_t` | Длина JSON-ввода в байтах с соглашением API о строке с завершающим нулём, если оно поддержано. † |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
 **Тип результата LMX:** `native_bool`.
@@ -5471,7 +5431,7 @@ document\bson\mongo_c_driver\bson_init_static(input_b input_data input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `uint32_t` | — |
+| `v` | `uint32_t` | Беззнаковое целое для проверки на степень двойки. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -5491,8 +5451,6 @@ document\bson\mongo_c_driver\bson_is_power_of_two(input_v)
 
 Источник: [bson-types.h:466](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-types.h#L466)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -5503,7 +5461,7 @@ document\bson\mongo_c_driver\bson_is_power_of_two(input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `int` | — |
+| `c` | `int` | Код символа для проверки на пробел ASCII. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -5522,8 +5480,6 @@ document\bson\mongo_c_driver\bson_isspace(input_c)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [bson-string.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L66)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -6122,7 +6078,7 @@ document\bson\mongo_c_driver\bson_iter_double_unsafe(input_iter)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@const_bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
-| `length` | `@uint32_t` | — |
+| `length` | `@uint32_t` | Принимает длину результирующего текста или строки в байтах. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -6215,7 +6171,7 @@ document\bson\mongo_c_driver\bson_iter_find_case(input_iter input_key)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@bson_iter_t` | Параметр передаёт входные данные и изменяется вызовом: in/out. |
-| `dotkey` | `const_char_ptr` | — |
+| `dotkey` | `const_char_ptr` | Путь поля с разделителями-точками для поиска вложенного элемента BSON. † |
 | `descendant` | `@bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
 
 **Тип результата LMX:** `native_bool`.
@@ -6407,8 +6363,8 @@ document\bson\mongo_c_driver\bson_iter_init_find_w_len(input_iter input_bson inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
-| `data` | `const_uint8_t_ptr` | — |
-| `length` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Байты закодированного BSON-документа для обхода. † |
+| `length` | `size_t` | Доступная длина закодированного BSON-документа в байтах. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -6439,9 +6395,9 @@ document\bson\mongo_c_driver\bson_iter_init_from_data(input_iter input_data inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
-| `data` | `const_uint8_t_ptr` | — |
-| `length` | `size_t` | — |
-| `offset` | `uint32_t` | — |
+| `data` | `const_uint8_t_ptr` | Байты закодированного BSON-документа для обхода. † |
+| `length` | `size_t` | Доступная длина закодированного BSON-документа в байтах. † |
+| `offset` | `uint32_t` | Байтовое смещение элемента BSON внутри переданного сериализованного документа. † |
 | `keylen` | `uint32_t` | Длина имени поля BSON. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -6811,7 +6767,7 @@ document\bson\mongo_c_driver\bson_iter_oid_unsafe(input_iter)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@bson_iter_t` | Iterator bson_iter_t. |
-| `subtype` | `bson_subtype_t` | — |
+| `subtype` | `bson_subtype_t` | Подтип двоичного значения BSON, определяющий представление полезных данных. † |
 | `binary_len` | `@uint32_t` | Место записи длины binary. |
 | `binary` | `@@uint8_t` | Место записи pointer на binary data. |
 
@@ -6842,7 +6798,7 @@ document\bson\mongo_c_driver\bson_iter_overwrite_binary(input_iter input_subtype
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
-| `value` | `native_bool` | — |
+| `value` | `native_bool` | Новое скалярное значение элемента BSON в позиции итератора. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_overwrite_bool ( bson_iter_t * iter , bool value )
@@ -6871,7 +6827,7 @@ document\bson\mongo_c_driver\bson_iter_overwrite_bool(input_iter input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
-| `value` | `int64_t` | — |
+| `value` | `int64_t` | Значение даты и времени BSON в миллисекундах с начала эпохи Unix. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_overwrite_date_time ( bson_iter_t * iter , int64_t value )
@@ -6929,7 +6885,7 @@ document\bson\mongo_c_driver\bson_iter_overwrite_decimal128(input_iter input_val
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
-| `value` | `double` | — |
+| `value` | `double` | Новое скалярное значение элемента BSON в позиции итератора. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_overwrite_double ( bson_iter_t * iter , double value )
@@ -6958,7 +6914,7 @@ document\bson\mongo_c_driver\bson_iter_overwrite_double(input_iter input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
-| `value` | `int32_t` | — |
+| `value` | `int32_t` | Новое скалярное значение элемента BSON в позиции итератора. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_overwrite_int32 ( bson_iter_t * iter , int32_t value )
@@ -6987,7 +6943,7 @@ document\bson\mongo_c_driver\bson_iter_overwrite_int32(input_iter input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
-| `value` | `int64_t` | — |
+| `value` | `int64_t` | Новое скалярное значение элемента BSON в позиции итератора. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_overwrite_int64 ( bson_iter_t * iter , int64_t value )
@@ -7045,8 +7001,8 @@ document\bson\mongo_c_driver\bson_iter_overwrite_oid(input_iter input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
-| `timestamp` | `uint32_t` | — |
-| `increment` | `uint32_t` | — |
+| `timestamp` | `uint32_t` | Компонент секунд логической временной метки BSON. † |
+| `increment` | `uint32_t` | Компонент приращения или порядка, сопровождающий секунды временной метки. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_overwrite_timestamp ( bson_iter_t * iter , uint32_t timestamp , uint32_t increment )
@@ -7106,7 +7062,7 @@ document\bson\mongo_c_driver\bson_iter_recurse(input_iter input_child)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@const_bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
-| `options` | `const_char_ptr_ptr` | — |
+| `options` | `const_char_ptr_ptr` | Принимает строку параметров регулярного выражения BSON. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -7260,7 +7216,7 @@ document\bson\mongo_c_driver\bson_iter_timestamp(input_iter input_timestamp inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@const_bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
-| `tv` | `@struct_timeval` | — |
+| `tv` | `@struct_timeval` | Принимает дату и время BSON, преобразованные в секунды и микросекунды. † |
 
 ```c
 BSON_EXPORT ( void ) bson_iter_timeval ( const bson_iter_t * iter , struct timeval * tv )
@@ -7445,7 +7401,7 @@ document\bson\mongo_c_driver\bson_iter_utf8_len_unsafe(input_iter)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@const_bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Принимает длину результирующего текста или строки в байтах. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -7467,7 +7423,7 @@ document\bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bson-iter.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L377) · [bson-iter.h:385](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L385) · [bson-types.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-types.h#L322)
+Источник: [bson-iter.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L377) · [bson-iter.h:385](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L385) · [bson-types.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-types.h#L322) · [bson-iter.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L377)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -7510,8 +7466,8 @@ document\bson\mongo_c_driver\bson_iter_value(input_iter)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@bson_iter_t` | Итератор полей BSON, хранящий положение текущих ключа и значения в буфере закодированного документа. |
-| `visitor` | `@const_bson_visitor_t` | — |
-| `data` | `@` | — |
+| `visitor` | `@const_bson_visitor_t` | Таблица обработчиков по типам BSON для обхода элементов документа. † |
+| `data` | `@` | Контекст приложения для обработчиков обхода BSON. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -7542,8 +7498,8 @@ document\bson\mongo_c_driver\bson_iter_visit_all(input_iter input_visitor input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@bson_json_reader_t` | Считыватель JSON, формирующий документы BSON. † |
-| `data` | `const_uint8_t_ptr` | — |
-| `len` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Входные байты JSON в UTF-8 для разбора в BSON. † |
+| `len` | `size_t` | Длина JSON-ввода в байтах с соглашением API о строке с завершающим нулём, если оно поддержано. † |
 
 ```c
 BSON_EXPORT ( void ) bson_json_data_reader_ingest ( bson_json_reader_t * reader , const uint8_t * data , size_t len )
@@ -7571,8 +7527,8 @@ document\bson\mongo_c_driver\bson_json_data_reader_ingest(input_reader input_dat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `allow_multiple` | `native_bool` | — |
-| `size` | `size_t` | — |
+| `allow_multiple` | `native_bool` | Настройка совместимости для приёма нескольких документов JSON; сохранённая реализация JSON-ридера игнорирует это значение. † |
+| `size` | `size_t` | Размер буфера чтения в байтах для преобразователя JSON в BSON из памяти. † |
 
 **Тип результата LMX:** `@bson_json_reader_t`.
 
@@ -7591,8 +7547,6 @@ document\bson\mongo_c_driver\bson_json_data_reader_new(input_allow_multiple inpu
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [bson-json.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L83)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -7632,8 +7586,8 @@ document\bson\mongo_c_driver\bson_json_opts_destroy(input_opts)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mode` | `bson_json_mode_t` | — |
-| `max_len` | `int32_t` | — |
+| `mode` | `bson_json_mode_t` | Режим представления Extended JSON: канонический, упрощённый или устаревший. † |
+| `max_len` | `int32_t` | Максимальная длина сериализованного JSON, заданная настройками вывода. † |
 
 **Тип результата LMX:** `@bson_json_opts_t`.
 
@@ -7653,8 +7607,6 @@ document\bson\mongo_c_driver\bson_json_opts_new(input_mode input_max_len)
 
 Источник: [bson-json.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L61)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -7665,8 +7617,8 @@ document\bson\mongo_c_driver\bson_json_opts_new(input_mode input_max_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opts` | `@bson_json_opts_t` | — |
-| `is_outermost_array` | `native_bool` | — |
+| `opts` | `@bson_json_opts_t` | Настройки вывода Extended JSON: режим представления, предел вывода и признак внешнего массива. † |
+| `is_outermost_array` | `native_bool` | Признак представления внешнего контейнера BSON как JSON-массива. † |
 
 ```c
 BSON_EXPORT ( void ) bson_json_opts_set_outermost_array ( bson_json_opts_t * opts , bool is_outermost_array )
@@ -7683,8 +7635,6 @@ document\bson\mongo_c_driver\bson_json_opts_set_outermost_array(input_opts input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [bson-json.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L65)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -7724,11 +7674,11 @@ document\bson\mongo_c_driver\bson_json_reader_destroy(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@` | — |
-| `cb` | `bson_json_reader_cb` | — |
-| `dcb` | `bson_json_destroy_cb` | — |
+| `data` | `@` | Контекст источника ввода приложения для обработчиков JSON-ридера. † |
+| `cb` | `bson_json_reader_cb` | Обработчик чтения байтов JSON из пользовательского источника. † |
+| `dcb` | `bson_json_destroy_cb` | Обработчик освобождения пользовательского контекста источника JSON. † |
 | `allow_multiple` | `native_bool` | неиспользованный |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Размер рабочего входного буфера JSON-ридера в байтах. † |
 
 **Тип результата LMX:** `@bson_json_reader_t`.
 
@@ -7758,8 +7708,8 @@ document\bson\mongo_c_driver\bson_json_reader_new(input_data input_cb input_dcb 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `int` | — |
-| `close_on_destroy` | `native_bool` | — |
+| `fd` | `int` | Файловый дескриптор, предоставляющий байты JSON ридеру. † |
+| `close_on_destroy` | `native_bool` | Признак закрытия файлового дескриптора при уничтожении ридера. † |
 
 **Тип результата LMX:** `@bson_json_reader_t`.
 
@@ -7778,8 +7728,6 @@ document\bson\mongo_c_driver\bson_json_reader_new_from_fd(input_fd input_close_o
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [bson-json.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L75)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -7942,7 +7890,7 @@ document\bson\mongo_c_driver\bson_mem_restore_vtable()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vtable` | `@const_bson_mem_vtable_t` | — |
+| `vtable` | `@const_bson_mem_vtable_t` | Таблица обработчиков выделения памяти BSON. † |
 
 ```c
 BSON_EXPORT ( void ) bson_mem_set_vtable ( const bson_mem_vtable_t * vtable )
@@ -7973,7 +7921,7 @@ document\bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [memory.c:461](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.c#L461) · [memory.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L39)
+Источник: [memory.c:461](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.c#L461) · [memory.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L39) · [memory.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L461)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -8019,8 +7967,8 @@ document\bson\mongo_c_driver\bson_new()
 |---|---|---|
 | `buf` | `@@uint8_t` | Pointer на buffer с serialized BSON document. |
 | `buf_len` | `@size_t` | Длина buffer в byte. |
-| `realloc_func` | `bson_realloc_func` | — |
-| `realloc_func_ctx` | `@` | — |
+| `realloc_func` | `bson_realloc_func` | Обработчик изменения размера BSON-буфера, управляемого вызывающей стороной. † |
+| `realloc_func_ctx` | `@` | Контекст приложения для пользовательского обработчика перевыделения BSON-буфера. † |
 
 **Тип результата LMX:** `@bson_t`.
 
@@ -8081,8 +8029,8 @@ document\bson\mongo_c_driver\bson_new_from_data(input_data input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `len` | `native_ssize_t` | — |
+| `data` | `const_uint8_t_ptr` | Входные байты JSON в UTF-8 для разбора в BSON. † |
+| `len` | `native_ssize_t` | Длина JSON-ввода в байтах с соглашением API о строке с завершающим нулём, если оно поддержано. † |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
 **Тип результата LMX:** `@bson_t`.
@@ -8459,7 +8407,7 @@ document\bson\mongo_c_driver\bson_oid_hash_unsafe(input_oid)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `oid` | `@bson_oid_t` | Идентификатор объекта BSON. † |
-| `context` | `@bson_context_t` | — |
+| `context` | `@bson_context_t` | Контекст создания ObjectID с состоянием временной метки, счётчика и случайной идентификационной части. † |
 
 ```c
 BSON_EXPORT ( void ) bson_oid_init ( bson_oid_t * oid , bson_context_t * context )
@@ -8488,7 +8436,7 @@ document\bson\mongo_c_driver\bson_oid_init(input_oid input_context)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `oid` | `@bson_oid_t` | Идентификатор объекта BSON. † |
-| `data` | `const_uint8_t_ptr` | — |
+| `data` | `const_uint8_t_ptr` | Двенадцать исходных байтов значения ObjectID. † |
 
 ```c
 BSON_EXPORT ( void ) bson_oid_init_from_data ( bson_oid_t * oid , const uint8_t * data )
@@ -8577,7 +8525,7 @@ document\bson\mongo_c_driver\bson_oid_init_from_string_unsafe(input_oid input_st
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Длина проверяемого шестнадцатеричного текста ObjectID в байтах. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -8640,7 +8588,7 @@ document\bson\mongo_c_driver\bson_oid_parse_hex_char(input_hex)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `oid` | `@const_bson_oid_t` | Идентификатор объекта BSON. † |
-| `str` | `char_array_25_parameter` | — |
+| `str` | `char_array_25_parameter` | Место записи 24 шестнадцатеричных символов ObjectID и завершающего NUL. † |
 
 ```c
 BSON_EXPORT ( void ) bson_oid_to_string ( const bson_oid_t * oid , char str [ 25 ] )
@@ -8837,7 +8785,7 @@ document\bson\mongo_c_driver\bson_reader_new_from_handle(input_handle input_rf i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@bson_reader_t` | Считыватель документов BSON. † |
-| `reached_eof` | `@native_bool` | — |
+| `reached_eof` | `@native_bool` | Принимает признак достижения BSON-ридером конца ввода. † |
 
 **Тип результата LMX:** `@const_bson_t`.
 
@@ -8905,7 +8853,7 @@ document\bson\mongo_c_driver\bson_reader_reset(input_reader)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@bson_reader_t` | Считыватель документов BSON. † |
-| `func` | `bson_reader_destroy_func_t` | — |
+| `func` | `bson_reader_destroy_func_t` | Обработчик освобождения состояния пользовательского источника BSON-ридера. † |
 
 ```c
 BSON_EXPORT ( void ) bson_reader_set_destroy_func ( bson_reader_t * reader , bson_reader_destroy_func_t func )
@@ -8934,7 +8882,7 @@ document\bson\mongo_c_driver\bson_reader_set_destroy_func(input_reader input_fun
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@bson_reader_t` | Reader bson_reader_t. |
-| `func` | `bson_reader_read_func_t` | — |
+| `func` | `bson_reader_read_func_t` | Обработчик чтения закодированных байтов BSON из пользовательского источника. † |
 
 ```c
 BSON_EXPORT ( void ) bson_reader_set_read_func ( bson_reader_t * reader , bson_reader_read_func_t func )
@@ -9084,7 +9032,7 @@ document\bson\mongo_c_driver\bson_reinit(input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bson` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `total_size` | `uint32_t` | — |
+| `total_size` | `uint32_t` | Полная вместимость BSON-буфера для резервирования, в байтах. † |
 
 **Тип результата LMX:** `@uint8_t`.
 
@@ -9115,8 +9063,8 @@ document\bson\mongo_c_driver\bson_reserve_buffer(input_bson input_total_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
-| `domain` | `uint32_t` | — |
-| `code` | `uint32_t` | — |
+| `domain` | `uint32_t` | Домен ошибки, определяющий подсистему возникновения ошибки BSON. † |
+| `code` | `uint32_t` | Код ошибки внутри выбранного домена ошибок BSON. † |
 | `format` | `const_char_ptr` | Format string в стиле printf. |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
@@ -9173,7 +9121,7 @@ document\bson\mongo_c_driver\bson_sized_new(input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Вместимость целевого текстового буфера в байтах, включая место для завершающего нуля. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
@@ -9232,8 +9180,8 @@ document\bson\mongo_c_driver\bson_steal(input_dst input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const_char_ptr` | — |
-| `s2` | `const_char_ptr` | — |
+| `s1` | `const_char_ptr` | Одна из строк, сравниваемых без различия регистра ASCII. † |
+| `s2` | `const_char_ptr` | Одна из строк, сравниваемых без различия регистра ASCII. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9252,8 +9200,6 @@ document\bson\mongo_c_driver\bson_strcasecmp(input_s1 input_s2)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [bson-string.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L63)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -9393,8 +9339,8 @@ document\bson\mongo_c_driver\bson_strdupv_printf(input_format input_args)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err_code` | `int` | — |
-| `buf` | `@char` | — |
+| `err_code` | `int` | Номер системной ошибки для описания. † |
+| `buf` | `@char` | Целевой буфер для описания системной ошибки. † |
 | `buflen` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `@char`.
@@ -9425,7 +9371,7 @@ document\bson\mongo_c_driver\bson_strerror_r(input_err_code input_buf input_bufl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strv` | `@@char` | — |
+| `strv` | `@@char` | Массив указателей на строки с завершающим NULL, строки и память которого освобождаются. † |
 
 ```c
 BSON_EXPORT ( void ) bson_strfreev ( char * * strv )
@@ -9443,8 +9389,6 @@ document\bson\mongo_c_driver\bson_strfreev(input_strv)
 
 Источник: [bson-string.h:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -9457,7 +9401,7 @@ document\bson\mongo_c_driver\bson_strfreev(input_strv)
 |---|---|---|
 | `dst` | `@char` | Целевое хранилище результата операции. † |
 | `src` | `const_char_ptr` | Исходные данные операции. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Вместимость целевого текстового буфера в байтах, включая место для завершающего нуля. † |
 
 ```c
 BSON_EXPORT ( void ) bson_strncpy ( char * dst , const char * src , size_t size )
@@ -9486,7 +9430,7 @@ document\bson\mongo_c_driver\bson_strncpy(input_dst input_src input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `n_bytes` | `size_t` | — |
+| `n_bytes` | `size_t` | Максимальное число байтов исходной строки для копирования. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -9516,8 +9460,8 @@ document\bson\mongo_c_driver\bson_strndup(input_str input_n_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `maxlen` | `size_t` | — |
+| `s` | `const_char_ptr` | Строка, ограниченная длина которой измеряется в байтах. † |
+| `maxlen` | `size_t` | Максимальное число исследуемых байтов строки. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -9536,8 +9480,6 @@ document\bson\mongo_c_driver\bson_strnlen(input_s input_maxlen)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [bson-string.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L57)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -9613,9 +9555,9 @@ document\bson\mongo_c_driver\bson_utf8_escape_for_json(input_utf8 input_utf8_len
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `unichar` | `bson_unichar_t` | — |
-| `utf8` | `char_array_6_parameter` | — |
-| `len` | `@uint32_t` | — |
+| `unichar` | `bson_unichar_t` | Скалярное значение Unicode для кодирования в UTF-8. † |
+| `utf8` | `char_array_6_parameter` | Место записи байтов символа в UTF-8. † |
+| `len` | `@uint32_t` | Принимает число записанных байтов UTF-8. † |
 
 ```c
 BSON_EXPORT ( void ) bson_utf8_from_unichar ( bson_unichar_t unichar , char utf8 [ 6 ] , uint32_t * len )
@@ -9632,8 +9574,6 @@ document\bson\mongo_c_driver\bson_utf8_from_unichar(input_unichar input_utf8 inp
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [bson-utf8.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L40)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -9738,7 +9678,7 @@ document\bson\mongo_c_driver\bson_utf8_validate(input_utf8 input_utf8_len input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bson` | `@const_bson_t` | BSON document bson_t. |
-| `flags` | `bson_validate_flags_t` | — |
+| `flags` | `bson_validate_flags_t` | Правила проверки BSON, выбирающие проверяемые ограничения структуры и текста. † |
 | `offset` | `@size_t` | Место записи error offset. |
 
 **Тип результата LMX:** `native_bool`.
@@ -9770,7 +9710,7 @@ document\bson\mongo_c_driver\bson_validate(input_bson input_flags input_offset)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bson` | `@const_bson_t` | BSON document bson_t. |
-| `flags` | `bson_validate_flags_t` | — |
+| `flags` | `bson_validate_flags_t` | Правила проверки BSON, выбирающие проверяемые ограничения структуры и текста. † |
 | `error` | `@bson_error_t` | Место записи error info. |
 
 **Тип результата LMX:** `native_bool`.
@@ -9802,7 +9742,7 @@ document\bson\mongo_c_driver\bson_validate_with_error(input_bson input_flags inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bson` | `@const_bson_t` | BSON document bson_t. |
-| `flags` | `bson_validate_flags_t` | — |
+| `flags` | `bson_validate_flags_t` | Правила проверки BSON, выбирающие проверяемые ограничения структуры и текста. † |
 | `offset` | `@size_t` | Место записи error offset. |
 | `error` | `@bson_error_t` | Место записи error info. |
 
@@ -9891,7 +9831,7 @@ document\bson\mongo_c_driver\bson_value_destroy(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `bson_vector_binary_view_impl_t` | — |
+| `view` | `bson_vector_binary_view_impl_t` | Изменяемое представление двоичного вектора для получения представления тех же заголовка и данных только для чтения. † |
 
 **Тип результата LMX:** `bson_vector_binary_const_view_impl_t`.
 
@@ -9911,7 +9851,7 @@ document\bson\mongo_c_driver\bson_vector_binary_view_impl_as_const(input_view)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bson-vector.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L65) · [bson-vector.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L67)
+Источник: [bson-vector.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L65) · [bson-vector.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L67) · [bson-vector.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L65)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -9985,7 +9925,7 @@ document\bson\mongo_c_driver\bson_vector_float32_const_view_from_iter(input_view
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view_out` | `@bson_vector_float32_const_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `binary_data` | `const_uint8_t_ptr` | — |
+| `binary_data` | `const_uint8_t_ptr` | Сериализованные двоичные данные вектора BSON, заголовок и полезные данные которых предоставляет представление. † |
 | `binary_data_len` | `uint32_t` | Длина или размер данных, на которые ссылается `binary_data`. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -10047,9 +9987,9 @@ document\bson\mongo_c_driver\bson_vector_float32_const_view_length(input_view)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view` | `bson_vector_float32_const_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `values_out` | `float_ptr_BSON_RESTRICT` | — |
+| `values_out` | `float_ptr_BSON_RESTRICT` | Целевой массив для декодированных элементов вектора. † |
 | `element_count` | `size_t` | Количество элементов в переданной коллекции. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Начальное смещение в векторе BSON, измеренное логическими элементами. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -10141,7 +10081,7 @@ document\bson\mongo_c_driver\bson_vector_float32_view_from_iter(input_view_out i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view_out` | `@bson_vector_float32_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `binary_data` | `@uint8_t` | — |
+| `binary_data` | `@uint8_t` | Сериализованные двоичные данные вектора BSON, заголовок и полезные данные которых предоставляет представление. † |
 | `binary_data_len` | `uint32_t` | Длина или размер данных, на которые ссылается `binary_data`. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -10203,9 +10143,9 @@ document\bson\mongo_c_driver\bson_vector_float32_view_length(input_view)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view` | `bson_vector_float32_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `values_out` | `float_ptr_BSON_RESTRICT` | — |
+| `values_out` | `float_ptr_BSON_RESTRICT` | Целевой массив для декодированных элементов вектора. † |
 | `element_count` | `size_t` | Количество элементов в переданной коллекции. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Начальное смещение в векторе BSON, измеренное логическими элементами. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -10236,9 +10176,9 @@ document\bson\mongo_c_driver\bson_vector_float32_view_read(input_view input_valu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view` | `bson_vector_float32_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `values` | `const_float_ptr_BSON_RESTRICT` | — |
+| `values` | `const_float_ptr_BSON_RESTRICT` | Исходный массив элементов для записи в вектор BSON. † |
 | `element_count` | `size_t` | Количество элементов в переданной коллекции. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Начальное смещение в векторе BSON, измеренное логическими элементами. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -10330,7 +10270,7 @@ document\bson\mongo_c_driver\bson_vector_int8_const_view_from_iter(input_view_ou
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view_out` | `@bson_vector_int8_const_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `binary_data` | `const_uint8_t_ptr` | — |
+| `binary_data` | `const_uint8_t_ptr` | Сериализованные двоичные данные вектора BSON, заголовок и полезные данные которых предоставляет представление. † |
 | `binary_data_len` | `uint32_t` | Длина или размер данных, на которые ссылается `binary_data`. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -10422,9 +10362,9 @@ document\bson\mongo_c_driver\bson_vector_int8_const_view_pointer(input_view)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view` | `bson_vector_int8_const_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `values_out` | `int8_t_ptr_BSON_RESTRICT` | — |
+| `values_out` | `int8_t_ptr_BSON_RESTRICT` | Целевой массив для декодированных элементов вектора. † |
 | `element_count` | `size_t` | Количество элементов в переданной коллекции. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Начальное смещение в векторе BSON, измеренное логическими элементами. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -10516,7 +10456,7 @@ document\bson\mongo_c_driver\bson_vector_int8_view_from_iter(input_view_out inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view_out` | `@bson_vector_int8_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `binary_data` | `@uint8_t` | — |
+| `binary_data` | `@uint8_t` | Сериализованные двоичные данные вектора BSON, заголовок и полезные данные которых предоставляет представление. † |
 | `binary_data_len` | `uint32_t` | Длина или размер данных, на которые ссылается `binary_data`. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -10608,9 +10548,9 @@ document\bson\mongo_c_driver\bson_vector_int8_view_pointer(input_view)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view` | `bson_vector_int8_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `values_out` | `int8_t_ptr_BSON_RESTRICT` | — |
+| `values_out` | `int8_t_ptr_BSON_RESTRICT` | Целевой массив для декодированных элементов вектора. † |
 | `element_count` | `size_t` | Количество элементов в переданной коллекции. † |
-| `vector_offset_elements` | `uint32_t` | — |
+| `vector_offset_elements` | `uint32_t` | Начальное смещение в векторе BSON, измеренное логическими элементами. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -10641,9 +10581,9 @@ document\bson\mongo_c_driver\bson_vector_int8_view_read(input_view input_values_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view` | `bson_vector_int8_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `values` | `const_int8_t_ptr_BSON_RESTRICT` | — |
+| `values` | `const_int8_t_ptr_BSON_RESTRICT` | Исходный массив элементов для записи в вектор BSON. † |
 | `element_count` | `size_t` | Количество элементов в переданной коллекции. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Начальное смещение в векторе BSON, измеренное логическими элементами. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -10735,7 +10675,7 @@ document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_from_iter(input_v
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view_out` | `@bson_vector_packed_bit_const_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `binary_data` | `const_uint8_t_ptr` | — |
+| `binary_data` | `const_uint8_t_ptr` | Сериализованные двоичные данные вектора BSON, заголовок и полезные данные которых предоставляет представление. † |
 | `binary_data_len` | `uint32_t` | Длина или размер данных, на которые ссылается `binary_data`. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -10857,9 +10797,9 @@ document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_padding(input_vie
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view` | `bson_vector_packed_bit_const_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `packed_values_out` | `uint8_t_ptr_BSON_RESTRICT` | — |
+| `packed_values_out` | `uint8_t_ptr_BSON_RESTRICT` | Целевой буфер для упакованных битов вектора. † |
 | `byte_count` | `size_t` | Объём данных в байтах. † |
-| `vector_offset_bytes` | `size_t` | — |
+| `vector_offset_bytes` | `size_t` | Начальное смещение в упакованном битовом векторе, измеренное байтами. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -10890,9 +10830,9 @@ document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_read_packed(input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view` | `bson_vector_packed_bit_const_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `unpacked_values_out` | `bool_ptr_BSON_RESTRICT` | — |
+| `unpacked_values_out` | `bool_ptr_BSON_RESTRICT` | Целевой логический массив, получающий по одному значению на бит вектора. † |
 | `element_count` | `size_t` | Количество элементов в переданной коллекции. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Начальное смещение в векторе BSON, измеренное логическими элементами. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -10984,7 +10924,7 @@ document\bson\mongo_c_driver\bson_vector_packed_bit_view_from_iter(input_view_ou
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view_out` | `@bson_vector_packed_bit_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `binary_data` | `@uint8_t` | — |
+| `binary_data` | `@uint8_t` | Сериализованные двоичные данные вектора BSON, заголовок и полезные данные которых предоставляет представление. † |
 | `binary_data_len` | `uint32_t` | Длина или размер данных, на которые ссылается `binary_data`. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -11076,9 +11016,9 @@ document\bson\mongo_c_driver\bson_vector_packed_bit_view_length_bytes(input_view
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view` | `bson_vector_packed_bit_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `unpacked_values` | `const_bool_ptr_BSON_RESTRICT` | — |
+| `unpacked_values` | `const_bool_ptr_BSON_RESTRICT` | Исходный логический массив для упаковки в биты вектора. † |
 | `element_count` | `size_t` | Количество элементов в переданной коллекции. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Начальное смещение в векторе BSON, измеренное логическими элементами. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -11139,9 +11079,9 @@ document\bson\mongo_c_driver\bson_vector_packed_bit_view_padding(input_view)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view` | `bson_vector_packed_bit_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `packed_values_out` | `uint8_t_ptr_BSON_RESTRICT` | — |
+| `packed_values_out` | `uint8_t_ptr_BSON_RESTRICT` | Целевой буфер для упакованных битов вектора. † |
 | `byte_count` | `size_t` | Объём данных в байтах. † |
-| `vector_offset_bytes` | `size_t` | — |
+| `vector_offset_bytes` | `size_t` | Начальное смещение в упакованном битовом векторе, измеренное байтами. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -11172,9 +11112,9 @@ document\bson\mongo_c_driver\bson_vector_packed_bit_view_read_packed(input_view 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view` | `bson_vector_packed_bit_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `unpacked_values_out` | `bool_ptr_BSON_RESTRICT` | — |
+| `unpacked_values_out` | `bool_ptr_BSON_RESTRICT` | Целевой логический массив, получающий по одному значению на бит вектора. † |
 | `element_count` | `size_t` | Количество элементов в переданной коллекции. † |
-| `vector_offset_elements` | `size_t` | — |
+| `vector_offset_elements` | `size_t` | Начальное смещение в векторе BSON, измеренное логическими элементами. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -11205,9 +11145,9 @@ document\bson\mongo_c_driver\bson_vector_packed_bit_view_unpack_bool(input_view 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `view` | `bson_vector_packed_bit_view_t` | Представление типизированного вектора, хранимого в значении BSON. † |
-| `packed_values` | `const_uint8_t_ptr_BSON_RESTRICT` | — |
+| `packed_values` | `const_uint8_t_ptr_BSON_RESTRICT` | Исходные упакованные биты для записи в вектор. † |
 | `byte_count` | `size_t` | Объём данных в байтах. † |
-| `vector_offset_bytes` | `size_t` | — |
+| `vector_offset_bytes` | `size_t` | Начальное смещение в упакованном битовом векторе, измеренное байтами. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -11237,7 +11177,7 @@ document\bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(input_view
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `byte_1` | `uint8_t` | — |
+| `byte_1` | `uint8_t` | Второй байт заголовка двоичного вектора с полем битов заполнения. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -11257,7 +11197,7 @@ document\bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(input_byte_1
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bson-vector.h:345](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L345) · [bson-vector.h:347](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L347)
+Источник: [bson-vector.h:345](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L345) · [bson-vector.h:347](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L347) · [bson-vector.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L345)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -11270,7 +11210,7 @@ document\bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(input_byte_1
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Вместимость целевого текстового буфера в байтах, включая место для завершающего нуля. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `ap` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
@@ -11423,7 +11363,7 @@ document\bson\mongo_c_driver\bson_writer_get_length(input_writer)
 | `buflen` | `@size_t` | [in,out] Pointer на длину buffer. |
 | `offset` | `size_t` | Начальное смещение внутри target buffer. |
 | `realloc_func` | `bson_realloc_func` | Функция в стиле realloc() либо NULL. |
-| `realloc_func_ctx` | `@` | — |
+| `realloc_func_ctx` | `@` | Контекст приложения для пользовательского обработчика перевыделения BSON-буфера. † |
 
 **Тип результата LMX:** `@bson_writer_t`.
 
@@ -11654,7 +11594,7 @@ db\document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_au
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `@gcp_request` | — |
+| `req` | `@gcp_request` | HTTP-запрос метаданных Google Cloud с путём, узлом и заголовками для получения сведений аутентификации. † |
 
 ```c
 void gcp_request_destroy ( gcp_request * req )
@@ -11672,7 +11612,7 @@ db\document\mongo_c_driver\gcp_request_destroy(input_req)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [service-gcp.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L75) · [service-gcp.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L81)
+Источник: [service-gcp.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L75) · [service-gcp.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L81) · [service-gcp.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/service-gcp.h#L75)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -11833,7 +11773,7 @@ db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `@mcd_azure_imds_request` | — |
+| `req` | `@mcd_azure_imds_request` | HTTP-запрос службы метаданных экземпляра Azure с путём, узлом и заголовками для получения сведений аутентификации. † |
 
 ```c
 void mcd_azure_imds_request_destroy ( mcd_azure_imds_request * req )
@@ -11851,7 +11791,7 @@ db\document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-azure.h:114](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L114) · [mcd-azure.h:120](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L120)
+Источник: [mcd-azure.h:114](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L114) · [mcd-azure.h:120](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L120) · [mcd-azure.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-azure.h#L114)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -11863,7 +11803,7 @@ db\document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `@mcd_azure_imds_request` | — |
+| `req` | `@mcd_azure_imds_request` | HTTP-запрос службы метаданных экземпляра Azure с путём, узлом и заголовками для получения сведений аутентификации. † |
 | `token_resource` | `const_char_ptr` | Будет закодировано в процентах и передано как parameter запроса "resource". |
 | `opt_imds_host` | `const_char_ptr_const` | (Необязательно) хост IP сервера IMDS. |
 | `opt_port` | `int` | (Необязательно) Порт сервера IMDS HTTP  (по умолчанию — 80). |
@@ -11891,7 +11831,7 @@ db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_res
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-azure.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L91) · [mcd-azure.h:107](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L107)
+Источник: [mcd-azure.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L91) · [mcd-azure.h:107](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L107) · [mcd-azure.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-azure.h#L91)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -11903,8 +11843,8 @@ db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_res
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@mcd_nsinfo_t` | — |
-| `ns` | `const_char_ptr` | — |
+| `self` | `@mcd_nsinfo_t` | Таблица пространств имён массовой записи, сопоставляющая имена database.collection индексам пространств имён запроса. † |
+| `ns` | `const_char_ptr` | Пространство имён database.collection MongoDB для добавления или поиска в таблице массовой записи. † |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
 **Тип результата LMX:** `int32_t`.
@@ -11925,7 +11865,7 @@ db\document\mongo_c_driver\mcd_nsinfo_append(input_self input_ns input_error)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-nsinfo.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L33) · [mcd-nsinfo.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L37) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
+Источник: [mcd-nsinfo.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L33) · [mcd-nsinfo.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L37) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [mcd-nsinfo.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-nsinfo.h#L33)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -11937,7 +11877,7 @@ db\document\mongo_c_driver\mcd_nsinfo_append(input_self input_ns input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@const_mcd_nsinfo_t` | — |
+| `self` | `@const_mcd_nsinfo_t` | Таблица пространств имён массовой записи, сопоставляющая имена database.collection индексам пространств имён запроса. † |
 
 **Тип результата LMX:** `@const_mongoc_buffer_t`.
 
@@ -11957,7 +11897,7 @@ db\document\mongo_c_driver\mcd_nsinfo_as_document_sequence(input_self)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-nsinfo.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L48) · [mcd-nsinfo.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L51)
+Источник: [mcd-nsinfo.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L48) · [mcd-nsinfo.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L51) · [mcd-nsinfo.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-nsinfo.h#L48)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -11969,7 +11909,7 @@ db\document\mongo_c_driver\mcd_nsinfo_as_document_sequence(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@mcd_nsinfo_t` | — |
+| `self` | `@mcd_nsinfo_t` | Таблица пространств имён массовой записи, сопоставляющая имена database.collection индексам пространств имён запроса. † |
 
 ```c
 void mcd_nsinfo_destroy ( mcd_nsinfo_t * self )
@@ -11987,8 +11927,6 @@ db\document\mongo_c_driver\mcd_nsinfo_destroy(input_self)
 
 Источник: [mcd-nsinfo.h:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L31)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -11999,8 +11937,8 @@ db\document\mongo_c_driver\mcd_nsinfo_destroy(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@const_mcd_nsinfo_t` | — |
-| `ns` | `const_char_ptr` | — |
+| `self` | `@const_mcd_nsinfo_t` | Таблица пространств имён массовой записи, сопоставляющая имена database.collection индексам пространств имён запроса. † |
+| `ns` | `const_char_ptr` | Пространство имён database.collection MongoDB для добавления или поиска в таблице массовой записи. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -12020,7 +11958,7 @@ db\document\mongo_c_driver\mcd_nsinfo_find(input_self input_ns)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-nsinfo.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L39) · [mcd-nsinfo.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L41)
+Источник: [mcd-nsinfo.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L39) · [mcd-nsinfo.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L41) · [mcd-nsinfo.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-nsinfo.h#L39)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -12032,7 +11970,7 @@ db\document\mongo_c_driver\mcd_nsinfo_find(input_self input_ns)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | Пространство имён database.collection MongoDB для добавления или поиска в таблице массовой записи. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -12052,7 +11990,7 @@ db\document\mongo_c_driver\mcd_nsinfo_get_bson_size(input_ns)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-nsinfo.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L43) · [mcd-nsinfo.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L46)
+Источник: [mcd-nsinfo.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L43) · [mcd-nsinfo.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-nsinfo.h#L46) · [mcd-nsinfo.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-nsinfo.h#L43)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -12225,7 +12163,7 @@ db\document\mongo_c_driver\mcd_rpc_header_get_response_to(input_rpc)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `message_length` | `int32_t` | — |
+| `message_length` | `int32_t` | Полная длина закодированного сетевого сообщения MongoDB в байтах, включая заголовок. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -12247,7 +12185,7 @@ db\document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_mes
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L162) · [mcd-rpc.h:166](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L166)
+Источник: [mcd-rpc.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L162) · [mcd-rpc.h:166](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L166) · [mcd-rpc.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L162)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_header_set_message_length](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L166)
 
@@ -12260,7 +12198,7 @@ db\document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_mes
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `op_code` | `int32_t` | — |
+| `op_code` | `int32_t` | Код операции сетевого протокола MongoDB для этого сообщения или исходного сжатого сообщения. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -12284,7 +12222,7 @@ db\document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L180) · [mcd-rpc.h:186](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L186)
+Источник: [mcd-rpc.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L180) · [mcd-rpc.h:186](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L186) · [mcd-rpc.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L180)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_header_set_op_code](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L186)
 
@@ -12297,7 +12235,7 @@ db\document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `request_id` | `int32_t` | — |
+| `request_id` | `int32_t` | Идентификатор запроса для связывания ответов с этим сетевым сообщением. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -12319,7 +12257,7 @@ db\document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L168) · [mcd-rpc.h:172](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L172)
+Источник: [mcd-rpc.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L168) · [mcd-rpc.h:172](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L172) · [mcd-rpc.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L168)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_header_set_request_id](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L172)
 
@@ -12332,7 +12270,7 @@ db\document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `response_to` | `int32_t` | — |
+| `response_to` | `int32_t` | Идентификатор запроса сообщения, на которое отвечает данный ответ. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -12354,7 +12292,7 @@ db\document\mongo_c_driver\mcd_rpc_header_set_response_to(input_rpc input_respon
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L174) · [mcd-rpc.h:178](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L178)
+Источник: [mcd-rpc.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L174) · [mcd-rpc.h:178](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L178) · [mcd-rpc.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L174)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_header_set_response_to](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L178)
 
@@ -12397,7 +12335,7 @@ db\document\mongo_c_driver\mcd_rpc_message_destroy(input_rpc)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `const_void_ptr` | array `length` byte. |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Длина закодированного сетевого сообщения или раздела в байтах. † |
 | `data_end` | `const_void_ptr_ptr` | если нет, то `NULL`, `*data_end`  устанавливается на один после последнего byte |
 
 **Тип результата LMX:** `@mcd_rpc_message`.
@@ -12424,7 +12362,7 @@ db\document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:84](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L84) · [mcd-rpc.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L96)
+Источник: [mcd-rpc.h:84](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L84) · [mcd-rpc.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L96) · [mcd-rpc.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L84)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_message_from_data](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L96)
 
@@ -12437,9 +12375,9 @@ db\document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | object сообщения RPC в инициализированном состоянии. |
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Закодированные байты сетевого сообщения MongoDB для разбора на месте. † |
 | `length` | `size_t` | Значение поля `from_data_in_place` сетевого сообщения MongoDB. † |
-| `data_end` | `const_void_ptr_ptr` | — |
+| `data_end` | `const_void_ptr_ptr` | Принимает байтовую позицию сразу после разобранного сетевого сообщения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -12461,7 +12399,7 @@ db\document\mongo_c_driver\mcd_rpc_message_from_data_in_place(input_rpc input_da
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:98](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L98) · [mcd-rpc.h:104](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L104)
+Источник: [mcd-rpc.h:98](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L98) · [mcd-rpc.h:104](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L104) · [mcd-rpc.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L98)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_message_from_data_in_place](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L104)
 
@@ -12565,7 +12503,7 @@ db\document\mongo_c_driver\mcd_rpc_message_set_length(input_rpc input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | действительный object сообщения RPC, field которого имеют собственный порядок байтов. |
-| `count` | `@size_t` | — |
+| `count` | `@size_t` | Принимает число элементов scatter/gather-буферов сетевого сообщения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -12593,7 +12531,7 @@ db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:106](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L106) · [mcd-rpc.h:124](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L124)
+Источник: [mcd-rpc.h:106](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L106) · [mcd-rpc.h:124](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L124) · [mcd-rpc.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L106)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_message_to_iovecs](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L124)
 
@@ -12778,7 +12716,7 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_get_uncompressed_size(input_rpc
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `compressed_message` | `const_void_ptr` | — |
+| `compressed_message` | `const_void_ptr` | Сжатые байты полезных данных сообщения MongoDB OP_COMPRESSED. † |
 | `compressed_message_length` | `size_t` | Длина или размер данных, на которые ссылается `compressed_message`. † |
 
 **Тип результата LMX:** `int32_t`.
@@ -12801,7 +12739,7 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:239](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L239) · [mcd-rpc.h:243](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L243)
+Источник: [mcd-rpc.h:239](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L239) · [mcd-rpc.h:243](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L243) · [mcd-rpc.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L239)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_compressed_set_compressed_message](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L243)
 
@@ -12814,7 +12752,7 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `compressor_id` | `uint8_t` | — |
+| `compressor_id` | `uint8_t` | Идентификатор алгоритма сжатия сообщения в сетевом протоколе. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -12836,7 +12774,7 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L233) · [mcd-rpc.h:237](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L237)
+Источник: [mcd-rpc.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L233) · [mcd-rpc.h:237](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L237) · [mcd-rpc.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L233)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_compressed_set_compressor_id](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L237)
 
@@ -12849,7 +12787,7 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `original_opcode` | `int32_t` | — |
+| `original_opcode` | `int32_t` | Код операции сетевого протокола MongoDB для этого сообщения или исходного сжатого сообщения. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -12871,7 +12809,7 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L221) · [mcd-rpc.h:225](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L225)
+Источник: [mcd-rpc.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L221) · [mcd-rpc.h:225](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L225) · [mcd-rpc.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L221)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_compressed_set_original_opcode](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L225)
 
@@ -12884,7 +12822,7 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `uncompressed_size` | `int32_t` | — |
+| `uncompressed_size` | `int32_t` | Размер полезных данных сообщения в байтах до сжатия. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -12906,7 +12844,7 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(input_rpc
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L227) · [mcd-rpc.h:231](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L231)
+Источник: [mcd-rpc.h:227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L227) · [mcd-rpc.h:231](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L231) · [mcd-rpc.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L227)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_compressed_set_uncompressed_size](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L231)
 
@@ -13021,7 +12959,7 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_get_selector(input_rpc)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `flags` | `int32_t` | — |
+| `flags` | `int32_t` | Битовые флаги этого сетевого кода операции MongoDB для обработки запроса, записи или ответа. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -13043,7 +12981,7 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:703](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L703) · [mcd-rpc.h:707](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L707)
+Источник: [mcd-rpc.h:703](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L703) · [mcd-rpc.h:707](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L707) · [mcd-rpc.h:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L703)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_delete_set_flags](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L707)
 
@@ -13056,7 +12994,7 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `full_collection_name` | `const_char_ptr` | — |
+| `full_collection_name` | `const_char_ptr` | Полное пространство имён database.collection, передаваемое сетевой операцией. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -13078,7 +13016,7 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L697) · [mcd-rpc.h:701](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L701)
+Источник: [mcd-rpc.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L697) · [mcd-rpc.h:701](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L701) · [mcd-rpc.h:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L697)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_delete_set_full_collection_name](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L701)
 
@@ -13091,7 +13029,7 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `selector` | `const_void_ptr` | — |
+| `selector` | `const_void_ptr` | Закодированный BSON-документ выбора или запроса для сетевой операции. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -13113,7 +13051,7 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_selector(input_rpc input_select
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:709](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L709) · [mcd-rpc.h:713](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L713)
+Источник: [mcd-rpc.h:709](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L709) · [mcd-rpc.h:713](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L713) · [mcd-rpc.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L709)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_delete_set_selector](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L713)
 
@@ -13228,7 +13166,7 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_get_number_to_return(input_rpc)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `cursor_id` | `int64_t` | — |
+| `cursor_id` | `int64_t` | Идентификатор серверного курсора либо массив таких идентификаторов в сетевой операции. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -13250,7 +13188,7 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cur
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L672) · [mcd-rpc.h:676](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L676)
+Источник: [mcd-rpc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L672) · [mcd-rpc.h:676](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L676) · [mcd-rpc.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L672)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Курсор (базы данных)](https://ru.wikipedia.org/wiki/%D0%9A%D1%83%D1%80%D1%81%D0%BE%D1%80_%28%D0%B1%D0%B0%D0%B7%D1%8B_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_get_more_set_cursor_id](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L676)
 
@@ -13263,7 +13201,7 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cur
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `full_collection_name` | `const_char_ptr` | — |
+| `full_collection_name` | `const_char_ptr` | Полное пространство имён database.collection, передаваемое сетевой операцией. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -13285,7 +13223,7 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:660](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L660) · [mcd-rpc.h:664](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L664)
+Источник: [mcd-rpc.h:660](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L660) · [mcd-rpc.h:664](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L664) · [mcd-rpc.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L660)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_get_more_set_full_collection_name](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L664)
 
@@ -13298,7 +13236,7 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `number_to_return` | `int32_t` | — |
+| `number_to_return` | `int32_t` | Запрошенное максимальное число документов результата в сетевом ответе. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -13320,7 +13258,7 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(input_rpc in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:666](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L666) · [mcd-rpc.h:670](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L670)
+Источник: [mcd-rpc.h:666](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L666) · [mcd-rpc.h:670](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L670) · [mcd-rpc.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L666)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_get_more_set_number_to_return](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L670)
 
@@ -13471,7 +13409,7 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `documents` | `const_void_ptr` | — |
+| `documents` | `const_void_ptr` | Последовательность закодированных BSON-документов в этом разделе сетевого сообщения. † |
 | `documents_len` | `size_t` | Длина или размер данных, на которые ссылается `documents`. † |
 
 **Тип результата LMX:** `int32_t`.
@@ -13496,7 +13434,7 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_docum
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:556](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L556) · [mcd-rpc.h:562](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L562)
+Источник: [mcd-rpc.h:556](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L556) · [mcd-rpc.h:562](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L562) · [mcd-rpc.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L556)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_insert_set_documents](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L562)
 
@@ -13509,7 +13447,7 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_docum
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `flags` | `int32_t` | — |
+| `flags` | `int32_t` | Битовые флаги этого сетевого кода операции MongoDB для обработки запроса, записи или ответа. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -13531,7 +13469,7 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:544](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L544) · [mcd-rpc.h:548](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L548)
+Источник: [mcd-rpc.h:544](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L544) · [mcd-rpc.h:548](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L548) · [mcd-rpc.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L544)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_insert_set_flags](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L548)
 
@@ -13544,7 +13482,7 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `full_collection_name` | `const_char_ptr` | — |
+| `full_collection_name` | `const_char_ptr` | Полное пространство имён database.collection, передаваемое сетевой операцией. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -13566,7 +13504,7 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:550](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L550) · [mcd-rpc.h:554](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L554)
+Источник: [mcd-rpc.h:550](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L550) · [mcd-rpc.h:554](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L554) · [mcd-rpc.h:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L550)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_insert_set_full_collection_name](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L554)
 
@@ -13649,8 +13587,8 @@ db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `cursor_ids` | `const_int64_t_ptr` | — |
-| `number_of_cursor_ids` | `int32_t` | — |
+| `cursor_ids` | `const_int64_t_ptr` | Идентификатор серверного курсора либо массив таких идентификаторов в сетевой операции. † |
+| `number_of_cursor_ids` | `int32_t` | Число идентификаторов серверных курсоров в переданном массиве. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -13672,7 +13610,7 @@ db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:730](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L730) · [mcd-rpc.h:734](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L734)
+Источник: [mcd-rpc.h:730](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L730) · [mcd-rpc.h:734](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L734) · [mcd-rpc.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L730)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Курсор (базы данных)](https://ru.wikipedia.org/wiki/%D0%9A%D1%83%D1%80%D1%81%D0%BE%D1%80_%28%D0%B1%D0%B0%D0%B7%D1%8B_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_kill_cursors_set_cursor_ids](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L734)
 
@@ -13789,7 +13727,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(input_rpc)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@const_mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Индекс используемого раздела OP_MSG, начиная с нуля. † |
 
 **Тип результата LMX:** `const_void_ptr`.
 
@@ -13813,7 +13751,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:274](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L274) · [mcd-rpc.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L281)
+Источник: [mcd-rpc.h:274](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L274) · [mcd-rpc.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L281) · [mcd-rpc.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L274)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_section_get_body](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L281)
 
@@ -13826,7 +13764,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@const_mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Индекс используемого раздела OP_MSG, начиная с нуля. † |
 
 **Тип результата LMX:** `const_void_ptr`.
 
@@ -13850,7 +13788,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:283](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L283) · [mcd-rpc.h:290](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L290)
+Источник: [mcd-rpc.h:283](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L283) · [mcd-rpc.h:290](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L290) · [mcd-rpc.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L283)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_section_get_document_sequence](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L290)
 
@@ -13863,7 +13801,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@const_mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Индекс используемого раздела OP_MSG, начиная с нуля. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -13889,7 +13827,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:292](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L292) · [mcd-rpc.h:301](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L301)
+Источник: [mcd-rpc.h:292](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L292) · [mcd-rpc.h:301](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L301) · [mcd-rpc.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L292)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_section_get_document_sequence_length](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L301)
 
@@ -13902,7 +13840,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@const_mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Индекс используемого раздела OP_MSG, начиная с нуля. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -13926,7 +13864,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L265) · [mcd-rpc.h:272](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L272)
+Источник: [mcd-rpc.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L265) · [mcd-rpc.h:272](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L272) · [mcd-rpc.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L265)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_section_get_identifier](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L272)
 
@@ -13939,7 +13877,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@const_mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Индекс используемого раздела OP_MSG, начиная с нуля. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -13962,7 +13900,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:248](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L248) · [mcd-rpc.h:253](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L253)
+Источник: [mcd-rpc.h:248](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L248) · [mcd-rpc.h:253](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L253) · [mcd-rpc.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L248)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_section_get_kind](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L253)
 
@@ -13975,7 +13913,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@const_mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Индекс используемого раздела OP_MSG, начиная с нуля. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14001,7 +13939,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_ind
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:255](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L255) · [mcd-rpc.h:263](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L263)
+Источник: [mcd-rpc.h:255](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L255) · [mcd-rpc.h:263](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L263) · [mcd-rpc.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L255)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_section_get_length](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L263)
 
@@ -14014,8 +13952,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_ind
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `index` | `size_t` | — |
-| `body` | `const_void_ptr` | — |
+| `index` | `size_t` | Индекс используемого раздела OP_MSG, начиная с нуля. † |
+| `body` | `const_void_ptr` | Закодированное BSON-тело команды или ответа раздела OP_MSG. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14041,7 +13979,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:330](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L330) · [mcd-rpc.h:339](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L339)
+Источник: [mcd-rpc.h:330](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L330) · [mcd-rpc.h:339](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L339) · [mcd-rpc.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L330)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_section_set_body](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L339)
 
@@ -14054,8 +13992,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `index` | `size_t` | — |
-| `document_sequence` | `const_void_ptr` | — |
+| `index` | `size_t` | Индекс используемого раздела OP_MSG, начиная с нуля. † |
+| `document_sequence` | `const_void_ptr` | Последовательность закодированных BSON-документов в этом разделе сетевого сообщения. † |
 | `document_sequence_length` | `size_t` | Длина или размер данных, на которые ссылается `document_sequence`. † |
 
 **Тип результата LMX:** `int32_t`.
@@ -14082,7 +14020,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L341) · [mcd-rpc.h:351](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L351)
+Источник: [mcd-rpc.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L341) · [mcd-rpc.h:351](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L351) · [mcd-rpc.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L341)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_section_set_document_sequence](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L351)
 
@@ -14095,8 +14033,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `index` | `size_t` | — |
-| `identifier` | `const_char_ptr` | — |
+| `index` | `size_t` | Индекс используемого раздела OP_MSG, начиная с нуля. † |
+| `identifier` | `const_char_ptr` | Идентификатор последовательности документов, именующий этот раздел полезных данных OP_MSG. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14120,7 +14058,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:321](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L321) · [mcd-rpc.h:328](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L328)
+Источник: [mcd-rpc.h:321](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L321) · [mcd-rpc.h:328](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L328) · [mcd-rpc.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L321)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_section_set_identifier](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L328)
 
@@ -14133,8 +14071,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `index` | `size_t` | — |
-| `kind` | `uint8_t` | — |
+| `index` | `size_t` | Индекс используемого раздела OP_MSG, начиная с нуля. † |
+| `kind` | `uint8_t` | Вид раздела OP_MSG: одиночное BSON-тело либо последовательность документов. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14157,7 +14095,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:303](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L303) · [mcd-rpc.h:308](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L308)
+Источник: [mcd-rpc.h:303](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L303) · [mcd-rpc.h:308](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L308) · [mcd-rpc.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L303)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_section_set_kind](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L308)
 
@@ -14170,8 +14108,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `index` | `size_t` | — |
-| `length` | `int32_t` | — |
+| `index` | `size_t` | Индекс используемого раздела OP_MSG, начиная с нуля. † |
+| `length` | `int32_t` | Длина закодированного сетевого сообщения или раздела в байтах. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14197,7 +14135,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_ind
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:310](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L310) · [mcd-rpc.h:319](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L319)
+Источник: [mcd-rpc.h:310](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L310) · [mcd-rpc.h:319](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L319) · [mcd-rpc.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L310)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_section_set_length](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L319)
 
@@ -14210,7 +14148,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_ind
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `checksum` | `uint32_t` | — |
+| `checksum` | `uint32_t` | Значение контрольной суммы, сохраняемое в сетевом сообщении OP_MSG. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14232,7 +14170,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:389](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L389) · [mcd-rpc.h:393](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L393)
+Источник: [mcd-rpc.h:389](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L389) · [mcd-rpc.h:393](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L393) · [mcd-rpc.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L389)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_set_checksum](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L393)
 
@@ -14245,7 +14183,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `flag_bits` | `uint32_t` | — |
+| `flag_bits` | `uint32_t` | Битовые флаги этого сетевого кода операции MongoDB для обработки запроса, записи или ответа. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14267,7 +14205,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bit
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L377) · [mcd-rpc.h:381](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L381)
+Источник: [mcd-rpc.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L377) · [mcd-rpc.h:381](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L381) · [mcd-rpc.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L377)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_set_flag_bits](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L381)
 
@@ -14280,7 +14218,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bit
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `section_count` | `size_t` | — |
+| `section_count` | `size_t` | Число разделов OP_MSG для выделения или предоставления. † |
 
 ```c
 void mcd_rpc_op_msg_set_sections_count ( mcd_rpc_message * rpc , size_t section_count )
@@ -14300,7 +14238,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(input_rpc input_sec
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:383](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L383) · [mcd-rpc.h:387](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L387)
+Источник: [mcd-rpc.h:383](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L383) · [mcd-rpc.h:387](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L387) · [mcd-rpc.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L383)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_msg_set_sections_count](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L387)
 
@@ -14519,7 +14457,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `flags` | `int32_t` | — |
+| `flags` | `int32_t` | Битовые флаги этого сетевого кода операции MongoDB для обработки запроса, записи или ответа. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14541,7 +14479,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:603](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L603) · [mcd-rpc.h:607](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L607)
+Источник: [mcd-rpc.h:603](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L603) · [mcd-rpc.h:607](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L607) · [mcd-rpc.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L603)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_query_set_flags](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L607)
 
@@ -14554,7 +14492,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `full_collection_name` | `const_char_ptr` | — |
+| `full_collection_name` | `const_char_ptr` | Полное пространство имён database.collection, передаваемое сетевой операцией. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14576,7 +14514,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:609](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L609) · [mcd-rpc.h:613](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L613)
+Источник: [mcd-rpc.h:609](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L609) · [mcd-rpc.h:613](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L613) · [mcd-rpc.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L609)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_query_set_full_collection_name](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L613)
 
@@ -14589,7 +14527,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `number_to_return` | `int32_t` | — |
+| `number_to_return` | `int32_t` | Запрошенное максимальное число документов результата в сетевом ответе. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14611,7 +14549,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:621](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L621) · [mcd-rpc.h:625](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L625)
+Источник: [mcd-rpc.h:621](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L621) · [mcd-rpc.h:625](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L625) · [mcd-rpc.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L621)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_query_set_number_to_return](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L625)
 
@@ -14624,7 +14562,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `number_to_skip` | `int32_t` | — |
+| `number_to_skip` | `int32_t` | Число подходящих документов, пропускаемых перед выдачей результатов запроса. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14646,7 +14584,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_n
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:615](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L615) · [mcd-rpc.h:619](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L619)
+Источник: [mcd-rpc.h:615](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L615) · [mcd-rpc.h:619](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L619) · [mcd-rpc.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L615)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_query_set_number_to_skip](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L619)
 
@@ -14659,7 +14597,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_n
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `query` | `const_void_ptr` | — |
+| `query` | `const_void_ptr` | Закодированный BSON-документ выбора или запроса для сетевой операции. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14681,7 +14619,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:627](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L627) · [mcd-rpc.h:631](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L631)
+Источник: [mcd-rpc.h:627](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L627) · [mcd-rpc.h:631](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L631) · [mcd-rpc.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L627)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_query_set_query](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L631)
 
@@ -14694,7 +14632,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `return_fields_selector` | `const_void_ptr` | — |
+| `return_fields_selector` | `const_void_ptr` | Закодированная BSON-проекция, задающая возвращаемые поля. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14718,7 +14656,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:633](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L633) · [mcd-rpc.h:639](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L639)
+Источник: [mcd-rpc.h:633](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L633) · [mcd-rpc.h:639](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L639) · [mcd-rpc.h:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L633)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_query_set_return_fields_selector](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L639)
 
@@ -14939,7 +14877,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_get_starting_from(input_rpc)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `cursor_id` | `int64_t` | — |
+| `cursor_id` | `int64_t` | Идентификатор серверного курсора либо массив таких идентификаторов в сетевой операции. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -14961,7 +14899,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:442](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L442) · [mcd-rpc.h:446](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L446)
+Источник: [mcd-rpc.h:442](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L442) · [mcd-rpc.h:446](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L446) · [mcd-rpc.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L442)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Курсор (базы данных)](https://ru.wikipedia.org/wiki/%D0%9A%D1%83%D1%80%D1%81%D0%BE%D1%80_%28%D0%B1%D0%B0%D0%B7%D1%8B_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_reply_set_cursor_id](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L446)
 
@@ -14974,7 +14912,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `documents` | `const_void_ptr` | — |
+| `documents` | `const_void_ptr` | Последовательность закодированных BSON-документов в этом разделе сетевого сообщения. † |
 | `documents_len` | `size_t` | Длина или размер данных, на которые ссылается `documents`. † |
 
 **Тип результата LMX:** `int32_t`.
@@ -14999,7 +14937,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_docume
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:460](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L460) · [mcd-rpc.h:466](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L466)
+Источник: [mcd-rpc.h:460](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L460) · [mcd-rpc.h:466](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L466) · [mcd-rpc.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L460)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_reply_set_documents](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L466)
 
@@ -15012,7 +14950,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_docume
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `number_returned` | `int32_t` | — |
+| `number_returned` | `int32_t` | Число документов результата в этом сетевом ответе. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -15034,7 +14972,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:454](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L454) · [mcd-rpc.h:458](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L458)
+Источник: [mcd-rpc.h:454](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L454) · [mcd-rpc.h:458](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L458) · [mcd-rpc.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L454)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_reply_set_number_returned](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L458)
 
@@ -15047,7 +14985,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `response_flags` | `int32_t` | — |
+| `response_flags` | `int32_t` | Битовые флаги этого сетевого кода операции MongoDB для обработки запроса, записи или ответа. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -15069,7 +15007,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_r
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:436](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L436) · [mcd-rpc.h:440](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L440)
+Источник: [mcd-rpc.h:436](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L436) · [mcd-rpc.h:440](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L440) · [mcd-rpc.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L436)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_reply_set_response_flags](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L440)
 
@@ -15082,7 +15020,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_r
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `starting_from` | `int32_t` | — |
+| `starting_from` | `int32_t` | Начальная позиция документа результата, представленная этой порцией ответа. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -15104,7 +15042,7 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(input_rpc input_st
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L448) · [mcd-rpc.h:452](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L452)
+Источник: [mcd-rpc.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L448) · [mcd-rpc.h:452](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L452) · [mcd-rpc.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L448)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_reply_set_starting_from](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L452)
 
@@ -15253,7 +15191,7 @@ db\document\mongo_c_driver\mcd_rpc_op_update_get_update(input_rpc)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `flags` | `int32_t` | — |
+| `flags` | `int32_t` | Битовые флаги этого сетевого кода операции MongoDB для обработки запроса, записи или ответа. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -15275,7 +15213,7 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:499](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L499) · [mcd-rpc.h:503](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L503)
+Источник: [mcd-rpc.h:499](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L499) · [mcd-rpc.h:503](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L503) · [mcd-rpc.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L499)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_update_set_flags](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L503)
 
@@ -15288,7 +15226,7 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `full_collection_name` | `const_char_ptr` | — |
+| `full_collection_name` | `const_char_ptr` | Полное пространство имён database.collection, передаваемое сетевой операцией. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -15310,7 +15248,7 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:493](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L493) · [mcd-rpc.h:497](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L497)
+Источник: [mcd-rpc.h:493](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L493) · [mcd-rpc.h:497](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L497) · [mcd-rpc.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L493)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_update_set_full_collection_name](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L497)
 
@@ -15323,7 +15261,7 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `selector` | `const_void_ptr` | — |
+| `selector` | `const_void_ptr` | Закодированный BSON-документ выбора или запроса для сетевой операции. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -15345,7 +15283,7 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_select
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:505](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L505) · [mcd-rpc.h:509](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L509)
+Источник: [mcd-rpc.h:505](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L505) · [mcd-rpc.h:509](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L509) · [mcd-rpc.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L505)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_update_set_selector](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L509)
 
@@ -15358,7 +15296,7 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_select
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rpc` | `@mcd_rpc_message` | Сообщение сетевого протокола MongoDB и его поля. † |
-| `update` | `const_void_ptr` | — |
+| `update` | `const_void_ptr` | Закодированное BSON-описание обновления либо заменяющий документ. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -15380,7 +15318,7 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_update(input_rpc input_update)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mcd-rpc.h:511](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L511) · [mcd-rpc.h:515](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L515)
+Источник: [mcd-rpc.h:511](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L511) · [mcd-rpc.h:515](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L515) · [mcd-rpc.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mcd-rpc.h#L511)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: mcd_rpc_op_update_set_update](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L515)
 
@@ -17823,7 +17761,7 @@ db\document\mongo_c_driver\mongoc_auto_encryption_opts_new()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_auto_encryption_opts_t` | Настройки автоматического шифрования полей на стороне клиента. † |
-| `bypass_auto_encryption` | `native_bool` | — |
+| `bypass_auto_encryption` | `native_bool` | Признак отключения автоматического шифрования при сохранении настроенных средств шифрования. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_bypass_auto_encryption ( mongoc_auto_encryption_opts_t * opts , bool bypass_auto_encryption )
@@ -17852,7 +17790,7 @@ db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_bypass_auto_encryptio
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_auto_encryption_opts_t` | Настройки автоматического шифрования полей на стороне клиента. † |
-| `bypass_query_analysis` | `native_bool` | — |
+| `bypass_query_analysis` | `native_bool` | Признак пропуска автоматического анализа запросов для шифрования. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_bypass_query_analysis ( mongoc_auto_encryption_opts_t * opts , bool bypass_query_analysis )
@@ -17939,7 +17877,7 @@ db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_extra(input_opts inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_auto_encryption_opts_t` | Настройки автоматического шифрования полей на стороне клиента. † |
-| `expiration` | `uint64_t` | — |
+| `expiration` | `uint64_t` | Интервал истечения кэша ключей шифрования в миллисекундах. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_key_expiration ( mongoc_auto_encryption_opts_t * opts , uint64_t expiration )
@@ -17997,7 +17935,7 @@ db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client(input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_auto_encryption_opts_t` | Настройки автоматического шифрования полей на стороне клиента. † |
-| `pool` | `@struct__mongoc_client_pool_t` | — |
+| `pool` | `@struct__mongoc_client_pool_t` | Пул клиентов для операций с коллекцией хранилища ключей при автоматическом шифровании. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_keyvault_client_pool ( mongoc_auto_encryption_opts_t * opts , struct _mongoc_client_pool_t * pool )
@@ -18026,8 +17964,8 @@ db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client_pool(
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_auto_encryption_opts_t` | Настройки автоматического шифрования полей на стороне клиента. † |
-| `db` | `const_char_ptr` | — |
-| `coll` | `const_char_ptr` | — |
+| `db` | `const_char_ptr` | Имя базы MongoDB, задающее пространство имён операции. † |
+| `coll` | `const_char_ptr` | Имя коллекции MongoDB в выбранной базе. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_keyvault_namespace ( mongoc_auto_encryption_opts_t * opts , const char * db , const char * coll )
@@ -18056,7 +17994,7 @@ db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_namespace(in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_auto_encryption_opts_t` | Настройки автоматического шифрования полей на стороне клиента. † |
-| `fn` | `mongoc_kms_credentials_provider_callback_fn` | — |
+| `fn` | `mongoc_kms_credentials_provider_callback_fn` | Обработчик предоставления учётных данных для настроенного провайдера KMS. † |
 | `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -18506,7 +18444,7 @@ db\document\mongo_c_driver\mongoc_bulk_operation_insert_with_opts(input_bulk inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ordered` | `native_bool` | — |
+| `ordered` | `native_bool` | Признак выполнения массовых записей по порядку с остановкой при первой ошибке. † |
 
 **Тип результата LMX:** `@mongoc_bulk_operation_t`.
 
@@ -18534,7 +18472,7 @@ db\document\mongo_c_driver\mongoc_bulk_operation_new(input_ordered)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-bulk-operation.c:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.c#L30) · [mongoc-bulk-operation.h:130](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L130)
+Источник: [mongoc-bulk-operation.c:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.c#L30) · [mongoc-bulk-operation.h:130](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L130) · [mongoc-bulk-operation.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulk-operation.c#L30)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -18677,7 +18615,7 @@ db\document\mongo_c_driver\mongoc_bulk_operation_remove_one_with_opts(input_bulk
 | `bulk` | `@mongoc_bulk_operation_t` | Подготавливаемая либо выполненная группа команд записи: база/коллекция, клиент и необязательная сессия, флаги порядка/проверки, write concern, список команд и накопленные результаты. |
 | `selector` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `document` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `upsert` | `native_bool` | — |
+| `upsert` | `native_bool` | Признак создания нового документа, если обновление или замена не нашли совпадений. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_replace_one ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * document , bool upsert )
@@ -18742,7 +18680,7 @@ db\document\mongo_c_driver\mongoc_bulk_operation_replace_one_with_opts(input_bul
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bulk` | `@mongoc_bulk_operation_t` | Подготавливаемая либо выполненная группа команд записи: база/коллекция, клиент и необязательная сессия, флаги порядка/проверки, write concern, список команд и накопленные результаты. |
-| `bypass` | `native_bool` | — |
+| `bypass` | `native_bool` | Признак обхода серверной проверки документов при этих записях. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_bypass_document_validation ( mongoc_bulk_operation_t * bulk , bool bypass )
@@ -18771,7 +18709,7 @@ db\document\mongo_c_driver\mongoc_bulk_operation_set_bypass_document_validation(
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bulk` | `@mongoc_bulk_operation_t` | Подготавливаемая либо выполненная группа команд записи: база/коллекция, клиент и необязательная сессия, флаги порядка/проверки, write concern, список команд и накопленные результаты. |
-| `client` | `@` | — |
+| `client` | `@` | Клиент MongoDB, через который выполняется данная пакетная операция. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_client ( mongoc_bulk_operation_t * bulk , void * client )
@@ -18829,7 +18767,7 @@ db\document\mongo_c_driver\mongoc_bulk_operation_set_client_session(input_bulk i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bulk` | `@mongoc_bulk_operation_t` | Подготавливаемая либо выполненная группа команд записи: база/коллекция, клиент и необязательная сессия, флаги порядка/проверки, write concern, список команд и накопленные результаты. |
-| `collection` | `const_char_ptr` | — |
+| `collection` | `const_char_ptr` | Имя коллекции MongoDB в выбранной базе. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_collection ( mongoc_bulk_operation_t * bulk , const char * collection )
@@ -18887,7 +18825,7 @@ db\document\mongo_c_driver\mongoc_bulk_operation_set_comment(input_bulk input_co
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bulk` | `@mongoc_bulk_operation_t` | Подготавливаемая либо выполненная группа команд записи: база/коллекция, клиент и необязательная сессия, флаги порядка/проверки, write concern, список команд и накопленные результаты. |
-| `database` | `const_char_ptr` | — |
+| `database` | `const_char_ptr` | Имя базы MongoDB, задающее пространство имён операции. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_database ( mongoc_bulk_operation_t * bulk , const char * database )
@@ -18945,7 +18883,7 @@ db\document\mongo_c_driver\mongoc_bulk_operation_set_let(input_bulk input_let)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bulk` | `@mongoc_bulk_operation_t` | Подготавливаемая либо выполненная группа команд записи: база/коллекция, клиент и необязательная сессия, флаги порядка/проверки, write concern, список команд и накопленные результаты. |
-| `server_id` | `uint32_t` | — |
+| `server_id` | `uint32_t` | Идентификатор сервера MongoDB в топологии драйвера, выбираемого для операции. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_server_id ( mongoc_bulk_operation_t * bulk , uint32_t server_id )
@@ -19005,7 +18943,7 @@ db\document\mongo_c_driver\mongoc_bulk_operation_set_write_concern(input_bulk in
 | `bulk` | `@mongoc_bulk_operation_t` | Подготавливаемая либо выполненная группа команд записи: база/коллекция, клиент и необязательная сессия, флаги порядка/проверки, write concern, список команд и накопленные результаты. |
 | `selector` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `document` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `upsert` | `native_bool` | — |
+| `upsert` | `native_bool` | Признак создания нового документа, если обновление или замена не нашли совпадений. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_update ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * document , bool upsert )
@@ -19072,7 +19010,7 @@ db\document\mongo_c_driver\mongoc_bulk_operation_update_many_with_opts(input_bul
 | `bulk` | `@mongoc_bulk_operation_t` | Подготавливаемая либо выполненная группа команд записи: база/коллекция, клиент и необязательная сессия, флаги порядка/проверки, write concern, список команд и накопленные результаты. |
 | `selector` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `document` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `upsert` | `native_bool` | — |
+| `upsert` | `native_bool` | Признак создания нового документа, если обновление или замена не нашли совпадений. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulk_operation_update_one ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * document , bool upsert )
@@ -19137,7 +19075,7 @@ db\document\mongo_c_driver\mongoc_bulk_operation_update_one_with_opts(input_bulk
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_t` | Объект формирования пакетной записи MongoDB. † |
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | Пространство имён коллекции MongoDB, обычно database.collection. † |
 | `filter` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `opts` | `@const_mongoc_bulkwrite_deletemanyopts_t` | Допускается NULL. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
@@ -19171,7 +19109,7 @@ db\document\mongo_c_driver\mongoc_bulkwrite_append_deletemany(input_self input_n
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_t` | Объект формирования пакетной записи MongoDB. † |
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | Пространство имён коллекции MongoDB, обычно database.collection. † |
 | `filter` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `opts` | `@const_mongoc_bulkwrite_deleteoneopts_t` | Допускается NULL. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
@@ -19205,7 +19143,7 @@ db\document\mongo_c_driver\mongoc_bulkwrite_append_deleteone(input_self input_ns
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_t` | Объект формирования пакетной записи MongoDB. † |
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | Пространство имён коллекции MongoDB, обычно database.collection. † |
 | `document` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `opts` | `@const_mongoc_bulkwrite_insertoneopts_t` | Допускается NULL. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
@@ -19239,7 +19177,7 @@ db\document\mongo_c_driver\mongoc_bulkwrite_append_insertone(input_self input_ns
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_t` | Объект формирования пакетной записи MongoDB. † |
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | Пространство имён коллекции MongoDB, обычно database.collection. † |
 | `filter` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `replacement` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `opts` | `@const_mongoc_bulkwrite_replaceoneopts_t` | Допускается NULL. |
@@ -19274,7 +19212,7 @@ db\document\mongo_c_driver\mongoc_bulkwrite_append_replaceone(input_self input_n
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_t` | Объект формирования пакетной записи MongoDB. † |
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | Пространство имён коллекции MongoDB, обычно database.collection. † |
 | `filter` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `update` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `opts` | `@const_mongoc_bulkwrite_updatemanyopts_t` | Допускается NULL. |
@@ -19309,7 +19247,7 @@ db\document\mongo_c_driver\mongoc_bulkwrite_append_updatemany(input_self input_n
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_t` | Объект формирования пакетной записи MongoDB. † |
-| `ns` | `const_char_ptr` | — |
+| `ns` | `const_char_ptr` | Пространство имён коллекции MongoDB, обычно database.collection. † |
 | `filter` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `update` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `opts` | `@const_mongoc_bulkwrite_updateoneopts_t` | Допускается NULL. |
@@ -19899,7 +19837,7 @@ db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_sort(input_self i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_replaceoneopts_t` | Настройки выбранной операции пакетной записи MongoDB. † |
-| `upsert` | `native_bool` | — |
+| `upsert` | `native_bool` | Признак создания нового документа, если обновление или замена не нашли совпадений. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwrite_replaceoneopts_set_upsert ( mongoc_bulkwrite_replaceoneopts_t * self , bool upsert )
@@ -20162,7 +20100,7 @@ db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_hint(input_self i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_updatemanyopts_t` | Настройки выбранной операции пакетной записи MongoDB. † |
-| `upsert` | `native_bool` | — |
+| `upsert` | `native_bool` | Признак создания нового документа, если обновление или замена не нашли совпадений. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwrite_updatemanyopts_set_upsert ( mongoc_bulkwrite_updatemanyopts_t * self , bool upsert )
@@ -20365,7 +20303,7 @@ db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_sort(input_self in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@mongoc_bulkwrite_updateoneopts_t` | Настройки выбранной операции пакетной записи MongoDB. † |
-| `upsert` | `native_bool` | — |
+| `upsert` | `native_bool` | Признак создания нового документа, если обновление или замена не нашли совпадений. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwrite_updateoneopts_set_upsert ( mongoc_bulkwrite_updateoneopts_t * self , bool upsert )
@@ -20393,7 +20331,7 @@ db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_upsert(input_self 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@mongoc_bulkwriteexception_t` | — |
+| `self` | `@mongoc_bulkwriteexception_t` | Объект ошибки массовой записи с общей ошибкой, ответом, ошибками отдельных записей и write concern. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwriteexception_destroy ( mongoc_bulkwriteexception_t * self )
@@ -20411,8 +20349,6 @@ db\document\mongo_c_driver\mongoc_bulkwriteexception_destroy(input_self)
 
 Источник: [mongoc-bulkwrite.h:125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L125)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -20423,7 +20359,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteexception_destroy(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@const_mongoc_bulkwriteexception_t` | — |
+| `self` | `@const_mongoc_bulkwriteexception_t` | Объект ошибки массовой записи с общей ошибкой, ответом, ошибками отдельных записей и write concern. † |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
 **Тип результата LMX:** `native_bool`.
@@ -20444,7 +20380,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteexception_error(input_self input_erro
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-bulkwrite.c:1053](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.c#L1053) · [mongoc-bulkwrite.h:102](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L102) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
+Источник: [mongoc-bulkwrite.c:1053](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.c#L1053) · [mongoc-bulkwrite.h:102](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L102) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [mongoc-bulkwrite.c:1053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulkwrite.c#L1053)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -20456,7 +20392,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteexception_error(input_self input_erro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@const_mongoc_bulkwriteexception_t` | — |
+| `self` | `@const_mongoc_bulkwriteexception_t` | Объект ошибки массовой записи с общей ошибкой, ответом, ошибками отдельных записей и write concern. † |
 
 **Тип результата LMX:** `@const_bson_t`.
 
@@ -20476,8 +20412,6 @@ db\document\mongo_c_driver\mongoc_bulkwriteexception_errorreply(input_self)
 
 Источник: [mongoc-bulkwrite.h:123](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L123)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -20488,7 +20422,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteexception_errorreply(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@const_mongoc_bulkwriteexception_t` | — |
+| `self` | `@const_mongoc_bulkwriteexception_t` | Объект ошибки массовой записи с общей ошибкой, ответом, ошибками отдельных записей и write concern. † |
 
 **Тип результата LMX:** `@const_bson_t`.
 
@@ -20508,8 +20442,6 @@ db\document\mongo_c_driver\mongoc_bulkwriteexception_writeconcernerrors(input_se
 
 Источник: [mongoc-bulkwrite.h:120](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L120)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -20520,7 +20452,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteexception_writeconcernerrors(input_se
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@const_mongoc_bulkwriteexception_t` | — |
+| `self` | `@const_mongoc_bulkwriteexception_t` | Объект ошибки массовой записи с общей ошибкой, ответом, ошибками отдельных записей и write concern. † |
 
 **Тип результата LMX:** `@const_bson_t`.
 
@@ -20539,8 +20471,6 @@ db\document\mongo_c_driver\mongoc_bulkwriteexception_writeerrors(input_self)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mongoc-bulkwrite.h:111](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L111)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -20611,7 +20541,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteopts_new()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@mongoc_bulkwriteopts_t` | Настройки выбранной операции пакетной записи MongoDB. † |
-| `bypassdocumentvalidation` | `native_bool` | — |
+| `bypassdocumentvalidation` | `native_bool` | Признак обхода серверной проверки документов при этих записях. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_bypassdocumentvalidation ( mongoc_bulkwriteopts_t * self , bool bypassdocumentvalidation )
@@ -20727,7 +20657,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteopts_set_let(input_self input_let)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@mongoc_bulkwriteopts_t` | Настройки выбранной операции пакетной записи MongoDB. † |
-| `ordered` | `native_bool` | — |
+| `ordered` | `native_bool` | Признак выполнения массовых записей по порядку с остановкой при первой ошибке. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_ordered ( mongoc_bulkwriteopts_t * self , bool ordered )
@@ -20756,7 +20686,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteopts_set_ordered(input_self input_ord
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@mongoc_bulkwriteopts_t` | Настройки выбранной операции пакетной записи MongoDB. † |
-| `serverid` | `uint32_t` | — |
+| `serverid` | `uint32_t` | Идентификатор сервера MongoDB в топологии драйвера, выбираемого для операции. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_serverid ( mongoc_bulkwriteopts_t * self , uint32_t serverid )
@@ -20785,7 +20715,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteopts_set_serverid(input_self input_se
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@mongoc_bulkwriteopts_t` | Настройки выбранной операции пакетной записи MongoDB. † |
-| `verboseresults` | `native_bool` | — |
+| `verboseresults` | `native_bool` | Признак запроса результатов каждой массовой операции вместо только итоговых счётчиков. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_verboseresults ( mongoc_bulkwriteopts_t * self , bool verboseresults )
@@ -21140,7 +21070,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteresult_upsertedcount(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@mongoc_change_stream_t` | — |
+| `arg1` | `@mongoc_change_stream_t` | Состояние курсора потока изменений с серверным курсором, токеном возобновления и состоянием событий изменений и ошибок. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_change_stream_destroy ( mongoc_change_stream_t * )
@@ -21156,9 +21086,7 @@ db\document\mongo_c_driver\mongoc_change_stream_destroy(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-change-stream.h:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L31)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [mongoc-change-stream.h:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L31) · [mongoc-change-stream.c:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-change-stream.c#L614)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -21170,7 +21098,7 @@ db\document\mongo_c_driver\mongoc_change_stream_destroy(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_mongoc_change_stream_t` | — |
+| `arg1` | `@const_mongoc_change_stream_t` | Состояние курсора потока изменений с серверным курсором, токеном возобновления и состоянием событий изменений и ошибок. † |
 | `arg2` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 | `arg3` | `@@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 
@@ -21190,7 +21118,7 @@ db\document\mongo_c_driver\mongoc_change_stream_error_document(input_arg1 input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-change-stream.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L40) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
+Источник: [mongoc-change-stream.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L40) · [mongoc-change-stream.c:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-change-stream.c#L593) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -21202,7 +21130,7 @@ db\document\mongo_c_driver\mongoc_change_stream_error_document(input_arg1 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@mongoc_change_stream_t` | — |
+| `arg1` | `@mongoc_change_stream_t` | Состояние курсора потока изменений с серверным курсором, токеном возобновления и состоянием событий изменений и ошибок. † |
 
 **Тип результата LMX:** `@const_bson_t`.
 
@@ -21220,9 +21148,7 @@ db\document\mongo_c_driver\mongoc_change_stream_get_resume_token(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-change-stream.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L34)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [mongoc-change-stream.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L34) · [mongoc-change-stream.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-change-stream.c#L463)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -21234,7 +21160,7 @@ db\document\mongo_c_driver\mongoc_change_stream_get_resume_token(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@mongoc_change_stream_t` | — |
+| `arg1` | `@mongoc_change_stream_t` | Состояние курсора потока изменений с серверным курсором, токеном возобновления и состоянием событий изменений и ошибок. † |
 | `arg2` | `@@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 
 **Тип результата LMX:** `native_bool`.
@@ -21253,7 +21179,7 @@ db\document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-change-stream.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L37) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
+Источник: [mongoc-change-stream.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L37) · [mongoc-change-stream.c:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-change-stream.c#L474) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -21265,9 +21191,9 @@ db\document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `required_major` | `int` | — |
-| `required_minor` | `int` | — |
-| `required_micro` | `int` | — |
+| `required_major` | `int` | Требуемый компонент версии для проверки совместимости библиотеки. † |
+| `required_minor` | `int` | Требуемый компонент версии для проверки совместимости библиотеки. † |
+| `required_micro` | `int` | Требуемый компонент версии для проверки совместимости библиотеки. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -21289,7 +21215,7 @@ db\document\mongo_c_driver\mongoc_check_version(input_required_major input_requi
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-version-functions.c:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.c#L67) · [mongoc-version-functions.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.h#L38)
+Источник: [mongoc-version-functions.c:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.c#L67) · [mongoc-version-functions.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.h#L38) · [mongoc-version-functions.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-version-functions.c#L67)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -21346,9 +21272,9 @@ db\document\mongo_c_driver\mongoc_cleanup()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `name` | `const_char_ptr` | — |
-| `version` | `const_char_ptr` | — |
-| `platform` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Имя драйвера или приложения в метаданных рукопожатия MongoDB. † |
+| `version` | `const_char_ptr` | Строка версии драйвера или приложения в метаданных рукопожатия. † |
+| `platform` | `const_char_ptr` | Метаданные платформы или среды выполнения, добавляемые в рукопожатие MongoDB. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -21411,7 +21337,7 @@ db\document\mongo_c_driver\mongoc_client_bulkwrite_new(input_self)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `db_name` | `const_char_ptr` | — |
+| `db_name` | `const_char_ptr` | Имя базы MongoDB, задающее пространство имён операции. † |
 | `command` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `read_prefs` | `@const_mongoc_read_prefs_t` | Предпочтения выбора сервера чтения: режим primary/secondary, наборы тегов, допустимая давность данных и параметры параллельного пробного чтения. |
 | `reply` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
@@ -21466,10 +21392,10 @@ db\document\mongo_c_driver\mongoc_client_command_simple(input_client input_db_na
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `db_name` | `const_char_ptr` | — |
+| `db_name` | `const_char_ptr` | Имя базы MongoDB, задающее пространство имён операции. † |
 | `command` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `read_prefs` | `@const_mongoc_read_prefs_t` | Предпочтения выбора сервера чтения: режим primary/secondary, наборы тегов, допустимая давность данных и параметры параллельного пробного чтения. |
-| `server_id` | `uint32_t` | — |
+| `server_id` | `uint32_t` | Идентификатор сервера MongoDB в топологии драйвера, выбираемого для операции. † |
 | `reply` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
@@ -21502,7 +21428,7 @@ db\document\mongo_c_driver\mongoc_client_command_simple_with_server_id(input_cli
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `db_name` | `const_char_ptr` | — |
+| `db_name` | `const_char_ptr` | Имя базы MongoDB, задающее пространство имён операции. † |
 | `command` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `read_prefs` | `@const_mongoc_read_prefs_t` | Предпочтения выбора сервера чтения: режим primary/secondary, наборы тегов, допустимая давность данных и параметры параллельного пробного чтения. |
 | `opts` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
@@ -21629,7 +21555,7 @@ db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(input_client inp
 |---|---|---|
 | `client_encryption` | `@mongoc_client_encryption_t` | Контекст шифрования полей на стороне клиента. † |
 | `keyid` | `@const_bson_value_t` | Одно значение BSON: тег типа и соответствующее содержимое, например число, текст UTF-8, двоичные данные, документ/массив, ObjectId или временная метка. |
-| `keyaltname` | `const_char_ptr` | — |
+| `keyaltname` | `const_char_ptr` | Альтернативное имя ключа шифрования в коллекции хранилища ключей. † |
 | `key_doc` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
@@ -21662,7 +21588,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_add_key_alt_name(input_clien
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client_encryption` | `@mongoc_client_encryption_t` | Контекст шифрования полей на стороне клиента. † |
-| `kms_provider` | `const_char_ptr` | — |
+| `kms_provider` | `const_char_ptr` | Идентификатор провайдера KMS для создания или повторного обёртывания ключей шифрования данных. † |
 | `opts` | `@const_mongoc_client_encryption_datakey_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
 | `keyid` | `@bson_value_t` | Одно значение BSON: тег типа и соответствующее содержимое, например число, текст UTF-8, двоичные данные, документ/массив, ObjectId или временная метка. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
@@ -21697,10 +21623,10 @@ db\document\mongo_c_driver\mongoc_client_encryption_create_datakey(input_client_
 |---|---|---|
 | `enc` | `@mongoc_client_encryption_t` | Контекст шифрования полей на стороне клиента. † |
 | `database` | `@struct__mongoc_database_t` | Описание доступа к базе данных: её имя, клиент, предпочтения чтения и требования read/write concern по умолчанию. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Имя базы или коллекции, создаваемой или получаемой этой операцией. † |
 | `in_options` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `opt_out_options` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `kms_provider` | `const_char_ptr_const` | — |
+| `kms_provider` | `const_char_ptr_const` | Идентификатор провайдера KMS для создания или повторного обёртывания ключей шифрования данных. † |
 | `opt_masterkey` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
@@ -21791,7 +21717,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_new()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_datakey_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `keyaltnames` | `@@char` | — |
+| `keyaltnames` | `@@char` | Альтернативные имена, связываемые с новым ключом шифрования данных. † |
 | `keyaltnames_count` | `uint32_t` | Количество элементов `keyaltnames`. † |
 
 ```c
@@ -21821,8 +21747,8 @@ db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_keyaltnames
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_datakey_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `data` | `const_uint8_t_ptr` | — |
-| `len` | `uint32_t` | — |
+| `data` | `const_uint8_t_ptr` | Исходный материал ключа шифрования данных для установки в параметры ключа. † |
+| `len` | `uint32_t` | Размер переданного материала ключа в байтах. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_datakey_opts_set_keymaterial ( mongoc_client_encryption_datakey_opts_t * opts , const uint8_t * data , uint32_t len )
@@ -22100,7 +22026,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_new()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `algorithm` | `const_char_ptr` | — |
+| `algorithm` | `const_char_ptr` | Алгоритм клиентского шифрования, выбранный для данного значения. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_algorithm ( mongoc_client_encryption_encrypt_opts_t * opts , const char * algorithm )
@@ -22129,7 +22055,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_algorithm(i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `contention_factor` | `int64_t` | — |
+| `contention_factor` | `int64_t` | Коэффициент конкуренции, управляющий числом конкурирующих позиций зашифрованного индекса. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_contention_factor ( mongoc_client_encryption_encrypt_opts_t * opts , int64_t contention_factor )
@@ -22158,7 +22084,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_contention_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `keyaltname` | `const_char_ptr` | — |
+| `keyaltname` | `const_char_ptr` | Альтернативное имя ключа шифрования в коллекции хранилища ключей. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_keyaltname ( mongoc_client_encryption_encrypt_opts_t * opts , const char * keyaltname )
@@ -22216,7 +22142,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_keyid(input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `query_type` | `const_char_ptr` | — |
+| `query_type` | `const_char_ptr` | Вид запроса Queryable Encryption, для которого подготавливается зашифрованное значение. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_query_type ( mongoc_client_encryption_encrypt_opts_t * opts , const char * query_type )
@@ -22444,7 +22370,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_min(i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `range_opts` | `@mongoc_client_encryption_encrypt_range_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `precision` | `int32_t` | — |
+| `precision` | `int32_t` | Настройка десятичной точности индексирования зашифрованных числовых диапазонов. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_range_opts_set_precision ( mongoc_client_encryption_encrypt_range_opts_t * range_opts , int32_t precision )
@@ -22473,7 +22399,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_preci
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `range_opts` | `@mongoc_client_encryption_encrypt_range_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `sparsity` | `int64_t` | — |
+| `sparsity` | `int64_t` | Настройка разреженности, управляющая плотностью зашифрованного индекса диапазонов. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_range_opts_set_sparsity ( mongoc_client_encryption_encrypt_range_opts_t * range_opts , int64_t sparsity )
@@ -22502,7 +22428,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_spars
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `range_opts` | `@mongoc_client_encryption_encrypt_range_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `trim_factor` | `int32_t` | — |
+| `trim_factor` | `int32_t` | Коэффициент усечения индекса диапазонов, управляющий пропуском его верхних уровней. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_range_opts_set_trim_factor ( mongoc_client_encryption_encrypt_range_opts_t * range_opts , int32_t trim_factor )
@@ -22589,7 +22515,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_new()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `case_sensitive` | `native_bool` | — |
+| `case_sensitive` | `native_bool` | Признак различения регистра при сопоставлении зашифрованного текста. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_opts_set_case_sensitive ( mongoc_client_encryption_encrypt_string_opts_t * opts , bool case_sensitive )
@@ -22618,7 +22544,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_case
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `diacritic_sensitive` | `native_bool` | — |
+| `diacritic_sensitive` | `native_bool` | Признак различения диакритических знаков при сопоставлении зашифрованного текста. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive ( mongoc_client_encryption_encrypt_string_opts_t * opts , bool diacritic_sensitive )
@@ -22794,7 +22720,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_n
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_prefix_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_max_query_length` | `int32_t` | — |
+| `str_max_query_length` | `int32_t` | Максимальная поддерживаемая длина текстового запроса для данного зашифрованного индекса префиксов, суффиксов или подстрок. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length ( mongoc_client_encryption_encrypt_string_prefix_opts_t * opts , int32_t str_max_query_length )
@@ -22823,7 +22749,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_s
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_prefix_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_min_query_length` | `int32_t` | — |
+| `str_min_query_length` | `int32_t` | Минимальная поддерживаемая длина текстового запроса для данного зашифрованного индекса префиксов, суффиксов или подстрок. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length ( mongoc_client_encryption_encrypt_string_prefix_opts_t * opts , int32_t str_min_query_length )
@@ -22910,7 +22836,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opt
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_substring_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_max_length` | `int32_t` | — |
+| `str_max_length` | `int32_t` | Максимальная длина индексируемого исходного текста для зашифрованного сопоставления подстрок. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length ( mongoc_client_encryption_encrypt_string_substring_opts_t * opts , int32_t str_max_length )
@@ -22939,7 +22865,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opt
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_substring_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_max_query_length` | `int32_t` | — |
+| `str_max_query_length` | `int32_t` | Максимальная поддерживаемая длина текстового запроса для данного зашифрованного индекса префиксов, суффиксов или подстрок. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length ( mongoc_client_encryption_encrypt_string_substring_opts_t * opts , int32_t str_max_query_length )
@@ -22968,7 +22894,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opt
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_substring_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_min_query_length` | `int32_t` | — |
+| `str_min_query_length` | `int32_t` | Минимальная поддерживаемая длина текстового запроса для данного зашифрованного индекса префиксов, суффиксов или подстрок. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length ( mongoc_client_encryption_encrypt_string_substring_opts_t * opts , int32_t str_min_query_length )
@@ -23055,7 +22981,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_n
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_suffix_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_max_query_length` | `int32_t` | — |
+| `str_max_query_length` | `int32_t` | Максимальная поддерживаемая длина текстового запроса для данного зашифрованного индекса префиксов, суффиксов или подстрок. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length ( mongoc_client_encryption_encrypt_string_suffix_opts_t * opts , int32_t str_max_query_length )
@@ -23084,7 +23010,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_s
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_suffix_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_min_query_length` | `int32_t` | — |
+| `str_min_query_length` | `int32_t` | Минимальная поддерживаемая длина текстового запроса для данного зашифрованного индекса префиксов, суффиксов или подстрок. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length ( mongoc_client_encryption_encrypt_string_suffix_opts_t * opts , int32_t str_min_query_length )
@@ -23157,7 +23083,7 @@ BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_opts_new ) MONGOC_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `case_sensitive` | `native_bool` | — |
+| `case_sensitive` | `native_bool` | Признак различения регистра при сопоставлении зашифрованного текста. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_opts_set_case_sensitive ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_opts_set_case_sensitive ( mongoc_client_encryption_encrypt_string_opts_t * opts , bool case_sensitive )
@@ -23180,7 +23106,7 @@ BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_opts_set_case_sens
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `diacritic_sensitive` | `native_bool` | — |
+| `diacritic_sensitive` | `native_bool` | Признак различения диакритических знаков при сопоставлении зашифрованного текста. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_opts_set_diacritic_sensitive ( mongoc_client_encryption_encrypt_string_opts_t * opts , bool diacritic_sensitive )
@@ -23316,7 +23242,7 @@ BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_prefix_opts_new ) 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_prefix_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_max_query_length` | `int32_t` | — |
+| `str_max_query_length` | `int32_t` | Максимальная поддерживаемая длина текстового запроса для данного зашифрованного индекса префиксов, суффиксов или подстрок. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_prefix_opts_set_str_max_query_length ( mongoc_client_encryption_encrypt_string_prefix_opts_t * opts , int32_t str_max_query_length )
@@ -23339,7 +23265,7 @@ BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_prefix_opts_set_st
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_prefix_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_min_query_length` | `int32_t` | — |
+| `str_min_query_length` | `int32_t` | Минимальная поддерживаемая длина текстового запроса для данного зашифрованного индекса префиксов, суффиксов или подстрок. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_prefix_opts_set_str_min_query_length ( mongoc_client_encryption_encrypt_string_prefix_opts_t * opts , int32_t str_min_query_length )
@@ -23406,7 +23332,7 @@ BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_substring_opts_new
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_substring_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_max_length` | `int32_t` | — |
+| `str_max_length` | `int32_t` | Максимальная длина индексируемого исходного текста для зашифрованного сопоставления подстрок. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_length ( mongoc_client_encryption_encrypt_string_substring_opts_t * opts , int32_t str_max_length )
@@ -23429,7 +23355,7 @@ BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_substring_opts_set
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_substring_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_max_query_length` | `int32_t` | — |
+| `str_max_query_length` | `int32_t` | Максимальная поддерживаемая длина текстового запроса для данного зашифрованного индекса префиксов, суффиксов или подстрок. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_query_length ( mongoc_client_encryption_encrypt_string_substring_opts_t * opts , int32_t str_max_query_length )
@@ -23452,7 +23378,7 @@ BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_substring_opts_set
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_substring_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_min_query_length` | `int32_t` | — |
+| `str_min_query_length` | `int32_t` | Минимальная поддерживаемая длина текстового запроса для данного зашифрованного индекса префиксов, суффиксов или подстрок. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_substring_opts_set_str_min_query_length ( mongoc_client_encryption_encrypt_string_substring_opts_t * opts , int32_t str_min_query_length )
@@ -23519,7 +23445,7 @@ BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_suffix_opts_new ) 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_suffix_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_max_query_length` | `int32_t` | — |
+| `str_max_query_length` | `int32_t` | Максимальная поддерживаемая длина текстового запроса для данного зашифрованного индекса префиксов, суффиксов или подстрок. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_suffix_opts_set_str_max_query_length ( mongoc_client_encryption_encrypt_string_suffix_opts_t * opts , int32_t str_max_query_length )
@@ -23542,7 +23468,7 @@ BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_suffix_opts_set_st
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_encrypt_string_suffix_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `str_min_query_length` | `int32_t` | — |
+| `str_min_query_length` | `int32_t` | Минимальная поддерживаемая длина текстового запроса для данного зашифрованного индекса префиксов, суффиксов или подстрок. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length ) MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_text_suffix_opts_set_str_min_query_length ( mongoc_client_encryption_encrypt_string_suffix_opts_t * opts , int32_t str_min_query_length )
@@ -23628,7 +23554,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_get_key(input_client_encrypt
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client_encryption` | `@mongoc_client_encryption_t` | Контекст шифрования полей на стороне клиента. † |
-| `keyaltname` | `const_char_ptr` | — |
+| `keyaltname` | `const_char_ptr` | Альтернативное имя ключа шифрования в коллекции хранилища ключей. † |
 | `key_doc` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
@@ -23781,7 +23707,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_opts_new()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `cache_expiration_ms` | `uint64_t` | — |
+| `cache_expiration_ms` | `uint64_t` | Предел времени или интервал истечения для операции этого API, в миллисекундах. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_opts_set_key_expiration ( mongoc_client_encryption_opts_t * opts , uint64_t cache_expiration_ms )
@@ -23839,8 +23765,8 @@ db\document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_client(inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `db` | `const_char_ptr` | — |
-| `coll` | `const_char_ptr` | — |
+| `db` | `const_char_ptr` | Имя базы MongoDB, задающее пространство имён операции. † |
+| `coll` | `const_char_ptr` | Имя коллекции MongoDB в выбранной базе. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_opts_set_keyvault_namespace ( mongoc_client_encryption_opts_t * opts , const char * db , const char * coll )
@@ -23869,7 +23795,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_namespace(
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_client_encryption_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `fn` | `mongoc_kms_credentials_provider_callback_fn` | — |
+| `fn` | `mongoc_kms_credentials_provider_callback_fn` | Обработчик предоставления учётных данных для настроенного провайдера KMS. † |
 | `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -23958,7 +23884,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_opts_set_tls_opts(input_opts
 |---|---|---|
 | `client_encryption` | `@mongoc_client_encryption_t` | Контекст шифрования полей на стороне клиента. † |
 | `keyid` | `@const_bson_value_t` | Одно значение BSON: тег типа и соответствующее содержимое, например число, текст UTF-8, двоичные данные, документ/массив, ObjectId или временная метка. |
-| `keyaltname` | `const_char_ptr` | — |
+| `keyaltname` | `const_char_ptr` | Альтернативное имя ключа шифрования в коллекции хранилища ключей. † |
 | `key_doc` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
@@ -23992,7 +23918,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_remove_key_alt_name(input_cl
 |---|---|---|
 | `client_encryption` | `@mongoc_client_encryption_t` | Контекст шифрования полей на стороне клиента. † |
 | `filter` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `provider` | `const_char_ptr` | — |
+| `provider` | `const_char_ptr` | Идентификатор провайдера KMS для создания или повторного обёртывания ключей шифрования данных. † |
 | `master_key` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `result` | `@mongoc_client_encryption_rewrap_many_datakey_result_t` | Объект результата операции повторного обёртывания ключей данных MongoDB. † |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
@@ -24168,8 +24094,8 @@ db\document\mongo_c_driver\mongoc_client_find_databases_with_opts(input_client i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `db` | `const_char_ptr` | — |
-| `collection` | `const_char_ptr` | — |
+| `db` | `const_char_ptr` | Имя базы MongoDB, задающее пространство имён операции. † |
+| `collection` | `const_char_ptr` | Имя коллекции MongoDB в выбранной базе. † |
 
 **Тип результата LMX:** `@mongoc_collection_t`.
 
@@ -24226,7 +24152,7 @@ db\document\mongo_c_driver\mongoc_client_get_collection(input_client input_db in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-client.c:1404](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1404) · [mongoc-client.h:193](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L193) · [example-client.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L51) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
+Источник: [mongoc-client.c:1404](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1404) · [mongoc-client.h:193](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L193) · [example-client.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L51) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101) · [mongoc-client.c:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client.c#L1404)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -24269,7 +24195,7 @@ db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(input_client)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Имя базы или коллекции, создаваемой или получаемой этой операцией. † |
 
 **Тип результата LMX:** `@mongoc_database_t`.
 
@@ -24324,7 +24250,7 @@ db\document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-client.c:1336](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1336) · [mongoc-client.h:183](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L183) · [mongoc-ping.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/mongoc-ping.c#L71) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
+Источник: [mongoc-client.c:1336](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1336) · [mongoc-client.h:183](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L183) · [mongoc-ping.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/mongoc-ping.c#L71) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101) · [mongoc-client.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client.c#L1336)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -24437,8 +24363,8 @@ db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `db` | `const_char_ptr` | — |
-| `prefix` | `const_char_ptr` | — |
+| `db` | `const_char_ptr` | Имя базы MongoDB, задающее пространство имён операции. † |
+| `prefix` | `const_char_ptr` | Префикс имён коллекций GridFS для коллекций files и chunks. † |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
 **Тип результата LMX:** `@mongoc_gridfs_t`.
@@ -24474,7 +24400,7 @@ db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-client.c:1441](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1441) · [mongoc-client.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L189) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
+Источник: [mongoc-client.c:1441](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1441) · [mongoc-client.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L189) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101) · [mongoc-client.c:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client.c#L1441) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -24487,7 +24413,7 @@ db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `server_id` | `uint32_t` | — |
+| `server_id` | `uint32_t` | Идентификатор сервера MongoDB в топологии драйвера, выбираемого для операции. † |
 | `opts` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
@@ -24602,7 +24528,7 @@ db\document\mongo_c_driver\mongoc_client_get_read_prefs(input_client)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `server_id` | `uint32_t` | — |
+| `server_id` | `uint32_t` | Идентификатор сервера MongoDB в топологии драйвера, выбираемого для операции. † |
 
 **Тип результата LMX:** `@mongoc_server_description_t`.
 
@@ -24633,7 +24559,7 @@ db\document\mongo_c_driver\mongoc_client_get_server_description(input_client inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@const_mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `n` | `@size_t` | — |
+| `n` | `@size_t` | Число возвращаемых записей описаний серверов либо записей, переданных для освобождения. † |
 
 **Тип результата LMX:** `@@mongoc_server_description_t`.
 
@@ -24745,7 +24671,7 @@ db\document\mongo_c_driver\mongoc_client_get_write_concern(input_client)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri_string` | `const_char_ptr` | — |
+| `uri_string` | `const_char_ptr` | URI подключения MongoDB с узлами, учётными данными и параметрами соединения. † |
 
 **Тип результата LMX:** `@mongoc_client_t`.
 
@@ -24764,8 +24690,6 @@ db\document\mongo_c_driver\mongoc_client_new(input_uri_string)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mongoc-client.h:106](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L106)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -24859,9 +24783,9 @@ db\document\mongo_c_driver\mongoc_client_new_from_uri_with_error(input_uri input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Пул клиентских соединений MongoDB. † |
-| `name` | `const_char_ptr` | — |
-| `version` | `const_char_ptr` | — |
-| `platform` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Имя драйвера или приложения в метаданных рукопожатия MongoDB. † |
+| `version` | `const_char_ptr` | Строка версии драйвера или приложения в метаданных рукопожатия. † |
+| `platform` | `const_char_ptr` | Метаданные платформы или среды выполнения, добавляемые в рукопожатие MongoDB. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -24952,7 +24876,7 @@ db\document\mongo_c_driver\mongoc_client_pool_enable_auto_encryption(input_pool 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Пул клиентских соединений MongoDB. † |
-| `max_pool_size` | `uint32_t` | — |
+| `max_pool_size` | `uint32_t` | Максимальное число клиентов в пуле соединений. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_pool_max_size ( mongoc_client_pool_t * pool , uint32_t max_pool_size )
@@ -25102,7 +25026,7 @@ db\document\mongo_c_driver\mongoc_client_pool_push(input_pool input_client)
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Пул клиентских соединений MongoDB. † |
 | `callbacks` | `@mongoc_apm_callbacks_t` | Набор обработчиков мониторинга команд и топологии MongoDB. † |
-| `context` | `@` | — |
+| `context` | `@` | Контекст приложения для обработчиков наблюдения за командами, серверами и топологией. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -25133,7 +25057,7 @@ db\document\mongo_c_driver\mongoc_client_pool_set_apm_callbacks(input_pool input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Пул клиентских соединений MongoDB. † |
-| `appname` | `const_char_ptr` | — |
+| `appname` | `const_char_ptr` | Имя приложения, сообщаемое MongoDB в метаданных соединения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -25164,7 +25088,7 @@ db\document\mongo_c_driver\mongoc_client_pool_set_appname(input_pool input_appna
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Пул клиентских соединений MongoDB. † |
-| `version` | `int32_t` | — |
+| `version` | `int32_t` | Версия API сообщений об ошибках драйвера MongoDB. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -25195,7 +25119,7 @@ db\document\mongo_c_driver\mongoc_client_pool_set_error_api(input_pool input_ver
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Пул клиентских соединений MongoDB. † |
-| `callback` | `@const_mongoc_oidc_callback_t` | — |
+| `callback` | `@const_mongoc_oidc_callback_t` | Регистрация обработчика OIDC с функцией получения токена и данными приложения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -25258,7 +25182,7 @@ db\document\mongo_c_driver\mongoc_client_pool_set_server_api(input_pool input_ap
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pool` | `@mongoc_client_pool_t` | Пул клиентских соединений MongoDB. † |
-| `opts` | `@const_mongoc_ssl_opt_t` | — |
+| `opts` | `@const_mongoc_ssl_opt_t` | Настройки TLS-клиента: сертификаты, закрытые ключи, корни доверия и правила проверки. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_pool_set_ssl_opts ( mongoc_client_pool_t * pool , const mongoc_ssl_opt_t * opts )
@@ -25348,7 +25272,7 @@ db\document\mongo_c_driver\mongoc_client_pool_try_pop(input_pool)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `db_name` | `const_char_ptr` | — |
+| `db_name` | `const_char_ptr` | Имя базы MongoDB, задающее пространство имён операции. † |
 | `command` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `read_prefs` | `@const_mongoc_read_prefs_t` | Предпочтения выбора сервера чтения: режим primary/secondary, наборы тегов, допустимая давность данных и параметры параллельного пробного чтения. |
 | `opts` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
@@ -25384,7 +25308,7 @@ db\document\mongo_c_driver\mongoc_client_read_command_with_opts(input_client inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `db_name` | `const_char_ptr` | — |
+| `db_name` | `const_char_ptr` | Имя базы MongoDB, задающее пространство имён операции. † |
 | `command` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `read_prefs` | `@const_mongoc_read_prefs_t` | Параметр игнорируется. |
 | `opts` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
@@ -25448,7 +25372,7 @@ db\document\mongo_c_driver\mongoc_client_reset(input_client)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `for_writes` | `native_bool` | — |
+| `for_writes` | `native_bool` | Признак выбора сервера, подходящего для записи. † |
 | `prefs` | `@const_mongoc_read_prefs_t` | Предпочтения выбора сервера чтения: режим primary/secondary, наборы тегов, допустимая давность данных и параметры параллельного пробного чтения. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
@@ -25541,8 +25465,8 @@ db\document\mongo_c_driver\mongoc_client_session_advance_cluster_time(input_sess
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `session` | `@mongoc_client_session_t` | Состояние логической сессии базы: клиент и серверная сессия, транзакция и параметры, время кластера и операций, выбранный сервер, токен восстановления и время снимка. |
-| `timestamp` | `uint32_t` | — |
-| `increment` | `uint32_t` | — |
+| `timestamp` | `uint32_t` | Составляющая секунд логической отметки времени BSON для времени операции или снимка. † |
+| `increment` | `uint32_t` | Составляющая приращения, упорядочивающая события внутри секунды логической отметки BSON. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_session_advance_operation_time ( mongoc_client_session_t * session , uint32_t timestamp , uint32_t increment )
@@ -25783,8 +25707,8 @@ db\document\mongo_c_driver\mongoc_client_session_get_lsid(input_session)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `session` | `@const_mongoc_client_session_t` | Состояние логической сессии базы: клиент и серверная сессия, транзакция и параметры, время кластера и операций, выбранный сервер, токен восстановления и время снимка. |
-| `timestamp` | `@uint32_t` | — |
-| `increment` | `@uint32_t` | — |
+| `timestamp` | `@uint32_t` | Принимает составляющую секунд логической отметки времени сеанса. † |
+| `increment` | `@uint32_t` | Принимает составляющую приращения логической отметки времени сеанса. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_session_get_operation_time ( const mongoc_client_session_t * session , uint32_t * timestamp , uint32_t * increment )
@@ -25873,8 +25797,8 @@ db\document\mongo_c_driver\mongoc_client_session_get_server_id(input_session)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `session` | `@const_mongoc_client_session_t` | Состояние логической сессии базы: клиент и серверная сессия, транзакция и параметры, время кластера и операций, выбранный сервер, токен восстановления и время снимка. |
-| `timestamp` | `@uint32_t` | — |
-| `increment` | `@uint32_t` | — |
+| `timestamp` | `@uint32_t` | Принимает составляющую секунд логической отметки времени сеанса. † |
+| `increment` | `@uint32_t` | Принимает составляющую приращения логической отметки времени сеанса. † |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
 **Тип результата LMX:** `native_bool`.
@@ -25998,9 +25922,9 @@ db\document\mongo_c_driver\mongoc_client_session_start_transaction(input_session
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `session` | `@mongoc_client_session_t` | Состояние логической сессии базы: клиент и серверная сессия, транзакция и параметры, время кластера и операций, выбранный сервер, токен восстановления и время снимка. |
-| `cb` | `mongoc_client_session_with_transaction_cb_t` | — |
+| `cb` | `mongoc_client_session_with_transaction_cb_t` | Прикладное тело транзакции, вызываемое с активным сеансом клиента и повторяемое согласно договору помощника транзакций. † |
 | `opts` | `@const_mongoc_transaction_opt_t` | Настройки транзакции MongoDB. † |
-| `ctx` | `@` | — |
+| `ctx` | `@` | Контекст приложения для обработчика тела транзакции. † |
 | `reply` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
@@ -26034,7 +25958,7 @@ db\document\mongo_c_driver\mongoc_client_session_with_transaction(input_session 
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
 | `callbacks` | `@mongoc_apm_callbacks_t` | Набор обработчиков мониторинга команд и топологии MongoDB. † |
-| `context` | `@` | — |
+| `context` | `@` | Контекст приложения для обработчиков наблюдения за командами, серверами и топологией. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -26065,7 +25989,7 @@ db\document\mongo_c_driver\mongoc_client_set_apm_callbacks(input_client input_ca
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `appname` | `const_char_ptr` | — |
+| `appname` | `const_char_ptr` | Имя приложения, сообщаемое MongoDB в метаданных соединения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -26116,7 +26040,7 @@ db\document\mongo_c_driver\mongoc_client_set_appname(input_client input_appname)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `version` | `int32_t` | — |
+| `version` | `int32_t` | Версия API сообщений об ошибках драйвера MongoDB. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -26167,7 +26091,7 @@ db\document\mongo_c_driver\mongoc_client_set_error_api(input_client input_versio
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `callback` | `@const_mongoc_oidc_callback_t` | — |
+| `callback` | `@const_mongoc_oidc_callback_t` | Регистрация обработчика OIDC с функцией получения токена и данными приложения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -26310,7 +26234,7 @@ db\document\mongo_c_driver\mongoc_client_set_server_api(input_client input_api i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `timeoutms` | `int32_t` | — |
+| `timeoutms` | `int32_t` | Предел времени или интервал истечения для операции этого API, в миллисекундах. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_set_sockettimeoutms ( mongoc_client_t * client , int32_t timeoutms )
@@ -26339,7 +26263,7 @@ db\document\mongo_c_driver\mongoc_client_set_sockettimeoutms(input_client input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `opts` | `@const_mongoc_ssl_opt_t` | — |
+| `opts` | `@const_mongoc_ssl_opt_t` | Настройки TLS-клиента: сертификаты, закрытые ключи, корни доверия и правила проверки. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_set_ssl_opts ( mongoc_client_t * client , const mongoc_ssl_opt_t * opts )
@@ -26368,7 +26292,7 @@ db\document\mongo_c_driver\mongoc_client_set_ssl_opts(input_client input_opts)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `initiator` | `mongoc_stream_initiator_t` | — |
+| `initiator` | `mongoc_stream_initiator_t` | Обработчик создания транспортного потока соединения с сервером MongoDB. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -26577,7 +26501,7 @@ db\document\mongo_c_driver\mongoc_client_watch(input_client input_pipeline input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@mongoc_client_t` | Состояние клиентского подключения MongoDB: URI, кластер/топология и создание потоков, настройки чтения/записи, серверного API и активные логические сессии. |
-| `db_name` | `const_char_ptr` | — |
+| `db_name` | `const_char_ptr` | Имя базы MongoDB, задающее пространство имён операции. † |
 | `command` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `opts` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `reply` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
@@ -26612,7 +26536,7 @@ db\document\mongo_c_driver\mongoc_client_write_command_with_opts(input_client in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Описание доступа к коллекции: клиент, имена базы и коллекции и пространство имён, предпочтения чтения и требования read/write concern коллекции. |
-| `flags` | `mongoc_query_flags_t` | — |
+| `flags` | `mongoc_query_flags_t` | Старые флаги запроса, применяемые к курсору агрегирования. † |
 | `pipeline` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `opts` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `read_prefs` | `@const_mongoc_read_prefs_t` | Предпочтения выбора сервера чтения: режим primary/secondary, наборы тегов, допустимая давность данных и параметры параллельного пробного чтения. |
@@ -26811,7 +26735,7 @@ db\document\mongo_c_driver\mongoc_collection_create_bulk_operation_with_opts(inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Описание доступа к коллекции: клиент, имена базы и коллекции и пространство имён, предпочтения чтения и требования read/write concern коллекции. |
-| `models` | `@mongoc_index_model_t_ptr_const` | — |
+| `models` | `@mongoc_index_model_t_ptr_const` | Массив моделей индексов со схемами ключей и настройками индексов. † |
 | `n_models` | `size_t` | Количество элементов `models`. † |
 | `opts` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `reply` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
@@ -26992,7 +26916,7 @@ db\document\mongo_c_driver\mongoc_collection_drop(input_collection input_error)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Описание доступа к коллекции: клиент, имена базы и коллекции и пространство имён, предпочтения чтения и требования read/write concern коллекции. |
-| `index_name` | `const_char_ptr` | — |
+| `index_name` | `const_char_ptr` | Имя удаляемого индекса коллекции. † |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
 **Тип результата LMX:** `native_bool`.
@@ -27024,7 +26948,7 @@ db\document\mongo_c_driver\mongoc_collection_drop_index(input_collection input_i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Описание доступа к коллекции: клиент, имена базы и коллекции и пространство имён, предпочтения чтения и требования read/write concern коллекции. |
-| `index_name` | `const_char_ptr` | — |
+| `index_name` | `const_char_ptr` | Имя удаляемого индекса коллекции. † |
 | `opts` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
@@ -27127,9 +27051,9 @@ db\document\mongo_c_driver\mongoc_collection_estimated_document_count(input_coll
 | `sort` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `update` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `fields` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `_remove` | `native_bool` | — |
-| `upsert` | `native_bool` | — |
-| `_new` | `native_bool` | — |
+| `_remove` | `native_bool` | Признак удаления подходящего документа вместо его изменения. † |
+| `upsert` | `native_bool` | Признак создания нового документа, если обновление или замена не нашли совпадений. † |
+| `_new` | `native_bool` | Признак возврата документа после изменения вместо прежнего содержимого. † |
 | `reply` | `@bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
@@ -27176,7 +27100,7 @@ db\document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-collection.c:2450](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2450) · [mongoc-collection.h:217](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L217) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
+Источник: [mongoc-collection.c:2450](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2450) · [mongoc-collection.h:217](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L217) · [mongoc-collection.c:2450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection.c#L2450) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Документоориентированная СУБД](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F_%D0%A1%D0%A3%D0%91%D0%94) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -27505,7 +27429,7 @@ db\document\mongo_c_driver\mongoc_collection_get_write_concern(input_collection)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Описание доступа к коллекции: клиент, имена базы и коллекции и пространство имён, предпочтения чтения и требования read/write concern коллекции. |
-| `flags` | `mongoc_insert_flags_t` | — |
+| `flags` | `mongoc_insert_flags_t` | Флаги операции вставки, управляющие её поведением. † |
 | `document` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `write_concern` | `@const_mongoc_write_concern_t` | Требования к подтверждению записи: число подтверждений либо тег, требование журналирования и время ожидания, а также кэшированное представление BSON. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
@@ -27752,7 +27676,7 @@ db\document\mongo_c_driver\mongoc_collection_read_write_command_with_opts(input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Описание доступа к коллекции: клиент, имена базы и коллекции и пространство имён, предпочтения чтения и требования read/write concern коллекции. |
-| `flags` | `mongoc_remove_flags_t` | — |
+| `flags` | `mongoc_remove_flags_t` | Флаги удаления, включая выбор удаления только одного подходящего документа. † |
 | `selector` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `write_concern` | `@const_mongoc_write_concern_t` | Требования к подтверждению записи: число подтверждений либо тег, требование журналирования и время ожидания, а также кэшированное представление BSON. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
@@ -27786,9 +27710,9 @@ db\document\mongo_c_driver\mongoc_collection_remove(input_collection input_flags
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Описание доступа к коллекции: клиент, имена базы и коллекции и пространство имён, предпочтения чтения и требования read/write concern коллекции. |
-| `new_db` | `const_char_ptr` | — |
-| `new_name` | `const_char_ptr` | — |
-| `drop_target_before_rename` | `native_bool` | — |
+| `new_db` | `const_char_ptr` | Имя целевой базы MongoDB для переименованной коллекции. † |
+| `new_name` | `const_char_ptr` | Новое имя коллекции в целевой базе. † |
+| `drop_target_before_rename` | `native_bool` | Признак удаления существующей целевой коллекции перед переименованием. † |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
 **Тип результата LMX:** `native_bool`.
@@ -27825,7 +27749,7 @@ db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_d
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-collection.c:2078](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2078) · [mongoc-collection.h:195](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L195) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
+Источник: [mongoc-collection.c:2078](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2078) · [mongoc-collection.h:195](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L195) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33) · [mongoc-collection.c:2078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection.c#L2078) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -27838,9 +27762,9 @@ db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_d
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Описание доступа к коллекции: клиент, имена базы и коллекции и пространство имён, предпочтения чтения и требования read/write concern коллекции. |
-| `new_db` | `const_char_ptr` | — |
-| `new_name` | `const_char_ptr` | — |
-| `drop_target_before_rename` | `native_bool` | — |
+| `new_db` | `const_char_ptr` | Имя целевой базы MongoDB для переименованной коллекции. † |
+| `new_name` | `const_char_ptr` | Новое имя коллекции в целевой базе. † |
+| `drop_target_before_rename` | `native_bool` | Признак удаления существующей целевой коллекции перед переименованием. † |
 | `opts` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
@@ -28028,7 +27952,7 @@ db\document\mongo_c_driver\mongoc_collection_set_write_concern(input_collection 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `collection` | `@mongoc_collection_t` | Описание доступа к коллекции: клиент, имена базы и коллекции и пространство имён, предпочтения чтения и требования read/write concern коллекции. |
-| `flags` | `mongoc_update_flags_t` | — |
+| `flags` | `mongoc_update_flags_t` | Флаги изменения, включая upsert и изменение нескольких документов. † |
 | `selector` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `update` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `write_concern` | `@const_mongoc_write_concern_t` | Требования к подтверждению записи: число подтверждений либо тег, требование журналирования и время ожидания, а также кэшированное представление BSON. |
@@ -28442,7 +28366,7 @@ BSON_DEPRECATED_FOR ( mongoc_cursor_get_server_id ) MONGOC_EXPORT ( uint32_t ) m
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cursor` | `@mongoc_cursor_t` | Состояние обхода результата запроса: клиент/сервер и пространство имён, идентификатор курсора, текущий документ и позиция порции, параметры запроса, сессии/согласованности и сведения об ошибках. |
-| `host` | `@mongoc_host_list_t` | — |
+| `host` | `@mongoc_host_list_t` | Принимает узел или адрес сервера, связанного с курсором. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_cursor_get_host ( mongoc_cursor_t * cursor , mongoc_host_list_t * host )
@@ -28704,7 +28628,7 @@ db\document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cursor` | `@mongoc_cursor_t` | Состояние обхода результата запроса: клиент/сервер и пространство имён, идентификатор курсора, текущий документ и позиция порции, параметры запроса, сессии/согласованности и сведения об ошибках. |
-| `batch_size` | `uint32_t` | — |
+| `batch_size` | `uint32_t` | Запрошенное число документов в одной порции курсора. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_cursor_set_batch_size ( mongoc_cursor_t * cursor , uint32_t batch_size )
@@ -28733,7 +28657,7 @@ db\document\mongo_c_driver\mongoc_cursor_set_batch_size(input_cursor input_batch
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cursor` | `@mongoc_cursor_t` | Состояние обхода результата запроса: клиент/сервер и пространство имён, идентификатор курсора, текущий документ и позиция порции, параметры запроса, сессии/согласованности и сведения об ошибках. |
-| `server_id` | `uint32_t` | — |
+| `server_id` | `uint32_t` | Идентификатор сервера MongoDB в топологии драйвера, выбираемого для операции. † |
 
 ```c
 BSON_DEPRECATED_FOR ( mongoc_cursor_set_server_id ) MONGOC_EXPORT ( bool ) mongoc_cursor_set_hint ( mongoc_cursor_t * cursor , uint32_t server_id )
@@ -28756,7 +28680,7 @@ BSON_DEPRECATED_FOR ( mongoc_cursor_set_server_id ) MONGOC_EXPORT ( bool ) mongo
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cursor` | `@mongoc_cursor_t` | Состояние обхода результата запроса: клиент/сервер и пространство имён, идентификатор курсора, текущий документ и позиция порции, параметры запроса, сессии/согласованности и сведения об ошибках. |
-| `limit` | `int64_t` | — |
+| `limit` | `int64_t` | Максимальное число документов, выдаваемых курсором. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -28787,7 +28711,7 @@ db\document\mongo_c_driver\mongoc_cursor_set_limit(input_cursor input_limit)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cursor` | `@mongoc_cursor_t` | Состояние обхода результата запроса: клиент/сервер и пространство имён, идентификатор курсора, текущий документ и позиция порции, параметры запроса, сессии/согласованности и сведения об ошибках. |
-| `max_await_time_ms` | `uint32_t` | — |
+| `max_await_time_ms` | `uint32_t` | Предел времени или интервал истечения для операции этого API, в миллисекундах. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_cursor_set_max_await_time_ms ( mongoc_cursor_t * cursor , uint32_t max_await_time_ms )
@@ -28816,7 +28740,7 @@ db\document\mongo_c_driver\mongoc_cursor_set_max_await_time_ms(input_cursor inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cursor` | `@mongoc_cursor_t` | Состояние обхода результата запроса: клиент/сервер и пространство имён, идентификатор курсора, текущий документ и позиция порции, параметры запроса, сессии/согласованности и сведения об ошибках. |
-| `server_id` | `uint32_t` | — |
+| `server_id` | `uint32_t` | Идентификатор сервера MongoDB в топологии драйвера, выбираемого для операции. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -29049,7 +28973,7 @@ db\document\mongo_c_driver\mongoc_database_copy(input_database)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `database` | `@mongoc_database_t` | Описание доступа к базе данных: её имя, клиент, предпочтения чтения и требования read/write concern по умолчанию. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Имя базы или коллекции, создаваемой или получаемой этой операцией. † |
 | `options` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
@@ -29248,7 +29172,7 @@ db\document\mongo_c_driver\mongoc_database_find_collections_with_opts(input_data
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `database` | `@mongoc_database_t` | Описание доступа к базе данных: её имя, клиент, предпочтения чтения и требования read/write concern по умолчанию. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Имя базы или коллекции, создаваемой или получаемой этой операцией. † |
 
 **Тип результата LMX:** `@mongoc_collection_t`.
 
@@ -29806,7 +29730,7 @@ db\document\mongo_c_driver\mongoc_database_write_command_with_opts(input_databas
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reply` | `@const_bson_t` | Объект документа BSON, управляющий буфером закодированного документа; поля можно изменять и обходить итератором BSON. |
-| `label` | `const_char_ptr` | — |
+| `label` | `const_char_ptr` | Имя метки ошибки сервера или драйвера, наличие которой проверяется. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -30136,7 +30060,7 @@ db\document\mongo_c_driver\mongoc_find_and_modify_opts_new()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_find_and_modify_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `bypass` | `native_bool` | — |
+| `bypass` | `native_bool` | Признак обхода серверной проверки документов при этих записях. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -30198,7 +30122,7 @@ db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_fields(input_opts inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_find_and_modify_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `flags` | `const_mongoc_find_and_modify_flags_t` | — |
+| `flags` | `const_mongoc_find_and_modify_flags_t` | Параметры find-and-modify, выбирающие удаление, upsert либо возврат изменённого документа. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -30229,7 +30153,7 @@ db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_flags(input_opts inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_find_and_modify_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `max_time_ms` | `uint32_t` | — |
+| `max_time_ms` | `uint32_t` | Предел времени или интервал истечения для операции этого API, в миллисекундах. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -30833,7 +30757,7 @@ db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `gridfs` | `@mongoc_gridfs_t` | Контекст хранилища GridFS. † |
-| `opt` | `@mongoc_gridfs_file_opt_t` | — |
+| `opt` | `@mongoc_gridfs_file_opt_t` | Метаданные создания файла GridFS: имя файла, тип содержимого, альтернативные имена, метаданные и размер блока. † |
 
 **Тип результата LMX:** `@mongoc_gridfs_file_t`.
 
@@ -30853,7 +30777,7 @@ db\document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-gridfs.c:295](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.c#L295) · [mongoc-gridfs.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L41)
+Источник: [mongoc-gridfs.c:295](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.c#L295) · [mongoc-gridfs.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L41) · [mongoc-gridfs.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-gridfs.c#L295)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -30867,7 +30791,7 @@ db\document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
 |---|---|---|
 | `gridfs` | `@mongoc_gridfs_t` | Контекст хранилища GridFS. † |
 | `stream` | `@mongoc_stream_t` | Поток ввода-вывода драйвера MongoDB. † |
-| `opt` | `@mongoc_gridfs_file_opt_t` | — |
+| `opt` | `@mongoc_gridfs_file_opt_t` | Метаданные создания файла GridFS: имя файла, тип содержимого, альтернативные имена, метаданные и размер блока. † |
 
 **Тип результата LMX:** `@mongoc_gridfs_file_t`.
 
@@ -30889,7 +30813,7 @@ db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-gridfs.c:240](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.c#L240) · [mongoc-gridfs.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L37)
+Источник: [mongoc-gridfs.c:240](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.c#L240) · [mongoc-gridfs.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L37) · [mongoc-gridfs.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-gridfs.c#L240)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -31281,7 +31205,7 @@ db\document\mongo_c_driver\mongoc_gridfs_file_get_upload_date(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@mongoc_gridfs_file_list_t` | — |
+| `list` | `@mongoc_gridfs_file_list_t` | Курсор запроса файлов GridFS для обхода метаданных подходящих сохранённых файлов. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_gridfs_file_list_destroy ( mongoc_gridfs_file_list_t * list )
@@ -31299,8 +31223,6 @@ db\document\mongo_c_driver\mongoc_gridfs_file_list_destroy(input_list)
 
 Источник: [mongoc-gridfs-file-list.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file-list.h#L37)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -31311,7 +31233,7 @@ db\document\mongo_c_driver\mongoc_gridfs_file_list_destroy(input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@mongoc_gridfs_file_list_t` | — |
+| `list` | `@mongoc_gridfs_file_list_t` | Курсор запроса файлов GridFS для обхода метаданных подходящих сохранённых файлов. † |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
 **Тип результата LMX:** `native_bool`.
@@ -31342,7 +31264,7 @@ db\document\mongo_c_driver\mongoc_gridfs_file_list_error(input_list input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@mongoc_gridfs_file_list_t` | — |
+| `list` | `@mongoc_gridfs_file_list_t` | Курсор запроса файлов GridFS для обхода метаданных подходящих сохранённых файлов. † |
 
 **Тип результата LMX:** `@mongoc_gridfs_file_t`.
 
@@ -31362,8 +31284,6 @@ db\document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
 
 Источник: [mongoc-gridfs-file-list.h:35](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file-list.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -31375,10 +31295,10 @@ db\document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `@mongoc_gridfs_file_t` | Файловый объект GridFS и состояние операций с файлом. † |
-| `iov` | `@mongoc_iovec_t` | — |
-| `iovcnt` | `size_t` | — |
-| `min_bytes` | `size_t` | — |
-| `timeout_msec` | `uint32_t` | — |
+| `iov` | `@mongoc_iovec_t` | Разнесённые буферы приёма байтов, прочитанных из файла GridFS. † |
+| `iovcnt` | `size_t` | Число записей буферов в векторе ввода-вывода GridFS. † |
+| `min_bytes` | `size_t` | Минимальное число байтов, которое чтение пытается получить перед обычным возвратом. † |
+| `timeout_msec` | `uint32_t` | Максимальное ожидание операции ввода-вывода потока или GridFS, в миллисекундах. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -31398,7 +31318,7 @@ db\document\mongo_c_driver\mongoc_gridfs_file_readv(input_file input_iov input_i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-gridfs-file.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L429) · [mongoc-gridfs-file.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L74)
+Источник: [mongoc-gridfs-file.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L429) · [mongoc-gridfs-file.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L74) · [mongoc-gridfs-file.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L429)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -31728,9 +31648,9 @@ db\document\mongo_c_driver\mongoc_gridfs_file_tell(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `@mongoc_gridfs_file_t` | Файловый объект GridFS и состояние операций с файлом. † |
-| `iov` | `@const_mongoc_iovec_t` | — |
-| `iovcnt` | `size_t` | — |
-| `timeout_msec` | `uint32_t` | — |
+| `iov` | `@const_mongoc_iovec_t` | Собираемые буферы с байтами для записи в файл GridFS. † |
+| `iovcnt` | `size_t` | Число записей буферов в векторе ввода-вывода GridFS. † |
+| `timeout_msec` | `uint32_t` | Максимальное ожидание операции ввода-вывода потока или GridFS, в миллисекундах. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -31750,7 +31670,7 @@ db\document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-gridfs-file.c:497](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L497) · [mongoc-gridfs-file.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L72)
+Источник: [mongoc-gridfs-file.c:497](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L497) · [mongoc-gridfs-file.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L72) · [mongoc-gridfs-file.c:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L497)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -31959,9 +31879,9 @@ db\document\mongo_c_driver\mongoc_gridfs_remove_by_filename(input_gridfs input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver_name` | `const_char_ptr` | — |
-| `driver_version` | `const_char_ptr` | — |
-| `platform` | `const_char_ptr` | — |
+| `driver_name` | `const_char_ptr` | Имя драйвера или приложения в метаданных рукопожатия MongoDB. † |
+| `driver_version` | `const_char_ptr` | Строка версии драйвера или приложения в метаданных рукопожатия. † |
+| `platform` | `const_char_ptr` | Метаданные платформы или среды выполнения, добавляемые в рукопожатие MongoDB. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -31977,7 +31897,7 @@ BSON_BEGIN_DECLS MONGOC_EXPORT ( bool ) mongoc_handshake_data_append ( const cha
 
 **Форма вызова `mongoc_handshake_data_append`:** Не удалось разрешить извлечённое исходное объявление
 
-Источник: [mongoc-handshake.c:882](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.c#L882) · [mongoc-handshake.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.h#L32)
+Источник: [mongoc-handshake.c:882](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.c#L882) · [mongoc-handshake.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.h#L32) · [mongoc-handshake.c:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-handshake.c#L882)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -31989,7 +31909,7 @@ BSON_BEGIN_DECLS MONGOC_EXPORT ( bool ) mongoc_handshake_data_append ( const cha
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model` | `@mongoc_index_model_t` | — |
+| `model` | `@mongoc_index_model_t` | Модель индекса с полями ключа и параметрами индекса. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_index_model_destroy ( mongoc_index_model_t * model )
@@ -32006,8 +31926,6 @@ db\document\mongo_c_driver\mongoc_index_model_destroy(input_model)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mongoc-collection.h:112](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L112)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -32092,8 +32010,8 @@ if (argc > 2) {
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `log_level` | `mongoc_log_level_t` | — |
-| `log_domain` | `const_char_ptr` | — |
+| `log_level` | `mongoc_log_level_t` | Уровень серьёзности сообщения журнала. † |
+| `log_domain` | `const_char_ptr` | Имя подсистемы или домена, присоединяемое к сообщению журнала. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
@@ -32119,9 +32037,9 @@ MONGOC_EXPORT ( void ) mongoc_log ( mongoc_log_level_t log_level , const char * 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `log_level` | `mongoc_log_level_t` | — |
-| `log_domain` | `const_char_ptr` | — |
-| `message` | `const_char_ptr` | — |
+| `log_level` | `mongoc_log_level_t` | Уровень серьёзности сообщения журнала. † |
+| `log_domain` | `const_char_ptr` | Имя подсистемы или домена, присоединяемое к сообщению журнала. † |
+| `message` | `const_char_ptr` | Читаемый текст записи журнала. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -32265,7 +32183,7 @@ db\document\mongo_c_driver\mongoc_log_trace_enable()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callback` | `@mongoc_oidc_callback_t` | — |
+| `callback` | `@mongoc_oidc_callback_t` | Регистрация обработчика OIDC с функцией получения токена и данными приложения. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_oidc_callback_destroy ( mongoc_oidc_callback_t * callback )
@@ -32283,8 +32201,6 @@ db\document\mongo_c_driver\mongoc_oidc_callback_destroy(input_callback)
 
 Источник: [mongoc-oidc-callback.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L43)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32295,7 +32211,7 @@ db\document\mongo_c_driver\mongoc_oidc_callback_destroy(input_callback)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callback` | `@const_mongoc_oidc_callback_t` | — |
+| `callback` | `@const_mongoc_oidc_callback_t` | Регистрация обработчика OIDC с функцией получения токена и данными приложения. † |
 
 **Тип результата LMX:** `mongoc_oidc_callback_fn_t`.
 
@@ -32315,8 +32231,6 @@ db\document\mongo_c_driver\mongoc_oidc_callback_get_fn(input_callback)
 
 Источник: [mongoc-oidc-callback.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L46)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32327,7 +32241,7 @@ db\document\mongo_c_driver\mongoc_oidc_callback_get_fn(input_callback)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callback` | `@const_mongoc_oidc_callback_t` | — |
+| `callback` | `@const_mongoc_oidc_callback_t` | Регистрация обработчика OIDC с функцией получения токена и данными приложения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -32347,8 +32261,6 @@ db\document\mongo_c_driver\mongoc_oidc_callback_get_user_data(input_callback)
 
 Источник: [mongoc-oidc-callback.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L49)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32359,7 +32271,7 @@ db\document\mongo_c_driver\mongoc_oidc_callback_get_user_data(input_callback)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `mongoc_oidc_callback_fn_t` | — |
+| `fn` | `mongoc_oidc_callback_fn_t` | Обработчик получения учётных данных доступа OIDC для аутентификации MongoDB. † |
 
 **Тип результата LMX:** `@mongoc_oidc_callback_t`.
 
@@ -32379,8 +32291,6 @@ db\document\mongo_c_driver\mongoc_oidc_callback_new(input_fn)
 
 Источник: [mongoc-oidc-callback.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L37)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32391,7 +32301,7 @@ db\document\mongo_c_driver\mongoc_oidc_callback_new(input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `mongoc_oidc_callback_fn_t` | — |
+| `fn` | `mongoc_oidc_callback_fn_t` | Обработчик получения учётных данных доступа OIDC для аутентификации MongoDB. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `@mongoc_oidc_callback_t`.
@@ -32422,7 +32332,7 @@ db\document\mongo_c_driver\mongoc_oidc_callback_new_with_user_data(input_fn inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@mongoc_oidc_callback_params_t` | — |
+| `params` | `@mongoc_oidc_callback_params_t` | Запрос обработчика OIDC с именем пользователя, тайм-аутом, версией API и данными приложения. † |
 
 **Тип результата LMX:** `@mongoc_oidc_credential_t`.
 
@@ -32442,8 +32352,6 @@ db\document\mongo_c_driver\mongoc_oidc_callback_params_cancel_with_timeout(input
 
 Источник: [mongoc-oidc-callback.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L67)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32454,7 +32362,7 @@ db\document\mongo_c_driver\mongoc_oidc_callback_params_cancel_with_timeout(input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@const_mongoc_oidc_callback_params_t` | — |
+| `params` | `@const_mongoc_oidc_callback_params_t` | Запрос обработчика OIDC с именем пользователя, тайм-аутом, версией API и данными приложения. † |
 
 **Тип результата LMX:** `const_int64_t_ptr`.
 
@@ -32474,8 +32382,6 @@ db\document\mongo_c_driver\mongoc_oidc_callback_params_get_timeout(input_params)
 
 Источник: [mongoc-oidc-callback.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L61)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32486,7 +32392,7 @@ db\document\mongo_c_driver\mongoc_oidc_callback_params_get_timeout(input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@const_mongoc_oidc_callback_params_t` | — |
+| `params` | `@const_mongoc_oidc_callback_params_t` | Запрос обработчика OIDC с именем пользователя, тайм-аутом, версией API и данными приложения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -32506,8 +32412,6 @@ db\document\mongo_c_driver\mongoc_oidc_callback_params_get_user_data(input_param
 
 Источник: [mongoc-oidc-callback.h:58](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L58)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32518,7 +32422,7 @@ db\document\mongo_c_driver\mongoc_oidc_callback_params_get_user_data(input_param
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@const_mongoc_oidc_callback_params_t` | — |
+| `params` | `@const_mongoc_oidc_callback_params_t` | Запрос обработчика OIDC с именем пользователя, тайм-аутом, версией API и данными приложения. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -32538,8 +32442,6 @@ db\document\mongo_c_driver\mongoc_oidc_callback_params_get_username(input_params
 
 Источник: [mongoc-oidc-callback.h:64](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L64)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32550,7 +32452,7 @@ db\document\mongo_c_driver\mongoc_oidc_callback_params_get_username(input_params
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@const_mongoc_oidc_callback_params_t` | — |
+| `params` | `@const_mongoc_oidc_callback_params_t` | Запрос обработчика OIDC с именем пользователя, тайм-аутом, версией API и данными приложения. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -32570,8 +32472,6 @@ db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
 
 Источник: [mongoc-oidc-callback.h:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32582,7 +32482,7 @@ db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callback` | `@mongoc_oidc_callback_t` | — |
+| `callback` | `@mongoc_oidc_callback_t` | Регистрация обработчика OIDC с функцией получения токена и данными приложения. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -32611,7 +32511,7 @@ db\document\mongo_c_driver\mongoc_oidc_callback_set_user_data(input_callback inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cred` | `@mongoc_oidc_credential_t` | — |
+| `cred` | `@mongoc_oidc_credential_t` | Учётные данные OIDC с токеном доступа и необязательным интервалом истечения. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_oidc_credential_destroy ( mongoc_oidc_credential_t * cred )
@@ -32629,8 +32529,6 @@ db\document\mongo_c_driver\mongoc_oidc_credential_destroy(input_cred)
 
 Источник: [mongoc-oidc-callback.h:76](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L76)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32641,7 +32539,7 @@ db\document\mongo_c_driver\mongoc_oidc_credential_destroy(input_cred)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cred` | `@const_mongoc_oidc_credential_t` | — |
+| `cred` | `@const_mongoc_oidc_credential_t` | Учётные данные OIDC с токеном доступа и необязательным интервалом истечения. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -32661,8 +32559,6 @@ db\document\mongo_c_driver\mongoc_oidc_credential_get_access_token(input_cred)
 
 Источник: [mongoc-oidc-callback.h:79](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L79)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32673,7 +32569,7 @@ db\document\mongo_c_driver\mongoc_oidc_credential_get_access_token(input_cred)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cred` | `@const_mongoc_oidc_credential_t` | — |
+| `cred` | `@const_mongoc_oidc_credential_t` | Учётные данные OIDC с токеном доступа и необязательным интервалом истечения. † |
 
 **Тип результата LMX:** `const_int64_t_ptr`.
 
@@ -32693,8 +32589,6 @@ db\document\mongo_c_driver\mongoc_oidc_credential_get_expires_in(input_cred)
 
 Источник: [mongoc-oidc-callback.h:82](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L82)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32705,7 +32599,7 @@ db\document\mongo_c_driver\mongoc_oidc_credential_get_expires_in(input_cred)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `access_token` | `const_char_ptr` | — |
+| `access_token` | `const_char_ptr` | Токен доступа OIDC bearer для аутентификации MongoDB. † |
 
 **Тип результата LMX:** `@mongoc_oidc_credential_t`.
 
@@ -32725,8 +32619,6 @@ db\document\mongo_c_driver\mongoc_oidc_credential_new(input_access_token)
 
 Источник: [mongoc-oidc-callback.h:70](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32737,8 +32629,8 @@ db\document\mongo_c_driver\mongoc_oidc_credential_new(input_access_token)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `access_token` | `const_char_ptr` | — |
-| `expires_in` | `int64_t` | — |
+| `access_token` | `const_char_ptr` | Токен доступа OIDC bearer для аутентификации MongoDB. † |
+| `expires_in` | `int64_t` | Время жизни токена доступа OIDC в секундах. † |
 
 **Тип результата LMX:** `@mongoc_oidc_credential_t`.
 
@@ -32758,8 +32650,6 @@ db\document\mongo_c_driver\mongoc_oidc_credential_new_with_expires_in(input_acce
 
 Источник: [mongoc-oidc-callback.h:73](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L73)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32771,7 +32661,7 @@ db\document\mongo_c_driver\mongoc_oidc_credential_new_with_expires_in(input_acce
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `source` | `@const_mongoc_optional_t` | Исходные данные операции. † |
-| `copy` | `@mongoc_optional_t` | — |
+| `copy` | `@mongoc_optional_t` | Необязательное логическое значение, хранящее само значение и признак явного задания. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_optional_copy ( const mongoc_optional_t * source , mongoc_optional_t * copy )
@@ -32799,7 +32689,7 @@ db\document\mongo_c_driver\mongoc_optional_copy(input_source input_copy)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `@mongoc_optional_t` | — |
+| `opt` | `@mongoc_optional_t` | Необязательное логическое значение, хранящее само значение и признак явного задания. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_optional_init ( mongoc_optional_t * opt )
@@ -32817,8 +32707,6 @@ db\document\mongo_c_driver\mongoc_optional_init(input_opt)
 
 Источник: [mongoc-optional.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-optional.h#L34)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32829,7 +32717,7 @@ db\document\mongo_c_driver\mongoc_optional_init(input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `@const_mongoc_optional_t` | — |
+| `opt` | `@const_mongoc_optional_t` | Необязательное логическое значение, хранящее само значение и признак явного задания. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -32849,8 +32737,6 @@ db\document\mongo_c_driver\mongoc_optional_is_set(input_opt)
 
 Источник: [mongoc-optional.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-optional.h#L37)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32861,8 +32747,8 @@ db\document\mongo_c_driver\mongoc_optional_is_set(input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `@mongoc_optional_t` | — |
-| `val` | `native_bool` | — |
+| `opt` | `@mongoc_optional_t` | Необязательное логическое значение, хранящее само значение и признак явного задания. † |
+| `val` | `native_bool` | Логическое значение для сохранения с пометкой наличия необязательной настройки. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_optional_set_value ( mongoc_optional_t * opt , bool val )
@@ -32880,8 +32766,6 @@ db\document\mongo_c_driver\mongoc_optional_set_value(input_opt input_val)
 
 Источник: [mongoc-optional.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-optional.h#L43)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32892,7 +32776,7 @@ db\document\mongo_c_driver\mongoc_optional_set_value(input_opt input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `@const_mongoc_optional_t` | — |
+| `opt` | `@const_mongoc_optional_t` | Необязательное логическое значение, хранящее само значение и признак явного задания. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -32912,8 +32796,6 @@ db\document\mongo_c_driver\mongoc_optional_value(input_opt)
 
 Источник: [mongoc-optional.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-optional.h#L40)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32924,9 +32806,9 @@ db\document\mongo_c_driver\mongoc_optional_value(input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const_void_ptr` | — |
-| `num` | `int` | — |
-| `entropy` | `double` | — |
+| `buf` | `const_void_ptr` | Байты энтропии либо начального состояния для криптографического генератора случайных чисел. † |
+| `num` | `int` | Число переданных байтов энтропии либо начального состояния. † |
+| `entropy` | `double` | Оценка вклада энтропии переданных байтов для реализации генератора случайных чисел. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_rand_add ( const void * buf , int num , double entropy )
@@ -32944,8 +32826,6 @@ db\document\mongo_c_driver\mongoc_rand_add(input_buf input_num input_entropy)
 
 Источник: [mongoc-rand.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-rand.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -32956,8 +32836,8 @@ db\document\mongo_c_driver\mongoc_rand_add(input_buf input_num input_entropy)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const_void_ptr` | — |
-| `num` | `int` | — |
+| `buf` | `const_void_ptr` | Байты энтропии либо начального состояния для криптографического генератора случайных чисел. † |
+| `num` | `int` | Число переданных байтов энтропии либо начального состояния. † |
 
 ```c
 BSON_BEGIN_DECLS MONGOC_EXPORT ( void ) mongoc_rand_seed ( const void * buf , int num )
@@ -32968,8 +32848,6 @@ BSON_BEGIN_DECLS MONGOC_EXPORT ( void ) mongoc_rand_seed ( const void * buf , in
 **Форма вызова `mongoc_rand_seed`:** Не удалось разрешить извлечённое исходное объявление
 
 Источник: [mongoc-rand.h:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-rand.h#L31)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -33460,7 +33338,7 @@ db\document\mongo_c_driver\mongoc_read_prefs_is_valid(input_read_prefs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `read_mode` | `mongoc_read_mode_t` | — |
+| `read_mode` | `mongoc_read_mode_t` | Режим предпочтения чтения MongoDB для выбора основного или вторичных узлов. † |
 
 **Тип результата LMX:** `@mongoc_read_prefs_t`.
 
@@ -33479,8 +33357,6 @@ db\document\mongo_c_driver\mongoc_read_prefs_new(input_read_mode)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mongoc-read-prefs.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-read-prefs.h#L51)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -33516,7 +33392,7 @@ BSON_DEPRECATED ( "Hedged reads are deprecated in MongoDB 8.0 and will be remove
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `read_prefs` | `@mongoc_read_prefs_t` | Предпочтения выбора сервера чтения: режим primary/secondary, наборы тегов, допустимая давность данных и параметры параллельного пробного чтения. |
-| `max_staleness_seconds` | `int64_t` | — |
+| `max_staleness_seconds` | `int64_t` | Максимально допустимое отставание чтения со вторичных узлов, в секундах. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_read_prefs_set_max_staleness_seconds ( mongoc_read_prefs_t * read_prefs , int64_t max_staleness_seconds )
@@ -33545,7 +33421,7 @@ db\document\mongo_c_driver\mongoc_read_prefs_set_max_staleness_seconds(input_rea
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `read_prefs` | `@mongoc_read_prefs_t` | Предпочтения выбора сервера чтения: режим primary/secondary, наборы тегов, допустимая давность данных и параметры параллельного пробного чтения. |
-| `mode` | `mongoc_read_mode_t` | — |
+| `mode` | `mongoc_read_mode_t` | Режим предпочтения чтения MongoDB для выбора основного или вторичных узлов. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_read_prefs_set_mode ( mongoc_read_prefs_t * read_prefs , mongoc_read_mode_t mode )
@@ -33633,7 +33509,7 @@ db\document\mongo_c_driver\mongoc_server_api_copy(input_api)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `api` | `@mongoc_server_api_t` | Версия и настройки поведения стабильного серверного API MongoDB. † |
-| `deprecation_errors` | `native_bool` | — |
+| `deprecation_errors` | `native_bool` | Признак выдачи ошибки при использовании устаревших возможностей API сервера. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_server_api_deprecation_errors ( mongoc_server_api_t * api , bool deprecation_errors )
@@ -33779,7 +33655,7 @@ db\document\mongo_c_driver\mongoc_server_api_get_version(input_api)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `version` | `mongoc_server_api_version_t` | — |
+| `version` | `mongoc_server_api_version_t` | Версия стабильного серверного API MongoDB для настройки либо форматирования. † |
 
 **Тип результата LMX:** `@mongoc_server_api_t`.
 
@@ -33799,8 +33675,6 @@ db\document\mongo_c_driver\mongoc_server_api_new(input_version)
 
 Источник: [mongoc-server-api.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-api.h#L40)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -33812,7 +33686,7 @@ db\document\mongo_c_driver\mongoc_server_api_new(input_version)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `api` | `@mongoc_server_api_t` | Версия и настройки поведения стабильного серверного API MongoDB. † |
-| `strict` | `native_bool` | — |
+| `strict` | `native_bool` | Признак отклонения команд вне выбранного стабильного API сервера. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_server_api_strict ( mongoc_server_api_t * api , bool strict )
@@ -33840,8 +33714,8 @@ db\document\mongo_c_driver\mongoc_server_api_strict(input_api input_strict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `version` | `const_char_ptr` | — |
-| `out` | `@mongoc_server_api_version_t` | — |
+| `version` | `const_char_ptr` | Текстовая версия стабильного серверного API для разбора. † |
+| `out` | `@mongoc_server_api_version_t` | Принимает разобранное перечисление версии стабильного серверного API. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -33861,8 +33735,6 @@ db\document\mongo_c_driver\mongoc_server_api_version_from_string(input_version i
 
 Источник: [mongoc-server-api.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-api.h#L37)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -33873,7 +33745,7 @@ db\document\mongo_c_driver\mongoc_server_api_version_from_string(input_version i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `version` | `mongoc_server_api_version_t` | — |
+| `version` | `mongoc_server_api_version_t` | Версия стабильного серверного API MongoDB для настройки либо форматирования. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -33892,8 +33764,6 @@ db\document\mongo_c_driver\mongoc_server_api_version_to_string(input_version)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mongoc-server-api.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-api.h#L34)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -34244,7 +34114,7 @@ db\document\mongo_c_driver\mongoc_server_description_type(input_description)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sds` | `@@mongoc_server_description_t` | Описание сервера MongoDB и наблюдаемого состояния топологии. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Число возвращаемых записей описаний серверов либо записей, переданных для освобождения. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_server_descriptions_destroy_all ( mongoc_server_description_t * * sds , size_t n )
@@ -34421,8 +34291,8 @@ db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(input_opts)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@const_mongoc_session_opt_t` | Настройки логической сессии MongoDB. † |
-| `timestamp` | `@uint32_t` | — |
-| `increment` | `@uint32_t` | — |
+| `timestamp` | `@uint32_t` | Принимает составляющую секунд логической отметки времени сеанса. † |
+| `increment` | `@uint32_t` | Принимает составляющую приращения логической отметки времени сеанса. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -34513,7 +34383,7 @@ db\document\mongo_c_driver\mongoc_session_opts_new()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_session_opt_t` | Настройки логической сессии MongoDB. † |
-| `causal_consistency` | `native_bool` | — |
+| `causal_consistency` | `native_bool` | Признак причинной согласованности логического сеанса. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_session_opts_set_causal_consistency ( mongoc_session_opt_t * opts , bool causal_consistency )
@@ -34571,7 +34441,7 @@ db\document\mongo_c_driver\mongoc_session_opts_set_default_transaction_opts(inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_session_opt_t` | Настройки логической сессии MongoDB. † |
-| `snapshot` | `native_bool` | — |
+| `snapshot` | `native_bool` | Признак чтения снимка в логическом сеансе. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_session_opts_set_snapshot ( mongoc_session_opt_t * opts , bool snapshot )
@@ -34600,8 +34470,8 @@ db\document\mongo_c_driver\mongoc_session_opts_set_snapshot(input_opts input_sna
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_session_opt_t` | Настройки логической сессии MongoDB. † |
-| `timestamp` | `uint32_t` | — |
-| `increment` | `uint32_t` | — |
+| `timestamp` | `uint32_t` | Составляющая секунд логической отметки времени BSON для времени операции или снимка. † |
+| `increment` | `uint32_t` | Составляющая приращения, упорядочивающая события внутри секунды логической отметки BSON. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_session_opts_set_snapshot_time ( mongoc_session_opt_t * opts , uint32_t timestamp , uint32_t increment )
@@ -34630,7 +34500,7 @@ db\document\mongo_c_driver\mongoc_session_opts_set_snapshot_time(input_opts inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | Объект сетевого сокета драйвера MongoDB. † |
-| `expire_at` | `int64_t` | — |
+| `expire_at` | `int64_t` | Абсолютный срок истечения по монотонным часам в микросекундах; ноль задаёт неблокирующее действие, -1 — отсутствие ограничения времени. † |
 
 **Тип результата LMX:** `@mongoc_socket_t`.
 
@@ -34661,7 +34531,7 @@ db\document\mongo_c_driver\mongoc_socket_accept(input_sock input_expire_at)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | Объект сетевого сокета драйвера MongoDB. † |
-| `addr` | `@const_struct_sockaddr` | — |
+| `addr` | `@const_struct_sockaddr` | Адрес сокета для локальной привязки либо удалённого соединения. † |
 | `addrlen` | `mongoc_socklen_t` | Длина или размер данных, на которые ссылается `addr`. † |
 
 **Тип результата LMX:** `int`.
@@ -34753,9 +34623,9 @@ db\document\mongo_c_driver\mongoc_socket_close(input_socket)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | Объект сетевого сокета драйвера MongoDB. † |
-| `addr` | `@const_struct_sockaddr` | — |
+| `addr` | `@const_struct_sockaddr` | Адрес сокета для локальной привязки либо удалённого соединения. † |
 | `addrlen` | `mongoc_socklen_t` | Длина или размер данных, на которые ссылается `addr`. † |
-| `expire_at` | `int64_t` | — |
+| `expire_at` | `int64_t` | Абсолютный срок истечения по монотонным часам в микросекундах; ноль задаёт неблокирующее действие, -1 — отсутствие ограничения времени. † |
 
 **Тип результата LMX:** `int`.
 
@@ -34874,7 +34744,7 @@ db\document\mongo_c_driver\mongoc_socket_getnameinfo(input_sock)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | Объект сетевого сокета драйвера MongoDB. † |
-| `addr` | `@struct_sockaddr` | — |
+| `addr` | `@struct_sockaddr` | Место записи локального адреса сокета. † |
 | `addrlen` | `@mongoc_socklen_t` | Длина или размер данных, на которые ссылается `addr`. † |
 
 **Тип результата LMX:** `int`.
@@ -34905,7 +34775,7 @@ db\document\mongo_c_driver\mongoc_socket_getsockname(input_sock input_addr input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rp` | `@struct_addrinfo` | — |
+| `rp` | `@struct_addrinfo` | Запись разрешённого адреса, числовой IP-адрес которой форматируется. † |
 | `buf` | `@char` | Параметр передаёт входные данные и изменяется вызовом: in/out. |
 | `buflen` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
@@ -34936,7 +34806,7 @@ db\document\mongo_c_driver\mongoc_socket_inet_ntop(input_rp input_buf input_bufl
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | Объект сетевого сокета драйвера MongoDB. † |
-| `backlog` | `uint` | — |
+| `backlog` | `uint` | Запрашиваемая у реализации сокетов предельная длина очереди ожидающих соединений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -34966,9 +34836,9 @@ db\document\mongo_c_driver\mongoc_socket_listen(input_sock input_backlog)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `domain` | `int` | — |
-| `type` | `int` | — |
-| `protocol` | `int` | — |
+| `domain` | `int` | Семейство адресов сокета, например IPv4 либо IPv6. † |
+| `type` | `int` | Тип обмена сокета, например потоковый сокет. † |
+| `protocol` | `int` | Номер транспортного протокола нового сокета. † |
 
 **Тип результата LMX:** `@mongoc_socket_t`.
 
@@ -34988,8 +34858,6 @@ db\document\mongo_c_driver\mongoc_socket_new(input_domain input_type input_proto
 
 Источник: [mongoc-socket.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L81)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -35000,9 +34868,9 @@ db\document\mongo_c_driver\mongoc_socket_new(input_domain input_type input_proto
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sds` | `@mongoc_socket_poll_t` | — |
+| `sds` | `@mongoc_socket_poll_t` | Массив сокетов с запрошенными событиями готовности и возвращаемыми битами событий. † |
 | `nsds` | `size_t` | Количество элементов `sds`. † |
-| `timeout` | `int32_t` | — |
+| `timeout` | `int32_t` | Предельное ожидание poll в миллисекундах. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -35033,10 +34901,10 @@ db\document\mongo_c_driver\mongoc_socket_poll(input_sds input_nsds input_timeout
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | Объект сетевого сокета драйвера MongoDB. † |
-| `buf` | `@` | — |
+| `buf` | `@` | Место записи принятых байтов сокета. † |
 | `buflen` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
-| `flags` | `int` | — |
-| `expire_at` | `int64_t` | — |
+| `flags` | `int` | Нативные флаги приёма, управляющие данным чтением сокета. † |
+| `expire_at` | `int64_t` | Абсолютный срок истечения по монотонным часам в микросекундах; ноль задаёт неблокирующее действие, -1 — отсутствие ограничения времени. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -35067,9 +34935,9 @@ db\document\mongo_c_driver\mongoc_socket_recv(input_sock input_buf input_buflen 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | Объект сетевого сокета драйвера MongoDB. † |
-| `buf` | `const_void_ptr` | — |
+| `buf` | `const_void_ptr` | Исходные байты для передачи через сокет. † |
 | `buflen` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
-| `expire_at` | `int64_t` | — |
+| `expire_at` | `int64_t` | Абсолютный срок истечения по монотонным часам в микросекундах; ноль задаёт неблокирующее действие, -1 — отсутствие ограничения времени. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -35100,9 +34968,9 @@ db\document\mongo_c_driver\mongoc_socket_send(input_sock input_buf input_buflen 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | Объект сетевого сокета драйвера MongoDB. † |
-| `iov` | `@mongoc_iovec_t` | — |
-| `iovcnt` | `size_t` | — |
-| `expire_at` | `int64_t` | — |
+| `iov` | `@mongoc_iovec_t` | Вектор исходных буферов для передачи через сокет. † |
+| `iovcnt` | `size_t` | Число исходных буферов в векторе отправки сокета. † |
+| `expire_at` | `int64_t` | Абсолютный срок истечения по монотонным часам в микросекундах; ноль задаёт неблокирующее действие, -1 — отсутствие ограничения времени. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -35133,10 +35001,10 @@ db\document\mongo_c_driver\mongoc_socket_sendv(input_sock input_iov input_iovcnt
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `@mongoc_socket_t` | Объект сетевого сокета драйвера MongoDB. † |
-| `level` | `int` | — |
-| `optname` | `int` | — |
-| `optval` | `const_void_ptr` | — |
-| `optlen` | `mongoc_socklen_t` | — |
+| `level` | `int` | Уровень протокола, которому принадлежит настройка сокета. † |
+| `optname` | `int` | Идентификатор настройки сокета для установки. † |
+| `optval` | `const_void_ptr` | Входное значение выбранной настройки сокета. † |
+| `optlen` | `mongoc_socklen_t` | Размер значения настройки сокета в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -35197,7 +35065,7 @@ db\document\mongo_c_driver\mongoc_ssl_opt_get_default()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `base_stream` | `@mongoc_stream_t` | Поток ввода-вывода драйвера MongoDB. † |
-| `buffer_size` | `size_t` | — |
+| `buffer_size` | `size_t` | Размер в байтах слоя буферизации нижележащего потока. † |
 
 **Тип результата LMX:** `@mongoc_stream_t`.
 
@@ -35343,7 +35211,7 @@ db\document\mongo_c_driver\mongoc_stream_failed(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@mongoc_stream_file_t` | — |
+| `stream` | `@mongoc_stream_file_t` | Файловый поток MongoDB, нативный файловый дескриптор которого запрашивается. † |
 
 **Тип результата LMX:** `int`.
 
@@ -35363,8 +35231,6 @@ db\document\mongo_c_driver\mongoc_stream_file_get_fd(input_stream)
 
 Источник: [mongoc-stream-file.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-file.h#L37)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -35375,7 +35241,7 @@ db\document\mongo_c_driver\mongoc_stream_file_get_fd(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `int` | — |
+| `fd` | `int` | Нативный файловый дескриптор для оборачивания потоком MongoDB. † |
 
 **Тип результата LMX:** `@mongoc_stream_t`.
 
@@ -35395,8 +35261,6 @@ db\document\mongo_c_driver\mongoc_stream_file_new(input_fd)
 
 Источник: [mongoc-stream-file.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-file.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -35408,8 +35272,8 @@ db\document\mongo_c_driver\mongoc_stream_file_new(input_fd)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `flags` | `int` | — |
-| `mode` | `int` | — |
+| `flags` | `int` | Нативные флаги открытия файла, выбирающие доступ и поведение создания. † |
+| `mode` | `int` | Права файловой системы для создания локального файла потока. † |
 
 **Тип результата LMX:** `@mongoc_stream_t`.
 
@@ -35591,7 +35455,7 @@ db\document\mongo_c_driver\mongoc_stream_poll(input_streams input_nstreams input
 | `buf` | `@` | buffer для записи. |
 | `count` | `size_t` | Количество byte для записи в @buf. |
 | `min_bytes` | `size_t` | Минимальное количество byte для получения  Упрощенный доступ к mongoc_stream_readv(). Создает один iovec с предоставленным buffer.  Если указан @min_bytes, то будет возвращено как минимум min_bytes, если не встретится eof.  Это может привести к ETIMEDOUT. |
-| `timeout_msec` | `int32_t` | — |
+| `timeout_msec` | `int32_t` | Максимальное ожидание операции ввода-вывода потока или GridFS, в миллисекундах. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -35611,7 +35475,7 @@ db\document\mongo_c_driver\mongoc_stream_read(input_stream input_buf input_count
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-stream.c:243](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L243) · [mongoc-stream.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L77)
+Источник: [mongoc-stream.c:243](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L243) · [mongoc-stream.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L77) · [mongoc-stream.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-stream.c#L243)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -35627,7 +35491,7 @@ db\document\mongo_c_driver\mongoc_stream_read(input_stream input_buf input_count
 | `iov` | `@mongoc_iovec_t` | array iovec, содержащий местоположение и размеры для чтения. |
 | `iovcnt` | `size_t` | количество элементов в @iov. |
 | `min_bytes` | `size_t` | минимальное количество возвращаемых byte или -1.  Считывает различные buffer, на которые указывает @iov, и соответствующие длины buffer.  Если указан @min_bytes, то будет возвращено как минимум min_bytes, если не встретится eof.  Это может привести к ETIMEDOUT. |
-| `timeout_msec` | `int32_t` | — |
+| `timeout_msec` | `int32_t` | Максимальное ожидание операции ввода-вывода потока или GridFS, в миллисекундах. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -35647,7 +35511,7 @@ db\document\mongo_c_driver\mongoc_stream_readv(input_stream input_iov input_iovc
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-stream.c:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L206) · [mongoc-stream.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L74)
+Источник: [mongoc-stream.c:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L206) · [mongoc-stream.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L74) · [mongoc-stream.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-stream.c#L206)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -35660,10 +35524,10 @@ db\document\mongo_c_driver\mongoc_stream_readv(input_stream input_iov input_iovc
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@mongoc_stream_t` | Поток ввода-вывода драйвера MongoDB. † |
-| `level` | `int` | — |
-| `optname` | `int` | — |
-| `optval` | `@` | — |
-| `optlen` | `mongoc_socklen_t` | — |
+| `level` | `int` | Уровень протокола, которому принадлежит настройка сокета. † |
+| `optname` | `int` | Идентификатор настройки сокета для установки. † |
+| `optval` | `@` | Входное значение выбранной настройки сокета. † |
+| `optlen` | `mongoc_socklen_t` | Размер значения настройки сокета в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -35723,7 +35587,7 @@ db\document\mongo_c_driver\mongoc_stream_should_retry(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@mongoc_stream_socket_t` | — |
+| `stream` | `@mongoc_stream_socket_t` | Сокетный поток MongoDB, нижележащий сокет которого запрашивается. † |
 
 **Тип результата LMX:** `@mongoc_socket_t`.
 
@@ -35742,8 +35606,6 @@ db\document\mongo_c_driver\mongoc_stream_socket_get_socket(input_stream)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mongoc-stream-socket.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-socket.h#L36)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -35817,8 +35679,8 @@ db\document\mongo_c_driver\mongoc_stream_timed_out(input_stream)
 |---|---|---|
 | `stream` | `@mongoc_stream_t` | Поток ввода-вывода драйвера MongoDB. † |
 | `host` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
-| `timeout_msec` | `int32_t` | — |
-| `events` | `@int` | — |
+| `timeout_msec` | `int32_t` | Максимальное ожидание операции ввода-вывода потока или GridFS, в миллисекундах. † |
+| `events` | `@int` | Принимает события готовности сокета для продолжения согласования TLS. † |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
 **Тип результата LMX:** `native_bool`.
@@ -35841,7 +35703,7 @@ db\document\mongo_c_driver\mongoc_stream_tls_handshake(input_stream input_host i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-stream-tls.c:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.c#L55) · [mongoc-stream-tls.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.h#L34) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
+Источник: [mongoc-stream-tls.c:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.c#L55) · [mongoc-stream-tls.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.h#L34) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29) · [mongoc-stream-tls.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-stream-tls.c#L55)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -35855,7 +35717,7 @@ db\document\mongo_c_driver\mongoc_stream_tls_handshake(input_stream input_host i
 |---|---|---|
 | `stream` | `@mongoc_stream_t` | Поток ввода-вывода драйвера MongoDB. † |
 | `host` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
-| `timeout_msec` | `int32_t` | — |
+| `timeout_msec` | `int32_t` | Максимальное ожидание операции ввода-вывода потока или GridFS, в миллисекундах. † |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
 **Тип результата LMX:** `native_bool`.
@@ -35927,8 +35789,8 @@ db\document\mongo_c_driver\mongoc_stream_tls_new_with_hostname(input_base_stream
 |---|---|---|
 | `base_stream` | `@mongoc_stream_t` | Поток ввода-вывода драйвера MongoDB. † |
 | `host` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
-| `opt` | `@mongoc_ssl_opt_t` | — |
-| `client` | `int` | — |
+| `opt` | `@mongoc_ssl_opt_t` | Настройки TLS-клиента: сертификаты, закрытые ключи, корни доверия и правила проверки. † |
+| `client` | `int` | Признак работы потока TLS в роли клиента, а не сервера. † |
 
 **Тип результата LMX:** `@mongoc_stream_t`.
 
@@ -35955,7 +35817,7 @@ server через TLS stream.
 
 **Форма вызова `mongoc_stream_tls_openssl_new`:** Не удалось разрешить извлечённое исходное объявление
 
-Источник: [mongoc-stream-tls-openssl.c:811](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls-openssl.c#L811) · [mongoc-stream-tls-openssl.h:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls-openssl.h#L30)
+Источник: [mongoc-stream-tls-openssl.c:811](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls-openssl.c#L811) · [mongoc-stream-tls-openssl.h:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls-openssl.h#L30) · [mongoc-stream-tls-openssl.c:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-stream-tls-openssl.c#L811)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -35969,8 +35831,8 @@ server через TLS stream.
 |---|---|---|
 | `base_stream` | `@mongoc_stream_t` | Поток ввода-вывода драйвера MongoDB. † |
 | `host` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
-| `opt` | `@mongoc_ssl_opt_t` | — |
-| `client` | `int` | — |
+| `opt` | `@mongoc_ssl_opt_t` | Настройки TLS-клиента: сертификаты, закрытые ключи, корни доверия и правила проверки. † |
+| `client` | `int` | Признак работы потока TLS в роли клиента, а не сервера. † |
 
 **Тип результата LMX:** `@mongoc_stream_t`.
 
@@ -35996,8 +35858,8 @@ BSON_BEGIN_DECLS MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_tls_secure_ch
 |---|---|---|
 | `base_stream` | `@mongoc_stream_t` | Поток ввода-вывода драйвера MongoDB. † |
 | `host` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
-| `opt` | `@mongoc_ssl_opt_t` | — |
-| `client` | `int` | — |
+| `opt` | `@mongoc_ssl_opt_t` | Настройки TLS-клиента: сертификаты, закрытые ключи, корни доверия и правила проверки. † |
+| `client` | `int` | Признак работы потока TLS в роли клиента, а не сервера. † |
 
 **Тип результата LMX:** `@mongoc_stream_t`.
 
@@ -36024,7 +35886,7 @@ BSON_BEGIN_DECLS MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_tls_secure_tr
 | `stream` | `@mongoc_stream_t` | А mongoc_stream_t. |
 | `buf` | `@` | buffer для записи. |
 | `count` | `size_t` | Количество byte для записи в @buf.  Упрощенный доступ к mongoc_stream_writev(). Создает один iovec с предоставленным buffer. |
-| `timeout_msec` | `int32_t` | — |
+| `timeout_msec` | `int32_t` | Максимальное ожидание операции ввода-вывода потока или GridFS, в миллисекундах. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -36044,7 +35906,7 @@ db\document\mongo_c_driver\mongoc_stream_write(input_stream input_buf input_coun
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-stream.c:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L174) · [mongoc-stream.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L72)
+Источник: [mongoc-stream.c:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L174) · [mongoc-stream.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L72) · [mongoc-stream.c:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-stream.c#L174)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -36059,7 +35921,7 @@ db\document\mongo_c_driver\mongoc_stream_write(input_stream input_buf input_coun
 | `stream` | `@mongoc_stream_t` | А mongoc_stream_t. |
 | `iov` | `@mongoc_iovec_t` | array iovec для записи в stream. |
 | `iovcnt` | `size_t` | Количество элементов в @iov.  Записывает array buffer iovec в базовый stream. |
-| `timeout_msec` | `int32_t` | — |
+| `timeout_msec` | `int32_t` | Максимальное ожидание операции ввода-вывода потока или GridFS, в миллисекундах. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -36079,7 +35941,7 @@ db\document\mongo_c_driver\mongoc_stream_writev(input_stream input_iov input_iov
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-stream.c:140](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L140) · [mongoc-stream.h:70](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L70)
+Источник: [mongoc-stream.c:140](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L140) · [mongoc-stream.h:70](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L70) · [mongoc-stream.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-stream.c#L140)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -36091,7 +35953,7 @@ db\document\mongo_c_driver\mongoc_stream_writev(input_stream input_iov input_iov
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `entry` | `@const_mongoc_structured_log_entry_t` | — |
+| `entry` | `@const_mongoc_structured_log_entry_t` | Структурированная запись журнала с компонентом драйвера, серьёзностью и полями сообщения. † |
 
 **Тип результата LMX:** `mongoc_structured_log_component_t`.
 
@@ -36111,8 +35973,6 @@ db\document\mongo_c_driver\mongoc_structured_log_entry_get_component(input_entry
 
 Источник: [mongoc-structured-log.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L96)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36123,7 +35983,7 @@ db\document\mongo_c_driver\mongoc_structured_log_entry_get_component(input_entry
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `entry` | `@const_mongoc_structured_log_entry_t` | — |
+| `entry` | `@const_mongoc_structured_log_entry_t` | Структурированная запись журнала с компонентом драйвера, серьёзностью и полями сообщения. † |
 
 **Тип результата LMX:** `mongoc_structured_log_level_t`.
 
@@ -36143,8 +36003,6 @@ db\document\mongo_c_driver\mongoc_structured_log_entry_get_level(input_entry)
 
 Источник: [mongoc-structured-log.h:93](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L93)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36155,7 +36013,7 @@ db\document\mongo_c_driver\mongoc_structured_log_entry_get_level(input_entry)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `entry` | `@const_mongoc_structured_log_entry_t` | — |
+| `entry` | `@const_mongoc_structured_log_entry_t` | Структурированная запись журнала с компонентом драйвера, серьёзностью и полями сообщения. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -36175,8 +36033,6 @@ db\document\mongo_c_driver\mongoc_structured_log_entry_get_message_string(input_
 
 Источник: [mongoc-structured-log.h:99](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L99)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36187,7 +36043,7 @@ db\document\mongo_c_driver\mongoc_structured_log_entry_get_message_string(input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `entry` | `@const_mongoc_structured_log_entry_t` | — |
+| `entry` | `@const_mongoc_structured_log_entry_t` | Структурированная запись журнала с компонентом драйвера, серьёзностью и полями сообщения. † |
 
 **Тип результата LMX:** `@bson_t`.
 
@@ -36207,8 +36063,6 @@ db\document\mongo_c_driver\mongoc_structured_log_entry_message_as_bson(input_ent
 
 Источник: [mongoc-structured-log.h:90](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L90)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36219,7 +36073,7 @@ db\document\mongo_c_driver\mongoc_structured_log_entry_message_as_bson(input_ent
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `component` | `mongoc_structured_log_component_t` | — |
+| `component` | `mongoc_structured_log_component_t` | Компонент или категория структурированного журнала, имя либо подробность которой выбирается. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -36239,8 +36093,6 @@ db\document\mongo_c_driver\mongoc_structured_log_get_component_name(input_compon
 
 Источник: [mongoc-structured-log.h:108](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L108)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36251,7 +36103,7 @@ db\document\mongo_c_driver\mongoc_structured_log_get_component_name(input_compon
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `level` | `mongoc_structured_log_level_t` | — |
+| `level` | `mongoc_structured_log_level_t` | Уровень важности либо подробности структурированного журнала для выбора или форматирования. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -36271,8 +36123,6 @@ db\document\mongo_c_driver\mongoc_structured_log_get_level_name(input_level)
 
 Источник: [mongoc-structured-log.h:102](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L102)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36283,8 +36133,8 @@ db\document\mongo_c_driver\mongoc_structured_log_get_level_name(input_level)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `out` | `@mongoc_structured_log_component_t` | — |
+| `name` | `const_char_ptr` | Текстовое имя компонента структурированного журнала для разбора. † |
+| `out` | `@mongoc_structured_log_component_t` | Принимает разобранный идентификатор компонента структурированного журнала. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -36304,8 +36154,6 @@ db\document\mongo_c_driver\mongoc_structured_log_get_named_component(input_name 
 
 Источник: [mongoc-structured-log.h:111](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L111)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -36316,8 +36164,8 @@ db\document\mongo_c_driver\mongoc_structured_log_get_named_component(input_name 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `out` | `@mongoc_structured_log_level_t` | — |
+| `name` | `const_char_ptr` | Текстовое имя уровня важности структурированного журнала для разбора. † |
+| `out` | `@mongoc_structured_log_level_t` | Принимает разобранный уровень важности структурированного журнала. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -36336,8 +36184,6 @@ db\document\mongo_c_driver\mongoc_structured_log_get_named_level(input_name inpu
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mongoc-structured-log.h:105](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-structured-log.h#L105)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -36408,7 +36254,7 @@ db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@const_mongoc_structured_log_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `component` | `mongoc_structured_log_component_t` | — |
+| `component` | `mongoc_structured_log_component_t` | Компонент или категория структурированного журнала, имя либо подробность которой выбирается. † |
 
 **Тип результата LMX:** `mongoc_structured_log_level_t`.
 
@@ -36469,7 +36315,7 @@ db\document\mongo_c_driver\mongoc_structured_log_opts_new()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_structured_log_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `log_func` | `mongoc_structured_log_func_t` | — |
+| `log_func` | `mongoc_structured_log_func_t` | Обработчик приложения, получающий структурированные записи журнала драйвера MongoDB. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -36499,7 +36345,7 @@ db\document\mongo_c_driver\mongoc_structured_log_opts_set_handler(input_opts inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_structured_log_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `max_document_length` | `size_t` | — |
+| `max_document_length` | `size_t` | Предельная длина сериализованного документа в записях структурированного журнала. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -36560,7 +36406,7 @@ db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length_fr
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_structured_log_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `level` | `mongoc_structured_log_level_t` | — |
+| `level` | `mongoc_structured_log_level_t` | Уровень важности либо подробности структурированного журнала для выбора или форматирования. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -36591,8 +36437,8 @@ db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_all_comp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_structured_log_opts_t` | Подготовленные настройки операции MongoDB, передаваемые операции. † |
-| `component` | `mongoc_structured_log_component_t` | — |
-| `level` | `mongoc_structured_log_level_t` | — |
+| `component` | `mongoc_structured_log_component_t` | Компонент или категория структурированного журнала, имя либо подробность которой выбирается. † |
+| `level` | `mongoc_structured_log_level_t` | Уровень важности либо подробности структурированного журнала для выбора или форматирования. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -36693,7 +36539,7 @@ db\document\mongo_c_driver\mongoc_topology_description_destroy(input_description
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `td` | `@const_mongoc_topology_description_t` | Описание топологии серверов MongoDB. † |
-| `n` | `@size_t` | — |
+| `n` | `@size_t` | Число возвращаемых записей описаний серверов либо записей, переданных для освобождения. † |
 
 **Тип результата LMX:** `@@mongoc_server_description_t`.
 
@@ -37099,7 +36945,7 @@ db\document\mongo_c_driver\mongoc_transaction_opts_new()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@mongoc_transaction_opt_t` | Настройки транзакции MongoDB. † |
-| `max_commit_time_ms` | `int64_t` | — |
+| `max_commit_time_ms` | `int64_t` | Предел времени или интервал истечения для операции этого API, в миллисекундах. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_transaction_opts_set_max_commit_time_ms ( mongoc_transaction_opt_t * opts , int64_t max_commit_time_ms )
@@ -37532,8 +37378,8 @@ db\document\mongo_c_driver\mongoc_uri_get_mechanism_properties(input_uri input_p
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@const_mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `option` | `const_char_ptr` | — |
-| `fallback` | `native_bool` | — |
+| `option` | `const_char_ptr` | Имя настройки строки подключения MongoDB для получения либо изменения. † |
+| `fallback` | `native_bool` | Стандартное значение, возвращаемое при отсутствии настройки строки подключения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -37563,7 +37409,7 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(input_uri input_option 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-uri.c:3318](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3318) · [mongoc-uri.h:159](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L159) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Источник: [mongoc-uri.c:3318](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3318) · [mongoc-uri.h:159](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L159) · [mongoc-uri.c:3318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3318) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -37576,8 +37422,8 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(input_uri input_option 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@const_mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `option` | `const_char_ptr` | — |
-| `fallback` | `int32_t` | — |
+| `option` | `const_char_ptr` | Имя настройки строки подключения MongoDB для получения либо изменения. † |
+| `fallback` | `int32_t` | Стандартное значение, возвращаемое при отсутствии настройки строки подключения. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -37611,7 +37457,7 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-uri.c:2951](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L2951) · [mongoc-uri.h:153](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L153) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Источник: [mongoc-uri.c:2951](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L2951) · [mongoc-uri.h:153](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L153) · [mongoc-uri.c:2951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L2951) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -37624,8 +37470,8 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@const_mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `option` | `const_char_ptr` | — |
-| `fallback` | `int64_t` | — |
+| `option` | `const_char_ptr` | Имя настройки строки подключения MongoDB для получения либо изменения. † |
+| `fallback` | `int64_t` | Стандартное значение, возвращаемое при отсутствии настройки строки подключения. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -37660,7 +37506,7 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-uri.c:3165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3165) · [mongoc-uri.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L156) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Источник: [mongoc-uri.c:3165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3165) · [mongoc-uri.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L156) · [mongoc-uri.c:3165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3165) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -37673,8 +37519,8 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@const_mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `option` | `const_char_ptr` | — |
-| `fallback` | `const_char_ptr` | — |
+| `option` | `const_char_ptr` | Имя настройки строки подключения MongoDB для получения либо изменения. † |
+| `fallback` | `const_char_ptr` | Стандартное значение, возвращаемое при отсутствии настройки строки подключения. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -37704,7 +37550,7 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-uri.c:3405](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3405) · [mongoc-uri.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L162) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Источник: [mongoc-uri.c:3405](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3405) · [mongoc-uri.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L162) · [mongoc-uri.c:3405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3405) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -38077,7 +37923,7 @@ db\document\mongo_c_driver\mongoc_uri_get_write_concern(input_uri)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@const_mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Имя настройки строки подключения MongoDB, наличие либо тип значения которой проверяется. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38107,7 +37953,7 @@ db\document\mongo_c_driver\mongoc_uri_has_option(input_uri input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri_string` | `const_char_ptr` | — |
+| `uri_string` | `const_char_ptr` | URI подключения MongoDB с узлами, учётными данными и параметрами соединения. † |
 
 **Тип результата LMX:** `@mongoc_uri_t`.
 
@@ -38126,8 +37972,6 @@ db\document\mongo_c_driver\mongoc_uri_new(input_uri_string)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mongoc-uri.h:102](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L102)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -38170,7 +38014,7 @@ db\document\mongo_c_driver\mongoc_uri_new_for_host_port(input_hostname input_por
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri_string` | `const_char_ptr` | — |
+| `uri_string` | `const_char_ptr` | URI подключения MongoDB с узлами, учётными данными и параметрами соединения. † |
 | `error` | `@bson_error_t` | Сведения об ошибке: код области/категории, код внутри неё и текст сообщения в буфере фиксированного размера. |
 
 **Тип результата LMX:** `@mongoc_uri_t`.
@@ -38221,7 +38065,7 @@ db\document\mongo_c_driver\mongoc_uri_new_with_error(input_uri_string input_erro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Имя настройки строки подключения MongoDB, наличие либо тип значения которой проверяется. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38241,8 +38085,6 @@ db\document\mongo_c_driver\mongoc_uri_option_is_bool(input_key)
 
 Источник: [mongoc-uri.h:147](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L147)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -38253,7 +38095,7 @@ db\document\mongo_c_driver\mongoc_uri_option_is_bool(input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Имя настройки строки подключения MongoDB, наличие либо тип значения которой проверяется. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38273,8 +38115,6 @@ db\document\mongo_c_driver\mongoc_uri_option_is_int32(input_key)
 
 Источник: [mongoc-uri.h:141](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L141)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -38285,7 +38125,7 @@ db\document\mongo_c_driver\mongoc_uri_option_is_int32(input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Имя настройки строки подключения MongoDB, наличие либо тип значения которой проверяется. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38305,8 +38145,6 @@ db\document\mongo_c_driver\mongoc_uri_option_is_int64(input_key)
 
 Источник: [mongoc-uri.h:144](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L144)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -38317,7 +38155,7 @@ db\document\mongo_c_driver\mongoc_uri_option_is_int64(input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Имя настройки строки подключения MongoDB, наличие либо тип значения которой проверяется. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38337,8 +38175,6 @@ db\document\mongo_c_driver\mongoc_uri_option_is_utf8(input_key)
 
 Источник: [mongoc-uri.h:150](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L150)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -38350,7 +38186,7 @@ db\document\mongo_c_driver\mongoc_uri_option_is_utf8(input_key)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Имя приложения, сообщаемое серверу MongoDB. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38381,7 +38217,7 @@ db\document\mongo_c_driver\mongoc_uri_set_appname(input_uri input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Имя механизма аутентификации для данного URI подключения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38412,7 +38248,7 @@ db\document\mongo_c_driver\mongoc_uri_set_auth_mechanism(input_uri input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Имя базы аутентификации для проверки учётных данных. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38443,7 +38279,7 @@ db\document\mongo_c_driver\mongoc_uri_set_auth_source(input_uri input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Разделённые запятыми алгоритмы сжатия, предлагаемые протоколу обмена MongoDB. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38474,7 +38310,7 @@ db\document\mongo_c_driver\mongoc_uri_set_compressors(input_uri input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `database` | `const_char_ptr` | — |
+| `database` | `const_char_ptr` | Имя базы MongoDB, задающее пространство имён операции. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38536,8 +38372,8 @@ db\document\mongo_c_driver\mongoc_uri_set_mechanism_properties(input_uri input_p
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `option` | `const_char_ptr` | — |
-| `value` | `native_bool` | — |
+| `option` | `const_char_ptr` | Имя настройки строки подключения MongoDB для получения либо изменения. † |
+| `value` | `native_bool` | Новое типизированное значение именованной настройки строки подключения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38575,7 +38411,7 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-uri.c:3351](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3351) · [mongoc-uri.h:171](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L171) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Источник: [mongoc-uri.c:3351](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3351) · [mongoc-uri.h:171](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L171) · [mongoc-uri.c:3351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3351) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -38588,8 +38424,8 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `option` | `const_char_ptr` | — |
-| `value` | `int32_t` | — |
+| `option` | `const_char_ptr` | Имя настройки строки подключения MongoDB для получения либо изменения. † |
+| `value` | `int32_t` | Новое типизированное значение именованной настройки строки подключения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38627,7 +38463,7 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-uri.c:3004](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3004) · [mongoc-uri.h:165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L165) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Источник: [mongoc-uri.c:3004](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3004) · [mongoc-uri.h:165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L165) · [mongoc-uri.c:3004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3004) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -38640,8 +38476,8 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `option` | `const_char_ptr` | — |
-| `value` | `int64_t` | — |
+| `option` | `const_char_ptr` | Имя настройки строки подключения MongoDB для получения либо изменения. † |
+| `value` | `int64_t` | Новое типизированное значение именованной настройки строки подключения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38679,7 +38515,7 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-uri.c:3208](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3208) · [mongoc-uri.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L168) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Источник: [mongoc-uri.c:3208](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3208) · [mongoc-uri.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L168) · [mongoc-uri.c:3208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3208) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -38692,8 +38528,8 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `option` | `const_char_ptr` | — |
-| `value` | `const_char_ptr` | — |
+| `option` | `const_char_ptr` | Имя настройки строки подключения MongoDB для получения либо изменения. † |
+| `value` | `const_char_ptr` | Новое типизированное значение именованной настройки строки подключения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38732,7 +38568,7 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mongoc-uri.c:3438](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3438) · [mongoc-uri.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L174) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
+Источник: [mongoc-uri.c:3438](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3438) · [mongoc-uri.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L174) · [mongoc-uri.c:3438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3438) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -38834,7 +38670,7 @@ db\document\mongo_c_driver\mongoc_uri_set_read_prefs_t(input_uri input_prefs)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@mongoc_uri_t` | Разобранные настройки подключения MongoDB: серверы/SRV, база и данные аутентификации, приведённые параметры, сжатие и значения read/write concern по умолчанию. |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Имя режима наблюдения за сервером, настроенного в URI подключения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -38924,7 +38760,7 @@ db\document\mongo_c_driver\mongoc_uri_set_write_concern(input_uri input_wc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `escaped_string` | `const_char_ptr` | — |
+| `escaped_string` | `const_char_ptr` | Текст компонента URI для декодирования процентных escape-последовательностей. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -38944,8 +38780,6 @@ db\document\mongo_c_driver\mongoc_uri_unescape(input_escaped_string)
 
 Источник: [mongoc-uri.h:222](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L222)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
 
@@ -38956,7 +38790,7 @@ db\document\mongo_c_driver\mongoc_uri_unescape(input_escaped_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `usec` | `int64_t` | — |
+| `usec` | `int64_t` | Запрошенный интервал ожидания в микросекундах. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -39510,7 +39344,7 @@ db\document\mongo_c_driver\mongoc_write_concern_set_wmajority(input_write_concer
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `write_concern` | `@mongoc_write_concern_t` | Требования к подтверждению записи: число подтверждений либо тег, требование журналирования и время ожидания, а также кэшированное представление BSON. |
-| `tag` | `const_char_ptr` | — |
+| `tag` | `const_char_ptr` | Метка write concern, определяющая требуемую группу подтверждений. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_set_wtag ( mongoc_write_concern_t * write_concern , const char * tag )
@@ -39539,7 +39373,7 @@ db\document\mongo_c_driver\mongoc_write_concern_set_wtag(input_write_concern inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `write_concern` | `@mongoc_write_concern_t` | Требования к подтверждению записи: число подтверждений либо тег, требование журналирования и время ожидания, а также кэшированное представление BSON. |
-| `wtimeout_msec` | `int32_t` | — |
+| `wtimeout_msec` | `int32_t` | Предел времени или интервал истечения для операции этого API, в миллисекундах. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_set_wtimeout ( mongoc_write_concern_t * write_concern , int32_t wtimeout_msec )
@@ -39568,7 +39402,7 @@ db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout(input_write_concern
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `write_concern` | `@mongoc_write_concern_t` | Требования к подтверждению записи: число подтверждений либо тег, требование журналирования и время ожидания, а также кэшированное представление BSON. |
-| `wtimeout_msec` | `int64_t` | — |
+| `wtimeout_msec` | `int64_t` | Предел времени или интервал истечения для операции этого API, в миллисекундах. † |
 
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_set_wtimeout_int64 ( mongoc_write_concern_t * write_concern , int64_t wtimeout_msec )
@@ -39596,7 +39430,7 @@ db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout_int64(input_write_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | Текст UTF-8 для декодирования, нормализации или преобразования согласно этой Unicode-операции. † |
 
 **Тип результата LMX:** `@UTF8PROC_DLLEXPORT_utf8proc_uint8_t`.
 
@@ -39616,7 +39450,7 @@ db\document\mongo_c_driver\utf8proc_NFC(input_str)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:783](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L783) · [utf8proc.h:784](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L784)
+Источник: [utf8proc.h:783](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L783) · [utf8proc.h:784](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L784) · [utf8proc.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L783)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39628,7 +39462,7 @@ db\document\mongo_c_driver\utf8proc_NFC(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | Текст UTF-8 для декодирования, нормализации или преобразования согласно этой Unicode-операции. † |
 
 **Тип результата LMX:** `@UTF8PROC_DLLEXPORT_utf8proc_uint8_t`.
 
@@ -39648,7 +39482,7 @@ db\document\mongo_c_driver\utf8proc_NFD(input_str)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:781](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L781) · [utf8proc.h:782](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L782)
+Источник: [utf8proc.h:781](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L781) · [utf8proc.h:782](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L782) · [utf8proc.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L781)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39660,7 +39494,7 @@ db\document\mongo_c_driver\utf8proc_NFD(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | Текст UTF-8 для декодирования, нормализации или преобразования согласно этой Unicode-операции. † |
 
 **Тип результата LMX:** `@UTF8PROC_DLLEXPORT_utf8proc_uint8_t`.
 
@@ -39680,7 +39514,7 @@ db\document\mongo_c_driver\utf8proc_NFKC(input_str)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:787](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L787) · [utf8proc.h:788](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L788)
+Источник: [utf8proc.h:787](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L787) · [utf8proc.h:788](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L788) · [utf8proc.h:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L787)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39692,7 +39526,7 @@ db\document\mongo_c_driver\utf8proc_NFKC(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | Текст UTF-8 для декодирования, нормализации или преобразования согласно этой Unicode-операции. † |
 
 **Тип результата LMX:** `@UTF8PROC_DLLEXPORT_utf8proc_uint8_t`.
 
@@ -39712,7 +39546,7 @@ db\document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:789](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L789) · [utf8proc.h:793](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L793)
+Источник: [utf8proc.h:789](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L789) · [utf8proc.h:793](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L793) · [utf8proc.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L789)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39724,7 +39558,7 @@ db\document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | Текст UTF-8 для декодирования, нормализации или преобразования согласно этой Unicode-операции. † |
 
 **Тип результата LMX:** `@UTF8PROC_DLLEXPORT_utf8proc_uint8_t`.
 
@@ -39744,7 +39578,7 @@ db\document\mongo_c_driver\utf8proc_NFKD(input_str)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:785](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L785) · [utf8proc.h:786](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L786)
+Источник: [utf8proc.h:785](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L785) · [utf8proc.h:786](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L786) · [utf8proc.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L785)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39756,7 +39590,7 @@ db\document\mongo_c_driver\utf8proc_NFKD(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `utf8proc_int32_t` | — |
+| `codepoint` | `utf8proc_int32_t` | Кодовая точка Unicode, для которой обрабатываются допустимость, регистр, категория или ширина отображения. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_utf8proc_category_t`.
 
@@ -39776,7 +39610,7 @@ db\document\mongo_c_driver\utf8proc_category(input_codepoint)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:723](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L723) · [utf8proc.h:727](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L727)
+Источник: [utf8proc.h:723](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L723) · [utf8proc.h:727](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L727) · [utf8proc.h:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L723)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39788,7 +39622,7 @@ db\document\mongo_c_driver\utf8proc_category(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `utf8proc_int32_t` | — |
+| `codepoint` | `utf8proc_int32_t` | Кодовая точка Unicode, для которой обрабатываются допустимость, регистр, категория или ширина отображения. † |
 
 **Тип результата LMX:** `@UTF8PROC_DLLEXPORT_const_char`.
 
@@ -39808,7 +39642,7 @@ db\document\mongo_c_driver\utf8proc_category_string(input_codepoint)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:729](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L729) · [utf8proc.h:733](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L733)
+Источник: [utf8proc.h:729](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L729) · [utf8proc.h:733](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L733) · [utf8proc.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L729)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39820,7 +39654,7 @@ db\document\mongo_c_driver\utf8proc_category_string(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `utf8proc_int32_t` | — |
+| `codepoint` | `utf8proc_int32_t` | Кодовая точка Unicode, для которой обрабатываются допустимость, регистр, категория или ширина отображения. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_int`.
 
@@ -39845,7 +39679,7 @@ db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.c#L429) · [utf8proc.h:705](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L705) · [utf8proc.h:713](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L713)
+Источник: [utf8proc.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.c#L429) · [utf8proc.h:705](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L705) · [utf8proc.h:713](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L713) · [utf8proc.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.c#L429) · [utf8proc.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L705)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39857,7 +39691,7 @@ db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `utf8proc_int32_t` | — |
+| `codepoint` | `utf8proc_int32_t` | Кодовая точка Unicode, для которой обрабатываются допустимость, регистр, категория или ширина отображения. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_utf8proc_bool`.
 
@@ -39879,7 +39713,7 @@ db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:715](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L715) · [utf8proc.h:721](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L721)
+Источник: [utf8proc.h:715](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L715) · [utf8proc.h:721](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L721) · [utf8proc.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L715)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39891,7 +39725,7 @@ db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `utf8proc_int32_t` | — |
+| `codepoint` | `utf8proc_int32_t` | Кодовая точка Unicode, для которой обрабатываются допустимость, регистр, категория или ширина отображения. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_utf8proc_bool`.
 
@@ -39911,7 +39745,7 @@ db\document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:483](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L483) · [utf8proc.h:489](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L489)
+Источник: [utf8proc.h:483](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L483) · [utf8proc.h:489](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L489) · [utf8proc.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L483)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -39923,11 +39757,11 @@ db\document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | Текст UTF-8 для декодирования, нормализации или преобразования согласно этой Unicode-операции. † |
 | `strlen` | `utf8proc_ssize_t` | Длина или размер данных, на которые ссылается `str`. † |
-| `buffer` | `@utf8proc_int32_t` | — |
-| `bufsize` | `utf8proc_ssize_t` | — |
-| `options` | `utf8proc_option_t` | — |
+| `buffer` | `@utf8proc_int32_t` | Целевой массив разложенных кодовых точек Unicode. † |
+| `bufsize` | `utf8proc_ssize_t` | Вместимость назначения разложения, измеренная элементами кодовых точек Unicode. † |
+| `options` | `utf8proc_option_t` | Флаги обработки Unicode для нормализации, разложения, свёртки регистра и фильтрации. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_utf8proc_ssize_t`.
 
@@ -39952,7 +39786,7 @@ db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffe
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:555](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L555) · [utf8proc.h:572](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L572)
+Источник: [utf8proc.h:555](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L555) · [utf8proc.h:572](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L572) · [utf8proc.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L555)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40002,13 +39836,13 @@ db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | Текст UTF-8 для декодирования, нормализации или преобразования согласно этой Unicode-операции. † |
 | `strlen` | `utf8proc_ssize_t` | Длина или размер данных, на которые ссылается `str`. † |
-| `buffer` | `@utf8proc_int32_t` | — |
-| `bufsize` | `utf8proc_ssize_t` | — |
-| `options` | `utf8proc_option_t` | — |
-| `custom_func` | `utf8proc_custom_func` | — |
-| `custom_data` | `@` | — |
+| `buffer` | `@utf8proc_int32_t` | Целевой массив разложенных кодовых точек Unicode. † |
+| `bufsize` | `utf8proc_ssize_t` | Вместимость назначения разложения, измеренная элементами кодовых точек Unicode. † |
+| `options` | `utf8proc_option_t` | Флаги обработки Unicode для нормализации, разложения, свёртки регистра и фильтрации. † |
+| `custom_func` | `utf8proc_custom_func` | Обработчик приложения для преобразования отдельных кодовых точек Unicode перед нормализацией. † |
+| `custom_data` | `@` | Контекст приложения для пользовательского обработчика преобразования Unicode. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_utf8proc_ssize_t`.
 
@@ -40028,7 +39862,7 @@ db\document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L577) · [utf8proc.h:583](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L583)
+Источник: [utf8proc.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L577) · [utf8proc.h:583](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L583) · [utf8proc.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L577)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40040,7 +39874,7 @@ db\document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `utf8proc_int32_t` | — |
+| `codepoint` | `utf8proc_int32_t` | Кодовая точка Unicode, для которой обрабатываются допустимость, регистр, категория или ширина отображения. † |
 | `dst` | `@utf8proc_uint8_t` | Целевое хранилище результата операции. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_utf8proc_ssize_t`.
@@ -40065,7 +39899,7 @@ db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L491) · [utf8proc.h:500](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L500)
+Источник: [utf8proc.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L491) · [utf8proc.h:500](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L500) · [utf8proc.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L491)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40077,7 +39911,7 @@ db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `errcode` | `utf8proc_ssize_t` | — |
+| `errcode` | `utf8proc_ssize_t` | Код ошибки utf8proc, сообщение которой запрашивается. † |
 
 **Тип результата LMX:** `@UTF8PROC_DLLEXPORT_const_char`.
 
@@ -40097,7 +39931,7 @@ db\document\mongo_c_driver\utf8proc_errmsg(input_errcode)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:465](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L465) · [utf8proc.h:469](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L469)
+Источник: [utf8proc.h:465](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L465) · [utf8proc.h:469](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L469) · [utf8proc.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L465)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40143,8 +39977,8 @@ db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint1` | `utf8proc_int32_t` | — |
-| `codepoint2` | `utf8proc_int32_t` | — |
+| `codepoint1` | `utf8proc_int32_t` | Соседняя кодовая точка Unicode для проверки границы графемного кластера между парой. † |
+| `codepoint2` | `utf8proc_int32_t` | Соседняя кодовая точка Unicode для проверки границы графемного кластера между парой. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_utf8proc_bool`.
 
@@ -40164,7 +39998,7 @@ db\document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepo
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:664](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L664) · [utf8proc.h:668](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L668)
+Источник: [utf8proc.h:664](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L664) · [utf8proc.h:668](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L668) · [utf8proc.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L664)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40212,7 +40046,7 @@ db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `utf8proc_int32_t` | — |
+| `c` | `utf8proc_int32_t` | Кодовая точка Unicode, для которой обрабатываются допустимость, регистр, категория или ширина отображения. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_int`.
 
@@ -40232,7 +40066,7 @@ db\document\mongo_c_driver\utf8proc_islower(input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:693](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L693) · [utf8proc.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L697)
+Источник: [utf8proc.h:693](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L693) · [utf8proc.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L697) · [utf8proc.h:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L693)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40244,7 +40078,7 @@ db\document\mongo_c_driver\utf8proc_islower(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `utf8proc_int32_t` | — |
+| `c` | `utf8proc_int32_t` | Кодовая точка Unicode, для которой обрабатываются допустимость, регистр, категория или ширина отображения. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_int`.
 
@@ -40264,7 +40098,7 @@ db\document\mongo_c_driver\utf8proc_isupper(input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:699](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L699) · [utf8proc.h:703](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L703)
+Источник: [utf8proc.h:699](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L699) · [utf8proc.h:703](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L703) · [utf8proc.h:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L699)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40276,9 +40110,9 @@ db\document\mongo_c_driver\utf8proc_isupper(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | Текст UTF-8 для декодирования, нормализации или преобразования согласно этой Unicode-операции. † |
 | `strlen` | `utf8proc_ssize_t` | Длина или размер данных, на которые ссылается `str`. † |
-| `codepoint_ref` | `@utf8proc_int32_t` | — |
+| `codepoint_ref` | `@utf8proc_int32_t` | Принимает кодовую точку Unicode, декодированную из следующей последовательности UTF-8. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_utf8proc_ssize_t`.
 
@@ -40301,7 +40135,7 @@ db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoi
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:471](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L471) · [utf8proc.h:481](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L481)
+Источник: [utf8proc.h:471](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L471) · [utf8proc.h:481](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L481) · [utf8proc.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L471)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40313,10 +40147,10 @@ db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | Текст UTF-8 для декодирования, нормализации или преобразования согласно этой Unicode-операции. † |
 | `strlen` | `utf8proc_ssize_t` | Длина или размер данных, на которые ссылается `str`. † |
-| `dstptr` | `@@utf8proc_uint8_t` | — |
-| `options` | `utf8proc_option_t` | — |
+| `dstptr` | `@@utf8proc_uint8_t` | Принимает выделенную преобразованную строку UTF-8. † |
+| `options` | `utf8proc_option_t` | Флаги обработки Unicode для нормализации, разложения, свёртки регистра и фильтрации. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_utf8proc_ssize_t`.
 
@@ -40344,7 +40178,7 @@ db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:735](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L735) · [utf8proc.h:758](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L758)
+Источник: [utf8proc.h:735](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L735) · [utf8proc.h:758](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L758) · [utf8proc.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L735)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40356,12 +40190,12 @@ db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8proc_uint8_t` | — |
+| `str` | `@const_utf8proc_uint8_t` | Текст UTF-8 для декодирования, нормализации или преобразования согласно этой Unicode-операции. † |
 | `strlen` | `utf8proc_ssize_t` | Длина или размер данных, на которые ссылается `str`. † |
-| `dstptr` | `@@utf8proc_uint8_t` | — |
-| `options` | `utf8proc_option_t` | — |
-| `custom_func` | `utf8proc_custom_func` | — |
-| `custom_data` | `@` | — |
+| `dstptr` | `@@utf8proc_uint8_t` | Принимает выделенную преобразованную строку UTF-8. † |
+| `options` | `utf8proc_option_t` | Флаги обработки Unicode для нормализации, разложения, свёртки регистра и фильтрации. † |
+| `custom_func` | `utf8proc_custom_func` | Обработчик приложения для преобразования отдельных кодовых точек Unicode перед нормализацией. † |
+| `custom_data` | `@` | Контекст приложения для пользовательского обработчика преобразования Unicode. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_utf8proc_ssize_t`.
 
@@ -40381,7 +40215,7 @@ db\document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:762](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L762) · [utf8proc.h:768](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L768)
+Источник: [utf8proc.h:762](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L762) · [utf8proc.h:768](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L768) · [utf8proc.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L762)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40465,7 +40299,7 @@ db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_opt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `utf8proc_int32_t` | — |
+| `c` | `utf8proc_int32_t` | Кодовая точка Unicode, для которой обрабатываются допустимость, регистр, категория или ширина отображения. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_utf8proc_int32_t`.
 
@@ -40485,7 +40319,7 @@ db\document\mongo_c_driver\utf8proc_tolower(input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L672) · [utf8proc.h:677](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L677)
+Источник: [utf8proc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L672) · [utf8proc.h:677](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L677) · [utf8proc.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L672)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40497,7 +40331,7 @@ db\document\mongo_c_driver\utf8proc_tolower(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `utf8proc_int32_t` | — |
+| `c` | `utf8proc_int32_t` | Кодовая точка Unicode, для которой обрабатываются допустимость, регистр, категория или ширина отображения. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_utf8proc_int32_t`.
 
@@ -40517,7 +40351,7 @@ db\document\mongo_c_driver\utf8proc_totitle(input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:686](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L686) · [utf8proc.h:691](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L691)
+Источник: [utf8proc.h:686](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L686) · [utf8proc.h:691](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L691) · [utf8proc.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L686)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40529,7 +40363,7 @@ db\document\mongo_c_driver\utf8proc_totitle(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `utf8proc_int32_t` | — |
+| `c` | `utf8proc_int32_t` | Кодовая точка Unicode, для которой обрабатываются допустимость, регистр, категория или ширина отображения. † |
 
 **Тип результата LMX:** `UTF8PROC_DLLEXPORT_utf8proc_int32_t`.
 
@@ -40549,7 +40383,7 @@ db\document\mongo_c_driver\utf8proc_toupper(input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utf8proc.h:679](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L679) · [utf8proc.h:684](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L684)
+Источник: [utf8proc.h:679](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L679) · [utf8proc.h:684](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L684) · [utf8proc.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L679)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
 
@@ -40623,7 +40457,7 @@ db\document\mongo_c_driver\utf8proc_version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `bson_error_reset` | — |
+| `arg1` | `bson_error_reset` | Токен bson_error_reset является именем функции в void (bson_error_reset)(bson_error_t **error, bson_error_t *localptr). Он ошибочно разобран как это поле; реальным аргументом не является. Настоящая функция очищает объект ошибки, используя localptr при *error == NULL. † |
 
 ```c
 static inline void ( bson_error_reset ) ( bson_error_t * * error , bson_error_t * localptr )

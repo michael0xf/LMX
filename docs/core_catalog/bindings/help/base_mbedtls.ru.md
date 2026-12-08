@@ -460,7 +460,7 @@ crypto\mbedtls\mbedtls_aes_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `MBEDTLS_CHECK_RETURN_CRITICAL_int`.
 
@@ -970,7 +970,7 @@ crypto\mbedtls\mbedtls_aria_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2534,7 +2534,7 @@ crypto\mbedtls\mbedtls_base64_encode(input_dst input_dlen input_olen input_src i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2566,8 +2566,8 @@ crypto\mbedtls\mbedtls_base64_self_test(input_verbose)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `size_t` | — |
-| `size` | `size_t` | — |
+| `n` | `size_t` | Число выделяемых элементов с начальным нулевым содержимым. † |
+| `size` | `size_t` | Размер одного выделяемого элемента в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -2853,7 +2853,7 @@ crypto\mbedtls\mbedtls_camellia_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3158,7 +3158,7 @@ crypto\mbedtls\mbedtls_ccm_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3621,7 +3621,7 @@ crypto\mbedtls\mbedtls_chacha20_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3988,7 +3988,7 @@ crypto\mbedtls\mbedtls_chachapoly_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6010,7 +6010,7 @@ crypto\mbedtls\mbedtls_cipher_write_tag(input_ctx input_tag input_tag_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6405,7 +6405,7 @@ crypto\mbedtls\mbedtls_ctr_drbg_seed(input_ctx input_f_entropy input_p_entropy i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7331,7 +7331,7 @@ crypto\mbedtls\mbedtls_des_key_set_parity(input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `MBEDTLS_CHECK_RETURN_CRITICAL_int`.
 
@@ -7908,7 +7908,7 @@ crypto\mbedtls\mbedtls_dhm_read_public(input_ctx input_input input_ilen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9903,7 +9903,7 @@ crypto\mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10692,7 +10692,7 @@ crypto\mbedtls\mbedtls_ecp_gen_privkey(input_grp input_d input_f_rng input_p_rng
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `grp` | `@const_mbedtls_ecp_group` | — |
+| `grp` | `@const_mbedtls_ecp_group` | Контекст группы эллиптической кривой, содержащий параметры кривой. † |
 
 **Тип результата LMX:** `mbedtls_ecp_curve_type`.
 
@@ -10831,7 +10831,7 @@ crypto\mbedtls\mbedtls_ecp_group_free(input_grp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `grp` | `@mbedtls_ecp_group` | — |
+| `grp` | `@mbedtls_ecp_group` | Контекст группы эллиптической кривой, содержащий параметры кривой. † |
 
 ```c
 void mbedtls_ecp_group_init ( mbedtls_ecp_group * grp )
@@ -11732,7 +11732,7 @@ crypto\mbedtls\mbedtls_ecp_restart_is_enabled()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12475,7 +12475,7 @@ random\mbedtls\mbedtls_entropy_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12511,7 +12511,7 @@ random\mbedtls\mbedtls_entropy_self_test(input_verbose)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12725,7 +12725,7 @@ crypto\mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Ранее выделенный блок памяти для освобождения. † |
 
 ```c
 extern void mbedtls_free ( void * ptr )
@@ -12742,8 +12742,6 @@ crypto\mbedtls\mbedtls_free(input_ptr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [platform.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L149)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
@@ -12952,7 +12950,7 @@ crypto\mbedtls\mbedtls_gcm_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13593,7 +13591,7 @@ crypto\mbedtls\mbedtls_hmac_drbg_seed_buf(input_ctx input_md_info input_data inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14731,7 +14729,7 @@ crypto\mbedtls\mbedtls_md5_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14951,7 +14949,7 @@ crypto\mbedtls\mbedtls_md_finish(input_ctx input_output)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@mbedtls_md_context_t` | — |
+| `ctx` | `@mbedtls_md_context_t` | Контекст хеширования, состояние выбранного алгоритма которого инициализируется либо освобождается. † |
 
 ```c
 void mbedtls_md_free ( mbedtls_md_context_t * ctx )
@@ -15542,7 +15540,7 @@ crypto\mbedtls\mbedtls_md_info_from_type(input_md_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@mbedtls_md_context_t` | — |
+| `ctx` | `@mbedtls_md_context_t` | Контекст хеширования, состояние выбранного алгоритма которого инициализируется либо освобождается. † |
 
 ```c
 void mbedtls_md_init ( mbedtls_md_context_t * ctx )
@@ -16010,7 +16008,7 @@ crypto\mbedtls\mbedtls_memory_buffer_alloc_max_reset()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17464,7 +17462,7 @@ crypto\mbedtls\mbedtls_mpi_safe_cond_swap(input_X input_Y input_swap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -18566,7 +18564,7 @@ crypto\mbedtls\mbedtls_nist_kw_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -19864,7 +19862,7 @@ crypto\mbedtls\mbedtls_pk_decrypt(input_ctx input_input input_ilen input_output 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `const_mbedtls_pk_context` | — |
+| `pk` | `const_mbedtls_pk_context` | Общий контейнер открытого ключа, из которого извлекается контекст ключа конкретного алгоритма. † |
 
 **Тип результата LMX:** `@mbedtls_ecp_keypair`.
 
@@ -20578,7 +20576,7 @@ crypto\mbedtls\mbedtls_pk_restart_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `const_mbedtls_pk_context` | — |
+| `pk` | `const_mbedtls_pk_context` | Общий контейнер открытого ключа, из которого извлекается контекст ключа конкретного алгоритма. † |
 
 **Тип результата LMX:** `@mbedtls_rsa_context`.
 
@@ -21518,7 +21516,7 @@ crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(input_md_type input_password input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -21740,10 +21738,10 @@ crypto\mbedtls\mbedtls_pkcs7_signed_hash_verify(input_pkcs7 input_cert input_has
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@` | — |
-| `output` | `@uchar` | — |
-| `len` | `size_t` | — |
-| `olen` | `@size_t` | — |
+| `data` | `@` | Место контекста обработчика, предусмотренное интерфейсом источника энтропии и не используемое стандартной платформенной реализацией. † |
+| `output` | `@uchar` | Буфер для байтов, полученных из платформенного источника энтропии. † |
+| `len` | `size_t` | Максимальное число запрошенных байтов энтропии. † |
+| `olen` | `@size_t` | Принимает число фактически записанных байтов энтропии. † |
 
 **Тип результата LMX:** `int`.
 
@@ -22151,7 +22149,7 @@ crypto\mbedtls\mbedtls_platform_setup(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@uchar` | — |
+| `buf` | `@uchar` | Буфер для байтов начального случайного состояния, прочитанных из постоянного хранилища. † |
 | `buf_len` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `int`.
@@ -22186,7 +22184,7 @@ crypto\mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@uchar` | — |
+| `buf` | `@uchar` | Байты начального случайного состояния для сохранения в постоянном хранилище. † |
 | `buf_len` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `int`.
@@ -22255,8 +22253,8 @@ crypto\mbedtls\mbedtls_platform_teardown(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@char` | — |
-| `n` | `size_t` | — |
+| `s` | `@char` | Символьный буфер для записи форматированного результата. † |
+| `n` | `size_t` | Вместимость целевого буфера в байтах, включая место для завершающего нуля. † |
 | `fmt` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
@@ -22286,8 +22284,8 @@ int mbedtls_platform_win32_snprintf ( char * s , size_t n , const char * fmt , .
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@char` | — |
-| `n` | `size_t` | — |
+| `s` | `@char` | Символьный буфер для записи форматированного результата. † |
+| `n` | `size_t` | Вместимость целевого буфера в байтах, включая место для завершающего нуля. † |
 | `fmt` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `arg` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
@@ -22512,7 +22510,7 @@ crypto\mbedtls\mbedtls_poly1305_mac(input_key input_input input_ilen input_mac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -22763,7 +22761,7 @@ crypto\mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stats` | `@mbedtls_psa_stats_t` | — |
+| `stats` | `@mbedtls_psa_stats_t` | Принимает сведения о расходе ресурсов хранилища PSA, включая занятые места ключей и постоянные либо внешние ключи. † |
 
 ```c
 void mbedtls_psa_get_stats ( mbedtls_psa_stats_t * stats )
@@ -23122,7 +23120,7 @@ crypto\mbedtls\mbedtls_ripemd160_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -24596,7 +24594,7 @@ crypto\mbedtls\mbedtls_rsa_rsassa_pss_verify_ext(input_ctx input_md_alg input_ha
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -24899,7 +24897,7 @@ crypto\mbedtls\mbedtls_sha1_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -25012,7 +25010,7 @@ crypto\mbedtls\mbedtls_sha1_update(input_ctx input_input input_ilen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -25234,7 +25232,7 @@ crypto\mbedtls\mbedtls_sha256_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -25385,7 +25383,7 @@ crypto\mbedtls\mbedtls_sha3(input_id input_input input_ilen input_output input_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -25544,7 +25542,7 @@ crypto\mbedtls\mbedtls_sha3_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -25825,7 +25823,7 @@ crypto\mbedtls\mbedtls_sha512_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Ненулевое значение включает сообщения о ходе и результатах самопроверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -26289,7 +26287,7 @@ net\tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ciphersuite_id` | `int` | — |
+| `ciphersuite_id` | `int` | Числовой идентификатор искомого набора шифров TLS. † |
 
 **Тип результата LMX:** `@const_mbedtls_ssl_ciphersuite_t`.
 
@@ -26309,8 +26307,6 @@ net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
 
 Источник: [ssl_ciphersuites.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L464)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 
@@ -26321,7 +26317,7 @@ net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ciphersuite_name` | `const_char_ptr` | — |
+| `ciphersuite_name` | `const_char_ptr` | Текстовое имя искомого набора шифров TLS. † |
 
 **Тип результата LMX:** `@const_mbedtls_ssl_ciphersuite_t`.
 
@@ -26341,8 +26337,6 @@ net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
 
 Источник: [ssl_ciphersuites.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L463)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 
@@ -26353,7 +26347,7 @@ net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_mbedtls_ssl_ciphersuite_t` | — |
+| `info` | `@const_mbedtls_ssl_ciphersuite_t` | Описание набора шифров с его идентификатором, именем и выбранными алгоритмами. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -26373,8 +26367,6 @@ net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
 
 Источник: [ssl_ciphersuites.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L476)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 
@@ -26385,7 +26377,7 @@ net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_mbedtls_ssl_ciphersuite_t` | — |
+| `info` | `@const_mbedtls_ssl_ciphersuite_t` | Описание набора шифров с его идентификатором, именем и выбранными алгоритмами. † |
 
 **Тип результата LMX:** `int`.
 
@@ -26405,8 +26397,6 @@ net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
 
 Источник: [ssl_ciphersuites.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L471)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 
@@ -26417,7 +26407,7 @@ net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_mbedtls_ssl_ciphersuite_t` | — |
+| `info` | `@const_mbedtls_ssl_ciphersuite_t` | Описание набора шифров с его идентификатором, именем и выбранными алгоритмами. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -26436,8 +26426,6 @@ net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ssl_ciphersuites.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L466)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
@@ -29071,7 +29059,7 @@ net\tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@mbedtls_ssl_cookie_ctx` | — |
+| `ctx` | `@mbedtls_ssl_cookie_ctx` | Контекст cookie DTLS, хранящий секрет для создания и проверки клиентских cookie. † |
 
 ```c
 void mbedtls_ssl_cookie_free ( mbedtls_ssl_cookie_ctx * ctx )
@@ -29101,7 +29089,7 @@ net\tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@mbedtls_ssl_cookie_ctx` | — |
+| `ctx` | `@mbedtls_ssl_cookie_ctx` | Контекст cookie DTLS, хранящий секрет для создания и проверки клиентских cookie. † |
 
 ```c
 void mbedtls_ssl_cookie_init ( mbedtls_ssl_cookie_ctx * ctx )
@@ -29164,9 +29152,9 @@ net\tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@mbedtls_ssl_cookie_ctx` | — |
-| `f_rng` | `@mbedtls_f_rng_t` | — |
-| `p_rng` | `@` | — |
+| `ctx` | `@mbedtls_ssl_cookie_ctx` | Контекст cookie DTLS, хранящий секрет для создания и проверки клиентских cookie. † |
+| `f_rng` | `@mbedtls_f_rng_t` | Обработчик получения случайных байтов для создания ключа аутентификации cookie. † |
+| `p_rng` | `@` | Контекст приложения, передаваемый обработчику получения случайных байтов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -29963,7 +29951,7 @@ net\tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `profile` | `mbedtls_ssl_srtp_profile` | — |
+| `profile` | `mbedtls_ssl_srtp_profile` | Идентификатор профиля защиты DTLS-SRTP, текстовое имя которого требуется получить. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -29982,8 +29970,6 @@ net\tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ssl.h:4330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4330)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
@@ -33346,7 +33332,7 @@ crypto\certificate\mbedtls\mbedtls_x509_crt_parse_path(input_chain input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@mbedtls_x509_crt_restart_ctx` | — |
+| `ctx` | `@mbedtls_x509_crt_restart_ctx` | Контекст возобновляемой проверки сертификата, сохраняющий ход прерываемых операций с эллиптическими кривыми. † |
 
 ```c
 void mbedtls_x509_crt_restart_free ( mbedtls_x509_crt_restart_ctx * ctx )
@@ -33376,7 +33362,7 @@ crypto\certificate\mbedtls\mbedtls_x509_crt_restart_free(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@mbedtls_x509_crt_restart_ctx` | — |
+| `ctx` | `@mbedtls_x509_crt_restart_ctx` | Контекст возобновляемой проверки сертификата, сохраняющий ход прерываемых операций с эллиптическими кривыми. † |
 
 ```c
 void mbedtls_x509_crt_restart_init ( mbedtls_x509_crt_restart_ctx * ctx )
@@ -37609,7 +37595,7 @@ crypto\mbedtls\psa_export_public_key(input_key input_data input_data_size input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `usage_flags` | `@psa_key_usage_t` | — |
+| `usage_flags` | `@psa_key_usage_t` | Входная и выходная маска использования ключа: разрешение подписи или проверки хеша добавляет соответствующее разрешение для сообщения. † |
 
 ```c
 static inline void psa_extend_key_usage_flags ( psa_key_usage_t * usage_flags )
@@ -37626,8 +37612,6 @@ crypto\mbedtls\psa_extend_key_usage_flags(input_usage_flags)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_struct.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_struct.h#L383)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 

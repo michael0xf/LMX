@@ -15,9 +15,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nips` | `int` | — |
-| `nhid` | `int` | — |
-| `nops` | `int` | — |
+| `nips` | `int` | Число входных признаков. † |
+| `nhid` | `int` | Число нейронов единственного скрытого слоя. † |
+| `nops` | `int` | Число выходных нейронов. † |
 
 **Тип результата LMX:** `Tinn`.
 
@@ -37,8 +37,6 @@ ml\tinn\xtbuild(input_nips input_nhid input_nops)
 
 Источник: [Tinn.h:32](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: tinn: xtbuild](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L32)
 
 
@@ -49,7 +47,7 @@ ml\tinn\xtbuild(input_nips input_nhid input_nops)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `Tinn` | — |
+| `arg1` | `Tinn` | Значение сети Tinn с массивами весов/смещений, буферами скрытого/выходного слоёв и размерами слоёв. † |
 
 ```c
 void xtfree ( Tinn )
@@ -66,8 +64,6 @@ ml\tinn\xtfree(input_arg1)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [Tinn.h:38](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L38)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: tinn: xtfree](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L38)
 
@@ -109,8 +105,8 @@ ml\tinn\xtload(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `Tinn` | — |
-| `in` | `const_float_ptr` | — |
+| `arg1` | `Tinn` | Значение сети Tinn с массивами весов/смещений, буферами скрытого/выходного слоёв и размерами слоёв. † |
+| `in` | `const_float_ptr` | Массив входных признаков одного примера. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -130,8 +126,6 @@ ml\tinn\xtpredict(input_arg1 input_in)
 
 Источник: [Tinn.h:28](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: tinn: xtpredict](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
 
 
@@ -142,8 +136,8 @@ ml\tinn\xtpredict(input_arg1 input_in)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `const_float_ptr` | — |
-| `size` | `const_int` | — |
+| `arr` | `const_float_ptr` | Массив float, элементы которого печатаются. † |
+| `size` | `const_int` | Число выводимых элементов float. † |
 
 ```c
 void xtprint ( const float * arr , const int size )
@@ -173,7 +167,7 @@ ml\tinn\xtprint(input_arr input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `Tinn` | — |
+| `arg1` | `Tinn` | Значение сети Tinn с массивами весов/смещений, буферами скрытого/выходного слоёв и размерами слоёв. † |
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 ```c
@@ -202,10 +196,10 @@ ml\tinn\xtsave(input_arg1 input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `Tinn` | — |
-| `in` | `const_float_ptr` | — |
-| `tg` | `const_float_ptr` | — |
-| `rate` | `float` | — |
+| `arg1` | `Tinn` | Значение сети Tinn с массивами весов/смещений, буферами скрытого/выходного слоёв и размерами слоёв. † |
+| `in` | `const_float_ptr` | Массив входных признаков одного примера. † |
+| `tg` | `const_float_ptr` | Массив целевых выходов для вычисления ошибки обучения. † |
+| `rate` | `float` | Скорость обучения, масштабирующая обновление весов. † |
 
 **Тип результата LMX:** `float`.
 
@@ -224,7 +218,5 @@ ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [Tinn.h:30](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L30)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Метод обратного распространения ошибки](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B3%D0%BE_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: tinn: xttrain](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L30)

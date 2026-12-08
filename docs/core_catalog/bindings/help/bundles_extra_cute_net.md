@@ -15,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
-| `connect_token` | `const_uint8_t_ptr` | — |
+| `client` | `@cn_client_t` | Client connection state holding its UDP transport, authentication token and packet queues. † |
+| `connect_token` | `const_uint8_t_ptr` | Encoded connection token containing the authorized server endpoints, expiry and cryptographic connection data. † |
 
 **LMX result type:** `cn_result_t`.
 
@@ -81,7 +81,7 @@ Source: [cute_net.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
+| `client` | `@cn_client_t` | Client connection state holding its UDP transport, authentication token and packet queues. † |
 
 ```c
 void cn_client_destroy ( cn_client_t * client )
@@ -99,8 +99,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L348)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -111,7 +109,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
+| `client` | `@cn_client_t` | Client connection state holding its UDP transport, authentication token and packet queues. † |
 
 ```c
 void cn_client_disconnect ( cn_client_t * client )
@@ -129,8 +127,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L358)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -141,11 +137,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
-| `latency` | `double` | — |
-| `jitter` | `double` | — |
-| `drop_chance` | `double` | — |
-| `duplicate_chance` | `double` | — |
+| `client` | `@cn_client_t` | Client connection state holding its UDP transport, authentication token and packet queues. † |
+| `latency` | `double` | Base simulated packet-delivery delay in seconds. † |
+| `jitter` | `double` | Range of additional nonnegative random delivery delay in seconds. † |
+| `drop_chance` | `double` | Probability from zero to one of discarding a simulated outgoing packet. † |
+| `duplicate_chance` | `double` | Probability from zero to one of retaining a delivered packet for a simulated duplicate delivery. † |
 
 ```c
 void cn_client_enable_network_simulator ( cn_client_t * client , double latency , double jitter , double drop_chance , double duplicate_chance )
@@ -163,8 +159,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L415)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -175,8 +169,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
-| `packet` | `@` | — |
+| `client` | `@cn_client_t` | Client connection state holding its UDP transport, authentication token and packet queues. † |
+| `packet` | `@` | Received packet buffer previously returned by cn_client_pop_packet, now ready to release. † |
 
 ```c
 void cn_client_free_packet ( cn_client_t * client , void * packet )
@@ -194,8 +188,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L370)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -206,7 +198,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
+| `client` | `@cn_client_t` | Client connection state holding its UDP transport, authentication token and packet queues. † |
 
 **LMX result type:** `float`.
 
@@ -226,8 +218,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L418)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -238,7 +228,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
+| `client` | `@cn_client_t` | Client connection state holding its UDP transport, authentication token and packet queues. † |
 
 **LMX result type:** `float`.
 
@@ -258,8 +248,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L419)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -270,7 +258,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
+| `client` | `@cn_client_t` | Client connection state holding its UDP transport, authentication token and packet queues. † |
 
 **LMX result type:** `float`.
 
@@ -290,8 +278,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L416)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -302,7 +288,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
+| `client` | `@cn_client_t` | Client connection state holding its UDP transport, authentication token and packet queues. † |
 
 **LMX result type:** `float`.
 
@@ -322,8 +308,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L417)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -334,10 +318,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
-| `packet` | `@@` | — |
-| `size` | `@int` | — |
-| `was_sent_reliably` | `@native_bool` | — |
+| `client` | `@cn_client_t` | Client connection state holding its UDP transport, authentication token and packet queues. † |
+| `packet` | `@@` | Receives a received packet buffer, to be released with cn_client_free_packet after use. † |
+| `size` | `@int` | Receives the received packet payload size in bytes. † |
+| `was_sent_reliably` | `@native_bool` | Optional output indicating whether the packet used reliable, ordered delivery. † |
 
 **LMX result type:** `native_bool`.
 
@@ -369,10 +353,10 @@ Source: [cute_net.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
-| `packet` | `const_void_ptr` | — |
-| `size` | `int` | — |
-| `send_reliably` | `native_bool` | — |
+| `client` | `@cn_client_t` | Client connection state holding its UDP transport, authentication token and packet queues. † |
+| `packet` | `const_void_ptr` | Application payload bytes to queue for transmission to the peer. † |
+| `size` | `int` | Number of application payload bytes to transmit. † |
+| `send_reliably` | `native_bool` | True requests acknowledged, retried and ordered delivery; false requests ordinary unreliable delivery. † |
 
 **LMX result type:** `cn_result_t`.
 
@@ -425,7 +409,7 @@ Source: [cute_net.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@const_cn_client_t` | — |
+| `client` | `@const_cn_client_t` | Client connection state holding its UDP transport, authentication token and packet queues. † |
 
 **LMX result type:** `cn_client_state_t`.
 
@@ -445,8 +429,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L413)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -457,7 +439,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `cn_client_state_t` | — |
+| `state` | `cn_client_state_t` | Client connection or error state whose readable name is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -477,8 +459,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L414)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -489,9 +469,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
-| `dt` | `double` | — |
-| `current_time` | `uint64_t` | — |
+| `client` | `@cn_client_t` | Client connection state holding its UDP transport, authentication token and packet queues. † |
+| `dt` | `double` | Elapsed time in seconds since the previous update, used to advance retries, timeouts and simulated delivery. † |
+| `current_time` | `uint64_t` | Current Unix timestamp in seconds, used to check connection-token expiry. † |
 
 ```c
 void cn_client_update ( cn_client_t * client , double dt , uint64_t current_time )
@@ -545,7 +525,7 @@ Source: [cute_net.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@` | — |
+| `data` | `@` | Destination buffer for cryptographically generated random bytes. † |
 | `byte_count` | `int` | Amount of data measured in bytes. † |
 
 ```c
@@ -576,8 +556,8 @@ Source: [cute_net.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `public_key` | `@cn_crypto_sign_public_t` | — |
-| `secret_key` | `@cn_crypto_sign_secret_t` | — |
+| `public_key` | `@cn_crypto_sign_public_t` | Receives the public verification key of the generated signing-key pair. † |
+| `secret_key` | `@cn_crypto_sign_secret_t` | Receives the secret signing key of the generated key pair. † |
 
 ```c
 void cn_crypto_sign_keygen ( cn_crypto_sign_public_t * public_key , cn_crypto_sign_secret_t * secret_key )
@@ -607,8 +587,8 @@ Source: [cute_net.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `cn_endpoint_t` | — |
-| `b` | `cn_endpoint_t` | — |
+| `a` | `cn_endpoint_t` | One of the two network endpoints, including IP address and port, being compared. † |
+| `b` | `cn_endpoint_t` | One of the two network endpoints, including IP address and port, being compared. † |
 
 **LMX result type:** `int`.
 
@@ -628,8 +608,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L279)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -640,8 +618,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `endpoint` | `@cn_endpoint_t` | — |
-| `address_and_port_string` | `const_char_ptr` | — |
+| `endpoint` | `@cn_endpoint_t` | Destination endpoint structure receiving the parsed IP address and port. † |
+| `address_and_port_string` | `const_char_ptr` | Text representation of the IP address and port to parse. † |
 
 **LMX result type:** `int`.
 
@@ -661,8 +639,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L277)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -673,8 +649,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `endpoint` | `cn_endpoint_t` | — |
-| `buffer` | `@char` | — |
+| `endpoint` | `cn_endpoint_t` | Network endpoint whose IP address and port are formatted as text. † |
+| `buffer` | `@char` | Destination buffer for the formatted address and port. † |
 | `buffer_size` | `int` | Length or extent of the data referenced by `buffer`. † |
 
 ```c
@@ -703,7 +679,7 @@ Source: [cute_net.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `details` | `const_char_ptr` | — |
+| `details` | `const_char_ptr` | Human-readable explanation attached to the failure result. † |
 
 **LMX result type:** `cn_result_t`.
 
@@ -722,8 +698,6 @@ net\cute_net\cn_error_failure(input_details)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_net.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L576)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -820,7 +794,7 @@ Source: [cute_net.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `cn_result_t` | — |
+| `result` | `cn_result_t` | Operation result inspected for its success or failure status. † |
 
 **LMX result type:** `native_bool`.
 
@@ -839,8 +813,6 @@ net\cute_net\cn_is_error(input_result)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_net.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L575)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -882,7 +854,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `cn_server_config_t` | — |
+| `config` | `cn_server_config_t` | Server configuration containing application identity, signing keys, capacity, timeouts and allocator settings. † |
 
 **LMX result type:** `@cn_server_t`.
 
@@ -902,8 +874,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L457)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -914,7 +884,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
 
 ```c
 void cn_server_destroy ( cn_server_t * server )
@@ -932,8 +902,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L458)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -944,9 +912,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
-| `notify_client` | `native_bool` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
+| `client_index` | `int` | Index of the connected-client slot addressed by this operation. † |
+| `notify_client` | `native_bool` | True requests sending a disconnect notification to the client. † |
 
 ```c
 void cn_server_disconnect_client ( cn_server_t * server , int client_index , bool notify_client )
@@ -964,8 +932,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L510)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -976,11 +942,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `latency` | `double` | — |
-| `jitter` | `double` | — |
-| `drop_chance` | `double` | — |
-| `duplicate_chance` | `double` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
+| `latency` | `double` | Base simulated packet-delivery delay in seconds. † |
+| `jitter` | `double` | Range of additional nonnegative random delivery delay in seconds. † |
+| `drop_chance` | `double` | Probability from zero to one of discarding a simulated outgoing packet. † |
+| `duplicate_chance` | `double` | Probability from zero to one of retaining a delivered packet for a simulated duplicate delivery. † |
 
 ```c
 void cn_server_enable_network_simulator ( cn_server_t * server , double latency , double jitter , double drop_chance , double duplicate_chance )
@@ -998,8 +964,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L557)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1010,9 +974,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
-| `data` | `@` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
+| `client_index` | `int` | Index of the connected-client slot addressed by this operation. † |
+| `data` | `@` | Received event payload buffer to release after the application finishes using it. † |
 
 ```c
 void cn_server_free_packet ( cn_server_t * server , int client_index , void * data )
@@ -1030,8 +994,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L507)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1042,8 +1004,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
+| `client_index` | `int` | Index of the connected-client slot addressed by this operation. † |
 
 **LMX result type:** `float`.
 
@@ -1063,8 +1025,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L560)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1075,8 +1035,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
+| `client_index` | `int` | Index of the connected-client slot addressed by this operation. † |
 
 **LMX result type:** `float`.
 
@@ -1096,8 +1056,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L561)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1108,8 +1066,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
+| `client_index` | `int` | Index of the connected-client slot addressed by this operation. † |
 
 **LMX result type:** `float`.
 
@@ -1129,8 +1087,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L558)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1141,8 +1097,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
+| `client_index` | `int` | Index of the connected-client slot addressed by this operation. † |
 
 **LMX result type:** `float`.
 
@@ -1162,8 +1118,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L559)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1174,8 +1128,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
+| `client_index` | `int` | Index of the connected-client slot addressed by this operation. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1195,8 +1149,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L538)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1207,8 +1159,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `event` | `@cn_server_event_t` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
+| `event` | `@cn_server_event_t` | Receives the next connection, disconnection or packet event, including its client and event-specific data. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1240,11 +1192,11 @@ Source: [cute_net.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `packet` | `const_void_ptr` | — |
-| `size` | `int` | — |
-| `client_index` | `int` | — |
-| `send_reliably` | `native_bool` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
+| `packet` | `const_void_ptr` | Application payload bytes to queue for transmission to the peer. † |
+| `size` | `int` | Number of application payload bytes to transmit. † |
+| `client_index` | `int` | Index of the connected-client slot addressed by this operation. † |
+| `send_reliably` | `native_bool` | True requests acknowledged, retried and ordered delivery; false requests ordinary unreliable delivery. † |
 
 **LMX result type:** `cn_result_t`.
 
@@ -1297,8 +1249,8 @@ Source: [cute_net.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `address_and_port` | `const_char_ptr` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
+| `address_and_port` | `const_char_ptr` | Public address and port advertised for clients to reach this server. † |
 
 ```c
 void cn_server_set_public_ip ( cn_server_t * server , const char * address_and_port )
@@ -1340,8 +1292,8 @@ Source: [cute_net.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `address_and_port` | `const_char_ptr` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
+| `address_and_port` | `const_char_ptr` | Local address and port on which the server binds its UDP socket. † |
 
 **LMX result type:** `cn_result_t`.
 
@@ -1376,7 +1328,7 @@ Source: [cute_net.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
 
 ```c
 void cn_server_stop ( cn_server_t * server )
@@ -1394,8 +1346,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_net.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L467)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1406,9 +1356,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `dt` | `double` | — |
-| `current_time` | `uint64_t` | — |
+| `server` | `@cn_server_t` | Server state holding the listening socket, connected-client slots and packet queues. † |
+| `dt` | `double` | Elapsed time in seconds since the previous update, used to advance retries, timeouts and simulated delivery. † |
+| `current_time` | `uint64_t` | Current Unix timestamp in seconds, used to check connection-token expiry. † |
 
 ```c
 void cn_server_update ( cn_server_t * server , double dt , uint64_t current_time )
@@ -1425,7 +1375,5 @@ net\cute_net\cn_server_update(input_server input_dt input_current_time)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_net.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L509)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)

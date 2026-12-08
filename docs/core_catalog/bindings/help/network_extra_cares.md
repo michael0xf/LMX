@@ -45,14 +45,14 @@ Source: [ares_cancel.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `dnsclass` | `int` | — |
-| `type` | `int` | — |
-| `id` | `ushort` | — |
-| `rd` | `int` | — |
-| `buf` | `@@uchar` | — |
+| `name` | `const_char_ptr` | DNS name whose records or host addresses are requested. † |
+| `dnsclass` | `int` | DNS question class, such as the Internet class IN. † |
+| `type` | `int` | DNS resource-record type requested by the question. † |
+| `id` | `ushort` | Transaction identifier written into the DNS query header. † |
+| `rd` | `int` | Whether to set the DNS recursion-desired flag. † |
+| `buf` | `@@uchar` | Receives the allocated encoded DNS query packet. † |
 | `buflen` | `@int` | Length or extent of the data referenced by `buf`. † |
-| `max_udp_size` | `int` | — |
+| `max_udp_size` | `int` | Maximum UDP DNS payload size advertised by the query. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_create_query ( const char * name , int dnsclass , int type , unsigned short id , int rd , unsigned char * * buf , int * buflen , int max_udp_size )
@@ -102,7 +102,7 @@ Source: [ares.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@struct_ares_options` | — |
+| `options` | `@struct_ares_options` | Resolver options containing timeouts, retries, server/search-domain settings and callback configuration. † |
 
 ```c
 CARES_EXTERN void ares_destroy_options ( struct ares_options * options )
@@ -119,8 +119,6 @@ net\dns\cares\ares_destroy_options(input_options)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ares.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L505)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2238,11 +2236,11 @@ Source: [ares_init.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoded` | `const_uchar_ptr` | — |
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `s` | `@@char` | — |
-| `enclen` | `@long` | — |
+| `encoded` | `const_uchar_ptr` | Start of the DNS-encoded name or string inside the source packet. † |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `s` | `@@char` | Receives the allocated decoded DNS name or string. † |
+| `enclen` | `@long` | Receives the number of source-packet bytes consumed by the encoded name/string. † |
 
 **LMX result type:** `int`.
 
@@ -2262,8 +2260,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ares.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L973)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2274,11 +2270,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoded` | `const_uchar_ptr` | — |
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `s` | `@@uchar` | — |
-| `enclen` | `@long` | — |
+| `encoded` | `const_uchar_ptr` | Start of the DNS-encoded name or string inside the source packet. † |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `s` | `@@uchar` | Receives the allocated decoded DNS name or string. † |
+| `enclen` | `@long` | Receives the number of source-packet bytes consumed by the encoded name/string. † |
 
 **LMX result type:** `int`.
 
@@ -2298,8 +2294,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ares.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L977)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2311,8 +2305,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `read_fds` | `@fd_set` | — |
-| `write_fds` | `@fd_set` | — |
+| `read_fds` | `@fd_set` | Receives the resolver sockets to monitor for the selected read/write readiness. † |
+| `write_fds` | `@fd_set` | Receives the resolver sockets to monitor for the selected read/write readiness. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int ares_fds ( const ares_channel_t * channel , fd_set * read_fds , fd_set * write_fds )
@@ -2334,7 +2328,7 @@ Source: [ares.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dataptr` | `@` | — |
+| `dataptr` | `@` | c-ares result data being released. † |
 
 ```c
 CARES_EXTERN void ares_free_data ( void * dataptr )
@@ -2364,7 +2358,7 @@ Source: [ares_data.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `host` | `@struct_hostent` | — |
+| `host` | `@struct_hostent` | Host-address result structure being released. † |
 
 ```c
 CARES_EXTERN void ares_free_hostent ( struct hostent * host )
@@ -2382,8 +2376,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ares.h:1147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1147)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2394,7 +2386,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@` | — |
+| `str` | `@` | String allocated by c-ares and now being released. † |
 
 ```c
 CARES_EXTERN void ares_free_string ( void * str )
@@ -2412,8 +2404,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ares.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1145)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2424,7 +2414,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ai` | `@struct_ares_addrinfo` | — |
+| `ai` | `@struct_ares_addrinfo` | Resolved address-information list being released. † |
 
 ```c
 CARES_EXTERN void ares_freeaddrinfo ( struct ares_addrinfo * ai )
@@ -2442,8 +2432,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ares.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L556)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2455,7 +2443,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `servers` | `@@struct_ares_addr_node` | — |
+| `servers` | `@@struct_ares_addr_node` | Receives the configured DNS server-address list, including ports where requested. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers ( const ares_channel_t * channel , struct ares_addr_node * * servers )
@@ -2508,7 +2496,7 @@ Source: [ares.h:1189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `servers` | `@@struct_ares_addr_port_node` | — |
+| `servers` | `@@struct_ares_addr_port_node` | Receives the configured DNS server-address list, including ports where requested. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers_ports ( const ares_channel_t * channel , struct ares_addr_port_node * * servers )
@@ -2531,11 +2519,11 @@ Source: [ares.h:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `node` | `const_char_ptr` | — |
-| `service` | `const_char_ptr` | — |
-| `hints` | `@const_struct_ares_addrinfo_hints` | — |
-| `callback` | `ares_addrinfo_callback` | — |
-| `arg` | `@` | — |
+| `node` | `const_char_ptr` | Host name or address text to resolve. † |
+| `service` | `const_char_ptr` | Service name or numeric port text used with the resolved address. † |
+| `hints` | `@const_struct_ares_addrinfo_hints` | Constraints on address resolution, including address family, socket type and protocol. † |
+| `callback` | `ares_addrinfo_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
+| `arg` | `@` | Application context passed to the corresponding resolver callback. † |
 
 ```c
 CARES_EXTERN void ares_getaddrinfo ( ares_channel_t * channel , const char * node , const char * service , const struct ares_addrinfo_hints * hints , ares_addrinfo_callback callback , void * arg )
@@ -2564,11 +2552,11 @@ Source: [ares.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `addr` | `const_void_ptr` | — |
+| `addr` | `const_void_ptr` | Binary IP address whose reverse DNS/host information is requested. † |
 | `addrlen` | `int` | Length or extent of the data referenced by `addr`. † |
-| `family` | `int` | — |
-| `callback` | `ares_host_callback` | — |
-| `arg` | `@` | — |
+| `family` | `int` | Address family selecting IPv4 or IPv6 interpretation. † |
+| `callback` | `ares_host_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
+| `arg` | `@` | Application context passed to the corresponding resolver callback. † |
 
 ```c
 CARES_EXTERN void ares_gethostbyaddr ( ares_channel_t * channel , const void * addr , int addrlen , int family , ares_host_callback callback , void * arg )
@@ -2597,10 +2585,10 @@ Source: [ares.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `name` | `const_char_ptr` | — |
-| `family` | `int` | — |
-| `callback` | `ares_host_callback` | — |
-| `arg` | `@` | — |
+| `name` | `const_char_ptr` | DNS name whose records or host addresses are requested. † |
+| `family` | `int` | Address family selecting IPv4 or IPv6 interpretation. † |
+| `callback` | `ares_host_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
+| `arg` | `@` | Application context passed to the corresponding resolver callback. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void ares_gethostbyname ( ares_channel_t * channel , const char * name , int family , ares_host_callback callback , void * arg )
@@ -2623,9 +2611,9 @@ Source: [ares.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `name` | `const_char_ptr` | — |
-| `family` | `int` | — |
-| `host` | `@@struct_hostent` | — |
+| `name` | `const_char_ptr` | DNS name whose records or host addresses are requested. † |
+| `family` | `int` | Address family selecting IPv4 or IPv6 interpretation. † |
+| `host` | `@@struct_hostent` | Receives host/address information resolved from the local hosts file. † |
 
 **LMX result type:** `int`.
 
@@ -2656,11 +2644,11 @@ Source: [ares.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `sa` | `@const_struct_sockaddr` | — |
+| `sa` | `@const_struct_sockaddr` | Socket address whose host and service names are requested. † |
 | `salen` | `ares_socklen_t` | Length or extent of the data referenced by `sa`. † |
-| `flags` | `int` | — |
-| `callback` | `ares_nameinfo_callback` | — |
-| `arg` | `@` | — |
+| `flags` | `int` | Name-information lookup flags controlling numeric names and required host/service resolution. † |
+| `callback` | `ares_nameinfo_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
+| `arg` | `@` | Application context passed to the corresponding resolver callback. † |
 
 ```c
 CARES_EXTERN void ares_getnameinfo ( ares_channel_t * channel , const struct sockaddr * sa , ares_socklen_t salen , int flags , ares_nameinfo_callback callback , void * arg )
@@ -2689,7 +2677,7 @@ Source: [ares.h:899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `socks` | `@ares_socket_t` | — |
+| `socks` | `@ares_socket_t` | Array receiving the resolver sockets currently involved in pending queries. † |
 | `numsocks` | `int` | Number of entries in `socks`. † |
 
 ```c
@@ -2712,10 +2700,10 @@ Source: [ares.h:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_void_ptr` | — |
-| `dst` | `@char` | — |
-| `size` | `ares_socklen_t` | — |
+| `af` | `int` | Address family selecting IPv4 or IPv6 interpretation. † |
+| `src` | `const_void_ptr` | Binary network address to format as text. † |
+| `dst` | `@char` | Destination buffer for the textual network address. † |
+| `size` | `ares_socklen_t` | Capacity of the destination address-text buffer in bytes. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -2749,9 +2737,9 @@ Source: [inet_ntop.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@` | — |
+| `af` | `int` | Address family selecting IPv4 or IPv6 interpretation. † |
+| `src` | `const_char_ptr` | Textual IPv4/IPv6 address to parse. † |
+| `dst` | `@` | Destination for the parsed binary IP address. † |
 
 **LMX result type:** `int`.
 
@@ -2810,8 +2798,8 @@ Source: [ares_init.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channelptr` | `@@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `options` | `@const_struct_ares_options` | — |
-| `optmask` | `int` | — |
+| `options` | `@const_struct_ares_options` | Resolver options containing timeouts, retries, server/search-domain settings and callback configuration. † |
+| `optmask` | `int` | Mask identifying which fields of the supplied resolver options are valid. † |
 
 **LMX result type:** `int`.
 
@@ -2899,7 +2887,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `int` | — |
+| `flags` | `int` | Library-initialization flags selecting platform networking setup. † |
 
 **LMX result type:** `int`.
 
@@ -2919,8 +2907,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ares.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L473)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2931,7 +2917,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `connectivity_manager` | `jobject` | — |
+| `connectivity_manager` | `jobject` | Android ConnectivityManager object used to obtain DNS/network configuration. † |
 
 **LMX result type:** `int`.
 
@@ -2951,8 +2937,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ares.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L482)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2963,7 +2947,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jvm` | `@JavaVM` | — |
+| `jvm` | `@JavaVM` | Java VM through which Android/JNI DNS configuration is accessed. † |
 
 ```c
 CARES_EXTERN void ares_library_init_jvm ( JavaVM * jvm )
@@ -2981,8 +2965,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ares.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L481)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -2993,10 +2975,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `int` | — |
-| `amalloc` | `ares_library_init_mem_amalloc_callback` | — |
-| `afree` | `ares_library_init_mem_afree_callback` | — |
-| `arealloc` | `ares_library_init_mem_arealloc_callback` | — |
+| `flags` | `int` | Library-initialization flags selecting platform networking setup. † |
+| `amalloc` | `ares_library_init_mem_amalloc_callback` | Allocator callback used for c-ares-owned memory blocks. † |
+| `afree` | `ares_library_init_mem_afree_callback` | Callback used to release c-ares memory blocks. † |
+| `arealloc` | `ares_library_init_mem_arealloc_callback` | Callback used to resize c-ares memory blocks. † |
 
 **LMX result type:** `int`.
 
@@ -3015,8 +2997,6 @@ net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ares.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L475)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3058,12 +3038,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `dnsclass` | `int` | — |
-| `type` | `int` | — |
-| `id` | `ushort` | — |
-| `rd` | `int` | — |
-| `buf` | `@@uchar` | — |
+| `name` | `const_char_ptr` | DNS name whose records or host addresses are requested. † |
+| `dnsclass` | `int` | DNS question class, such as the Internet class IN. † |
+| `type` | `int` | DNS resource-record type requested by the question. † |
+| `id` | `ushort` | Transaction identifier written into the DNS query header. † |
+| `rd` | `int` | Whether to set the DNS recursion-desired flag. † |
+| `buf` | `@@uchar` | Receives the allocated encoded DNS query packet. † |
 | `buflen` | `@int` | Length or extent of the data referenced by `buf`. † |
 
 ```c
@@ -3086,10 +3066,10 @@ Source: [ares.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `host` | `@@struct_hostent` | — |
-| `addrttls` | `@struct_ares_addrttl` | — |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `host` | `@@struct_hostent` | Receives the parsed DNS record list or host-address result of this reply type. † |
+| `addrttls` | `@struct_ares_addrttl` | Array receiving resolved IP addresses with their DNS time-to-live values. † |
 | `naddrttls` | `@int` | Number of entries in `addrttls`. † |
 
 ```c
@@ -3114,10 +3094,10 @@ Source: [ares.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `host` | `@@struct_hostent` | — |
-| `addrttls` | `@struct_ares_addr6ttl` | — |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `host` | `@@struct_hostent` | Receives the parsed DNS record list or host-address result of this reply type. † |
+| `addrttls` | `@struct_ares_addr6ttl` | Array receiving resolved IP addresses with their DNS time-to-live values. † |
 | `naddrttls` | `@int` | Number of entries in `addrttls`. † |
 
 ```c
@@ -3140,9 +3120,9 @@ Source: [ares.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `caa_out` | `@@struct_ares_caa_reply` | — |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `caa_out` | `@@struct_ares_caa_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( const unsigned char * abuf , int alen , struct ares_caa_reply * * caa_out )
@@ -3154,8 +3134,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( 
 
 Source: [ares.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1114)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3166,9 +3144,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `mx_out` | `@@struct_ares_mx_reply` | — |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `mx_out` | `@@struct_ares_mx_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( const unsigned char * abuf , int alen , struct ares_mx_reply * * mx_out )
@@ -3180,8 +3158,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( c
 
 Source: [ares.h:1127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1127)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3192,9 +3168,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `naptr_out` | `@@struct_ares_naptr_reply` | — |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `naptr_out` | `@@struct_ares_naptr_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply ( const unsigned char * abuf , int alen , struct ares_naptr_reply * * naptr_out )
@@ -3206,8 +3182,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply 
 
 Source: [ares.h:1136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1136)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3218,9 +3192,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `host` | `@@struct_hostent` | — |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `host` | `@@struct_hostent` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( const unsigned char * abuf , int alen , struct hostent * * host )
@@ -3232,8 +3206,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( c
 
 Source: [ares.h:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1121)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3244,12 +3216,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `addr` | `const_void_ptr` | — |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `addr` | `const_void_ptr` | Binary IP address whose reverse DNS/host information is requested. † |
 | `addrlen` | `int` | Length or extent of the data referenced by `addr`. † |
-| `family` | `int` | — |
-| `host` | `@@struct_hostent` | — |
+| `family` | `int` | Address family selecting IPv4 or IPv6 interpretation. † |
+| `host` | `@@struct_hostent` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ptr_reply ( const unsigned char * abuf , int alen , const void * addr , int addrlen , int family , struct hostent * * host )
@@ -3271,9 +3243,9 @@ Source: [ares.h:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `soa_out` | `@@struct_ares_soa_reply` | — |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `soa_out` | `@@struct_ares_soa_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( const unsigned char * abuf , int alen , struct ares_soa_reply * * soa_out )
@@ -3285,8 +3257,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( 
 
 Source: [ares.h:1139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1139)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3297,9 +3267,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `srv_out` | `@@struct_ares_srv_reply` | — |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `srv_out` | `@@struct_ares_srv_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( const unsigned char * abuf , int alen , struct ares_srv_reply * * srv_out )
@@ -3311,8 +3281,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( 
 
 Source: [ares.h:1124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1124)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3323,9 +3291,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `txt_out` | `@@struct_ares_txt_reply` | — |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `txt_out` | `@@struct_ares_txt_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( const unsigned char * abuf , int alen , struct ares_txt_reply * * txt_out )
@@ -3337,8 +3305,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( 
 
 Source: [ares.h:1130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1130)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3349,9 +3315,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `txt_out` | `@@struct_ares_txt_ext` | — |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `txt_out` | `@@struct_ares_txt_ext` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ext ( const unsigned char * abuf , int alen , struct ares_txt_ext * * txt_out )
@@ -3363,8 +3329,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ex
 
 Source: [ares.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1133)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
 
@@ -3375,9 +3339,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | — |
-| `alen` | `int` | — |
-| `uri_out` | `@@struct_ares_uri_reply` | — |
+| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
+| `uri_out` | `@@struct_ares_uri_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( const unsigned char * abuf , int alen , struct ares_uri_reply * * uri_out )
@@ -3388,8 +3352,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( 
 **Call form `ares_parse_uri_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [ares.h:1142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1142)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3402,8 +3364,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `read_fds` | `@fd_set` | — |
-| `write_fds` | `@fd_set` | — |
+| `read_fds` | `@fd_set` | Socket readiness set returned by the event loop for pending DNS work. † |
+| `write_fds` | `@fd_set` | Socket readiness set returned by the event loop for pending DNS work. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_channel_t * channel , fd_set * read_fds , fd_set * write_fds )
@@ -3428,8 +3390,8 @@ Source: [ares_process.c:406](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `read_fd` | `ares_socket_t` | — |
-| `write_fd` | `ares_socket_t` | — |
+| `read_fd` | `ares_socket_t` | Resolver socket reported ready for reading. † |
+| `write_fd` | `ares_socket_t` | Resolver socket reported ready for writing. † |
 
 ```c
 CARES_EXTERN void ares_process_fd ( ares_channel_t * channel , ares_socket_t read_fd , ares_socket_t write_fd )
@@ -3522,11 +3484,11 @@ Source: [ares.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `name` | `const_char_ptr` | — |
-| `dnsclass` | `int` | — |
-| `type` | `int` | — |
-| `callback` | `ares_callback` | — |
-| `arg` | `@` | — |
+| `name` | `const_char_ptr` | DNS name whose records or host addresses are requested. † |
+| `dnsclass` | `int` | DNS question class, such as the Internet class IN. † |
+| `type` | `int` | DNS resource-record type requested by the question. † |
+| `callback` | `ares_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
+| `arg` | `@` | Application context passed to the corresponding resolver callback. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void ares_query ( ares_channel_t * channel , const char * name , int dnsclass , int type , ares_callback callback , void * arg )
@@ -3685,8 +3647,8 @@ Source: [ares.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `options` | `@struct_ares_options` | — |
-| `optmask` | `@int` | — |
+| `options` | `@struct_ares_options` | Resolver options containing timeouts, retries, server/search-domain settings and callback configuration. † |
+| `optmask` | `@int` | Receives the mask of option fields populated by the resolver. † |
 
 **LMX result type:** `int`.
 
@@ -3717,11 +3679,11 @@ Source: [ares.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `name` | `const_char_ptr` | — |
-| `dnsclass` | `int` | — |
-| `type` | `int` | — |
-| `callback` | `ares_callback` | — |
-| `arg` | `@` | — |
+| `name` | `const_char_ptr` | DNS name whose records or host addresses are requested. † |
+| `dnsclass` | `int` | DNS question class, such as the Internet class IN. † |
+| `type` | `int` | DNS resource-record type requested by the question. † |
+| `callback` | `ares_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
+| `arg` | `@` | Application context passed to the corresponding resolver callback. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares_channel_t * channel , const char * name , int dnsclass , int type , ares_callback callback , void * arg )
@@ -3785,10 +3747,10 @@ Source: [ares_search.c:477](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `qbuf` | `const_uchar_ptr` | — |
-| `qlen` | `int` | — |
-| `callback` | `ares_callback` | — |
-| `arg` | `@` | — |
+| `qbuf` | `const_uchar_ptr` | Encoded DNS query packet to transmit. † |
+| `qlen` | `int` | Length of the encoded DNS query packet in bytes. † |
+| `callback` | `ares_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
+| `arg` | `@` | Application context passed to the corresponding resolver callback. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void ares_send ( ares_channel_t * channel , const unsigned char * qbuf , int qlen , ares_callback callback , void * arg )
@@ -3847,7 +3809,7 @@ Source: [ares.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `local_dev_name` | `const_char_ptr` | — |
+| `local_dev_name` | `const_char_ptr` | Local network-device name to bind outgoing DNS queries to. † |
 
 ```c
 CARES_EXTERN void ares_set_local_dev ( ares_channel_t * channel , const char * local_dev_name )
@@ -3878,7 +3840,7 @@ Source: [ares_init.c:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `local_ip` | `uint` | — |
+| `local_ip` | `uint` | Local IPv4 address used as the source of DNS queries. † |
 
 ```c
 CARES_EXTERN void ares_set_local_ip4 ( ares_channel_t * channel , unsigned int local_ip )
@@ -3909,7 +3871,7 @@ Source: [ares.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `local_ip6` | `const_uchar_ptr` | — |
+| `local_ip6` | `const_uchar_ptr` | Local IPv6 address bytes used as the source of DNS queries. † |
 
 ```c
 CARES_EXTERN void ares_set_local_ip6 ( ares_channel_t * channel , const unsigned char * local_ip6 )
@@ -3940,7 +3902,7 @@ Source: [ares_init.c:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `callback` | `ares_pending_write_cb` | — |
+| `callback` | `ares_pending_write_cb` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
@@ -3970,7 +3932,7 @@ Source: [ares.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `callback` | `ares_server_state_callback` | — |
+| `callback` | `ares_server_state_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
@@ -4000,7 +3962,7 @@ Source: [ares.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `servers` | `@const_struct_ares_addr_node` | — |
+| `servers` | `@const_struct_ares_addr_node` | DNS server addresses, and optional ports, to install in the resolver configuration. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers ( ares_channel_t * channel , const struct ares_addr_node * servers )
@@ -4023,7 +3985,7 @@ Source: [ares.h:1176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `servers` | `const_char_ptr` | — |
+| `servers` | `const_char_ptr` | DNS server addresses, and optional ports, to install in the resolver configuration. † |
 
 **LMX result type:** `int`.
 
@@ -4058,7 +4020,7 @@ Source: [ares_update_servers.c:1347](https://github.com/michael0xf/LMX/blob/4398
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `servers` | `@const_struct_ares_addr_port_node` | — |
+| `servers` | `@const_struct_ares_addr_port_node` | DNS server addresses, and optional ports, to install in the resolver configuration. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_servers_ports ( ares_channel_t * channel , const struct ares_addr_port_node * servers )
@@ -4081,7 +4043,7 @@ Source: [ares.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `servers` | `const_char_ptr` | — |
+| `servers` | `const_char_ptr` | DNS server addresses, and optional ports, to install in the resolver configuration. † |
 
 **LMX result type:** `int`.
 
@@ -4112,7 +4074,7 @@ Source: [ares.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `callback` | `ares_sock_create_callback` | — |
+| `callback` | `ares_sock_create_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
@@ -4142,7 +4104,7 @@ Source: [ares.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `callback` | `ares_sock_config_callback` | — |
+| `callback` | `ares_sock_config_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
@@ -4172,7 +4134,7 @@ Source: [ares.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `funcs` | `@const_struct_ares_socket_functions` | — |
+| `funcs` | `@const_struct_ares_socket_functions` | Custom socket-operation table used for DNS network I/O. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
@@ -4231,7 +4193,7 @@ Source: [ares.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `sortstr` | `const_char_ptr` | — |
+| `sortstr` | `const_char_ptr` | Address sort-list specification controlling the ordering of returned addresses. † |
 
 **LMX result type:** `int`.
 
@@ -4261,7 +4223,7 @@ Source: [ares.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `int` | — |
+| `code` | `int` | c-ares error/status code whose description is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4280,8 +4242,6 @@ net\dns\cares\ares_strerror(input_code)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ares.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1151)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4324,8 +4284,8 @@ Source: [ares.h:1204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `maxtv` | `@struct_timeval` | — |
-| `tv` | `@struct_timeval` | — |
+| `maxtv` | `@struct_timeval` | Caller-imposed maximum wait interval used to cap the next resolver timeout. † |
+| `tv` | `@struct_timeval` | Destination timeval for the computed next resolver wait interval. † |
 
 **LMX result type:** `@struct_timeval`.
 
@@ -4355,7 +4315,7 @@ Source: [ares.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `version` | `@int` | — |
+| `version` | `@int` | Receives the numeric c-ares version identifier. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4374,7 +4334,5 @@ net\dns\cares\ares_version(input_version)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ares.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L493)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)

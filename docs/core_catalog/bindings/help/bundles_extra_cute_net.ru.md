@@ -15,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
-| `connect_token` | `const_uint8_t_ptr` | — |
+| `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
+| `connect_token` | `const_uint8_t_ptr` | Закодированный токен подключения с разрешёнными адресами серверов, сроком действия и криптографическими данными соединения. † |
 
 **Тип результата LMX:** `cn_result_t`.
 
@@ -81,7 +81,7 @@ net\cute_net\cn_client_create(input_port input_application_id input_use_ipv6 inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
+| `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
 
 ```c
 void cn_client_destroy ( cn_client_t * client )
@@ -99,8 +99,6 @@ net\cute_net\cn_client_destroy(input_client)
 
 Источник: [cute_net.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L348)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -111,7 +109,7 @@ net\cute_net\cn_client_destroy(input_client)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
+| `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
 
 ```c
 void cn_client_disconnect ( cn_client_t * client )
@@ -129,8 +127,6 @@ net\cute_net\cn_client_disconnect(input_client)
 
 Источник: [cute_net.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L358)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -141,11 +137,11 @@ net\cute_net\cn_client_disconnect(input_client)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
-| `latency` | `double` | — |
-| `jitter` | `double` | — |
-| `drop_chance` | `double` | — |
-| `duplicate_chance` | `double` | — |
+| `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
+| `latency` | `double` | Базовая имитируемая задержка доставки пакета в секундах. † |
+| `jitter` | `double` | Диапазон дополнительной неотрицательной случайной задержки доставки в секундах. † |
+| `drop_chance` | `double` | Вероятность от нуля до единицы отбросить имитируемый исходящий пакет. † |
+| `duplicate_chance` | `double` | Вероятность от нуля до единицы сохранить доставленный пакет для имитации повторной доставки. † |
 
 ```c
 void cn_client_enable_network_simulator ( cn_client_t * client , double latency , double jitter , double drop_chance , double duplicate_chance )
@@ -163,8 +159,6 @@ net\cute_net\cn_client_enable_network_simulator(input_client input_latency input
 
 Источник: [cute_net.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L415)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -175,8 +169,8 @@ net\cute_net\cn_client_enable_network_simulator(input_client input_latency input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
-| `packet` | `@` | — |
+| `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
+| `packet` | `@` | Освобождаемый буфер полученного пакета, ранее возвращённый cn_client_pop_packet. † |
 
 ```c
 void cn_client_free_packet ( cn_client_t * client , void * packet )
@@ -194,8 +188,6 @@ net\cute_net\cn_client_free_packet(input_client input_packet)
 
 Источник: [cute_net.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L370)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -206,7 +198,7 @@ net\cute_net\cn_client_free_packet(input_client input_packet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
+| `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
 
 **Тип результата LMX:** `float`.
 
@@ -226,8 +218,6 @@ net\cute_net\cn_client_get_incoming_kbps_estimate(input_client)
 
 Источник: [cute_net.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L418)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -238,7 +228,7 @@ net\cute_net\cn_client_get_incoming_kbps_estimate(input_client)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
+| `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
 
 **Тип результата LMX:** `float`.
 
@@ -258,8 +248,6 @@ net\cute_net\cn_client_get_outgoing_kbps_estimate(input_client)
 
 Источник: [cute_net.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L419)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -270,7 +258,7 @@ net\cute_net\cn_client_get_outgoing_kbps_estimate(input_client)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
+| `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
 
 **Тип результата LMX:** `float`.
 
@@ -290,8 +278,6 @@ net\cute_net\cn_client_get_packet_loss_estimate(input_client)
 
 Источник: [cute_net.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L416)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -302,7 +288,7 @@ net\cute_net\cn_client_get_packet_loss_estimate(input_client)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
+| `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
 
 **Тип результата LMX:** `float`.
 
@@ -322,8 +308,6 @@ net\cute_net\cn_client_get_rtt_estimate(input_client)
 
 Источник: [cute_net.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L417)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -334,10 +318,10 @@ net\cute_net\cn_client_get_rtt_estimate(input_client)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
-| `packet` | `@@` | — |
-| `size` | `@int` | — |
-| `was_sent_reliably` | `@native_bool` | — |
+| `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
+| `packet` | `@@` | Принимает буфер полученного пакета, который после использования освобождается через cn_client_free_packet. † |
+| `size` | `@int` | Принимает размер содержимого полученного пакета в байтах. † |
+| `was_sent_reliably` | `@native_bool` | Необязательный выходной признак использования надёжной упорядоченной доставки пакета. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -369,10 +353,10 @@ net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
-| `packet` | `const_void_ptr` | — |
-| `size` | `int` | — |
-| `send_reliably` | `native_bool` | — |
+| `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
+| `packet` | `const_void_ptr` | Байты содержимого приложения для постановки в очередь передачи другой стороне. † |
+| `size` | `int` | Число передаваемых байтов содержимого приложения. † |
+| `send_reliably` | `native_bool` | Истина запрашивает доставку с подтверждением, повторными отправками и сохранением порядка; ложь — обычную ненадёжную доставку. † |
 
 **Тип результата LMX:** `cn_result_t`.
 
@@ -412,7 +396,7 @@ net\cute_net\cn_client_send(input_client input_packet input_size input_send_reli
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@const_cn_client_t` | — |
+| `client` | `@const_cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
 
 **Тип результата LMX:** `cn_client_state_t`.
 
@@ -432,8 +416,6 @@ net\cute_net\cn_client_state_get(input_client)
 
 Источник: [cute_net.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L413)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -444,7 +426,7 @@ net\cute_net\cn_client_state_get(input_client)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `cn_client_state_t` | — |
+| `state` | `cn_client_state_t` | Состояние соединения либо ошибки клиента, для которого запрашивается читаемое имя. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -464,8 +446,6 @@ net\cute_net\cn_client_state_string(input_state)
 
 Источник: [cute_net.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L414)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -476,9 +456,9 @@ net\cute_net\cn_client_state_string(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@cn_client_t` | — |
-| `dt` | `double` | — |
-| `current_time` | `uint64_t` | — |
+| `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
+| `dt` | `double` | Время в секундах после предыдущего обновления для отсчёта повторных отправок, тайм-аутов и имитируемой доставки. † |
+| `current_time` | `uint64_t` | Текущая метка времени Unix в секундах для проверки срока действия токена подключения. † |
 
 ```c
 void cn_client_update ( cn_client_t * client , double dt , uint64_t current_time )
@@ -532,7 +512,7 @@ cn_crypto_key_t cn_crypto_generate_key ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@` | — |
+| `data` | `@` | Целевой буфер для криптографически сгенерированных случайных байтов. † |
 | `byte_count` | `int` | Объём данных в байтах. † |
 
 ```c
@@ -563,8 +543,8 @@ net\cute_net\cn_crypto_random_bytes(input_data input_byte_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `public_key` | `@cn_crypto_sign_public_t` | — |
-| `secret_key` | `@cn_crypto_sign_secret_t` | — |
+| `public_key` | `@cn_crypto_sign_public_t` | Принимает открытый ключ проверки созданной пары ключей подписи. † |
+| `secret_key` | `@cn_crypto_sign_secret_t` | Принимает секретный ключ подписи созданной пары ключей. † |
 
 ```c
 void cn_crypto_sign_keygen ( cn_crypto_sign_public_t * public_key , cn_crypto_sign_secret_t * secret_key )
@@ -594,8 +574,8 @@ net\cute_net\cn_crypto_sign_keygen(input_public_key input_secret_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `cn_endpoint_t` | — |
-| `b` | `cn_endpoint_t` | — |
+| `a` | `cn_endpoint_t` | Один из двух сравниваемых сетевых адресов, включающих IP-адрес и порт. † |
+| `b` | `cn_endpoint_t` | Один из двух сравниваемых сетевых адресов, включающих IP-адрес и порт. † |
 
 **Тип результата LMX:** `int`.
 
@@ -615,8 +595,6 @@ net\cute_net\cn_endpoint_equals(input_a input_b)
 
 Источник: [cute_net.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L279)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -627,8 +605,8 @@ net\cute_net\cn_endpoint_equals(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `endpoint` | `@cn_endpoint_t` | — |
-| `address_and_port_string` | `const_char_ptr` | — |
+| `endpoint` | `@cn_endpoint_t` | Целевая структура сетевого адреса для разобранных IP-адреса и порта. † |
+| `address_and_port_string` | `const_char_ptr` | Текстовое представление IP-адреса и порта для разбора. † |
 
 **Тип результата LMX:** `int`.
 
@@ -648,8 +626,6 @@ net\cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
 
 Источник: [cute_net.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L277)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -660,8 +636,8 @@ net\cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `endpoint` | `cn_endpoint_t` | — |
-| `buffer` | `@char` | — |
+| `endpoint` | `cn_endpoint_t` | Сетевой адрес, IP-адрес и порт которого преобразуются в текст. † |
+| `buffer` | `@char` | Целевой буфер для текстового представления адреса и порта. † |
 | `buffer_size` | `int` | Длина или размер данных, на которые ссылается `buffer`. † |
 
 ```c
@@ -690,7 +666,7 @@ net\cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `details` | `const_char_ptr` | — |
+| `details` | `const_char_ptr` | Читаемое пояснение, добавляемое к результату ошибки. † |
 
 **Тип результата LMX:** `cn_result_t`.
 
@@ -709,8 +685,6 @@ net\cute_net\cn_error_failure(input_details)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cute_net.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L576)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -799,7 +773,7 @@ net\cute_net\cn_generate_connect_token(input_application_id input_creation_times
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `cn_result_t` | — |
+| `result` | `cn_result_t` | Результат операции, проверяемый на успех либо ошибку. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -818,8 +792,6 @@ net\cute_net\cn_is_error(input_result)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cute_net.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L575)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -861,7 +833,7 @@ net\cute_net\cn_server_config_defaults()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `cn_server_config_t` | — |
+| `config` | `cn_server_config_t` | Настройки сервера с идентификатором приложения, ключами подписи, вместимостью, тайм-аутами и настройками выделителя памяти. † |
 
 **Тип результата LMX:** `@cn_server_t`.
 
@@ -881,8 +853,6 @@ net\cute_net\cn_server_create(input_config)
 
 Источник: [cute_net.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L457)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -893,7 +863,7 @@ net\cute_net\cn_server_create(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
 
 ```c
 void cn_server_destroy ( cn_server_t * server )
@@ -911,8 +881,6 @@ net\cute_net\cn_server_destroy(input_server)
 
 Источник: [cute_net.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L458)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -923,9 +891,9 @@ net\cute_net\cn_server_destroy(input_server)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
-| `notify_client` | `native_bool` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
+| `client_index` | `int` | Индекс записи подключённого клиента, к которому относится операция. † |
+| `notify_client` | `native_bool` | Истина запрашивает отправку клиенту уведомления об отключении. † |
 
 ```c
 void cn_server_disconnect_client ( cn_server_t * server , int client_index , bool notify_client )
@@ -943,8 +911,6 @@ net\cute_net\cn_server_disconnect_client(input_server input_client_index input_n
 
 Источник: [cute_net.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L510)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -955,11 +921,11 @@ net\cute_net\cn_server_disconnect_client(input_server input_client_index input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `latency` | `double` | — |
-| `jitter` | `double` | — |
-| `drop_chance` | `double` | — |
-| `duplicate_chance` | `double` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
+| `latency` | `double` | Базовая имитируемая задержка доставки пакета в секундах. † |
+| `jitter` | `double` | Диапазон дополнительной неотрицательной случайной задержки доставки в секундах. † |
+| `drop_chance` | `double` | Вероятность от нуля до единицы отбросить имитируемый исходящий пакет. † |
+| `duplicate_chance` | `double` | Вероятность от нуля до единицы сохранить доставленный пакет для имитации повторной доставки. † |
 
 ```c
 void cn_server_enable_network_simulator ( cn_server_t * server , double latency , double jitter , double drop_chance , double duplicate_chance )
@@ -977,8 +943,6 @@ net\cute_net\cn_server_enable_network_simulator(input_server input_latency input
 
 Источник: [cute_net.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L557)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -989,9 +953,9 @@ net\cute_net\cn_server_enable_network_simulator(input_server input_latency input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
-| `data` | `@` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
+| `client_index` | `int` | Индекс записи подключённого клиента, к которому относится операция. † |
+| `data` | `@` | Буфер содержимого полученного события для освобождения после использования приложением. † |
 
 ```c
 void cn_server_free_packet ( cn_server_t * server , int client_index , void * data )
@@ -1009,8 +973,6 @@ net\cute_net\cn_server_free_packet(input_server input_client_index input_data)
 
 Источник: [cute_net.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L507)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1021,8 +983,8 @@ net\cute_net\cn_server_free_packet(input_server input_client_index input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
+| `client_index` | `int` | Индекс записи подключённого клиента, к которому относится операция. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1042,8 +1004,6 @@ net\cute_net\cn_server_get_incoming_kbps_estimate(input_server input_client_inde
 
 Источник: [cute_net.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L560)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1054,8 +1014,8 @@ net\cute_net\cn_server_get_incoming_kbps_estimate(input_server input_client_inde
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
+| `client_index` | `int` | Индекс записи подключённого клиента, к которому относится операция. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1075,8 +1035,6 @@ net\cute_net\cn_server_get_outgoing_kbps_estimate(input_server input_client_inde
 
 Источник: [cute_net.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L561)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1087,8 +1045,8 @@ net\cute_net\cn_server_get_outgoing_kbps_estimate(input_server input_client_inde
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
+| `client_index` | `int` | Индекс записи подключённого клиента, к которому относится операция. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1108,8 +1066,6 @@ net\cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
 
 Источник: [cute_net.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L558)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1120,8 +1076,8 @@ net\cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
+| `client_index` | `int` | Индекс записи подключённого клиента, к которому относится операция. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1141,8 +1097,6 @@ net\cute_net\cn_server_get_rtt_estimate(input_server input_client_index)
 
 Источник: [cute_net.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L559)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1153,8 +1107,8 @@ net\cute_net\cn_server_get_rtt_estimate(input_server input_client_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `client_index` | `int` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
+| `client_index` | `int` | Индекс записи подключённого клиента, к которому относится операция. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1174,8 +1128,6 @@ net\cute_net\cn_server_is_client_connected(input_server input_client_index)
 
 Источник: [cute_net.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L538)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1186,8 +1138,8 @@ net\cute_net\cn_server_is_client_connected(input_server input_client_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `event` | `@cn_server_event_t` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
+| `event` | `@cn_server_event_t` | Принимает очередное событие подключения, отключения либо пакета с клиентом и соответствующими событию данными. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1219,11 +1171,11 @@ net\cute_net\cn_server_pop_event(input_server input_event)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `packet` | `const_void_ptr` | — |
-| `size` | `int` | — |
-| `client_index` | `int` | — |
-| `send_reliably` | `native_bool` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
+| `packet` | `const_void_ptr` | Байты содержимого приложения для постановки в очередь передачи другой стороне. † |
+| `size` | `int` | Число передаваемых байтов содержимого приложения. † |
+| `client_index` | `int` | Индекс записи подключённого клиента, к которому относится операция. † |
+| `send_reliably` | `native_bool` | Истина запрашивает доставку с подтверждением, повторными отправками и сохранением порядка; ложь — обычную ненадёжную доставку. † |
 
 **Тип результата LMX:** `cn_result_t`.
 
@@ -1263,8 +1215,8 @@ net\cute_net\cn_server_send(input_server input_packet input_size input_client_in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `address_and_port` | `const_char_ptr` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
+| `address_and_port` | `const_char_ptr` | Общедоступные адрес и порт, сообщаемые клиентам для подключения к серверу. † |
 
 ```c
 void cn_server_set_public_ip ( cn_server_t * server , const char * address_and_port )
@@ -1300,8 +1252,8 @@ net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `address_and_port` | `const_char_ptr` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
+| `address_and_port` | `const_char_ptr` | Локальные адрес и порт, на которых сервер открывает свой сокет UDP. † |
 
 **Тип результата LMX:** `cn_result_t`.
 
@@ -1335,7 +1287,7 @@ net\cute_net\cn_server_start(input_server input_address_and_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
 
 ```c
 void cn_server_stop ( cn_server_t * server )
@@ -1353,8 +1305,6 @@ net\cute_net\cn_server_stop(input_server)
 
 Источник: [cute_net.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L467)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1365,9 +1315,9 @@ net\cute_net\cn_server_stop(input_server)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `@cn_server_t` | — |
-| `dt` | `double` | — |
-| `current_time` | `uint64_t` | — |
+| `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
+| `dt` | `double` | Время в секундах после предыдущего обновления для отсчёта повторных отправок, тайм-аутов и имитируемой доставки. † |
+| `current_time` | `uint64_t` | Текущая метка времени Unix в секундах для проверки срока действия токена подключения. † |
 
 ```c
 void cn_server_update ( cn_server_t * server , double dt , uint64_t current_time )
@@ -1384,7 +1334,5 @@ net\cute_net\cn_server_update(input_server input_dt input_current_time)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cute_net.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L509)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)

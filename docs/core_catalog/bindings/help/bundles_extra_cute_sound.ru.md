@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `cs_error_t` | — |
+| `error` | `cs_error_t` | Код ошибки аудиобиблиотеки, для которого запрашивается поясняющий текст. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -35,8 +35,6 @@ audio\cute_sound\cs_error_as_string(input_error)
 
 Источник: [cute_sound.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L196)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -47,7 +45,7 @@ audio\cute_sound\cs_error_as_string(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `@cs_audio_source_t` | — |
+| `audio` | `@cs_audio_source_t` | Загруженный источник PCM-звука с данными отсчётов, расположением каналов и частотой дискретизации. † |
 
 ```c
 void cs_free_audio_source ( cs_audio_source_t * audio )
@@ -65,8 +63,6 @@ audio\cute_sound\cs_free_audio_source(input_audio)
 
 Источник: [cute_sound.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L241)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -77,7 +73,7 @@ audio\cute_sound\cs_free_audio_source(input_audio)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `@const_cs_audio_source_t` | — |
+| `audio` | `@const_cs_audio_source_t` | Загруженный источник PCM-звука с данными отсчётов, расположением каналов и частотой дискретизации. † |
 
 **Тип результата LMX:** `int`.
 
@@ -96,8 +92,6 @@ audio\cute_sound\cs_get_channel_count(input_audio)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cute_sound.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L272)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -181,7 +175,7 @@ void * cs_get_global_user_allocator_context ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `@const_cs_audio_source_t` | — |
+| `audio` | `@const_cs_audio_source_t` | Загруженный источник PCM-звука с данными отсчётов, расположением каналов и частотой дискретизации. † |
 
 **Тип результата LMX:** `int`.
 
@@ -201,8 +195,6 @@ audio\cute_sound\cs_get_sample_count(input_audio)
 
 Источник: [cute_sound.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L271)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -213,7 +205,7 @@ audio\cute_sound\cs_get_sample_count(input_audio)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `@const_cs_audio_source_t` | — |
+| `audio` | `@const_cs_audio_source_t` | Загруженный источник PCM-звука с данными отсчётов, расположением каналов и частотой дискретизации. † |
 
 **Тип результата LMX:** `int`.
 
@@ -233,8 +225,6 @@ audio\cute_sound\cs_get_sample_rate(input_audio)
 
 Источник: [cute_sound.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L270)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -245,8 +235,8 @@ audio\cute_sound\cs_get_sample_rate(input_audio)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `play_frequency_in_Hz` | `uint` | — |
-| `user_allocator_context` | `@` | — |
+| `play_frequency_in_Hz` | `uint` | Частота дискретизации выходного воспроизведения в герцах. † |
+| `user_allocator_context` | `@` | Пользовательский контекст, передаваемый выделителю памяти для звука. † |
 
 **Тип результата LMX:** `cs_error_t`.
 
@@ -279,7 +269,7 @@ audio\cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `err` | `@cs_error_t` | — |
+| `err` | `@cs_error_t` | Принимает код ошибки, объясняющий неудачу загрузки звука. † |
 
 **Тип результата LMX:** `@cs_audio_source_t`.
 
@@ -311,8 +301,8 @@ audio\cute_sound\cs_load_ogg(input_path input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `@SDL_RWops` | — |
-| `err` | `@cs_error_t` | — |
+| `rw` | `@SDL_RWops` | Объект входного потока SDL для чтения закодированного звукового файла. † |
+| `err` | `@cs_error_t` | Принимает код ошибки, объясняющий неудачу загрузки звука. † |
 
 **Тип результата LMX:** `@cs_audio_source_t`.
 
@@ -345,7 +335,7 @@ audio\cute_sound\cs_load_ogg_rw(input_rw input_err)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `err` | `@cs_error_t` | — |
+| `err` | `@cs_error_t` | Принимает код ошибки, объясняющий неудачу загрузки звука. † |
 
 **Тип результата LMX:** `@cs_audio_source_t`.
 
@@ -387,8 +377,8 @@ audio\cute_sound\cs_load_wav(input_path input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@SDL_RWops` | — |
-| `err` | `@cs_error_t` | — |
+| `context` | `@SDL_RWops` | Объект входного потока SDL для чтения закодированного звукового файла. † |
+| `err` | `@cs_error_t` | Принимает код ошибки, объясняющий неудачу загрузки звука. † |
 
 **Тип результата LMX:** `@cs_audio_source_t`.
 
@@ -420,8 +410,8 @@ audio\cute_sound\cs_load_wav_rw(input_context input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `@cs_audio_source_t` | — |
-| `cross_fade_time` | `float` | — |
+| `audio` | `@cs_audio_source_t` | Загруженный источник PCM-звука с данными отсчётов, расположением каналов и частотой дискретизации. † |
+| `cross_fade_time` | `float` | Продолжительность в секундах одновременного затухания прежней и нарастания новой музыки. † |
 
 ```c
 void cs_music_crossfade ( cs_audio_source_t * audio , float cross_fade_time )
@@ -438,8 +428,6 @@ audio\cute_sound\cs_music_crossfade(input_audio input_cross_fade_time)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cute_sound.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L285)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -497,8 +485,8 @@ void cs_music_pause ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `@cs_audio_source_t` | — |
-| `fade_in_time` | `float` | — |
+| `audio` | `@cs_audio_source_t` | Загруженный источник PCM-звука с данными отсчётов, расположением каналов и частотой дискретизации. † |
+| `fade_in_time` | `float` | Продолжительность нарастания от тишины до громкости музыки в секундах. † |
 
 ```c
 void cs_music_play ( cs_audio_source_t * audio , float fade_in_time )
@@ -515,8 +503,6 @@ audio\cute_sound\cs_music_play(input_audio input_fade_in_time)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cute_sound.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L277)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -550,7 +536,7 @@ void cs_music_resume ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `true_to_loop` | `native_bool` | — |
+| `true_to_loop` | `native_bool` | Истина повторяет звук после окончания, ложь воспроизводит его один раз. † |
 
 ```c
 void cs_music_set_loop ( bool true_to_loop )
@@ -568,8 +554,6 @@ audio\cute_sound\cs_music_set_loop(input_true_to_loop)
 
 Источник: [cute_sound.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L283)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -580,7 +564,7 @@ audio\cute_sound\cs_music_set_loop(input_true_to_loop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pitch` | `float` | — |
+| `pitch` | `float` | Множитель скорости воспроизведения, управляющий высотой тона: 1 сохраняет исходную скорость. † |
 
 ```c
 void cs_music_set_pitch ( float pitch )
@@ -598,8 +582,6 @@ audio\cute_sound\cs_music_set_pitch(input_pitch)
 
 Источник: [cute_sound.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L282)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -610,7 +592,7 @@ audio\cute_sound\cs_music_set_pitch(input_pitch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `time_in_seconds` | `double` | — |
+| `time_in_seconds` | `double` | Позиция воспроизведения в секундах от начала звука. † |
 
 **Тип результата LMX:** `cs_error_t`.
 
@@ -630,8 +612,6 @@ audio\cute_sound\cs_music_set_time(input_time_in_seconds)
 
 Источник: [cute_sound.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L287)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -642,7 +622,7 @@ audio\cute_sound\cs_music_set_time(input_time_in_seconds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `volume_0_to_1` | `float` | — |
+| `volume_0_to_1` | `float` | Линейный уровень громкости от 0 для тишины до 1 для полной громкости. † |
 
 ```c
 void cs_music_set_volume ( float volume_0_to_1 )
@@ -660,8 +640,6 @@ audio\cute_sound\cs_music_set_volume(input_volume_0_to_1)
 
 Источник: [cute_sound.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L281)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -672,7 +650,7 @@ audio\cute_sound\cs_music_set_volume(input_volume_0_to_1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fade_out_time` | `float` | — |
+| `fade_out_time` | `float` | Продолжительность затухания текущей громкости музыки до тишины в секундах. † |
 
 ```c
 void cs_music_stop ( float fade_out_time )
@@ -690,8 +668,6 @@ audio\cute_sound\cs_music_stop(input_fade_out_time)
 
 Источник: [cute_sound.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L278)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -702,9 +678,9 @@ audio\cute_sound\cs_music_stop(input_fade_out_time)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `@cs_audio_source_t` | — |
-| `fade_out_time` | `float` | — |
-| `fade_in_time` | `float` | — |
+| `audio` | `@cs_audio_source_t` | Загруженный источник PCM-звука с данными отсчётов, расположением каналов и частотой дискретизации. † |
+| `fade_out_time` | `float` | Продолжительность затухания текущей громкости музыки до тишины в секундах. † |
+| `fade_in_time` | `float` | Продолжительность нарастания от тишины до громкости музыки в секундах. † |
 
 ```c
 void cs_music_switch_to ( cs_audio_source_t * audio , float fade_out_time , float fade_in_time )
@@ -722,8 +698,6 @@ audio\cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_i
 
 Источник: [cute_sound.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L284)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -734,8 +708,8 @@ audio\cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `on_finish` | `cs_on_music_finished_callback_on_finish_callback` | — |
-| `udata` | `@` | — |
+| `on_finish` | `cs_on_music_finished_callback_on_finish_callback` | Обработчик, вызываемый микшером после завершения текущей музыки. † |
+| `udata` | `@` | Контекст приложения, передаваемый обработчику завершения звука. † |
 
 ```c
 void cs_on_music_finished_callback ( void ( * on_finish ) ( void * ) , void * udata )
@@ -765,8 +739,8 @@ audio\cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `on_finish` | `cs_on_sound_finished_callback_on_finish_callback` | — |
-| `udata` | `@` | — |
+| `on_finish` | `cs_on_sound_finished_callback_on_finish_callback` | Обработчик, вызываемый микшером с идентификатором завершившегося звука. † |
+| `udata` | `@` | Контекст приложения, передаваемый обработчику завершения звука. † |
 
 ```c
 void cs_on_sound_finished_callback ( void ( * on_finish ) ( cs_playing_sound_t , void * ) , void * udata )
@@ -796,8 +770,8 @@ audio\cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `@cs_audio_source_t` | — |
-| `params` | `cs_sound_params_t` | — |
+| `audio` | `@cs_audio_source_t` | Загруженный источник PCM-звука с данными отсчётов, расположением каналов и частотой дискретизации. † |
+| `params` | `cs_sound_params_t` | Начальные настройки звука: флаги паузы и повтора, громкость, панорама, высота тона и время начала в секундах. † |
 
 **Тип результата LMX:** `cs_playing_sound_t`.
 
@@ -817,8 +791,6 @@ audio\cute_sound\cs_play_sound(input_audio input_params)
 
 Источник: [cute_sound.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L307)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -829,9 +801,9 @@ audio\cute_sound\cs_play_sound(input_audio input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memory` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `err` | `@cs_error_t` | — |
+| `memory` | `const_void_ptr` | Память с закодированным звуковым файлом Ogg либо WAV. † |
+| `size` | `size_t` | Длина буфера закодированного звука в байтах. † |
+| `err` | `@cs_error_t` | Принимает код ошибки, объясняющий неудачу загрузки звука. † |
 
 **Тип результата LMX:** `@cs_audio_source_t`.
 
@@ -863,9 +835,9 @@ audio\cute_sound\cs_read_mem_ogg(input_memory input_size input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memory` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `err` | `@cs_error_t` | — |
+| `memory` | `const_void_ptr` | Память с закодированным звуковым файлом Ogg либо WAV. † |
+| `size` | `size_t` | Длина буфера закодированного звука в байтах. † |
+| `err` | `@cs_error_t` | Принимает код ошибки, объясняющий неудачу загрузки звука. † |
 
 **Тип результата LMX:** `@cs_audio_source_t`.
 
@@ -885,8 +857,6 @@ audio\cute_sound\cs_read_mem_wav(input_memory input_size input_err)
 
 Источник: [cute_sound.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L240)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -897,7 +867,7 @@ audio\cute_sound\cs_read_mem_wav(input_memory input_size input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Контекст аудиобиблиотеки, содержащий действующий микшер и состояние воспроизведения. † |
 
 ```c
 void cs_set_context_ptr ( void * ctx )
@@ -915,8 +885,6 @@ audio\cute_sound\cs_set_context_ptr(input_ctx)
 
 Источник: [cute_sound.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L219)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -927,7 +895,7 @@ audio\cute_sound\cs_set_context_ptr(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@` | — |
+| `context` | `@` | Контекст аудиобиблиотеки, содержащий действующий микшер и состояние воспроизведения. † |
 
 ```c
 void cs_set_global_context ( void * context )
@@ -945,8 +913,6 @@ audio\cute_sound\cs_set_global_context(input_context)
 
 Источник: [cute_sound.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L345)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -957,7 +923,7 @@ audio\cute_sound\cs_set_global_context(input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pan_0_to_1` | `float` | — |
+| `pan_0_to_1` | `float` | Стереоположение от 0 у левого динамика до 1 у правого, с центром в 0,5. † |
 
 ```c
 void cs_set_global_pan ( float pan_0_to_1 )
@@ -975,8 +941,6 @@ audio\cute_sound\cs_set_global_pan(input_pan_0_to_1)
 
 Источник: [cute_sound.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L212)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -987,7 +951,7 @@ audio\cute_sound\cs_set_global_pan(input_pan_0_to_1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `true_for_paused` | `native_bool` | — |
+| `true_for_paused` | `native_bool` | Истина приостанавливает воспроизведение, ложь разрешает его продолжение. † |
 
 ```c
 void cs_set_global_pause ( bool true_for_paused )
@@ -1005,8 +969,6 @@ audio\cute_sound\cs_set_global_pause(input_true_for_paused)
 
 Источник: [cute_sound.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L213)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1017,7 +979,7 @@ audio\cute_sound\cs_set_global_pause(input_true_for_paused)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `user_allocator_context` | `@` | — |
+| `user_allocator_context` | `@` | Пользовательский контекст, передаваемый выделителю памяти для звука. † |
 
 ```c
 void cs_set_global_user_allocator_context ( void * user_allocator_context )
@@ -1035,8 +997,6 @@ audio\cute_sound\cs_set_global_user_allocator_context(input_user_allocator_conte
 
 Источник: [cute_sound.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L348)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1047,7 +1007,7 @@ audio\cute_sound\cs_set_global_user_allocator_context(input_user_allocator_conte
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `volume_0_to_1` | `float` | — |
+| `volume_0_to_1` | `float` | Линейный уровень громкости от 0 для тишины до 1 для полной громкости. † |
 
 ```c
 void cs_set_global_volume ( float volume_0_to_1 )
@@ -1065,8 +1025,6 @@ audio\cute_sound\cs_set_global_volume(input_volume_0_to_1)
 
 Источник: [cute_sound.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L211)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1077,7 +1035,7 @@ audio\cute_sound\cs_set_global_volume(input_volume_0_to_1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `volume_0_to_1` | `float` | — |
+| `volume_0_to_1` | `float` | Линейный уровень громкости от 0 для тишины до 1 для полной громкости. † |
 
 ```c
 void cs_set_playing_sounds_volume ( float volume_0_to_1 )
@@ -1094,8 +1052,6 @@ audio\cute_sound\cs_set_playing_sounds_volume(input_volume_0_to_1)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cute_sound.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L338)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -1129,7 +1085,7 @@ void cs_shutdown ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1149,8 +1105,6 @@ audio\cute_sound\cs_sound_get_is_looped(input_sound)
 
 Источник: [cute_sound.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L325)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1161,7 +1115,7 @@ audio\cute_sound\cs_sound_get_is_looped(input_sound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1181,8 +1135,6 @@ audio\cute_sound\cs_sound_get_is_paused(input_sound)
 
 Источник: [cute_sound.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L324)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1193,7 +1145,7 @@ audio\cute_sound\cs_sound_get_is_paused(input_sound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1213,8 +1165,6 @@ audio\cute_sound\cs_sound_get_pan(input_sound)
 
 Источник: [cute_sound.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L328)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1225,7 +1175,7 @@ audio\cute_sound\cs_sound_get_pan(input_sound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1245,8 +1195,6 @@ audio\cute_sound\cs_sound_get_pitch(input_sound)
 
 Источник: [cute_sound.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L327)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1257,7 +1205,7 @@ audio\cute_sound\cs_sound_get_pitch(input_sound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1277,8 +1225,6 @@ audio\cute_sound\cs_sound_get_time(input_sound)
 
 Источник: [cute_sound.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L329)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1289,7 +1235,7 @@ audio\cute_sound\cs_sound_get_time(input_sound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1309,8 +1255,6 @@ audio\cute_sound\cs_sound_get_volume(input_sound)
 
 Источник: [cute_sound.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L326)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1321,7 +1265,7 @@ audio\cute_sound\cs_sound_get_volume(input_sound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1340,8 +1284,6 @@ audio\cute_sound\cs_sound_is_active(input_sound)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cute_sound.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L323)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -1377,8 +1319,8 @@ cs_sound_params_t cs_sound_params_default ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
-| `true_for_looped` | `native_bool` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
+| `true_for_looped` | `native_bool` | Истина повторяет звук после окончания, ложь воспроизводит его один раз. † |
 
 ```c
 void cs_sound_set_is_looped ( cs_playing_sound_t sound , bool true_for_looped )
@@ -1396,8 +1338,6 @@ audio\cute_sound\cs_sound_set_is_looped(input_sound input_true_for_looped)
 
 Источник: [cute_sound.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L331)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1408,8 +1348,8 @@ audio\cute_sound\cs_sound_set_is_looped(input_sound input_true_for_looped)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
-| `true_for_paused` | `native_bool` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
+| `true_for_paused` | `native_bool` | Истина приостанавливает воспроизведение, ложь разрешает его продолжение. † |
 
 ```c
 void cs_sound_set_is_paused ( cs_playing_sound_t sound , bool true_for_paused )
@@ -1427,8 +1367,6 @@ audio\cute_sound\cs_sound_set_is_paused(input_sound input_true_for_paused)
 
 Источник: [cute_sound.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L330)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1439,8 +1377,8 @@ audio\cute_sound\cs_sound_set_is_paused(input_sound input_true_for_paused)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
-| `pan_0_to_1` | `float` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
+| `pan_0_to_1` | `float` | Стереоположение от 0 у левого динамика до 1 у правого, с центром в 0,5. † |
 
 ```c
 void cs_sound_set_pan ( cs_playing_sound_t sound , float pan_0_to_1 )
@@ -1458,8 +1396,6 @@ audio\cute_sound\cs_sound_set_pan(input_sound input_pan_0_to_1)
 
 Источник: [cute_sound.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L333)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1470,8 +1406,8 @@ audio\cute_sound\cs_sound_set_pan(input_sound input_pan_0_to_1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
-| `pitch` | `float` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
+| `pitch` | `float` | Множитель скорости воспроизведения, управляющий высотой тона: 1 сохраняет исходную скорость. † |
 
 ```c
 void cs_sound_set_pitch ( cs_playing_sound_t sound , float pitch )
@@ -1489,8 +1425,6 @@ audio\cute_sound\cs_sound_set_pitch(input_sound input_pitch)
 
 Источник: [cute_sound.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L334)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1501,8 +1435,8 @@ audio\cute_sound\cs_sound_set_pitch(input_sound input_pitch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
-| `time_in_seconds` | `double` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
+| `time_in_seconds` | `double` | Позиция воспроизведения в секундах от начала звука. † |
 
 **Тип результата LMX:** `cs_error_t`.
 
@@ -1522,8 +1456,6 @@ audio\cute_sound\cs_sound_set_time(input_sound input_time_in_seconds)
 
 Источник: [cute_sound.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L335)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1534,8 +1466,8 @@ audio\cute_sound\cs_sound_set_time(input_sound input_time_in_seconds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
-| `volume_0_to_1` | `float` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
+| `volume_0_to_1` | `float` | Линейный уровень громкости от 0 для тишины до 1 для полной громкости. † |
 
 ```c
 void cs_sound_set_volume ( cs_playing_sound_t sound , float volume_0_to_1 )
@@ -1553,8 +1485,6 @@ audio\cute_sound\cs_sound_set_volume(input_sound input_volume_0_to_1)
 
 Источник: [cute_sound.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L332)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1565,7 +1495,7 @@ audio\cute_sound\cs_sound_set_volume(input_sound input_volume_0_to_1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Идентификатор конкретного воспроизводимого экземпляра звука, отдельного от повторно используемого источника. † |
 
 ```c
 void cs_sound_stop ( cs_playing_sound_t sound )
@@ -1582,8 +1512,6 @@ audio\cute_sound\cs_sound_stop(input_sound)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cute_sound.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L336)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -1617,7 +1545,7 @@ void cs_stop_all_playing_sounds ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dt` | `float` | — |
+| `dt` | `float` | Время в секундах после предыдущего обновления для продвижения затуханий и переходов музыки. † |
 
 ```c
 void cs_update ( float dt )

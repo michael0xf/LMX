@@ -15,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sentence` | `const_char_ptr` | — |
-| `strict` | `native_bool` | — |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `strict` | `native_bool` | True requires a checksum; false permits a sentence without one while still checking any checksum present. † |
 
 **LMX result type:** `native_bool`.
 
@@ -48,7 +48,7 @@ Source: [minmea.h:204](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sentence` | `const_char_ptr` | — |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -80,9 +80,9 @@ Source: [minmea.h:199](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@tm` | — |
-| `date` | `@const_struct_minmea_date` | — |
-| `time_` | `@const_struct_minmea_time` | — |
+| `tm` | `@tm` | Receives the UTC calendar date and time as a C calendar-time structure. † |
+| `date` | `@const_struct_minmea_date` | GPS UTC calendar date supplying day, month and two-digit year. † |
+| `time_` | `@const_struct_minmea_time` | GPS UTC time supplying hours, minutes, seconds and fractional seconds. † |
 
 **LMX result type:** `int`.
 
@@ -114,9 +114,9 @@ Source: [minmea.h:253](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ts` | `@timespec` | — |
-| `date` | `@const_struct_minmea_date` | — |
-| `time_` | `@const_struct_minmea_time` | — |
+| `ts` | `@timespec` | Receives the Unix time in seconds and nanoseconds derived from the GPS date and time. † |
+| `date` | `@const_struct_minmea_date` | GPS UTC calendar date supplying day, month and two-digit year. † |
+| `time_` | `@const_struct_minmea_time` | GPS UTC time supplying hours, minutes, seconds and fractional seconds. † |
 
 **LMX result type:** `int`.
 
@@ -148,7 +148,7 @@ Source: [minmea.h:258](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `char` | — |
+| `c` | `char` | Input character checked for membership in the NMEA data-field character set. † |
 
 **LMX result type:** `native_bool`.
 
@@ -180,8 +180,8 @@ Source: [minmea.h:306](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_gbs` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_gbs` | Destination record receiving GPS fault-detection estimates for latitude, longitude and altitude, plus satellite error information. † |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -213,8 +213,8 @@ Source: [minmea.h:240](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_gga` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_gga` | Destination record receiving UTC time, position, fix quality, satellite count, dilution of precision and altitude. † |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -254,8 +254,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minmea.h:245](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L245) · [example.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gga](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L245)
 
 
@@ -266,8 +264,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_gll` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_gll` | Destination record receiving latitude, longitude, UTC time and validity/mode indicators. † |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -287,8 +285,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minmea.h:247](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L247)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gll](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L247)
 
 
@@ -299,8 +295,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_gsa` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_gsa` | Destination record receiving fix mode, active satellite identifiers and geometric dilution-of-precision values. † |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -320,8 +316,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minmea.h:246](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L246)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gsa](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L246)
 
 
@@ -332,8 +326,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_gst` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_gst` | Destination record receiving pseudorange noise and position-error ellipse statistics. † |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -373,8 +367,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minmea.h:248](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L248) · [example.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gst](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L248)
 
 
@@ -385,8 +377,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_gsv` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_gsv` | Destination record receiving visible satellite identifiers, elevation, azimuth and signal-to-noise values. † |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -426,8 +418,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minmea.h:249](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L249) · [example.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gsv](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L249)
 
 
@@ -438,8 +428,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_rmc` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_rmc` | Destination record receiving UTC date/time, validity, position, ground speed, course and magnetic variation. † |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -479,8 +469,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minmea.h:244](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244) · [example.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_rmc](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244)
 
 
@@ -491,8 +479,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_vtg` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_vtg` | Destination record receiving true/magnetic ground course, ground speeds and positioning mode. † |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -532,8 +520,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minmea.h:250](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L250) · [example.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L94)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_vtg](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L250)
 
 
@@ -544,8 +530,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_zda` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_zda` | Destination record receiving UTC time, calendar date and local time-zone offsets. † |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -585,8 +571,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minmea.h:251](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L251) · [example.c:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L111)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_zda](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L251)
 
 
@@ -597,8 +581,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@const_struct_minmea_float` | — |
-| `new_scale` | `int_least32_t` | — |
+| `f` | `@const_struct_minmea_float` | Fixed-point value represented by an integer numerator and its scale divisor. † |
+| `new_scale` | `int_least32_t` | New divisor used to express the same fixed-point value, with truncation toward zero. † |
 
 **LMX result type:** `int_least32_t`.
 
@@ -650,8 +634,8 @@ Source: [minmea.h:263](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sentence` | `const_char_ptr` | — |
-| `format` | `const_char_ptr` | — |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `format` | `const_char_ptr` | Field-decoding pattern selecting characters, numbers, strings, date/time fields and optional fields. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -680,7 +664,7 @@ Source: [minmea.h:224](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `id` | `enum_minmea_sentence_id` | — |
+| `id` | `enum_minmea_sentence_id` | NMEA sentence-kind enumeration whose textual identifier is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -712,8 +696,8 @@ Source: [minmea.h:214](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sentence` | `const_char_ptr` | — |
-| `strict` | `native_bool` | — |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `strict` | `native_bool` | True requires a checksum; false permits a sentence without one while still checking any checksum present. † |
 
 **LMX result type:** `enum_minmea_sentence_id`.
 
@@ -765,8 +749,8 @@ Source: [minmea.h:219](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `talker` | `char_array_3_parameter` | — |
-| `sentence` | `const_char_ptr` | — |
+| `talker` | `char_array_3_parameter` | Three-byte destination for the two-character talker identifier and terminating zero. † |
+| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -798,7 +782,7 @@ Source: [minmea.h:209](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@const_struct_minmea_float` | — |
+| `f` | `@const_struct_minmea_float` | NMEA latitude or longitude in degrees-and-minutes fixed-point form, to convert to decimal degrees. † |
 
 **LMX result type:** `float`.
 
@@ -850,7 +834,7 @@ Source: [minmea.h:289](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@const_struct_minmea_float` | — |
+| `f` | `@const_struct_minmea_float` | Fixed-point value represented by an integer numerator and its scale divisor. † |
 
 **LMX result type:** `float`.
 

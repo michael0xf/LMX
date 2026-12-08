@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_787b339a01eaeb12"></a>
 ## `fp16_alt_from_fp32_value`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `float` | — |
+| `f` | `float` | 32-bit floating-point value to encode in alternative ARM half-precision format. † |
 
 **LMX result type:** `uint16_t`.
 
@@ -48,7 +50,7 @@ Source: [fp16.h:487](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `uint16_t` | — |
+| `h` | `uint16_t` | 16-bit alternative ARM half-precision representation to decode into binary32. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -82,7 +84,7 @@ Source: [fp16.h:313](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `uint16_t` | — |
+| `h` | `uint16_t` | 16-bit alternative ARM half-precision representation to decode into binary32. † |
 
 **LMX result type:** `float`.
 
@@ -117,7 +119,7 @@ Source: [fp16.h:385](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `float` | — |
+| `f` | `float` | 32-bit floating-point value to encode in IEEE binary16 format. † |
 
 **LMX result type:** `uint16_t`.
 
@@ -152,7 +154,7 @@ Source: [fp16.h:249](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `uint16_t` | — |
+| `h` | `uint16_t` | 16-bit IEEE binary16 representation to decode into binary32. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -186,7 +188,7 @@ Source: [fp16.h:27](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `uint16_t` | — |
+| `h` | `uint16_t` | 16-bit IEEE binary16 representation to decode into binary32. † |
 
 **LMX result type:** `float`.
 
@@ -221,7 +223,7 @@ Source: [fp16.h:108](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `float` | — |
+| `value` | `float` | 32-bit floating-point value to encode in alternative ARM half-precision format. † |
 
 **LMX result type:** `uint16_t`.
 
@@ -241,8 +243,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_fp16.h:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h#L8)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Half-precision floating-point format](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) · [Repository: fp16](https://github.com/Maratyszcza/FP16)
 
 
@@ -253,7 +253,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoded` | `uint16_t` | — |
+| `encoded` | `uint16_t` | 16-bit alternative ARM half-precision representation to decode into binary32. † |
 
 **LMX result type:** `float`.
 
@@ -273,8 +273,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_fp16.h:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h#L7)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Half-precision floating-point format](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) · [Repository: fp16](https://github.com/Maratyszcza/FP16)
 
 
@@ -285,7 +283,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `float` | — |
+| `value` | `float` | 32-bit floating-point value to encode in IEEE binary16 format. † |
 
 **LMX result type:** `uint16_t`.
 
@@ -305,8 +303,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_fp16.h:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h#L6)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Half-precision floating-point format](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) · [Repository: fp16](https://github.com/Maratyszcza/FP16)
 
 
@@ -317,7 +313,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoded` | `uint16_t` | — |
+| `encoded` | `uint16_t` | 16-bit IEEE binary16 representation to decode into binary32. † |
 
 **LMX result type:** `float`.
 

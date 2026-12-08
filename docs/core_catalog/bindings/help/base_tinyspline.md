@@ -1226,7 +1226,7 @@ Source: [tinyspline.h:2597](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `t` | `tsReal` | [in] The time parameter. If 0, `out` becomes `origin.` If 1, `out` becomes |
 | `epsilon` | `tsReal` | [in] If `origin` and `target` must be aligned, this parameter is passed ::ts_bspline_elevate_degree to check whether two control points, `p1` and `p2`, are "equal", that is, the distance between `p1` and `p2` is less than or equal to `epsilon.` A viable default value is ::TS_POINT_EPSILON. |
 | `out` | `@tsBSpline` | [out] The resulting spline. |
-| `status` | `@tsStatus` | — |
+| `status` | `@tsStatus` | Optional status record receiving an error code and explanatory message for the spline morph operation. † |
 
 **LMX result type:** `tsError`.
 

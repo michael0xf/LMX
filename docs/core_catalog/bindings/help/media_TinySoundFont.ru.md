@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tml_message` | — |
+| `f` | `@tml_message` | Первое сообщение связного списка загруженных MIDI-событий с их временем и данными каналов. † |
 
 **Тип результата LMX:** `TMLDEF_void`.
 
@@ -47,7 +47,7 @@ audio\TinySoundFont\tml_free(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `first_message` | `@tml_message` | — |
+| `first_message` | `@tml_message` | Первое сообщение связного списка загруженных MIDI-событий с их временем и данными каналов. † |
 | `used_channels` | `@int` | Будет установлено количество каналов, воспроизводящих ноты. |
 | `used_programs` | `@int` | Будет установлено количество используемых различных программ. |
 | `total_notes` | `@int` | Будет установлено общее количество примечаний к сообщениям. |
@@ -84,7 +84,7 @@ audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `set_tempo_message` | `@tml_message` | — |
+| `set_tempo_message` | `@tml_message` | MIDI-сообщение изменения темпа, из которого читается число микросекунд на четвертную ноту. † |
 
 **Тип результата LMX:** `TMLDEF_int`.
 
@@ -116,7 +116,7 @@ audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@struct_tml_stream` | — |
+| `stream` | `@struct_tml_stream` | Входной MIDI-поток с обработчиком чтения байтов и пользовательским контекстом. † |
 
 **Тип результата LMX:** `@TMLDEF_tml_message`.
 
@@ -180,8 +180,8 @@ audio\TinySoundFont\tml_load_filename(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `int` | — |
+| `buffer` | `const_void_ptr` | Память, содержащая закодированный MIDI-файл. † |
+| `size` | `int` | Число доступных байтов во входном файловом буфере. † |
 
 **Тип результата LMX:** `@TMLDEF_tml_message`.
 
@@ -213,7 +213,7 @@ audio\TinySoundFont\tml_load_memory(input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@struct_tsf_stream` | — |
+| `stream` | `@struct_tsf_stream` | Входной поток с пользовательским контекстом и обработчиками чтения байтов и пропуска данных вперёд. † |
 
 **Тип результата LMX:** `@TMLDEF_tml_message`.
 
@@ -232,8 +232,6 @@ audio\TinySoundFont\tml_load_tsf_stream(input_stream)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tml.h:158](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L158)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
@@ -278,8 +276,8 @@ audio\TinySoundFont\tsf_active_voice_count(input_f)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@const_tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `bank` | `int` | — |
-| `preset_number` | `int` | — |
+| `bank` | `int` | Номер инструментального банка SoundFont для выбора пресета. † |
+| `preset_number` | `int` | Номер пресета внутри выбранного банка SoundFont. † |
 
 **Тип результата LMX:** `@TSFDEF_const_char`.
 
@@ -312,9 +310,9 @@ audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_numb
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `bank` | `int` | — |
-| `preset_number` | `int` | — |
-| `key` | `int` | — |
+| `bank` | `int` | Номер инструментального банка SoundFont для выбора пресета. † |
+| `preset_number` | `int` | Номер пресета внутри выбранного банка SoundFont. † |
+| `key` | `int` | Номер MIDI-ноты от 0 до 127; 60 обозначает до первой октавы. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -345,10 +343,10 @@ audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `bank` | `int` | — |
-| `preset_number` | `int` | — |
-| `key` | `int` | — |
-| `vel` | `float` | — |
+| `bank` | `int` | Номер инструментального банка SoundFont для выбора пресета. † |
+| `preset_number` | `int` | Номер пресета внутри выбранного банка SoundFont. † |
+| `key` | `int` | Номер MIDI-ноты от 0 до 127; 60 обозначает до первой октавы. † |
+| `vel` | `float` | Нормированная сила нажатия от 0 до 1; ноль запрашивает выключение ноты. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -379,7 +377,7 @@ audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
 
 **Тип результата LMX:** `TSFDEF_float`.
 
@@ -410,7 +408,7 @@ audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
 
 **Тип результата LMX:** `TSFDEF_float`.
 
@@ -441,7 +439,7 @@ audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -472,7 +470,7 @@ audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -503,7 +501,7 @@ audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -536,7 +534,7 @@ audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -567,7 +565,7 @@ audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
 
 **Тип результата LMX:** `TSFDEF_float`.
 
@@ -598,7 +596,7 @@ audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
 
 **Тип результата LMX:** `TSFDEF_float`.
 
@@ -629,9 +627,9 @@ audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
-| `controller` | `int` | — |
-| `control_value` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
+| `controller` | `int` | Номер MIDI-контроллера Control Change, выбирающий изменяемый параметр канала. † |
+| `control_value` | `int` | Значение MIDI-сообщения Control Change для выбранного контроллера. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -662,8 +660,8 @@ audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_control
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
-| `key` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
+| `key` | `int` | Номер MIDI-ноты от 0 до 127; 60 обозначает до первой октавы. † |
 
 **Тип результата LMX:** `TSFDEF_void`.
 
@@ -694,7 +692,7 @@ audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
 
 **Тип результата LMX:** `TSFDEF_void`.
 
@@ -760,8 +758,8 @@ audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_ve
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
-| `bank` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
+| `bank` | `int` | Номер инструментального банка SoundFont для выбора пресета. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -792,9 +790,9 @@ audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
-| `bank` | `int` | — |
-| `preset_number` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
+| `bank` | `int` | Номер инструментального банка SoundFont для выбора пресета. † |
+| `preset_number` | `int` | Номер пресета внутри выбранного банка SoundFont. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -825,8 +823,8 @@ audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
-| `pan` | `float` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
+| `pan` | `float` | Стереопанорама: 0 — слева, 1 — справа, 0,5 — по центру. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -857,8 +855,8 @@ audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
-| `pitch_range` | `float` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
+| `pitch_range` | `float` | Отклонение высоты колёсиком в полутонах в каждую сторону от среднего положения. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -889,8 +887,8 @@ audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
-| `pitch_wheel` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
+| `pitch_wheel` | `int` | Положение колёсика высоты от 0 до 16383; 8192 — центр без изменения высоты. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -955,9 +953,9 @@ audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_pres
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
-| `preset_number` | `int` | — |
-| `CPP_DEFAULT0` | `int_flag_mididrums` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
+| `preset_number` | `int` | Номер пресета внутри выбранного банка SoundFont. † |
+| `CPP_DEFAULT0` | `int_flag_mididrums` | Флаг ударного канала: ноль выбирает обычные инструментальные правила, ненулевое значение применяет правила MIDI-пресетов ударных. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -988,8 +986,8 @@ audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_pre
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
-| `flag_sustain` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
+| `flag_sustain` | `int` | Ненулевое значение включает педаль удержания; ноль отпускает удержанные ноты и выключает удержание. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -1020,8 +1018,8 @@ audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sus
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
-| `tuning` | `float` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
+| `tuning` | `float` | Смещение настройки канала в полутонах относительно стандартного строя. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -1052,8 +1050,8 @@ audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
-| `volume` | `float` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
+| `volume` | `float` | Линейный множитель громкости канала; 1 соответствует уровню без ослабления. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -1084,7 +1082,7 @@ audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Канал синтезатора, выбирающий его текущий пресет, контроллеры и звучащие ноты. † |
 
 **Тип результата LMX:** `TSFDEF_void`.
 
@@ -1211,8 +1209,8 @@ audio\TinySoundFont\tsf_get_presetcount(input_f)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@const_tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `bank` | `int` | — |
-| `preset_number` | `int` | — |
+| `bank` | `int` | Номер инструментального банка SoundFont для выбора пресета. † |
+| `preset_number` | `int` | Номер пресета внутри выбранного банка SoundFont. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -1245,7 +1243,7 @@ audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@const_tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `preset_index` | `int` | — |
+| `preset_index` | `int` | Индекс пресета в массиве загруженного SoundFont, начиная с нуля. † |
 
 **Тип результата LMX:** `@TSFDEF_const_char`.
 
@@ -1277,7 +1275,7 @@ audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@struct_tsf_stream` | — |
+| `stream` | `@struct_tsf_stream` | Входной поток с пользовательским контекстом и обработчиками чтения байтов и пропуска данных вперёд. † |
 
 **Тип результата LMX:** `@TSFDEF_tsf`.
 
@@ -1341,8 +1339,8 @@ audio\TinySoundFont\tsf_load_filename(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `int` | — |
+| `buffer` | `const_void_ptr` | Память, содержащая банк SoundFont SF2. † |
+| `size` | `int` | Число доступных байтов во входном файловом буфере. † |
 
 **Тип результата LMX:** `@TSFDEF_tsf`.
 
@@ -1375,8 +1373,8 @@ audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `preset_index` | `int` | — |
-| `key` | `int` | — |
+| `preset_index` | `int` | Индекс пресета в массиве загруженного SoundFont, начиная с нуля. † |
+| `key` | `int` | Номер MIDI-ноты от 0 до 127; 60 обозначает до первой октавы. † |
 
 **Тип результата LMX:** `TSFDEF_void`.
 
@@ -1476,9 +1474,9 @@ audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
-| `buffer` | `@float` | — |
-| `samples` | `int` | — |
-| `CPP_DEFAULT0` | `int_flag_mixing` | — |
+| `buffer` | `@float` | Выходной буфер отсчётов с плавающей точкой, рассчитанный на samples, умноженное на число выходных каналов. † |
+| `samples` | `int` | Число синтезируемых позиций отсчётов на канал; для стерео требуется вдвое больше скалярных элементов буфера. † |
+| `CPP_DEFAULT0` | `int_flag_mixing` | Флаг смешивания: ноль очищает выходной буфер перед синтезом, ненулевое значение добавляет звук к имеющемуся содержимому. † |
 
 **Тип результата LMX:** `TSFDEF_void`.
 
@@ -1511,7 +1509,7 @@ audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CP
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `buffer` | `@short` | целевой buffer выборок размера * output_channels * sizeof(type) |
 | `samples` | `int` | количество образцов для рендеринга |
-| `CPP_DEFAULT0` | `int_flag_mixing` | — |
+| `CPP_DEFAULT0` | `int_flag_mixing` | Флаг смешивания: ноль очищает выходной буфер перед синтезом, ненулевое значение добавляет звук к имеющемуся содержимому. † |
 
 **Тип результата LMX:** `TSFDEF_void`.
 
@@ -1611,7 +1609,7 @@ audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
 | `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `outputmode` | `enum_TSFOutputMode` | моно или стерео и как упорядочиваются данные стереоканала |
 | `samplerate` | `int` | количество выборок в секунду (выходная частота) |
-| `CPP_DEFAULT0` | `float_global_gain_db` | — |
+| `CPP_DEFAULT0` | `float_global_gain_db` | Общее выходное усиление в децибелах: положительные значения усиливают звук, отрицательные ослабляют. † |
 
 **Тип результата LMX:** `TSFDEF_void`.
 

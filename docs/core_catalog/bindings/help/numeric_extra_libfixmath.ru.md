@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_f581149da0d44ac4"></a>
 ## `fix16_abs`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | — |
+| `x` | `fix16_t` | Число 16.16 с фиксированной точкой для вычисления модуля. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -47,7 +49,7 @@ number\fixed\libfixmath\fix16_abs(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `fix16_t` | — |
+| `inValue` | `fix16_t` | Операнд 16.16 обратной тригонометрической функции, результат которой — угол в радианах. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -79,8 +81,8 @@ number\fixed\libfixmath\fix16_acos(input_inValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | — |
-| `b` | `fix16_t` | — |
+| `a` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: слагаемое. † |
+| `b` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: слагаемое. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -112,7 +114,7 @@ number\fixed\libfixmath\fix16_add(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `fix16_t` | — |
+| `inValue` | `fix16_t` | Операнд 16.16 обратной тригонометрической функции, результат которой — угол в радианах. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -144,7 +146,7 @@ number\fixed\libfixmath\fix16_asin(input_inValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `fix16_t` | — |
+| `inValue` | `fix16_t` | Операнд 16.16 обратной тригонометрической функции, результат которой — угол в радианах. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -176,8 +178,8 @@ number\fixed\libfixmath\fix16_atan(input_inValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inY` | `fix16_t` | — |
-| `inX` | `fix16_t` | — |
+| `inY` | `fix16_t` | Горизонтальная (inX) или вертикальная (inY) компонента для определения угла с учётом квадранта. † |
+| `inX` | `fix16_t` | Горизонтальная (inX) или вертикальная (inY) компонента для определения угла с учётом квадранта. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -209,7 +211,7 @@ number\fixed\libfixmath\fix16_atan2(input_inY input_inX)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | — |
+| `x` | `fix16_t` | Число 16.16 с фиксированной точкой для вычисления округления вверх до целого. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -229,8 +231,6 @@ number\fixed\libfixmath\fix16_ceil(input_x)
 
 Источник: [fix16.h:110](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L110)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: ceil (связанная операция C)](https://devdocs.io/c/numeric/math/ceil) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_ceil](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L110)
 
 
@@ -241,9 +241,9 @@ number\fixed\libfixmath\fix16_ceil(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | — |
-| `lo` | `fix16_t` | — |
-| `hi` | `fix16_t` | — |
+| `x` | `fix16_t` | Число 16.16, ограничиваемое замкнутым интервалом от lo до hi. † |
+| `lo` | `fix16_t` | Нижняя (lo) или верхняя (hi) граница интервала ограничения. † |
+| `hi` | `fix16_t` | Нижняя (lo) или верхняя (hi) граница интервала ограничения. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -263,8 +263,6 @@ number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
 
 Источник: [fix16.h:116](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L116)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_clamp](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L116)
 
 
@@ -275,7 +273,7 @@ number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inAngle` | `fix16_t` | — |
+| `inAngle` | `fix16_t` | Угол в радианах, представленный знаковым числом 16.16 с фиксированной точкой. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -307,7 +305,7 @@ number\fixed\libfixmath\fix16_cos(input_inAngle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `degrees` | `fix16_t` | — |
+| `degrees` | `fix16_t` | Угол в градусах в формате 16.16 для преобразования в радианы. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -327,8 +325,6 @@ number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
 
 Источник: [fix16.h:205](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L205)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_deg_to_rad](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L205)
 
 
@@ -339,8 +335,8 @@ number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
+| `inArg0` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: операнд деления inArg0 на inArg1. † |
+| `inArg1` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: операнд деления inArg0 на inArg1. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -375,7 +371,7 @@ number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `fix16_t` | — |
+| `inValue` | `fix16_t` | Число 16.16 с фиксированной точкой для вычисления экспоненты e^x. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -407,7 +403,7 @@ number\fixed\libfixmath\fix16_exp(input_inValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | — |
+| `x` | `fix16_t` | Число 16.16 с фиксированной точкой для вычисления округления вниз до целого. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -427,8 +423,6 @@ number\fixed\libfixmath\fix16_floor(input_x)
 
 Источник: [fix16.h:108](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L108)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: floor (связанная операция C)](https://devdocs.io/c/numeric/math/floor) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_floor](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L108)
 
 
@@ -439,7 +433,7 @@ number\fixed\libfixmath\fix16_floor(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | — |
+| `a` | `double` | Нативное числовое значение для кодирования в знаковом формате 16.16. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -459,8 +453,6 @@ number\fixed\libfixmath\fix16_from_dbl(input_a)
 
 Источник: [fix16.h:85](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L85)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_from_dbl](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L85)
 
 
@@ -471,7 +463,7 @@ number\fixed\libfixmath\fix16_from_dbl(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `float` | — |
+| `a` | `float` | Нативное числовое значение для кодирования в знаковом формате 16.16. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -491,8 +483,6 @@ number\fixed\libfixmath\fix16_from_float(input_a)
 
 Источник: [fix16.h:76](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L76)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_from_float](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L76)
 
 
@@ -503,7 +493,7 @@ number\fixed\libfixmath\fix16_from_float(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `int` | — |
+| `a` | `int` | Нативное числовое значение для кодирования в знаковом формате 16.16. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -535,7 +525,7 @@ number\fixed\libfixmath\fix16_from_int(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const_char_ptr` | — |
+| `buf` | `const_char_ptr` | Десятичный текст для разбора в знаковое число 16.16. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -567,9 +557,9 @@ number\fixed\libfixmath\fix16_from_str(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
-| `inFract` | `uint16_t` | — |
+| `inArg0` | `fix16_t` | Первый (inArg0) или второй (inArg1) конец линейной интерполяции. † |
+| `inArg1` | `fix16_t` | Первый (inArg0) или второй (inArg1) конец линейной интерполяции. † |
+| `inFract` | `uint16_t` | Беззнаковый дробный вес в сторону inArg1 с разрядностью, заданной вариантом интерполяции. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -589,8 +579,6 @@ number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
 
 Источник: [fix16.h:163](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L163)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_lerp16](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L163)
 
 
@@ -601,9 +589,9 @@ number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
-| `inFract` | `uint32_t` | — |
+| `inArg0` | `fix16_t` | Первый (inArg0) или второй (inArg1) конец линейной интерполяции. † |
+| `inArg1` | `fix16_t` | Первый (inArg0) или второй (inArg1) конец линейной интерполяции. † |
+| `inFract` | `uint32_t` | Беззнаковый дробный вес в сторону inArg1 с разрядностью, заданной вариантом интерполяции. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -623,8 +611,6 @@ number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
 
 Источник: [fix16.h:164](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L164)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_lerp32](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L164)
 
 
@@ -635,9 +621,9 @@ number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
-| `inFract` | `uint8_t` | — |
+| `inArg0` | `fix16_t` | Первый (inArg0) или второй (inArg1) конец линейной интерполяции. † |
+| `inArg1` | `fix16_t` | Первый (inArg0) или второй (inArg1) конец линейной интерполяции. † |
+| `inFract` | `uint8_t` | Беззнаковый дробный вес в сторону inArg1 с разрядностью, заданной вариантом интерполяции. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -669,7 +655,7 @@ number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `fix16_t` | — |
+| `inValue` | `fix16_t` | Число 16.16 с фиксированной точкой для вычисления натурального логарифма. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -701,7 +687,7 @@ number\fixed\libfixmath\fix16_log(input_inValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | — |
+| `x` | `fix16_t` | Число 16.16 с фиксированной точкой для вычисления двоичного логарифма. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -742,8 +728,8 @@ number\fixed\libfixmath\fix16_log2(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | — |
-| `y` | `fix16_t` | — |
+| `x` | `fix16_t` | Число 16.16 с фиксированной точкой для вычисления выбора максимума. † |
+| `y` | `fix16_t` | Число 16.16 с фиксированной точкой для вычисления выбора максимума. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -763,8 +749,6 @@ number\fixed\libfixmath\fix16_max(input_x input_y)
 
 Источник: [fix16.h:114](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L114)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_max](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L114)
 
 
@@ -775,8 +759,8 @@ number\fixed\libfixmath\fix16_max(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | — |
-| `y` | `fix16_t` | — |
+| `x` | `fix16_t` | Число 16.16 с фиксированной точкой для вычисления выбора минимума. † |
+| `y` | `fix16_t` | Число 16.16 с фиксированной точкой для вычисления выбора минимума. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -796,8 +780,6 @@ number\fixed\libfixmath\fix16_min(input_x input_y)
 
 Источник: [fix16.h:112](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L112)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_min](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L112)
 
 
@@ -808,8 +790,8 @@ number\fixed\libfixmath\fix16_min(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | — |
-| `y` | `fix16_t` | — |
+| `x` | `fix16_t` | Делимое операции остатка с фиксированной точкой. † |
+| `y` | `fix16_t` | Делитель операции остатка с фиксированной точкой. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -841,8 +823,8 @@ number\fixed\libfixmath\fix16_mod(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
+| `inArg0` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: сомножитель. † |
+| `inArg1` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: сомножитель. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -874,7 +856,7 @@ number\fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `radians` | `fix16_t` | — |
+| `radians` | `fix16_t` | Угол в радианах в формате 16.16 для преобразования в градусы. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -894,8 +876,6 @@ number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
 
 Источник: [fix16.h:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L201)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_rad_to_deg](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L201)
 
 
@@ -906,8 +886,8 @@ number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | — |
-| `b` | `fix16_t` | — |
+| `a` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: слагаемое. † |
+| `b` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: слагаемое. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -939,8 +919,8 @@ number\fixed\libfixmath\fix16_sadd(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
+| `inArg0` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: операнд деления inArg0 на inArg1. † |
+| `inArg1` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: операнд деления inArg0 на inArg1. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -974,7 +954,7 @@ number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inAngle` | `fix16_t` | — |
+| `inAngle` | `fix16_t` | Угол в радианах, представленный знаковым числом 16.16 с фиксированной точкой. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1006,7 +986,7 @@ number\fixed\libfixmath\fix16_sin(input_inAngle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inAngle` | `fix16_t` | — |
+| `inAngle` | `fix16_t` | Угол в радианах, представленный знаковым числом 16.16 с фиксированной точкой. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1038,7 +1018,7 @@ number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | — |
+| `x` | `fix16_t` | Число 16.16 с фиксированной точкой для вычисления двоичного логарифма с насыщением. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1072,8 +1052,8 @@ number\fixed\libfixmath\fix16_slog2(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
+| `inArg0` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: сомножитель. † |
+| `inArg1` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: сомножитель. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1107,7 +1087,7 @@ number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `fix16_t` | — |
+| `x` | `fix16_t` | Число 16.16 с фиксированной точкой для вычисления квадрата. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1139,7 +1119,7 @@ number\fixed\libfixmath\fix16_sq(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `fix16_t` | — |
+| `inValue` | `fix16_t` | Число 16.16 с фиксированной точкой для вычисления квадратного корня. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1176,8 +1156,8 @@ number\fixed\libfixmath\fix16_sqrt(input_inValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | — |
-| `b` | `fix16_t` | — |
+| `a` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: операнд разности a минус b. † |
+| `b` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: операнд разности a минус b. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1197,8 +1177,6 @@ number\fixed\libfixmath\fix16_ssub(input_a input_b)
 
 Источник: [fix16.h:132](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L132)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_ssub](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L132)
 
 
@@ -1209,8 +1187,8 @@ number\fixed\libfixmath\fix16_ssub(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | — |
-| `b` | `fix16_t` | — |
+| `a` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: операнд разности a минус b. † |
+| `b` | `fix16_t` | Знаковое число 16.16 с фиксированной точкой: операнд разности a минус b. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1230,8 +1208,6 @@ number\fixed\libfixmath\fix16_sub(input_a input_b)
 
 Источник: [fix16.h:128](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L128)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_sub](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L128)
 
 
@@ -1242,7 +1218,7 @@ number\fixed\libfixmath\fix16_sub(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inAngle` | `fix16_t` | — |
+| `inAngle` | `fix16_t` | Угол в радианах, представленный знаковым числом 16.16 с фиксированной точкой. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1274,7 +1250,7 @@ number\fixed\libfixmath\fix16_tan(input_inAngle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | — |
+| `a` | `fix16_t` | Знаковое число 16.16 для преобразования в возвращаемый нативный числовой тип. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1294,8 +1270,6 @@ number\fixed\libfixmath\fix16_to_dbl(input_a)
 
 Источник: [fix16.h:59](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L59)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_to_dbl](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L59)
 
 
@@ -1306,7 +1280,7 @@ number\fixed\libfixmath\fix16_to_dbl(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | — |
+| `a` | `fix16_t` | Знаковое число 16.16 для преобразования в возвращаемый нативный числовой тип. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1326,8 +1300,6 @@ number\fixed\libfixmath\fix16_to_float(input_a)
 
 Источник: [fix16.h:58](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L58)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_to_float](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L58)
 
 
@@ -1338,7 +1310,7 @@ number\fixed\libfixmath\fix16_to_float(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `fix16_t` | — |
+| `a` | `fix16_t` | Знаковое число 16.16 для преобразования в возвращаемый нативный числовой тип. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1358,8 +1330,6 @@ number\fixed\libfixmath\fix16_to_int(input_a)
 
 Источник: [fix16.h:61](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L61)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_to_int](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L61)
 
 
@@ -1370,9 +1340,9 @@ number\fixed\libfixmath\fix16_to_int(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `fix16_t` | — |
-| `buf` | `@char` | — |
-| `decimals` | `int` | — |
+| `value` | `fix16_t` | Число 16.16 с фиксированной точкой для представления десятичным текстом. † |
+| `buf` | `@char` | Буфер для десятичной записи, завершённой нулём. † |
+| `decimals` | `int` | Требуемое число десятичных знаков после точки в строке. † |
 
 ```c
 extern void fix16_to_str ( fix16_t value , char * buf , int decimals )
@@ -1402,7 +1372,7 @@ number\fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `fix16_t` | — |
+| `in` | `fix16_t` | Число 16.16 с фиксированной точкой, модуль которого возвращается. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1421,8 +1391,6 @@ number\fixed\libfixmath\fix_abs(input_in)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fix16.h:246](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L246)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix_abs](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L246)
 
@@ -1467,7 +1435,7 @@ number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inFract` | `fract32_t` | — |
+| `inFract` | `fract32_t` | Кодированная дробь, используемая как множитель либо обращаемая перестановкой числителя и знаменателя. † |
 
 **Тип результата LMX:** `fract32_t`.
 
@@ -1499,8 +1467,8 @@ number\fixed\libfixmath\fract32_invert(input_inFract)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inVal` | `int32_t` | — |
-| `inFract` | `fract32_t` | — |
+| `inVal` | `int32_t` | Нативное целое, умножаемое на кодированную дробь с насыщением при переполнении. † |
+| `inFract` | `fract32_t` | Кодированная дробь, используемая как множитель либо обращаемая перестановкой числителя и знаменателя. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -1532,8 +1500,8 @@ number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inVal` | `uint32_t` | — |
-| `inFract` | `fract32_t` | — |
+| `inVal` | `uint32_t` | Нативное целое, умножаемое на кодированную дробь с насыщением при переполнении. † |
+| `inFract` | `fract32_t` | Кодированная дробь, используемая как множитель либо обращаемая перестановкой числителя и знаменателя. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1565,7 +1533,7 @@ number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inVal` | `uint32_t` | — |
+| `inVal` | `uint32_t` | Беззнаковое целое для вычисления двоичного логарифма. † |
 
 **Тип результата LMX:** `uint32_t`.
 

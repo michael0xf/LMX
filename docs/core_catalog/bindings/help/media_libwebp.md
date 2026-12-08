@@ -15,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `yuv_color_space` | `@const_SharpYuvColorSpace` | — |
-| `matrix` | `@SharpYuvConversionMatrix` | — |
+| `yuv_color_space` | `@const_SharpYuvColorSpace` | YUV colour-space definition containing luma coefficients, sample depth and range. † |
+| `matrix` | `@SharpYuvConversionMatrix` | Destination for the calculated RGB-to-YUV conversion coefficients. † |
 
 ```c
 SHARPYUV_EXTERN void SharpYuvComputeConversionMatrix ( const SharpYuvColorSpace * yuv_color_space , SharpYuvConversionMatrix * matrix )
@@ -93,22 +93,22 @@ Source: [sharpyuv.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r_ptr` | `const_void_ptr` | — |
-| `g_ptr` | `const_void_ptr` | — |
-| `b_ptr` | `const_void_ptr` | — |
-| `rgb_step` | `int` | — |
-| `rgb_stride` | `int` | — |
-| `rgb_bit_depth` | `int` | — |
-| `y_ptr` | `@` | — |
-| `y_stride` | `int` | — |
-| `u_ptr` | `@` | — |
-| `u_stride` | `int` | — |
-| `v_ptr` | `@` | — |
-| `v_stride` | `int` | — |
-| `yuv_bit_depth` | `int` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
-| `options` | `@const_SharpYuvOptions` | — |
+| `r_ptr` | `const_void_ptr` | Input red-channel samples, stored as 8-bit or 16-bit elements according to rgb_bit_depth. † |
+| `g_ptr` | `const_void_ptr` | Input green-channel samples, stored as 8-bit or 16-bit elements according to rgb_bit_depth. † |
+| `b_ptr` | `const_void_ptr` | Input blue-channel samples, stored as 8-bit or 16-bit elements according to rgb_bit_depth. † |
+| `rgb_step` | `int` | Byte distance between horizontally adjacent input pixels for each RGB channel. † |
+| `rgb_stride` | `int` | Byte distance between consecutive input rows for each RGB channel. † |
+| `rgb_bit_depth` | `int` | Bit depth of an input RGB component: 8, 10, 12 or 16 bits. † |
+| `y_ptr` | `@` | Destination luma samples, stored according to yuv_bit_depth. † |
+| `y_stride` | `int` | Byte distance between rows of the output luma plane. † |
+| `u_ptr` | `@` | Destination U chroma samples, stored according to yuv_bit_depth. † |
+| `u_stride` | `int` | Byte distance between rows of the output U chroma plane. † |
+| `v_ptr` | `@` | Destination V chroma samples, stored according to yuv_bit_depth. † |
+| `v_stride` | `int` | Byte distance between rows of the output V chroma plane. † |
+| `yuv_bit_depth` | `int` | Bit depth of an output YUV component: 8, 10 or 12 bits. † |
+| `width` | `int` | Image width in pixels before chroma subsampling. † |
+| `height` | `int` | Image height in pixels before chroma subsampling. † |
+| `options` | `@const_SharpYuvOptions` | Conversion settings selecting the RGB-to-YUV matrix and transfer function. † |
 
 **LMX result type:** `int`.
 
@@ -128,8 +128,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sharpyuv.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L168)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
@@ -140,7 +138,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matrix_type` | `SharpYuvMatrixType` | — |
+| `matrix_type` | `SharpYuvMatrixType` | Identifier of the predefined YUV colour-space matrix to select. † |
 
 **LMX result type:** `@const_SharpYuvConversionMatrix`.
 
@@ -202,8 +200,8 @@ Source: [sharpyuv.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `yuv_matrix` | `@const_SharpYuvConversionMatrix` | — |
-| `options` | `@SharpYuvOptions` | — |
+| `yuv_matrix` | `@const_SharpYuvConversionMatrix` | RGB-to-YUV coefficient matrix retained in the conversion options. † |
+| `options` | `@SharpYuvOptions` | Destination options object initialized with the matrix and default transfer function. † |
 
 **LMX result type:** `int`.
 
@@ -235,9 +233,9 @@ Source: [sharpyuv.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_SharpYuvConversionMatrix` | — |
-| `arg2` | `@SharpYuvOptions` | — |
-| `arg3` | `int` | — |
+| `arg1` | `@const_SharpYuvConversionMatrix` | RGB-to-YUV coefficient matrix retained in the conversion options. † |
+| `arg2` | `@SharpYuvOptions` | Destination options object initialized with the matrix and default transfer function. † |
+| `arg3` | `int` | Caller ABI version used to check compatibility with the linked SharpYuv library. † |
 
 **LMX result type:** `int`.
 
@@ -257,7 +255,7 @@ image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sharpyuv.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L156) · [sharpyuv.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L157)
+Source: [sharpyuv.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L156) · [sharpyuv.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L157) · [sharpyuv.c:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.c#L495)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
@@ -470,8 +468,8 @@ Source: [demux.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_WebPData` | WebP byte-buffer descriptor containing data and its length. † |
-| `arg2` | `@const_WebPAnimDecoderOptions` | — |
-| `arg3` | `int` | — |
+| `arg2` | `@const_WebPAnimDecoderOptions` | Animation decoder settings, including output colour mode and threading choice. † |
+| `arg3` | `int` | Caller ABI version checked against the linked WebP library. † |
 
 **LMX result type:** `@WEBP_NODISCARD_WebPAnimDecoder`.
 
@@ -503,7 +501,7 @@ Source: [demux.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec_options` | `@WebPAnimDecoderOptions` | — |
+| `dec_options` | `@WebPAnimDecoderOptions` | Animation decoder settings, including output colour mode and threading choice. † |
 
 **LMX result type:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -535,8 +533,8 @@ Source: [demux.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@WebPAnimDecoderOptions` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@WebPAnimDecoderOptions` | Animation decoder settings, including output colour mode and threading choice. † |
+| `arg2` | `int` | Caller ABI version checked against the linked WebP library. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -556,7 +554,7 @@ image\libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [demux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L263) · [demux.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L264)
+Source: [demux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L263) · [demux.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L264) · [anim_decode.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/demux/anim_decode.c#L64)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
@@ -838,8 +836,8 @@ Source: [mux.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `arg1` | `int` | Width of the WebP image. † |
 | `arg2` | `int` | Height of the WebP image. † |
-| `arg3` | `@const_WebPAnimEncoderOptions` | — |
-| `arg4` | `int` | — |
+| `arg3` | `@const_WebPAnimEncoderOptions` | Animation encoder settings controlling loop behaviour, key frames, compression and verbosity. † |
+| `arg4` | `int` | Caller ABI version checked against the linked WebP library. † |
 
 **LMX result type:** `@WebPAnimEncoder`.
 
@@ -871,7 +869,7 @@ Source: [mux.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enc_options` | `@WebPAnimEncoderOptions` | — |
+| `enc_options` | `@WebPAnimEncoderOptions` | Animation encoder settings controlling loop behaviour, key frames, compression and verbosity. † |
 
 **LMX result type:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -903,8 +901,8 @@ Source: [mux.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@WebPAnimEncoderOptions` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@WebPAnimEncoderOptions` | Animation encoder settings controlling loop behaviour, key frames, compression and verbosity. † |
+| `arg2` | `int` | Caller ABI version checked against the linked WebP library. † |
 
 **LMX result type:** `int`.
 
@@ -924,7 +922,7 @@ image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L454) · [mux.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L455)
+Source: [mux.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L454) · [mux.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L455) · [anim_encode.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/anim_encode.c#L186)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
@@ -989,7 +987,7 @@ Source: [mux.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
-| `background_rgb` | `uint32_t` | — |
+| `background_rgb` | `uint32_t` | Background colour packed as a 24-bit RGB triplet for compositing transparent pixels. † |
 
 ```c
 WEBP_EXTERN void WebPBlendAlpha ( WebPPicture * picture , uint32_t background_rgb )
@@ -1082,9 +1080,9 @@ Source: [encode.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@WebPConfig` | WebP encoding options and quality settings. † |
-| `arg2` | `WebPPreset` | — |
-| `arg3` | `float` | — |
-| `arg4` | `int` | — |
+| `arg2` | `WebPPreset` | Image-content preset used to initialize encoder parameters. † |
+| `arg3` | `float` | Initial encoding quality factor for the chosen preset. † |
+| `arg4` | `int` | Caller ABI version checked against the linked WebP library. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -1121,7 +1119,7 @@ Source: [config_enc.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `config` | `@WebPConfig` | WebP encoding options and quality settings. † |
-| `level` | `int` | — |
+| `level` | `int` | Lossless effort level from 0 for fastest encoding to 9 for strongest compression. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -1154,8 +1152,8 @@ Source: [encode.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `config` | `@WebPConfig` | WebP encoding options and quality settings. † |
-| `preset` | `WebPPreset` | — |
-| `quality` | `float` | — |
+| `preset` | `WebPPreset` | Image-content preset used to initialize encoder parameters. † |
+| `quality` | `float` | Initial encoding quality factor for the chosen preset. † |
 
 **LMX result type:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -1391,9 +1389,9 @@ Source: [decode.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
 | `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `output_buffer` | `@uint8_t` | — |
+| `output_buffer` | `@uint8_t` | Caller-allocated destination for decoded pixels in the function's specified channel order. † |
 | `output_buffer_size` | `size_t` | Length or extent of the data referenced by `output_buffer`. † |
-| `output_stride` | `int` | — |
+| `output_stride` | `int` | Byte distance between consecutive rows in the output pixel buffer. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1495,9 +1493,9 @@ Source: [decode.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
 | `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `output_buffer` | `@uint8_t` | — |
+| `output_buffer` | `@uint8_t` | Caller-allocated destination for decoded pixels in the function's specified channel order. † |
 | `output_buffer_size` | `size_t` | Length or extent of the data referenced by `output_buffer`. † |
-| `output_stride` | `int` | — |
+| `output_stride` | `int` | Byte distance between consecutive rows in the output pixel buffer. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1529,9 +1527,9 @@ Source: [decode.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
 | `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `output_buffer` | `@uint8_t` | — |
+| `output_buffer` | `@uint8_t` | Caller-allocated destination for decoded pixels in the function's specified channel order. † |
 | `output_buffer_size` | `size_t` | Length or extent of the data referenced by `output_buffer`. † |
-| `output_stride` | `int` | — |
+| `output_stride` | `int` | Byte distance between consecutive rows in the output pixel buffer. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1633,9 +1631,9 @@ Source: [decode.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
 | `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `output_buffer` | `@uint8_t` | — |
+| `output_buffer` | `@uint8_t` | Caller-allocated destination for decoded pixels in the function's specified channel order. † |
 | `output_buffer_size` | `size_t` | Length or extent of the data referenced by `output_buffer`. † |
-| `output_stride` | `int` | — |
+| `output_stride` | `int` | Byte distance between consecutive rows in the output pixel buffer. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1669,9 +1667,9 @@ Source: [decode.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
 | `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `output_buffer` | `@uint8_t` | — |
+| `output_buffer` | `@uint8_t` | Caller-allocated destination for decoded pixels in the function's specified channel order. † |
 | `output_buffer_size` | `size_t` | Length or extent of the data referenced by `output_buffer`. † |
-| `output_stride` | `int` | — |
+| `output_stride` | `int` | Byte distance between consecutive rows in the output pixel buffer. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1709,8 +1707,8 @@ Source: [decode.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `height` | `@int` | Height of the WebP image. † |
 | `u` | `@@uint8_t` | U chrominance plane of the decoded image. † |
 | `v` | `@@uint8_t` | V chrominance plane of the decoded image. † |
-| `stride` | `@int` | — |
-| `uv_stride` | `@int` | — |
+| `stride` | `@int` | Receives the byte distance between consecutive rows of the decoded luma plane. † |
+| `uv_stride` | `@int` | Receives the shared byte distance between consecutive rows in the U and V chroma planes. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1746,13 +1744,13 @@ Source: [decode.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `luma` | `@uint8_t` | Luminance plane of the decoded image. † |
 | `luma_size` | `size_t` | Length or extent of the data referenced by `luma`. † |
-| `luma_stride` | `int` | — |
+| `luma_stride` | `int` | Byte distance between rows in the destination luma plane. † |
 | `u` | `@uint8_t` | U chrominance plane of the decoded image. † |
 | `u_size` | `size_t` | Length or extent of the data referenced by `u`. † |
-| `u_stride` | `int` | — |
+| `u_stride` | `int` | Byte distance between rows of the destination U chroma plane. † |
 | `v` | `@uint8_t` | V chrominance plane of the decoded image. † |
 | `v_size` | `size_t` | Length or extent of the data referenced by `v`. † |
-| `v_stride` | `int` | — |
+| `v_stride` | `int` | Byte distance between rows of the destination V chroma plane. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1847,8 +1845,8 @@ Source: [demux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dmux` | `@const_WebPDemuxer` | WebP container demultiplexer state. † |
-| `fourcc` | `const_char_array_4_parameter` | — |
-| `chunk_number` | `int` | — |
+| `fourcc` | `const_char_array_4_parameter` | Four-byte chunk identifier, such as ICCP, EXIF or XMP followed by a space. † |
+| `chunk_number` | `int` | One-based occurrence number of the requested chunk, or zero for its last occurrence. † |
 | `iter` | `@WebPChunkIterator` | Iterator over chunks in a WebP container. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
@@ -1882,7 +1880,7 @@ Source: [demux.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dmux` | `@const_WebPDemuxer` | WebP container demultiplexer state. † |
-| `frame_number` | `int` | — |
+| `frame_number` | `int` | One-based animation-frame number, or zero for the last frame. † |
 | `iter` | `@WebPIterator` | Iterator over frames in a WebP image container. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
@@ -1916,7 +1914,7 @@ Source: [demux.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dmux` | `@const_WebPDemuxer` | WebP container demultiplexer state. † |
-| `feature` | `WebPFormatFeature` | — |
+| `feature` | `WebPFormatFeature` | Container feature to query, such as canvas dimensions, loop count or format flags. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1949,9 +1947,9 @@ Source: [demux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_WebPData` | WebP byte-buffer descriptor containing data and its length. † |
-| `arg2` | `int` | — |
-| `arg3` | `@WebPDemuxState` | — |
-| `arg4` | `int` | — |
+| `arg2` | `int` | Nonzero permits creating a demuxer from incomplete container data. † |
+| `arg3` | `@WebPDemuxState` | Receives the demuxing state indicating header progress, complete parsing or an error. † |
+| `arg4` | `int` | Caller ABI version checked against the linked WebP library. † |
 
 **LMX result type:** `@WEBP_NODISCARD_WebPDemuxer`.
 
@@ -2048,7 +2046,7 @@ Source: [demux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `@const_WebPData` | WebP byte-buffer descriptor containing data and its length. † |
-| `state` | `@WebPDemuxState` | — |
+| `state` | `@WebPDemuxState` | Receives the demuxing state indicating header progress, complete parsing or an error. † |
 
 **LMX result type:** `@WEBP_NODISCARD_WEBP_INLINE_WebPDemuxer`.
 
@@ -2244,11 +2242,11 @@ Source: [encode.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bgr` | `const_uint8_t_ptr` | — |
+| `bgr` | `const_uint8_t_ptr` | Input pixels packed in BGR channel order. † |
 | `width` | `int` | Width of the WebP image. † |
 | `height` | `int` | Height of the WebP image. † |
-| `stride` | `int` | — |
-| `quality_factor` | `float` | — |
+| `stride` | `int` | Byte distance between consecutive rows of the input pixels. † |
+| `quality_factor` | `float` | Lossy encoding quality from 0 to 100, with larger values retaining more detail. † |
 | `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
@@ -2279,11 +2277,11 @@ Source: [encode.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bgra` | `const_uint8_t_ptr` | — |
+| `bgra` | `const_uint8_t_ptr` | Input pixels packed in BGRA channel order. † |
 | `width` | `int` | Width of the WebP image. † |
 | `height` | `int` | Height of the WebP image. † |
-| `stride` | `int` | — |
-| `quality_factor` | `float` | — |
+| `stride` | `int` | Byte distance between consecutive rows of the input pixels. † |
+| `quality_factor` | `float` | Lossy encoding quality from 0 to 100, with larger values retaining more detail. † |
 | `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
@@ -2314,10 +2312,10 @@ Source: [encode.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bgr` | `const_uint8_t_ptr` | — |
+| `bgr` | `const_uint8_t_ptr` | Input pixels packed in BGR channel order. † |
 | `width` | `int` | Width of the WebP image. † |
 | `height` | `int` | Height of the WebP image. † |
-| `stride` | `int` | — |
+| `stride` | `int` | Byte distance between consecutive rows of the input pixels. † |
 | `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
@@ -2348,10 +2346,10 @@ Source: [encode.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bgra` | `const_uint8_t_ptr` | — |
+| `bgra` | `const_uint8_t_ptr` | Input pixels packed in BGRA channel order. † |
 | `width` | `int` | Width of the WebP image. † |
 | `height` | `int` | Height of the WebP image. † |
-| `stride` | `int` | — |
+| `stride` | `int` | Byte distance between consecutive rows of the input pixels. † |
 | `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
@@ -2382,10 +2380,10 @@ Source: [encode.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rgb` | `const_uint8_t_ptr` | — |
+| `rgb` | `const_uint8_t_ptr` | Input pixels packed in RGB channel order. † |
 | `width` | `int` | Width of the WebP image. † |
 | `height` | `int` | Height of the WebP image. † |
-| `stride` | `int` | — |
+| `stride` | `int` | Byte distance between consecutive rows of the input pixels. † |
 | `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
@@ -2418,10 +2416,10 @@ Source: [encode.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rgba` | `const_uint8_t_ptr` | — |
+| `rgba` | `const_uint8_t_ptr` | Input pixels packed in RGBA channel order. † |
 | `width` | `int` | Width of the WebP image. † |
 | `height` | `int` | Height of the WebP image. † |
-| `stride` | `int` | — |
+| `stride` | `int` | Byte distance between consecutive rows of the input pixels. † |
 | `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
@@ -2452,11 +2450,11 @@ Source: [encode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rgb` | `const_uint8_t_ptr` | — |
+| `rgb` | `const_uint8_t_ptr` | Input pixels packed in RGB channel order. † |
 | `width` | `int` | Width of the WebP image. † |
 | `height` | `int` | Height of the WebP image. † |
-| `stride` | `int` | — |
-| `quality_factor` | `float` | — |
+| `stride` | `int` | Byte distance between consecutive rows of the input pixels. † |
+| `quality_factor` | `float` | Lossy encoding quality from 0 to 100, with larger values retaining more detail. † |
 | `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
@@ -2496,11 +2494,11 @@ Source: [encode.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rgba` | `const_uint8_t_ptr` | — |
+| `rgba` | `const_uint8_t_ptr` | Input pixels packed in RGBA channel order. † |
 | `width` | `int` | Width of the WebP image. † |
 | `height` | `int` | Height of the WebP image. † |
-| `stride` | `int` | — |
-| `quality_factor` | `float` | — |
+| `stride` | `int` | Byte distance between consecutive rows of the input pixels. † |
+| `quality_factor` | `float` | Lossy encoding quality from 0 to 100, with larger values retaining more detail. † |
 | `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
@@ -2531,7 +2529,7 @@ Source: [encode.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Buffer allocated by a WebP allocation or decoding function to release. † |
 
 ```c
 WEBP_EXTERN void WebPFree ( void * ptr )
@@ -2734,7 +2732,7 @@ Source: [encode.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
 | `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `features` | `@WebPBitstreamFeatures` | — |
+| `features` | `@WebPBitstreamFeatures` | Receives bitstream properties such as image dimensions, alpha presence, animation and format. † |
 
 **LMX result type:** `VP8StatusCode`.
 
@@ -2788,8 +2786,8 @@ Source: [decode.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `arg1` | `const_uint8_t_ptr` | Encoded WebP image data. † |
 | `arg2` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `arg3` | `@WebPBitstreamFeatures` | — |
-| `arg4` | `int` | — |
+| `arg3` | `@WebPBitstreamFeatures` | Receives bitstream properties such as image dimensions, alpha presence, animation and format. † |
+| `arg4` | `int` | Caller ABI version checked against the linked WebP library. † |
 
 **LMX result type:** `VP8StatusCode`.
 
@@ -2947,10 +2945,10 @@ Source: [decode.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `idec` | `@const_WebPIDecoder` | Incremental WebP decoder state. † |
-| `last_y` | `@int` | — |
+| `last_y` | `@int` | Receives the last row reached by the incremental decoder. † |
 | `width` | `@int` | Width of the WebP image. † |
 | `height` | `@int` | Height of the WebP image. † |
-| `stride` | `@int` | — |
+| `stride` | `@int` | Receives the byte distance between rows of the decoded RGB pixel buffer. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -2983,13 +2981,13 @@ Source: [decode.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `idec` | `@const_WebPIDecoder` | Incremental WebP decoder state. † |
-| `last_y` | `@int` | — |
+| `last_y` | `@int` | Receives the last row reached by the incremental decoder. † |
 | `u` | `@@uint8_t` | U chrominance plane of the decoded image. † |
 | `v` | `@@uint8_t` | V chrominance plane of the decoded image. † |
 | `width` | `@int` | Width of the WebP image. † |
 | `height` | `@int` | Height of the WebP image. † |
-| `stride` | `@int` | — |
-| `uv_stride` | `@int` | — |
+| `stride` | `@int` | Receives the byte distance between consecutive rows of the decoded luma plane. † |
+| `uv_stride` | `@int` | Receives the shared byte distance between consecutive rows in the U and V chroma planes. † |
 
 **LMX result type:** `@WEBP_NODISCARD_WEBP_INLINE_uint8_t`.
 
@@ -3022,15 +3020,15 @@ Source: [decode.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `idec` | `@const_WebPIDecoder` | Incremental WebP decoder state. † |
-| `last_y` | `@int` | — |
+| `last_y` | `@int` | Receives the last row reached by the incremental decoder. † |
 | `u` | `@@uint8_t` | U chrominance plane of the decoded image. † |
 | `v` | `@@uint8_t` | V chrominance plane of the decoded image. † |
-| `a` | `@@uint8_t` | — |
+| `a` | `@@uint8_t` | Receives the alpha-plane pointer, or a null pointer when no alpha information is present. † |
 | `width` | `@int` | Width of the WebP image. † |
 | `height` | `@int` | Height of the WebP image. † |
-| `stride` | `@int` | — |
-| `uv_stride` | `@int` | — |
-| `a_stride` | `@int` | — |
+| `stride` | `@int` | Receives the byte distance between consecutive rows of the decoded luma plane. † |
+| `uv_stride` | `@int` | Receives the shared byte distance between consecutive rows in the U and V chroma planes. † |
+| `a_stride` | `@int` | Receives the byte distance between rows of the alpha plane. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -3097,8 +3095,8 @@ Source: [decode.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `idec` | `@const_WebPIDecoder` | Incremental WebP decoder state. † |
-| `left` | `@int` | — |
-| `top` | `@int` | — |
+| `left` | `@int` | Receives the left pixel coordinate of the currently displayable rectangle. † |
+| `top` | `@int` | Receives the top pixel coordinate of the currently displayable rectangle. † |
 | `width` | `@int` | Width of the WebP image. † |
 | `height` | `@int` | Height of the WebP image. † |
 
@@ -3197,10 +3195,10 @@ Source: [idec_dec.c:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `csp` | `WEBP_CSP_MODE` | — |
-| `output_buffer` | `@uint8_t` | — |
+| `csp` | `WEBP_CSP_MODE` | Output colour mode selecting channel order, alpha handling and sample packing. † |
+| `output_buffer` | `@uint8_t` | Optional preallocated pixel destination, or null to request internal allocation when decoding starts. † |
 | `output_buffer_size` | `size_t` | Length or extent of the data referenced by `output_buffer`. † |
-| `output_stride` | `int` | — |
+| `output_stride` | `int` | Byte distance between consecutive rows in the output pixel buffer. † |
 
 **LMX result type:** `@WEBP_NODISCARD_WebPIDecoder`.
 
@@ -3237,13 +3235,13 @@ Source: [idec_dec.c:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `luma` | `@uint8_t` | Luminance plane of the decoded image. † |
 | `luma_size` | `size_t` | Length or extent of the data referenced by `luma`. † |
-| `luma_stride` | `int` | — |
+| `luma_stride` | `int` | Byte distance between rows in the destination luma plane. † |
 | `u` | `@uint8_t` | U chrominance plane of the decoded image. † |
 | `u_size` | `size_t` | Length or extent of the data referenced by `u`. † |
-| `u_stride` | `int` | — |
+| `u_stride` | `int` | Byte distance between rows of the destination U chroma plane. † |
 | `v` | `@uint8_t` | V chrominance plane of the decoded image. † |
 | `v_size` | `size_t` | Length or extent of the data referenced by `v`. † |
-| `v_stride` | `int` | — |
+| `v_stride` | `int` | Byte distance between rows of the destination V chroma plane. † |
 
 **LMX result type:** `@WEBP_NODISCARD_WebPIDecoder`.
 
@@ -3277,16 +3275,16 @@ Source: [decode.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `luma` | `@uint8_t` | Luminance plane of the decoded image. † |
 | `luma_size` | `size_t` | Length or extent of the data referenced by `luma`. † |
-| `luma_stride` | `int` | — |
+| `luma_stride` | `int` | Byte distance between rows in the destination luma plane. † |
 | `u` | `@uint8_t` | U chrominance plane of the decoded image. † |
 | `u_size` | `size_t` | Length or extent of the data referenced by `u`. † |
-| `u_stride` | `int` | — |
+| `u_stride` | `int` | Byte distance between rows of the destination U chroma plane. † |
 | `v` | `@uint8_t` | V chrominance plane of the decoded image. † |
 | `v_size` | `size_t` | Length or extent of the data referenced by `v`. † |
-| `v_stride` | `int` | — |
-| `a` | `@uint8_t` | — |
+| `v_stride` | `int` | Byte distance between rows of the destination V chroma plane. † |
+| `a` | `@uint8_t` | Optional destination alpha plane, or null when no caller-provided alpha buffer is supplied. † |
 | `a_size` | `size_t` | Length or extent of the data referenced by `a`. † |
-| `a_stride` | `int` | — |
+| `a_stride` | `int` | Byte distance between rows of the caller-provided alpha plane. † |
 
 **LMX result type:** `@WEBP_NODISCARD_WebPIDecoder`.
 
@@ -3385,7 +3383,7 @@ Source: [decode.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@WebPDecBuffer` | Decoded WebP pixel-buffer descriptor. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Caller ABI version checked against the linked WebP library. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -3453,7 +3451,7 @@ Source: [decode.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@WebPDecoderConfig` | WebP decoder configuration and output description. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Caller ABI version checked against the linked WebP library. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -3488,7 +3486,7 @@ Source: [webp_dec.c:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mode` | `WEBP_CSP_MODE` | — |
+| `mode` | `WEBP_CSP_MODE` | Colour mode tested for alpha support, premultiplied components or RGB representation. † |
 
 **LMX result type:** `int`.
 
@@ -3508,8 +3506,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L171)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
@@ -3520,7 +3516,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mode` | `WEBP_CSP_MODE` | — |
+| `mode` | `WEBP_CSP_MODE` | Colour mode tested for alpha support, premultiplied components or RGB representation. † |
 
 **LMX result type:** `int`.
 
@@ -3552,7 +3548,7 @@ Source: [decode.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mode` | `WEBP_CSP_MODE` | — |
+| `mode` | `WEBP_CSP_MODE` | Colour mode tested for alpha support, premultiplied components or RGB representation. † |
 
 **LMX result type:** `int`.
 
@@ -3572,8 +3568,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L177)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
@@ -3584,7 +3578,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Number of bytes to allocate for a buffer later released with WebPFree. † |
 
 **LMX result type:** `@WEBP_NODISCARD_void`.
 
@@ -3638,7 +3632,7 @@ Source: [utils.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
+| `data` | `const_uint8_t_ptr` | Next block of encoded WebP bytes to append to the memory writer. † |
 | `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `picture` | `@const_WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
@@ -3672,7 +3666,7 @@ Source: [encode.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@WebPMemoryWriter` | — |
+| `writer` | `@WebPMemoryWriter` | Memory-writer state containing the accumulated encoded buffer, its size and capacity. † |
 
 ```c
 WEBP_EXTERN void WebPMemoryWriterClear ( WebPMemoryWriter * writer )
@@ -3702,7 +3696,7 @@ Source: [encode.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@WebPMemoryWriter` | — |
+| `writer` | `@WebPMemoryWriter` | Memory-writer state containing the accumulated encoded buffer, its size and capacity. † |
 
 ```c
 WEBP_EXTERN void WebPMemoryWriterInit ( WebPMemoryWriter * writer )
@@ -3846,8 +3840,8 @@ Source: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_WebPData` | WebP byte-buffer descriptor containing data and its length. † |
-| `arg2` | `int` | — |
-| `arg3` | `int` | — |
+| `arg2` | `int` | Nonzero copies the supplied WebP data, while zero allows the mux object to reference it. † |
+| `arg3` | `int` | Caller ABI version checked against the linked WebP library. † |
 
 **LMX result type:** `@WEBP_NODISCARD_WebPMux`.
 
@@ -4705,7 +4699,7 @@ Source: [mux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Caller ABI version checked against the linked WebP library. † |
 
 **LMX result type:** `@WEBP_NODISCARD_WebPMux`.
 
@@ -4723,9 +4717,7 @@ image\libwebp\WebPNewInternal(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L108)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [mux.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L108) · [muxedit.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L37)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
@@ -4771,8 +4763,8 @@ Source: [encode.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
-| `colorspace` | `WebPEncCSP` | — |
-| `dithering` | `float` | — |
+| `colorspace` | `WebPEncCSP` | Target YUV colour-space and alpha-mode selection. † |
+| `dithering` | `float` | Dither strength from 0 for none to 1 for the maximum. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -4875,8 +4867,8 @@ Source: [encode.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
-| `left` | `int` | — |
-| `top` | `int` | — |
+| `left` | `int` | Left coordinate in source-image pixels of the requested rectangle. † |
+| `top` | `int` | Top coordinate in source-image pixels of the requested rectangle. † |
 | `width` | `int` | Width of the WebP image. † |
 | `height` | `int` | Height of the WebP image. † |
 
@@ -4916,7 +4908,7 @@ Source: [picture_rescale_enc.c:129](https://github.com/michael0xf/LMX/blob/43981
 | `src` | `@const_WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `ref` | `@const_WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `metric_type` | `int` | 0 = PSNR, 1 = SSIM, 2 = LSIM |
-| `result` | `float_array_5_parameter` | — |
+| `result` | `float_array_5_parameter` | Five output distortion values in decibels, ordered B, G, R, alpha and all channels. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5013,8 +5005,8 @@ Source: [picture_csp_enc.c:71](https://github.com/michael0xf/LMX/blob/43981fc237
 | Name | LMX type | Meaning |
 |---|---|---|
 | `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
-| `bgr` | `const_uint8_t_ptr` | — |
-| `bgr_stride` | `int` | — |
+| `bgr` | `const_uint8_t_ptr` | Input pixels packed in BGR channel order. † |
+| `bgr_stride` | `int` | Byte distance between rows of the input BGR pixels. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5049,8 +5041,8 @@ Source: [picture_csp_enc.c:800](https://github.com/michael0xf/LMX/blob/43981fc23
 | Name | LMX type | Meaning |
 |---|---|---|
 | `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
-| `bgra` | `const_uint8_t_ptr` | — |
-| `bgra_stride` | `int` | — |
+| `bgra` | `const_uint8_t_ptr` | Input pixels packed in BGRA channel order. † |
+| `bgra_stride` | `int` | Byte distance between rows of the input BGRA pixels. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5081,8 +5073,8 @@ Source: [encode.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
-| `bgrx` | `const_uint8_t_ptr` | — |
-| `bgrx_stride` | `int` | — |
+| `bgrx` | `const_uint8_t_ptr` | Input pixels packed in BGRX channel order, with the X component ignored. † |
+| `bgrx_stride` | `int` | Byte distance between rows of the input BGRX pixels. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5113,8 +5105,8 @@ Source: [encode.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
-| `rgb` | `const_uint8_t_ptr` | — |
-| `rgb_stride` | `int` | — |
+| `rgb` | `const_uint8_t_ptr` | Input pixels packed in RGB channel order. † |
+| `rgb_stride` | `int` | Byte distance between rows of the input RGB pixels. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5147,8 +5139,8 @@ Source: [encode.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
-| `rgba` | `const_uint8_t_ptr` | — |
-| `rgba_stride` | `int` | — |
+| `rgba` | `const_uint8_t_ptr` | Input pixels packed in RGBA channel order. † |
+| `rgba_stride` | `int` | Byte distance between rows of the input RGBA pixels. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5181,8 +5173,8 @@ Source: [encode.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
-| `rgbx` | `const_uint8_t_ptr` | — |
-| `rgbx_stride` | `int` | — |
+| `rgbx` | `const_uint8_t_ptr` | Input pixels packed in RGBX channel order, with the X component ignored. † |
+| `rgbx_stride` | `int` | Byte distance between rows of the input RGBX pixels. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5247,7 +5239,7 @@ Source: [encode.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Caller ABI version checked against the linked WebP library. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5412,8 +5404,8 @@ Source: [picture_csp_enc.c:664](https://github.com/michael0xf/LMX/blob/43981fc23
 | Name | LMX type | Meaning |
 |---|---|---|
 | `src` | `@const_WebPPicture` | WebP image picture descriptor used by the encoder. † |
-| `left` | `int` | — |
-| `top` | `int` | — |
+| `left` | `int` | Left coordinate in source-image pixels of the requested rectangle. † |
+| `top` | `int` | Top coordinate in source-image pixels of the requested rectangle. † |
 | `width` | `int` | Width of the WebP image. † |
 | `height` | `int` | Height of the WebP image. † |
 | `dst` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
@@ -5483,16 +5475,16 @@ Source: [picture_csp_enc.c:669](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_uint8_t_ptr` | — |
-| `src_stride` | `size_t` | — |
-| `ref` | `const_uint8_t_ptr` | — |
-| `ref_stride` | `size_t` | — |
+| `src` | `const_uint8_t_ptr` | Source image-plane samples to compare with the reference. † |
+| `src_stride` | `size_t` | Byte distance between rows of the corresponding source or reference plane. † |
+| `ref` | `const_uint8_t_ptr` | Reference image-plane samples used by the distortion calculation. † |
+| `ref_stride` | `size_t` | Byte distance between rows of the corresponding source or reference plane. † |
 | `width` | `int` | Width of the WebP image. † |
 | `height` | `int` | Height of the WebP image. † |
-| `x_step` | `size_t` | — |
+| `x_step` | `size_t` | Byte distance between horizontally adjacent samples in the compared planes. † |
 | `type` | `int` | 0 = PSNR, 1 = SSIM, 2 = LSIM |
-| `distortion` | `@float` | — |
-| `result` | `@float` | — |
+| `distortion` | `@float` | Receives the raw accumulated distortion before conversion to the reporting metric. † |
+| `result` | `@float` | Receives the refined logarithmic distortion metric. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 

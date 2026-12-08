@@ -126,7 +126,7 @@ Source: [qcbor_spiffy_decode.h:650](https://github.com/laurencelundblade/QCBOR/b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMe` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
-| `uLabel` | `int64_t` | — |
+| `uLabel` | `int64_t` | Integer key selecting the CBOR map entry to decode. † |
 
 ```c
 void QCBORDecode_EnterArrayFromMapN ( QCBORDecodeContext * pMe , int64_t uLabel )
@@ -144,7 +144,7 @@ document\binary\qcbor\QCBORDecode_EnterArrayFromMapN(input_pMe input_uLabel)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_decode.c:4112](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4112) · [qcbor_spiffy_decode.h:708](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L708)
+Source: [qcbor_decode.c:4112](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4112) · [qcbor_spiffy_decode.h:708](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L708) · [qcbor_decode.c:4112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_decode.c#L4112)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_EnterArrayFromMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L708)
 
@@ -958,8 +958,8 @@ Source: [qcbor_spiffy_decode.h:1660](https://github.com/laurencelundblade/QCBOR/
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
 | `MantissaBuffer` | `UsefulBuf` | Buffer view pairing a data address with its length. † |
 | `pMantissa` | `@UsefulBufC` | Buffer view pairing a data address with its length. † |
-| `pbMantissaIsNegative` | `@native_bool` | — |
-| `pnExponent` | `@int64_t` | — |
+| `pbMantissaIsNegative` | `@native_bool` | Receives whether the decoded arbitrary-precision integer or mantissa has negative sign. † |
+| `pnExponent` | `@int64_t` | Receives the base-2 exponent of the decoded bigfloat value. † |
 
 ```c
 void QCBORDecode_GetBigFloatBigInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBuf MantissaBuffer , UsefulBufC * pMantissa , bool * pbMantissaIsNegative , int64_t * pnExponent )
@@ -992,8 +992,8 @@ Source: [qcbor_spiffy_decode.h:1694](https://github.com/laurencelundblade/QCBOR/
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
 | `MantissaBuffer` | `UsefulBuf` | Buffer view pairing a data address with its length. † |
 | `pMantissa` | `@UsefulBufC` | Buffer view pairing a data address with its length. † |
-| `pbMantissaIsNegative` | `@native_bool` | — |
-| `pnExponent` | `@int64_t` | — |
+| `pbMantissaIsNegative` | `@native_bool` | Receives whether the decoded arbitrary-precision integer or mantissa has negative sign. † |
+| `pnExponent` | `@int64_t` | Receives the base-2 exponent of the decoded bigfloat value. † |
 
 ```c
 void QCBORDecode_GetBigFloatBigInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBuf MantissaBuffer , UsefulBufC * pMantissa , bool * pbMantissaIsNegative , int64_t * pnExponent )
@@ -1025,7 +1025,7 @@ Source: [qcbor_spiffy_decode.h:1703](https://github.com/laurencelundblade/QCBOR/
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
 | `pnMantissa` | `@int64_t` | Mantissa of the CBOR decimal fraction or big-float value. † |
-| `pnExponent` | `@int64_t` | — |
+| `pnExponent` | `@int64_t` | Receives the base-2 exponent of the decoded bigfloat value. † |
 
 ```c
 void QCBORDecode_GetBigFloatInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t * pnMantissa , int64_t * pnExponent )
@@ -1057,7 +1057,7 @@ Source: [qcbor_spiffy_decode.h:1646](https://github.com/laurencelundblade/QCBOR/
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
 | `pnMantissa` | `@int64_t` | Mantissa of the CBOR decimal fraction or big-float value. † |
-| `pnExponent` | `@int64_t` | — |
+| `pnExponent` | `@int64_t` | Receives the base-2 exponent of the decoded bigfloat value. † |
 
 ```c
 void QCBORDecode_GetBigFloatInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t * pnMantissa , int64_t * pnExponent )
@@ -1162,7 +1162,7 @@ Source: [qcbor_spiffy_decode.h:1402](https://github.com/laurencelundblade/QCBOR/
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
 | `pValue` | `@UsefulBufC` | Buffer view pairing a data address with its length. † |
-| `pbIsNegative` | `@native_bool` | — |
+| `pbIsNegative` | `@native_bool` | Receives whether the decoded arbitrary-precision integer or mantissa has negative sign. † |
 
 ```c
 void QCBORDecode_GetBignumInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pValue , bool * pbIsNegative )
@@ -1194,7 +1194,7 @@ Source: [qcbor_spiffy_decode.h:1457](https://github.com/laurencelundblade/QCBOR/
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
 | `pValue` | `@UsefulBufC` | Buffer view pairing a data address with its length. † |
-| `pbIsNegative` | `@native_bool` | — |
+| `pbIsNegative` | `@native_bool` | Receives whether the decoded arbitrary-precision integer or mantissa has negative sign. † |
 
 ```c
 void QCBORDecode_GetBignumInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pValue , bool * pbIsNegative )
@@ -1353,7 +1353,7 @@ Source: [qcbor_decode.c:4563](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `pbBool` | `@native_bool` | — |
+| `pbBool` | `@native_bool` | Receives the decoded CBOR Boolean value. † |
 
 ```c
 void QCBORDecode_GetBoolInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , bool * pbBool )
@@ -1383,7 +1383,7 @@ Source: [qcbor_spiffy_decode.h:1144](https://github.com/laurencelundblade/QCBOR/
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `pbBool` | `@native_bool` | — |
+| `pbBool` | `@native_bool` | Receives the decoded CBOR Boolean value. † |
 
 ```c
 void QCBORDecode_GetBoolInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , bool * pbBool )
@@ -1401,7 +1401,7 @@ document\binary\qcbor\QCBORDecode_GetBoolInMapSZ(input_pCtx input_szLabel input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_decode.c:4589](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4589) · [qcbor_spiffy_decode.h:1149](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1149)
+Source: [qcbor_decode.c:4589](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4589) · [qcbor_spiffy_decode.h:1149](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1149) · [qcbor_decode.c:4589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_decode.c#L4589)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_GetBoolInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1149)
 
@@ -1791,8 +1791,8 @@ Source: [qcbor_spiffy_decode.h:1541](https://github.com/laurencelundblade/QCBOR/
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
 | `MantissaBuffer` | `UsefulBuf` | Buffer view pairing a data address with its length. † |
 | `pbMantissaIsNegative` | `@UsefulBufC` | Buffer view pairing a data address with its length. † |
-| `pbIsNegative` | `@native_bool` | — |
-| `pnExponent` | `@int64_t` | — |
+| `pbIsNegative` | `@native_bool` | Receives whether the decoded arbitrary-precision integer or mantissa has negative sign. † |
+| `pnExponent` | `@int64_t` | Receives the base-10 exponent of the decoded decimal fraction. † |
 
 ```c
 void QCBORDecode_GetDecimalFractionBigInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBuf MantissaBuffer , UsefulBufC * pbMantissaIsNegative , bool * pbIsNegative , int64_t * pnExponent )
@@ -1825,8 +1825,8 @@ Source: [qcbor_spiffy_decode.h:1594](https://github.com/laurencelundblade/QCBOR/
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
 | `MantissaBuffer` | `UsefulBuf` | Buffer view pairing a data address with its length. † |
 | `pMantissa` | `@UsefulBufC` | Buffer view pairing a data address with its length. † |
-| `pbMantissaIsNegative` | `@native_bool` | — |
-| `pnExponent` | `@int64_t` | — |
+| `pbMantissaIsNegative` | `@native_bool` | Receives whether the decoded arbitrary-precision integer or mantissa has negative sign. † |
+| `pnExponent` | `@int64_t` | Receives the base-10 exponent of the decoded decimal fraction. † |
 
 ```c
 void QCBORDecode_GetDecimalFractionBigInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBuf MantissaBuffer , UsefulBufC * pMantissa , bool * pbMantissaIsNegative , int64_t * pnExponent )
@@ -1858,7 +1858,7 @@ Source: [qcbor_spiffy_decode.h:1603](https://github.com/laurencelundblade/QCBOR/
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
 | `pnMantissa` | `@int64_t` | Mantissa of the CBOR decimal fraction or big-float value. † |
-| `pnExponent` | `@int64_t` | — |
+| `pnExponent` | `@int64_t` | Receives the base-10 exponent of the decoded decimal fraction. † |
 
 ```c
 void QCBORDecode_GetDecimalFractionInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t * pnMantissa , int64_t * pnExponent )
@@ -1890,7 +1890,7 @@ Source: [qcbor_spiffy_decode.h:1527](https://github.com/laurencelundblade/QCBOR/
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
 | `pnMantissa` | `@int64_t` | Mantissa of the CBOR decimal fraction or big-float value. † |
-| `pnExponent` | `@int64_t` | — |
+| `pnExponent` | `@int64_t` | Receives the base-10 exponent of the decoded decimal fraction. † |
 
 ```c
 void QCBORDecode_GetDecimalFractionInMapSZ ( QCBORDecodeContext * pMe , const char * szLabel , uint8_t uTagRequirement , int64_t * pnMantissa , int64_t * pnExponent )
@@ -2064,7 +2064,7 @@ Source: [qcbor_spiffy_decode.h:606](https://github.com/laurencelundblade/QCBOR/b
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `pdValue` | `@double` | — |
+| `pdValue` | `@double` | Receives the decoded floating-point numeric value as a double. † |
 
 ```c
 void QCBORDecode_GetDoubleConvertAllInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , double * pdValue )
@@ -2095,7 +2095,7 @@ Source: [qcbor_spiffy_decode.h:635](https://github.com/laurencelundblade/QCBOR/b
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `pdValue` | `@double` | — |
+| `pdValue` | `@double` | Receives the decoded floating-point numeric value as a double. † |
 
 ```c
 void QCBORDecode_GetDoubleConvertAllInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , double * pdValue )
@@ -2126,7 +2126,7 @@ Source: [qcbor_spiffy_decode.h:641](https://github.com/laurencelundblade/QCBOR/b
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `pdValue` | `@double` | — |
+| `pdValue` | `@double` | Receives the decoded floating-point numeric value as a double. † |
 
 ```c
 static void QCBORDecode_GetDoubleConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , double * pdValue )
@@ -2157,7 +2157,7 @@ Source: [qcbor_spiffy_decode.h:594](https://github.com/laurencelundblade/QCBOR/b
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `pdValue` | `@double` | — |
+| `pdValue` | `@double` | Receives the decoded floating-point numeric value as a double. † |
 
 ```c
 static void QCBORDecode_GetDoubleConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , double * pdValue )
@@ -2187,7 +2187,7 @@ Source: [qcbor_spiffy_decode.h:600](https://github.com/laurencelundblade/QCBOR/b
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `pdValue` | `@double` | — |
+| `pdValue` | `@double` | Receives the decoded floating-point numeric value as a double. † |
 
 ```c
 static void QCBORDecode_GetDoubleInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , double * pdValue )
@@ -2217,7 +2217,7 @@ Source: [qcbor_spiffy_decode.h:547](https://github.com/laurencelundblade/QCBOR/b
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `pdValue` | `@double` | — |
+| `pdValue` | `@double` | Receives the decoded floating-point numeric value as a double. † |
 
 ```c
 static void QCBORDecode_GetDoubleInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , double * pdValue )
@@ -2296,7 +2296,7 @@ Source: [qcbor_decode.c:4743](https://github.com/laurencelundblade/QCBOR/blob/7a
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
-| `pnTime` | `@int64_t` | — |
+| `pnTime` | `@int64_t` | Receives the epoch date value as a count of seconds since 1970-01-01 UTC. † |
 
 ```c
 void QCBORDecode_GetEpochDateInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t * pnTime )
@@ -2314,7 +2314,7 @@ document\binary\qcbor\QCBORDecode_GetEpochDateInMapN(input_pCtx input_nLabel inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_decode.c:4757](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4757) · [qcbor_spiffy_decode.h:1351](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1351)
+Source: [qcbor_decode.c:4757](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4757) · [qcbor_spiffy_decode.h:1351](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1351) · [qcbor_decode.c:4757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_decode.c#L4757)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_GetEpochDateInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1351)
 
@@ -2329,7 +2329,7 @@ Source: [qcbor_decode.c:4757](https://github.com/laurencelundblade/QCBOR/blob/7a
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
-| `pnTime` | `@int64_t` | — |
+| `pnTime` | `@int64_t` | Receives the epoch date value as a count of seconds since 1970-01-01 UTC. † |
 
 ```c
 void QCBORDecode_GetEpochDateInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t * pnTime )
@@ -2347,7 +2347,7 @@ document\binary\qcbor\QCBORDecode_GetEpochDateInMapSZ(input_pCtx input_szLabel i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_decode.c:4772](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4772) · [qcbor_spiffy_decode.h:1357](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1357)
+Source: [qcbor_decode.c:4772](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4772) · [qcbor_spiffy_decode.h:1357](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1357) · [qcbor_decode.c:4772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_decode.c#L4772)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_GetEpochDateInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1357)
 
@@ -2398,7 +2398,7 @@ Source: [qcbor_decode.c:4839](https://github.com/laurencelundblade/QCBOR/blob/7a
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
-| `pnDays` | `@int64_t` | — |
+| `pnDays` | `@int64_t` | Receives the epoch date as a count of days relative to 1970-01-01. † |
 
 ```c
 void QCBORDecode_GetEpochDaysInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t * pnDays )
@@ -2416,7 +2416,7 @@ document\binary\qcbor\QCBORDecode_GetEpochDaysInMapN(input_pCtx input_nLabel inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_decode.c:4853](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4853) · [qcbor_spiffy_decode.h:1388](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1388)
+Source: [qcbor_decode.c:4853](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4853) · [qcbor_spiffy_decode.h:1388](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1388) · [qcbor_decode.c:4853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_decode.c#L4853)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_GetEpochDaysInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1388)
 
@@ -2431,7 +2431,7 @@ Source: [qcbor_decode.c:4853](https://github.com/laurencelundblade/QCBOR/blob/7a
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
-| `pnDays` | `@int64_t` | — |
+| `pnDays` | `@int64_t` | Receives the epoch date as a count of days relative to 1970-01-01. † |
 
 ```c
 void QCBORDecode_GetEpochDaysInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t * pnDays )
@@ -2449,7 +2449,7 @@ document\binary\qcbor\QCBORDecode_GetEpochDaysInMapSZ(input_pCtx input_szLabel i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_decode.c:4868](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4868) · [qcbor_spiffy_decode.h:1394](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1394)
+Source: [qcbor_decode.c:4868](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4868) · [qcbor_spiffy_decode.h:1394](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1394) · [qcbor_decode.c:4868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_decode.c#L4868)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_GetEpochDaysInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1394)
 
@@ -2678,7 +2678,7 @@ Source: [qcbor_spiffy_decode.h:300](https://github.com/laurencelundblade/QCBOR/b
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `pnValue` | `@int64_t` | — |
+| `pnValue` | `@int64_t` | Receives the decoded signed integer value, after any conversion requested by this decoder operation. † |
 
 ```c
 void QCBORDecode_GetInt64ConvertAllInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , int64_t * pnValue )
@@ -2709,7 +2709,7 @@ Source: [qcbor_spiffy_decode.h:343](https://github.com/laurencelundblade/QCBOR/b
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `pnValue` | `@int64_t` | — |
+| `pnValue` | `@int64_t` | Receives the decoded signed integer value, after any conversion requested by this decoder operation. † |
 
 ```c
 void QCBORDecode_GetInt64ConvertAllInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , int64_t * pnValue )
@@ -2740,7 +2740,7 @@ Source: [qcbor_spiffy_decode.h:349](https://github.com/laurencelundblade/QCBOR/b
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `pnValue` | `@int64_t` | — |
+| `pnValue` | `@int64_t` | Receives the decoded signed integer value, after any conversion requested by this decoder operation. † |
 
 ```c
 static void QCBORDecode_GetInt64ConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , int64_t * pnValue )
@@ -2771,7 +2771,7 @@ Source: [qcbor_spiffy_decode.h:288](https://github.com/laurencelundblade/QCBOR/b
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `pnValue` | `@int64_t` | — |
+| `pnValue` | `@int64_t` | Receives the decoded signed integer value, after any conversion requested by this decoder operation. † |
 
 ```c
 static void QCBORDecode_GetInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , int64_t * pnValue )
@@ -2801,7 +2801,7 @@ Source: [qcbor_spiffy_decode.h:294](https://github.com/laurencelundblade/QCBOR/b
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `pnValue` | `@int64_t` | — |
+| `pnValue` | `@int64_t` | Receives the decoded signed integer value, after any conversion requested by this decoder operation. † |
 
 ```c
 static void QCBORDecode_GetInt64InMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , int64_t * pnValue )
@@ -2831,7 +2831,7 @@ Source: [qcbor_spiffy_decode.h:235](https://github.com/laurencelundblade/QCBOR/b
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `pnValue` | `@int64_t` | — |
+| `pnValue` | `@int64_t` | Receives the decoded signed integer value, after any conversion requested by this decoder operation. † |
 
 ```c
 static void QCBORDecode_GetInt64InMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , int64_t * pnValue )
@@ -2921,7 +2921,7 @@ Source: [qcbor_decode.c:3531](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `uQcborType` | `uint8_t` | — |
+| `uQcborType` | `uint8_t` | Expected QCBOR item/container type used to validate the selected decoded item. † |
 | `pItem` | `@QCBORItem` | Decoded CBOR item with its type, label and value. † |
 
 ```c
@@ -2940,7 +2940,7 @@ document\binary\qcbor\QCBORDecode_GetItemInMapSZ(input_pCtx input_szLabel input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_decode.c:3570](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3570) · [qcbor_spiffy_decode.h:1007](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1007)
+Source: [qcbor_decode.c:3570](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3570) · [qcbor_spiffy_decode.h:1007](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1007) · [qcbor_decode.c:3570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_decode.c#L3570)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_GetItemInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1007)
 
@@ -3136,7 +3136,7 @@ Source: [qcbor_spiffy_decode.h:1861](https://github.com/laurencelundblade/QCBOR/
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
 | `pMessage` | `@UsefulBufC` | Buffer view pairing a data address with its length. † |
-| `pbIsTag257` | `@native_bool` | — |
+| `pbIsTag257` | `@native_bool` | Receives whether the MIME message uses CBOR tag 257 rather than the text MIME tag. † |
 
 ```c
 static void QCBORDecode_GetMIMEMessageInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pMessage , bool * pbIsTag257 )
@@ -3168,7 +3168,7 @@ Source: [qcbor_spiffy_decode.h:1899](https://github.com/laurencelundblade/QCBOR/
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
 | `pMessage` | `@UsefulBufC` | Buffer view pairing a data address with its length. † |
-| `pbIsTag257` | `@native_bool` | — |
+| `pbIsTag257` | `@native_bool` | Receives whether the MIME message uses CBOR tag 257 rather than the text MIME tag. † |
 
 ```c
 static void QCBORDecode_GetMIMEMessageInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pMessage , bool * pbIsTag257 )
@@ -3752,7 +3752,7 @@ Source: [qcbor_decode.c:4653](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `puSimpleValue` | `@uint8_t` | — |
+| `puSimpleValue` | `@uint8_t` | Receives the CBOR simple-value code. † |
 
 ```c
 void QCBORDecode_GetSimpleInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t * puSimpleValue )
@@ -3770,7 +3770,7 @@ document\binary\qcbor\QCBORDecode_GetSimpleInMapN(input_pCtx input_nLabel input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_decode.c:4664](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4664) · [qcbor_spiffy_decode.h:1218](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1218)
+Source: [qcbor_decode.c:4664](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4664) · [qcbor_spiffy_decode.h:1218](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1218) · [qcbor_decode.c:4664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_decode.c#L4664)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_GetSimpleInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1218)
 
@@ -3784,7 +3784,7 @@ Source: [qcbor_decode.c:4664](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `puSimpleValue` | `@uint8_t` | — |
+| `puSimpleValue` | `@uint8_t` | Receives the CBOR simple-value code. † |
 
 ```c
 void QCBORDecode_GetSimpleInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t * puSimpleValue )
@@ -3802,7 +3802,7 @@ document\binary\qcbor\QCBORDecode_GetSimpleInMapSZ(input_pCtx input_szLabel inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_decode.c:4677](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4677) · [qcbor_spiffy_decode.h:1223](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1223)
+Source: [qcbor_decode.c:4677](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4677) · [qcbor_spiffy_decode.h:1223](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1223) · [qcbor_decode.c:4677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_decode.c#L4677)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_GetSimpleInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1223)
 
@@ -4027,7 +4027,7 @@ Source: [qcbor_spiffy_decode.h:427](https://github.com/laurencelundblade/QCBOR/b
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `puValue` | `@uint64_t` | — |
+| `puValue` | `@uint64_t` | Receives the decoded unsigned integer value, after any conversion requested by this decoder operation. † |
 
 ```c
 void QCBORDecode_GetUInt64ConvertAllInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , uint64_t * puValue )
@@ -4058,7 +4058,7 @@ Source: [qcbor_spiffy_decode.h:446](https://github.com/laurencelundblade/QCBOR/b
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `puValue` | `@uint64_t` | — |
+| `puValue` | `@uint64_t` | Receives the decoded unsigned integer value, after any conversion requested by this decoder operation. † |
 
 ```c
 void QCBORDecode_GetUInt64ConvertAllInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , uint64_t * puValue )
@@ -4089,7 +4089,7 @@ Source: [qcbor_spiffy_decode.h:452](https://github.com/laurencelundblade/QCBOR/b
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `puValue` | `@uint64_t` | — |
+| `puValue` | `@uint64_t` | Receives the decoded unsigned integer value, after any conversion requested by this decoder operation. † |
 
 ```c
 static void QCBORDecode_GetUInt64ConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , uint64_t * puValue )
@@ -4120,7 +4120,7 @@ Source: [qcbor_spiffy_decode.h:415](https://github.com/laurencelundblade/QCBOR/b
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `puValue` | `@uint64_t` | — |
+| `puValue` | `@uint64_t` | Receives the decoded unsigned integer value, after any conversion requested by this decoder operation. † |
 
 ```c
 static void QCBORDecode_GetUInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , uint64_t * puValue )
@@ -4150,7 +4150,7 @@ Source: [qcbor_spiffy_decode.h:421](https://github.com/laurencelundblade/QCBOR/b
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `puValue` | `@uint64_t` | — |
+| `puValue` | `@uint64_t` | Receives the decoded unsigned integer value, after any conversion requested by this decoder operation. † |
 
 ```c
 static void QCBORDecode_GetUInt64InMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint64_t * puValue )
@@ -4180,7 +4180,7 @@ Source: [qcbor_spiffy_decode.h:375](https://github.com/laurencelundblade/QCBOR/b
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `puValue` | `@uint64_t` | — |
+| `puValue` | `@uint64_t` | Receives the decoded unsigned integer value, after any conversion requested by this decoder operation. † |
 
 ```c
 static void QCBORDecode_GetUInt64InMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint64_t * puValue )
@@ -4647,7 +4647,7 @@ Source: [qcbor_decode.c:2717](https://github.com/laurencelundblade/QCBOR/blob/7a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
-| `uType` | `uint8_t` | — |
+| `uType` | `uint8_t` | Expected QCBOR item/container type used to validate the selected decoded item. † |
 | `pItem` | `@QCBORItem` | Decoded CBOR item with its type, label and value. † |
 
 ```c
@@ -4666,7 +4666,7 @@ document\binary\qcbor\QCBORDecode_Private_EnterBoundedMapOrArray(input_pCtx inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_spiffy_decode.h:2068](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2068) · [qcbor_spiffy_decode.h:2070](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2070)
+Source: [qcbor_spiffy_decode.h:2068](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2068) · [qcbor_spiffy_decode.h:2070](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2070) · [qcbor_spiffy_decode.h:2068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h#L2068)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_Private_EnterBoundedMapOrArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2070)
 
@@ -4679,7 +4679,7 @@ Source: [qcbor_spiffy_decode.h:2068](https://github.com/laurencelundblade/QCBOR/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
-| `uType` | `uint8_t` | — |
+| `uType` | `uint8_t` | Expected QCBOR item/container type used to validate the selected decoded item. † |
 
 ```c
 void QCBORDecode_Private_ExitBoundedMapOrArray ( QCBORDecodeContext * pCtx , uint8_t uType )
@@ -4697,7 +4697,7 @@ document\binary\qcbor\QCBORDecode_Private_ExitBoundedMapOrArray(input_pCtx input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_spiffy_decode.h:2074](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2074) · [qcbor_spiffy_decode.h:2076](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2076)
+Source: [qcbor_spiffy_decode.h:2074](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2074) · [qcbor_spiffy_decode.h:2076](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2076) · [qcbor_spiffy_decode.h:2074](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h#L2074)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_Private_ExitBoundedMapOrArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2076)
 
@@ -4710,7 +4710,7 @@ Source: [qcbor_spiffy_decode.h:2074](https://github.com/laurencelundblade/QCBOR/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
-| `uType` | `uint8_t` | — |
+| `uType` | `uint8_t` | Expected QCBOR item/container type used to validate the selected decoded item. † |
 | `pItem` | `@QCBORItem` | Decoded CBOR item with its type, label and value. † |
 | `pEncodedCBOR` | `@UsefulBufC` | Buffer view pairing a data address with its length. † |
 
@@ -4730,7 +4730,7 @@ document\binary\qcbor\QCBORDecode_Private_GetArrayOrMap(input_pCtx input_uType i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_spiffy_decode.h:2274](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2274) · [qcbor_spiffy_decode.h:2276](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2276)
+Source: [qcbor_spiffy_decode.h:2274](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2274) · [qcbor_spiffy_decode.h:2276](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2276) · [qcbor_spiffy_decode.h:2274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h#L2274)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_Private_GetArrayOrMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2276)
 
@@ -4744,7 +4744,7 @@ Source: [qcbor_spiffy_decode.h:2274](https://github.com/laurencelundblade/QCBOR/
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `pValue` | `@double` | — |
+| `pValue` | `@double` | Receives the decoded floating-point numeric value as a double. † |
 | `pItem` | `@QCBORItem` | Decoded CBOR item with its type, label and value. † |
 
 ```c
@@ -4763,7 +4763,7 @@ document\binary\qcbor\QCBORDecode_Private_GetDoubleConvert(input_pCtx input_uCon
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_spiffy_decode.h:2105](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2105) · [qcbor_spiffy_decode.h:2107](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2107)
+Source: [qcbor_spiffy_decode.h:2105](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2105) · [qcbor_spiffy_decode.h:2107](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2107) · [qcbor_spiffy_decode.h:2105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h#L2105)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_Private_GetDoubleConvert](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2107)
 
@@ -4778,7 +4778,7 @@ Source: [qcbor_spiffy_decode.h:2105](https://github.com/laurencelundblade/QCBOR/
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `pdValue` | `@double` | — |
+| `pdValue` | `@double` | Receives the decoded floating-point numeric value as a double. † |
 | `pItem` | `@QCBORItem` | Decoded CBOR item with its type, label and value. † |
 
 ```c
@@ -4797,7 +4797,7 @@ document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapN(input_pCtx inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_spiffy_decode.h:2112](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2112) · [qcbor_spiffy_decode.h:2114](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2114)
+Source: [qcbor_spiffy_decode.h:2112](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2112) · [qcbor_spiffy_decode.h:2114](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2114) · [qcbor_spiffy_decode.h:2112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h#L2112)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_Private_GetDoubleConvertInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2114)
 
@@ -4812,7 +4812,7 @@ Source: [qcbor_spiffy_decode.h:2112](https://github.com/laurencelundblade/QCBOR/
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `pdValue` | `@double` | — |
+| `pdValue` | `@double` | Receives the decoded floating-point numeric value as a double. † |
 | `pItem` | `@QCBORItem` | Decoded CBOR item with its type, label and value. † |
 
 ```c
@@ -4831,7 +4831,7 @@ document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapSZ(input_pCtx inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_spiffy_decode.h:2120](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2120) · [qcbor_spiffy_decode.h:2122](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2122)
+Source: [qcbor_spiffy_decode.h:2120](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2120) · [qcbor_spiffy_decode.h:2122](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2122) · [qcbor_spiffy_decode.h:2120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h#L2120)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_Private_GetDoubleConvertInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2122)
 
@@ -4953,7 +4953,7 @@ Source: [qcbor_decode.c:5633](https://github.com/laurencelundblade/QCBOR/blob/7a
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
 | `pItem` | `@const_QCBORItem` | Decoded CBOR item with its type, label and value. † |
 | `pMessage` | `@UsefulBufC` | Buffer view pairing a data address with its length. † |
-| `pbIsTag257` | `@native_bool` | — |
+| `pbIsTag257` | `@native_bool` | Receives whether the MIME message uses CBOR tag 257 rather than the text MIME tag. † |
 
 **LMX result type:** `QCBORError`.
 
@@ -4973,7 +4973,7 @@ document\binary\qcbor\QCBORDecode_Private_GetMIME(input_uTagRequirement input_pI
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_spiffy_decode.h:2173](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2173) · [qcbor_spiffy_decode.h:2175](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2175)
+Source: [qcbor_spiffy_decode.h:2173](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2173) · [qcbor_spiffy_decode.h:2175](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2175) · [qcbor_spiffy_decode.h:2173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h#L2173)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_Private_GetMIME](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2175)
 
@@ -4986,7 +4986,7 @@ Source: [qcbor_spiffy_decode.h:2173](https://github.com/laurencelundblade/QCBOR/
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
-| `TagSpec` | `QCBOR_Private_TagSpec` | — |
+| `TagSpec` | `QCBOR_Private_TagSpec` | Accepted CBOR tag/type combinations for this tagged-string decoding operation. † |
 | `pBstr` | `@UsefulBufC` | Buffer view pairing a data address with its length. † |
 
 ```c
@@ -5005,7 +5005,7 @@ document\binary\qcbor\QCBORDecode_Private_GetTaggedString(input_pCtx input_TagSp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_spiffy_decode.h:2151](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2151) · [qcbor_spiffy_decode.h:2153](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2153)
+Source: [qcbor_spiffy_decode.h:2151](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2151) · [qcbor_spiffy_decode.h:2153](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2153) · [qcbor_spiffy_decode.h:2151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h#L2151)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_Private_GetTaggedString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2153)
 
@@ -5019,7 +5019,7 @@ Source: [qcbor_spiffy_decode.h:2151](https://github.com/laurencelundblade/QCBOR/
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `TagSpec` | `QCBOR_Private_TagSpec` | — |
+| `TagSpec` | `QCBOR_Private_TagSpec` | Accepted CBOR tag/type combinations for this tagged-string decoding operation. † |
 | `pString` | `@UsefulBufC` | Buffer view pairing a data address with its length. † |
 
 ```c
@@ -5038,7 +5038,7 @@ document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapN(input_pCtx input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_spiffy_decode.h:2158](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2158) · [qcbor_spiffy_decode.h:2160](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2160)
+Source: [qcbor_spiffy_decode.h:2158](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2158) · [qcbor_spiffy_decode.h:2160](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2160) · [qcbor_spiffy_decode.h:2158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h#L2158)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_Private_GetTaggedStringInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2160)
 
@@ -5052,7 +5052,7 @@ Source: [qcbor_spiffy_decode.h:2158](https://github.com/laurencelundblade/QCBOR/
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `TagSpec` | `QCBOR_Private_TagSpec` | — |
+| `TagSpec` | `QCBOR_Private_TagSpec` | Accepted CBOR tag/type combinations for this tagged-string decoding operation. † |
 | `pString` | `@UsefulBufC` | Buffer view pairing a data address with its length. † |
 
 ```c
@@ -5071,7 +5071,7 @@ document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapSZ(input_pCtx inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_spiffy_decode.h:2165](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2165) · [qcbor_spiffy_decode.h:2167](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2167)
+Source: [qcbor_spiffy_decode.h:2165](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2165) · [qcbor_spiffy_decode.h:2167](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2167) · [qcbor_spiffy_decode.h:2165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h#L2165)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_Private_GetTaggedStringInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2167)
 
@@ -5085,7 +5085,7 @@ Source: [qcbor_spiffy_decode.h:2165](https://github.com/laurencelundblade/QCBOR/
 |---|---|---|
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `puValue` | `@uint64_t` | — |
+| `puValue` | `@uint64_t` | Receives the decoded unsigned integer value, after any conversion requested by this decoder operation. † |
 | `pItem` | `@QCBORItem` | Decoded CBOR item with its type, label and value. † |
 
 ```c
@@ -5104,7 +5104,7 @@ document\binary\qcbor\QCBORDecode_Private_GetUInt64Convert(input_pCtx input_uCon
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_spiffy_decode.h:2043](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2043) · [qcbor_spiffy_decode.h:2045](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2045)
+Source: [qcbor_spiffy_decode.h:2043](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2043) · [qcbor_spiffy_decode.h:2045](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2045) · [qcbor_spiffy_decode.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h#L2043)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_Private_GetUInt64Convert](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2045)
 
@@ -5119,7 +5119,7 @@ Source: [qcbor_spiffy_decode.h:2043](https://github.com/laurencelundblade/QCBOR/
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `puValue` | `@uint64_t` | — |
+| `puValue` | `@uint64_t` | Receives the decoded unsigned integer value, after any conversion requested by this decoder operation. † |
 | `pItem` | `@QCBORItem` | Decoded CBOR item with its type, label and value. † |
 
 ```c
@@ -5138,7 +5138,7 @@ document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapN(input_pCtx inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_spiffy_decode.h:2051](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2051) · [qcbor_spiffy_decode.h:2053](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2053)
+Source: [qcbor_spiffy_decode.h:2051](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2051) · [qcbor_spiffy_decode.h:2053](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2053) · [qcbor_spiffy_decode.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h#L2051)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_Private_GetUInt64ConvertInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2053)
 
@@ -5153,7 +5153,7 @@ Source: [qcbor_spiffy_decode.h:2051](https://github.com/laurencelundblade/QCBOR/
 | `pCtx` | `@QCBORDecodeContext` | CBOR decoder context that tracks the encoded input and current decoding position. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uConvertTypes` | `uint32_t` | Flags selecting the allowed numeric conversions. † |
-| `puValue` | `@uint64_t` | — |
+| `puValue` | `@uint64_t` | Receives the decoded unsigned integer value, after any conversion requested by this decoder operation. † |
 | `pItem` | `@QCBORItem` | Decoded CBOR item with its type, label and value. † |
 
 ```c
@@ -5172,7 +5172,7 @@ document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapSZ(input_pCtx inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_spiffy_decode.h:2060](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2060) · [qcbor_spiffy_decode.h:2062](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2062)
+Source: [qcbor_spiffy_decode.h:2060](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2060) · [qcbor_spiffy_decode.h:2062](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2062) · [qcbor_spiffy_decode.h:2060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h#L2060)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBORDecode_Private_GetUInt64ConvertInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2062)
 
@@ -6640,7 +6640,7 @@ Source: [qcbor_encode.h:885](https://github.com/laurencelundblade/QCBOR/blob/7a2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
-| `nDate` | `int64_t` | — |
+| `nDate` | `int64_t` | Epoch date to encode, measured in seconds since 1970-01-01 UTC. † |
 
 ```c
 static void QCBOREncode_AddDateEpoch ( QCBOREncodeContext * pCtx , int64_t nDate )
@@ -6658,7 +6658,7 @@ document\binary\qcbor\QCBOREncode_AddDateEpoch(input_pCtx input_nDate)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2264](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2264) · [qcbor_encode.h:2266](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2266)
+Source: [qcbor_encode.h:2264](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2264) · [qcbor_encode.h:2266](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2266) · [qcbor_encode.h:2264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2264)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_AddDateEpoch](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2266)
 
@@ -6672,7 +6672,7 @@ Source: [qcbor_encode.h:2264](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `nDate` | `int64_t` | — |
+| `nDate` | `int64_t` | Epoch date to encode, measured in seconds since 1970-01-01 UTC. † |
 
 ```c
 static void QCBOREncode_AddDateEpochToMap ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nDate )
@@ -6690,7 +6690,7 @@ document\binary\qcbor\QCBOREncode_AddDateEpochToMap(input_pCtx input_szLabel inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2268](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2268) · [qcbor_encode.h:2270](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2270)
+Source: [qcbor_encode.h:2268](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2268) · [qcbor_encode.h:2270](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2270) · [qcbor_encode.h:2268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2268)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_AddDateEpochToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2270)
 
@@ -6704,7 +6704,7 @@ Source: [qcbor_encode.h:2268](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `nDate` | `int64_t` | — |
+| `nDate` | `int64_t` | Epoch date to encode, measured in seconds since 1970-01-01 UTC. † |
 
 ```c
 static void QCBOREncode_AddDateEpochToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , int64_t nDate )
@@ -6722,7 +6722,7 @@ document\binary\qcbor\QCBOREncode_AddDateEpochToMapN(input_pCtx input_nLabel inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2272](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2272) · [qcbor_encode.h:2274](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2274)
+Source: [qcbor_encode.h:2272](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2272) · [qcbor_encode.h:2274](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2274) · [qcbor_encode.h:2272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2272)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_AddDateEpochToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2274)
 
@@ -7092,7 +7092,7 @@ Source: [qcbor_encode.h:699](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `dNum` | `double` | — |
+| `dNum` | `double` | Floating-point numeric value to encode as the CBOR item or map-entry value. † |
 
 ```c
 static void QCBOREncode_AddDoubleNoPreferredToMap ( QCBOREncodeContext * pCtx , const char * szLabel , double dNum )
@@ -7110,7 +7110,7 @@ document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(input_pCtx input_szL
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2255](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2255) · [qcbor_encode.h:2257](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2257)
+Source: [qcbor_encode.h:2255](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2255) · [qcbor_encode.h:2257](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2257) · [qcbor_encode.h:2255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2255)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_AddDoubleNoPreferredToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2257)
 
@@ -7124,7 +7124,7 @@ Source: [qcbor_encode.h:2255](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `dNum` | `double` | — |
+| `dNum` | `double` | Floating-point numeric value to encode as the CBOR item or map-entry value. † |
 
 ```c
 static void QCBOREncode_AddDoubleNoPreferredToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , double dNum )
@@ -7154,7 +7154,7 @@ Source: [qcbor_encode.h:720](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `dNum` | `double` | — |
+| `dNum` | `double` | Floating-point numeric value to encode as the CBOR item or map-entry value. † |
 
 ```c
 static void QCBOREncode_AddDoubleNoPreferredToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , double dNum )
@@ -7184,7 +7184,7 @@ Source: [qcbor_encode.h:717](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `dNum` | `double` | — |
+| `dNum` | `double` | Floating-point numeric value to encode as the CBOR item or map-entry value. † |
 
 ```c
 static void QCBOREncode_AddDoubleToMap ( QCBOREncodeContext * pCtx , const char * szLabel , double dNum )
@@ -7202,7 +7202,7 @@ document\binary\qcbor\QCBOREncode_AddDoubleToMap(input_pCtx input_szLabel input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2247](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2247) · [qcbor_encode.h:2249](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2249)
+Source: [qcbor_encode.h:2247](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2247) · [qcbor_encode.h:2249](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2249) · [qcbor_encode.h:2247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2247)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_AddDoubleToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2249)
 
@@ -7216,7 +7216,7 @@ Source: [qcbor_encode.h:2247](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `dNum` | `double` | — |
+| `dNum` | `double` | Floating-point numeric value to encode as the CBOR item or map-entry value. † |
 
 ```c
 static void QCBOREncode_AddDoubleToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , double dNum )
@@ -7246,7 +7246,7 @@ Source: [qcbor_encode.h:673](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `dNum` | `double` | — |
+| `dNum` | `double` | Floating-point numeric value to encode as the CBOR item or map-entry value. † |
 
 ```c
 static void QCBOREncode_AddDoubleToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , double dNum )
@@ -7461,7 +7461,7 @@ Source: [qcbor_encode.h:723](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `fNum` | `float` | — |
+| `fNum` | `float` | Floating-point numeric value to encode as the CBOR item or map-entry value. † |
 
 ```c
 static void QCBOREncode_AddFloatNoPreferredToMap ( QCBOREncodeContext * pCtx , const char * szLabel , float fNum )
@@ -7479,7 +7479,7 @@ document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(input_pCtx input_szLa
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2259](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2259) · [qcbor_encode.h:2261](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2261)
+Source: [qcbor_encode.h:2259](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2259) · [qcbor_encode.h:2261](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2261) · [qcbor_encode.h:2259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2259)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_AddFloatNoPreferredToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2261)
 
@@ -7493,7 +7493,7 @@ Source: [qcbor_encode.h:2259](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `fNum` | `float` | — |
+| `fNum` | `float` | Floating-point numeric value to encode as the CBOR item or map-entry value. † |
 
 ```c
 static void QCBOREncode_AddFloatNoPreferredToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , float fNum )
@@ -7523,7 +7523,7 @@ Source: [qcbor_encode.h:744](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `fNum` | `float` | — |
+| `fNum` | `float` | Floating-point numeric value to encode as the CBOR item or map-entry value. † |
 
 ```c
 static void QCBOREncode_AddFloatNoPreferredToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , float fNum )
@@ -7553,7 +7553,7 @@ Source: [qcbor_encode.h:741](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `fNum` | `float` | — |
+| `fNum` | `float` | Floating-point numeric value to encode as the CBOR item or map-entry value. † |
 
 ```c
 static void QCBOREncode_AddFloatToMap ( QCBOREncodeContext * pCtx , const char * szLabel , float fNum )
@@ -7571,7 +7571,7 @@ document\binary\qcbor\QCBOREncode_AddFloatToMap(input_pCtx input_szLabel input_f
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2251](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2251) · [qcbor_encode.h:2253](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2253)
+Source: [qcbor_encode.h:2251](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2251) · [qcbor_encode.h:2253](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2253) · [qcbor_encode.h:2251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2251)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_AddFloatToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2253)
 
@@ -7585,7 +7585,7 @@ Source: [qcbor_encode.h:2251](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `dNum` | `float` | — |
+| `dNum` | `float` | Floating-point numeric value to encode as the CBOR item or map-entry value. † |
 
 ```c
 static void QCBOREncode_AddFloatToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , float dNum )
@@ -7615,7 +7615,7 @@ Source: [qcbor_encode.h:696](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `fNum` | `float` | — |
+| `fNum` | `float` | Floating-point numeric value to encode as the CBOR item or map-entry value. † |
 
 ```c
 static void QCBOREncode_AddFloatToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , float fNum )
@@ -7676,7 +7676,7 @@ Source: [qcbor_encode.h:489](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `nNum` | `int64_t` | — |
+| `nNum` | `int64_t` | Signed integer value to encode as the CBOR map-entry value. † |
 
 ```c
 static void QCBOREncode_AddInt64ToMap ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nNum )
@@ -7694,7 +7694,7 @@ document\binary\qcbor\QCBOREncode_AddInt64ToMap(input_pCtx input_szLabel input_n
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2230](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2230) · [qcbor_encode.h:2232](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2232)
+Source: [qcbor_encode.h:2230](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2230) · [qcbor_encode.h:2232](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2232) · [qcbor_encode.h:2230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2230)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_AddInt64ToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2232)
 
@@ -7708,7 +7708,7 @@ Source: [qcbor_encode.h:2230](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `nNum` | `int64_t` | — |
+| `nNum` | `int64_t` | Signed integer value to encode as the CBOR map-entry value. † |
 
 ```c
 static void QCBOREncode_AddInt64ToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , int64_t nNum )
@@ -7738,7 +7738,7 @@ Source: [qcbor_encode.h:536](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `nNum` | `int64_t` | — |
+| `nNum` | `int64_t` | Signed integer value to encode as the CBOR map-entry value. † |
 
 ```c
 static void QCBOREncode_AddInt64ToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nNum )
@@ -8298,7 +8298,7 @@ Source: [qcbor_encode.h:611](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `szString` | `const_char_ptr` | — |
+| `szString` | `const_char_ptr` | NUL-terminated UTF-8 text to encode as the CBOR string value. † |
 
 ```c
 static void QCBOREncode_AddSZStringToMap ( QCBOREncodeContext * pCtx , const char * szLabel , const char * szString )
@@ -8316,7 +8316,7 @@ document\binary\qcbor\QCBOREncode_AddSZStringToMap(input_pCtx input_szLabel inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2242](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2242) · [qcbor_encode.h:2244](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2244)
+Source: [qcbor_encode.h:2242](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2242) · [qcbor_encode.h:2244](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2244) · [qcbor_encode.h:2242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2242)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_AddSZStringToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2244)
 
@@ -8330,7 +8330,7 @@ Source: [qcbor_encode.h:2242](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `szString` | `const_char_ptr` | — |
+| `szString` | `const_char_ptr` | NUL-terminated UTF-8 text to encode as the CBOR string value. † |
 
 ```c
 static void QCBOREncode_AddSZStringToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , const char * szString )
@@ -8360,7 +8360,7 @@ Source: [qcbor_encode.h:626](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `szString` | `const_char_ptr` | — |
+| `szString` | `const_char_ptr` | NUL-terminated UTF-8 text to encode as the CBOR string value. † |
 
 ```c
 static void QCBOREncode_AddSZStringToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , const char * szString )
@@ -8421,7 +8421,7 @@ Source: [qcbor_encode.h:1606](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `uSimple` | `const_uint8_t` | — |
+| `uSimple` | `const_uint8_t` | CBOR simple-value code to encode. † |
 
 ```c
 static void QCBOREncode_AddSimpleToMap ( QCBOREncodeContext * pCtx , const char * szLabel , const uint8_t uSimple )
@@ -8439,7 +8439,7 @@ document\binary\qcbor\QCBOREncode_AddSimpleToMap(input_pCtx input_szLabel input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2510](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2510) · [qcbor_encode.h:2512](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2512)
+Source: [qcbor_encode.h:2510](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2510) · [qcbor_encode.h:2512](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2512) · [qcbor_encode.h:2510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2510)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_AddSimpleToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2512)
 
@@ -8453,7 +8453,7 @@ Source: [qcbor_encode.h:2510](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `nLabel` | `const_int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `uSimple` | `const_uint8_t` | — |
+| `uSimple` | `const_uint8_t` | CBOR simple-value code to encode. † |
 
 ```c
 static void QCBOREncode_AddSimpleToMapN ( QCBOREncodeContext * pCtx , const int64_t nLabel , const uint8_t uSimple )
@@ -8483,7 +8483,7 @@ Source: [qcbor_encode.h:1633](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `uSimple` | `const_uint8_t` | — |
+| `uSimple` | `const_uint8_t` | CBOR simple-value code to encode. † |
 
 ```c
 static void QCBOREncode_AddSimpleToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , const uint8_t uSimple )
@@ -9051,7 +9051,7 @@ Source: [qcbor_encode.h:775](https://github.com/laurencelundblade/QCBOR/blob/7a2
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
-| `nDate` | `int64_t` | — |
+| `nDate` | `int64_t` | Epoch date to encode, measured in seconds since 1970-01-01 UTC. † |
 
 ```c
 static void QCBOREncode_AddTDateEpochToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t nDate )
@@ -9082,7 +9082,7 @@ Source: [qcbor_encode.h:821](https://github.com/laurencelundblade/QCBOR/blob/7a2
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
-| `nDate` | `int64_t` | — |
+| `nDate` | `int64_t` | Epoch date to encode, measured in seconds since 1970-01-01 UTC. † |
 
 ```c
 static void QCBOREncode_AddTDateEpochToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t nDate )
@@ -9243,7 +9243,7 @@ Source: [qcbor_encode.h:830](https://github.com/laurencelundblade/QCBOR/blob/7a2
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
-| `nDays` | `int64_t` | — |
+| `nDays` | `int64_t` | Epoch date to encode, measured in days relative to 1970-01-01. † |
 
 ```c
 static void QCBOREncode_AddTDaysEpochToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t nDays )
@@ -9274,7 +9274,7 @@ Source: [qcbor_encode.h:860](https://github.com/laurencelundblade/QCBOR/blob/7a2
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
 | `uTagRequirement` | `uint8_t` | Policy for whether the CBOR semantic tag is required, allowed or prohibited. † |
-| `nDays` | `int64_t` | — |
+| `nDays` | `int64_t` | Epoch date to encode, measured in days relative to 1970-01-01. † |
 
 ```c
 static void QCBOREncode_AddTDaysEpochToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t nDays )
@@ -10327,7 +10327,7 @@ Source: [qcbor_encode.h:539](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `uNum` | `uint64_t` | — |
+| `uNum` | `uint64_t` | Unsigned integer value to encode as the CBOR map-entry value. † |
 
 ```c
 static void QCBOREncode_AddUInt64ToMap ( QCBOREncodeContext * pCtx , const char * szLabel , uint64_t uNum )
@@ -10345,7 +10345,7 @@ document\binary\qcbor\QCBOREncode_AddUInt64ToMap(input_pCtx input_szLabel input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2234](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2234) · [qcbor_encode.h:2236](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2236)
+Source: [qcbor_encode.h:2234](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2234) · [qcbor_encode.h:2236](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2236) · [qcbor_encode.h:2234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2234)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_AddUInt64ToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2236)
 
@@ -10359,7 +10359,7 @@ Source: [qcbor_encode.h:2234](https://github.com/laurencelundblade/QCBOR/blob/7a
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `nLabel` | `int64_t` | Integer label selecting the entry in a CBOR map. † |
-| `uNum` | `uint64_t` | — |
+| `uNum` | `uint64_t` | Unsigned integer value to encode as the CBOR map-entry value. † |
 
 ```c
 static void QCBOREncode_AddUInt64ToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint64_t uNum )
@@ -10389,7 +10389,7 @@ Source: [qcbor_encode.h:560](https://github.com/laurencelundblade/QCBOR/blob/7a2
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
 | `szLabel` | `const_char_ptr` | Text label selecting the entry in a CBOR map. † |
-| `uNum` | `uint64_t` | — |
+| `uNum` | `uint64_t` | Unsigned integer value to encode as the CBOR map-entry value. † |
 
 ```c
 static void QCBOREncode_AddUInt64ToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint64_t uNum )
@@ -11924,7 +11924,7 @@ Source: [qcbor_encode.h:1821](https://github.com/laurencelundblade/QCBOR/blob/7a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
-| `uMajorType` | `uint8_t` | — |
+| `uMajorType` | `uint8_t` | CBOR major-type code selecting the byte/string or array/map encoding operation. † |
 | `Bytes` | `UsefulBufC` | Buffer view pairing a data address with its length. † |
 
 ```c
@@ -11943,7 +11943,7 @@ document\binary\qcbor\QCBOREncode_Private_AddBuffer(input_pCtx input_uMajorType 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2562](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2562) · [qcbor_encode.h:2564](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2564)
+Source: [qcbor_encode.h:2562](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2562) · [qcbor_encode.h:2564](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2564) · [qcbor_encode.h:2562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2562)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_Private_AddBuffer](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2564)
 
@@ -11956,11 +11956,11 @@ Source: [qcbor_encode.h:2562](https://github.com/laurencelundblade/QCBOR/blob/7a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
-| `uTag` | `uint64_t` | — |
+| `uTag` | `uint64_t` | CBOR semantic tag identifying the exponent/mantissa numeric representation. † |
 | `BigNumMantissa` | `UsefulBufC` | Buffer view pairing a data address with its length. † |
-| `bBigNumIsNegative` | `native_bool` | — |
+| `bBigNumIsNegative` | `native_bool` | Sign flag for the arbitrary-precision mantissa being encoded. † |
 | `nMantissa` | `int64_t` | Mantissa of the CBOR decimal fraction or big-float value. † |
-| `nExponent` | `int64_t` | — |
+| `nExponent` | `int64_t` | Exponent to encode together with the mantissa, interpreted according to the selected numeric CBOR tag. † |
 
 ```c
 void QCBOREncode_Private_AddExpMantissa ( QCBOREncodeContext * pCtx , uint64_t uTag , UsefulBufC BigNumMantissa , bool bBigNumIsNegative , int64_t nMantissa , int64_t nExponent )
@@ -11978,7 +11978,7 @@ document\binary\qcbor\QCBOREncode_Private_AddExpMantissa(input_pCtx input_uTag i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2603](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2603) · [qcbor_encode.h:2605](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2605)
+Source: [qcbor_encode.h:2603](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2603) · [qcbor_encode.h:2605](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2605) · [qcbor_encode.h:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2603)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_Private_AddExpMantissa](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2605)
 
@@ -12124,7 +12124,7 @@ Source: [qcbor_encode.c:535](https://github.com/laurencelundblade/QCBOR/blob/7a2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
-| `uMajorType` | `uint8_t` | — |
+| `uMajorType` | `uint8_t` | CBOR major-type code selecting the byte/string or array/map encoding operation. † |
 
 ```c
 void QCBOREncode_Private_CloseMapOrArray ( QCBOREncodeContext * pCtx , uint8_t uMajorType )
@@ -12142,7 +12142,7 @@ document\binary\qcbor\QCBOREncode_Private_CloseMapOrArray(input_pCtx input_uMajo
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2591](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2591) · [qcbor_encode.h:2593](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2593)
+Source: [qcbor_encode.h:2591](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2591) · [qcbor_encode.h:2593](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2593) · [qcbor_encode.h:2591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2591)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_Private_CloseMapOrArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2593)
 
@@ -12155,7 +12155,7 @@ Source: [qcbor_encode.h:2591](https://github.com/laurencelundblade/QCBOR/blob/7a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
-| `uMajorType` | `uint8_t` | — |
+| `uMajorType` | `uint8_t` | CBOR major-type code selecting the byte/string or array/map encoding operation. † |
 
 ```c
 void QCBOREncode_Private_CloseMapOrArrayIndefiniteLength ( QCBOREncodeContext * pCtx , uint8_t uMajorType )
@@ -12173,7 +12173,7 @@ document\binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2597](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2597) · [qcbor_encode.h:2599](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2599)
+Source: [qcbor_encode.h:2597](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2597) · [qcbor_encode.h:2599](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2599) · [qcbor_encode.h:2597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2597)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_Private_CloseMapOrArrayIndefiniteLength](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2599)
 
@@ -12186,7 +12186,7 @@ Source: [qcbor_encode.h:2597](https://github.com/laurencelundblade/QCBOR/blob/7a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
-| `uMajorType` | `uint8_t` | — |
+| `uMajorType` | `uint8_t` | CBOR major-type code selecting the byte/string or array/map encoding operation. † |
 
 ```c
 void QCBOREncode_Private_OpenMapOrArray ( QCBOREncodeContext * pCtx , uint8_t uMajorType )
@@ -12204,7 +12204,7 @@ document\binary\qcbor\QCBOREncode_Private_OpenMapOrArray(input_pCtx input_uMajor
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2579) · [qcbor_encode.h:2581](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2581)
+Source: [qcbor_encode.h:2579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2579) · [qcbor_encode.h:2581](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2581) · [qcbor_encode.h:2579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2579)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_Private_OpenMapOrArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2581)
 
@@ -12217,7 +12217,7 @@ Source: [qcbor_encode.h:2579](https://github.com/laurencelundblade/QCBOR/blob/7a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pCtx` | `@QCBOREncodeContext` | CBOR encoder context that tracks the output and nested containers. † |
-| `uMajorType` | `uint8_t` | — |
+| `uMajorType` | `uint8_t` | CBOR major-type code selecting the byte/string or array/map encoding operation. † |
 
 ```c
 void QCBOREncode_Private_OpenMapOrArrayIndefiniteLength ( QCBOREncodeContext * pCtx , uint8_t uMajorType )
@@ -12235,7 +12235,7 @@ document\binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(input_p
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_encode.h:2585](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2585) · [qcbor_encode.h:2587](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2587)
+Source: [qcbor_encode.h:2585](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2585) · [qcbor_encode.h:2587](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2587) · [qcbor_encode.h:2585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_encode.h#L2585)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: QCBOREncode_Private_OpenMapOrArrayIndefiniteLength](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2587)
 
@@ -12393,8 +12393,8 @@ Source: [qcbor_encode.h:2112](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `int64_t` | — |
-| `dest` | `@int16_t` | — |
+| `src` | `int64_t` | Signed 64-bit integer whose range is checked before conversion to the destination integer type. † |
+| `dest` | `@int16_t` | Receives the integer converted to the narrower or unsigned destination type when the range check succeeds. † |
 
 **LMX result type:** `int`.
 
@@ -12413,8 +12413,6 @@ document\binary\qcbor\QCBOR_Int64ToInt16(input_src input_dest)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [qcbor_decode.h:1431](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1431)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor](https://github.com/laurencelundblade/QCBOR)
 
@@ -12495,8 +12493,8 @@ Source: [qcbor_decode.h:1376](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `int64_t` | — |
-| `dest` | `@int8_t` | — |
+| `src` | `int64_t` | Signed 64-bit integer whose range is checked before conversion to the destination integer type. † |
+| `dest` | `@int8_t` | Receives the integer converted to the narrower or unsigned destination type when the range check succeeds. † |
 
 **LMX result type:** `int`.
 
@@ -12516,8 +12514,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [qcbor_decode.h:1442](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1442)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
@@ -12528,8 +12524,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `int64_t` | — |
-| `dest` | `@uint16_t` | — |
+| `src` | `int64_t` | Signed 64-bit integer whose range is checked before conversion to the destination integer type. † |
+| `dest` | `@uint16_t` | Receives the integer converted to the narrower or unsigned destination type when the range check succeeds. † |
 
 **LMX result type:** `int`.
 
@@ -12549,7 +12545,7 @@ document\binary\qcbor\QCBOR_Int64ToUInt16(input_src input_dest)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qcbor_decode.h:1463](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1463) · [qcbor_decode.h:1470](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1470)
+Source: [qcbor_decode.h:1463](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1463) · [qcbor_decode.h:1470](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1470) · [qcbor_decode.h:1463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_decode.h#L1463)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor](https://github.com/laurencelundblade/QCBOR)
 
@@ -12561,8 +12557,8 @@ Source: [qcbor_decode.h:1463](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `int64_t` | — |
-| `dest` | `@uint32_t` | — |
+| `src` | `int64_t` | Signed 64-bit integer whose range is checked before conversion to the destination integer type. † |
+| `dest` | `@uint32_t` | Receives the integer converted to the narrower or unsigned destination type when the range check succeeds. † |
 
 **LMX result type:** `int`.
 
@@ -12582,8 +12578,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [qcbor_decode.h:1453](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1453)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
@@ -12594,8 +12588,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `int64_t` | — |
-| `dest` | `@uint64_t` | — |
+| `src` | `int64_t` | Signed 64-bit integer whose range is checked before conversion to the destination integer type. † |
+| `dest` | `@uint64_t` | Receives the integer converted to the narrower or unsigned destination type when the range check succeeds. † |
 
 **LMX result type:** `int`.
 
@@ -12615,8 +12609,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [qcbor_decode.h:1492](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1492)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
@@ -12627,8 +12619,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `int64_t` | — |
-| `dest` | `@uint8_t` | — |
+| `src` | `int64_t` | Signed 64-bit integer whose range is checked before conversion to the destination integer type. † |
+| `dest` | `@uint8_t` | Receives the integer converted to the narrower or unsigned destination type when the range check succeeds. † |
 
 **LMX result type:** `int`.
 
@@ -12647,8 +12639,6 @@ document\binary\qcbor\QCBOR_Int64ToUInt8(input_src input_dest)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [qcbor_decode.h:1481](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1481)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor](https://github.com/laurencelundblade/QCBOR)
 

@@ -15,9 +15,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_buffer_size` | `uint16_t` | — |
-| `expansion_buffer_sz2` | `uint8_t` | — |
-| `lookahead_sz2` | `uint8_t` | — |
+| `input_buffer_size` | `uint16_t` | Вместимость буфера сжатого ввода в байтах. † |
+| `expansion_buffer_sz2` | `uint8_t` | Двоичный логарифм размера буфера скользящего окна в байтах. † |
+| `lookahead_sz2` | `uint8_t` | Двоичный логарифм длины упреждающего поиска совпадений в формате сжатия. † |
 
 **Тип результата LMX:** `@heatshrink_decoder`.
 
@@ -37,7 +37,7 @@ archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expans
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [heatshrink_decoder.h:70](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L70) · [heatshrink_decoder.h:75](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L75)
+Источник: [heatshrink_decoder.h:70](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L70) · [heatshrink_decoder.h:75](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L75) · [heatshrink_decoder.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h#L70)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_decoder_alloc](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L75)
 
@@ -49,7 +49,7 @@ archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expans
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `@heatshrink_decoder` | — |
+| `hsd` | `@heatshrink_decoder` | Состояние распаковки: история скользящего окна, буфер сжатого ввода и текущая позиция декодирования. † |
 
 **Тип результата LMX:** `HSD_finish_res`.
 
@@ -69,7 +69,7 @@ archive\heatshrink\heatshrink_decoder_finish(input_hsd)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [heatshrink_decoder.h:95](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L95) · [heatshrink_decoder.h:98](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L98)
+Источник: [heatshrink_decoder.h:95](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L95) · [heatshrink_decoder.h:98](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L98) · [heatshrink_decoder.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h#L95)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_decoder_finish](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L98)
 
@@ -81,7 +81,7 @@ archive\heatshrink\heatshrink_decoder_finish(input_hsd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `@heatshrink_decoder` | — |
+| `hsd` | `@heatshrink_decoder` | Состояние распаковки: история скользящего окна, буфер сжатого ввода и текущая позиция декодирования. † |
 
 ```c
 void heatshrink_decoder_free ( heatshrink_decoder * hsd )
@@ -99,7 +99,7 @@ archive\heatshrink\heatshrink_decoder_free(input_hsd)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [heatshrink_decoder.h:78](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L78) · [heatshrink_decoder.h:79](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L79)
+Источник: [heatshrink_decoder.h:78](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L78) · [heatshrink_decoder.h:79](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L79) · [heatshrink_decoder.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h#L78)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_decoder_free](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L79)
 
@@ -111,10 +111,10 @@ archive\heatshrink\heatshrink_decoder_free(input_hsd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `@heatshrink_decoder` | — |
-| `out_buf` | `@uint8_t` | — |
+| `hsd` | `@heatshrink_decoder` | Состояние распаковки: история скользящего окна, буфер сжатого ввода и текущая позиция декодирования. † |
+| `out_buf` | `@uint8_t` | Целевой буфер для очередных произведённых сжатых или распакованных байтов. † |
 | `out_buf_size` | `size_t` | Длина или размер данных, на которые ссылается `out_buf`. † |
-| `output_size` | `@size_t` | — |
+| `output_size` | `@size_t` | Принимает число байтов, фактически записанных в целевой буфер. † |
 
 **Тип результата LMX:** `HSD_poll_res`.
 
@@ -134,7 +134,7 @@ archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [heatshrink_decoder.h:90](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L90) · [heatshrink_decoder.h:92](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L92)
+Источник: [heatshrink_decoder.h:90](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L90) · [heatshrink_decoder.h:92](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L92) · [heatshrink_decoder.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h#L90)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_decoder_poll](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L92)
 
@@ -146,7 +146,7 @@ archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `@heatshrink_decoder` | — |
+| `hsd` | `@heatshrink_decoder` | Состояние распаковки: история скользящего окна, буфер сжатого ввода и текущая позиция декодирования. † |
 
 ```c
 void heatshrink_decoder_reset ( heatshrink_decoder * hsd )
@@ -164,7 +164,7 @@ archive\heatshrink\heatshrink_decoder_reset(input_hsd)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [heatshrink_decoder.h:82](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L82) · [heatshrink_decoder.h:83](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L83)
+Источник: [heatshrink_decoder.h:82](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L82) · [heatshrink_decoder.h:83](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L83) · [heatshrink_decoder.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h#L82)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_decoder_reset](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L83)
 
@@ -176,10 +176,10 @@ archive\heatshrink\heatshrink_decoder_reset(input_hsd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `@heatshrink_decoder` | — |
-| `in_buf` | `@uint8_t` | — |
-| `size` | `size_t` | — |
-| `input_size` | `@size_t` | — |
+| `hsd` | `@heatshrink_decoder` | Состояние распаковки: история скользящего окна, буфер сжатого ввода и текущая позиция декодирования. † |
+| `in_buf` | `@uint8_t` | Байты очередной входной части для компрессора или декомпрессора. † |
+| `size` | `size_t` | Число входных байтов, предложенных этим вызовом sink. † |
+| `input_size` | `@size_t` | Принимает число фактически принятых входных байтов. † |
 
 **Тип результата LMX:** `HSD_sink_res`.
 
@@ -201,7 +201,7 @@ archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [heatshrink_decoder.c:94](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.c#L94) · [heatshrink_decoder.h:85](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L85) · [heatshrink_decoder.h:87](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L87)
+Источник: [heatshrink_decoder.c:94](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.c#L94) · [heatshrink_decoder.h:85](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L85) · [heatshrink_decoder.h:87](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L87) · [heatshrink_decoder.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.c#L94) · [heatshrink_decoder.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h#L85)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_decoder_sink](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_decoder.h#L87)
 
@@ -213,8 +213,8 @@ archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `window_sz2` | `uint8_t` | — |
-| `lookahead_sz2` | `uint8_t` | — |
+| `window_sz2` | `uint8_t` | Двоичный логарифм размера буфера скользящего окна в байтах. † |
+| `lookahead_sz2` | `uint8_t` | Двоичный логарифм длины упреждающего поиска совпадений в формате сжатия. † |
 
 **Тип результата LMX:** `@heatshrink_encoder`.
 
@@ -234,7 +234,7 @@ archive\heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [heatshrink_encoder.h:81](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L81) · [heatshrink_encoder.h:83](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L83)
+Источник: [heatshrink_encoder.h:81](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L81) · [heatshrink_encoder.h:83](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L83) · [heatshrink_encoder.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h#L81)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_encoder_alloc](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L83)
 
@@ -246,7 +246,7 @@ archive\heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `@heatshrink_encoder` | — |
+| `hse` | `@heatshrink_encoder` | Состояние сжатия: история скользящего окна, ожидающий ввод и состояние поиска совпадений и выдачи битов. † |
 
 **Тип результата LMX:** `HSE_finish_res`.
 
@@ -266,7 +266,7 @@ archive\heatshrink\heatshrink_encoder_finish(input_hse)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [heatshrink_encoder.h:104](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L104) · [heatshrink_encoder.h:107](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L107)
+Источник: [heatshrink_encoder.h:104](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L104) · [heatshrink_encoder.h:107](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L107) · [heatshrink_encoder.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h#L104)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_encoder_finish](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L107)
 
@@ -278,7 +278,7 @@ archive\heatshrink\heatshrink_encoder_finish(input_hse)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `@heatshrink_encoder` | — |
+| `hse` | `@heatshrink_encoder` | Состояние сжатия: история скользящего окна, ожидающий ввод и состояние поиска совпадений и выдачи битов. † |
 
 ```c
 void heatshrink_encoder_free ( heatshrink_encoder * hse )
@@ -296,7 +296,7 @@ archive\heatshrink\heatshrink_encoder_free(input_hse)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [heatshrink_encoder.h:86](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L86) · [heatshrink_encoder.h:87](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L87)
+Источник: [heatshrink_encoder.h:86](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L86) · [heatshrink_encoder.h:87](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L87) · [heatshrink_encoder.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h#L86)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_encoder_free](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L87)
 
@@ -308,10 +308,10 @@ archive\heatshrink\heatshrink_encoder_free(input_hse)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `@heatshrink_encoder` | — |
-| `out_buf` | `@uint8_t` | — |
+| `hse` | `@heatshrink_encoder` | Состояние сжатия: история скользящего окна, ожидающий ввод и состояние поиска совпадений и выдачи битов. † |
+| `out_buf` | `@uint8_t` | Целевой буфер для очередных произведённых сжатых или распакованных байтов. † |
 | `out_buf_size` | `size_t` | Длина или размер данных, на которые ссылается `out_buf`. † |
-| `output_size` | `@size_t` | — |
+| `output_size` | `@size_t` | Принимает число байтов, фактически записанных в целевой буфер. † |
 
 **Тип результата LMX:** `HSE_poll_res`.
 
@@ -331,7 +331,7 @@ archive\heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [heatshrink_encoder.h:99](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L99) · [heatshrink_encoder.h:101](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L101)
+Источник: [heatshrink_encoder.h:99](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L99) · [heatshrink_encoder.h:101](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L101) · [heatshrink_encoder.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h#L99)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_encoder_poll](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L101)
 
@@ -343,7 +343,7 @@ archive\heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `@heatshrink_encoder` | — |
+| `hse` | `@heatshrink_encoder` | Состояние сжатия: история скользящего окна, ожидающий ввод и состояние поиска совпадений и выдачи битов. † |
 
 ```c
 void heatshrink_encoder_reset ( heatshrink_encoder * hse )
@@ -361,7 +361,7 @@ archive\heatshrink\heatshrink_encoder_reset(input_hse)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [heatshrink_encoder.h:90](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L90) · [heatshrink_encoder.h:91](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L91)
+Источник: [heatshrink_encoder.h:90](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L90) · [heatshrink_encoder.h:91](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L91) · [heatshrink_encoder.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h#L90)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_encoder_reset](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L91)
 
@@ -373,10 +373,10 @@ archive\heatshrink\heatshrink_encoder_reset(input_hse)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `@heatshrink_encoder` | — |
-| `in_buf` | `@uint8_t` | — |
-| `size` | `size_t` | — |
-| `input_size` | `@size_t` | — |
+| `hse` | `@heatshrink_encoder` | Состояние сжатия: история скользящего окна, ожидающий ввод и состояние поиска совпадений и выдачи битов. † |
+| `in_buf` | `@uint8_t` | Байты очередной входной части для компрессора или декомпрессора. † |
+| `size` | `size_t` | Число входных байтов, предложенных этим вызовом sink. † |
+| `input_size` | `@size_t` | Принимает число фактически принятых входных байтов. † |
 
 **Тип результата LMX:** `HSE_sink_res`.
 
@@ -396,6 +396,6 @@ archive\heatshrink\heatshrink_encoder_sink(input_hse input_in_buf input_size inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [heatshrink_encoder.h:93](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L93) · [heatshrink_encoder.h:96](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L96)
+Источник: [heatshrink_encoder.h:93](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L93) · [heatshrink_encoder.h:96](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L96) · [heatshrink_encoder.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h#L93)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_encoder_sink](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L96)

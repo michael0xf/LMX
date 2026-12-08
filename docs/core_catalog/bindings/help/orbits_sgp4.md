@@ -15,41 +15,41 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e3` | `double` | — |
-| `ee2` | `double` | — |
-| `peo` | `double` | — |
-| `pgho` | `double` | — |
-| `pho` | `double` | — |
-| `pinco` | `double` | — |
-| `plo` | `double` | — |
-| `se2` | `double` | — |
-| `se3` | `double` | — |
-| `sgh2` | `double` | — |
-| `sgh3` | `double` | — |
-| `sgh4` | `double` | — |
-| `sh2` | `double` | — |
-| `sh3` | `double` | — |
-| `si2` | `double` | — |
-| `si3` | `double` | — |
-| `sl2` | `double` | — |
-| `sl3` | `double` | — |
-| `sl4` | `double` | — |
-| `t` | `double` | — |
-| `xgh2` | `double` | — |
-| `xgh3` | `double` | — |
-| `xgh4` | `double` | — |
-| `xh2` | `double` | — |
-| `xh3` | `double` | — |
-| `xi2` | `double` | — |
-| `xi3` | `double` | — |
-| `xl2` | `double` | — |
-| `xl3` | `double` | — |
-| `xl4` | `double` | — |
-| `zmol` | `double` | — |
-| `zmos` | `double` | — |
-| `init` | `char` | — |
-| `rec` | `@ElsetRec` | — |
-| `opsmode` | `char` | — |
+| `e3` | `double` | Lunar periodic coefficients for the eccentricity correction. † |
+| `ee2` | `double` | Lunar periodic coefficients for the eccentricity correction. † |
+| `peo` | `double` | Epoch offset subtracted from the combined solar/lunar eccentricity periodic term. † |
+| `pgho` | `double` | Epoch offset subtracted from the combined solar/lunar argument-of-perigee periodic term. † |
+| `pho` | `double` | Epoch offset subtracted from the combined solar/lunar ascending-node periodic term. † |
+| `pinco` | `double` | Epoch offset subtracted from the combined solar/lunar inclination periodic term. † |
+| `plo` | `double` | Epoch offset subtracted from the combined solar/lunar mean-anomaly periodic term. † |
+| `se2` | `double` | Solar periodic coefficients for the eccentricity correction. † |
+| `se3` | `double` | Solar periodic coefficients for the eccentricity correction. † |
+| `sgh2` | `double` | Solar periodic coefficients entering the argument-of-perigee correction. † |
+| `sgh3` | `double` | Solar periodic coefficients entering the argument-of-perigee correction. † |
+| `sgh4` | `double` | Solar periodic coefficients entering the argument-of-perigee correction. † |
+| `sh2` | `double` | Solar periodic coefficients entering the ascending-node correction. † |
+| `sh3` | `double` | Solar periodic coefficients entering the ascending-node correction. † |
+| `si2` | `double` | Solar periodic coefficients for the inclination correction. † |
+| `si3` | `double` | Solar periodic coefficients for the inclination correction. † |
+| `sl2` | `double` | Solar periodic coefficients for the mean-anomaly correction. † |
+| `sl3` | `double` | Solar periodic coefficients for the mean-anomaly correction. † |
+| `sl4` | `double` | Solar periodic coefficients for the mean-anomaly correction. † |
+| `t` | `double` | Minutes since epoch used to evaluate the solar and lunar long-period corrections. † |
+| `xgh2` | `double` | Lunar periodic coefficients entering the argument-of-perigee correction. † |
+| `xgh3` | `double` | Lunar periodic coefficients entering the argument-of-perigee correction. † |
+| `xgh4` | `double` | Lunar periodic coefficients entering the argument-of-perigee correction. † |
+| `xh2` | `double` | Lunar periodic coefficients entering the ascending-node correction. † |
+| `xh3` | `double` | Lunar periodic coefficients entering the ascending-node correction. † |
+| `xi2` | `double` | Lunar periodic coefficients for the inclination correction. † |
+| `xi3` | `double` | Lunar periodic coefficients for the inclination correction. † |
+| `xl2` | `double` | Lunar periodic coefficients for the mean-anomaly correction. † |
+| `xl3` | `double` | Lunar periodic coefficients for the mean-anomaly correction. † |
+| `xl4` | `double` | Lunar periodic coefficients for the mean-anomaly correction. † |
+| `zmol` | `double` | Lunar phase angle at epoch used by the periodic correction model. † |
+| `zmos` | `double` | Solar phase angle at epoch used by the periodic correction model. † |
+| `init` | `char` | Selects initialization at epoch (y) or application of time-dependent periodic corrections (n). † |
+| `rec` | `@ElsetRec` | Satellite element record containing epoch/orbital elements, gravity constants and cached SGP4 propagation coefficients. † |
+| `opsmode` | `char` | Operation mode: a selects the historical AFSPC angle handling; i selects the improved mode. † |
 
 ```c
 void dpper ( double e3 , double ee2 , double peo , double pgho , double pho , double pinco , double plo , double se2 , double se3 , double sgh2 , double sgh3 , double sgh4 , double sh2 , double sh3 , double si2 , double si3 , double sl2 , double sl3 , double sl4 , double t , double xgh2 , double xgh3 , double xgh4 , double xh2 , double xh3 , double xi2 , double xi3 , double xl2 , double xl3 , double xl4 , double zmol , double zmos , char init , ElsetRec * rec , char opsmode )
@@ -144,14 +144,14 @@ Source: [SGP4.c:63](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `epoch` | `double` | — |
+| `epoch` | `double` | Epoch expressed in days from 0 January 1950 (31 December 1949), using the SGP4 epoch convention. † |
 | `ep` | `double` | eccentricity |
 | `argpp` | `double` | argument of perigee |
-| `tc` | `double` | — |
+| `tc` | `double` | Time offset in minutes used to compute the deep-space phase and sidereal-time terms. † |
 | `inclp` | `double` | inclination |
 | `nodep` | `double` | right ascension of ascending node |
 | `np` | `double` | mean motion |
-| `rec` | `@ElsetRec` | — |
+| `rec` | `@ElsetRec` | Satellite element record containing epoch/orbital elements, gravity constants and cached SGP4 propagation coefficients. † |
 
 ```c
 void dscom ( double epoch , double ep , double argpp , double tc , double inclp , double nodep , double np , ElsetRec * rec )
@@ -247,9 +247,9 @@ Source: [SGP4.c:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tc` | `double` | — |
-| `xpidot` | `double` | — |
-| `rec` | `@ElsetRec` | — |
+| `tc` | `double` | Time offset in minutes used to compute the deep-space phase and sidereal-time terms. † |
+| `xpidot` | `double` | Sum of the secular argument-of-perigee and ascending-node rates, argpdot + nodedot. † |
+| `rec` | `@ElsetRec` | Satellite element record containing epoch/orbital elements, gravity constants and cached SGP4 propagation coefficients. † |
 
 ```c
 void dsinit ( double tc , double xpidot , ElsetRec * rec )
@@ -358,8 +358,8 @@ Source: [SGP4.c:513](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tc` | `double` | — |
-| `rec` | `@ElsetRec` | — |
+| `tc` | `double` | Time offset in minutes used to compute the deep-space phase and sidereal-time terms. † |
+| `rec` | `@ElsetRec` | Satellite element record containing epoch/orbital elements, gravity constants and cached SGP4 propagation coefficients. † |
 
 ```c
 void dspace ( double tc , ElsetRec * rec )
@@ -460,10 +460,10 @@ Source: [SGP4.c:801](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tle` | `@TLE` | — |
-| `minutesAfterEpoch` | `double` | — |
-| `r` | `double_array_3_parameter` | — |
-| `v` | `double_array_3_parameter` | — |
+| `tle` | `@TLE` | Two-line element data together with the initialized SGP4 record and propagation status. † |
+| `minutesAfterEpoch` | `double` | Propagation time in minutes relative to the TLE epoch. † |
+| `r` | `double_array_3_parameter` | Output three-component satellite position in kilometres from the SGP4 propagator. † |
+| `v` | `double_array_3_parameter` | Output three-component satellite velocity in kilometres per second. † |
 
 ```c
 void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 3 ] )
@@ -481,8 +481,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [TLE.h:34](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: getRV](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L34)
 
 
@@ -493,10 +491,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tle` | `@TLE` | — |
-| `millisSince1970` | `long` | — |
-| `r` | `double_array_3_parameter` | — |
-| `v` | `double_array_3_parameter` | — |
+| `tle` | `@TLE` | Two-line element data together with the initialized SGP4 record and propagation status. † |
+| `millisSince1970` | `long` | Requested propagation date expressed as milliseconds since the Unix epoch. † |
+| `r` | `double_array_3_parameter` | Output three-component satellite position in kilometres from the SGP4 propagator. † |
+| `v` | `double_array_3_parameter` | Output three-component satellite velocity in kilometres per second. † |
 
 ```c
 void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v [ 3 ] )
@@ -514,8 +512,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [TLE.h:32](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: getRVForDate](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L32)
 
 
@@ -527,7 +523,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `whichconst` | `int` | which set of constants to use wgs72old, wgs72, wgs84 |
-| `rec` | `@ElsetRec` | — |
+| `rec` | `@ElsetRec` | Satellite element record containing epoch/orbital elements, gravity constants and cached SGP4 propagation coefficients. † |
 
 ```c
 void getgravconst ( int whichconst , ElsetRec * rec )
@@ -650,7 +646,7 @@ Source: [SGP4.c:1902](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `epoch` | `double` | epoch time in days from jan 0, 1950. 0 hr |
-| `rec` | `@ElsetRec` | — |
+| `rec` | `@ElsetRec` | Satellite element record containing epoch/orbital elements, gravity constants and cached SGP4 propagation coefficients. † |
 
 ```c
 void initl ( double epoch , ElsetRec * rec )
@@ -735,7 +731,7 @@ Source: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 | `mon` | `int` | month 1 .. 12 |
 | `day` | `int` | day 1 .. 28,29,30,31 |
 | `hr` | `int` | universal time hour 0 .. 23 |
-| `minute` | `int` | — |
+| `minute` | `int` | Minute component of the calendar time converted to a Julian date. † |
 | `sec` | `double` | universal time sec 0.0 .. 59.999 |
 | `jd` | `@double` | julian date days from 4713 bc |
 | `jdfrac` | `@double` | julian date fraction into day days from 4713 bc |
@@ -799,7 +795,7 @@ Source: [SGP4.c:1944](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rec` | `@ElsetRec` | — |
+| `rec` | `@ElsetRec` | Satellite element record containing epoch/orbital elements, gravity constants and cached SGP4 propagation coefficients. † |
 | `str` | `@char` | Character data processed by this text operation. † |
 
 **LMX result type:** `long`.
@@ -830,9 +826,9 @@ Source: [TLE.h:30](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tle` | `@TLE` | — |
-| `line1` | `@char` | — |
-| `line2` | `@char` | — |
+| `tle` | `@TLE` | Two-line element data together with the initialized SGP4 record and propagation status. † |
+| `line1` | `@char` | First TLE text line, containing the satellite identifier, epoch and drag-related elements. † |
+| `line2` | `@char` | Second TLE text line, containing the inclination, node, eccentricity, perigee, mean anomaly and mean motion. † |
 
 ```c
 void parseLines ( TLE * tle , char * line1 , char * line2 )
@@ -849,8 +845,6 @@ orbit\sgp4\parseLines(input_tle input_line1 input_line2)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [TLE.h:28](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L28)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: parseLines](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L28)
 

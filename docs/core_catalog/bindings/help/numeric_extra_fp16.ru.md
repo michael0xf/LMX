@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_787b339a01eaeb12"></a>
 ## `fp16_alt_from_fp32_value`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `float` | — |
+| `f` | `float` | 32-битное число с плавающей точкой для кодирования в альтернативном полупрецизионном формате ARM. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -47,7 +49,7 @@ number\float\fp16\fp16_alt_from_fp32_value(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `uint16_t` | — |
+| `h` | `uint16_t` | 16-битное представление в альтернативном полупрецизионном формате ARM для декодирования в binary32. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -81,7 +83,7 @@ number\float\fp16\fp16_alt_to_fp32_bits(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `uint16_t` | — |
+| `h` | `uint16_t` | 16-битное представление в альтернативном полупрецизионном формате ARM для декодирования в binary32. † |
 
 **Тип результата LMX:** `float`.
 
@@ -115,7 +117,7 @@ number\float\fp16\fp16_alt_to_fp32_value(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `float` | — |
+| `f` | `float` | 32-битное число с плавающей точкой для кодирования в IEEE binary16. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -149,7 +151,7 @@ number\float\fp16\fp16_ieee_from_fp32_value(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `uint16_t` | — |
+| `h` | `uint16_t` | 16-битное представление в IEEE binary16 для декодирования в binary32. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -183,7 +185,7 @@ number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `uint16_t` | — |
+| `h` | `uint16_t` | 16-битное представление в IEEE binary16 для декодирования в binary32. † |
 
 **Тип результата LMX:** `float`.
 
@@ -217,7 +219,7 @@ number\float\fp16\fp16_ieee_to_fp32_value(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `float` | — |
+| `value` | `float` | 32-битное число с плавающей точкой для кодирования в альтернативном полупрецизионном формате ARM. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -237,8 +239,6 @@ number\float\fp16\lmx_fp16_alt_from_float(input_value)
 
 Источник: [lmx_fp16.h:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h#L8)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число половинной точности](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D0%BF%D0%BE%D0%BB%D0%BE%D0%B2%D0%B8%D0%BD%D0%BD%D0%BE%D0%B9_%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%B8) · [Репозиторий: fp16](https://github.com/Maratyszcza/FP16)
 
 
@@ -249,7 +249,7 @@ number\float\fp16\lmx_fp16_alt_from_float(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoded` | `uint16_t` | — |
+| `encoded` | `uint16_t` | 16-битное представление в альтернативном полупрецизионном формате ARM для декодирования в binary32. † |
 
 **Тип результата LMX:** `float`.
 
@@ -269,8 +269,6 @@ number\float\fp16\lmx_fp16_alt_to_float(input_encoded)
 
 Источник: [lmx_fp16.h:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h#L7)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Число половинной точности](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D0%BF%D0%BE%D0%BB%D0%BE%D0%B2%D0%B8%D0%BD%D0%BD%D0%BE%D0%B9_%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%B8) · [Репозиторий: fp16](https://github.com/Maratyszcza/FP16)
 
 
@@ -281,7 +279,7 @@ number\float\fp16\lmx_fp16_alt_to_float(input_encoded)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `float` | — |
+| `value` | `float` | 32-битное число с плавающей точкой для кодирования в IEEE binary16. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -301,8 +299,6 @@ number\float\fp16\lmx_fp16_ieee_from_float(input_value)
 
 Источник: [lmx_fp16.h:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h#L6)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число половинной точности](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D0%BF%D0%BE%D0%BB%D0%BE%D0%B2%D0%B8%D0%BD%D0%BD%D0%BE%D0%B9_%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%B8) · [Репозиторий: fp16](https://github.com/Maratyszcza/FP16)
 
 
@@ -313,7 +309,7 @@ number\float\fp16\lmx_fp16_ieee_from_float(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoded` | `uint16_t` | — |
+| `encoded` | `uint16_t` | 16-битное представление в IEEE binary16 для декодирования в binary32. † |
 
 **Тип результата LMX:** `float`.
 

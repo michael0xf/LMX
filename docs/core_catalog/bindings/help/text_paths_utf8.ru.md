@@ -81,8 +81,8 @@ text\utf8\utf8casestr(input_haystack input_needle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
-| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | Изменяемая строка UTF-8 с завершающим нулём и местом для добавляемых байтов. † |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | Исходная строка UTF-8 с завершающим нулём, байты которой добавляются. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
@@ -115,8 +115,8 @@ text\utf8\utf8cat(input_dst input_src)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `@utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
-| `chr` | `utf8_int32_t` | — |
-| `n` | `size_t` | — |
+| `chr` | `utf8_int32_t` | Кодовая точка Unicode для кодирования, поиска либо проверки. † |
+| `n` | `size_t` | Число оставшихся доступных для записи байтов для кодирования кодовой точки. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
@@ -149,7 +149,7 @@ text\utf8\utf8catcodepoint(input_str input_chr input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `src` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
-| `chr` | `utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | Кодовая точка Unicode для кодирования, поиска либо проверки. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
@@ -214,8 +214,8 @@ text\utf8\utf8cmp(input_src1 input_src2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
-| `out_codepoint` | `utf8_int32_t_ptr_utf8_restrict` | — |
+| `str` | `const_utf8_int8_t_ptr_utf8_restrict` | Позиция строки UTF-8 для декодирования текущей кодовой точки перед переходом к следующей либо предыдущей. † |
+| `out_codepoint` | `utf8_int32_t_ptr_utf8_restrict` | Принимает декодированную кодовую точку Unicode. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_int8_t`.
 
@@ -279,7 +279,7 @@ text\utf8\utf8codepointcalcsize(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chr` | `utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | Кодовая точка Unicode для кодирования, поиска либо проверки. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -435,7 +435,7 @@ text\utf8\utf8dup(input_src)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `src` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
-| `alloc_func_ptr` | `utf8dup_ex_alloc_func_ptr_callback` | — |
+| `alloc_func_ptr` | `utf8dup_ex_alloc_func_ptr_callback` | Необязательный обработчик выделения памяти для копии строки UTF-8. † |
 | `user_data` | `@utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `@utf8_weak_utf8_int8_t`.
@@ -492,7 +492,7 @@ utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chr` | `utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | Кодовая точка Unicode для кодирования, поиска либо проверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -524,7 +524,7 @@ text\utf8\utf8islower(input_chr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chr` | `utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | Кодовая точка Unicode для кодирования, поиска либо проверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -588,7 +588,7 @@ text\utf8\utf8len(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `utf8_int8_t_ptr_utf8_restrict` | — |
+| `str` | `utf8_int8_t_ptr_utf8_restrict` | Изменяемая строка UTF-8, поддерживаемые буквы которой переводятся в нижний регистр на месте. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_weak_void`.
 
@@ -620,7 +620,7 @@ text\utf8\utf8lwr(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `utf8_int32_t` | — |
+| `cp` | `utf8_int32_t` | Кодовая точка Unicode для сопоставления поддерживаемой форме нижнего либо верхнего регистра. † |
 
 **Тип результата LMX:** `utf8_int32_t`.
 
@@ -653,7 +653,7 @@ text\utf8\utf8lwrcodepoint(input_cp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `@utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
-| `replacement` | `const_utf8_int32_t` | — |
+| `replacement` | `const_utf8_int32_t` | Однобайтовая кодовая точка замены для недопустимых входных последовательностей UTF-8. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_weak_int`.
 
@@ -687,7 +687,7 @@ text\utf8\utf8makevalid(input_str input_replacement)
 |---|---|---|
 | `src1` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `src2` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Максимальное число просматриваемых либо копируемых исходных байтов; это не число кодовых точек. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_int`.
 
@@ -719,9 +719,9 @@ text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
-| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
-| `n` | `size_t` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | Изменяемая строка UTF-8 с завершающим нулём и местом для добавляемых байтов. † |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | Исходная строка UTF-8 с завершающим нулём, байты которой добавляются. † |
+| `n` | `size_t` | Максимальное число добавляемых исходных байтов без добавляемого завершающего нуля. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
@@ -755,7 +755,7 @@ text\utf8\utf8ncat(input_dst input_src input_n)
 |---|---|---|
 | `src1` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `src2` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Максимальное число просматриваемых либо копируемых исходных байтов; это не число кодовых точек. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_int`.
 
@@ -789,7 +789,7 @@ text\utf8\utf8ncmp(input_src1 input_src2 input_n)
 |---|---|---|
 | `dst` | `utf8_int8_t_ptr_utf8_restrict` | Целевое хранилище результата операции. † |
 | `src` | `const_utf8_int8_t_ptr_utf8_restrict` | Исходные данные операции. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Предел копирования в байтах; копирование сокращается для сохранения целой последовательности UTF-8 и завершающего нуля. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
@@ -822,7 +822,7 @@ text\utf8\utf8ncpy(input_dst input_src input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `src` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Максимальное число просматриваемых либо копируемых исходных байтов; это не число кодовых точек. † |
 
 **Тип результата LMX:** `@utf8_weak_utf8_int8_t`.
 
@@ -857,8 +857,8 @@ text\utf8\utf8ndup(input_src input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `src` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
-| `n` | `size_t` | — |
-| `alloc_func_ptr` | `utf8ndup_ex_alloc_func_ptr_callback` | — |
+| `n` | `size_t` | Максимальное число просматриваемых либо копируемых исходных байтов; это не число кодовых точек. † |
+| `alloc_func_ptr` | `utf8ndup_ex_alloc_func_ptr_callback` | Необязательный обработчик выделения памяти для копии строки UTF-8. † |
 | `user_data` | `@utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `@utf8_weak_utf8_int8_t`.
@@ -894,7 +894,7 @@ text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Максимальное число просматриваемых либо копируемых исходных байтов; это не число кодовых точек. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
@@ -927,7 +927,7 @@ text\utf8\utf8nlen(input_str input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Максимальное число просматриваемых либо копируемых исходных байтов; это не число кодовых точек. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
@@ -960,7 +960,7 @@ text\utf8\utf8nsize_lazy(input_str input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Максимальное число просматриваемых либо копируемых исходных байтов; это не число кодовых точек. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
@@ -1026,7 +1026,7 @@ text\utf8\utf8pbrk(input_str input_accept)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `src` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
-| `chr` | `int` | — |
+| `chr` | `int` | Кодовая точка Unicode для кодирования, поиска либо проверки. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
@@ -1058,8 +1058,8 @@ text\utf8\utf8rchr(input_src input_chr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
-| `out_codepoint` | `utf8_int32_t_ptr_utf8_restrict` | — |
+| `str` | `const_utf8_int8_t_ptr_utf8_restrict` | Позиция строки UTF-8 для декодирования текущей кодовой точки перед переходом к следующей либо предыдущей. † |
+| `out_codepoint` | `utf8_int32_t_ptr_utf8_restrict` | Принимает декодированную кодовую точку Unicode. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_int8_t`.
 
@@ -1221,7 +1221,7 @@ text\utf8\utf8str(input_haystack input_needle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `utf8_int8_t_ptr_utf8_restrict` | — |
+| `str` | `utf8_int8_t_ptr_utf8_restrict` | Изменяемая строка UTF-8, поддерживаемые буквы которой переводятся в верхний регистр на месте. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_weak_void`.
 
@@ -1253,7 +1253,7 @@ text\utf8\utf8upr(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `utf8_int32_t` | — |
+| `cp` | `utf8_int32_t` | Кодовая точка Unicode для сопоставления поддерживаемой форме нижнего либо верхнего регистра. † |
 
 **Тип результата LMX:** `utf8_int32_t`.
 

@@ -76,7 +76,7 @@ Source: [libpq-fe.h:591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cancel` | `@PGcancel` | PostgreSQL request-cancellation handle. † |
-| `errbuf` | `@char` | — |
+| `errbuf` | `@char` | Destination for the error message if sending the query cancellation fails. † |
 | `errbufsize` | `int` | Length or extent of the data referenced by `errbuf`. † |
 
 **LMX result type:** `int`.
@@ -447,7 +447,7 @@ Source: [fe-cancel.c:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `user` | `const_char_ptr` | — |
+| `user` | `const_char_ptr` | PostgreSQL role/user name used for authentication or password processing. † |
 | `passwd` | `const_char_ptr` | Password supplied to the authentication or key-derivation operation. † |
 
 **LMX result type:** `@PGresult`.
@@ -586,7 +586,7 @@ Source: [libpq-fe.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `portal` | `const_char_ptr` | — |
+| `portal` | `const_char_ptr` | Server portal name identifying an active query execution/cursor. † |
 
 **LMX result type:** `@PGresult`.
 
@@ -623,7 +623,7 @@ Source: [fe-exec.c:2547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `stmt` | `const_char_ptr` | — |
+| `stmt` | `const_char_ptr` | Server-side prepared-statement name; the empty name selects the unnamed statement. † |
 
 **LMX result type:** `@PGresult`.
 
@@ -830,7 +830,7 @@ Source: [fe-connect.c:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conninfo` | `const_char_ptr` | — |
+| `conninfo` | `const_char_ptr` | Connection specification containing PostgreSQL connection keywords or a connection URI. † |
 
 **LMX result type:** `@PGconn`.
 
@@ -880,9 +880,9 @@ Source: [fe-connect.c:928](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `keywords` | `const_char_ptr_const_ptr` | — |
-| `values` | `const_char_ptr_const_ptr` | — |
-| `expand_dbname` | `int` | — |
+| `keywords` | `const_char_ptr_const_ptr` | NULL-terminated array of PostgreSQL connection-option names. † |
+| `values` | `const_char_ptr_const_ptr` | Connection-option values parallel to the keywords array. † |
+| `expand_dbname` | `int` | Whether the first dbname value may itself expand into a connection string or URI. † |
 
 **LMX result type:** `@PGconn`.
 
@@ -930,7 +930,7 @@ Source: [fe-connect.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conninfo` | `const_char_ptr` | — |
+| `conninfo` | `const_char_ptr` | Connection specification containing PostgreSQL connection keywords or a connection URI. † |
 
 **LMX result type:** `@PGconn`.
 
@@ -1004,9 +1004,9 @@ Source: [fe-connect.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `keywords` | `const_char_ptr_const_ptr` | — |
-| `values` | `const_char_ptr_const_ptr` | — |
-| `expand_dbname` | `int` | — |
+| `keywords` | `const_char_ptr_const_ptr` | NULL-terminated array of PostgreSQL connection-option names. † |
+| `values` | `const_char_ptr_const_ptr` | Connection-option values parallel to the keywords array. † |
+| `expand_dbname` | `int` | Whether the first dbname value may itself expand into a connection string or URI. † |
 
 **LMX result type:** `@PGconn`.
 
@@ -1181,7 +1181,7 @@ Source: [fe-connect.c:7417](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `connOptions` | `@PQconninfoOption` | — |
+| `connOptions` | `@PQconninfoOption` | Parsed connection-option array being released. † |
 
 ```c
 extern void PQconninfoFree ( PQconninfoOption * connOptions )
@@ -1211,8 +1211,8 @@ Source: [libpq-fe.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conninfo` | `const_char_ptr` | — |
-| `errmsg` | `@@char` | — |
+| `conninfo` | `const_char_ptr` | Connection specification containing PostgreSQL connection keywords or a connection URI. † |
+| `errmsg` | `@@char` | Receives an allocated diagnostic when parsing the connection string fails. † |
 
 **LMX result type:** `@PQconninfoOption`.
 
@@ -1311,7 +1311,7 @@ Source: [fe-exec.c:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `src` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Bit mask selecting which result contents to copy or which protocol trace details to include, as specified by this operation. † |
 
 **LMX result type:** `@PGresult`.
 
@@ -1398,9 +1398,9 @@ Source: [fe-connect.c:7476](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `PGauthData` | — |
+| `type` | `PGauthData` | Authentication-data request kind selecting the interpretation of data. † |
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `data` | `@` | — |
+| `data` | `@` | Request-specific authentication data structure, interpreted according to type. † |
 
 **LMX result type:** `int`.
 
@@ -1430,8 +1430,8 @@ Source: [libpq-fe.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@char` | — |
-| `size` | `int` | — |
+| `buf` | `@char` | Destination for the passphrase used to decrypt the TLS client private key. † |
+| `size` | `int` | Capacity of the passphrase output buffer in bytes. † |
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
 
 **LMX result type:** `int`.
@@ -1465,7 +1465,7 @@ Source: [fe-secure-openssl.c:1930](https://github.com/michael0xf/LMX/blob/43981f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `portal` | `const_char_ptr` | — |
+| `portal` | `const_char_ptr` | Server portal name identifying an active query execution/cursor. † |
 
 **LMX result type:** `@PGresult`.
 
@@ -1503,7 +1503,7 @@ Source: [fe-exec.c:2481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `stmt` | `const_char_ptr` | — |
+| `stmt` | `const_char_ptr` | Server-side prepared-statement name; the empty name selects the unnamed statement. † |
 
 **LMX result type:** `@PGresult`.
 
@@ -1552,7 +1552,7 @@ Source: [fe-exec.c:2458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | `fillAlign` | `int` | pad the fields with spaces |
 | `fieldSep` | `const_char_ptr` | field separator |
 | `printHeader` | `int` | display headers? |
-| `quiet` | `int` | — |
+| `quiet` | `int` | Whether the legacy table printer suppresses the final query row-count message. † |
 
 ```c
 extern void PQdisplayTuples ( const PGresult * res , FILE * fp , int fillAlign , const char * fieldSep , int printHeader , int quiet )
@@ -1582,8 +1582,8 @@ Source: [libpq-fe.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `encoding` | `int` | — |
+| `s` | `const_char_ptr` | Start of the encoded character whose byte length or display width is requested. † |
+| `encoding` | `int` | PostgreSQL character-encoding identifier used to interpret the text. † |
 
 **LMX result type:** `int`.
 
@@ -1619,7 +1619,7 @@ Source: [fe-misc.c:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `passwd` | `const_char_ptr` | Password supplied to the authentication or key-derivation operation. † |
-| `user` | `const_char_ptr` | — |
+| `user` | `const_char_ptr` | PostgreSQL role/user name used for authentication or password processing. † |
 
 **LMX result type:** `@char`.
 
@@ -1658,8 +1658,8 @@ Source: [fe-auth.c:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
 | `passwd` | `const_char_ptr` | Password supplied to the authentication or key-derivation operation. † |
-| `user` | `const_char_ptr` | — |
-| `algorithm` | `const_char_ptr` | — |
+| `user` | `const_char_ptr` | PostgreSQL role/user name used for authentication or password processing. † |
+| `algorithm` | `const_char_ptr` | Password encryption algorithm requested for the PostgreSQL role. † |
 
 **LMX result type:** `@char`.
 
@@ -1880,9 +1880,9 @@ Source: [libpq-fe.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `const_uchar_ptr` | — |
+| `from` | `const_uchar_ptr` | Source text or binary bytea contents to escape for an SQL representation. † |
 | `from_length` | `size_t` | Length or extent of the data referenced by `from`. † |
-| `to_length` | `@size_t` | — |
+| `to_length` | `@size_t` | Receives the length of the escaped bytea representation, including its terminator. † |
 
 **LMX result type:** `@uchar`.
 
@@ -1913,9 +1913,9 @@ Source: [libpq-fe.h:657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `from` | `const_uchar_ptr` | — |
+| `from` | `const_uchar_ptr` | Source text or binary bytea contents to escape for an SQL representation. † |
 | `from_length` | `size_t` | Length or extent of the data referenced by `from`. † |
-| `to_length` | `@size_t` | — |
+| `to_length` | `@size_t` | Receives the length of the escaped bytea representation, including its terminator. † |
 
 **LMX result type:** `@uchar`.
 
@@ -1947,7 +1947,7 @@ Source: [libpq-fe.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Length in bytes of the source text or binary value to escape. † |
 
 **LMX result type:** `@char`.
 
@@ -1979,7 +1979,7 @@ Source: [libpq-fe.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Length in bytes of the source text or binary value to escape. † |
 
 **LMX result type:** `@char`.
 
@@ -2009,9 +2009,9 @@ Source: [libpq-fe.h:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `to` | `@char` | — |
-| `from` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
+| `to` | `@char` | Destination buffer receiving the SQL-escaped text. † |
+| `from` | `const_char_ptr` | Source text or binary bytea contents to escape for an SQL representation. † |
+| `length` | `size_t` | Length in bytes of the source text or binary value to escape. † |
 
 **LMX result type:** `size_t`.
 
@@ -2044,10 +2044,10 @@ Source: [libpq-fe.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `to` | `@char` | — |
-| `from` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
-| `error` | `@int` | — |
+| `to` | `@char` | Destination buffer receiving the SQL-escaped text. † |
+| `from` | `const_char_ptr` | Source text or binary bytea contents to escape for an SQL representation. † |
+| `length` | `size_t` | Length in bytes of the source text or binary value to escape. † |
+| `error` | `@int` | Receives whether escaping encountered invalid input for the connection encoding. † |
 
 **LMX result type:** `size_t`.
 
@@ -2080,7 +2080,7 @@ Source: [libpq-fe.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `query` | `const_char_ptr` | — |
+| `query` | `const_char_ptr` | SQL command text sent to PostgreSQL for preparation or execution. † |
 
 **LMX result type:** `@PGresult`.
 
@@ -2143,13 +2143,13 @@ Source: [fe-exec.c:2267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `command` | `const_char_ptr` | — |
-| `nParams` | `int` | — |
-| `paramTypes` | `@const_Oid` | — |
-| `paramValues` | `const_char_ptr_const_ptr` | — |
-| `paramLengths` | `const_int_ptr` | — |
-| `paramFormats` | `const_int_ptr` | — |
-| `resultFormat` | `int` | — |
+| `command` | `const_char_ptr` | SQL command text sent to PostgreSQL for preparation or execution. † |
+| `nParams` | `int` | Number of SQL parameters described by the accompanying parameter arrays. † |
+| `paramTypes` | `@const_Oid` | Array of PostgreSQL type OIDs for the SQL parameters; an unspecified type lets the server infer it. † |
+| `paramValues` | `const_char_ptr_const_ptr` | Array of parameter-value pointers; a NULL element represents SQL NULL, and each value follows its corresponding text/binary format. † |
+| `paramLengths` | `const_int_ptr` | Byte lengths of binary SQL parameter values; text-format parameters use their terminated strings. † |
+| `paramFormats` | `const_int_ptr` | Per-parameter format codes: 0 for text and 1 for binary. † |
+| `resultFormat` | `int` | Requested result-field format: 0 for text or 1 for binary. † |
 
 **LMX result type:** `@PGresult`.
 
@@ -2202,12 +2202,12 @@ Source: [fe-exec.c:2288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `stmtName` | `const_char_ptr` | — |
-| `nParams` | `int` | — |
-| `paramValues` | `const_char_ptr_const_ptr` | — |
-| `paramLengths` | `const_int_ptr` | — |
-| `paramFormats` | `const_int_ptr` | — |
-| `resultFormat` | `int` | — |
+| `stmtName` | `const_char_ptr` | Server-side prepared-statement name; the empty name selects the unnamed statement. † |
+| `nParams` | `int` | Number of SQL parameters described by the accompanying parameter arrays. † |
+| `paramValues` | `const_char_ptr_const_ptr` | Array of parameter-value pointers; a NULL element represents SQL NULL, and each value follows its corresponding text/binary format. † |
+| `paramLengths` | `const_int_ptr` | Byte lengths of binary SQL parameter values; text-format parameters use their terminated strings. † |
+| `paramFormats` | `const_int_ptr` | Per-parameter format codes: 0 for text and 1 for binary. † |
+| `resultFormat` | `int` | Requested result-field format: 0 for text or 1 for binary. † |
 
 **LMX result type:** `@PGresult`.
 
@@ -2278,7 +2278,7 @@ Source: [fe-exec.c:3093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Zero-based column index in the query result. † |
 
 **LMX result type:** `int`.
 
@@ -2433,7 +2433,7 @@ Source: [fe-exec.c:4029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Zero-based column index in the query result. † |
 
 **LMX result type:** `int`.
 
@@ -2515,7 +2515,7 @@ Source: [fe-exec.c:2975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Zero-based column index in the query result. † |
 
 **LMX result type:** `@char`.
 
@@ -2568,7 +2568,7 @@ Source: [fe-exec.c:3594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `field_name` | `const_char_ptr` | — |
+| `field_name` | `const_char_ptr` | Result-column name whose index is requested. † |
 
 **LMX result type:** `int`.
 
@@ -2660,7 +2660,7 @@ Source: [fe-cancel.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Memory returned by libpq that is now being released. † |
 
 ```c
 extern void PQfreemem ( void * ptr )
@@ -2716,7 +2716,7 @@ Source: [fe-exec.c:4056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Zero-based column index in the query result. † |
 
 **LMX result type:** `int`.
 
@@ -2747,7 +2747,7 @@ Source: [libpq-fe.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Zero-based column index in the query result. † |
 
 **LMX result type:** `Oid`.
 
@@ -2778,7 +2778,7 @@ Source: [libpq-fe.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Zero-based column index in the query result. † |
 
 **LMX result type:** `int`.
 
@@ -2809,7 +2809,7 @@ Source: [libpq-fe.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Zero-based column index in the query result. † |
 
 **LMX result type:** `Oid`.
 
@@ -2940,8 +2940,8 @@ Source: [fe-cancel.c:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `buffer` | `@@char` | — |
-| `async` | `int` | — |
+| `buffer` | `@@char` | Receives the next COPY data block returned by PostgreSQL. † |
+| `async` | `int` | Whether to return immediately when no COPY data block is available. † |
 
 **LMX result type:** `int`.
 
@@ -3114,8 +3114,8 @@ Source: [libpq-fe.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `tup_num` | `int` | — |
-| `field_num` | `int` | — |
+| `tup_num` | `int` | Zero-based row index in the query result. † |
+| `field_num` | `int` | Zero-based column index in the query result. † |
 
 **LMX result type:** `int`.
 
@@ -3148,8 +3148,8 @@ Source: [fe-exec.c:3928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `tup_num` | `int` | — |
-| `field_num` | `int` | — |
+| `tup_num` | `int` | Zero-based row index in the query result. † |
+| `field_num` | `int` | Zero-based column index in the query result. † |
 
 **LMX result type:** `int`.
 
@@ -3202,8 +3202,8 @@ Source: [fe-exec.c:3914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `buffer` | `@char` | — |
-| `length` | `int` | — |
+| `buffer` | `@char` | Destination buffer for text received from a COPY stream. † |
+| `length` | `int` | Capacity of the COPY input destination buffer in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -3255,8 +3255,8 @@ Source: [fe-exec.c:2847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `buffer` | `@char` | — |
-| `bufsize` | `int` | — |
+| `buffer` | `@char` | Destination buffer for text received from a COPY stream. † |
+| `bufsize` | `int` | Capacity of the COPY input destination buffer in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -3345,8 +3345,8 @@ Source: [libpq-fe.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `tup_num` | `int` | — |
-| `field_num` | `int` | — |
+| `tup_num` | `int` | Zero-based row index in the query result. † |
+| `field_num` | `int` | Zero-based column index in the query result. † |
 
 **LMX result type:** `@char`.
 
@@ -3492,8 +3492,8 @@ Source: [libpq-fe.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `do_ssl` | `int` | — |
-| `do_crypto` | `int` | — |
+| `do_ssl` | `int` | Whether libpq initializes the OpenSSL SSL subsystem. † |
+| `do_crypto` | `int` | Whether libpq initializes the OpenSSL cryptography subsystem. † |
 
 ```c
 extern void PQinitOpenSSL ( int do_ssl , int do_crypto )
@@ -3528,7 +3528,7 @@ Source: [fe-secure.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `do_init` | `int` | — |
+| `do_init` | `int` | Whether libpq initializes the SSL library on behalf of the application. † |
 
 ```c
 extern void PQinitSSL ( int do_init )
@@ -3564,7 +3564,7 @@ Source: [fe-secure.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@const_PGconn` | PostgreSQL database connection and its protocol state. † |
-| `proc` | `PGEventProc` | — |
+| `proc` | `PGEventProc` | Registered libpq event callback identifying the application-specific event state. † |
 
 **LMX result type:** `@`.
 
@@ -3728,7 +3728,7 @@ Source: [fe-misc.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `status` | `ExecStatusType` | — |
+| `status` | `ExecStatusType` | Query execution status code represented by ExecStatusType. † |
 
 **LMX result type:** `@PGresult`.
 
@@ -3769,8 +3769,8 @@ Source: [fe-exec.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `encoding` | `int` | — |
+| `s` | `const_char_ptr` | Start of the encoded character whose byte length or display width is requested. † |
+| `encoding` | `int` | PostgreSQL character-encoding identifier used to interpret the text. † |
 
 **LMX result type:** `int`.
 
@@ -3806,8 +3806,8 @@ Source: [fe-misc.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `encoding` | `int` | — |
+| `s` | `const_char_ptr` | Start of the encoded character whose byte length or display width is requested. † |
+| `encoding` | `int` | PostgreSQL character-encoding identifier used to interpret the text. † |
 
 **LMX result type:** `int`.
 
@@ -4142,7 +4142,7 @@ Source: [libpq-fe.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@const_PGconn` | PostgreSQL database connection and its protocol state. † |
-| `paramName` | `const_char_ptr` | — |
+| `paramName` | `const_char_ptr` | Server run-time parameter name whose reported value is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4173,7 +4173,7 @@ Source: [libpq-fe.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `param_num` | `int` | — |
+| `param_num` | `int` | Zero-based parameter index in the prepared-statement description. † |
 
 **LMX result type:** `Oid`.
 
@@ -4235,7 +4235,7 @@ Source: [libpq-fe.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conninfo` | `const_char_ptr` | — |
+| `conninfo` | `const_char_ptr` | Connection specification containing PostgreSQL connection keywords or a connection URI. † |
 
 **LMX result type:** `PGPing`.
 
@@ -4269,9 +4269,9 @@ Source: [fe-connect.c:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `keywords` | `const_char_ptr_const_ptr` | — |
-| `values` | `const_char_ptr_const_ptr` | — |
-| `expand_dbname` | `int` | — |
+| `keywords` | `const_char_ptr_const_ptr` | NULL-terminated array of PostgreSQL connection-option names. † |
+| `values` | `const_char_ptr_const_ptr` | Connection-option values parallel to the keywords array. † |
+| `expand_dbname` | `int` | Whether the first dbname value may itself expand into a connection string or URI. † |
 
 **LMX result type:** `PGPing`.
 
@@ -4398,10 +4398,10 @@ Source: [libpq-fe.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `stmtName` | `const_char_ptr` | — |
-| `query` | `const_char_ptr` | — |
-| `nParams` | `int` | — |
-| `paramTypes` | `@const_Oid` | — |
+| `stmtName` | `const_char_ptr` | Server-side prepared-statement name; the empty name selects the unnamed statement. † |
+| `query` | `const_char_ptr` | SQL command text sent to PostgreSQL for preparation or execution. † |
+| `nParams` | `int` | Number of SQL parameters described by the accompanying parameter arrays. † |
+| `paramTypes` | `@const_Oid` | Array of PostgreSQL type OIDs for the SQL parameters; an unspecified type lets the server infer it. † |
 
 **LMX result type:** `@PGresult`.
 
@@ -4442,7 +4442,7 @@ Source: [fe-exec.c:2311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `fout` | `@FILE` | output stream |
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `po` | `@const_PQprintOpt` | — |
+| `po` | `@const_PQprintOpt` | Formatting options for the query-result table, including headers, field separators, alignment and output style. † |
 
 ```c
 extern void PQprint ( FILE * fout , const PGresult * res , const PQprintOpt * po )
@@ -4547,7 +4547,7 @@ Source: [libpq-fe.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `buffer` | `const_char_ptr` | — |
+| `buffer` | `const_char_ptr` | Source bytes to send in the COPY stream. † |
 | `nbytes` | `int` | Amount of data measured in bytes. † |
 
 **LMX result type:** `int`.
@@ -4586,7 +4586,7 @@ Source: [fe-exec.c:2705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `errormsg` | `const_char_ptr` | — |
+| `errormsg` | `const_char_ptr` | Error message to report when aborting COPY; absence indicates normal completion. † |
 
 **LMX result type:** `int`.
 
@@ -4660,7 +4660,7 @@ Source: [fe-exec.c:2926](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `buffer` | `const_char_ptr` | — |
+| `buffer` | `const_char_ptr` | Source bytes to send in the COPY stream. † |
 | `nbytes` | `int` | Amount of data measured in bytes. † |
 
 **LMX result type:** `int`.
@@ -4694,9 +4694,9 @@ Source: [fe-exec.c:2940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `proc` | `PGEventProc` | — |
-| `name` | `const_char_ptr` | — |
-| `passThrough` | `@` | — |
+| `proc` | `PGEventProc` | Registered libpq event callback identifying the application-specific event state. † |
+| `name` | `const_char_ptr` | Diagnostic name of the registered libpq event handler. † |
+| `passThrough` | `@` | Application context passed to the registered libpq event handler. † |
 
 **LMX result type:** `int`.
 
@@ -4745,7 +4745,7 @@ Source: [libpq-events.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newhandler` | `pgthreadlock_t` | — |
+| `newhandler` | `pgthreadlock_t` | Application lock/unlock callback used by libpq for shared thread-sensitive facilities. † |
 
 **LMX result type:** `pgthreadlock_t`.
 
@@ -4764,8 +4764,6 @@ db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [libpq-fe.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L470)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
@@ -4820,7 +4818,7 @@ Source: [fe-cancel.c:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `status` | `ExecStatusType` | — |
+| `status` | `ExecStatusType` | Query execution status code represented by ExecStatusType. † |
 
 **LMX result type:** `@char`.
 
@@ -4839,8 +4837,6 @@ db\sql\postgresql_libpq\PQresStatus(input_status)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [libpq-fe.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L583)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
@@ -4955,7 +4951,7 @@ Source: [fe-connect.c:5347](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `nBytes` | `size_t` | — |
+| `nBytes` | `size_t` | Number of bytes to allocate with the lifetime of the result object. † |
 
 **LMX result type:** `@`.
 
@@ -4991,7 +4987,7 @@ Source: [fe-exec.c:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `fieldcode` | `int` | — |
+| `fieldcode` | `int` | PG_DIAG_* code selecting a particular server error-diagnostic field. † |
 
 **LMX result type:** `@char`.
 
@@ -5052,7 +5048,7 @@ Source: [libpq-fe.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `proc` | `PGEventProc` | — |
+| `proc` | `PGEventProc` | Registered libpq event callback identifying the application-specific event state. † |
 
 **LMX result type:** `@`.
 
@@ -5119,8 +5115,8 @@ Source: [fe-exec.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `proc` | `PGEventProc` | — |
-| `data` | `@` | — |
+| `proc` | `PGEventProc` | Registered libpq event callback identifying the application-specific event state. † |
+| `data` | `@` | Application state associated with this connection/result and the specified event callback. † |
 
 **LMX result type:** `int`.
 
@@ -5210,8 +5206,8 @@ Source: [fe-exec.c:3439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@const_PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `verbosity` | `PGVerbosity` | — |
-| `show_context` | `PGContextVisibility` | — |
+| `verbosity` | `PGVerbosity` | Detail level used when formatting PostgreSQL error messages. † |
+| `show_context` | `PGContextVisibility` | Policy controlling inclusion of PostgreSQL error-context details. † |
 
 **LMX result type:** `@char`.
 
@@ -5242,7 +5238,7 @@ Source: [libpq-fe.h:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `portal` | `const_char_ptr` | — |
+| `portal` | `const_char_ptr` | Server portal name identifying an active query execution/cursor. † |
 
 **LMX result type:** `int`.
 
@@ -5276,7 +5272,7 @@ Source: [fe-exec.c:2578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `stmt` | `const_char_ptr` | — |
+| `stmt` | `const_char_ptr` | Server-side prepared-statement name; the empty name selects the unnamed statement. † |
 
 **LMX result type:** `int`.
 
@@ -5310,7 +5306,7 @@ Source: [fe-exec.c:2565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `portal` | `const_char_ptr` | — |
+| `portal` | `const_char_ptr` | Server portal name identifying an active query execution/cursor. † |
 
 **LMX result type:** `int`.
 
@@ -5344,7 +5340,7 @@ Source: [fe-exec.c:2513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `stmt` | `const_char_ptr` | — |
+| `stmt` | `const_char_ptr` | Server-side prepared-statement name; the empty name selects the unnamed statement. † |
 
 **LMX result type:** `int`.
 
@@ -5442,10 +5438,10 @@ Source: [fe-exec.c:3308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `stmtName` | `const_char_ptr` | — |
-| `query` | `const_char_ptr` | — |
-| `nParams` | `int` | — |
-| `paramTypes` | `@const_Oid` | — |
+| `stmtName` | `const_char_ptr` | Server-side prepared-statement name; the empty name selects the unnamed statement. † |
+| `query` | `const_char_ptr` | SQL command text sent to PostgreSQL for preparation or execution. † |
+| `nParams` | `int` | Number of SQL parameters described by the accompanying parameter arrays. † |
+| `paramTypes` | `@const_Oid` | Array of PostgreSQL type OIDs for the SQL parameters; an unspecified type lets the server infer it. † |
 
 **LMX result type:** `int`.
 
@@ -5479,7 +5475,7 @@ Source: [fe-exec.c:1545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `query` | `const_char_ptr` | — |
+| `query` | `const_char_ptr` | SQL command text sent to PostgreSQL for preparation or execution. † |
 
 **LMX result type:** `int`.
 
@@ -5519,13 +5515,13 @@ Source: [fe-exec.c:1422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `command` | `const_char_ptr` | — |
-| `nParams` | `int` | — |
-| `paramTypes` | `@const_Oid` | — |
-| `paramValues` | `const_char_ptr_const_ptr` | — |
-| `paramLengths` | `const_int_ptr` | — |
-| `paramFormats` | `const_int_ptr` | — |
-| `resultFormat` | `int` | — |
+| `command` | `const_char_ptr` | SQL command text sent to PostgreSQL for preparation or execution. † |
+| `nParams` | `int` | Number of SQL parameters described by the accompanying parameter arrays. † |
+| `paramTypes` | `@const_Oid` | Array of PostgreSQL type OIDs for the SQL parameters; an unspecified type lets the server infer it. † |
+| `paramValues` | `const_char_ptr_const_ptr` | Array of parameter-value pointers; a NULL element represents SQL NULL, and each value follows its corresponding text/binary format. † |
+| `paramLengths` | `const_int_ptr` | Byte lengths of binary SQL parameter values; text-format parameters use their terminated strings. † |
+| `paramFormats` | `const_int_ptr` | Per-parameter format codes: 0 for text and 1 for binary. † |
+| `resultFormat` | `int` | Requested result-field format: 0 for text or 1 for binary. † |
 
 **LMX result type:** `int`.
 
@@ -5558,12 +5554,12 @@ Source: [fe-exec.c:1504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `stmtName` | `const_char_ptr` | — |
-| `nParams` | `int` | — |
-| `paramValues` | `const_char_ptr_const_ptr` | — |
-| `paramLengths` | `const_int_ptr` | — |
-| `paramFormats` | `const_int_ptr` | — |
-| `resultFormat` | `int` | — |
+| `stmtName` | `const_char_ptr` | Server-side prepared-statement name; the empty name selects the unnamed statement. † |
+| `nParams` | `int` | Number of SQL parameters described by the accompanying parameter arrays. † |
+| `paramValues` | `const_char_ptr_const_ptr` | Array of parameter-value pointers; a NULL element represents SQL NULL, and each value follows its corresponding text/binary format. † |
+| `paramLengths` | `const_int_ptr` | Byte lengths of binary SQL parameter values; text-format parameters use their terminated strings. † |
+| `paramFormats` | `const_int_ptr` | Per-parameter format codes: 0 for text and 1 for binary. † |
+| `resultFormat` | `int` | Requested result-field format: 0 for text or 1 for binary. † |
 
 **LMX result type:** `int`.
 
@@ -5625,7 +5621,7 @@ Source: [libpq-fe.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hook` | `PQauthDataHook_type` | — |
+| `hook` | `PQauthDataHook_type` | Application hook supplying additional authentication data, such as OAuth credentials. † |
 
 ```c
 extern void PQsetAuthDataHook ( PQauthDataHook_type hook )
@@ -5643,8 +5639,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libpq-fe.h:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L815)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetAuthDataHook](https://www.postgresql.org/docs/18/libpq-oauth.html#LIBPQ-OAUTH-AUTHDATA-HOOKS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
@@ -5656,7 +5650,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `chunkSize` | `int` | — |
+| `chunkSize` | `int` | Maximum number of result rows returned together in each chunk. † |
 
 **LMX result type:** `int`.
 
@@ -5689,7 +5683,7 @@ Source: [fe-exec.c:1978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `encoding` | `const_char_ptr` | — |
+| `encoding` | `const_char_ptr` | Name of the character encoding to use between the client and server. † |
 
 **LMX result type:** `int`.
 
@@ -5720,7 +5714,7 @@ Source: [libpq-fe.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `show_context` | `PGContextVisibility` | — |
+| `show_context` | `PGContextVisibility` | Policy controlling inclusion of PostgreSQL error-context details. † |
 
 **LMX result type:** `PGContextVisibility`.
 
@@ -5753,7 +5747,7 @@ Source: [libpq-fe.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `verbosity` | `PGVerbosity` | — |
+| `verbosity` | `PGVerbosity` | Detail level used when formatting PostgreSQL error messages. † |
 
 **LMX result type:** `PGVerbosity`.
 
@@ -5786,8 +5780,8 @@ Source: [libpq-fe.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `proc` | `PGEventProc` | — |
-| `data` | `@` | — |
+| `proc` | `PGEventProc` | Registered libpq event callback identifying the application-specific event state. † |
+| `data` | `@` | Application state associated with this connection/result and the specified event callback. † |
 
 **LMX result type:** `int`.
 
@@ -5823,8 +5817,8 @@ Source: [libpq-events.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `proc` | `PQnoticeProcessor` | — |
-| `arg` | `@` | — |
+| `proc` | `PQnoticeProcessor` | Application callback receiving PostgreSQL notices as text or a structured result. † |
+| `arg` | `@` | Application context passed to the notice callback. † |
 
 **LMX result type:** `PQnoticeProcessor`.
 
@@ -5855,8 +5849,8 @@ Source: [libpq-fe.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `proc` | `PQnoticeReceiver` | — |
-| `arg` | `@` | — |
+| `proc` | `PQnoticeReceiver` | Application callback receiving PostgreSQL notices as text or a structured result. † |
+| `arg` | `@` | Application context passed to the notice callback. † |
 
 **LMX result type:** `PQnoticeReceiver`.
 
@@ -5889,8 +5883,8 @@ Source: [libpq-fe.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `numAttributes` | `int` | — |
-| `attDescs` | `@PGresAttDesc` | — |
+| `numAttributes` | `int` | Number of column descriptors supplied for the result. † |
+| `attDescs` | `@PGresAttDesc` | Result-column descriptors carrying names, table/type identifiers, sizes and formats. † |
 
 **LMX result type:** `int`.
 
@@ -5928,7 +5922,7 @@ Source: [fe-exec.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hook` | `PQsslKeyPassHook_OpenSSL_type` | — |
+| `hook` | `PQsslKeyPassHook_OpenSSL_type` | Application hook providing the passphrase for an encrypted TLS private key. † |
 
 ```c
 extern void PQsetSSLKeyPassHook_OpenSSL ( PQsslKeyPassHook_OpenSSL_type hook )
@@ -5945,8 +5939,6 @@ db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [libpq-fe.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L830)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetSSLKeyPassHook_OpenSSL](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
@@ -5991,7 +5983,7 @@ Source: [fe-exec.c:1961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Bit mask selecting which result contents to copy or which protocol trace details to include, as specified by this operation. † |
 
 ```c
 extern void PQsetTraceFlags ( PGconn * conn , int flags )
@@ -6023,13 +6015,13 @@ Source: [fe-trace.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pghost` | `const_char_ptr` | — |
-| `pgport` | `const_char_ptr` | — |
-| `pgoptions` | `const_char_ptr` | — |
-| `pgtty` | `const_char_ptr` | — |
-| `dbName` | `const_char_ptr` | — |
-| `login` | `const_char_ptr` | — |
-| `pwd` | `const_char_ptr` | — |
+| `pghost` | `const_char_ptr` | PostgreSQL server host name, address or Unix-domain socket directory. † |
+| `pgport` | `const_char_ptr` | Server port number expressed as text. † |
+| `pgoptions` | `const_char_ptr` | Server command-line options supplied when opening the PostgreSQL session. † |
+| `pgtty` | `const_char_ptr` | Legacy tty connection parameter retained for API compatibility. † |
+| `dbName` | `const_char_ptr` | Name of the PostgreSQL database to connect to. † |
+| `login` | `const_char_ptr` | PostgreSQL role/user name used for authentication or password processing. † |
+| `pwd` | `const_char_ptr` | Password used to authenticate the PostgreSQL connection. † |
 
 **LMX result type:** `@PGconn`.
 
@@ -6071,7 +6063,7 @@ Source: [fe-connect.c:2218](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `arg` | `int` | — |
+| `arg` | `int` | Whether to place the libpq connection in nonblocking mode. † |
 
 **LMX result type:** `int`.
 
@@ -6110,10 +6102,10 @@ Source: [fe-exec.c:3968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `@PGresult` | PostgreSQL command result, including status, column metadata and returned rows. † |
-| `tup_num` | `int` | — |
-| `field_num` | `int` | — |
-| `value` | `@char` | — |
-| `len` | `int` | — |
+| `tup_num` | `int` | Zero-based row index in the query result. † |
+| `field_num` | `int` | Zero-based column index in the query result. † |
+| `value` | `@char` | New contents of the selected result cell; NULL denotes SQL NULL. † |
+| `len` | `int` | Length in bytes of the supplied result-cell contents. † |
 
 **LMX result type:** `int`.
 
@@ -6197,10 +6189,10 @@ Source: [fe-connect.c:7660](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `forRead` | `int` | — |
-| `forWrite` | `int` | — |
-| `end_time` | `pg_usec_time_t` | — |
+| `sock` | `int` | Connection socket whose readiness is checked. † |
+| `forRead` | `int` | Whether to wait for readable socket data. † |
+| `forWrite` | `int` | Whether to wait for socket write readiness. † |
+| `end_time` | `pg_usec_time_t` | Absolute timeout in the microsecond time representation returned by PQgetCurrentTimeUSec. † |
 
 **LMX result type:** `int`.
 
@@ -6243,7 +6235,7 @@ Source: [fe-misc.c:1273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `attribute_name` | `const_char_ptr` | — |
+| `attribute_name` | `const_char_ptr` | Name of the TLS connection attribute to retrieve. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -6336,7 +6328,7 @@ Source: [libpq-fe.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `struct_name` | `const_char_ptr` | — |
+| `struct_name` | `const_char_ptr` | TLS implementation name selecting the backend-specific connection structure. † |
 
 **LMX result type:** `@`.
 
@@ -6511,8 +6503,8 @@ Source: [fe-connect.c:7560](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strtext` | `const_uchar_ptr` | — |
-| `retbuflen` | `@size_t` | — |
+| `strtext` | `const_uchar_ptr` | SQL bytea text representation to decode into raw bytes. † |
+| `retbuflen` | `@size_t` | Receives the number of decoded binary bytes. † |
 
 **LMX result type:** `@uchar`.
 
@@ -6610,7 +6602,7 @@ Source: [libpq-fe.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `fd` | `int` | — |
+| `fd` | `int` | Open PostgreSQL large-object descriptor within the connection. † |
 
 **LMX result type:** `int`.
 
@@ -6646,7 +6638,7 @@ Source: [fe-lobj.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `mode` | `int` | — |
+| `mode` | `int` | Large-object access flags selecting read and/or write access. † |
 
 **LMX result type:** `Oid`.
 
@@ -6682,7 +6674,7 @@ Source: [fe-lobj.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `lobjId` | `Oid` | — |
+| `lobjId` | `Oid` | OID identifying the PostgreSQL large object. † |
 
 **LMX result type:** `Oid`.
 
@@ -6718,7 +6710,7 @@ Source: [fe-lobj.c:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `lobjId` | `Oid` | — |
+| `lobjId` | `Oid` | OID identifying the PostgreSQL large object. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
@@ -6789,7 +6781,7 @@ Source: [fe-lobj.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `lobjId` | `Oid` | — |
+| `lobjId` | `Oid` | OID identifying the PostgreSQL large object. † |
 
 **LMX result type:** `Oid`.
 
@@ -6825,9 +6817,9 @@ Source: [fe-lobj.c:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `fd` | `int` | — |
-| `offset` | `int` | — |
-| `whence` | `int` | — |
+| `fd` | `int` | Open PostgreSQL large-object descriptor within the connection. † |
+| `offset` | `int` | Byte displacement for repositioning the large-object cursor. † |
+| `whence` | `int` | Reference point for the byte displacement: beginning, current position or end. † |
 
 **LMX result type:** `int`.
 
@@ -6860,9 +6852,9 @@ Source: [fe-lobj.c:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `fd` | `int` | — |
-| `offset` | `int64_t` | — |
-| `whence` | `int` | — |
+| `fd` | `int` | Open PostgreSQL large-object descriptor within the connection. † |
+| `offset` | `int64_t` | Byte displacement for repositioning the large-object cursor. † |
+| `whence` | `int` | Reference point for the byte displacement: beginning, current position or end. † |
 
 **LMX result type:** `int64_t`.
 
@@ -6895,8 +6887,8 @@ Source: [fe-lobj.c:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `lobjId` | `Oid` | — |
-| `mode` | `int` | — |
+| `lobjId` | `Oid` | OID identifying the PostgreSQL large object. † |
+| `mode` | `int` | Large-object access flags selecting read and/or write access. † |
 
 **LMX result type:** `int`.
 
@@ -6935,9 +6927,9 @@ Source: [fe-lobj.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `fd` | `int` | — |
-| `buf` | `@char` | — |
-| `len` | `size_t` | — |
+| `fd` | `int` | Open PostgreSQL large-object descriptor within the connection. † |
+| `buf` | `@char` | Destination for bytes read from the large object. † |
+| `len` | `size_t` | Maximum number of bytes to transfer in this large-object read/write operation. † |
 
 **LMX result type:** `int`.
 
@@ -6973,7 +6965,7 @@ Source: [fe-lobj.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `fd` | `int` | — |
+| `fd` | `int` | Open PostgreSQL large-object descriptor within the connection. † |
 
 **LMX result type:** `int`.
 
@@ -7006,7 +6998,7 @@ Source: [fe-lobj.c:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `fd` | `int` | — |
+| `fd` | `int` | Open PostgreSQL large-object descriptor within the connection. † |
 
 **LMX result type:** `int64_t`.
 
@@ -7039,8 +7031,8 @@ Source: [fe-lobj.c:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `fd` | `int` | — |
-| `len` | `size_t` | — |
+| `fd` | `int` | Open PostgreSQL large-object descriptor within the connection. † |
+| `len` | `size_t` | New large-object length in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -7076,8 +7068,8 @@ Source: [fe-lobj.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `fd` | `int` | — |
-| `len` | `int64_t` | — |
+| `fd` | `int` | Open PostgreSQL large-object descriptor within the connection. † |
+| `len` | `int64_t` | New large-object length in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -7113,7 +7105,7 @@ Source: [fe-lobj.c:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `lobjId` | `Oid` | — |
+| `lobjId` | `Oid` | OID identifying the PostgreSQL large object. † |
 
 **LMX result type:** `int`.
 
@@ -7146,9 +7138,9 @@ Source: [fe-lobj.c:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conn` | `@PGconn` | PostgreSQL database connection and its protocol state. † |
-| `fd` | `int` | — |
-| `buf` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `fd` | `int` | Open PostgreSQL large-object descriptor within the connection. † |
+| `buf` | `const_char_ptr` | Source bytes to write to the large object. † |
+| `len` | `size_t` | Maximum number of bytes to transfer in this large-object read/write operation. † |
 
 **LMX result type:** `int`.
 
@@ -7182,7 +7174,7 @@ Source: [fe-lobj.c:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Character-encoding name to resolve to a PostgreSQL encoding identifier. † |
 
 **LMX result type:** `int`.
 
@@ -7218,7 +7210,7 @@ Source: [encnames.c:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoding` | `int` | — |
+| `encoding` | `int` | PostgreSQL character-encoding identifier used to interpret the text. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -7238,8 +7230,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libpq-fe.h:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L822)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
@@ -7250,7 +7240,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoding` | `int` | — |
+| `encoding` | `int` | PostgreSQL character-encoding identifier used to interpret the text. † |
 
 **LMX result type:** `int`.
 
@@ -7269,7 +7259,5 @@ db\sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [libpq-fe.h:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L823)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)

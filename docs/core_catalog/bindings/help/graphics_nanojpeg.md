@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_1fe68c07d348c766"></a>
 ## `njDecode`
 
@@ -13,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jpeg` | `const_void_ptr` | — |
-| `size` | `const_int` | — |
+| `jpeg` | `const_void_ptr` | Encoded JPEG input data. † |
+| `size` | `const_int` | Length of the encoded JPEG data in bytes. † |
 
 **LMX result type:** `nj_result_t`.
 

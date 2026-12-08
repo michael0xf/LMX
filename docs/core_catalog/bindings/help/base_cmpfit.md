@@ -15,14 +15,14 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `funct` | `mp_func` | — |
-| `m` | `int` | — |
+| `funct` | `mp_func` | Residual function called with the parameter vector and output residuals, with optional derivative columns and user data. † |
+| `m` | `int` | Number of residual values (observations) used in the least-squares fit. † |
 | `npar` | `int` | Number of entries in `pars`. † |
-| `xall` | `@double` | — |
-| `pars` | `@mp_par` | — |
-| `config` | `@mp_config` | — |
+| `xall` | `@double` | All parameter values: the initial estimate on entry and the fitted values on return. † |
+| `pars` | `@mp_par` | Per-parameter constraints and differentiation settings, including fixed values, bounds and finite-difference steps. † |
+| `config` | `@mp_config` | Solver controls such as convergence tolerances, iteration/evaluation limits and step factors. † |
 | `private_data` | `@` | Application-defined context associated with this operation or object. † |
-| `result` | `@mp_result` | — |
+| `result` | `@mp_result` | Fit report receiving status, residual norms and iteration counts, with optional residual, uncertainty and covariance arrays. † |
 
 **LMX result type:** `int`.
 

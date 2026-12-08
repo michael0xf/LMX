@@ -15,12 +15,12 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@const_MD_CHAR` | — |
+| `input` | `@const_MD_CHAR` | Исходный текст Markdown для преобразования в HTML. † |
 | `input_size` | `MD_SIZE` | Длина или размер данных, на которые ссылается `input`. † |
-| `process_output` | `md_html_process_output_callback` | — |
+| `process_output` | `md_html_process_output_callback` | Обработчик получения каждого созданного текстового фрагмента HTML. † |
 | `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `parser_flags` | `uint` | — |
-| `renderer_flags` | `uint` | — |
+| `parser_flags` | `uint` | Маска настроек диалекта Markdown и расширений разбора. † |
+| `renderer_flags` | `uint` | Настройки преобразования в HTML, управляющие форматированием вывода и обработкой сущностей. † |
 
 **Тип результата LMX:** `int`.
 
@@ -83,9 +83,9 @@ document\markup\md4c\md_html(input_input input_input_size input_process_output i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `@const_MD_CHAR` | — |
-| `size` | `MD_SIZE` | — |
-| `parser` | `@const_MD_PARSER` | — |
+| `text` | `@const_MD_CHAR` | Исходный текст Markdown для разбора в события блоков и фрагментов. † |
+| `size` | `MD_SIZE` | Число исходных кодовых единиц, переданных разборщику Markdown. † |
+| `parser` | `@const_MD_PARSER` | Настройки разборщика с флагами диалекта и обработчиками блоков, фрагментов, текста и диагностики. † |
 | `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.

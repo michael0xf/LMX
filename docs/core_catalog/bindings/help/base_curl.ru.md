@@ -1247,7 +1247,7 @@ net\curl\curl_easy_duphandle(input_curl)
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
 | `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `length` | `int` | — |
+| `length` | `int` | Число входных байтов для процентного кодирования или декодирования; ноль задаёт входную строку с завершающим NUL. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1287,7 +1287,7 @@ net\curl\curl_easy_escape(input_curl input_string input_length)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `info` | `CURLINFO` | — |
+| `info` | `CURLINFO` | Переключатель CURLINFO, выбирающий сведения о передаче для получения. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -1342,11 +1342,11 @@ NAME curl_easy_getinfo()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `name` | `const_char_ptr` | — |
-| `nameindex` | `size_t` | — |
-| `origin` | `uint` | — |
-| `request` | `int` | — |
-| `hout` | `@@struct_curl_header` | — |
+| `name` | `const_char_ptr` | Имя поля HTTP-заголовка для поиска. † |
+| `nameindex` | `size_t` | Номер с нуля данного вхождения имени заголовка среди повторяющихся полей. † |
+| `origin` | `uint` | Маска источников заголовков для поиска: обычный ответ, завершающие поля, CONNECT, промежуточный ответ или псевдозаголовок. † |
+| `request` | `int` | Индекс запроса в истории передачи, заголовки которого выбираются. † |
+| `hout` | `@@struct_curl_header` | Принимает выбранную запись заголовка с именем, значением, числом повторов и источником. † |
 
 **Тип результата LMX:** `CURLHcode`.
 
@@ -1449,9 +1449,9 @@ net\curl\curl_easy_init()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `origin` | `uint` | — |
-| `request` | `int` | — |
-| `prev` | `@struct_curl_header` | — |
+| `origin` | `uint` | Маска источников заголовков для поиска: обычный ответ, завершающие поля, CONNECT, промежуточный ответ или псевдозаголовок. † |
+| `request` | `int` | Индекс запроса в истории передачи, заголовки которого выбираются. † |
+| `prev` | `@struct_curl_header` | Предыдущая запись заголовка для продолжения перечисления. † |
 
 **Тип результата LMX:** `@struct_curl_header`.
 
@@ -1503,7 +1503,7 @@ net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `id` | `CURLoption` | — |
+| `id` | `CURLoption` | Идентификатор CURLoption, метаданные которого запрашиваются. † |
 
 **Тип результата LMX:** `@const_struct_curl_easyoption`.
 
@@ -1523,8 +1523,6 @@ net\curl\curl_easy_option_by_id(input_id)
 
 Источник: [options.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L62)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_option_by_id](https://curl.se/libcurl/c/curl_easy_option_by_id.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 
@@ -1535,7 +1533,7 @@ net\curl\curl_easy_option_by_id(input_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Текстовое имя настройки easy для поиска в реестре настроек. † |
 
 **Тип результата LMX:** `@const_struct_curl_easyoption`.
 
@@ -1555,8 +1553,6 @@ net\curl\curl_easy_option_by_name(input_name)
 
 Источник: [options.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L59)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_option_by_name](https://curl.se/libcurl/c/curl_easy_option_by_name.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 
@@ -1567,7 +1563,7 @@ net\curl\curl_easy_option_by_name(input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prev` | `@const_struct_curl_easyoption` | — |
+| `prev` | `@const_struct_curl_easyoption` | Предыдущая запись метаданных настройки для продолжения перечисления. † |
 
 **Тип результата LMX:** `@const_struct_curl_easyoption`.
 
@@ -1600,7 +1596,7 @@ net\curl\curl_easy_option_next(input_prev)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `action` | `int` | — |
+| `action` | `int` | Маска состояния паузы, выбирающая приостановку либо возобновление отправки и приёма. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -1697,9 +1693,9 @@ net\curl\curl_easy_perform(input_curl)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `buffer` | `@` | — |
-| `buflen` | `size_t` | — |
-| `n` | `@size_t` | — |
+| `buffer` | `@` | Целевой байтовый буфер принятых данных соединения. † |
+| `buflen` | `size_t` | Вместимость буфера приёма в байтах. † |
+| `n` | `@size_t` | Принимает число байтов, фактически прочитанных в буфер. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -1774,9 +1770,9 @@ net\curl\curl_easy_reset(input_curl)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `buffer` | `const_void_ptr` | — |
-| `buflen` | `size_t` | — |
-| `n` | `@size_t` | — |
+| `buffer` | `const_void_ptr` | Исходные байты для отправки по установленному соединению. † |
+| `buflen` | `size_t` | Число исходных байтов, предлагаемых в данном вызове отправки. † |
+| `n` | `@size_t` | Принимает число исходных байтов, фактически принятых для отправки. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -1815,7 +1811,7 @@ net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `option` | `CURLoption` | — |
+| `option` | `CURLoption` | Типизированный идентификатор настройки дескриптора, задающий договор требуемого значения. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -1863,7 +1859,7 @@ if(curl) {
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `export_fn` | `@curl_ssls_export_cb` | — |
+| `export_fn` | `@curl_ssls_export_cb` | Обработчик получения каждого кэшированного сеанса или билета TLS и его метаданных для экспорта. † |
 | `userptr` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `CURLcode`.
@@ -1901,10 +1897,10 @@ net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `session_key` | `const_char_ptr` | — |
-| `shmac` | `const_uchar_ptr` | — |
+| `session_key` | `const_char_ptr` | Ключ кэша, определяющий контекст соединения экспортированного сеанса TLS. † |
+| `shmac` | `const_uchar_ptr` | Данные аутентификации или HMAC, сопровождающие экспортированный сеанс TLS. † |
 | `shmac_len` | `size_t` | Длина или размер данных, на которые ссылается `shmac`. † |
-| `sdata` | `const_uchar_ptr` | — |
+| `sdata` | `const_uchar_ptr` | Сериализованные байты сеанса или билета TLS для импорта в кэш сеансов. † |
 | `sdata_len` | `size_t` | Длина или размер данных, на которые ссылается `sdata`. † |
 
 **Тип результата LMX:** `CURLcode`.
@@ -1941,7 +1937,7 @@ net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_sh
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `CURLcode` | — |
+| `error` | `CURLcode` | Код ошибки или состояния этой группы API curl, для которого запрашивается читаемое объяснение. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -1999,8 +1995,8 @@ net\curl\curl_easy_strerror(input_error)
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
 | `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `inlength` | `int` | — |
-| `outlength` | `@int` | — |
+| `inlength` | `int` | Число входных байтов для процентного кодирования или декодирования; ноль задаёт входную строку с завершающим NUL. † |
+| `outlength` | `@int` | Принимает длину декодированных данных в байтах, включая возможные внутренние байты NUL. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2081,7 +2077,7 @@ net\curl\curl_easy_upkeep(input_curl)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `length` | `int` | — |
+| `length` | `int` | Число входных байтов для процентного кодирования или декодирования; ноль задаёт входную строку с завершающим NUL. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2115,8 +2111,8 @@ net\curl\curl_escape(input_string input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `httppost` | `@@struct_curl_httppost` | — |
-| `last_post` | `@@struct_curl_httppost` | — |
+| `httppost` | `@@struct_curl_httppost` | Адрес первой записи старого списка составной формы, обновляемый при добавлении части. † |
+| `last_post` | `@@struct_curl_httppost` | Адрес последней записи составной формы, поддерживаемый при добавлении частей. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -2141,7 +2137,7 @@ CURL_EXTERN CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" ) c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `form` | `@struct_curl_httppost` | — |
+| `form` | `@struct_curl_httppost` | Старый список составной формы с описаниями полей и источниками тела. † |
 
 ```c
 CURL_EXTERN void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" ) curl_formfree ( struct curl_httppost * form )
@@ -2165,9 +2161,9 @@ curl_formfree() — это внешняя function, позволяющая ос�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `form` | `@struct_curl_httppost` | — |
-| `arg` | `@` | — |
-| `append` | `curl_formget_callback` | — |
+| `form` | `@struct_curl_httppost` | Старый список составной формы с описаниями полей и источниками тела. † |
+| `arg` | `@` | Контекст приложения для обработчика, принимающего сериализованные байты формы. † |
+| `append` | `curl_formget_callback` | Обработчик приёма частей сериализованной составной формы. † |
 
 ```c
 CURL_EXTERN int CURL_DEPRECATED ( 7.56 . 0 , "" ) curl_formget ( struct curl_httppost * form , void * arg , curl_formget_callback append )
@@ -2191,7 +2187,7 @@ curl_formget() Сериализуйте структуру curl_httppost. В с�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@` | — |
+| `p` | `@` | Память, выделенная API curl и возвращённая вызывающей стороне для последующего освобождения. † |
 
 ```c
 CURL_EXTERN void curl_free ( void * p )
@@ -2227,8 +2223,8 @@ net\curl\curl_free(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
-| `unused` | `@const_time_t` | — |
+| `p` | `const_char_ptr` | Текстовые дата и время для разбора в отметку времени Unix. † |
+| `unused` | `@const_time_t` | Неиспользуемый параметр совместимости; в этой реализации он не задаёт текущее время. † |
 
 **Тип результата LMX:** `time_t`.
 
@@ -2264,7 +2260,7 @@ net\curl\curl_getdate(input_p input_unused)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `variable` | `const_char_ptr` | — |
+| `variable` | `const_char_ptr` | Имя переменной окружения, значение которой запрашивается. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2349,7 +2345,7 @@ net\curl\curl_global_cleanup()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `long` | — |
+| `flags` | `long` | Маска выбираемых средств глобальной инициализации libcurl. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -2409,12 +2405,12 @@ net\curl\curl_global_init(input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `long` | — |
-| `m` | `curl_malloc_callback` | — |
-| `f` | `curl_free_callback` | — |
-| `r` | `curl_realloc_callback` | — |
-| `s` | `curl_strdup_callback` | — |
-| `c` | `curl_calloc_callback` | — |
+| `flags` | `long` | Маска выбираемых средств глобальной инициализации libcurl. † |
+| `m` | `curl_malloc_callback` | Замещающий обработчик malloc для выделения памяти библиотекой. † |
+| `f` | `curl_free_callback` | Замещающий обработчик free для освобождения памяти библиотеки. † |
+| `r` | `curl_realloc_callback` | Замещающий обработчик realloc для изменения размера выделений библиотеки. † |
+| `s` | `curl_strdup_callback` | Замещающий обработчик strdup для копирования строк в выделенную память. † |
+| `c` | `curl_calloc_callback` | Замещающий обработчик calloc для выделений с нулевой инициализацией. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -2452,9 +2448,9 @@ net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `id` | `curl_sslbackend` | — |
-| `name` | `const_char_ptr` | — |
-| `avail` | `@@@const_curl_ssl_backend` | — |
+| `id` | `curl_sslbackend` | Идентификатор запрашиваемой для глобального выбора реализации TLS. † |
+| `name` | `const_char_ptr` | Имя запрашиваемой для глобального выбора реализации TLS. † |
+| `avail` | `@@@const_curl_ssl_backend` | Принимает список доступных реализаций TLS. † |
 
 **Тип результата LMX:** `CURLsslset`.
 
@@ -2486,7 +2482,7 @@ net\curl\curl_global_sslset(input_id input_name input_avail)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const_char_ptr` | — |
+| `config` | `const_char_ptr` | Текстовая конфигурация выбора компонентов трассировки libcurl. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -2581,7 +2577,7 @@ CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEM
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mime` | `@curl_mime` | — |
+| `mime` | `@curl_mime` | Составное тело MIME с частями, заголовками и источниками их данных. † |
 
 **Тип результата LMX:** `@curl_mimepart`.
 
@@ -2619,8 +2615,8 @@ net\curl\curl_mime_addpart(input_mime)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
-| `data` | `const_char_ptr` | — |
+| `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
+| `data` | `const_char_ptr` | Полезные данные в памяти для тела этой части MIME. † |
 | `datasize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 
 **Тип результата LMX:** `CURLcode`.
@@ -2659,12 +2655,12 @@ net\curl\curl_mime_data(input_part input_data input_datasize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
-| `datasize` | `curl_off_t` | — |
-| `readfunc` | `curl_read_callback` | — |
-| `seekfunc` | `curl_seek_callback` | — |
-| `freefunc` | `curl_free_callback` | — |
-| `arg` | `@` | — |
+| `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
+| `datasize` | `curl_off_t` | Известный размер данных в байтах либо специальное значение неизвестного размера для потоковой части. † |
+| `readfunc` | `curl_read_callback` | Обработчик предоставления байтов тела этой части MIME. † |
+| `seekfunc` | `curl_seek_callback` | Обработчик изменения позиции источника тела MIME при повторе или поиске позиции. † |
+| `freefunc` | `curl_free_callback` | Обработчик освобождения прикладного контекста источника данных при очистке части. † |
+| `arg` | `@` | Прикладной контекст источника данных для обработчиков чтения, позиции и очистки части. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -2702,8 +2698,8 @@ net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
-| `encoding` | `const_char_ptr` | — |
+| `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
+| `encoding` | `const_char_ptr` | Имя кодирования Content-Transfer-Encoding, применяемого к части MIME. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -2741,7 +2737,7 @@ net\curl\curl_mime_encoder(input_part input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
+| `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `CURLcode`.
@@ -2780,7 +2776,7 @@ net\curl\curl_mime_filedata(input_part input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
+| `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
 | `filename` | `const_char_ptr` | Имя файла, сообщаемое для части MIME. † |
 
 **Тип результата LMX:** `CURLcode`.
@@ -2819,7 +2815,7 @@ net\curl\curl_mime_filename(input_part input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mime` | `@curl_mime` | — |
+| `mime` | `@curl_mime` | Составное тело MIME с частями, заголовками и источниками их данных. † |
 
 ```c
 CURL_EXTERN void curl_mime_free ( curl_mime * mime )
@@ -2855,9 +2851,9 @@ net\curl\curl_mime_free(input_mime)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
+| `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
 | `headers` | `@struct_curl_slist` | Связный список строк, используемый libcurl. † |
-| `take_ownership` | `int` | — |
+| `take_ownership` | `int` | Признак передачи части MIME обязанности освободить переданный список заголовков. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -2933,8 +2929,8 @@ net\curl\curl_mime_init(input_easy)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
-| `name` | `const_char_ptr` | — |
+| `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
+| `name` | `const_char_ptr` | Имя поля формы, объявляемое для этой части MIME. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -2972,8 +2968,8 @@ net\curl\curl_mime_name(input_part input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
-| `subparts` | `@curl_mime` | — |
+| `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
+| `subparts` | `@curl_mime` | Составное тело MIME с частями, заголовками и источниками их данных. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -3009,8 +3005,8 @@ net\curl\curl_mime_subparts(input_part input_subparts)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
-| `mimetype` | `const_char_ptr` | — |
+| `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
+| `mimetype` | `const_char_ptr` | Медиатип, объявляемый заголовком Content-Type этой части. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -3075,8 +3071,8 @@ CURL_EXTERN int curl_mprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@char` | — |
-| `maxlength` | `size_t` | — |
+| `buffer` | `@char` | Место записи форматированного выходного текста. † |
+| `maxlength` | `size_t` | Максимальный размер целевого буфера в байтах, включая завершающий NUL. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
@@ -3104,7 +3100,7 @@ CURL_EXTERN int curl_msnprintf ( char * buffer , size_t maxlength , const char *
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Место записи форматированного выходного текста. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
@@ -3188,8 +3184,8 @@ net\curl\curl_multi_add_handle(input_m input_curl)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `sockfd` | `curl_socket_t` | — |
-| `sockp` | `@` | — |
+| `sockfd` | `curl_socket_t` | Дескриптор сокета для связывания с прикладным состоянием сокета. † |
+| `sockp` | `@` | Прикладное состояние сокета, позднее передаваемое обработчику сокетов multi. † |
 
 **Тип результата LMX:** `CURLMcode`.
 
@@ -3278,10 +3274,10 @@ net\curl\curl_multi_cleanup(input_m)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `read_fd_set` | `@fd_set` | — |
-| `write_fd_set` | `@fd_set` | — |
-| `exc_fd_set` | `@fd_set` | — |
-| `max_fd` | `@int` | — |
+| `read_fd_set` | `@fd_set` | Набор дескрипторов чтения, записи или исключений, дополняемый сокетами передач multi. † |
+| `write_fd_set` | `@fd_set` | Набор дескрипторов чтения, записи или исключений, дополняемый сокетами передач multi. † |
+| `exc_fd_set` | `@fd_set` | Набор дескрипторов чтения, записи или исключений, дополняемый сокетами передач multi. † |
+| `max_fd` | `@int` | Принимает максимальный дескриптор сокета в возвращённых наборах. † |
 
 **Тип результата LMX:** `CURLMcode`.
 
@@ -3350,8 +3346,8 @@ net\curl\curl_multi_get_handles(input_m)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `info` | `CURLMinfo_offt` | — |
-| `pvalue` | `@curl_off_t` | — |
+| `info` | `CURLMinfo_offt` | Выбор числовой информации дескриптора multi для получения. † |
+| `pvalue` | `@curl_off_t` | Принимает выбранное числовое значение дескриптора multi. † |
 
 **Тип результата LMX:** `CURLMcode`.
 
@@ -3386,7 +3382,7 @@ net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `msgs_in_queue` | `@int` | — |
+| `msgs_in_queue` | `@int` | Принимает число сообщений о завершении, оставшихся в очереди после чтения. † |
 
 **Тип результата LMX:** `@CURLMsg`.
 
@@ -3490,7 +3486,7 @@ net\curl\curl_multi_init()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `notification` | `uint` | — |
+| `notification` | `uint` | Категория уведомлений для включения или отключения у дескриптора multi. † |
 
 **Тип результата LMX:** `CURLMcode`.
 
@@ -3521,7 +3517,7 @@ net\curl\curl_multi_notify_disable(input_m input_notification)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `notification` | `uint` | — |
+| `notification` | `uint` | Категория уведомлений для включения или отключения у дескриптора multi. † |
 
 **Тип результата LMX:** `CURLMcode`.
 
@@ -3552,7 +3548,7 @@ net\curl\curl_multi_notify_enable(input_m input_notification)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `running_handles` | `@int` | — |
+| `running_handles` | `@int` | Принимает число дескрипторов easy, передачи которых ещё выполняются. † |
 
 **Тип результата LMX:** `CURLMcode`.
 
@@ -3607,10 +3603,10 @@ net\curl\curl_multi_perform(input_m input_running_handles)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `extra_fds` | `struct_curl_waitfd_array` | — |
-| `extra_nfds` | `uint` | — |
+| `extra_fds` | `struct_curl_waitfd_array` | Дополнительные прикладные дескрипторы сокетов с запрошенными и возвращаемыми событиями готовности для ожидания. † |
+| `extra_nfds` | `uint` | Число дополнительных записей дескрипторов в extra_fds. † |
 | `timeout_ms` | `int` | Время ожидания или длительность в миллисекундах. † |
-| `ret` | `@int` | — |
+| `ret` | `@int` | Принимает число дескрипторов, сообщивших события готовности. † |
 
 **Тип результата LMX:** `CURLMcode`.
 
@@ -3720,7 +3716,7 @@ net\curl\curl_multi_remove_handle(input_m input_curl)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `option` | `CURLMoption` | — |
+| `option` | `CURLMoption` | Типизированный идентификатор настройки дескриптора, задающий договор требуемого значения. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -3752,8 +3748,8 @@ CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `s` | `curl_socket_t` | — |
-| `running_handles` | `@int` | — |
+| `s` | `curl_socket_t` | Сокет, готовность которого обрабатывается, либо специальное значение тайм-аута curl. † |
+| `running_handles` | `@int` | Принимает число дескрипторов easy, передачи которых ещё выполняются. † |
 
 ```c
 CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" ) curl_multi_socket ( CURLM * m , curl_socket_t s , int * running_handles )
@@ -3778,9 +3774,9 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `s` | `curl_socket_t` | — |
-| `ev_bitmask` | `int` | — |
-| `running_handles` | `@int` | — |
+| `s` | `curl_socket_t` | Сокет, готовность которого обрабатывается, либо специальное значение тайм-аута curl. † |
+| `ev_bitmask` | `int` | Битовая маска наблюдаемых событий готовности или ошибки сокета, передаваемая автомату multi. † |
+| `running_handles` | `@int` | Принимает число дескрипторов easy, передачи которых ещё выполняются. † |
 
 **Тип результата LMX:** `CURLMcode`.
 
@@ -3811,7 +3807,7 @@ net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `running_handles` | `@int` | — |
+| `running_handles` | `@int` | Принимает число дескрипторов easy, передачи которых ещё выполняются. † |
 
 ```c
 CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" ) curl_multi_socket_all ( CURLM * m , int * running_handles )
@@ -3833,7 +3829,7 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `CURLMcode` | — |
+| `error` | `CURLMcode` | Код ошибки или состояния этой группы API curl, для которого запрашивается читаемое объяснение. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -3868,7 +3864,7 @@ net\curl\curl_multi_strerror(input_error)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `timeout_ms` | `@long` | — |
+| `timeout_ms` | `@long` | Принимает рекомендуемый предел ожидания в миллисекундах до следующей обработки тайм-аута multi. † |
 
 **Тип результата LMX:** `CURLMcode`.
 
@@ -3903,10 +3899,10 @@ net\curl\curl_multi_timeout(input_m input_timeout_ms)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `extra_fds` | `struct_curl_waitfd_array` | — |
-| `extra_nfds` | `uint` | — |
+| `extra_fds` | `struct_curl_waitfd_array` | Дополнительные прикладные дескрипторы сокетов с запрошенными и возвращаемыми событиями готовности для ожидания. † |
+| `extra_nfds` | `uint` | Число дополнительных записей дескрипторов в extra_fds. † |
 | `timeout_ms` | `int` | Время ожидания или длительность в миллисекундах. † |
-| `ret` | `@int` | — |
+| `ret` | `@int` | Принимает число дескрипторов, сообщивших события готовности. † |
 
 **Тип результата LMX:** `CURLMcode`.
 
@@ -3941,9 +3937,9 @@ net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `ufds` | `@struct_curl_waitfd` | — |
-| `size` | `uint` | — |
-| `fd_count` | `@uint` | — |
+| `ufds` | `@struct_curl_waitfd` | Целевой массив дескрипторов сокетов и интересующих событий готовности дескриптора multi. † |
+| `size` | `uint` | Вместимость переданного массива curl_waitfd в элементах. † |
+| `fd_count` | `@uint` | Принимает число записей сокетов, требуемых дескриптору multi. † |
 
 **Тип результата LMX:** `CURLMcode`.
 
@@ -4106,8 +4102,8 @@ net\curl\curl_mvprintf(input_format input_args)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@char` | — |
-| `maxlength` | `size_t` | — |
+| `buffer` | `@char` | Место записи форматированного выходного текста. † |
+| `maxlength` | `size_t` | Максимальный размер целевого буфера в байтах, включая завершающий NUL. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `args` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
@@ -4139,7 +4135,7 @@ net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Место записи форматированного выходного текста. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `args` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
@@ -4171,8 +4167,8 @@ net\curl\curl_mvsprintf(input_buffer input_format input_args)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `@struct_curl_pushheaders` | — |
-| `name` | `const_char_ptr` | — |
+| `h` | `@struct_curl_pushheaders` | Коллекция заголовков серверной отправки HTTP/2, предоставленная обработчику push. † |
+| `name` | `const_char_ptr` | Имя поля заголовка для получения из запроса push. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -4204,8 +4200,8 @@ net\curl\curl_pushheader_byname(input_h input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `@struct_curl_pushheaders` | — |
-| `num` | `size_t` | — |
+| `h` | `@struct_curl_pushheaders` | Коллекция заголовков серверной отправки HTTP/2, предоставленная обработчику push. † |
+| `num` | `size_t` | Индекс с нуля получаемого заголовка запроса push. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -4225,8 +4221,6 @@ net\curl\curl_pushheader_bynum(input_h input_num)
 
 Источник: [multi.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L511)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_pushheader_bynum](https://curl.se/libcurl/c/curl_pushheader_bynum.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 
@@ -4237,7 +4231,7 @@ net\curl\curl_pushheader_bynum(input_h input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sh` | `@CURLSH` | — |
+| `sh` | `@CURLSH` | Общий дескриптор, задающий совместное использование кэшей и состояния дескрипторами easy и обработчики блокировки. † |
 
 **Тип результата LMX:** `CURLSHcode`.
 
@@ -4256,8 +4250,6 @@ net\curl\curl_share_cleanup(input_sh)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [curl.h:3111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3111)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_share_cleanup](https://curl.se/libcurl/c/curl_share_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4299,8 +4291,8 @@ net\curl\curl_share_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sh` | `@CURLSH` | — |
-| `option` | `CURLSHoption` | — |
+| `sh` | `@CURLSH` | Общий дескриптор, задающий совместное использование кэшей и состояния дескрипторами easy и обработчики блокировки. † |
+| `option` | `CURLSHoption` | Типизированный идентификатор настройки дескриптора, задающий договор требуемого значения. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -4327,7 +4319,7 @@ CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , .
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `CURLSHcode` | — |
+| `error` | `CURLSHcode` | Код ошибки или состояния этой группы API curl, для которого запрашивается читаемое объяснение. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4364,7 +4356,7 @@ net\curl\curl_share_strerror(input_error)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `list` | `@struct_curl_slist` | Связный список строк, используемый libcurl. † |
-| `data` | `const_char_ptr` | — |
+| `data` | `const_char_ptr` | Текст с завершающим NUL для копирования в новую запись списка строк. † |
 
 **Тип результата LMX:** `@struct_curl_slist`.
 
@@ -4476,8 +4468,8 @@ net\curl\curl_slist_free_all(input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const_char_ptr` | — |
-| `s2` | `const_char_ptr` | — |
+| `s1` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `s2` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4511,9 +4503,9 @@ net\curl\curl_strequal(input_s1 input_s2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const_char_ptr` | — |
-| `s2` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `s1` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `s2` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `n` | `size_t` | Максимальное число сравниваемых байтов строк. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4546,7 +4538,7 @@ net\curl\curl_strnequal(input_s1 input_s2 input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `length` | `int` | — |
+| `length` | `int` | Число входных байтов для процентного кодирования или декодирования; ноль задаёт входную строку с завершающим NUL. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -4630,7 +4622,7 @@ net\curl\curl_url()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `u` | `@CURLU` | — |
+| `u` | `@CURLU` | Объект разобранного URL с отдельно хранимыми компонентами схемы, узла, пути, запроса и фрагмента. † |
 
 ```c
 CURL_EXTERN void curl_url_cleanup ( CURLU * u )
@@ -4677,7 +4669,7 @@ net\curl\curl_url_cleanup(input_u)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `@const_CURLU` | — |
+| `in` | `@const_CURLU` | Объект разобранного URL с отдельно хранимыми компонентами схемы, узла, пути, запроса и фрагмента. † |
 
 **Тип результата LMX:** `@CURLU`.
 
@@ -4709,10 +4701,10 @@ net\curl\curl_url_dup(input_in)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `u` | `@const_CURLU` | — |
-| `what` | `CURLUPart` | — |
-| `part` | `@@char` | — |
-| `flags` | `uint` | — |
+| `u` | `@const_CURLU` | Объект разобранного URL с отдельно хранимыми компонентами схемы, узла, пути, запроса и фрагмента. † |
+| `what` | `CURLUPart` | Выбор компонента URL, например всего URL, схемы, узла, пути либо запроса. † |
+| `part` | `@@char` | Принимает выбранный компонент URL как выделенную строку. † |
+| `flags` | `uint` | Флаги API URL, управляющие разбором, кодированием и оформлением компонента в этой операции. † |
 
 **Тип результата LMX:** `CURLUcode`.
 
@@ -4744,10 +4736,10 @@ net\curl\curl_url_get(input_u input_what input_part input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `u` | `@CURLU` | — |
-| `what` | `CURLUPart` | — |
-| `part` | `const_char_ptr` | — |
-| `flags` | `uint` | — |
+| `u` | `@CURLU` | Объект разобранного URL с отдельно хранимыми компонентами схемы, узла, пути, запроса и фрагмента. † |
+| `what` | `CURLUPart` | Выбор компонента URL, например всего URL, схемы, узла, пути либо запроса. † |
+| `part` | `const_char_ptr` | Новое текстовое значение выбранного компонента URL. † |
+| `flags` | `uint` | Флаги API URL, управляющие разбором, кодированием и оформлением компонента в этой операции. † |
 
 **Тип результата LMX:** `CURLUcode`.
 
@@ -4799,7 +4791,7 @@ net\curl\curl_url_set(input_u input_what input_part input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `CURLUcode` | — |
+| `error` | `CURLUcode` | Код ошибки или состояния этой группы API curl, для которого запрашивается читаемое объяснение. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4889,7 +4881,7 @@ net\curl\curl_version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stamp` | `CURLversion` | — |
+| `stamp` | `CURLversion` | Поколение структуры сведений о версии, известное вызывающей стороне. † |
 
 **Тип результата LMX:** `@curl_version_info_data`.
 
@@ -4958,10 +4950,10 @@ net\curl\curl_ws_meta(input_curl)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `buffer` | `@` | — |
-| `buflen` | `size_t` | — |
-| `recv` | `@size_t` | — |
-| `metap` | `@@const_struct_curl_ws_frame` | — |
+| `buffer` | `@` | Целевой байтовый буфер принятых данных соединения. † |
+| `buflen` | `size_t` | Вместимость буфера приёма в байтах. † |
+| `recv` | `@size_t` | Принимает число байтов, фактически прочитанных в буфер. † |
+| `metap` | `@@const_struct_curl_ws_frame` | Принимает метаданные кадра WebSocket: флаги типа, смещение данных, остаток байтов и длину текущего фрагмента. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -4998,11 +4990,11 @@ net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_meta
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `buffer_arg` | `const_void_ptr` | — |
-| `buflen` | `size_t` | — |
-| `sent` | `@size_t` | — |
-| `fragsize` | `curl_off_t` | — |
-| `flags` | `uint` | — |
+| `buffer_arg` | `const_void_ptr` | Исходные байты для отправки по установленному соединению. † |
+| `buflen` | `size_t` | Число исходных байтов, предлагаемых в данном вызове отправки. † |
+| `sent` | `@size_t` | Принимает число исходных байтов, фактически принятых для отправки. † |
+| `fragsize` | `curl_off_t` | Полный размер полезных данных кадра, передаваемого частями с CURLWS_OFFSET. † |
+| `flags` | `uint` | Флаги кадра WebSocket, выбирающие текст, двоичные данные, продолжение либо управляющее поведение. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -5039,8 +5031,8 @@ net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `flags` | `uint` | — |
-| `frame_len` | `curl_off_t` | — |
+| `flags` | `uint` | Флаги кадра WebSocket, выбирающие текст, двоичные данные, продолжение либо управляющее поведение. † |
+| `frame_len` | `curl_off_t` | Длина полезных данных в байтах, объявляемая в заголовке нового кадра WebSocket. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -5077,9 +5069,9 @@ net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@` | — |
-| `arg2` | `size_t` | — |
-| `arg3` | `size_t` | — |
+| `arg1` | `@` | Место записи элементов, читаемых из входного потока FILE. † |
+| `arg2` | `size_t` | Размер одного элемента потока в байтах. † |
+| `arg3` | `size_t` | Запрошенное число элементов передачи потока. † |
 | `arg4` | `@FILE` | Файловый поток C, используемый операцией. † |
 
 **Тип результата LMX:** `size_t`.
@@ -5110,9 +5102,9 @@ net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_void_ptr` | — |
-| `arg2` | `size_t` | — |
-| `arg3` | `size_t` | — |
+| `arg1` | `const_void_ptr` | Исходные элементы для записи в выходной поток FILE. † |
+| `arg2` | `size_t` | Размер одного элемента потока в байтах. † |
+| `arg3` | `size_t` | Запрошенное число элементов передачи потока. † |
 | `arg4` | `@FILE` | Файловый поток C, используемый операцией. † |
 
 **Тип результата LMX:** `size_t`.
@@ -5163,8 +5155,8 @@ net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `arg2` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5184,8 +5176,6 @@ net\curl\strcasecmp(input_arg1 input_arg2)
 
 Источник: [stdcheaders.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 
@@ -5196,9 +5186,9 @@ net\curl\strcasecmp(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `size_t` | — |
+| `arg1` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `arg2` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `arg3` | `size_t` | Максимальное число сравниваемых байтов строк. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5217,7 +5207,5 @@ net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [stdcheaders.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L33)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)

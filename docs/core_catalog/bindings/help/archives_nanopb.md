@@ -15,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `substream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
+| `substream` | `@pb_istream_t` | Length-limited input substream whose unread bytes are skipped and whose state is returned to the parent. † |
 
 **LMX result type:** `native_bool`.
 
@@ -36,8 +36,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pb_decode.h:210](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L210)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_close_string_substream](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L210)
 
 
@@ -48,9 +46,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `dest_struct` | `@` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
+| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `dest_struct` | `@` | C message structure to populate according to fields; callback fields must already be initialized. † |
 
 **LMX result type:** `native_bool`.
 
@@ -92,7 +90,7 @@ Source: [pb_decode.h:81](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
 | `dest` | `@native_bool` | Destination storage for the operation result. † |
 
 **LMX result type:** `native_bool`.
@@ -127,7 +125,7 @@ Source: [pb_decode.c:1448](https://github.com/nanopb/nanopb/blob/93550bb52a6216a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
 | `dest` | `@float` | Destination storage for the operation result. † |
 
 **LMX result type:** `native_bool`.
@@ -160,10 +158,10 @@ Source: [pb_decode.h:204](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `dest_struct` | `@` | — |
-| `flags` | `uint` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
+| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `dest_struct` | `@` | C message structure to populate according to fields; callback fields must already be initialized. † |
+| `flags` | `uint` | PB_DECODE_* options controlling initialization, length-delimited framing, and null-terminated messages. † |
 
 **LMX result type:** `native_bool`.
 
@@ -215,7 +213,7 @@ Source: [pb_decode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
 | `dest` | `@` | Destination storage for the operation result. † |
 
 **LMX result type:** `native_bool`.
@@ -248,7 +246,7 @@ Source: [pb_decode.h:193](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
 | `dest` | `@` | Destination storage for the operation result. † |
 
 **LMX result type:** `native_bool`.
@@ -281,7 +279,7 @@ Source: [pb_decode.h:198](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
 | `dest` | `@int64_t` | Destination storage for the operation result. † |
 
 **LMX result type:** `native_bool`.
@@ -314,10 +312,10 @@ Source: [pb_decode.h:185](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `wire_type` | `@pb_wire_type_t` | — |
-| `tag` | `@uint32_t` | — |
-| `eof` | `@native_bool` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
+| `wire_type` | `@pb_wire_type_t` | Receives the Protobuf wire type decoded from the field tag. † |
+| `tag` | `@uint32_t` | Receives the decoded Protobuf field number. † |
+| `eof` | `@native_bool` | Set when reading stops at the end of the message rather than at a field. † |
 
 **LMX result type:** `native_bool`.
 
@@ -349,7 +347,7 @@ Source: [pb_decode.h:163](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
 | `dest` | `@uint64_t` | Destination storage for the operation result. † |
 
 **LMX result type:** `native_bool`.
@@ -382,7 +380,7 @@ Source: [pb_decode.h:170](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
 | `dest` | `@uint32_t` | Destination storage for the operation result. † |
 
 **LMX result type:** `native_bool`.
@@ -415,9 +413,9 @@ Source: [pb_decode.h:178](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `istream` | `@pb_istream_t` | — |
-| `ostream` | `@pb_ostream_t` | — |
-| `field` | `@const_pb_field_t` | — |
+| `istream` | `@pb_istream_t` | Input stream when decoding a callback field; null for encoding. † |
+| `ostream` | `@pb_ostream_t` | Output stream when encoding a callback field; null for decoding. † |
+| `field` | `@const_pb_field_t` | Current field descriptor used to locate and invoke its stored callback. † |
 
 **LMX result type:** `native_bool`.
 
@@ -437,8 +435,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pb.h:438](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb.h#L438)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb](https://github.com/nanopb/nanopb)
 
 
@@ -449,9 +445,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `src_struct` | `const_void_ptr` | — |
+| `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
+| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `src_struct` | `const_void_ptr` | Initialized C message structure matching fields, whose field values are encoded or measured. † |
 
 **LMX result type:** `native_bool`.
 
@@ -496,10 +492,10 @@ Source: [pb_encode.c:517](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `src_struct` | `const_void_ptr` | — |
-| `flags` | `uint` | — |
+| `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
+| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `src_struct` | `const_void_ptr` | Initialized C message structure matching fields, whose field values are encoded or measured. † |
+| `flags` | `uint` | PB_ENCODE_* options for a length prefix or a trailing zero byte. † |
 
 **LMX result type:** `native_bool`.
 
@@ -540,8 +536,8 @@ Source: [pb_encode.h:79](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `value` | `const_void_ptr` | — |
+| `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
+| `value` | `const_void_ptr` | Address of the four-byte C value encoded as fixed32, sfixed32, or float. † |
 
 **LMX result type:** `native_bool`.
 
@@ -573,8 +569,8 @@ Source: [pb_encode.h:168](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `value` | `const_void_ptr` | — |
+| `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
+| `value` | `const_void_ptr` | Address of the eight-byte C value encoded as fixed64, sfixed64, or double. † |
 
 **LMX result type:** `native_bool`.
 
@@ -606,8 +602,8 @@ Source: [pb_encode.h:173](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `value` | `float` | — |
+| `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
+| `value` | `float` | Scalar value to encode using the selected Protobuf numeric representation. † |
 
 **LMX result type:** `native_bool`.
 
@@ -639,9 +635,9 @@ Source: [pb_encode.h:179](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `buffer` | `@const_pb_byte_t` | — |
-| `size` | `size_t` | — |
+| `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
+| `buffer` | `@const_pb_byte_t` | String or bytes-field payload to encode after its length. † |
+| `size` | `size_t` | Payload length in bytes; a C-string terminator is not encoded. † |
 
 **LMX result type:** `native_bool`.
 
@@ -673,9 +669,9 @@ Source: [pb_encode.h:165](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `src_struct` | `const_void_ptr` | — |
+| `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
+| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `src_struct` | `const_void_ptr` | Initialized C message structure matching fields, whose field values are encoded or measured. † |
 
 **LMX result type:** `native_bool`.
 
@@ -707,8 +703,8 @@ Source: [pb_encode.h:184](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `value` | `int64_t` | — |
+| `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
+| `value` | `int64_t` | Scalar value to encode using the selected Protobuf numeric representation. † |
 
 **LMX result type:** `native_bool`.
 
@@ -740,9 +736,9 @@ Source: [pb_encode.h:157](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `wiretype` | `pb_wire_type_t` | — |
-| `field_number` | `uint32_t` | — |
+| `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
+| `wiretype` | `pb_wire_type_t` | Protobuf wire type encoded in the field header. † |
+| `field_number` | `uint32_t` | Protobuf field number encoded in the tag. † |
 
 **LMX result type:** `native_bool`.
 
@@ -774,8 +770,8 @@ Source: [pb_encode.h:145](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `field` | `@const_pb_field_iter_t` | — |
+| `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
+| `field` | `@const_pb_field_iter_t` | Field iterator whose current field supplies the number and type for the tag. † |
 
 **LMX result type:** `native_bool`.
 
@@ -807,8 +803,8 @@ Source: [pb_encode.h:141](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `value` | `uint64_t` | — |
+| `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
+| `value` | `uint64_t` | Scalar value to encode using the selected Protobuf numeric representation. † |
 
 **LMX result type:** `native_bool`.
 
@@ -840,9 +836,9 @@ Source: [pb_encode.h:149](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
-| `desc` | `@const_pb_msgdesc_t` | — |
-| `message` | `@` | — |
+| `iter` | `@pb_field_iter_t` | Field iterator tracking the current descriptor, tag, data pointer, array count, and field type. † |
+| `desc` | `@const_pb_msgdesc_t` | Generated descriptor of the message whose fields will be traversed. † |
+| `message` | `@` | C message instance whose field storage is associated with the iterator. † |
 
 **LMX result type:** `native_bool`.
 
@@ -874,9 +870,9 @@ Source: [pb_common.h:14](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
-| `desc` | `@const_pb_msgdesc_t` | — |
-| `message` | `const_void_ptr` | — |
+| `iter` | `@pb_field_iter_t` | Field iterator tracking the current descriptor, tag, data pointer, array count, and field type. † |
+| `desc` | `@const_pb_msgdesc_t` | Generated descriptor of the message whose fields will be traversed. † |
+| `message` | `const_void_ptr` | C message instance whose field storage is associated with the iterator. † |
 
 **LMX result type:** `native_bool`.
 
@@ -908,8 +904,8 @@ Source: [pb_common.h:21](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
-| `extension` | `@pb_extension_t` | — |
+| `iter` | `@pb_field_iter_t` | Field iterator tracking the current descriptor, tag, data pointer, array count, and field type. † |
+| `extension` | `@pb_extension_t` | Extension record containing its descriptor, destination data, and linked extension state. † |
 
 **LMX result type:** `native_bool`.
 
@@ -941,8 +937,8 @@ Source: [pb_common.h:18](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
-| `extension` | `@const_pb_extension_t` | — |
+| `iter` | `@pb_field_iter_t` | Field iterator tracking the current descriptor, tag, data pointer, array count, and field type. † |
+| `extension` | `@const_pb_extension_t` | Extension record containing its descriptor, destination data, and linked extension state. † |
 
 **LMX result type:** `native_bool`.
 
@@ -962,8 +958,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pb_common.h:25](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L25)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_begin_extension_const](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L25)
 
 
@@ -974,8 +968,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
-| `tag` | `uint32_t` | — |
+| `iter` | `@pb_field_iter_t` | Field iterator tracking the current descriptor, tag, data pointer, array count, and field type. † |
+| `tag` | `uint32_t` | Protobuf field number to locate in the message descriptor. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1007,7 +1001,7 @@ Source: [pb_common.h:31](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
+| `iter` | `@pb_field_iter_t` | Field iterator tracking the current descriptor, tag, data pointer, array count, and field type. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1039,7 +1033,7 @@ Source: [pb_common.h:35](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
+| `iter` | `@pb_field_iter_t` | Field iterator tracking the current descriptor, tag, data pointer, array count, and field type. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1071,9 +1065,9 @@ Source: [pb_common.h:27](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `@size_t` | — |
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `src_struct` | `const_void_ptr` | — |
+| `size` | `@size_t` | Receives the byte length that encoding the supplied message would produce. † |
+| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `src_struct` | `const_void_ptr` | Initialized C message structure matching fields, whose field values are encoded or measured. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1105,8 +1099,8 @@ Source: [pb_encode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@const_pb_byte_t` | — |
-| `msglen` | `size_t` | — |
+| `buf` | `@const_pb_byte_t` | Encoded message bytes backing the input stream. † |
+| `msglen` | `size_t` | Actual encoded message length in bytes, not the allocation capacity. † |
 
 **LMX result type:** `pb_istream_t`.
 
@@ -1144,8 +1138,8 @@ Source: [pb_decode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `substream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
+| `substream` | `@pb_istream_t` | Receives a length-limited input view of the next length-delimited payload. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1180,7 +1174,7 @@ Source: [pb_decode.c:362](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@pb_byte_t` | — |
+| `buf` | `@pb_byte_t` | Writable byte buffer receiving encoded message data. † |
 | `bufsize` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `pb_ostream_t`.
@@ -1216,9 +1210,9 @@ Source: [pb_encode.h:107](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `buf` | `@pb_byte_t` | — |
-| `count` | `size_t` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
+| `buf` | `@pb_byte_t` | Destination for input bytes; a null buffer requests skipping the bytes. † |
+| `count` | `size_t` | Number of bytes to transfer through the stream. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1250,8 +1244,8 @@ Source: [pb_decode.h:153](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `dest_struct` | `@` | — |
+| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `dest_struct` | `@` | Decoded C message structure whose dynamically allocated pointer fields are released. † |
 
 ```c
 void pb_release ( const pb_msgdesc_t * fields , void * dest_struct )
@@ -1281,8 +1275,8 @@ Source: [pb_decode.h:133](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `wire_type` | `pb_wire_type_t` | — |
+| `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
+| `wire_type` | `pb_wire_type_t` | Wire type of the field payload to skip, already obtained from its tag. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1314,7 +1308,7 @@ Source: [pb_decode.h:167](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Zero-terminated UTF-8 byte string whose encoding is checked. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1346,9 +1340,9 @@ Source: [pb_common.h:40](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `buf` | `@const_pb_byte_t` | — |
-| `count` | `size_t` | — |
+| `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
+| `buf` | `@const_pb_byte_t` | Source bytes to append to the output stream. † |
+| `count` | `size_t` | Number of bytes to transfer through the stream. † |
 
 **LMX result type:** `native_bool`.
 

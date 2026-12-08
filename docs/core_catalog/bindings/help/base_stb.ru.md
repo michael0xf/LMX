@@ -15,11 +15,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hex` | `@HexWave` | — |
-| `reflect` | `int` | — |
-| `peak_time` | `float` | — |
-| `half_height` | `float` | — |
-| `zero_wait` | `float` | — |
+| `hex` | `@HexWave` | Состояние осциллятора Hexwave, форма волны которого создаётся или настраивается. † |
+| `reflect` | `int` | Признак использования отражённой формы полупериода волны. † |
+| `peak_time` | `float` | Положение пика внутри полупериода волны. † |
+| `half_height` | `float` | Высота волны на границе полупериода. † |
+| `zero_wait` | `float` | Доля периода волны, проводимая на нулевом уровне. † |
 
 **Тип результата LMX:** `STB_HEXWAVE_DEF_void`.
 
@@ -42,7 +42,7 @@ image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_heig
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_hexwave.h:242](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L242) · [stb_hexwave.h:249](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L249)
+Источник: [stb_hexwave.h:242](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L242) · [stb_hexwave.h:249](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L249) · [stb_hexwave.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_hexwave.h#L249)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -54,11 +54,11 @@ image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_heig
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hex` | `@HexWave` | — |
-| `reflect` | `int` | — |
-| `peak_time` | `float` | — |
-| `half_height` | `float` | — |
-| `zero_wait` | `float` | — |
+| `hex` | `@HexWave` | Состояние осциллятора Hexwave, форма волны которого создаётся или настраивается. † |
+| `reflect` | `int` | Признак использования отражённой формы полупериода волны. † |
+| `peak_time` | `float` | Положение пика внутри полупериода волны. † |
+| `half_height` | `float` | Высота волны на границе полупериода. † |
+| `zero_wait` | `float` | Доля периода волны, проводимая на нулевом уровне. † |
 
 **Тип результата LMX:** `STB_HEXWAVE_DEF_void`.
 
@@ -78,7 +78,7 @@ image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_heig
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_hexwave.h:239](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L239) · [stb_hexwave.h:241](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L241)
+Источник: [stb_hexwave.h:239](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L239) · [stb_hexwave.h:241](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L241) · [stb_hexwave.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_hexwave.h#L241)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -91,9 +91,9 @@ image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_heig
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `output` | `@float` | Место для результата операции. † |
-| `num_samples` | `int` | — |
-| `hex` | `@HexWave` | — |
-| `freq` | `float` | — |
+| `num_samples` | `int` | Количество создаваемых звуковых отсчётов. † |
+| `hex` | `@HexWave` | Состояние осциллятора Hexwave, форма волны которого создаётся или настраивается. † |
+| `freq` | `float` | Частота осциллятора, делённая на частоту дискретизации звука. † |
 
 **Тип результата LMX:** `STB_HEXWAVE_DEF_void`.
 
@@ -113,7 +113,7 @@ image\stb\hexwave_generate_samples(input_output input_num_samples input_hex inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_hexwave.h:250](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L250) · [stb_hexwave.h:252](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L252)
+Источник: [stb_hexwave.h:250](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L250) · [stb_hexwave.h:252](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L252) · [stb_hexwave.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_hexwave.h#L252)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -125,9 +125,9 @@ image\stb\hexwave_generate_samples(input_output input_num_samples input_hex inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `width` | `int` | — |
-| `oversample` | `int` | — |
-| `user_buffer` | `@float` | — |
+| `width` | `int` | Ширина таблицы поправок сглаживания. † |
+| `oversample` | `int` | Количество субдискретных положений для построения таблиц поправок. † |
+| `user_buffer` | `@float` | Необязательная память вызывающей стороны для таблиц поправок осциллятора. † |
 
 **Тип результата LMX:** `STB_HEXWAVE_DEF_void`.
 
@@ -147,7 +147,7 @@ image\stb\hexwave_init(input_width input_oversample input_user_buffer)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_hexwave.h:556](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L556) · [stb_hexwave.h:228](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L228)
+Источник: [stb_hexwave.h:556](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L556) · [stb_hexwave.h:228](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L228) · [stb_hexwave.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_hexwave.h#L228)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -193,9 +193,9 @@ image\stb\hexwave_shutdown(input_user_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lexer` | `@const_stb_lexer` | — |
-| `where` | `const_char_ptr` | — |
-| `loc` | `@stb_lex_location` | — |
+| `lexer` | `@const_stb_lexer` | Состояние лексического анализатора C с текущим токеном и положениями во входе. † |
+| `where` | `const_char_ptr` | Положение во входе, для которого запрашиваются координаты исходного текста. † |
+| `loc` | `@stb_lex_location` | Структура результата для номера строки и столбца исходного текста. † |
 
 ```c
 extern void stb_c_lexer_get_location ( const stb_lexer * lexer , const char * where , stb_lex_location * loc )
@@ -213,7 +213,7 @@ image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_c_lexer.h:164](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L164) · [stb_c_lexer.h:172](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L172)
+Источник: [stb_c_lexer.h:164](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L164) · [stb_c_lexer.h:172](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L172) · [stb_c_lexer.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_c_lexer.h#L172)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -225,7 +225,7 @@ image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lexer` | `@stb_lexer` | — |
+| `lexer` | `@stb_lexer` | Состояние лексического анализатора C с текущим токеном и положениями во входе. † |
 
 **Тип результата LMX:** `int`.
 
@@ -247,7 +247,7 @@ image\stb\stb_c_lexer_get_token(input_lexer)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_c_lexer.h:151](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L151) · [stb_c_lexer.h:163](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L163)
+Источник: [stb_c_lexer.h:151](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L151) · [stb_c_lexer.h:163](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L163) · [stb_c_lexer.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_c_lexer.h#L163)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -259,11 +259,11 @@ image\stb\stb_c_lexer_get_token(input_lexer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lexer` | `@stb_lexer` | — |
-| `input_stream` | `const_char_ptr` | — |
-| `input_stream_end` | `const_char_ptr` | — |
-| `string_store` | `@char` | — |
-| `store_length` | `int` | — |
+| `lexer` | `@stb_lexer` | Состояние лексического анализатора C с текущим токеном и положениями во входе. † |
+| `input_stream` | `const_char_ptr` | Начало исходного текста C для выделения токенов. † |
+| `input_stream_end` | `const_char_ptr` | Конец диапазона исходного текста C. † |
+| `string_store` | `@char` | Рабочий буфер строк токенов. † |
+| `store_length` | `int` | Вместимость рабочего буфера строк токенов. † |
 
 ```c
 extern void stb_c_lexer_init ( stb_lexer * lexer , const char * input_stream , const char * input_stream_end , char * string_store , int store_length )
@@ -281,7 +281,7 @@ image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_c_lexer.h:297](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L297) · [stb_c_lexer.h:150](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L150)
+Источник: [stb_c_lexer.h:297](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L297) · [stb_c_lexer.h:150](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L150) · [stb_c_lexer.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_c_lexer.h#L150)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -294,7 +294,7 @@ image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dest` | `@uchar` | Целевое хранилище результата операции. † |
-| `src_r_one_byte_per_pixel` | `const_uchar_ptr` | — |
+| `src_r_one_byte_per_pixel` | `const_uchar_ptr` | Исходный блок с одним байтом красного канала на пиксель для сжатия BC4. † |
 
 **Тип результата LMX:** `STBDDEF_void`.
 
@@ -312,7 +312,7 @@ image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_dxt.h:60](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_dxt.h#L60)
+Источник: [stb_dxt.h:60](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_dxt.h#L60) · [stb_dxt.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_dxt.h#L60)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -325,7 +325,7 @@ image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dest` | `@uchar` | Целевое хранилище результата операции. † |
-| `src_rg_two_byte_per_pixel` | `const_uchar_ptr` | — |
+| `src_rg_two_byte_per_pixel` | `const_uchar_ptr` | Исходный блок с байтами красного и зелёного каналов на пиксель для сжатия BC5. † |
 
 **Тип результата LMX:** `STBDDEF_void`.
 
@@ -343,7 +343,7 @@ image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_dxt.h:61](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_dxt.h#L61)
+Источник: [stb_dxt.h:61](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_dxt.h#L61) · [stb_dxt.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_dxt.h#L61)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -356,9 +356,9 @@ image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dest` | `@uchar` | Целевое хранилище результата операции. † |
-| `src_rgba_four_bytes_per_pixel` | `const_uchar_ptr` | — |
-| `alpha` | `int` | — |
-| `mode` | `int` | — |
+| `src_rgba_four_bytes_per_pixel` | `const_uchar_ptr` | Исходный блок с четырьмя байтами RGBA на пиксель для сжатия DXT. † |
+| `alpha` | `int` | Признак включения альфа-данных в сжатый блок DXT. † |
+| `mode` | `int` | Флаги качества и выбора алгоритма сжатия DXT. † |
 
 **Тип результата LMX:** `STBDDEF_void`.
 
@@ -376,7 +376,7 @@ image\stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_dxt.h:59](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_dxt.h#L59)
+Источник: [stb_dxt.h:59](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_dxt.h#L59) · [stb_dxt.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_dxt.h#L59)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -482,9 +482,9 @@ image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `inject` | `const_char_ptr` | — |
-| `path_to_includes` | `const_char_ptr` | — |
-| `error` | `char_array_256_parameter` | — |
+| `inject` | `const_char_ptr` | Текст, вставляемый обработчиком включений при директиве вставки. † |
+| `path_to_includes` | `const_char_ptr` | Каталог разрешения имён включаемых файлов. † |
+| `error` | `char_array_256_parameter` | Целевой буфер сведений об ошибке обработки включений. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -504,7 +504,7 @@ image\stb\stb_include_file(input_filename input_inject input_path_to_includes in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_include.h:76](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L76) · [stb_include.h:78](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L78)
+Источник: [stb_include.h:76](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L76) · [stb_include.h:78](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L78) · [stb_include.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_include.h#L78)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -516,7 +516,7 @@ image\stb\stb_include_file(input_filename input_inject input_path_to_includes in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@char` | — |
+| `p` | `@char` | Освобождаемый ранее выделенный результат развёртывания включений. † |
 
 ```c
 void stb_include_free ( char * p )
@@ -534,7 +534,7 @@ image\stb\stb_include_free(input_p)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_include.h:80](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L80) · [stb_include.h:81](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L81)
+Источник: [stb_include.h:80](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L80) · [stb_include.h:81](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L81) · [stb_include.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_include.h#L81)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -547,10 +547,10 @@ image\stb\stb_include_free(input_p)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `inject` | `const_char_ptr` | — |
-| `path_to_includes` | `const_char_ptr` | — |
-| `filename_for_line_directive` | `const_char_ptr` | — |
-| `error` | `char_array_256_parameter` | — |
+| `inject` | `const_char_ptr` | Текст, вставляемый обработчиком включений при директиве вставки. † |
+| `path_to_includes` | `const_char_ptr` | Каталог разрешения имён включаемых файлов. † |
+| `filename_for_line_directive` | `const_char_ptr` | Имя исходного файла, выводимое в создаваемых директивах строк. † |
+| `error` | `char_array_256_parameter` | Целевой буфер сведений об ошибке обработки включений. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -570,7 +570,7 @@ image\stb\stb_include_string(input_str input_inject input_path_to_includes input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_include.h:70](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L70) · [stb_include.h:71](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L71)
+Источник: [stb_include.h:70](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L70) · [stb_include.h:71](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L71) · [stb_include.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_include.h#L71)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -582,12 +582,12 @@ image\stb\stb_include_string(input_str input_inject input_path_to_includes input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strs` | `const_char_ptr_ptr` | — |
-| `count` | `int` | — |
-| `inject` | `const_char_ptr` | — |
-| `path_to_includes` | `const_char_ptr` | — |
-| `filename_for_line_directive` | `const_char_ptr` | — |
-| `error` | `char_array_256_parameter` | — |
+| `strs` | `const_char_ptr_ptr` | Массив фрагментов входного текста для объединения и обработки. † |
+| `count` | `int` | Количество фрагментов входного текста. † |
+| `inject` | `const_char_ptr` | Текст, вставляемый обработчиком включений при директиве вставки. † |
+| `path_to_includes` | `const_char_ptr` | Каталог разрешения имён включаемых файлов. † |
+| `filename_for_line_directive` | `const_char_ptr` | Имя исходного файла, выводимое в создаваемых директивах строк. † |
+| `error` | `char_array_256_parameter` | Целевой буфер сведений об ошибке обработки включений. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -607,7 +607,7 @@ image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_include.h:73](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L73) · [stb_include.h:74](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L74)
+Источник: [stb_include.h:73](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L73) · [stb_include.h:74](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L74) · [stb_include.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_include.h#L74)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -619,10 +619,10 @@ image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nelem` | `size_t` | — |
-| `sz` | `size_t` | — |
-| `file` | `const_char_ptr` | — |
-| `line` | `int` | — |
+| `nelem` | `size_t` | Количество элементов, запрошенных учитываемой операцией calloc. † |
+| `sz` | `size_t` | Запрошенный размер выделения памяти либо размер элемента варианта calloc. † |
+| `file` | `const_char_ptr` | Имя исходного файла, записываемое для диагностики выделения памяти. † |
+| `line` | `int` | Строка исходного кода, записываемая для диагностики выделения памяти. † |
 
 **Тип результата LMX:** `@`.
 
@@ -640,9 +640,7 @@ image\stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_leakcheck.h:158](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L158)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_leakcheck.h:158](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L158) · [stb_leakcheck.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_leakcheck.h#L53)
 
 **По теме:** [DevDocs: calloc (связанная операция C)](https://devdocs.io/c/memory/calloc) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -682,7 +680,7 @@ image\stb\stb_leakcheck_dumpmem()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Существующее учитываемое выделение памяти для изменения размера или освобождения. † |
 
 ```c
 extern void stb_leakcheck_free ( void * ptr )
@@ -698,9 +696,7 @@ image\stb\stb_leakcheck_free(input_ptr)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_leakcheck.h:160](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L160)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_leakcheck.h:160](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L160) · [stb_leakcheck.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_leakcheck.h#L62)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -712,9 +708,9 @@ image\stb\stb_leakcheck_free(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sz` | `size_t` | — |
-| `file` | `const_char_ptr` | — |
-| `line` | `int` | — |
+| `sz` | `size_t` | Запрошенный размер выделения памяти либо размер элемента варианта calloc. † |
+| `file` | `const_char_ptr` | Имя исходного файла, записываемое для диагностики выделения памяти. † |
+| `line` | `int` | Строка исходного кода, записываемая для диагностики выделения памяти. † |
 
 **Тип результата LMX:** `@`.
 
@@ -732,9 +728,7 @@ image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_leakcheck.h:157](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L157)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_leakcheck.h:157](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L157) · [stb_leakcheck.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_leakcheck.h#L38)
 
 **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -746,10 +740,10 @@ image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
-| `sz` | `size_t` | — |
-| `file` | `const_char_ptr` | — |
-| `line` | `int` | — |
+| `ptr` | `@` | Существующее учитываемое выделение памяти для изменения размера или освобождения. † |
+| `sz` | `size_t` | Запрошенный размер выделения памяти либо размер элемента варианта calloc. † |
+| `file` | `const_char_ptr` | Имя исходного файла, записываемое для диагностики выделения памяти. † |
+| `line` | `int` | Строка исходного кода, записываемая для диагностики выделения памяти. † |
 
 **Тип результата LMX:** `@`.
 
@@ -767,9 +761,7 @@ image\stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_leakcheck.h:159](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L159)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_leakcheck.h:159](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L159) · [stb_leakcheck.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_leakcheck.h#L80)
 
 **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -874,12 +866,12 @@ image\stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | — |
-| `y` | `float` | — |
-| `z` | `float` | — |
-| `lacunarity` | `float` | — |
-| `gain` | `float` | — |
-| `octaves` | `int` | — |
+| `x` | `float` | Координата выборки шума по оси x. † |
+| `y` | `float` | Координата выборки шума по оси y. † |
+| `z` | `float` | Координата выборки шума по оси z. † |
+| `lacunarity` | `float` | Множитель частоты между последовательными октавами шума. † |
+| `gain` | `float` | Множитель амплитуды между последовательными октавами шума. † |
+| `octaves` | `int` | Количество объединяемых октав шума. † |
 
 **Тип результата LMX:** `float`.
 
@@ -897,9 +889,7 @@ math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_ga
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_perlin.h:121](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L121)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_perlin.h:121](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L121) · [stb_perlin.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L121)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -911,12 +901,12 @@ math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_ga
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | — |
-| `y` | `float` | — |
-| `z` | `float` | — |
-| `x_wrap` | `int` | — |
-| `y_wrap` | `int` | — |
-| `z_wrap` | `int` | — |
+| `x` | `float` | Координата выборки шума по оси x. † |
+| `y` | `float` | Координата выборки шума по оси y. † |
+| `z` | `float` | Координата выборки шума по оси z. † |
+| `x_wrap` | `int` | Период повторения шума по оси x. † |
+| `y_wrap` | `int` | Период повторения шума по оси y. † |
+| `z_wrap` | `int` | Период повторения шума по оси z. † |
 
 **Тип результата LMX:** `float`.
 
@@ -934,9 +924,7 @@ math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_perlin.h:111](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L111)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_perlin.h:111](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L111) · [stb_perlin.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L111)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -948,16 +936,16 @@ math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | — |
-| `y` | `float` | — |
-| `z` | `float` | — |
-| `x_wrap` | `int` | — |
-| `y_wrap` | `int` | — |
-| `z_wrap` | `int` | — |
+| `x` | `float` | Координата выборки шума по оси x. † |
+| `y` | `float` | Координата выборки шума по оси y. † |
+| `z` | `float` | Координата выборки шума по оси z. † |
+| `x_wrap` | `int` | Период повторения шума по оси x. † |
+| `y_wrap` | `int` | Период повторения шума по оси y. † |
+| `z_wrap` | `int` | Период повторения шума по оси z. † |
 | `seed` | `int` | Начальное значение, выбирающее вариант детерминированного шума. † |
-| `dx` | `@float` | — |
-| `dy` | `@float` | — |
-| `dz` | `@float` | — |
+| `dx` | `@float` | Место возврата производной шума по оси x. † |
+| `dy` | `@float` | Место возврата производной шума по оси y. † |
+| `dz` | `@float` | Место возврата производной шума по оси z. † |
 
 **Тип результата LMX:** `float`.
 
@@ -975,7 +963,7 @@ math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_perlin.h:119](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L119)
+Источник: [stb_perlin.h:119](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L119) · [stb_perlin.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L119)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -987,12 +975,12 @@ math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | — |
-| `y` | `float` | — |
-| `z` | `float` | — |
-| `x_wrap` | `int` | — |
-| `y_wrap` | `int` | — |
-| `z_wrap` | `int` | — |
+| `x` | `float` | Координата выборки шума по оси x. † |
+| `y` | `float` | Координата выборки шума по оси y. † |
+| `z` | `float` | Координата выборки шума по оси z. † |
+| `x_wrap` | `int` | Период повторения шума по оси x. † |
+| `y_wrap` | `int` | Период повторения шума по оси y. † |
+| `z_wrap` | `int` | Период повторения шума по оси z. † |
 | `seed` | `int` | Начальное значение, выбирающее вариант детерминированного шума. † |
 
 **Тип результата LMX:** `float`.
@@ -1011,7 +999,7 @@ math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wra
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_perlin.h:117](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L117)
+Источник: [stb_perlin.h:117](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L117) · [stb_perlin.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L117)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1023,12 +1011,12 @@ math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wra
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | — |
-| `y` | `float` | — |
-| `z` | `float` | — |
-| `x_wrap` | `int` | — |
-| `y_wrap` | `int` | — |
-| `z_wrap` | `int` | — |
+| `x` | `float` | Координата выборки шума по оси x. † |
+| `y` | `float` | Координата выборки шума по оси y. † |
+| `z` | `float` | Координата выборки шума по оси z. † |
+| `x_wrap` | `int` | Период повторения шума по оси x. † |
+| `y_wrap` | `int` | Период повторения шума по оси y. † |
+| `z_wrap` | `int` | Период повторения шума по оси z. † |
 | `seed` | `uchar` | Начальное значение, выбирающее вариант детерминированного шума. † |
 
 **Тип результата LMX:** `float`.
@@ -1047,7 +1035,7 @@ math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_perlin.h:118](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L118)
+Источник: [stb_perlin.h:118](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L118) · [stb_perlin.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L118)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1059,13 +1047,13 @@ math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | — |
-| `y` | `float` | — |
-| `z` | `float` | — |
-| `lacunarity` | `float` | — |
-| `gain` | `float` | — |
-| `offset` | `float` | — |
-| `octaves` | `int` | — |
+| `x` | `float` | Координата выборки шума по оси x. † |
+| `y` | `float` | Координата выборки шума по оси y. † |
+| `z` | `float` | Координата выборки шума по оси z. † |
+| `lacunarity` | `float` | Множитель частоты между последовательными октавами шума. † |
+| `gain` | `float` | Множитель амплитуды между последовательными октавами шума. † |
+| `offset` | `float` | Смещение при формировании вклада гребневого шума. † |
+| `octaves` | `int` | Количество объединяемых октав шума. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1083,9 +1071,7 @@ math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_perlin.h:120](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L120)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_perlin.h:120](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L120) · [stb_perlin.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L120)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1097,12 +1083,12 @@ math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | — |
-| `y` | `float` | — |
-| `z` | `float` | — |
-| `lacunarity` | `float` | — |
-| `gain` | `float` | — |
-| `octaves` | `int` | — |
+| `x` | `float` | Координата выборки шума по оси x. † |
+| `y` | `float` | Координата выборки шума по оси y. † |
+| `z` | `float` | Координата выборки шума по оси z. † |
+| `lacunarity` | `float` | Множитель частоты между последовательными октавами шума. † |
+| `gain` | `float` | Множитель амплитуды между последовательными октавами шума. † |
+| `octaves` | `int` | Количество объединяемых октав шума. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1120,9 +1106,7 @@ math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_perlin.h:122](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L122)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_perlin.h:122](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L122) · [stb_perlin.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L122)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1134,9 +1118,9 @@ math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@stbcc_grid` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `g` | `@stbcc_grid` | Сетка связности, содержащая открытые ячейки и связные области. † |
+| `x` | `int` | Координата ячейки сетки по оси x. † |
+| `y` | `int` | Координата ячейки сетки по оси y. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1156,7 +1140,7 @@ image\stb\stbcc_get_unique_id(input_g input_x input_y)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_connected_components.h:133](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L133) · [stb_connected_components.h:135](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L135)
+Источник: [stb_connected_components.h:133](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L133) · [stb_connected_components.h:135](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L135) · [stb_connected_components.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_connected_components.h#L135)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1202,10 +1186,10 @@ image\stb\stbcc_grid_sizeof()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@stbcc_grid` | — |
-| `map` | `@uchar` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `g` | `@stbcc_grid` | Сетка связности, содержащая открытые ячейки и связные области. † |
+| `map` | `@uchar` | Исходная карта занятости для инициализации связности сетки. † |
+| `w` | `int` | Ширина сетки в ячейках. † |
+| `h` | `int` | Высота сетки в ячейках. † |
 
 ```c
 extern void stbcc_init_grid ( stbcc_grid * g , unsigned char * map , int w , int h )
@@ -1223,7 +1207,7 @@ image\stb\stbcc_init_grid(input_g input_map input_w input_h)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_connected_components.h:103](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L103) · [stb_connected_components.h:104](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L104)
+Источник: [stb_connected_components.h:103](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L103) · [stb_connected_components.h:104](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L104) · [stb_connected_components.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_connected_components.h#L104)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1235,11 +1219,11 @@ image\stb\stbcc_init_grid(input_g input_map input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@stbcc_grid` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
+| `g` | `@stbcc_grid` | Сетка связности, содержащая открытые ячейки и связные области. † |
+| `x1` | `int` | Координата ячейки сетки по оси x. † |
+| `y1` | `int` | Координата ячейки сетки по оси y. † |
+| `x2` | `int` | Координата ячейки сетки по оси x. † |
+| `y2` | `int` | Координата ячейки сетки по оси y. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1259,7 +1243,7 @@ image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_connected_components.h:116](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L116) · [stb_connected_components.h:117](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L117)
+Источник: [stb_connected_components.h:116](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L116) · [stb_connected_components.h:117](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L117) · [stb_connected_components.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_connected_components.h#L117)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1271,9 +1255,9 @@ image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@stbcc_grid` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `g` | `@stbcc_grid` | Сетка связности, содержащая открытые ячейки и связные области. † |
+| `x` | `int` | Координата ячейки сетки по оси x. † |
+| `y` | `int` | Координата ячейки сетки по оси y. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1293,7 +1277,7 @@ image\stb\stbcc_query_grid_open(input_g input_x input_y)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_connected_components.h:130](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L130) · [stb_connected_components.h:131](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L131)
+Источник: [stb_connected_components.h:130](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L130) · [stb_connected_components.h:131](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L131) · [stb_connected_components.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_connected_components.h#L131)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1305,7 +1289,7 @@ image\stb\stbcc_query_grid_open(input_g input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@stbcc_grid` | — |
+| `g` | `@stbcc_grid` | Сетка связности, содержащая открытые ячейки и связные области. † |
 
 ```c
 extern void stbcc_update_batch_begin ( stbcc_grid * g )
@@ -1327,7 +1311,7 @@ image\stb\stbcc_update_batch_begin(input_g)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_connected_components.h:120](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L120) · [stb_connected_components.h:127](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L127)
+Источник: [stb_connected_components.h:120](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L120) · [stb_connected_components.h:127](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L127) · [stb_connected_components.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_connected_components.h#L127)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1339,7 +1323,7 @@ image\stb\stbcc_update_batch_begin(input_g)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@stbcc_grid` | — |
+| `g` | `@stbcc_grid` | Сетка связности, содержащая открытые ячейки и связные области. † |
 
 ```c
 extern void stbcc_update_batch_end ( stbcc_grid * g )
@@ -1355,9 +1339,7 @@ image\stb\stbcc_update_batch_end(input_g)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_connected_components.h:128](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L128)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_connected_components.h:128](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L128) · [stb_connected_components.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_connected_components.h#L128)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1369,10 +1351,10 @@ image\stb\stbcc_update_batch_end(input_g)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@stbcc_grid` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `solid` | `int` | — |
+| `g` | `@stbcc_grid` | Сетка связности, содержащая открытые ячейки и связные области. † |
+| `x` | `int` | Координата ячейки сетки по оси x. † |
+| `y` | `int` | Координата ячейки сетки по оси y. † |
+| `solid` | `int` | Признак занятой, непроходимой ячейки после обновления. † |
 
 ```c
 extern void stbcc_update_grid ( stbcc_grid * g , int x , int y , int solid )
@@ -1394,7 +1376,7 @@ image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_connected_components.h:107](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L107) · [stb_connected_components.h:114](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L114)
+Источник: [stb_connected_components.h:107](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L107) · [stb_connected_components.h:114](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L114) · [stb_connected_components.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_connected_components.h#L114)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1406,7 +1388,7 @@ image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@` | — |
+| `a` | `@` | Память динамического массива или хеш-таблицы, используемая этой операцией. † |
 
 ```c
 extern void stbds_arrfreef ( void * a )
@@ -1422,9 +1404,7 @@ seq\stb\stbds_arrfreef(input_a)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:535](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L535)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_ds.h:535](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L535) · [stb_ds.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L535)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1436,10 +1416,10 @@ seq\stb\stbds_arrfreef(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@` | — |
-| `elemsize` | `size_t` | — |
-| `addlen` | `size_t` | — |
-| `min_cap` | `size_t` | — |
+| `a` | `@` | Память динамического массива или хеш-таблицы, используемая этой операцией. † |
+| `elemsize` | `size_t` | Размер элемента массива или записи хеш-таблицы в байтах. † |
+| `addlen` | `size_t` | Количество дополнительно запрашиваемых элементов массива. † |
+| `min_cap` | `size_t` | Минимально требуемая вместимость динамического массива. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1462,7 +1442,7 @@ seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:812](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L812) · [stb_ds.h:534](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L534)
+Источник: [stb_ds.h:812](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L812) · [stb_ds.h:534](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L534) · [stb_ds.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L534)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1474,8 +1454,8 @@ seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@` | — |
-| `len` | `size_t` | — |
+| `p` | `@` | Исходные байты, для которых вычисляется хеш. † |
+| `len` | `size_t` | Количество исходных байтов, включаемых в хеш. † |
 | `seed` | `size_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `size_t`.
@@ -1496,7 +1476,7 @@ seq\stb\stbds_hash_bytes(input_p input_len input_seed)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:517](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L517) · [stb_ds.h:518](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L518)
+Источник: [stb_ds.h:517](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L517) · [stb_ds.h:518](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L518) · [stb_ds.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L518)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1539,12 +1519,12 @@ seq\stb\stbds_hash_string(input_str input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@` | — |
-| `elemsize` | `size_t` | — |
-| `key` | `const_void_ptr` | — |
+| `a` | `@` | Память динамического массива или хеш-таблицы, используемая этой операцией. † |
+| `elemsize` | `size_t` | Размер элемента массива или записи хеш-таблицы в байтах. † |
+| `key` | `const_void_ptr` | Значение ключа для поиска, вставки или удаления записи хеш-таблицы. † |
 | `keysize` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
-| `keyoffset` | `size_t` | — |
-| `mode` | `int` | — |
+| `keyoffset` | `size_t` | Смещение ключа в байтах внутри записи таблицы. † |
+| `mode` | `int` | Режим ключа или хранения строк в операции хеш-таблицы. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1562,7 +1542,7 @@ seq\stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_key
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:541](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L541)
+Источник: [stb_ds.h:541](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L541) · [stb_ds.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L541)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1574,8 +1554,8 @@ seq\stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_key
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@` | — |
-| `elemsize` | `size_t` | — |
+| `p` | `@` | Освобождаемое выделение памяти хеш-таблицы. † |
+| `elemsize` | `size_t` | Размер элемента массива или записи хеш-таблицы в байтах. † |
 
 ```c
 extern void stbds_hmfree_func ( void * p , size_t elemsize )
@@ -1591,9 +1571,7 @@ seq\stb\stbds_hmfree_func(input_p input_elemsize)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:536](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L536)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_ds.h:536](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L536) · [stb_ds.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L536)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1605,11 +1583,11 @@ seq\stb\stbds_hmfree_func(input_p input_elemsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@` | — |
-| `elemsize` | `size_t` | — |
-| `key` | `const_void_ptr` | — |
+| `a` | `@` | Память динамического массива или хеш-таблицы, используемая этой операцией. † |
+| `elemsize` | `size_t` | Размер элемента массива или записи хеш-таблицы в байтах. † |
+| `key` | `const_void_ptr` | Значение ключа для поиска, вставки или удаления записи хеш-таблицы. † |
 | `keysize` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
-| `mode` | `int` | — |
+| `mode` | `int` | Режим ключа или хранения строк в операции хеш-таблицы. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1627,7 +1605,7 @@ seq\stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mod
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L537)
+Источник: [stb_ds.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L537) · [stb_ds.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L537)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1639,12 +1617,12 @@ seq\stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@` | — |
-| `elemsize` | `size_t` | — |
-| `key` | `const_void_ptr` | — |
+| `a` | `@` | Память динамического массива или хеш-таблицы, используемая этой операцией. † |
+| `elemsize` | `size_t` | Размер элемента массива или записи хеш-таблицы в байтах. † |
+| `key` | `const_void_ptr` | Значение ключа для поиска, вставки или удаления записи хеш-таблицы. † |
 | `keysize` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
-| `temp` | `@ptrdiff_t` | — |
-| `mode` | `int` | — |
+| `temp` | `@ptrdiff_t` | Временное место результата потокобезопасного поиска в хеш-таблице. † |
+| `mode` | `int` | Режим ключа или хранения строк в операции хеш-таблицы. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1662,7 +1640,7 @@ seq\stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:538](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L538)
+Источник: [stb_ds.h:538](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L538) · [stb_ds.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L538)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1674,8 +1652,8 @@ seq\stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@` | — |
-| `elemsize` | `size_t` | — |
+| `a` | `@` | Память динамического массива или хеш-таблицы, используемая этой операцией. † |
+| `elemsize` | `size_t` | Размер элемента массива или записи хеш-таблицы в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1693,9 +1671,7 @@ seq\stb\stbds_hminit_impl(input_a input_elemsize)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:543](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L543)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_ds.h:543](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L543) · [stb_ds.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L543)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1707,8 +1683,8 @@ seq\stb\stbds_hminit_impl(input_a input_elemsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@` | — |
-| `elemsize` | `size_t` | — |
+| `a` | `@` | Память динамического массива или хеш-таблицы, используемая этой операцией. † |
+| `elemsize` | `size_t` | Размер элемента массива или записи хеш-таблицы в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1726,9 +1702,7 @@ seq\stb\stbds_hmput_default(input_a input_elemsize)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:539](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L539)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_ds.h:539](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L539) · [stb_ds.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L539)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1740,11 +1714,11 @@ seq\stb\stbds_hmput_default(input_a input_elemsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@` | — |
-| `elemsize` | `size_t` | — |
-| `key` | `const_void_ptr` | — |
+| `a` | `@` | Память динамического массива или хеш-таблицы, используемая этой операцией. † |
+| `elemsize` | `size_t` | Размер элемента массива или записи хеш-таблицы в байтах. † |
+| `key` | `const_void_ptr` | Значение ключа для поиска, вставки или удаления записи хеш-таблицы. † |
 | `keysize` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
-| `mode` | `int` | — |
+| `mode` | `int` | Режим ключа или хранения строк в операции хеш-таблицы. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1762,7 +1736,7 @@ seq\stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mod
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:540](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L540)
+Источник: [stb_ds.h:540](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L540) · [stb_ds.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L540)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1804,8 +1778,8 @@ seq\stb\stbds_rand_seed(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `elemsize` | `size_t` | — |
-| `mode` | `int` | — |
+| `elemsize` | `size_t` | Размер элемента массива или записи хеш-таблицы в байтах. † |
+| `mode` | `int` | Режим ключа или хранения строк в операции хеш-таблицы. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1823,9 +1797,7 @@ seq\stb\stbds_shmode_func(input_elemsize input_mode)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:542](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L542)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_ds.h:542](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L542) · [stb_ds.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L542)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1837,7 +1809,7 @@ seq\stb\stbds_shmode_func(input_elemsize input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@stbds_string_arena` | — |
+| `a` | `@stbds_string_arena` | Состояние строковой арены для выделения или сброса сохранённых строк. † |
 | `str` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `@char`.
@@ -1856,7 +1828,7 @@ seq\stb\stbds_stralloc(input_a input_str)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:523](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L523)
+Источник: [stb_ds.h:523](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L523) · [stb_ds.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L523)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1868,7 +1840,7 @@ seq\stb\stbds_stralloc(input_a input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@stbds_string_arena` | — |
+| `a` | `@stbds_string_arena` | Состояние строковой арены для выделения или сброса сохранённых строк. † |
 
 ```c
 extern void stbds_strreset ( stbds_string_arena * a )
@@ -1884,9 +1856,7 @@ seq\stb\stbds_strreset(input_a)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:524](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L524)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_ds.h:524](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L524) · [stb_ds.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L524)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1926,11 +1896,11 @@ seq\stb\stbds_unit_tests()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ts` | `@stbhw_tileset` | — |
-| `pixels` | `@uchar` | — |
-| `stride_in_bytes` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `ts` | `@stbhw_tileset` | Целевой набор плиток, заполняемый из изображения шаблона. † |
+| `pixels` | `@uchar` | Данные пикселей исходного шаблона или целевого создаваемого изображения. † |
+| `stride_in_bytes` | `int` | Расстояние в байтах между последовательными строками изображения. † |
+| `w` | `int` | Размер изображения по ширины в пикселях. † |
+| `h` | `int` | Размер изображения по высоты в пикселях. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1950,7 +1920,7 @@ image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_b
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_herringbone_wang_tile.h:179](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L179) · [stb_herringbone_wang_tile.h:183](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L183)
+Источник: [stb_herringbone_wang_tile.h:179](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L179) · [stb_herringbone_wang_tile.h:183](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L183) · [stb_herringbone_wang_tile.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_herringbone_wang_tile.h#L183)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1962,7 +1932,7 @@ image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ts` | `@stbhw_tileset` | — |
+| `ts` | `@stbhw_tileset` | Набор плиток Вана, внутренние выделения памяти которого освобождаются. † |
 
 ```c
 STBHW_EXTERN void stbhw_free_tileset ( stbhw_tileset * ts )
@@ -1980,7 +1950,7 @@ image\stb\stbhw_free_tileset(input_ts)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_herringbone_wang_tile.h:186](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L186) · [stb_herringbone_wang_tile.h:187](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L187)
+Источник: [stb_herringbone_wang_tile.h:186](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L186) · [stb_herringbone_wang_tile.h:187](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L187) · [stb_herringbone_wang_tile.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_herringbone_wang_tile.h#L187)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -1992,12 +1962,12 @@ image\stb\stbhw_free_tileset(input_ts)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ts` | `@stbhw_tileset` | — |
-| `weighting` | `@@int` | — |
-| `pixels` | `@uchar` | — |
-| `stride_in_bytes` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `ts` | `@stbhw_tileset` | Подготовленный набор плиток Вана для создания изображения. † |
+| `weighting` | `@@int` | Веса выбора плиток процедурного генератора изображения. † |
+| `pixels` | `@uchar` | Данные пикселей исходного шаблона или целевого создаваемого изображения. † |
+| `stride_in_bytes` | `int` | Расстояние в байтах между последовательными строками изображения. † |
+| `w` | `int` | Размер изображения по ширины в пикселях. † |
+| `h` | `int` | Размер изображения по высоты в пикселях. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2017,7 +1987,7 @@ image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_strid
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_herringbone_wang_tile.h:189](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L189) · [stb_herringbone_wang_tile.h:193](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L193)
+Источник: [stb_herringbone_wang_tile.h:189](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L189) · [stb_herringbone_wang_tile.h:193](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L193) · [stb_herringbone_wang_tile.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_herringbone_wang_tile.h#L193)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -2059,9 +2029,9 @@ image\stb\stbhw_get_last_error()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@stbhw_config` | — |
-| `w` | `@int` | — |
-| `h` | `@int` | — |
+| `c` | `@stbhw_config` | Настройки шаблона плиток Вана ёлочного размещения. † |
+| `w` | `@int` | Место возврата требуемой ширины изображения шаблона. † |
+| `h` | `@int` | Место возврата требуемой высоты изображения шаблона. † |
 
 ```c
 STBHW_EXTERN void stbhw_get_template_size ( stbhw_config * c , int * w , int * h )
@@ -2079,7 +2049,7 @@ image\stb\stbhw_get_template_size(input_c input_w input_h)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_herringbone_wang_tile.h:247](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L247) · [stb_herringbone_wang_tile.h:248](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L248)
+Источник: [stb_herringbone_wang_tile.h:247](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L247) · [stb_herringbone_wang_tile.h:248](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L248) · [stb_herringbone_wang_tile.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_herringbone_wang_tile.h#L248)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -2091,11 +2061,11 @@ image\stb\stbhw_get_template_size(input_c input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@stbhw_config` | — |
-| `data` | `@uchar` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `stride_in_bytes` | `int` | — |
+| `c` | `@stbhw_config` | Настройки шаблона плиток Вана ёлочного размещения. † |
+| `data` | `@uchar` | Выходной буфер пикселей создаваемого шаблона плиток. † |
+| `w` | `int` | Размер изображения по ширины в пикселях. † |
+| `h` | `int` | Размер изображения по высоты в пикселях. † |
+| `stride_in_bytes` | `int` | Расстояние в байтах между последовательными строками изображения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2115,7 +2085,7 @@ image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_herringbone_wang_tile.h:250](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L250) · [stb_herringbone_wang_tile.h:251](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L251)
+Источник: [stb_herringbone_wang_tile.h:250](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L250) · [stb_herringbone_wang_tile.h:251](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L251) · [stb_herringbone_wang_tile.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_herringbone_wang_tile.h#L251)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -2127,7 +2097,7 @@ image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag_true_if_should_convert` | `int` | — |
+| `flag_true_if_should_convert` | `int` | Признак преобразования пикселей PNG iPhone к обычному порядку RGB. † |
 
 ```c
 STBIDEF void stbi_convert_iphone_png_to_rgb ( int flag_true_if_should_convert )
@@ -2145,7 +2115,7 @@ image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:577](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L577) · [stb_image.h:579](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L579)
+Источник: [stb_image.h:577](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L577) · [stb_image.h:579](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L579) · [stb_image.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L579)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_convert_iphone_png_to_rgb](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L579)
 
@@ -2157,7 +2127,7 @@ image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag_true_if_should_convert` | `int` | — |
+| `flag_true_if_should_convert` | `int` | Признак преобразования пикселей PNG iPhone к обычному порядку RGB. † |
 
 ```c
 STBIDEF void stbi_convert_iphone_png_to_rgb_thread ( int flag_true_if_should_convert )
@@ -2173,9 +2143,7 @@ image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_conver
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:588](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L588)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_image.h:588](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L588) · [stb_image.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L588)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_convert_iphone_png_to_rgb_thread](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L588)
 
@@ -2187,7 +2155,7 @@ image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_conver
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Целевой байтовый буфер UTF-8. † |
 | `bufferlen` | `size_t` | Длина или размер данных, на которые ссылается `buffer`. † |
 | `input` | `const_wchar_t_ptr` | Входные данные, используемые операцией. † |
 
@@ -2207,7 +2175,7 @@ image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:479](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L479)
+Источник: [stb_image.h:479](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L479) · [stb_image.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L479)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_convert_wchar_to_utf8](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L479)
 
@@ -2249,7 +2217,7 @@ image\stb\stbi_failure_reason()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flip_boolean` | `int` | — |
+| `flip_boolean` | `int` | Признак вертикального переворота изображений при записи. † |
 
 ```c
 STBIWDEF void stbi_flip_vertically_on_write ( int flip_boolean )
@@ -2265,9 +2233,7 @@ image\stb\stbi_flip_vertically_on_write(input_flip_boolean)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_write.h:227](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L227)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_image_write.h:227](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L227) · [stb_image_write.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_write.h#L227)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -2335,7 +2301,7 @@ image\stb\stbi_hdr_to_ldr_scale(input_scale)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `retval_from_stbi_load` | `@` | — |
+| `retval_from_stbi_load` | `@` | Память изображения, ранее возвращённая функцией загрузки stb. † |
 
 ```c
 STBIDEF void stbi_image_free ( void * retval_from_stbi_load )
@@ -2353,7 +2319,7 @@ image\stb\stbi_image_free(input_retval_from_stbi_load)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:532](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L532) · [stb_image.h:533](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L533)
+Источник: [stb_image.h:532](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L532) · [stb_image.h:533](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L533) · [stb_image.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L533)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_image_free](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L533)
 
@@ -2489,8 +2455,8 @@ image\stb\stbi_info2_from_file(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@stbi_uc_const` | — |
-| `len` | `int` | — |
+| `buffer` | `@stbi_uc_const` | Закодированные байты изображения, передаваемые из памяти. † |
+| `len` | `int` | Длина закодированных входных данных изображения в байтах. † |
 
 **Тип результата LMX:** `stbi_info_res`.
 
@@ -2508,9 +2474,7 @@ image\stb\stbi_info2_from_memory(input_buffer input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:549](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L549)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_image.h:549](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L549) · [stb_image.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L549)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_info2_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L549)
 
@@ -2589,8 +2553,8 @@ image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@stbi_uc_const` | — |
-| `len` | `int` | — |
+| `buffer` | `@stbi_uc_const` | Закодированные байты изображения, передаваемые из памяти. † |
+| `len` | `int` | Длина закодированных входных данных изображения в байтах. † |
 | `x` | `@int` | Место для ширины декодированного изображения. † |
 | `y` | `@int` | Место для высоты декодированного изображения. † |
 | `comp` | `@int` | Количество компонентов или каналов, сообщаемое или используемое для изображения. † |
@@ -2613,7 +2577,7 @@ image\stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_com
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:557](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L557) · [stb_image.h:558](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L558)
+Источник: [stb_image.h:557](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L557) · [stb_image.h:558](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L558) · [stb_image.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L558)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_info_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L558)
 
@@ -2716,8 +2680,8 @@ image\stb\stbi_is_16_bit_from_file(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@stbi_uc_const` | — |
-| `len` | `int` | — |
+| `buffer` | `@stbi_uc_const` | Закодированные байты изображения, передаваемые из памяти. † |
+| `len` | `int` | Длина закодированных входных данных изображения в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2735,9 +2699,7 @@ image\stb\stbi_is_16_bit_from_memory(input_buffer input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:560](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L560)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_image.h:560](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L560) · [stb_image.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L560)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_is_16_bit_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L560)
 
@@ -2840,8 +2802,8 @@ image\stb\stbi_is_hdr_from_file(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@stbi_uc_const` | — |
-| `len` | `int` | — |
+| `buffer` | `@stbi_uc_const` | Закодированные байты изображения, передаваемые из памяти. † |
+| `len` | `int` | Длина закодированных входных данных изображения в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2859,9 +2821,7 @@ image\stb\stbi_is_hdr_from_memory(input_buffer input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:521](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L521)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_image.h:521](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L521) · [stb_image.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L521)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_is_hdr_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L521)
 
@@ -3032,8 +2992,8 @@ image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@stbi_uc_const` | — |
-| `len` | `int` | — |
+| `buffer` | `@stbi_uc_const` | Закодированные байты изображения, передаваемые из памяти. † |
+| `len` | `int` | Длина закодированных входных данных изображения в байтах. † |
 | `x` | `@int` | Место для ширины декодированного изображения. † |
 | `y` | `@int` | Место для высоты декодированного изображения. † |
 | `channels_in_file` | `@int` | Количество компонентов или каналов, сообщаемое или используемое для изображения. † |
@@ -3059,7 +3019,7 @@ image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:482](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L482) · [stb_image.h:487](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L487)
+Источник: [stb_image.h:482](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L482) · [stb_image.h:487](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L487) · [stb_image.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L487)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_load_16_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L487)
 
@@ -3174,8 +3134,8 @@ image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@stbi_uc_const` | — |
-| `len` | `int` | — |
+| `buffer` | `@stbi_uc_const` | Закодированные байты изображения, передаваемые из памяти. † |
+| `len` | `int` | Длина закодированных входных данных изображения в байтах. † |
 | `x` | `@int` | Место для ширины декодированного изображения. † |
 | `y` | `@int` | Место для высоты декодированного изображения. † |
 | `channels_in_file` | `@int` | Количество компонентов или каналов, сообщаемое или используемое для изображения. † |
@@ -3201,7 +3161,7 @@ image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_cha
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:460](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L460) · [stb_image.h:465](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L465)
+Источник: [stb_image.h:460](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L460) · [stb_image.h:465](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L465) · [stb_image.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L465)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_load_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L465)
 
@@ -3213,14 +3173,14 @@ image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_cha
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@stbi_uc_const` | — |
-| `len` | `int` | — |
-| `delays` | `@@int` | — |
+| `buffer` | `@stbi_uc_const` | Закодированные байты изображения, передаваемые из памяти. † |
+| `len` | `int` | Длина закодированных входных данных изображения в байтах. † |
+| `delays` | `@@int` | Массив результата для длительностей показа декодированных кадров GIF. † |
 | `x` | `@int` | Место для ширины декодированного изображения. † |
 | `y` | `@int` | Место для высоты декодированного изображения. † |
-| `z` | `@int` | — |
+| `z` | `@int` | Место возврата количества декодированных кадров GIF. † |
 | `comp` | `@int` | Количество компонентов или каналов, сообщаемое или используемое для изображения. † |
-| `req_comp` | `int` | — |
+| `req_comp` | `int` | Запрошенное число каналов декодированного изображения. † |
 
 **Тип результата LMX:** `@stbi_uc`.
 
@@ -3240,7 +3200,7 @@ image\stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:471](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L471) · [stb_image.h:475](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L475)
+Источник: [stb_image.h:471](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L471) · [stb_image.h:475](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L475) · [stb_image.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L475)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_load_gif_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L475)
 
@@ -3355,8 +3315,8 @@ image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@stbi_uc_const` | — |
-| `len` | `int` | — |
+| `buffer` | `@stbi_uc_const` | Закодированные байты изображения, передаваемые из памяти. † |
+| `len` | `int` | Длина закодированных входных данных изображения в байтах. † |
 | `x` | `@int` | Место для ширины декодированного изображения. † |
 | `y` | `@int` | Место для высоты декодированного изображения. † |
 | `channels_in_file` | `@int` | Количество компонентов или каналов, сообщаемое или используемое для изображения. † |
@@ -3382,7 +3342,7 @@ image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_ch
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:495](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L495) · [stb_image.h:500](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L500)
+Источник: [stb_image.h:495](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L495) · [stb_image.h:500](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L500) · [stb_image.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L500)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_loadf_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L500)
 
@@ -3394,7 +3354,7 @@ image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_ch
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag_true_if_should_flip` | `int` | — |
+| `flag_true_if_should_flip` | `int` | Признак вертикального переворота декодированных изображений. † |
 
 ```c
 STBIDEF void stbi_set_flip_vertically_on_load ( int flag_true_if_should_flip )
@@ -3412,7 +3372,7 @@ image\stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:581](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L581) · [stb_image.h:582](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L582)
+Источник: [stb_image.h:581](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L581) · [stb_image.h:582](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L582) · [stb_image.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L582)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_set_flip_vertically_on_load](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L582)
 
@@ -3424,7 +3384,7 @@ image\stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag_true_if_should_flip` | `int` | — |
+| `flag_true_if_should_flip` | `int` | Признак вертикального переворота декодированных изображений. † |
 
 ```c
 STBIDEF void stbi_set_flip_vertically_on_load_thread ( int flag_true_if_should_flip )
@@ -3440,9 +3400,7 @@ image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:589](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L589)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_image.h:589](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L589) · [stb_image.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L589)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_set_flip_vertically_on_load_thread](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L589)
 
@@ -3454,7 +3412,7 @@ image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag_true_if_should_unpremultiply` | `int` | — |
+| `flag_true_if_should_unpremultiply` | `int` | Признак восстановления цветовых каналов, предварительно умноженных на альфа, при загрузке. † |
 
 ```c
 STBIDEF void stbi_set_unpremultiply_on_load ( int flag_true_if_should_unpremultiply )
@@ -3472,7 +3430,7 @@ image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:572](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L572) · [stb_image.h:575](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L575)
+Источник: [stb_image.h:572](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L572) · [stb_image.h:575](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L575) · [stb_image.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L575)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_set_unpremultiply_on_load](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L575)
 
@@ -3484,7 +3442,7 @@ image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag_true_if_should_unpremultiply` | `int` | — |
+| `flag_true_if_should_unpremultiply` | `int` | Признак восстановления цветовых каналов, предварительно умноженных на альфа, при загрузке. † |
 
 ```c
 STBIDEF void stbi_set_unpremultiply_on_load_thread ( int flag_true_if_should_unpremultiply )
@@ -3502,7 +3460,7 @@ image\stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unprem
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:584](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L584) · [stb_image.h:587](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L587)
+Источник: [stb_image.h:584](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L584) · [stb_image.h:587](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L587) · [stb_image.h:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L587)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_set_unpremultiply_on_load_thread](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L587)
 
@@ -3795,11 +3753,11 @@ image\stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `x` | `int` | Ширина исходного изображения JPEG в пикселях. † |
+| `y` | `int` | Высота исходного изображения JPEG в пикселях. † |
 | `comp` | `int` | Количество компонентов или каналов, сообщаемое или используемое для изображения. † |
 | `data` | `const_void_ptr` | Пиксели изображения, передаваемые записывателю изображения. † |
-| `quality` | `int` | — |
+| `quality` | `int` | Запрошенное качество кодирования JPEG. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3817,7 +3775,7 @@ image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_write.h:202](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L202)
+Источник: [stb_image_write.h:202](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L202) · [stb_image_write.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_write.h#L202)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сжатие изображений](https://ru.wikipedia.org/wiki/%D0%A1%D0%B6%D0%B0%D1%82%D0%B8%D0%B5_%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -3830,12 +3788,12 @@ image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `x` | `int` | Ширина исходного изображения JPEG в пикселях. † |
+| `y` | `int` | Высота исходного изображения JPEG в пикселях. † |
 | `comp` | `int` | Количество компонентов или каналов, сообщаемое или используемое для изображения. † |
 | `data` | `const_void_ptr` | Пиксели изображения, передаваемые записывателю изображения. † |
 | `stride_in_bytes` | `ptrdiff_t` | Расстояние в байтах между соседними строками изображения. † |
-| `quality` | `int` | — |
+| `quality` | `int` | Запрошенное качество кодирования JPEG. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3853,7 +3811,7 @@ image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_write.h:207](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L207)
+Источник: [stb_image_write.h:207](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L207) · [stb_image_write.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_write.h#L207)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сжатие изображений](https://ru.wikipedia.org/wiki/%D0%A1%D0%B6%D0%B0%D1%82%D0%B8%D0%B5_%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -3867,12 +3825,12 @@ image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input
 |---|---|---|
 | `func` | `@stbi_write_func` | Обработчик, получающий закодированные данные изображения. † |
 | `context` | `@` | Контекст приложения, передаваемый обработчику записи изображения. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `x` | `int` | Ширина исходного изображения JPEG в пикселях. † |
+| `y` | `int` | Высота исходного изображения JPEG в пикселях. † |
 | `comp` | `int` | Количество компонентов или каналов, сообщаемое или используемое для изображения. † |
 | `data` | `const_void_ptr` | Пиксели изображения, передаваемые записывателю изображения. † |
 | `stride_in_bytes` | `ptrdiff_t` | Расстояние в байтах между соседними строками изображения. † |
-| `quality` | `int` | — |
+| `quality` | `int` | Запрошенное качество кодирования JPEG. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3890,7 +3848,7 @@ image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_write.h:225](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L225)
+Источник: [stb_image_write.h:225](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L225) · [stb_image_write.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_write.h#L225)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сжатие изображений](https://ru.wikipedia.org/wiki/%D0%A1%D0%B6%D0%B0%D1%82%D0%B8%D0%B5_%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -3904,11 +3862,11 @@ image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_
 |---|---|---|
 | `func` | `@stbi_write_func` | Обработчик, получающий закодированные данные изображения. † |
 | `context` | `@` | Контекст приложения, передаваемый обработчику записи изображения. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `x` | `int` | Ширина исходного изображения JPEG в пикселях. † |
+| `y` | `int` | Высота исходного изображения JPEG в пикселях. † |
 | `comp` | `int` | Количество компонентов или каналов, сообщаемое или используемое для изображения. † |
 | `data` | `const_void_ptr` | Пиксели изображения, передаваемые записывателю изображения. † |
-| `quality` | `int` | — |
+| `quality` | `int` | Запрошенное качество кодирования JPEG. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3926,7 +3884,7 @@ image\stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_write.h:220](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L220)
+Источник: [stb_image_write.h:220](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L220) · [stb_image_write.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_write.h#L220)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сжатие изображений](https://ru.wikipedia.org/wiki/%D0%A1%D0%B6%D0%B0%D1%82%D0%B8%D0%B5_%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4149,10 +4107,10 @@ image\stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obuffer` | `@char` | — |
-| `olen` | `int` | — |
-| `ibuffer` | `const_char_ptr` | — |
-| `ilen` | `int` | — |
+| `obuffer` | `@char` | Целевой буфер распакованных байтов. † |
+| `olen` | `int` | Вместимость целевого буфера распаковки. † |
+| `ibuffer` | `const_char_ptr` | Входные сжатые байты zlib или чистого DEFLATE. † |
+| `ilen` | `int` | Длина сжатых входных данных в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4170,9 +4128,7 @@ image\stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:596](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L596)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_image.h:596](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L596) · [stb_image.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L596)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_zlib_decode_buffer](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L596)
 
@@ -4184,9 +4140,9 @@ image\stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_char_ptr` | — |
-| `len` | `int` | — |
-| `outlen` | `@int` | — |
+| `buffer` | `const_char_ptr` | Входные сжатые байты zlib или чистого DEFLATE. † |
+| `len` | `int` | Длина сжатых входных данных в байтах. † |
+| `outlen` | `@int` | Место возврата количества распакованных байтов. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -4204,9 +4160,7 @@ image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:595](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L595)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_image.h:595](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L595) · [stb_image.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L595)
 
 **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_zlib_decode_malloc](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L595)
 
@@ -4218,10 +4172,10 @@ image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_char_ptr` | — |
-| `len` | `int` | — |
-| `initial_size` | `int` | — |
-| `outlen` | `@int` | — |
+| `buffer` | `const_char_ptr` | Входные сжатые байты zlib или чистого DEFLATE. † |
+| `len` | `int` | Длина сжатых входных данных в байтах. † |
+| `initial_size` | `int` | Начальный размер выделения для растущего буфера распаковки. † |
+| `outlen` | `@int` | Место возврата количества распакованных байтов. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -4241,7 +4195,7 @@ image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:591](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L591) · [stb_image.h:593](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L593)
+Источник: [stb_image.h:591](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L591) · [stb_image.h:593](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L593) · [stb_image.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L593)
 
 **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_zlib_decode_malloc_guesssize](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L593)
 
@@ -4253,11 +4207,11 @@ image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_char_ptr` | — |
-| `len` | `int` | — |
-| `initial_size` | `int` | — |
-| `outlen` | `@int` | — |
-| `parse_header` | `int` | — |
+| `buffer` | `const_char_ptr` | Входные сжатые байты zlib или чистого DEFLATE. † |
+| `len` | `int` | Длина сжатых входных данных в байтах. † |
+| `initial_size` | `int` | Начальный размер выделения для растущего буфера распаковки. † |
+| `outlen` | `@int` | Место возврата количества распакованных байтов. † |
+| `parse_header` | `int` | Признак разбора заголовка zlib вокруг потока DEFLATE. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -4275,9 +4229,7 @@ image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:594](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L594)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_image.h:594](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L594) · [stb_image.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L594)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_zlib_decode_malloc_guesssize_headerflag](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L594)
 
@@ -4289,10 +4241,10 @@ image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obuffer` | `@char` | — |
-| `olen` | `int` | — |
-| `ibuffer` | `const_char_ptr` | — |
-| `ilen` | `int` | — |
+| `obuffer` | `@char` | Целевой буфер распакованных байтов. † |
+| `olen` | `int` | Вместимость целевого буфера распаковки. † |
+| `ibuffer` | `const_char_ptr` | Входные сжатые байты zlib или чистого DEFLATE. † |
+| `ilen` | `int` | Длина сжатых входных данных в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4310,9 +4262,7 @@ image\stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffe
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:599](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L599)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_image.h:599](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L599) · [stb_image.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L599)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_zlib_decode_noheader_buffer](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L599)
 
@@ -4324,9 +4274,9 @@ image\stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_char_ptr` | — |
-| `len` | `int` | — |
-| `outlen` | `@int` | — |
+| `buffer` | `const_char_ptr` | Входные сжатые байты zlib или чистого DEFLATE. † |
+| `len` | `int` | Длина сжатых входных данных в байтах. † |
+| `outlen` | `@int` | Место возврата количества распакованных байтов. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -4344,9 +4294,7 @@ image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image.h:598](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L598)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_image.h:598](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L598) · [stb_image.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L598)
 
 **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_zlib_decode_noheader_malloc](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L598)
 
@@ -4398,7 +4346,7 @@ image\stb\stbir_build_samplers(input_resize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `resize` | `@STBIR_RESIZE` | Описание операции изменения размера изображения и её настройки. † |
-| `try_splits` | `int` | — |
+| `try_splits` | `int` | Запрошенное число частей работы, учитываемое при построении фильтров изменения размера. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4423,7 +4371,7 @@ image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:768](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L768) · [stb_image_resize2.h:781](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L781)
+Источник: [stb_image_resize2.h:768](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L768) · [stb_image_resize2.h:781](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L781) · [stb_image_resize2.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L781)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4473,10 +4421,10 @@ image\stb\stbir_free_samplers(input_resize)
 | `output_w` | `int` | Ширина изображения, обрабатываемого операцией. † |
 | `output_h` | `int` | Высота изображения, обрабатываемого операцией. † |
 | `output_stride_in_bytes` | `stbir_int64` | Расстояние в байтах между соседними строками изображения. † |
-| `pixel_layout` | `stbir_pixel_layout` | — |
-| `data_type` | `stbir_datatype` | — |
-| `edge` | `stbir_edge` | — |
-| `filter` | `stbir_filter` | — |
+| `pixel_layout` | `stbir_pixel_layout` | Порядок каналов и размещение альфа-компоненты пикселей. † |
+| `data_type` | `stbir_datatype` | Числовое представление каждой компоненты пикселя. † |
+| `edge` | `stbir_edge` | Режим обработки границ при пересчёте изображения. † |
+| `filter` | `stbir_filter` | Фильтр пересчёта при изменении размера. † |
 
 **Тип результата LMX:** `@`.
 
@@ -4496,7 +4444,7 @@ image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:601](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L601) · [stb_image_resize2.h:602](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L602)
+Источник: [stb_image_resize2.h:601](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L601) · [stb_image_resize2.h:602](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L602) · [stb_image_resize2.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L602)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4508,7 +4456,7 @@ image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_info` | `@STBIR_PROFILE_INFO` | — |
+| `out_info` | `@STBIR_PROFILE_INFO` | Структура результата с временными или профильными данными изменения размера. † |
 | `resize` | `@STBIR_RESIZE_const` | Описание операции изменения размера изображения и её настройки. † |
 
 ```c
@@ -4527,7 +4475,7 @@ image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:875](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L875) · [stb_image_resize2.h:876](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L876)
+Источник: [stb_image_resize2.h:875](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L875) · [stb_image_resize2.h:876](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L876) · [stb_image_resize2.h:876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L876)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4569,7 +4517,7 @@ image\stb\stbir_resize_extended(input_resize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_info` | `@STBIR_PROFILE_INFO` | — |
+| `out_info` | `@STBIR_PROFILE_INFO` | Структура результата с временными или профильными данными изменения размера. † |
 | `resize` | `@STBIR_RESIZE_const` | Описание операции изменения размера изображения и её настройки. † |
 
 ```c
@@ -4588,7 +4536,7 @@ image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:878](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L878) · [stb_image_resize2.h:879](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L879)
+Источник: [stb_image_resize2.h:878](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L878) · [stb_image_resize2.h:879](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L879) · [stb_image_resize2.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L879)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4601,8 +4549,8 @@ image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `resize` | `@STBIR_RESIZE` | Описание операции изменения размера изображения и её настройки. † |
-| `split_start` | `int` | — |
-| `split_count` | `int` | — |
+| `split_start` | `int` | Индекс первой обрабатываемой части изменения размера. † |
+| `split_count` | `int` | Количество последовательных обрабатываемых частей изменения размера. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4627,7 +4575,7 @@ image\stb\stbir_resize_extended_split(input_resize input_split_start input_split
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:783](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L783) · [stb_image_resize2.h:794](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L794)
+Источник: [stb_image_resize2.h:783](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L783) · [stb_image_resize2.h:794](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L794) · [stb_image_resize2.h:794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L794)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4647,7 +4595,7 @@ image\stb\stbir_resize_extended_split(input_resize input_split_start input_split
 | `output_w` | `int` | Ширина изображения, обрабатываемого операцией. † |
 | `output_h` | `int` | Высота изображения, обрабатываемого операцией. † |
 | `output_stride_in_bytes` | `stbir_int64` | Расстояние в байтах между соседними строками изображения. † |
-| `pixel_type` | `stbir_pixel_layout` | — |
+| `pixel_type` | `stbir_pixel_layout` | Порядок каналов и размещение альфа-компоненты пикселей. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -4665,7 +4613,7 @@ image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:549](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L549)
+Источник: [stb_image_resize2.h:549](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L549) · [stb_image_resize2.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L549)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4686,8 +4634,8 @@ image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input
 | `output_w` | `int` | Ширина изображения, обрабатываемого операцией. † |
 | `output_h` | `int` | Высота изображения, обрабатываемого операцией. † |
 | `output_stride_in_bytes` | `stbir_int64` | Stride может быть zero |
-| `pixel_layout` | `stbir_pixel_layout` | — |
-| `data_type` | `stbir_datatype` | — |
+| `pixel_layout` | `stbir_pixel_layout` | Порядок каналов и размещение альфа-компоненты пикселей. † |
+| `data_type` | `stbir_datatype` | Числовое представление каждой компоненты пикселя. † |
 
 ```c
 STBIRDEF void stbir_resize_init ( STBIR_RESIZE * resize , const void * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , void * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_layout , stbir_datatype data_type )
@@ -4707,7 +4655,7 @@ image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L684) · [stb_image_resize2.h:688](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L688) · [stb_image_resize2.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L689) · [stb_image_resize2.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L690)
+Источник: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L684) · [stb_image_resize2.h:688](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L688) · [stb_image_resize2.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L688) · [stb_image_resize2.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L689) · [stb_image_resize2.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L690)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4719,10 +4667,10 @@ image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_info` | `@STBIR_PROFILE_INFO` | — |
+| `out_info` | `@STBIR_PROFILE_INFO` | Структура результата с временными или профильными данными изменения размера. † |
 | `resize` | `@STBIR_RESIZE_const` | Описание операции изменения размера изображения и её настройки. † |
-| `split_start` | `int` | — |
-| `split_num` | `int` | — |
+| `split_start` | `int` | Индекс первой обрабатываемой части изменения размера. † |
+| `split_num` | `int` | Индекс части изменения размера, для которой запрашивается профиль. † |
 
 ```c
 STBIRDEF void stbir_resize_split_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize , int split_start , int split_num )
@@ -4740,7 +4688,7 @@ image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_spli
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:881](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L881) · [stb_image_resize2.h:882](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L882)
+Источник: [stb_image_resize2.h:881](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L881) · [stb_image_resize2.h:882](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L882) · [stb_image_resize2.h:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L882)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4760,7 +4708,7 @@ image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_spli
 | `output_w` | `int` | Ширина изображения, обрабатываемого операцией. † |
 | `output_h` | `int` | Высота изображения, обрабатываемого операцией. † |
 | `output_stride_in_bytes` | `stbir_int64` | Расстояние в байтах между соседними строками изображения. † |
-| `pixel_type` | `stbir_pixel_layout` | — |
+| `pixel_type` | `stbir_pixel_layout` | Порядок каналов и размещение альфа-компоненты пикселей. † |
 
 **Тип результата LMX:** `@uchar`.
 
@@ -4778,7 +4726,7 @@ image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:545](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L545)
+Источник: [stb_image_resize2.h:545](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L545) · [stb_image_resize2.h:545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L545)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4798,7 +4746,7 @@ image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input
 | `output_w` | `int` | Ширина изображения, обрабатываемого операцией. † |
 | `output_h` | `int` | Высота изображения, обрабатываемого операцией. † |
 | `output_stride_in_bytes` | `stbir_int64` | Расстояние в байтах между соседними строками изображения. † |
-| `pixel_type` | `stbir_pixel_layout` | — |
+| `pixel_type` | `stbir_pixel_layout` | Порядок каналов и размещение альфа-компоненты пикселей. † |
 
 **Тип результата LMX:** `@uchar`.
 
@@ -4821,7 +4769,7 @@ image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:535](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L535) · [stb_image_resize2.h:541](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L541)
+Источник: [stb_image_resize2.h:535](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L535) · [stb_image_resize2.h:541](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L541) · [stb_image_resize2.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L541)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4866,8 +4814,8 @@ image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stri
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `resize` | `@STBIR_RESIZE` | Описание операции изменения размера изображения и её настройки. † |
-| `input_type` | `stbir_datatype` | — |
-| `output_type` | `stbir_datatype` | — |
+| `input_type` | `stbir_datatype` | Числовое представление компонент исходных пикселей. † |
+| `output_type` | `stbir_datatype` | Числовое представление компонент целевых пикселей. † |
 
 ```c
 STBIRDEF void stbir_set_datatypes ( STBIR_RESIZE * resize , stbir_datatype input_type , stbir_datatype output_type )
@@ -4883,7 +4831,7 @@ image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:697](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L697)
+Источник: [stb_image_resize2.h:697](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L697) · [stb_image_resize2.h:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L697)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4896,8 +4844,8 @@ image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `resize` | `@STBIR_RESIZE` | Описание операции изменения размера изображения и её настройки. † |
-| `horizontal_edge` | `stbir_edge` | — |
-| `vertical_edge` | `stbir_edge` | — |
+| `horizontal_edge` | `stbir_edge` | Режим обработки границ вдоль горизонтальной оси изображения. † |
+| `vertical_edge` | `stbir_edge` | Режим обработки границ вдоль вертикальной оси изображения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4915,7 +4863,7 @@ image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:710](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L710)
+Источник: [stb_image_resize2.h:710](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L710) · [stb_image_resize2.h:710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L710)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4928,10 +4876,10 @@ image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `resize` | `@STBIR_RESIZE` | Описание операции изменения размера изображения и её настройки. † |
-| `horizontal_filter` | `@stbir__kernel_callback` | — |
-| `horizontal_support` | `@stbir__support_callback` | — |
-| `vertical_filter` | `@stbir__kernel_callback` | — |
-| `vertical_support` | `@stbir__support_callback` | — |
+| `horizontal_filter` | `@stbir__kernel_callback` | Горизонтальный фильтр пересчёта или его функция обратного вызова. † |
+| `horizontal_support` | `@stbir__support_callback` | Функция, определяющая область поддержки горизонтального фильтра. † |
+| `vertical_filter` | `@stbir__kernel_callback` | Вертикальный фильтр пересчёта или его функция обратного вызова. † |
+| `vertical_support` | `@stbir__support_callback` | Функция, определяющая область поддержки вертикального фильтра. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4951,7 +4899,7 @@ image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:734](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L734) · [stb_image_resize2.h:735](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L735)
+Источник: [stb_image_resize2.h:734](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L734) · [stb_image_resize2.h:735](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L735) · [stb_image_resize2.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L735)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -4964,12 +4912,12 @@ image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `resize` | `@STBIR_RESIZE` | Описание операции изменения размера изображения и её настройки. † |
-| `horizontal_filter` | `@stbir__kernel_callback_new` | — |
-| `horizontal_support` | `@stbir__support_callback_new` | — |
-| `horizontal_radius` | `@stbir__radius_callback_new` | — |
-| `vertical_filter` | `@stbir__kernel_callback_new` | — |
-| `vertical_support` | `@stbir__support_callback_new` | — |
-| `vertical_radius` | `@stbir__radius_callback_new` | — |
+| `horizontal_filter` | `@stbir__kernel_callback_new` | Горизонтальный фильтр пересчёта или его функция обратного вызова. † |
+| `horizontal_support` | `@stbir__support_callback_new` | Функция, определяющая область поддержки горизонтального фильтра. † |
+| `horizontal_radius` | `@stbir__radius_callback_new` | Радиус поддержки горизонтального фильтра. † |
+| `vertical_filter` | `@stbir__kernel_callback_new` | Вертикальный фильтр пересчёта или его функция обратного вызова. † |
+| `vertical_support` | `@stbir__support_callback_new` | Функция, определяющая область поддержки вертикального фильтра. † |
+| `vertical_radius` | `@stbir__radius_callback_new` | Радиус поддержки вертикального фильтра. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4987,7 +4935,7 @@ image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:732](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L732)
+Источник: [stb_image_resize2.h:732](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L732) · [stb_image_resize2.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L732)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5000,8 +4948,8 @@ image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `resize` | `@STBIR_RESIZE` | Описание операции изменения размера изображения и её настройки. † |
-| `horizontal_filter` | `stbir_filter` | — |
-| `vertical_filter` | `stbir_filter` | — |
+| `horizontal_filter` | `stbir_filter` | Горизонтальный фильтр пересчёта или его функция обратного вызова. † |
+| `vertical_filter` | `stbir_filter` | Вертикальный фильтр пересчёта или его функция обратного вызова. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5019,7 +4967,7 @@ image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:712](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L712)
+Источник: [stb_image_resize2.h:712](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L712) · [stb_image_resize2.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L712)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5032,10 +4980,10 @@ image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `resize` | `@STBIR_RESIZE` | Описание операции изменения размера изображения и её настройки. † |
-| `s0` | `stbir_real` | — |
-| `t0` | `stbir_real` | — |
-| `s1` | `stbir_real` | — |
-| `t1` | `stbir_real` | — |
+| `s0` | `stbir_real` | Нормализованная координата левой границы исходной области изображения. † |
+| `t0` | `stbir_real` | Нормализованная координата верхней границы исходной области изображения. † |
+| `s1` | `stbir_real` | Нормализованная координата правой границы исходной области изображения. † |
+| `t1` | `stbir_real` | Нормализованная координата нижней границы исходной области изображения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5053,7 +5001,7 @@ image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:738](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L738)
+Источник: [stb_image_resize2.h:738](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L738) · [stb_image_resize2.h:738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L738)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5066,7 +5014,7 @@ image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `resize` | `@STBIR_RESIZE` | Описание операции изменения размера изображения и её настройки. † |
-| `non_pma_alpha_speed_over_quality` | `int` | — |
+| `non_pma_alpha_speed_over_quality` | `int` | Признак предпочтения скорости качеству при пересчёте альфа без предварительного умножения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5084,7 +5032,7 @@ image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_a
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:745](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L745)
+Источник: [stb_image_resize2.h:745](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L745) · [stb_image_resize2.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L745)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5097,10 +5045,10 @@ image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_a
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `resize` | `@STBIR_RESIZE` | Описание операции изменения размера изображения и её настройки. † |
-| `subx` | `int` | — |
-| `suby` | `int` | — |
-| `subw` | `int` | — |
-| `subh` | `int` | — |
+| `subx` | `int` | Горизонтальное начало подобласти пикселей. † |
+| `suby` | `int` | Вертикальное начало подобласти пикселей. † |
+| `subw` | `int` | Ширина подобласти пикселей. † |
+| `subh` | `int` | Высота подобласти пикселей. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5118,7 +5066,7 @@ image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:739](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L739)
+Источник: [stb_image_resize2.h:739](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L739) · [stb_image_resize2.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L739)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5131,8 +5079,8 @@ image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `resize` | `@STBIR_RESIZE` | Описание операции изменения размера изображения и её настройки. † |
-| `input_cb` | `@stbir_input_callback` | — |
-| `output_cb` | `@stbir_output_callback` | — |
+| `input_cb` | `@stbir_input_callback` | Функция предоставления исходных пикселей. † |
+| `output_cb` | `@stbir_output_callback` | Функция получения пересчитанных выходных пикселей. † |
 
 ```c
 STBIRDEF void stbir_set_pixel_callbacks ( STBIR_RESIZE * resize , stbir_input_callback * input_cb , stbir_output_callback * output_cb )
@@ -5148,7 +5096,7 @@ image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:698](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L698)
+Источник: [stb_image_resize2.h:698](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L698) · [stb_image_resize2.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L698)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5161,8 +5109,8 @@ image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `resize` | `@STBIR_RESIZE` | Описание операции изменения размера изображения и её настройки. † |
-| `input_pixel_layout` | `stbir_pixel_layout` | — |
-| `output_pixel_layout` | `stbir_pixel_layout` | — |
+| `input_pixel_layout` | `stbir_pixel_layout` | Порядок каналов исходных пикселей. † |
+| `output_pixel_layout` | `stbir_pixel_layout` | Порядок каналов целевых пикселей. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5180,7 +5128,7 @@ image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_ou
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:709](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L709)
+Источник: [stb_image_resize2.h:709](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L709) · [stb_image_resize2.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L709)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5193,10 +5141,10 @@ image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_ou
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `resize` | `@STBIR_RESIZE` | Описание операции изменения размера изображения и её настройки. † |
-| `subx` | `int` | — |
-| `suby` | `int` | — |
-| `subw` | `int` | — |
-| `subh` | `int` | — |
+| `subx` | `int` | Горизонтальное начало подобласти пикселей. † |
+| `suby` | `int` | Вертикальное начало подобласти пикселей. † |
+| `subw` | `int` | Ширина подобласти пикселей. † |
+| `subh` | `int` | Высота подобласти пикселей. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5214,7 +5162,7 @@ image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:737](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L737)
+Источник: [stb_image_resize2.h:737](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L737) · [stb_image_resize2.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L737)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5255,7 +5203,7 @@ image\stb\stbir_set_user_data(input_resize input_user_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Целевой байтовый буфер UTF-8. † |
 | `bufferlen` | `size_t` | Длина или размер данных, на которые ссылается `buffer`. † |
 | `input` | `const_wchar_t_ptr` | Входные данные, используемые операцией. † |
 
@@ -5275,7 +5223,7 @@ image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_write.h:210](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L210)
+Источник: [stb_image_write.h:210](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L210) · [stb_image_write.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_write.h#L210)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сжатие изображений](https://ru.wikipedia.org/wiki/%D0%A1%D0%B6%D0%B0%D1%82%D0%B8%D0%B5_%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5288,9 +5236,9 @@ image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `context` | `@stbrp_context` | Контекст упаковки прямоугольников в заданную область. † |
-| `width` | `int` | — |
-| `height` | `int` | — |
-| `nodes` | `@stbrp_node` | — |
+| `width` | `int` | Ширина целевой области упаковки прямоугольников. † |
+| `height` | `int` | Высота целевой области упаковки прямоугольников. † |
+| `nodes` | `@stbrp_node` | Рабочие узлы упаковщика прямоугольников. † |
 | `num_nodes` | `int` | Количество элементов `nodes`. † |
 
 ```c
@@ -5307,7 +5255,7 @@ image\stb\stbrp_init_target(input_context input_width input_height input_nodes i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_rect_pack.h:131](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L131)
+Источник: [stb_rect_pack.h:131](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L131) · [stb_rect_pack.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_rect_pack.h#L131)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5320,7 +5268,7 @@ image\stb\stbrp_init_target(input_context input_width input_height input_nodes i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `context` | `@stbrp_context` | Контекст упаковки прямоугольников в заданную область. † |
-| `rects` | `@stbrp_rect` | — |
+| `rects` | `@stbrp_rect` | Массив прямоугольников для размещения в целевой области. † |
 | `num_rects` | `int` | Количество элементов `rects`. † |
 
 **Тип результата LMX:** `int`.
@@ -5341,7 +5289,7 @@ image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_rect_pack.h:89](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L89) · [stb_rect_pack.h:91](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L91)
+Источник: [stb_rect_pack.h:89](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L89) · [stb_rect_pack.h:91](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L91) · [stb_rect_pack.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_rect_pack.h#L91)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5354,7 +5302,7 @@ image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `context` | `@stbrp_context` | Контекст упаковки прямоугольников в заданную область. † |
-| `allow_out_of_mem` | `int` | — |
+| `allow_out_of_mem` | `int` | Разрешение неуспеха упаковки при недостатке рабочих узлов вместо квантования ширин. † |
 
 ```c
 STBRP_DEF void stbrp_setup_allow_out_of_mem ( stbrp_context * context , int allow_out_of_mem )
@@ -5384,7 +5332,7 @@ image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_rect_pack.h:132](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L132) · [stb_rect_pack.h:152](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L152)
+Источник: [stb_rect_pack.h:132](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L132) · [stb_rect_pack.h:152](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L152) · [stb_rect_pack.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_rect_pack.h#L152)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5397,7 +5345,7 @@ image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `context` | `@stbrp_context` | Контекст упаковки прямоугольников в заданную область. † |
-| `heuristic` | `int` | — |
+| `heuristic` | `int` | Используемый алгоритм выбора при упаковке прямоугольников. † |
 
 ```c
 STBRP_DEF void stbrp_setup_heuristic ( stbrp_context * context , int heuristic )
@@ -5415,7 +5363,7 @@ image\stb\stbrp_setup_heuristic(input_context input_heuristic)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_rect_pack.h:153](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L153) · [stb_rect_pack.h:158](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L158)
+Источник: [stb_rect_pack.h:153](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L153) · [stb_rect_pack.h:158](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L158) · [stb_rect_pack.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_rect_pack.h#L158)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5427,8 +5375,8 @@ image\stb\stbrp_setup_heuristic(input_context input_heuristic)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `comma` | `char` | — |
-| `period` | `char` | — |
+| `comma` | `char` | Символ разделителя групп цифр. † |
+| `period` | `char` | Символ десятичного разделителя. † |
 
 ```c
 extern void stbsp_set_separators ( char comma , char period )
@@ -5444,9 +5392,7 @@ text\stb\stbsp_set_separators(input_comma input_period)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_sprintf.h:214](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L214)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_sprintf.h:214](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L214) · [stb_sprintf.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_sprintf.h#L274)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5458,8 +5404,8 @@ text\stb\stbsp_set_separators(input_comma input_period)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@char` | — |
-| `count` | `int` | — |
+| `buf` | `@char` | Целевой или промежуточный буфер форматированного текста. † |
+| `count` | `int` | Максимальный размер выходного буфера ограниченного форматирования. † |
 | `fmt` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
@@ -5475,7 +5421,7 @@ extern int stbsp_snprintf ( char * buf , int count , char const * fmt , ... ) __
 
 **Форма вызова `stbsp_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [stb_sprintf.h:211](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L211)
+Источник: [stb_sprintf.h:211](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L211) · [stb_sprintf.h:1460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_sprintf.h#L1460)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5487,7 +5433,7 @@ extern int stbsp_snprintf ( char * buf , int count , char const * fmt , ... ) __
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@char` | — |
+| `buf` | `@char` | Целевой или промежуточный буфер форматированного текста. † |
 | `fmt` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
@@ -5503,7 +5449,7 @@ extern int stbsp_sprintf ( char * buf , char const * fmt , ... ) __attribute__ (
 
 **Форма вызова `stbsp_sprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [stb_sprintf.h:210](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L210)
+Источник: [stb_sprintf.h:210](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L210) · [stb_sprintf.h:1376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_sprintf.h#L1376)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5515,8 +5461,8 @@ extern int stbsp_sprintf ( char * buf , char const * fmt , ... ) __attribute__ (
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@char` | — |
-| `count` | `int` | — |
+| `buf` | `@char` | Целевой или промежуточный буфер форматированного текста. † |
+| `count` | `int` | Максимальный размер выходного буфера ограниченного форматирования. † |
 | `fmt` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `va` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
@@ -5536,7 +5482,7 @@ text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_sprintf.h:209](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L209)
+Источник: [stb_sprintf.h:209](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L209) · [stb_sprintf.h:1430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_sprintf.h#L1430)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5548,7 +5494,7 @@ text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@char` | — |
+| `buf` | `@char` | Целевой или промежуточный буфер форматированного текста. † |
 | `fmt` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `va` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
@@ -5568,7 +5514,7 @@ text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_sprintf.h:208](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L208)
+Источник: [stb_sprintf.h:208](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L208) · [stb_sprintf.h:1472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_sprintf.h#L1472)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5580,9 +5526,9 @@ text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callback` | `@STBSP_SPRINTFCB` | — |
-| `user` | `@` | — |
-| `buf` | `@char` | — |
+| `callback` | `@STBSP_SPRINTFCB` | Функция обратного вызова, принимающая готовые фрагменты форматированного текста. † |
+| `user` | `@` | Пользовательский контекст функции форматированного вывода. † |
+| `buf` | `@char` | Целевой или промежуточный буфер форматированного текста. † |
 | `fmt` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `va` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
@@ -5602,7 +5548,7 @@ text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_sprintf.h:213](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L213)
+Источник: [stb_sprintf.h:213](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L213) · [stb_sprintf.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_sprintf.h#L349)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5615,7 +5561,7 @@ text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `act` | `enum_stbte_action` | — |
+| `act` | `enum_stbte_action` | Идентификатор выполняемого действия редактора. † |
 
 ```c
 extern void stbte_action ( stbte_tilemap * tm , enum stbte_action act )
@@ -5631,7 +5577,7 @@ image\stb\stbte_action(input_tm input_act)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:438](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L438)
+Источник: [stb_tilemap_editor.h:438](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L438) · [stb_tilemap_editor.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L438)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5673,12 +5619,12 @@ image\stb\stbte_clear_map(input_tm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map_x` | `int` | — |
-| `map_y` | `int` | — |
-| `map_layers` | `int` | — |
-| `spacing_x` | `int` | — |
-| `spacing_y` | `int` | — |
-| `max_tiles` | `int` | — |
+| `map_x` | `int` | Начальная ширина карты в ячейках плиток. † |
+| `map_y` | `int` | Начальная высота карты в ячейках плиток. † |
+| `map_layers` | `int` | Количество слоёв карты плиток. † |
+| `spacing_x` | `int` | Расстояние между плитками по оси x. † |
+| `spacing_y` | `int` | Расстояние между плитками по оси y. † |
+| `max_tiles` | `int` | Максимальное количество определений плиток редактора. † |
 
 **Тип результата LMX:** `@stbte_tilemap`.
 
@@ -5700,7 +5646,7 @@ image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacin
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:362](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L362) · [stb_tilemap_editor.h:367](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L367)
+Источник: [stb_tilemap_editor.h:362](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L362) · [stb_tilemap_editor.h:367](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L367) · [stb_tilemap_editor.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L367)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5713,9 +5659,9 @@ image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacin
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `id` | `ushort` | — |
-| `layermask` | `uint` | — |
-| `category` | `const_char_ptr` | — |
+| `id` | `ushort` | Идентификатор плитки, регистрируемой или выбираемой операцией. † |
+| `layermask` | `uint` | Битовая маска слоёв карты, на которых разрешена плитка. † |
+| `category` | `const_char_ptr` | Категория палитры, назначаемая плитке. † |
 
 ```c
 extern void stbte_define_tile ( stbte_tilemap * tm , unsigned short id , unsigned int layermask , const char * category )
@@ -5735,7 +5681,7 @@ image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:368](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L368) · [stb_tilemap_editor.h:378](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L378)
+Источник: [stb_tilemap_editor.h:368](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L368) · [stb_tilemap_editor.h:378](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L378) · [stb_tilemap_editor.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L378)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5782,8 +5728,8 @@ image\stb\stbte_draw(input_tm)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `max_x` | `@int` | — |
-| `max_y` | `@int` | — |
+| `max_x` | `@int` | Место возврата размера карты плиток по оси x. † |
+| `max_y` | `@int` | Место возврата размера карты плиток по оси y. † |
 
 ```c
 extern void stbte_get_dimensions ( stbte_tilemap * tm , int * max_x , int * max_y )
@@ -5805,7 +5751,7 @@ image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:440](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L440) · [stb_tilemap_editor.h:451](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L451)
+Источник: [stb_tilemap_editor.h:440](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L440) · [stb_tilemap_editor.h:451](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L451) · [stb_tilemap_editor.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L451)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5818,10 +5764,10 @@ image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `destx` | `@int` | — |
-| `desty` | `@int` | — |
+| `x` | `int` | Координата ячейки карты плиток по оси x. † |
+| `y` | `int` | Координата ячейки карты плиток по оси y. † |
+| `destx` | `@int` | Место возврата координаты x связанной ячейки. † |
+| `desty` | `@int` | Место возврата координаты y связанной ячейки. † |
 
 ```c
 extern void stbte_get_link ( stbte_tilemap * tm , int x , int y , int * destx , int * desty )
@@ -5839,7 +5785,7 @@ image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:459](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L459) · [stb_tilemap_editor.h:463](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L463)
+Источник: [stb_tilemap_editor.h:459](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L459) · [stb_tilemap_editor.h:463](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L463) · [stb_tilemap_editor.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L463)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5852,8 +5798,8 @@ image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `x` | `int` | Координата ячейки карты плиток по оси x. † |
+| `y` | `int` | Координата ячейки карты плиток по оси y. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -5873,7 +5819,7 @@ image\stb\stbte_get_properties(input_tm input_x input_y)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:455](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L455) · [stb_tilemap_editor.h:458](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L458)
+Источник: [stb_tilemap_editor.h:455](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L455) · [stb_tilemap_editor.h:458](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L458) · [stb_tilemap_editor.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L458)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5886,8 +5832,8 @@ image\stb\stbte_get_properties(input_tm input_x input_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `x` | `int` | Координата ячейки карты плиток по оси x. † |
+| `y` | `int` | Координата ячейки карты плиток по оси y. † |
 
 **Тип результата LMX:** `@short`.
 
@@ -5907,7 +5853,7 @@ image\stb\stbte_get_tile(input_tm input_x input_y)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:452](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L452) · [stb_tilemap_editor.h:454](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L454)
+Источник: [stb_tilemap_editor.h:452](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L452) · [stb_tilemap_editor.h:454](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L454) · [stb_tilemap_editor.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L454)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5920,12 +5866,12 @@ image\stb\stbte_get_tile(input_tm input_x input_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `right` | `int` | — |
-| `down` | `int` | — |
-| `shifted` | `int` | — |
-| `scrollkey` | `int` | — |
+| `x` | `int` | Координата мыши по оси x в координатах редактора. † |
+| `y` | `int` | Координата мыши по оси y в координатах редактора. † |
+| `right` | `int` | Признак события правой кнопки мыши. † |
+| `down` | `int` | Признак нажатия кнопки мыши. † |
+| `shifted` | `int` | Признак активного модификатора Shift при вводе в редактор. † |
+| `scrollkey` | `int` | Признак активного модификатора прокрутки редактора. † |
 
 ```c
 extern void stbte_mouse_button ( stbte_tilemap * tm , int x , int y , int right , int down , int shifted , int scrollkey )
@@ -5941,7 +5887,7 @@ image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:411](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L411)
+Источник: [stb_tilemap_editor.h:411](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L411) · [stb_tilemap_editor.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L411)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5954,10 +5900,10 @@ image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `shifted` | `int` | — |
-| `scrollkey` | `int` | — |
+| `x` | `int` | Координата мыши по оси x в координатах редактора. † |
+| `y` | `int` | Координата мыши по оси y в координатах редактора. † |
+| `shifted` | `int` | Признак активного модификатора Shift при вводе в редактор. † |
+| `scrollkey` | `int` | Признак активного модификатора прокрутки редактора. † |
 
 ```c
 extern void stbte_mouse_move ( stbte_tilemap * tm , int x , int y , int shifted , int scrollkey )
@@ -5975,7 +5921,7 @@ image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollke
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:409](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L409) · [stb_tilemap_editor.h:410](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L410)
+Источник: [stb_tilemap_editor.h:409](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L409) · [stb_tilemap_editor.h:410](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L410) · [stb_tilemap_editor.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L410)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -5988,11 +5934,11 @@ image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollke
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `sdl_event` | `const_void_ptr` | — |
-| `xscale` | `float` | — |
-| `yscale` | `float` | — |
-| `xoffset` | `int` | — |
-| `yoffset` | `int` | — |
+| `sdl_event` | `const_void_ptr` | Событие ввода SDL, преобразуемое во ввод редактора. † |
+| `xscale` | `float` | Масштаб координат x мыши SDL. † |
+| `yscale` | `float` | Масштаб координат y мыши SDL. † |
+| `xoffset` | `int` | Смещение преобразованных координат x мыши. † |
+| `yoffset` | `int` | Смещение преобразованных координат y мыши. † |
 
 ```c
 extern void stbte_mouse_sdl ( stbte_tilemap * tm , const void * sdl_event , float xscale , float yscale , int xoffset , int yoffset )
@@ -6015,7 +5961,7 @@ image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:400](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L400) · [stb_tilemap_editor.h:407](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L407)
+Источник: [stb_tilemap_editor.h:400](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L400) · [stb_tilemap_editor.h:407](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L407) · [stb_tilemap_editor.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L407)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -6028,9 +5974,9 @@ image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `vscroll` | `int` | — |
+| `x` | `int` | Координата мыши по оси x в координатах редактора. † |
+| `y` | `int` | Координата мыши по оси y в координатах редактора. † |
+| `vscroll` | `int` | Величина вертикальной прокрутки колёсиком мыши. † |
 
 ```c
 extern void stbte_mouse_wheel ( stbte_tilemap * tm , int x , int y , int vscroll )
@@ -6046,7 +5992,7 @@ image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:412](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L412)
+Источник: [stb_tilemap_editor.h:412](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L412) · [stb_tilemap_editor.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L412)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -6059,7 +6005,7 @@ image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `id` | `short` | — |
+| `id` | `short` | Идентификатор плитки, регистрируемой или выбираемой операцией. † |
 
 ```c
 extern void stbte_set_background_tile ( stbte_tilemap * tm , short id )
@@ -6081,7 +6027,7 @@ image\stb\stbte_set_background_tile(input_tm input_id)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:481](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L481) · [stb_tilemap_editor.h:489](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L489)
+Источник: [stb_tilemap_editor.h:481](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L481) · [stb_tilemap_editor.h:489](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L489) · [stb_tilemap_editor.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L489)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -6094,8 +6040,8 @@ image\stb\stbte_set_background_tile(input_tm input_id)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `max_x` | `int` | — |
-| `max_y` | `int` | — |
+| `max_x` | `int` | Новый размер карты плиток по оси x. † |
+| `max_y` | `int` | Новый размер карты плиток по оси y. † |
 
 ```c
 extern void stbte_set_dimensions ( stbte_tilemap * tm , int max_x , int max_y )
@@ -6113,7 +6059,7 @@ image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:1200](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L1200) · [stb_tilemap_editor.h:466](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L466)
+Источник: [stb_tilemap_editor.h:1200](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L1200) · [stb_tilemap_editor.h:466](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L466) · [stb_tilemap_editor.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L466)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -6125,10 +6071,10 @@ image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x0` | `int` | — |
-| `y0` | `int` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
+| `x0` | `int` | Значение минимальной координаты x прямоугольника экрана редактора. † |
+| `y0` | `int` | Значение минимальной координаты y прямоугольника экрана редактора. † |
+| `x1` | `int` | Значение максимальной координаты x прямоугольника экрана редактора. † |
+| `y1` | `int` | Значение максимальной координаты y прямоугольника экрана редактора. † |
 
 ```c
 extern void stbte_set_display ( int x0 , int y0 , int x1 , int y1 )
@@ -6146,7 +6092,7 @@ image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:379](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L379) · [stb_tilemap_editor.h:387](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L387)
+Источник: [stb_tilemap_editor.h:379](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L379) · [stb_tilemap_editor.h:387](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L387) · [stb_tilemap_editor.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L387)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -6159,8 +6105,8 @@ image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `layer` | `int` | — |
-| `layername` | `const_char_ptr` | — |
+| `layer` | `int` | Слой карты плиток, выбранный операцией. † |
+| `layername` | `const_char_ptr` | Отображаемое имя слоя карты плиток. † |
 
 ```c
 extern void stbte_set_layername ( stbte_tilemap * tm , int layer , const char * layername )
@@ -6178,7 +6124,7 @@ image\stb\stbte_set_layername(input_tm input_layer input_layername)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:498](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L498) · [stb_tilemap_editor.h:501](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L501)
+Источник: [stb_tilemap_editor.h:498](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L498) · [stb_tilemap_editor.h:501](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L501) · [stb_tilemap_editor.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L501)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -6191,10 +6137,10 @@ image\stb\stbte_set_layername(input_tm input_layer input_layername)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `destx` | `int` | — |
-| `desty` | `int` | — |
+| `x` | `int` | Координата ячейки карты плиток по оси x. † |
+| `y` | `int` | Координата ячейки карты плиток по оси y. † |
+| `destx` | `int` | Координата целевой связанной ячейки по оси x. † |
+| `desty` | `int` | Координата целевой связанной ячейки по оси y. † |
 
 ```c
 extern void stbte_set_link ( stbte_tilemap * tm , int x , int y , int destx , int desty )
@@ -6212,7 +6158,7 @@ image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:478](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L478) · [stb_tilemap_editor.h:480](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L480)
+Источник: [stb_tilemap_editor.h:478](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L478) · [stb_tilemap_editor.h:480](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L480) · [stb_tilemap_editor.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L480)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -6225,10 +6171,10 @@ image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `n` | `int` | — |
-| `val` | `float` | — |
+| `x` | `int` | Координата ячейки карты плиток по оси x. † |
+| `y` | `int` | Координата ячейки карты плиток по оси y. † |
+| `n` | `int` | Индекс изменяемого свойства плитки. † |
+| `val` | `float` | Новое значение выбранного свойства плитки. † |
 
 ```c
 extern void stbte_set_property ( stbte_tilemap * tm , int x , int y , int n , float val )
@@ -6246,7 +6192,7 @@ image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:475](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L475) · [stb_tilemap_editor.h:477](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L477)
+Источник: [stb_tilemap_editor.h:475](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L475) · [stb_tilemap_editor.h:477](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L477) · [stb_tilemap_editor.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L477)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -6258,8 +6204,8 @@ image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `left` | `int` | — |
-| `right` | `int` | — |
+| `left` | `int` | Ширина левой боковой панели редактора. † |
+| `right` | `int` | Признак события правой кнопки мыши. † |
 
 ```c
 extern void stbte_set_sidewidths ( int left , int right )
@@ -6277,7 +6223,7 @@ image\stb\stbte_set_sidewidths(input_left input_right)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:490](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L490) · [stb_tilemap_editor.h:493](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L493)
+Источник: [stb_tilemap_editor.h:490](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L490) · [stb_tilemap_editor.h:493](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L493) · [stb_tilemap_editor.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L493)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -6290,10 +6236,10 @@ image\stb\stbte_set_sidewidths(input_left input_right)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `spacing_x` | `int` | — |
-| `spacing_y` | `int` | — |
-| `palette_spacing_x` | `int` | — |
-| `palette_spacing_y` | `int` | — |
+| `spacing_x` | `int` | Расстояние между плитками по оси x. † |
+| `spacing_y` | `int` | Расстояние между плитками по оси y. † |
+| `palette_spacing_x` | `int` | Расстояние между плитками палитры по оси x. † |
+| `palette_spacing_y` | `int` | Расстояние между плитками палитры по оси y. † |
 
 ```c
 extern void stbte_set_spacing ( stbte_tilemap * tm , int spacing_x , int spacing_y , int palette_spacing_x , int palette_spacing_y )
@@ -6311,7 +6257,7 @@ image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palet
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:494](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L494) · [stb_tilemap_editor.h:497](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L497)
+Источник: [stb_tilemap_editor.h:494](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L494) · [stb_tilemap_editor.h:497](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L497) · [stb_tilemap_editor.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L497)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -6324,10 +6270,10 @@ image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palet
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `layer` | `int` | — |
-| `tile` | `short` | — |
+| `x` | `int` | Координата ячейки карты плиток по оси x. † |
+| `y` | `int` | Координата ячейки карты плиток по оси y. † |
+| `layer` | `int` | Слой карты плиток, выбранный операцией. † |
+| `tile` | `short` | Идентификатор плитки, записываемый в выбранную ячейку карты. † |
 
 ```c
 extern void stbte_set_tile ( stbte_tilemap * tm , int x , int y , int layer , signed short tile )
@@ -6345,7 +6291,7 @@ image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:471](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L471) · [stb_tilemap_editor.h:474](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L474)
+Источник: [stb_tilemap_editor.h:471](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L471) · [stb_tilemap_editor.h:474](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L474) · [stb_tilemap_editor.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L474)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -6358,7 +6304,7 @@ image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@stbte_tilemap` | Состояние редактора тайловой карты: редактируемая сетка и состояние интерфейса. † |
-| `time_in_seconds_since_last_frame` | `float` | — |
+| `time_in_seconds_since_last_frame` | `float` | Время после предыдущего кадра редактора в секундах. † |
 
 ```c
 extern void stbte_tick ( stbte_tilemap * tm , float time_in_seconds_since_last_frame )
@@ -6374,7 +6320,7 @@ image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_tilemap_editor.h:398](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L398)
+Источник: [stb_tilemap_editor.h:398](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L398) · [stb_tilemap_editor.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_tilemap_editor.h#L398)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -6386,15 +6332,15 @@ image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uchar_ptr` | — |
+| `data` | `const_uchar_ptr` | Байты шрифта TrueType/OpenType или коллекции шрифтов. † |
 | `offset` | `int` | Расположение font (для обычного .ttf используйте offset=0) |
 | `pixel_height` | `float` | Высота font в pixels |
-| `pixels` | `@uchar` | — |
-| `pw` | `int` | — |
+| `pixels` | `@uchar` | Целевой растр оттенков серого для атласа шрифта. † |
+| `pw` | `int` | Ширина растра атласа глифов. † |
 | `ph` | `int` | Bitmap для заполнения |
-| `first_char` | `int` | — |
+| `first_char` | `int` | Кодовая точка Unicode первого символа диапазона. † |
 | `num_chars` | `int` | Characters для bake |
-| `chardata` | `@stbtt_bakedchar` | — |
+| `chardata` | `@stbtt_bakedchar` | Записи метрик глифов и их размещения в атласе для подготовленных символов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6412,7 +6358,7 @@ text\font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L537) · [stb_truetype.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L540) · [stb_truetype.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L537) · [stb_truetype.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L539) · [stb_truetype.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L538)
+Источник: [stb_truetype.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L537) · [stb_truetype.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L537) · [stb_truetype.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L540) · [stb_truetype.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L539) · [stb_truetype.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L538)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_BakeFontBitmap](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L537)
 
@@ -6424,10 +6370,10 @@ text\font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const_char_ptr` | — |
-| `len1` | `int` | — |
-| `s2` | `const_char_ptr` | — |
-| `len2` | `int` | — |
+| `s1` | `const_char_ptr` | Строка UTF-8, используемая первым операндом сравнения. † |
+| `len1` | `int` | Длина строки UTF-8 в байтах. † |
+| `s2` | `const_char_ptr` | Строка UTF-16 с порядком байтов от старшего к младшему, используемая вторым операндом сравнения. † |
+| `len2` | `int` | Длина данных UTF-16 в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6445,9 +6391,7 @@ text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:1049](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1049)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_truetype.h:1049](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1049) · [stb_truetype.h:1049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L1049)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_CompareUTF8toUTF16_bigendian](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1049)
 
@@ -6496,9 +6440,9 @@ text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fontdata` | `const_uchar_ptr` | — |
-| `name` | `const_char_ptr` | — |
-| `flags` | `int` | — |
+| `fontdata` | `const_uchar_ptr` | Байты шрифта TrueType/OpenType или коллекции шрифтов. † |
+| `name` | `const_char_ptr` | Имя шрифта для поиска в данных шрифтов. † |
+| `flags` | `int` | Флаги начертания, ограничивающие поиск по имени шрифта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6548,7 +6492,7 @@ text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:967](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L967) · [stb_truetype.h:1038](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1038)
+Источник: [stb_truetype.h:967](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L967) · [stb_truetype.h:1038](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1038) · [stb_truetype.h:1038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L1038)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_FindMatchingFont](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1038)
 
@@ -6561,7 +6505,7 @@ text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `gl` | `int` | — |
+| `gl` | `int` | Индекс глифа, для которого запрашивается SVG-документ. † |
 
 **Тип результата LMX:** `@uchar`.
 
@@ -6581,7 +6525,7 @@ text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:875](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L875) · [stb_truetype.h:877](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L877)
+Источник: [stb_truetype.h:875](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L875) · [stb_truetype.h:877](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L877) · [stb_truetype.h:877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L877)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_FindSVGDoc](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L877)
 
@@ -6593,7 +6537,7 @@ text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bitmap` | `@uchar` | — |
+| `bitmap` | `@uchar` | Освобождаемая ранее выделенная память растра или поля расстояний глифа. † |
 | `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -6616,7 +6560,7 @@ text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:880](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L880) · [stb_truetype.h:888](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L888)
+Источник: [stb_truetype.h:880](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L880) · [stb_truetype.h:888](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L888) · [stb_truetype.h:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L888)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_FreeBitmap](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L888)
 
@@ -6628,7 +6572,7 @@ text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bitmap` | `@uchar` | — |
+| `bitmap` | `@uchar` | Освобождаемая ранее выделенная память растра или поля расстояний глифа. † |
 | `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -6645,7 +6589,7 @@ text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:962](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L962)
+Источник: [stb_truetype.h:962](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L962) · [stb_truetype.h:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L962)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_FreeSDF](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L962)
 
@@ -6658,7 +6602,7 @@ text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `vertices` | `@stbtt_vertex` | — |
+| `vertices` | `@stbtt_vertex` | Освобождаемый ранее выделенный массив вершин контура глифа. † |
 
 ```c
 STBTT_DEF void stbtt_FreeShape ( const stbtt_fontinfo * info , stbtt_vertex * vertices )
@@ -6678,7 +6622,7 @@ text\font\stb\stbtt_FreeShape(input_info input_vertices)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:864](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L864) · [stb_truetype.h:874](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L874)
+Источник: [stb_truetype.h:864](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L864) · [stb_truetype.h:874](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L874) · [stb_truetype.h:874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L874)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_FreeShape](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L874)
 
@@ -6690,14 +6634,14 @@ text\font\stb\stbtt_FreeShape(input_info input_vertices)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chardata` | `@const_stbtt_bakedchar` | — |
-| `pw` | `int` | — |
+| `chardata` | `@const_stbtt_bakedchar` | Записи метрик глифов и их размещения в атласе для подготовленных символов. † |
+| `pw` | `int` | Ширина растра атласа глифов. † |
 | `ph` | `int` | Те же данные, что выше |
 | `char_index` | `int` | Character для отображения |
-| `xpos` | `@float` | — |
+| `xpos` | `@float` | Текущая координата x текстового пера, обновляемая на величину продвижения глифа. † |
 | `ypos` | `@float` | Pointers на текущую позицию в пространстве screen pixels |
 | `q` | `@stbtt_aligned_quad` | Выход: quad для рисования |
-| `opengl_fillrule` | `int` | — |
+| `opengl_fillrule` | `int` | Правило растеризации для выравнивания прямоугольника глифа по пикселям. † |
 
 ```c
 STBTT_DEF void stbtt_GetBakedQuad ( const stbtt_bakedchar * chardata , int pw , int ph , int char_index , float * xpos , float * ypos , stbtt_aligned_quad * q , int opengl_fillrule )
@@ -6729,8 +6673,8 @@ text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_ind
 | `scale_x` | `float` | Горизонтальный масштаб геометрии глифа. † |
 | `scale_y` | `float` | Вертикальный масштаб геометрии глифа. † |
 | `codepoint` | `int` | Кодовая точка Unicode, для которой обрабатывается глиф. † |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `width` | `@int` | Место возврата ширины созданного изображения глифа. † |
+| `height` | `@int` | Место возврата высоты созданного изображения глифа. † |
 | `xoff` | `@int` | Горизонтальное смещение глифа или растрового изображения. † |
 | `yoff` | `@int` | Вертикальное смещение глифа или растрового изображения. † |
 
@@ -6752,7 +6696,7 @@ text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:889](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L889) · [stb_truetype.h:891](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L891)
+Источник: [stb_truetype.h:889](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L889) · [stb_truetype.h:891](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L891) · [stb_truetype.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L891)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetCodepointBitmap](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L891)
 
@@ -6768,10 +6712,10 @@ text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y in
 | `codepoint` | `int` | Кодовая точка Unicode, для которой обрабатывается глиф. † |
 | `scale_x` | `float` | Горизонтальный масштаб геометрии глифа. † |
 | `scale_y` | `float` | Вертикальный масштаб геометрии глифа. † |
-| `ix0` | `@int` | — |
-| `iy0` | `@int` | — |
-| `ix1` | `@int` | — |
-| `iy1` | `@int` | — |
+| `ix0` | `@int` | Место возврата минимальной координаты x границ растра глифа. † |
+| `iy0` | `@int` | Место возврата минимальной координаты y границ растра глифа. † |
+| `ix1` | `@int` | Место возврата максимальной координаты x границ растра глифа. † |
+| `iy1` | `@int` | Место возврата максимальной координаты y границ растра глифа. † |
 
 ```c
 STBTT_DEF void stbtt_GetCodepointBitmapBox ( const stbtt_fontinfo * font , int codepoint , float scale_x , float scale_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
@@ -6789,7 +6733,7 @@ text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:915](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L915) · [stb_truetype.h:918](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L918)
+Источник: [stb_truetype.h:915](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L915) · [stb_truetype.h:918](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L918) · [stb_truetype.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L918)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetCodepointBitmapBox](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L918)
 
@@ -6807,10 +6751,10 @@ text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale
 | `scale_y` | `float` | Вертикальный масштаб геометрии глифа. † |
 | `shift_x` | `float` | Горизонтальное смещение глифа или растрового изображения. † |
 | `shift_y` | `float` | Вертикальное смещение глифа или растрового изображения. † |
-| `ix0` | `@int` | — |
-| `iy0` | `@int` | — |
-| `ix1` | `@int` | — |
-| `iy1` | `@int` | — |
+| `ix0` | `@int` | Место возврата минимальной координаты x границ растра глифа. † |
+| `iy0` | `@int` | Место возврата минимальной координаты y границ растра глифа. † |
+| `ix1` | `@int` | Место возврата максимальной координаты x границ растра глифа. † |
+| `iy1` | `@int` | Место возврата максимальной координаты y границ растра глифа. † |
 
 ```c
 STBTT_DEF void stbtt_GetCodepointBitmapBoxSubpixel ( const stbtt_fontinfo * font , int codepoint , float scale_x , float scale_y , float shift_x , float shift_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
@@ -6828,7 +6772,7 @@ text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:919](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L919) · [stb_truetype.h:925](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L925)
+Источник: [stb_truetype.h:919](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L919) · [stb_truetype.h:925](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L925) · [stb_truetype.h:925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L925)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetCodepointBitmapBoxSubpixel](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L925)
 
@@ -6846,8 +6790,8 @@ text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint inp
 | `shift_x` | `float` | Горизонтальное смещение глифа или растрового изображения. † |
 | `shift_y` | `float` | Вертикальное смещение глифа или растрового изображения. † |
 | `codepoint` | `int` | Кодовая точка Unicode, для которой обрабатывается глиф. † |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `width` | `@int` | Место возврата ширины созданного изображения глифа. † |
+| `height` | `@int` | Место возврата высоты созданного изображения глифа. † |
 | `xoff` | `@int` | Горизонтальное смещение глифа или растрового изображения. † |
 | `yoff` | `@int` | Вертикальное смещение глифа или растрового изображения. † |
 
@@ -6871,7 +6815,7 @@ text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_sc
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:892](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L892) · [stb_truetype.h:900](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L900)
+Источник: [stb_truetype.h:892](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L892) · [stb_truetype.h:900](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L900) · [stb_truetype.h:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L900)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetCodepointBitmapSubpixel](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L900)
 
@@ -6885,10 +6829,10 @@ text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_sc
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
 | `codepoint` | `int` | Кодовая точка Unicode, для которой обрабатывается глиф. † |
-| `x0` | `@int` | — |
-| `y0` | `@int` | — |
-| `x1` | `@int` | — |
-| `y1` | `@int` | — |
+| `x0` | `@int` | Место возврата минимальной координаты x границ шрифта или глифа. † |
+| `y0` | `@int` | Место возврата минимальной координаты y границ шрифта или глифа. † |
+| `x1` | `@int` | Место возврата максимальной координаты x границ шрифта или глифа. † |
+| `y1` | `@int` | Место возврата максимальной координаты y границ шрифта или глифа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6908,7 +6852,7 @@ text\font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:810](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L810) · [stb_truetype.h:812](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L812)
+Источник: [stb_truetype.h:810](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L810) · [stb_truetype.h:812](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L812) · [stb_truetype.h:812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L812)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetCodepointBox](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L812)
 
@@ -6956,8 +6900,8 @@ text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanc
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `ch1` | `int` | — |
-| `ch2` | `int` | — |
+| `ch1` | `int` | Первая кодовая точка Unicode кернинговой пары. † |
+| `ch2` | `int` | Вторая кодовая точка Unicode кернинговой пары. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6977,7 +6921,7 @@ text\font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:805](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L805) · [stb_truetype.h:809](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L809)
+Источник: [stb_truetype.h:805](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L805) · [stb_truetype.h:809](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L809) · [stb_truetype.h:809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L809)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetCodepointKernAdvance](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L809)
 
@@ -6990,13 +6934,13 @@ text\font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `scale` | `float` | — |
+| `scale` | `float` | Масштаб преобразования координат шрифта в пиксели поля расстояний. † |
 | `codepoint` | `int` | Кодовая точка Unicode, для которой обрабатывается глиф. † |
-| `padding` | `int` | — |
-| `onedge_value` | `uchar` | — |
-| `pixel_dist_scale` | `float` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `padding` | `int` | Дополнительная граница вокруг поля расстояний глифа. † |
+| `onedge_value` | `uchar` | Закодированное значение поля расстояний, соответствующее контуру глифа. † |
+| `pixel_dist_scale` | `float` | Изменение закодированного значения SDF на пиксель знакового расстояния. † |
+| `width` | `@int` | Место возврата ширины созданного изображения глифа. † |
+| `height` | `@int` | Место возврата высоты созданного изображения глифа. † |
 | `xoff` | `@int` | Горизонтальное смещение глифа или растрового изображения. † |
 | `yoff` | `@int` | Вертикальное смещение глифа или растрового изображения. † |
 
@@ -7016,7 +6960,7 @@ text\font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:966](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L966)
+Источник: [stb_truetype.h:966](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L966) · [stb_truetype.h:966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L966)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetCodepointSDF](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L966)
 
@@ -7030,7 +6974,7 @@ text\font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
 | `unicode_codepoint` | `int` | Кодовая точка Unicode, для которой обрабатывается глиф. † |
-| `svg` | `const_char_ptr_ptr` | — |
+| `svg` | `const_char_ptr_ptr` | Место возврата данных SVG-документа глифа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7048,7 +6992,7 @@ text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:878](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L878)
+Источник: [stb_truetype.h:878](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L878) · [stb_truetype.h:878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L878)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetCodepointSVG](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L878)
 
@@ -7062,7 +7006,7 @@ text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
 | `unicode_codepoint` | `int` | Кодовая точка Unicode, для которой обрабатывается глиф. † |
-| `vertices` | `@@stbtt_vertex` | — |
+| `vertices` | `@@stbtt_vertex` | Место возврата массива вершин контура глифа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7082,7 +7026,7 @@ text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_v
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:860](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L860) · [stb_truetype.h:862](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L862)
+Источник: [stb_truetype.h:860](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L860) · [stb_truetype.h:862](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L862) · [stb_truetype.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L862)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetCodepointShape](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L862)
 
@@ -7095,10 +7039,10 @@ text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_v
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `x0` | `@int` | — |
-| `y0` | `@int` | — |
-| `x1` | `@int` | — |
-| `y1` | `@int` | — |
+| `x0` | `@int` | Место возврата минимальной координаты x границ шрифта или глифа. † |
+| `y0` | `@int` | Место возврата минимальной координаты y границ шрифта или глифа. † |
+| `x1` | `@int` | Место возврата максимальной координаты x границ шрифта или глифа. † |
+| `y1` | `@int` | Место возврата максимальной координаты y границ шрифта или глифа. † |
 
 ```c
 STBTT_DEF void stbtt_GetFontBoundingBox ( const stbtt_fontinfo * info , int * x0 , int * y0 , int * x1 , int * y1 )
@@ -7118,7 +7062,7 @@ text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:791](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L791) · [stb_truetype.h:796](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L796)
+Источник: [stb_truetype.h:791](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L791) · [stb_truetype.h:796](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L796) · [stb_truetype.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L796)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetFontBoundingBox](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L796)
 
@@ -7131,9 +7075,9 @@ text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `vertTypoAscender` | `@int` | — |
-| `vertTypoDescender` | `@int` | — |
-| `vertTypoLineGap` | `@int` | — |
+| `vertTypoAscender` | `@int` | Место возврата вертикальной типографской метрики верхнего выноса. † |
+| `vertTypoDescender` | `@int` | Место возврата вертикальной типографской метрики нижнего выноса. † |
+| `vertTypoLineGap` | `@int` | Место возврата вертикального типографского межстрочного интервала. † |
 
 ```c
 STBTT_DEF void stbtt_GetFontHMetrics ( const stbtt_fontinfo * info , int * vertTypoAscender , int * vertTypoDescender , int * vertTypoLineGap )
@@ -7151,7 +7095,7 @@ text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vert
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:780](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L780) · [stb_truetype.h:787](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L787)
+Источник: [stb_truetype.h:780](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L780) · [stb_truetype.h:787](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L787) · [stb_truetype.h:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L787)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetFontHMetrics](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L787)
 
@@ -7164,7 +7108,7 @@ text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vert
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `font` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `output_buffer` | `@char` | — |
+| `output_buffer` | `@char` | Целевой буфер выбранного имени шрифта по умолчанию. † |
 | `output_buffer_len` | `size_t` | Длина или размер данных, на которые ссылается `output_buffer`. † |
 
 **Тип результата LMX:** `int`.
@@ -7189,7 +7133,7 @@ text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_outp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:1054](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1054) · [stb_truetype.h:1061](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1061)
+Источник: [stb_truetype.h:1054](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1054) · [stb_truetype.h:1061](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1061) · [stb_truetype.h:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L1061)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetFontNameDefault](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1061)
 
@@ -7202,11 +7146,11 @@ text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_outp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `font` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `length` | `@int` | — |
-| `platformID` | `int` | — |
-| `encodingID` | `int` | — |
-| `languageID` | `int` | — |
-| `nameID` | `int` | — |
+| `length` | `@int` | Место возврата длины выбранной записи имени шрифта в байтах. † |
+| `platformID` | `int` | Идентификатор платформы для выбора записи имени шрифта. † |
+| `encodingID` | `int` | Идентификатор кодировки для выбора записи имени шрифта. † |
+| `languageID` | `int` | Идентификатор языка для выбора записи имени шрифта. † |
+| `nameID` | `int` | Идентификатор категории записи имени. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -7226,7 +7170,7 @@ text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:1050](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1050) · [stb_truetype.h:1053](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1053)
+Источник: [stb_truetype.h:1050](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1050) · [stb_truetype.h:1053](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1053) · [stb_truetype.h:1053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L1053)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetFontNameString](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1053)
 
@@ -7238,8 +7182,8 @@ text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uchar_ptr` | — |
-| `index` | `int` | — |
+| `data` | `const_uchar_ptr` | Байты шрифта TrueType/OpenType или коллекции шрифтов. † |
+| `index` | `int` | Индекс шрифта во входной коллекции шрифтов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7259,7 +7203,7 @@ text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:702](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L702) · [stb_truetype.h:708](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L708)
+Источник: [stb_truetype.h:702](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L702) · [stb_truetype.h:708](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L708) · [stb_truetype.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L708)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetFontOffsetForIndex](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L708)
 
@@ -7272,8 +7216,8 @@ text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `position` | `@int` | — |
-| `thickness` | `@int` | — |
+| `position` | `@int` | Место возврата положения подчёркивания шрифта. † |
+| `thickness` | `@int` | Место возврата толщины подчёркивания шрифта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7293,7 +7237,7 @@ text\font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thic
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:797](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L797) · [stb_truetype.h:799](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L799)
+Источник: [stb_truetype.h:797](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L797) · [stb_truetype.h:799](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L799) · [stb_truetype.h:799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L799)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetFontUnderlineMetrics](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L799)
 
@@ -7375,8 +7319,8 @@ text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDes
 | `scale_x` | `float` | Горизонтальный масштаб геометрии глифа. † |
 | `scale_y` | `float` | Вертикальный масштаб геометрии глифа. † |
 | `glyph` | `int` | Индекс глифа в шрифте. † |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `width` | `@int` | Место возврата ширины созданного изображения глифа. † |
+| `height` | `@int` | Место возврата высоты созданного изображения глифа. † |
 | `xoff` | `@int` | Горизонтальное смещение глифа или растрового изображения. † |
 | `yoff` | `@int` | Вертикальное смещение глифа или растрового изображения. † |
 
@@ -7400,7 +7344,7 @@ text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:926](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L926) · [stb_truetype.h:931](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L931)
+Источник: [stb_truetype.h:926](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L926) · [stb_truetype.h:931](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L931) · [stb_truetype.h:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L931)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetGlyphBitmap](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L931)
 
@@ -7416,10 +7360,10 @@ text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_
 | `glyph` | `int` | Индекс глифа в шрифте. † |
 | `scale_x` | `float` | Горизонтальный масштаб геометрии глифа. † |
 | `scale_y` | `float` | Вертикальный масштаб геометрии глифа. † |
-| `ix0` | `@int` | — |
-| `iy0` | `@int` | — |
-| `ix1` | `@int` | — |
-| `iy1` | `@int` | — |
+| `ix0` | `@int` | Место возврата минимальной координаты x границ растра глифа. † |
+| `iy0` | `@int` | Место возврата минимальной координаты y границ растра глифа. † |
+| `ix1` | `@int` | Место возврата максимальной координаты x границ растра глифа. † |
+| `iy1` | `@int` | Место возврата максимальной координаты y границ растра глифа. † |
 
 ```c
 STBTT_DEF void stbtt_GetGlyphBitmapBox ( const stbtt_fontinfo * font , int glyph , float scale_x , float scale_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
@@ -7435,7 +7379,7 @@ text\font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:936](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L936)
+Источник: [stb_truetype.h:936](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L936) · [stb_truetype.h:936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L936)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetGlyphBitmapBox](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L936)
 
@@ -7453,10 +7397,10 @@ text\font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input
 | `scale_y` | `float` | Вертикальный масштаб геометрии глифа. † |
 | `shift_x` | `float` | Горизонтальное смещение глифа или растрового изображения. † |
 | `shift_y` | `float` | Вертикальное смещение глифа или растрового изображения. † |
-| `ix0` | `@int` | — |
-| `iy0` | `@int` | — |
-| `ix1` | `@int` | — |
-| `iy1` | `@int` | — |
+| `ix0` | `@int` | Место возврата минимальной координаты x границ растра глифа. † |
+| `iy0` | `@int` | Место возврата минимальной координаты y границ растра глифа. † |
+| `ix1` | `@int` | Место возврата максимальной координаты x границ растра глифа. † |
+| `iy1` | `@int` | Место возврата максимальной координаты y границ растра глифа. † |
 
 ```c
 STBTT_DEF void stbtt_GetGlyphBitmapBoxSubpixel ( const stbtt_fontinfo * font , int glyph , float scale_x , float scale_y , float shift_x , float shift_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
@@ -7472,7 +7416,7 @@ text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:937](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L937)
+Источник: [stb_truetype.h:937](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L937) · [stb_truetype.h:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L937)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetGlyphBitmapBoxSubpixel](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L937)
 
@@ -7490,8 +7434,8 @@ text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale
 | `shift_x` | `float` | Горизонтальное смещение глифа или растрового изображения. † |
 | `shift_y` | `float` | Вертикальное смещение глифа или растрового изображения. † |
 | `glyph` | `int` | Индекс глифа в шрифте. † |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `width` | `@int` | Место возврата ширины созданного изображения глифа. † |
+| `height` | `@int` | Место возврата высоты созданного изображения глифа. † |
 | `xoff` | `@int` | Горизонтальное смещение глифа или растрового изображения. † |
 | `yoff` | `@int` | Вертикальное смещение глифа или растрового изображения. † |
 
@@ -7511,7 +7455,7 @@ text\font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:932](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L932)
+Источник: [stb_truetype.h:932](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L932) · [stb_truetype.h:932](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L932)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetGlyphBitmapSubpixel](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L932)
 
@@ -7525,10 +7469,10 @@ text\font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
 | `glyph_index` | `int` | Индекс глифа в шрифте. † |
-| `x0` | `@int` | — |
-| `y0` | `@int` | — |
-| `x1` | `@int` | — |
-| `y1` | `@int` | — |
+| `x0` | `@int` | Место возврата минимальной координаты x границ шрифта или глифа. † |
+| `y0` | `@int` | Место возврата минимальной координаты y границ шрифта или глифа. † |
+| `x1` | `@int` | Место возврата максимальной координаты x границ шрифта или глифа. † |
+| `y1` | `@int` | Место возврата максимальной координаты y границ шрифта или глифа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7546,7 +7490,7 @@ text\font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:818](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L818)
+Источник: [stb_truetype.h:818](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L818) · [stb_truetype.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L818)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetGlyphBox](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L818)
 
@@ -7592,8 +7536,8 @@ text\font\stb\stbtt_GetGlyphHMetrics(input_info input_glyph_index input_advanceW
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `glyph1` | `int` | — |
-| `glyph2` | `int` | — |
+| `glyph1` | `int` | Первый индекс глифа кернинговой пары. † |
+| `glyph2` | `int` | Второй индекс глифа кернинговой пары. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7611,7 +7555,7 @@ text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:817](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L817)
+Источник: [stb_truetype.h:817](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L817) · [stb_truetype.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L817)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetGlyphKernAdvance](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L817)
 
@@ -7624,13 +7568,13 @@ text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `scale` | `float` | — |
+| `scale` | `float` | Масштаб преобразования координат шрифта в пиксели поля расстояний. † |
 | `glyph` | `int` | Индекс глифа в шрифте. † |
-| `padding` | `int` | — |
-| `onedge_value` | `uchar` | — |
-| `pixel_dist_scale` | `float` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `padding` | `int` | Дополнительная граница вокруг поля расстояний глифа. † |
+| `onedge_value` | `uchar` | Закодированное значение поля расстояний, соответствующее контуру глифа. † |
+| `pixel_dist_scale` | `float` | Изменение закодированного значения SDF на пиксель знакового расстояния. † |
+| `width` | `@int` | Место возврата ширины созданного изображения глифа. † |
+| `height` | `@int` | Место возврата высоты созданного изображения глифа. † |
 | `xoff` | `@int` | Горизонтальное смещение глифа или растрового изображения. † |
 | `yoff` | `@int` | Вертикальное смещение глифа или растрового изображения. † |
 
@@ -7652,7 +7596,7 @@ text\font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:963](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L963) · [stb_truetype.h:965](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L965)
+Источник: [stb_truetype.h:963](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L963) · [stb_truetype.h:965](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L965) · [stb_truetype.h:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L965)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetGlyphSDF](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L965)
 
@@ -7665,8 +7609,8 @@ text\font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `gl` | `int` | — |
-| `svg` | `const_char_ptr_ptr` | — |
+| `gl` | `int` | Индекс глифа, для которого запрашивается SVG-документ. † |
+| `svg` | `const_char_ptr_ptr` | Место возврата данных SVG-документа глифа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7684,7 +7628,7 @@ text\font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:879](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L879)
+Источник: [stb_truetype.h:879](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L879) · [stb_truetype.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L879)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetGlyphSVG](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L879)
 
@@ -7698,7 +7642,7 @@ text\font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
 | `glyph_index` | `int` | Индекс глифа в шрифте. † |
-| `vertices` | `@@stbtt_vertex` | — |
+| `vertices` | `@@stbtt_vertex` | Место возврата массива вершин контура глифа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7716,7 +7660,7 @@ text\font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:863](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L863)
+Источник: [stb_truetype.h:863](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L863) · [stb_truetype.h:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L863)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetGlyphShape](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L863)
 
@@ -7730,8 +7674,8 @@ text\font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
 | `glyph_index` | `int` | Индекс глифа в шрифте. † |
-| `advanceHeight` | `@int` | — |
-| `topSideBearing` | `@int` | — |
+| `advanceHeight` | `@int` | Место возврата вертикального продвижения глифа. † |
+| `topSideBearing` | `@int` | Место возврата верхнего бокового поля глифа. † |
 
 ```c
 STBTT_DEF void stbtt_GetGlyphVMetrics ( const stbtt_fontinfo * info , int glyph_index , int * advanceHeight , int * topSideBearing )
@@ -7747,7 +7691,7 @@ text\font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceH
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:816](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L816)
+Источник: [stb_truetype.h:816](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L816) · [stb_truetype.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L816)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetGlyphVMetrics](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L816)
 
@@ -7760,7 +7704,7 @@ text\font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceH
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `table` | `@stbtt_kerningentry` | — |
+| `table` | `@stbtt_kerningentry` | Целевой массив записей кернинговых пар шрифта. † |
 | `table_length` | `int` | Длина или размер данных, на которые ссылается `table`. † |
 
 **Тип результата LMX:** `int`.
@@ -7779,7 +7723,7 @@ text\font\stb\stbtt_GetKerningTable(input_info input_table input_table_length)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:829](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L829)
+Источник: [stb_truetype.h:829](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L829) · [stb_truetype.h:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L829)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetKerningTable](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L829)
 
@@ -7821,7 +7765,7 @@ text\font\stb\stbtt_GetKerningTableLength(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uchar_ptr` | — |
+| `data` | `const_uchar_ptr` | Байты шрифта TrueType/OpenType или коллекции шрифтов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7843,7 +7787,7 @@ text\font\stb\stbtt_GetNumberOfFonts(input_data)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:695](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L695) · [stb_truetype.h:701](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L701)
+Источник: [stb_truetype.h:695](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L695) · [stb_truetype.h:701](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L701) · [stb_truetype.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L701)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetNumberOfFonts](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L701)
 
@@ -7855,14 +7799,14 @@ text\font\stb\stbtt_GetNumberOfFonts(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chardata` | `@const_stbtt_packedchar` | — |
-| `pw` | `int` | — |
+| `chardata` | `@const_stbtt_packedchar` | Записи метрик глифов и их размещения в атласе для подготовленных символов. † |
+| `pw` | `int` | Ширина растра атласа глифов. † |
 | `ph` | `int` | Те же данные, что выше |
 | `char_index` | `int` | Character для отображения |
-| `xpos` | `@float` | — |
+| `xpos` | `@float` | Текущая координата x текстового пера, обновляемая на величину продвижения глифа. † |
 | `ypos` | `@float` | Pointers на текущую позицию в пространстве screen pixels |
 | `q` | `@stbtt_aligned_quad` | Выход: quad для рисования |
-| `align_to_integer` | `int` | — |
+| `align_to_integer` | `int` | Признак выравнивания прямоугольника глифа по целым координатам пикселей. † |
 
 ```c
 STBTT_DEF void stbtt_GetPackedQuad ( const stbtt_packedchar * chardata , int pw , int ph , int char_index , float * xpos , float * ypos , stbtt_aligned_quad * q , int align_to_integer )
@@ -7880,7 +7824,7 @@ text\font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:656](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L656) · [stb_truetype.h:661](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L661) · [stb_truetype.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L662) · [stb_truetype.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L661) · [stb_truetype.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L664) · [stb_truetype.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L663)
+Источник: [stb_truetype.h:656](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L656) · [stb_truetype.h:661](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L661) · [stb_truetype.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L661) · [stb_truetype.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L662) · [stb_truetype.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L664) · [stb_truetype.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L663)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetPackedQuad](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L661)
 
@@ -7892,9 +7836,9 @@ text\font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fontdata` | `const_uchar_ptr` | — |
-| `index` | `int` | — |
-| `size` | `float` | — |
+| `fontdata` | `const_uchar_ptr` | Байты шрифта TrueType/OpenType или коллекции шрифтов. † |
+| `index` | `int` | Индекс шрифта во входной коллекции шрифтов. † |
+| `size` | `float` | Запрошенный размер шрифта для масштабирования вертикальных метрик. † |
 | `ascent` | `@float` | Метрика высоты шрифта над базовой линией. † |
 | `descent` | `@float` | Метрика глубины шрифта под базовой линией. † |
 | `lineGap` | `@float` | Метрика дополнительного межстрочного интервала шрифта. † |
@@ -7913,7 +7857,7 @@ text\font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:568](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L568)
+Источник: [stb_truetype.h:568](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L568) · [stb_truetype.h:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L568)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_GetScaledFontVMetrics](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L568)
 
@@ -7926,8 +7870,8 @@ text\font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `data` | `const_uchar_ptr` | — |
-| `offset` | `int` | — |
+| `data` | `const_uchar_ptr` | Байты шрифта TrueType/OpenType или коллекции шрифтов. † |
+| `offset` | `int` | Смещение выбранного шрифта в байтах внутри данных шрифтов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7945,7 +7889,7 @@ text\font\stb\stbtt_InitFont(input_info input_data input_offset)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:737](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L737)
+Источник: [stb_truetype.h:737](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L737) · [stb_truetype.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L737)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_InitFont](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L737)
 
@@ -7989,10 +7933,10 @@ text\font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `output` | `@uchar` | — |
-| `out_w` | `int` | — |
-| `out_h` | `int` | — |
-| `out_stride` | `int` | — |
+| `output` | `@uchar` | Целевой растр покрытия глифа. † |
+| `out_w` | `int` | Ширина целевого растра глифа. † |
+| `out_h` | `int` | Высота целевого растра глифа. † |
+| `out_stride` | `int` | Расстояние в байтах между строками целевого растра глифа. † |
 | `scale_x` | `float` | Горизонтальный масштаб геометрии глифа. † |
 | `scale_y` | `float` | Вертикальный масштаб геометрии глифа. † |
 | `codepoint` | `int` | Кодовая точка Unicode, для которой обрабатывается глиф. † |
@@ -8013,7 +7957,7 @@ text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:901](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L901) · [stb_truetype.h:904](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L904)
+Источник: [stb_truetype.h:901](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L901) · [stb_truetype.h:904](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L904) · [stb_truetype.h:904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L904)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_MakeCodepointBitmap](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L904)
 
@@ -8027,9 +7971,9 @@ text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w inpu
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
 | `output` | `@uchar` | Место для результата операции. † |
-| `out_w` | `int` | — |
-| `out_h` | `int` | — |
-| `out_stride` | `int` | — |
+| `out_w` | `int` | Ширина целевого растра глифа. † |
+| `out_h` | `int` | Высота целевого растра глифа. † |
+| `out_stride` | `int` | Расстояние в байтах между строками целевого растра глифа. † |
 | `scale_x` | `float` | Горизонтальный масштаб геометрии глифа. † |
 | `scale_y` | `float` | Вертикальный масштаб геометрии глифа. † |
 | `shift_x` | `float` | Горизонтальное смещение глифа или растрового изображения. † |
@@ -8052,7 +7996,7 @@ text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_ou
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:905](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L905) · [stb_truetype.h:910](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L910)
+Источник: [stb_truetype.h:905](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L905) · [stb_truetype.h:910](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L910) · [stb_truetype.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L910)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_MakeCodepointBitmapSubpixel](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L910)
 
@@ -8066,17 +8010,17 @@ text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_ou
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
 | `output` | `@uchar` | Место для результата операции. † |
-| `out_w` | `int` | — |
-| `out_h` | `int` | — |
-| `out_stride` | `int` | — |
+| `out_w` | `int` | Ширина целевого растра глифа. † |
+| `out_h` | `int` | Высота целевого растра глифа. † |
+| `out_stride` | `int` | Расстояние в байтах между строками целевого растра глифа. † |
 | `scale_x` | `float` | Горизонтальный масштаб геометрии глифа. † |
 | `scale_y` | `float` | Вертикальный масштаб геометрии глифа. † |
 | `shift_x` | `float` | Горизонтальное смещение глифа или растрового изображения. † |
 | `shift_y` | `float` | Вертикальное смещение глифа или растрового изображения. † |
-| `oversample_x` | `int` | — |
-| `oversample_y` | `int` | — |
-| `sub_x` | `@float` | — |
-| `sub_y` | `@float` | — |
+| `oversample_x` | `int` | Коэффициент горизонтальной избыточной дискретизации при растеризации глифов. † |
+| `oversample_y` | `int` | Коэффициент вертикальной избыточной дискретизации при растеризации глифов. † |
+| `sub_x` | `@float` | Место возврата горизонтального субпиксельного смещения после предварительной фильтрации. † |
+| `sub_y` | `@float` | Место возврата вертикального субпиксельного смещения после предварительной фильтрации. † |
 | `codepoint` | `int` | Кодовая точка Unicode, для которой обрабатывается глиф. † |
 
 ```c
@@ -8095,7 +8039,7 @@ text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:911](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L911) · [stb_truetype.h:914](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L914)
+Источник: [stb_truetype.h:911](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L911) · [stb_truetype.h:914](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L914) · [stb_truetype.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L914)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_MakeCodepointBitmapSubpixelPrefilter](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L914)
 
@@ -8108,10 +8052,10 @@ text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `output` | `@uchar` | — |
-| `out_w` | `int` | — |
-| `out_h` | `int` | — |
-| `out_stride` | `int` | — |
+| `output` | `@uchar` | Целевой растр покрытия глифа. † |
+| `out_w` | `int` | Ширина целевого растра глифа. † |
+| `out_h` | `int` | Высота целевого растра глифа. † |
+| `out_stride` | `int` | Расстояние в байтах между строками целевого растра глифа. † |
 | `scale_x` | `float` | Горизонтальный масштаб геометрии глифа. † |
 | `scale_y` | `float` | Вертикальный масштаб геометрии глифа. † |
 | `glyph` | `int` | Индекс глифа в шрифте. † |
@@ -8130,7 +8074,7 @@ text\font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_ou
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:933](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L933)
+Источник: [stb_truetype.h:933](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L933) · [stb_truetype.h:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L933)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_MakeGlyphBitmap](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L933)
 
@@ -8144,9 +8088,9 @@ text\font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_ou
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
 | `output` | `@uchar` | Место для результата операции. † |
-| `out_w` | `int` | — |
-| `out_h` | `int` | — |
-| `out_stride` | `int` | — |
+| `out_w` | `int` | Ширина целевого растра глифа. † |
+| `out_h` | `int` | Высота целевого растра глифа. † |
+| `out_stride` | `int` | Расстояние в байтах между строками целевого растра глифа. † |
 | `scale_x` | `float` | Горизонтальный масштаб геометрии глифа. † |
 | `scale_y` | `float` | Вертикальный масштаб геометрии глифа. † |
 | `shift_x` | `float` | Горизонтальное смещение глифа или растрового изображения. † |
@@ -8167,7 +8111,7 @@ text\font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:934](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L934)
+Источник: [stb_truetype.h:934](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L934) · [stb_truetype.h:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L934)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_MakeGlyphBitmapSubpixel](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L934)
 
@@ -8181,17 +8125,17 @@ text\font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w 
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
 | `output` | `@uchar` | Место для результата операции. † |
-| `out_w` | `int` | — |
-| `out_h` | `int` | — |
-| `out_stride` | `int` | — |
+| `out_w` | `int` | Ширина целевого растра глифа. † |
+| `out_h` | `int` | Высота целевого растра глифа. † |
+| `out_stride` | `int` | Расстояние в байтах между строками целевого растра глифа. † |
 | `scale_x` | `float` | Горизонтальный масштаб геометрии глифа. † |
 | `scale_y` | `float` | Вертикальный масштаб геометрии глифа. † |
 | `shift_x` | `float` | Горизонтальное смещение глифа или растрового изображения. † |
 | `shift_y` | `float` | Вертикальное смещение глифа или растрового изображения. † |
-| `oversample_x` | `int` | — |
-| `oversample_y` | `int` | — |
-| `sub_x` | `@float` | — |
-| `sub_y` | `@float` | — |
+| `oversample_x` | `int` | Коэффициент горизонтальной избыточной дискретизации при растеризации глифов. † |
+| `oversample_y` | `int` | Коэффициент вертикальной избыточной дискретизации при растеризации глифов. † |
+| `sub_x` | `@float` | Место возврата горизонтального субпиксельного смещения после предварительной фильтрации. † |
+| `sub_y` | `@float` | Место возврата вертикального субпиксельного смещения после предварительной фильтрации. † |
 | `glyph` | `int` | Индекс глифа в шрифте. † |
 
 ```c
@@ -8208,7 +8152,7 @@ text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:935](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L935)
+Источник: [stb_truetype.h:935](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L935) · [stb_truetype.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L935)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_MakeGlyphBitmapSubpixelPrefilter](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L935)
 
@@ -8221,12 +8165,12 @@ text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `spc` | `@stbtt_pack_context` | Контекст размещения глифов в атласе. † |
-| `pixels` | `@uchar` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
-| `stride_in_bytes` | `int` | — |
-| `padding` | `int` | — |
-| `alloc_context` | `@` | — |
+| `pixels` | `@uchar` | Целевой растр оттенков серого для атласа шрифта. † |
+| `width` | `int` | Размер атласа шрифта по ширине в пикселях. † |
+| `height` | `int` | Размер атласа шрифта по высоте в пикселях. † |
+| `stride_in_bytes` | `int` | Расстояние в байтах между соседними строками атласа шрифта. † |
+| `padding` | `int` | Отступ, вставляемый между упакованными прямоугольниками глифов. † |
+| `alloc_context` | `@` | Пользовательский контекст функций выделения памяти упаковщика шрифта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8244,7 +8188,7 @@ text\font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:592](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L592)
+Источник: [stb_truetype.h:592](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L592) · [stb_truetype.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L592)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_PackBegin](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L592)
 
@@ -8289,12 +8233,12 @@ text\font\stb\stbtt_PackEnd(input_spc)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `spc` | `@stbtt_pack_context` | Контекст размещения глифов в атласе. † |
-| `fontdata` | `const_uchar_ptr` | — |
-| `font_index` | `int` | — |
-| `font_size` | `float` | — |
-| `first_unicode_char_in_range` | `int` | — |
-| `num_chars_in_range` | `int` | — |
-| `chardata_for_range` | `@stbtt_packedchar` | — |
+| `fontdata` | `const_uchar_ptr` | Байты шрифта TrueType/OpenType или коллекции шрифтов. † |
+| `font_index` | `int` | Индекс шрифта в коллекции шрифтов. † |
+| `font_size` | `float` | Запрошенный размер шрифта в интерпретации API упаковки шрифтов. † |
+| `first_unicode_char_in_range` | `int` | Кодовая точка Unicode первого символа диапазона. † |
+| `num_chars_in_range` | `int` | Количество символов Unicode в упаковываемом диапазоне. † |
+| `chardata_for_range` | `@stbtt_packedchar` | Записи метрик глифов и их размещения в атласе для подготовленных символов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8314,7 +8258,7 @@ text\font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:604](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L604) · [stb_truetype.h:608](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L608)
+Источник: [stb_truetype.h:604](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L604) · [stb_truetype.h:608](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L608) · [stb_truetype.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L608)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_PackFontRange](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L608)
 
@@ -8327,9 +8271,9 @@ text\font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `spc` | `@stbtt_pack_context` | Контекст размещения глифов в атласе. † |
-| `fontdata` | `const_uchar_ptr` | — |
-| `font_index` | `int` | — |
-| `ranges` | `@stbtt_pack_range` | — |
+| `fontdata` | `const_uchar_ptr` | Байты шрифта TrueType/OpenType или коллекции шрифтов. † |
+| `font_index` | `int` | Индекс шрифта в коллекции шрифтов. † |
+| `ranges` | `@stbtt_pack_range` | Диапазоны символов и настройки упаковки шрифта для каждого диапазона. † |
 | `num_ranges` | `int` | Количество элементов `ranges`. † |
 
 **Тип результата LMX:** `int`.
@@ -8348,7 +8292,7 @@ text\font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:633](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L633)
+Источник: [stb_truetype.h:633](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L633) · [stb_truetype.h:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L633)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_PackFontRanges](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L633)
 
@@ -8362,9 +8306,9 @@ text\font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index inp
 |---|---|---|
 | `spc` | `@stbtt_pack_context` | Контекст размещения глифов в атласе. † |
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `ranges` | `@stbtt_pack_range` | — |
+| `ranges` | `@stbtt_pack_range` | Диапазоны символов и настройки упаковки шрифта для каждого диапазона. † |
 | `num_ranges` | `int` | Количество элементов `ranges`. † |
-| `rects` | `@stbrp_rect` | — |
+| `rects` | `@stbrp_rect` | Прямоугольники глифов, используемые при упаковке атласа шрифта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8382,7 +8326,7 @@ text\font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:667](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L667)
+Источник: [stb_truetype.h:667](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L667) · [stb_truetype.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L667)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_PackFontRangesGatherRects](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L667)
 
@@ -8395,7 +8339,7 @@ text\font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `spc` | `@stbtt_pack_context` | Контекст размещения глифов в атласе. † |
-| `rects` | `@stbrp_rect` | — |
+| `rects` | `@stbrp_rect` | Прямоугольники глифов, используемые при упаковке атласа шрифта. † |
 | `num_rects` | `int` | Количество элементов `rects`. † |
 
 ```c
@@ -8412,7 +8356,7 @@ text\font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rect
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:668](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L668)
+Источник: [stb_truetype.h:668](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L668) · [stb_truetype.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L668)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_PackFontRangesPackRects](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L668)
 
@@ -8426,9 +8370,9 @@ text\font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rect
 |---|---|---|
 | `spc` | `@stbtt_pack_context` | Контекст размещения глифов в атласе. † |
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `ranges` | `@stbtt_pack_range` | — |
+| `ranges` | `@stbtt_pack_range` | Диапазоны символов и настройки упаковки шрифта для каждого диапазона. † |
 | `num_ranges` | `int` | Количество элементов `ranges`. † |
-| `rects` | `@stbrp_rect` | — |
+| `rects` | `@stbrp_rect` | Прямоугольники глифов, используемые при упаковке атласа шрифта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8446,7 +8390,7 @@ text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ran
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:669](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L669)
+Источник: [stb_truetype.h:669](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L669) · [stb_truetype.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L669)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_PackFontRangesRenderIntoRects](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L669)
 
@@ -8459,8 +8403,8 @@ text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ran
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `spc` | `@stbtt_pack_context` | Контекст размещения глифов в атласе. † |
-| `h_oversample` | `uint` | — |
-| `v_oversample` | `uint` | — |
+| `h_oversample` | `uint` | Коэффициент горизонтальной избыточной дискретизации при растеризации глифов. † |
+| `v_oversample` | `uint` | Коэффициент вертикальной избыточной дискретизации при растеризации глифов. † |
 
 ```c
 STBTT_DEF void stbtt_PackSetOversampling ( stbtt_pack_context * spc , unsigned int h_oversample , unsigned int v_oversample )
@@ -8478,7 +8422,7 @@ text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_ove
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:634](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L634) · [stb_truetype.h:639](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L639)
+Источник: [stb_truetype.h:634](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L634) · [stb_truetype.h:639](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L639) · [stb_truetype.h:639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L639)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_PackSetOversampling](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L639)
 
@@ -8491,7 +8435,7 @@ text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_ove
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `spc` | `@stbtt_pack_context` | Контекст размещения глифов в атласе. † |
-| `skip` | `int` | — |
+| `skip` | `int` | Признак пропуска отсутствующих кодовых точек при упаковке шрифта. † |
 
 ```c
 STBTT_DEF void stbtt_PackSetSkipMissingCodepoints ( stbtt_pack_context * spc , int skip )
@@ -8514,7 +8458,7 @@ text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:640](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L640) · [stb_truetype.h:655](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L655)
+Источник: [stb_truetype.h:640](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L640) · [stb_truetype.h:655](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L655) · [stb_truetype.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L655)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_PackSetSkipMissingCodepoints](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L655)
 
@@ -8534,7 +8478,7 @@ text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
 | `scale_y` | `float` | Scale, применяемый к входным vertices |
 | `shift_x` | `float` | Горизонтальное смещение глифа или растрового изображения. † |
 | `shift_y` | `float` | Перенос, применяемый к входным vertices |
-| `x_off` | `int` | — |
+| `x_off` | `int` | Горизонтальное смещение растеризуемых координат глифа. † |
 | `y_off` | `int` | Дополнительный перенос, применяемый к входу |
 | `invert` | `int` | При ненулевом значении shape отражается по вертикали |
 | `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
@@ -8568,7 +8512,7 @@ text\font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertic
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `pixels` | `float` | — |
+| `pixels` | `float` | Размер квадрата em шрифта в пикселях. † |
 
 **Тип результата LMX:** `float`.
 
@@ -8588,7 +8532,7 @@ text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:771](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L771) · [stb_truetype.h:774](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L774)
+Источник: [stb_truetype.h:771](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L771) · [stb_truetype.h:774](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L774) · [stb_truetype.h:774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L774)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_ScaleForMappingEmToPixels](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L774)
 
@@ -8601,7 +8545,7 @@ text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `pixels` | `float` | — |
+| `pixels` | `float` | Запрошенная высота шрифта в пикселях. † |
 
 **Тип результата LMX:** `float`.
 
@@ -8625,7 +8569,7 @@ text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:750](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L750) · [stb_truetype.h:762](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L762)
+Источник: [stb_truetype.h:750](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L750) · [stb_truetype.h:762](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L762) · [stb_truetype.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L762)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_ScaleForPixelHeight](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L762)
 
@@ -8638,7 +8582,7 @@ text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@const_stbtt_fontinfo` | Описание шрифта TrueType/OpenType для доступа к глифам и метрикам. † |
-| `pixels` | `float` | — |
+| `pixels` | `float` | Запрошенная ширина шрифта в пикселях. † |
 
 **Тип результата LMX:** `float`.
 
@@ -8658,7 +8602,7 @@ text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:763](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L763) · [stb_truetype.h:770](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L770)
+Источник: [stb_truetype.h:763](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L763) · [stb_truetype.h:770](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L770) · [stb_truetype.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L770)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbtt_ScaleForPixelWidth](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L770)
 
@@ -8671,7 +8615,7 @@ text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mm` | `@stbvox_mesh_maker` | Контекст построения сетки поверхности вокселей. † |
-| `bounds` | `float_array_2_by_3_parameter` | — |
+| `bounds` | `float_array_2_by_3_parameter` | Массив результата для ограничивающего параллелепипеда воксельной сетки. † |
 
 **Тип результата LMX:** `STBVXDEC_void`.
 
@@ -8691,7 +8635,7 @@ image\stb\stbvox_get_bounds(input_mm input_bounds)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_voxel_render.h:481](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L481) · [stb_voxel_render.h:484](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L484)
+Источник: [stb_voxel_render.h:481](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L481) · [stb_voxel_render.h:484](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L484) · [stb_voxel_render.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_voxel_render.h#L484)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -8746,7 +8690,7 @@ image\stb\stbvox_get_buffer_count(input_mm)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mm` | `@stbvox_mesh_maker` | Контекст построения сетки поверхности вокселей. † |
-| `slot` | `int` | — |
+| `slot` | `int` | Слот буфера вершин выбранной сетки. † |
 
 **Тип результата LMX:** `STBVXDEC_int`.
 
@@ -8766,7 +8710,7 @@ image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_voxel_render.h:389](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L389) · [stb_voxel_render.h:391](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L391)
+Источник: [stb_voxel_render.h:389](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L389) · [stb_voxel_render.h:391](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L391) · [stb_voxel_render.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_voxel_render.h#L391)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -8871,7 +8815,7 @@ image\stb\stbvox_get_input_description(input_mm)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mm` | `@stbvox_mesh_maker` | Контекст построения сетки поверхности вокселей. † |
-| `mesh` | `int` | — |
+| `mesh` | `int` | Индекс, выбирающий одну из создаваемых воксельных сеток. † |
 
 **Тип результата LMX:** `STBVXDEC_int`.
 
@@ -8895,7 +8839,7 @@ image\stb\stbvox_get_quad_count(input_mm input_mesh)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_voxel_render.h:447](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L447) · [stb_voxel_render.h:464](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L464)
+Источник: [stb_voxel_render.h:447](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L447) · [stb_voxel_render.h:464](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L464) · [stb_voxel_render.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_voxel_render.h#L464)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -8908,7 +8852,7 @@ image\stb\stbvox_get_quad_count(input_mm input_mesh)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mm` | `@stbvox_mesh_maker` | Контекст построения сетки поверхности вокселей. † |
-| `transform` | `float_array_3_by_3_parameter` | — |
+| `transform` | `float_array_3_by_3_parameter` | Матрица результата с преобразованием координат воксельной сетки. † |
 
 **Тип результата LMX:** `STBVXDEC_void`.
 
@@ -8928,7 +8872,7 @@ image\stb\stbvox_get_transform(input_mm input_transform)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_voxel_render.h:485](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L485) · [stb_voxel_render.h:492](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L492)
+Источник: [stb_voxel_render.h:485](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L485) · [stb_voxel_render.h:492](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L492) · [stb_voxel_render.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_voxel_render.h#L492)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -8940,8 +8884,8 @@ image\stb\stbvox_get_transform(input_mm input_transform)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@stbvox_uniform_info` | — |
-| `uniform` | `int` | — |
+| `info` | `@stbvox_uniform_info` | Структура результата с описанием выбранного uniform-параметра воксельного шейдера. † |
+| `uniform` | `int` | Идентификатор проверяемого uniform-параметра воксельного шейдера. † |
 
 **Тип результата LMX:** `STBVXDEC_int`.
 
@@ -8959,9 +8903,7 @@ image\stb\stbvox_get_uniform_info(input_info input_uniform)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_voxel_render.h:532](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L532)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_voxel_render.h:532](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L532) · [stb_voxel_render.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_voxel_render.h#L532)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -9179,10 +9121,10 @@ image\stb\stbvox_reset_buffers(input_mm)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mm` | `@stbvox_mesh_maker` | Контекст построения сетки поверхности вокселей. † |
-| `mesh` | `int` | — |
-| `slot` | `int` | — |
-| `buffer` | `@` | — |
-| `len` | `size_t` | — |
+| `mesh` | `int` | Индекс, выбирающий одну из создаваемых воксельных сеток. † |
+| `slot` | `int` | Слот буфера вершин выбранной сетки. † |
+| `buffer` | `@` | Выходной буфер вызывающей стороны для создаваемых данных сетки. † |
+| `len` | `size_t` | Размер переданного выходного буфера сетки в байтах. † |
 
 **Тип результата LMX:** `STBVXDEC_void`.
 
@@ -9202,7 +9144,7 @@ image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_le
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_voxel_render.h:359](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L359) · [stb_voxel_render.h:363](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L363)
+Источник: [stb_voxel_render.h:359](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L359) · [stb_voxel_render.h:363](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L363) · [stb_voxel_render.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_voxel_render.h#L363)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -9215,7 +9157,7 @@ image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_le
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mm` | `@stbvox_mesh_maker` | Контекст построения сетки поверхности вокселей. † |
-| `mesh` | `int` | — |
+| `mesh` | `int` | Индекс, выбирающий одну из создаваемых воксельных сеток. † |
 
 **Тип результата LMX:** `STBVXDEC_void`.
 
@@ -9235,7 +9177,7 @@ image\stb\stbvox_set_default_mesh(input_mm input_mesh)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_voxel_render.h:392](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L392) · [stb_voxel_render.h:397](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L397)
+Источник: [stb_voxel_render.h:392](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L392) · [stb_voxel_render.h:397](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L397) · [stb_voxel_render.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_voxel_render.h#L397)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -9248,12 +9190,12 @@ image\stb\stbvox_set_default_mesh(input_mm input_mesh)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mm` | `@stbvox_mesh_maker` | Контекст построения сетки поверхности вокселей. † |
-| `x0` | `int` | — |
-| `y0` | `int` | — |
-| `z0` | `int` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `z1` | `int` | — |
+| `x0` | `int` | Нижняя граница входного диапазона вокселей по оси x. † |
+| `y0` | `int` | Нижняя граница входного диапазона вокселей по оси y. † |
+| `z0` | `int` | Нижняя граница входного диапазона вокселей по оси z. † |
+| `x1` | `int` | Верхняя граница входного диапазона вокселей по оси x. † |
+| `y1` | `int` | Верхняя граница входного диапазона вокселей по оси y. † |
+| `z1` | `int` | Верхняя граница входного диапазона вокселей по оси z. † |
 
 **Тип результата LMX:** `STBVXDEC_void`.
 
@@ -9273,7 +9215,7 @@ image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_voxel_render.h:411](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L411) · [stb_voxel_render.h:415](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L415)
+Источник: [stb_voxel_render.h:411](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L411) · [stb_voxel_render.h:415](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L415) · [stb_voxel_render.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_voxel_render.h#L415)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -9286,8 +9228,8 @@ image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mm` | `@stbvox_mesh_maker` | Контекст построения сетки поверхности вокселей. † |
-| `x_stride_in_elements` | `int` | — |
-| `y_stride_in_elements` | `int` | — |
+| `x_stride_in_elements` | `int` | Шаг между соседними входными вокселями по оси x, в элементах. † |
+| `y_stride_in_elements` | `int` | Шаг между соседними строками входных вокселей по оси y, в элементах. † |
 
 **Тип результата LMX:** `STBVXDEC_void`.
 
@@ -9309,7 +9251,7 @@ image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_st
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_voxel_render.h:403](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L403) · [stb_voxel_render.h:410](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L410)
+Источник: [stb_voxel_render.h:403](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L403) · [stb_voxel_render.h:410](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L410) · [stb_voxel_render.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_voxel_render.h#L410)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -9322,9 +9264,9 @@ image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_st
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mm` | `@stbvox_mesh_maker` | Контекст построения сетки поверхности вокселей. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `z` | `int` | — |
+| `x` | `int` | Координата начала сетки по оси x. † |
+| `y` | `int` | Координата начала сетки по оси y. † |
+| `z` | `int` | Координата начала сетки по оси z. † |
 
 **Тип результата LMX:** `STBVXDEC_void`.
 
@@ -9349,7 +9291,7 @@ image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_voxel_render.h:465](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L465) · [stb_voxel_render.h:480](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L480)
+Источник: [stb_voxel_render.h:465](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L465) · [stb_voxel_render.h:480](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L480) · [stb_voxel_render.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_voxel_render.h#L480)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
@@ -9361,7 +9303,7 @@ image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Целочисленный ключ, преобразуемый тестовой функцией в строковое представление. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -9379,8 +9321,6 @@ image\stb\strkey(input_n)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_ds.h:1672](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L1672)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_ds.h:1672](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L1672) · [stb_ds.h:1672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_ds.h#L1672)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)

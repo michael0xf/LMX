@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_ed587c8c4b279f1f"></a>
 ## `sqlite3_vec_init`
 
@@ -13,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `@sqlite3` | — |
-| `pzErrMsg` | `@@char` | — |
-| `pApi` | `@const_sqlite3_api_routines` | — |
+| `db` | `@sqlite3` | SQLite connection on which the vector extension registers its functions and modules. † |
+| `pzErrMsg` | `@@char` | Receives extension-initialization error text when initialization fails. † |
+| `pApi` | `@const_sqlite3_api_routines` | SQLite extension API function table supplied by the host SQLite library. † |
 
 **LMX result type:** `int`.
 
@@ -35,8 +37,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sqlite-vec.h:34](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.h#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [Repository: sqlite_vec](https://github.com/asg017/sqlite-vec)
 
 
@@ -47,9 +47,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `@sqlite3` | — |
-| `pzErrMsg` | `@@char` | — |
-| `pApi` | `@const_sqlite3_api_routines` | — |
+| `db` | `@sqlite3` | SQLite connection on which the vector extension registers its functions and modules. † |
+| `pzErrMsg` | `@@char` | Receives extension-initialization error text when initialization fails. † |
+| `pApi` | `@const_sqlite3_api_routines` | SQLite extension API function table supplied by the host SQLite library. † |
 
 **LMX result type:** `int`.
 
@@ -69,8 +69,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sqlite-vec.c:10149](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10149)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [Repository: sqlite_vec: sqlite3_vec_numpy_init](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10149)
 
 
@@ -81,9 +79,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `@sqlite3` | — |
-| `pzErrMsg` | `@@char` | — |
-| `pApi` | `@const_sqlite3_api_routines` | — |
+| `db` | `@sqlite3` | SQLite connection on which the vector extension registers its functions and modules. † |
+| `pzErrMsg` | `@@char` | Receives extension-initialization error text when initialization fails. † |
+| `pApi` | `@const_sqlite3_api_routines` | SQLite extension API function table supplied by the host SQLite library. † |
 
 **LMX result type:** `int`.
 
@@ -102,7 +100,5 @@ db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg i
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sqlite-vec.c:10167](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10167)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [Repository: sqlite_vec: sqlite3_vec_static_blobs_init](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10167)

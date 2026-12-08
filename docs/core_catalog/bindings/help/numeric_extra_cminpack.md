@@ -21,10 +21,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | `fvec` | `@double` | Vector of function or residual values at the current point. † |
 | `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
 | `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
-| `xp` | `@double` | — |
-| `fvecp` | `@double` | — |
+| `xp` | `@double` | On mode 1 receives a neighboring point at which the caller evaluates the function for the mode-2 derivative check. † |
+| `fvecp` | `@double` | Function values evaluated at xp, supplied for the mode-2 gradient consistency check. † |
 | `mode` | `int` | Selects the preparation or checking phase of derivative verification. † |
-| `err` | `@double` | — |
+| `err` | `@double` | Per-function derivative-consistency scores: values near one indicate agreement and values near zero disagreement. † |
 
 ```c
 void chkder ( int m , int n , const double * x , double * fvec , double * fjac , int ldfjac , double * xp , double * fvecp , int mode , double * err )
@@ -52,11 +52,11 @@ Source: [cminpack.h:311](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
-| `r` | `@double` | — |
-| `ldr` | `int` | — |
+| `n` | `int` | Number of variables, equal to the order of the triangular factor. † |
+| `r` | `@double` | Upper-triangular QR factor on entry, overwritten with the symmetric covariance matrix. † |
+| `ldr` | `int` | Leading dimension of the column-major matrix r. † |
 | `ipvt` | `const_int_ptr` | Column-pivot permutation used by the matrix factorization. † |
-| `tol` | `double` | — |
+| `tol` | `double` | Relative diagonal tolerance used to decide the numerical rank of the triangular factor. † |
 | `wa` | `@double` | Work array used by the numerical routine. † |
 
 ```c
@@ -85,13 +85,13 @@ Source: [cminpack.h:343](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `fsumsq` | `double` | — |
-| `r` | `@double` | — |
-| `ldr` | `int` | — |
+| `m` | `int` | Number of residual observations used when scaling the covariance estimate. † |
+| `n` | `int` | Number of variables, equal to the order of the triangular factor. † |
+| `fsumsq` | `double` | Sum of squared residuals used to scale the inverse-normal-matrix covariance. † |
+| `r` | `@double` | Upper-triangular QR factor on entry, overwritten with the symmetric covariance matrix. † |
+| `ldr` | `int` | Leading dimension of the column-major matrix r. † |
 | `ipvt` | `const_int_ptr` | Column-pivot permutation used by the matrix factorization. † |
-| `tol` | `double` | — |
+| `tol` | `double` | Relative diagonal tolerance used to decide the numerical rank of the triangular factor. † |
 | `wa` | `@double` | Work array used by the numerical routine. † |
 
 **LMX result type:** `int`.
@@ -122,13 +122,13 @@ Source: [cminpack.h:354](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
-| `r` | `const_double_ptr` | — |
-| `lr` | `int` | — |
+| `n` | `int` | Number of variables, equal to the order of the triangular factor. † |
+| `r` | `const_double_ptr` | Upper-triangular QR factor stored rowwise in packed form. † |
+| `lr` | `int` | Number of available entries in packed r, at least n*(n+1)/2. † |
 | `diag` | `const_double_ptr` | Scaling factors for the optimization variables. † |
-| `qtb` | `const_double_ptr` | — |
-| `delta` | `double` | — |
-| `x` | `@double` | — |
+| `qtb` | `const_double_ptr` | First n components of Q-transpose times the right-hand-side vector. † |
+| `delta` | `double` | Upper bound on the Euclidean norm of the diagonally scaled solution step. † |
+| `x` | `@double` | Receives the dogleg solution step within the scaled trust-region bound. † |
 | `wa1` | `@double` | Work array used by the numerical routine. † |
 | `wa2` | `@double` | Work array used by the numerical routine. † |
 
@@ -158,7 +158,7 @@ Source: [cminpack.h:359](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `i` | `int` | — |
+| `i` | `int` | Machine-constant selector: 1 for relative precision, 2 for the smallest positive magnitude, 3 for the largest magnitude. † |
 
 **LMX result type:** `double`.
 
@@ -178,8 +178,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:316](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L316)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: dpmpar](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L316)
 
 
@@ -191,7 +189,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | Number of components in the vector whose norm is computed. † |
-| `x` | `const_double_ptr` | — |
+| `x` | `const_double_ptr` | Vector whose Euclidean norm is computed with overflow/underflow protection. † |
 
 **LMX result type:** `double`.
 
@@ -228,8 +226,8 @@ Source: [cminpack.h:319](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 | `fvec` | `const_double_ptr` | Vector of function or residual values at the current point. † |
 | `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
 | `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
-| `ml` | `int` | — |
-| `mu` | `int` | — |
+| `ml` | `int` | Number of Jacobian subdiagonals in the assumed band structure. † |
+| `mu` | `int` | Number of Jacobian superdiagonals in the assumed band structure. † |
 | `epsfcn` | `double` | Relative function-error estimate used to choose a finite-difference step. † |
 | `wa1` | `@double` | Work array used by the numerical routine. † |
 | `wa2` | `@double` | Work array used by the numerical routine. † |
@@ -308,8 +306,8 @@ Source: [cminpack.h:325](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 | `fvec` | `@double` | Vector of function or residual values at the current point. † |
 | `xtol` | `double` | Tolerance for relative change in the solution estimate. † |
 | `maxfev` | `int` | Maximum permitted number of function evaluations. † |
-| `ml` | `int` | — |
-| `mu` | `int` | — |
+| `ml` | `int` | Number of Jacobian subdiagonals in the assumed band structure. † |
+| `mu` | `int` | Number of Jacobian superdiagonals in the assumed band structure. † |
 | `epsfcn` | `double` | Relative function-error estimate used to choose a finite-difference step. † |
 | `diag` | `@double` | Scaling factors for the optimization variables. † |
 | `mode` | `int` | Selector for internal or caller-supplied variable scaling. † |
@@ -318,8 +316,8 @@ Source: [cminpack.h:325](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 | `nfev` | `@int` | Number of function evaluations performed. † |
 | `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
 | `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
-| `r` | `@double` | — |
-| `lr` | `int` | — |
+| `r` | `@double` | Receives the packed upper-triangular factor from the final approximate-Jacobian QR decomposition. † |
+| `lr` | `int` | Number of available entries in packed r, at least n*(n+1)/2. † |
 | `qtf` | `@double` | Transformed residual vector obtained by applying the orthogonal factor. † |
 | `wa1` | `@double` | Work array used by the numerical routine. † |
 | `wa2` | `@double` | Work array used by the numerical routine. † |
@@ -359,9 +357,9 @@ Source: [cminpack.h:223](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 | `n` | `int` | Number of optimization variables. † |
 | `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
 | `fvec` | `@double` | Vector of function or residual values at the current point. † |
-| `tol` | `double` | — |
+| `tol` | `double` | Nonnegative convergence tolerance for the simplified solver's relative-error stopping tests. † |
 | `wa` | `@double` | Work array used by the numerical routine. † |
-| `lwa` | `int` | — |
+| `lwa` | `int` | Number of elements allocated in the solver work array wa. † |
 
 **LMX result type:** `int`.
 
@@ -406,8 +404,8 @@ Source: [cminpack.h:215](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 | `nprint` | `int` | Iteration interval for callbacks that report intermediate iterates. † |
 | `nfev` | `@int` | Number of function evaluations performed. † |
 | `njev` | `@int` | Number of Jacobian evaluations performed. † |
-| `r` | `@double` | — |
-| `lr` | `int` | — |
+| `r` | `@double` | Receives the packed upper-triangular factor from the final approximate-Jacobian QR decomposition. † |
+| `lr` | `int` | Number of available entries in packed r, at least n*(n+1)/2. † |
 | `qtf` | `@double` | Transformed residual vector obtained by applying the orthogonal factor. † |
 | `wa1` | `@double` | Work array used by the numerical routine. † |
 | `wa2` | `@double` | Work array used by the numerical routine. † |
@@ -449,9 +447,9 @@ Source: [cminpack.h:241](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 | `fvec` | `@double` | Vector of function or residual values at the current point. † |
 | `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
 | `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
-| `tol` | `double` | — |
+| `tol` | `double` | Nonnegative convergence tolerance for the simplified solver's relative-error stopping tests. † |
 | `wa` | `@double` | Work array used by the numerical routine. † |
-| `lwa` | `int` | — |
+| `lwa` | `int` | Number of elements allocated in the solver work array wa. † |
 
 **LMX result type:** `int`.
 
@@ -542,10 +540,10 @@ Source: [cminpack.h:282](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 | `fvec` | `@double` | Vector of function or residual values at the current point. † |
 | `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
 | `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
-| `tol` | `double` | — |
+| `tol` | `double` | Nonnegative convergence tolerance for the simplified solver's relative-error stopping tests. † |
 | `ipvt` | `@int` | Column-pivot permutation used by the matrix factorization. † |
 | `wa` | `@double` | Work array used by the numerical routine. † |
-| `lwa` | `int` | — |
+| `lwa` | `int` | Number of elements allocated in the solver work array wa. † |
 
 **LMX result type:** `int`.
 
@@ -634,10 +632,10 @@ Source: [cminpack.h:261](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 | `n` | `int` | Number of optimization variables. † |
 | `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
 | `fvec` | `@double` | Vector of function or residual values at the current point. † |
-| `tol` | `double` | — |
-| `iwa` | `@int` | — |
+| `tol` | `double` | Nonnegative convergence tolerance for the simplified solver's relative-error stopping tests. † |
+| `iwa` | `@int` | Integer work array of length n used for the QR column permutation. † |
 | `wa` | `@double` | Work array used by the numerical routine. † |
-| `lwa` | `int` | — |
+| `lwa` | `int` | Number of elements allocated in the solver work array wa. † |
 
 **LMX result type:** `int`.
 
@@ -668,15 +666,15 @@ Source: [cminpack.h:252](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | Number of columns in the matrix. † |
-| `r` | `@double` | — |
-| `ldr` | `int` | — |
+| `r` | `@double` | Input upper-triangular QR factor; its lower triangle is reused for the transposed augmented-system factor. † |
+| `ldr` | `int` | Leading dimension of the column-major matrix r. † |
 | `ipvt` | `const_int_ptr` | Column-pivot permutation used by the matrix factorization. † |
 | `diag` | `const_double_ptr` | Scaling factors for the optimization variables. † |
-| `qtb` | `const_double_ptr` | — |
-| `delta` | `double` | — |
-| `par` | `@double` | — |
-| `x` | `@double` | — |
-| `sdiag` | `@double` | — |
+| `qtb` | `const_double_ptr` | First n components of Q-transpose times the right-hand-side vector. † |
+| `delta` | `double` | Upper bound on the Euclidean norm of the diagonally scaled solution step. † |
+| `par` | `@double` | Initial nonnegative Levenberg–Marquardt damping estimate on entry; receives the chosen damping parameter. † |
+| `x` | `@double` | Receives the least-squares solution of the diagonally augmented system. † |
+| `sdiag` | `@double` | Receives diagonal entries of the upper-triangular augmented-system factor. † |
 | `wa1` | `@double` | Work array used by the numerical routine. † |
 | `wa2` | `@double` | Work array used by the numerical routine. † |
 
@@ -767,10 +765,10 @@ Source: [cminpack.h:302](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 | `fvec` | `@double` | Vector of function or residual values at the current point. † |
 | `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
 | `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
-| `tol` | `double` | — |
+| `tol` | `double` | Nonnegative convergence tolerance for the simplified solver's relative-error stopping tests. † |
 | `ipvt` | `@int` | Column-pivot permutation used by the matrix factorization. † |
 | `wa` | `@double` | Work array used by the numerical routine. † |
-| `lwa` | `int` | — |
+| `lwa` | `int` | Number of elements allocated in the solver work array wa. † |
 
 **LMX result type:** `int`.
 
@@ -802,8 +800,8 @@ Source: [cminpack.h:294](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 |---|---|---|
 | `m` | `int` | Number of rows in the matrix. † |
 | `n` | `int` | Number of columns in the matrix. † |
-| `q` | `@double` | — |
-| `ldq` | `int` | — |
+| `q` | `@double` | Factored Householder representation on entry, replaced by the explicit orthogonal matrix Q. † |
+| `ldq` | `int` | Leading dimension of the column-major q array. † |
 | `wa` | `@double` | Work array used by the numerical routine. † |
 
 ```c
@@ -834,13 +832,13 @@ Source: [cminpack.h:371](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 |---|---|---|
 | `m` | `int` | Number of rows in the matrix. † |
 | `n` | `int` | Number of columns in the matrix. † |
-| `a` | `@double` | — |
-| `lda` | `int` | — |
-| `pivot` | `int` | — |
+| `a` | `@double` | Input matrix overwritten by its QR factorization and Householder-vector data. † |
+| `lda` | `int` | Leading dimension of the column-major matrix a. † |
+| `pivot` | `int` | Whether QR factorization uses column pivoting. † |
 | `ipvt` | `@int` | Column-pivot permutation used by the matrix factorization. † |
-| `lipvt` | `int` | — |
-| `rdiag` | `@double` | — |
-| `acnorm` | `@double` | — |
+| `lipvt` | `int` | Length allocated for the column-permutation array ipvt. † |
+| `rdiag` | `@double` | Receives the diagonal entries of the upper-triangular factor R. † |
+| `acnorm` | `@double` | Receives Euclidean norms of the original matrix columns. † |
 | `wa` | `@double` | Work array used by the numerical routine. † |
 
 ```c
@@ -870,13 +868,13 @@ Source: [cminpack.h:363](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | Number of columns in the matrix. † |
-| `r` | `@double` | — |
-| `ldr` | `int` | — |
+| `r` | `@double` | Input upper-triangular QR factor; its lower triangle is reused for the transposed augmented-system factor. † |
+| `ldr` | `int` | Leading dimension of the column-major matrix r. † |
 | `ipvt` | `const_int_ptr` | Column-pivot permutation used by the matrix factorization. † |
 | `diag` | `const_double_ptr` | Scaling factors for the optimization variables. † |
-| `qtb` | `const_double_ptr` | — |
-| `x` | `@double` | — |
-| `sdiag` | `@double` | — |
+| `qtb` | `const_double_ptr` | First n components of Q-transpose times the right-hand-side vector. † |
+| `x` | `@double` | Receives the least-squares solution of the diagonally augmented system. † |
+| `sdiag` | `@double` | Receives diagonal entries of the upper-triangular augmented-system factor. † |
 | `wa` | `@double` | Work array used by the numerical routine. † |
 
 ```c
@@ -907,10 +905,10 @@ Source: [cminpack.h:367](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 |---|---|---|
 | `m` | `int` | Number of rows in the matrix. † |
 | `n` | `int` | Number of columns in the matrix. † |
-| `a` | `@double` | — |
-| `lda` | `int` | — |
-| `v` | `const_double_ptr` | — |
-| `w` | `const_double_ptr` | — |
+| `a` | `@double` | Matrix updated in place by the orthogonal rotations encoded in v and w. † |
+| `lda` | `int` | Leading dimension of the column-major matrix a. † |
+| `v` | `const_double_ptr` | Compact Givens-rotation parameters returned by the rank-one update routine. † |
+| `w` | `const_double_ptr` | Compact Givens-rotation parameters returned by the rank-one update routine. † |
 
 ```c
 void r1mpyq ( int m , int n , double * a , int lda , const double * v , const double * w )
@@ -940,12 +938,12 @@ Source: [cminpack.h:377](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 |---|---|---|
 | `m` | `int` | Number of rows in the matrix. † |
 | `n` | `int` | Number of columns in the matrix. † |
-| `s` | `@double` | — |
-| `ls` | `int` | — |
-| `u` | `const_double_ptr` | — |
-| `v` | `@double` | — |
-| `w` | `@double` | — |
-| `sing` | `@int` | — |
+| `s` | `@double` | Packed columnwise lower-trapezoidal matrix, replaced by the triangularized rank-one update. † |
+| `ls` | `int` | Allocated element count of packed s; the caller must provide at least n*(2*m-n+1)/2 entries. † |
+| `u` | `const_double_ptr` | Length-m left vector of the rank-one update u*v-transpose. † |
+| `v` | `@double` | Length-n update vector on entry; receives parameters of the first family of Givens rotations. † |
+| `w` | `@double` | Workspace/output for parameters of the second family of Givens rotations. † |
+| `sing` | `@int` | Receives a true value if an updated diagonal entry is zero. † |
 
 ```c
 void r1updt ( int m , int n , double * s , int ls , const double * u , double * v , double * w , int * sing )
@@ -974,13 +972,13 @@ Source: [cminpack.h:374](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | Number of columns in the matrix. † |
-| `r` | `@double` | — |
-| `ldr` | `int` | — |
-| `w` | `const_double_ptr` | — |
-| `b` | `@double` | — |
-| `alpha` | `@double` | — |
-| `cos` | `@double` | — |
-| `sin` | `@double` | — |
+| `r` | `@double` | Upper-triangular matrix updated after adding row w to the QR system. † |
+| `ldr` | `int` | Leading dimension of the column-major matrix r. † |
+| `w` | `const_double_ptr` | New length-n row to append to the triangular system. † |
+| `b` | `@double` | First n right-hand-side components, transformed in place by the new Givens rotations. † |
+| `alpha` | `@double` | Last right-hand-side component before and after applying the new rotations. † |
+| `cos` | `@double` | Receives cosine values of the new Givens rotations. † |
+| `sin` | `@double` | Receives sine values of the new Givens rotations. † |
 
 ```c
 void rwupdt ( int n , double * r , int ldr , const double * w , double * b , double * alpha , double * cos , double * sin )

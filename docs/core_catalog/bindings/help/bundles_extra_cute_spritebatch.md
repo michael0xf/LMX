@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_4ed153e8708e1d06"></a>
 ## `spritebatch_clear`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | Sprite batcher state retaining queued sprites, image-cache entries and generated texture atlases. † |
 
 ```c
 void spritebatch_clear ( spritebatch_t * sb )
@@ -43,7 +45,7 @@ Source: [cute_spritebatch.h:266](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | Sprite batcher state retaining queued sprites, image-cache entries and generated texture atlases. † |
 
 **LMX result type:** `int`.
 
@@ -75,10 +77,10 @@ Source: [cute_spritebatch.h:270](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `image_id` | `SPRITEBATCH_U64` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `sb` | `@spritebatch_t` | Sprite batcher state retaining queued sprites, image-cache entries and generated texture atlases. † |
+| `image_id` | `SPRITEBATCH_U64` | Application-defined image identifier used to find its cached pixels, texture and atlas placement. † |
+| `w` | `int` | Source image width in pixels. † |
+| `h` | `int` | Source image height in pixels. † |
 
 **LMX result type:** `spritebatch_sprite_t`.
 
@@ -110,7 +112,7 @@ Source: [cute_spritebatch.h:251](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | Sprite batcher state retaining queued sprites, image-cache entries and generated texture atlases. † |
 
 **LMX result type:** `int`.
 
@@ -142,9 +144,9 @@ Source: [cute_spritebatch.h:259](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `config` | `@spritebatch_config_t` | — |
-| `udata` | `@` | — |
+| `sb` | `@spritebatch_t` | Sprite batcher state retaining queued sprites, image-cache entries and generated texture atlases. † |
+| `config` | `@spritebatch_config_t` | Batcher configuration with texture limits, cache policy and rendering/resource callbacks. † |
+| `udata` | `@` | Application context passed to the configured batcher callbacks. † |
 
 **LMX result type:** `int`.
 
@@ -164,8 +166,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_spritebatch.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L279)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
 
 
@@ -176,8 +176,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `image_id` | `SPRITEBATCH_U64` | — |
+| `sb` | `@spritebatch_t` | Sprite batcher state retaining queued sprites, image-cache entries and generated texture atlases. † |
+| `image_id` | `SPRITEBATCH_U64` | Application-defined image identifier used to find its cached pixels, texture and atlas placement. † |
 
 ```c
 void spritebatch_invalidate ( spritebatch_t * sb , SPRITEBATCH_U64 image_id )
@@ -207,10 +207,10 @@ Source: [cute_spritebatch.h:242](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `image_id` | `SPRITEBATCH_U64` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `sb` | `@spritebatch_t` | Sprite batcher state retaining queued sprites, image-cache entries and generated texture atlases. † |
+| `image_id` | `SPRITEBATCH_U64` | Application-defined image identifier used to find its cached pixels, texture and atlas placement. † |
+| `w` | `int` | Source image width in pixels. † |
+| `h` | `int` | Source image height in pixels. † |
 
 ```c
 void spritebatch_prefetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int w , int h )
@@ -240,8 +240,8 @@ Source: [cute_spritebatch.h:235](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `sprite` | `spritebatch_sprite_t` | — |
+| `sb` | `@spritebatch_t` | Sprite batcher state retaining queued sprites, image-cache entries and generated texture atlases. † |
+| `sprite` | `spritebatch_sprite_t` | Sprite instance containing its image identifier, placement, transform and sorting information. † |
 
 ```c
 void spritebatch_push ( spritebatch_t * sb , spritebatch_sprite_t sprite )
@@ -271,12 +271,12 @@ Source: [cute_spritebatch.h:232](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `texture_id` | `SPRITEBATCH_U64` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `sprite_count` | `int` | — |
-| `sprites` | `@spritebatch_premade_sprite_t` | — |
+| `sb` | `@spritebatch_t` | Sprite batcher state retaining queued sprites, image-cache entries and generated texture atlases. † |
+| `texture_id` | `SPRITEBATCH_U64` | Application texture handle identifying the already-created atlas. † |
+| `w` | `int` | Full atlas texture width in pixels. † |
+| `h` | `int` | Full atlas texture height in pixels. † |
+| `sprite_count` | `int` | Number of sprite descriptors in the supplied atlas array. † |
+| `sprites` | `@spritebatch_premade_sprite_t` | Array mapping image identifiers to sprite sizes and texture-coordinate bounds in the existing atlas. † |
 
 ```c
 void spritebatch_register_premade_atlas ( spritebatch_t * sb , SPRITEBATCH_U64 texture_id , int w , int h , int sprite_count , spritebatch_premade_sprite_t * sprites )
@@ -312,12 +312,12 @@ Source: [cute_spritebatch.h:292](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `batch_callback` | `@submit_batch_fn` | — |
-| `get_pixels_callback` | `@get_pixels_fn` | — |
-| `generate_texture_callback` | `@generate_texture_handle_fn` | — |
-| `delete_texture_callback` | `@destroy_texture_handle_fn` | — |
-| `sprites_sorter_callback` | `@sprites_sorter_fn` | — |
+| `sb` | `@spritebatch_t` | Sprite batcher state retaining queued sprites, image-cache entries and generated texture atlases. † |
+| `batch_callback` | `@submit_batch_fn` | Callback submitting a sorted batch of sprites for rendering. † |
+| `get_pixels_callback` | `@get_pixels_fn` | Callback retrieving source pixels for an image identifier. † |
+| `generate_texture_callback` | `@generate_texture_handle_fn` | Callback creating an application texture from supplied pixels. † |
+| `delete_texture_callback` | `@destroy_texture_handle_fn` | Callback releasing an application texture handle. † |
+| `sprites_sorter_callback` | `@sprites_sorter_fn` | Callback ordering queued sprites before batch submission. † |
 
 ```c
 void spritebatch_reset_function_ptrs ( spritebatch_t * sb , submit_batch_fn * batch_callback , get_pixels_fn * get_pixels_callback , generate_texture_handle_fn * generate_texture_callback , destroy_texture_handle_fn * delete_texture_callback , sprites_sorter_fn * sprites_sorter_callback )
@@ -347,7 +347,7 @@ Source: [cute_spritebatch.h:345](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@spritebatch_config_t` | — |
+| `config` | `@spritebatch_config_t` | Destination configuration initialized with default batching and atlas settings. † |
 
 ```c
 void spritebatch_set_default_config ( spritebatch_config_t * config )
@@ -377,7 +377,7 @@ Source: [cute_spritebatch.h:349](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | Sprite batcher state retaining queued sprites, image-cache entries and generated texture atlases. † |
 
 ```c
 void spritebatch_term ( spritebatch_t * sb )
@@ -395,8 +395,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_spritebatch.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L280)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
 
 
@@ -407,7 +405,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | Sprite batcher state retaining queued sprites, image-cache entries and generated texture atlases. † |
 
 ```c
 void spritebatch_tick ( spritebatch_t * sb )

@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_3b197b4c8378747a"></a>
 ## `cute_atomic_add`
 
@@ -13,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `@cute_atomic_int_t` | — |
-| `addend` | `int` | — |
+| `atomic` | `@cute_atomic_int_t` | Общая целочисленная ячейка, доступ к которой выполняется атомарно. † |
+| `addend` | `int` | Знаковое приращение, атомарно добавляемое к общему целому числу. † |
 
 **Тип результата LMX:** `int`.
 
@@ -46,9 +48,9 @@ os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `@cute_atomic_int_t` | — |
-| `expected` | `int` | — |
-| `value` | `int` | — |
+| `atomic` | `@cute_atomic_int_t` | Общая целочисленная ячейка, доступ к которой выполняется атомарно. † |
+| `expected` | `int` | Ожидаемое прежнее значение, которое должно совпасть перед записью замены. † |
+| `value` | `int` | Новое значение для атомарной записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -80,7 +82,7 @@ os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `@cute_atomic_int_t` | — |
+| `atomic` | `@cute_atomic_int_t` | Общая целочисленная ячейка, доступ к которой выполняется атомарно. † |
 
 **Тип результата LMX:** `int`.
 
@@ -112,9 +114,9 @@ os\thread\cute_sync\cute_atomic_get(input_atomic)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `@@` | — |
-| `expected` | `@` | — |
-| `value` | `@` | — |
+| `atomic` | `@@` | Адрес общей ячейки указателя, доступ к которой выполняется атомарно. † |
+| `expected` | `@` | Ожидаемое прежнее значение, которое должно совпасть перед записью замены. † |
+| `value` | `@` | Новое значение для атомарной записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -146,7 +148,7 @@ os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `@@` | — |
+| `atomic` | `@@` | Адрес общей ячейки указателя, доступ к которой выполняется атомарно. † |
 
 **Тип результата LMX:** `@`.
 
@@ -178,8 +180,8 @@ os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `@@` | — |
-| `value` | `@` | — |
+| `atomic` | `@@` | Адрес общей ячейки указателя, доступ к которой выполняется атомарно. † |
+| `value` | `@` | Новое значение для атомарной записи. † |
 
 **Тип результата LMX:** `@`.
 
@@ -211,8 +213,8 @@ os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `@cute_atomic_int_t` | — |
-| `value` | `int` | — |
+| `atomic` | `@cute_atomic_int_t` | Общая целочисленная ячейка, доступ к которой выполняется атомарно. † |
+| `value` | `int` | Новое значение для атомарной записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -316,7 +318,7 @@ cute_cv_t cute_cv_create ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cv` | `@cute_cv_t` | — |
+| `cv` | `@cute_cv_t` | Условная переменная для ожидания потоков и их пробуждения при изменении общего состояния. † |
 
 ```c
 void cute_cv_destroy ( cute_cv_t * cv )
@@ -334,8 +336,6 @@ os\thread\cute_sync\cute_cv_destroy(input_cv)
 
 Источник: [cute_sync.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L121)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
 
@@ -346,8 +346,8 @@ os\thread\cute_sync\cute_cv_destroy(input_cv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cv` | `@cute_cv_t` | — |
-| `mutex` | `@cute_mutex_t` | — |
+| `cv` | `@cute_cv_t` | Условная переменная для ожидания потоков и их пробуждения при изменении общего состояния. † |
+| `mutex` | `@cute_mutex_t` | Захваченный мьютекс, освобождаемый на время ожидания и повторно захватываемый перед возвратом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -379,7 +379,7 @@ os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cv` | `@cute_cv_t` | — |
+| `cv` | `@cute_cv_t` | Условная переменная для ожидания потоков и их пробуждения при изменении общего состояния. † |
 
 **Тип результата LMX:** `int`.
 
@@ -411,7 +411,7 @@ os\thread\cute_sync\cute_cv_wake_all(input_cv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cv` | `@cute_cv_t` | — |
+| `cv` | `@cute_cv_t` | Условная переменная для ожидания потоков и их пробуждения при изменении общего состояния. † |
 
 **Тип результата LMX:** `int`.
 
@@ -443,7 +443,7 @@ os\thread\cute_sync\cute_cv_wake_one(input_cv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | Мьютекс, защищающий доступ к общему состоянию. † |
 
 **Тип результата LMX:** `int`.
 
@@ -499,7 +499,7 @@ cute_mutex_t cute_mutex_create ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | Мьютекс, защищающий доступ к общему состоянию. † |
 
 ```c
 void cute_mutex_destroy ( cute_mutex_t * mutex )
@@ -516,8 +516,6 @@ os\thread\cute_sync\cute_mutex_destroy(input_mutex)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cute_sync.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L97)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
@@ -553,7 +551,7 @@ int cute_ram_size ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `@cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | Блокировка чтения и записи, допускающая нескольких читателей либо одного исключительного писателя. † |
 
 ```c
 void cute_read_lock ( cute_rw_lock_t * rw )
@@ -583,7 +581,7 @@ os\thread\cute_sync\cute_read_lock(input_rw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `@cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | Блокировка чтения и записи, допускающая нескольких читателей либо одного исключительного писателя. † |
 
 ```c
 void cute_read_unlock ( cute_rw_lock_t * rw )
@@ -637,7 +635,7 @@ cute_rw_lock_t cute_rw_lock_create ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `@cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | Блокировка чтения и записи, допускающая нескольких читателей либо одного исключительного писателя. † |
 
 ```c
 void cute_rw_lock_destroy ( cute_rw_lock_t * rw )
@@ -667,7 +665,7 @@ os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `initial_count` | `int` | — |
+| `initial_count` | `int` | Начальное число доступных разрешений семафора. † |
 
 **Тип результата LMX:** `cute_semaphore_t`.
 
@@ -699,7 +697,7 @@ os\thread\cute_sync\cute_semaphore_create(input_initial_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `@cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | Счётный семафор, разрешения которого синхронизируют доступ либо уведомляют ожидающие потоки. † |
 
 ```c
 void cute_semaphore_destroy ( cute_semaphore_t * semaphore )
@@ -717,8 +715,6 @@ os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
 
 Источник: [cute_sync.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L148)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
 
@@ -729,7 +725,7 @@ os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `@cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | Счётный семафор, разрешения которого синхронизируют доступ либо уведомляют ожидающие потоки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -761,7 +757,7 @@ os\thread\cute_sync\cute_semaphore_post(input_semaphore)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `@cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | Счётный семафор, разрешения которого синхронизируют доступ либо уведомляют ожидающие потоки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -793,7 +789,7 @@ os\thread\cute_sync\cute_semaphore_try(input_semaphore)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `@cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | Счётный семафор, разрешения которого синхронизируют доступ либо уведомляют ожидающие потоки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -813,8 +809,6 @@ os\thread\cute_sync\cute_semaphore_value(input_semaphore)
 
 Источник: [cute_sync.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L147)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
 
@@ -825,7 +819,7 @@ os\thread\cute_sync\cute_semaphore_value(input_semaphore)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `@cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | Счётный семафор, разрешения которого синхронизируют доступ либо уведомляют ожидающие потоки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -857,9 +851,9 @@ os\thread\cute_sync\cute_semaphore_wait(input_semaphore)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `cute_thread_fn` | — |
-| `name` | `const_char_ptr` | — |
-| `udata` | `@` | — |
+| `func` | `cute_thread_fn` | Начальная функция нового потока, выполняемая с переданным пользовательским контекстом. † |
+| `name` | `const_char_ptr` | Диагностическое имя нового потока на поддерживаемых платформах. † |
+| `udata` | `@` | Контекст приложения, передаваемый начальной функции потока. † |
 
 **Тип результата LMX:** `@cute_thread_t`.
 
@@ -879,8 +873,6 @@ os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
 
 Источник: [cute_sync.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L150)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
 
@@ -891,7 +883,7 @@ os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thread` | `@cute_thread_t` | — |
+| `thread` | `@cute_thread_t` | Дескриптор выполняющегося либо завершённого потока для проверки состояния или ожидания завершения. † |
 
 ```c
 void cute_thread_detach ( cute_thread_t * thread )
@@ -921,7 +913,7 @@ os\thread\cute_sync\cute_thread_detach(input_thread)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thread` | `@cute_thread_t` | — |
+| `thread` | `@cute_thread_t` | Дескриптор выполняющегося либо завершённого потока для проверки состояния или ожидания завершения. † |
 
 **Тип результата LMX:** `cute_thread_id_t`.
 
@@ -940,8 +932,6 @@ os\thread\cute_sync\cute_thread_get_id(input_thread)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cute_sync.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L160)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
@@ -977,7 +967,7 @@ cute_thread_id_t cute_thread_id ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thread` | `@cute_thread_t` | — |
+| `thread` | `@cute_thread_t` | Дескриптор выполняющегося либо завершённого потока для проверки состояния или ожидания завершения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1009,9 +999,9 @@ os\thread\cute_sync\cute_thread_wait(input_thread)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@cute_threadpool_t` | — |
-| `func` | `cute_threadpool_add_task_func_callback` | — |
-| `param` | `@` | — |
+| `pool` | `@cute_threadpool_t` | Пул рабочих потоков с очередью заданий и потоками, выполняющими эти задания. † |
+| `func` | `cute_threadpool_add_task_func_callback` | Рабочая функция, вызываемая потоком пула с переданным параметром задания. † |
+| `param` | `@` | Данные приложения, передаваемые функции поставленного в очередь задания при запуске. † |
 
 ```c
 void cute_threadpool_add_task ( cute_threadpool_t * pool , void ( * func ) ( void * ) , void * param )
@@ -1041,8 +1031,8 @@ os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thread_count` | `int` | — |
-| `mem_ctx` | `@` | — |
+| `thread_count` | `int` | Число рабочих потоков, создаваемых в пуле. † |
+| `mem_ctx` | `@` | Контекст выделителя приложения для динамической памяти пула; ноль означает отсутствие пользовательского контекста. † |
 
 **Тип результата LMX:** `@cute_threadpool_t`.
 
@@ -1078,7 +1068,7 @@ os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@cute_threadpool_t` | — |
+| `pool` | `@cute_threadpool_t` | Пул рабочих потоков с очередью заданий и потоками, выполняющими эти задания. † |
 
 ```c
 void cute_threadpool_destroy ( cute_threadpool_t * pool )
@@ -1108,7 +1098,7 @@ os\thread\cute_sync\cute_threadpool_destroy(input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@cute_threadpool_t` | — |
+| `pool` | `@cute_threadpool_t` | Пул рабочих потоков с очередью заданий и потоками, выполняющими эти задания. † |
 
 ```c
 void cute_threadpool_kick ( cute_threadpool_t * pool )
@@ -1138,7 +1128,7 @@ os\thread\cute_sync\cute_threadpool_kick(input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@cute_threadpool_t` | — |
+| `pool` | `@cute_threadpool_t` | Пул рабочих потоков с очередью заданий и потоками, выполняющими эти задания. † |
 
 ```c
 void cute_threadpool_kick_and_wait ( cute_threadpool_t * pool )
@@ -1168,7 +1158,7 @@ os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | Мьютекс, защищающий доступ к общему состоянию. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1200,7 +1190,7 @@ os\thread\cute_sync\cute_trylock(input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | Мьютекс, защищающий доступ к общему состоянию. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1232,7 +1222,7 @@ os\thread\cute_sync\cute_unlock(input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `@cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | Блокировка чтения и записи, допускающая нескольких читателей либо одного исключительного писателя. † |
 
 ```c
 void cute_write_lock ( cute_rw_lock_t * rw )
@@ -1264,7 +1254,7 @@ os\thread\cute_sync\cute_write_lock(input_rw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `@cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | Блокировка чтения и записи, допускающая нескольких читателей либо одного исключительного писателя. † |
 
 ```c
 void cute_write_unlock ( cute_rw_lock_t * rw )

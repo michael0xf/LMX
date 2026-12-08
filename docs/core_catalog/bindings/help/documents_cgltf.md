@@ -15,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_accessor` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_accessor` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -36,8 +36,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:891](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L891)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_accessor_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L891)
 
 
@@ -48,10 +46,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | — |
-| `index` | `cgltf_size` | — |
-| `out` | `@cgltf_float` | — |
-| `element_size` | `cgltf_size` | — |
+| `accessor` | `@const_cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
+| `index` | `cgltf_size` | Zero-based element index within the accessor. † |
+| `out` | `@cgltf_float` | Destination array receiving converted floating-point components. † |
+| `element_size` | `cgltf_size` | Number of scalar component slots available for the returned element. † |
 
 **LMX result type:** `cgltf_bool`.
 
@@ -71,8 +69,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:875](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L875)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_accessor_read_float](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L875)
 
 
@@ -83,8 +79,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | — |
-| `index` | `cgltf_size` | — |
+| `accessor` | `@const_cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
+| `index` | `cgltf_size` | Zero-based element index within the accessor. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -104,8 +100,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:877](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L877)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_accessor_read_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L877)
 
 
@@ -116,10 +110,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | — |
-| `index` | `cgltf_size` | — |
-| `out` | `@cgltf_uint` | — |
-| `element_size` | `cgltf_size` | — |
+| `accessor` | `@const_cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
+| `index` | `cgltf_size` | Zero-based element index within the accessor. † |
+| `out` | `@cgltf_uint` | Destination array receiving unsigned integer components. † |
+| `element_size` | `cgltf_size` | Number of scalar component slots available for the returned element. † |
 
 **LMX result type:** `cgltf_bool`.
 
@@ -139,8 +133,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:876](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L876)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_accessor_read_uint](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L876)
 
 
@@ -151,9 +143,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | — |
-| `out` | `@cgltf_float` | — |
-| `float_count` | `cgltf_size` | — |
+| `accessor` | `@const_cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
+| `out` | `@cgltf_float` | Destination array receiving converted floating-point components. † |
+| `float_count` | `cgltf_size` | Capacity of the destination measured in floating-point scalar values. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -173,8 +165,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:883](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L883)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_accessor_unpack_floats](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L883)
 
 
@@ -185,10 +175,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | — |
+| `accessor` | `@const_cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
 | `out` | `@` | Storage for the result produced by the operation. † |
-| `out_component_size` | `cgltf_size` | — |
-| `index_count` | `cgltf_size` | — |
+| `out_component_size` | `cgltf_size` | Byte width of one index value in the destination representation. † |
+| `index_count` | `cgltf_size` | Maximum number of index values the destination can hold. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -218,8 +208,8 @@ Source: [cgltf.h:884](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `animation` | `@const_cgltf_animation` | — |
-| `object` | `@const_cgltf_animation_channel` | — |
+| `animation` | `@const_cgltf_animation` | Animation object whose channel or sampler array owns the selected object. † |
+| `object` | `@const_cgltf_animation_channel` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -239,8 +229,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:904](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L904)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_animation_channel_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L904)
 
 
@@ -251,8 +239,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_animation` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_animation` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -272,8 +260,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:902](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L902)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_animation_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L902)
 
 
@@ -284,8 +270,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `animation` | `@const_cgltf_animation` | — |
-| `object` | `@const_cgltf_animation_sampler` | — |
+| `animation` | `@const_cgltf_animation` | Animation object whose channel or sampler array owns the selected object. † |
+| `object` | `@const_cgltf_animation_sampler` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -305,8 +291,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:903](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L903)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_animation_sampler_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L903)
 
 
@@ -317,8 +301,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_buffer` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_buffer` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -338,8 +322,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:893](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L893)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_buffer_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L893)
 
 
@@ -350,7 +332,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `@const_cgltf_buffer_view` | — |
+| `view` | `@const_cgltf_buffer_view` | Buffer slice describing the parent buffer, byte offset, byte length and optional stride. † |
 
 **LMX result type:** `const_uint8_t_ptr`.
 
@@ -370,8 +352,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:871](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L871)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_buffer_view_data](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L871)
 
 
@@ -382,8 +362,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_buffer_view` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_buffer_view` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -403,8 +383,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:892](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L892)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_buffer_view_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L892)
 
 
@@ -415,8 +393,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `cgltf_type` | — |
-| `component_type` | `cgltf_component_type` | — |
+| `type` | `cgltf_type` | Accessor element shape, such as scalar, vector or matrix. † |
+| `component_type` | `cgltf_component_type` | Numeric representation of each scalar component, determining its byte width. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -436,8 +414,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:881](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L881)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_calc_size](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L881)
 
 
@@ -448,8 +424,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_camera` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_camera` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -469,8 +445,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:898](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L898)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_camera_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L898)
 
 
@@ -481,7 +455,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `component_type` | `cgltf_component_type` | — |
+| `component_type` | `cgltf_component_type` | Numeric representation of each scalar component, determining its byte width. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -501,8 +475,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:880](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L880)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_component_size](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L880)
 
 
@@ -513,8 +485,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `extras` | `@const_cgltf_extras` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `extras` | `@const_cgltf_extras` | Metadata locating the object's application-specific extras JSON. † |
 | `dest` | `@char` | Destination storage for the operation result. † |
 | `dest_size` | `@cgltf_size` | Length or extent of the data referenced by `dest`. † |
 
@@ -608,9 +580,9 @@ Source: [cgltf.h:862](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prim` | `@const_cgltf_primitive` | — |
-| `type` | `cgltf_attribute_type` | — |
-| `index` | `cgltf_int` | — |
+| `prim` | `@const_cgltf_primitive` | Mesh primitive whose named vertex attributes are searched. † |
+| `type` | `cgltf_attribute_type` | Attribute semantic, such as position, normal, texture coordinate or colour. † |
+| `index` | `cgltf_int` | Attribute-set number distinguishing repeated semantics such as multiple texture-coordinate sets. † |
 
 **LMX result type:** `@const_cgltf_accessor`.
 
@@ -630,8 +602,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:873](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L873)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_find_accessor](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L873)
 
 
@@ -642,7 +612,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@cgltf_data` | — |
+| `data` | `@cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
 
 ```c
 void cgltf_free ( cgltf_data * data )
@@ -660,8 +630,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:866](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L866)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_free](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L866)
 
 
@@ -672,8 +640,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_image` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_image` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -693,8 +661,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:894](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L894)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_image_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L894)
 
 
@@ -705,8 +671,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_light` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_light` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -726,8 +692,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:899](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L899)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_light_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L899)
 
 
@@ -738,10 +702,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_cgltf_options` | — |
-| `size` | `cgltf_size` | — |
-| `base64` | `const_char_ptr` | — |
-| `out_data` | `@@` | — |
+| `options` | `@const_cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
+| `size` | `cgltf_size` | Expected decoded buffer length in bytes. † |
+| `base64` | `const_char_ptr` | Base64 payload text to decode into binary buffer data. † |
+| `out_data` | `@@` | Receives the allocated decoded binary buffer. † |
 
 **LMX result type:** `cgltf_result`.
 
@@ -761,8 +725,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:859](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L859)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_load_buffer_base64](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L859)
 
 
@@ -773,9 +735,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_cgltf_options` | — |
-| `data` | `@cgltf_data` | — |
-| `gltf_path` | `const_char_ptr` | — |
+| `options` | `@const_cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
+| `data` | `@cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `gltf_path` | `const_char_ptr` | Asset file path used as the base for resolving external buffer URIs. † |
 
 **LMX result type:** `cgltf_result`.
 
@@ -795,8 +757,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:854](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L854)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_load_buffers](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L854)
 
 
@@ -807,8 +767,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_material` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_material` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -828,8 +788,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:890](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L890)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_material_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L890)
 
 
@@ -840,8 +798,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_mesh` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_mesh` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -861,8 +819,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:889](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L889)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_mesh_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L889)
 
 
@@ -873,8 +829,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_node` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_node` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -894,8 +850,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:900](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L900)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_node_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L900)
 
 
@@ -906,8 +860,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `@const_cgltf_node` | — |
-| `out_matrix` | `@cgltf_float` | — |
+| `node` | `@const_cgltf_node` | Scene node containing a matrix or translation/rotation/scale and its parent relationship. † |
+| `out_matrix` | `@cgltf_float` | Destination for the node's 4×4 local transform in column-major order. † |
 
 ```c
 void cgltf_node_transform_local ( const cgltf_node * node , cgltf_float * out_matrix )
@@ -925,8 +879,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:868](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L868)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_node_transform_local](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L868)
 
 
@@ -937,8 +889,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `@const_cgltf_node` | — |
-| `out_matrix` | `@cgltf_float` | — |
+| `node` | `@const_cgltf_node` | Scene node containing a matrix or translation/rotation/scale and its parent relationship. † |
+| `out_matrix` | `@cgltf_float` | Destination for the 4×4 world transform including parent transforms, in column-major order. † |
 
 ```c
 void cgltf_node_transform_world ( const cgltf_node * node , cgltf_float * out_matrix )
@@ -956,8 +908,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:869](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L869)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_node_transform_world](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L869)
 
 
@@ -968,7 +918,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `cgltf_type` | — |
+| `type` | `cgltf_type` | Accessor element shape, such as scalar, vector or matrix. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -988,8 +938,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:879](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L879)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_num_components](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L879)
 
 
@@ -1000,10 +948,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_cgltf_options` | — |
-| `data` | `const_void_ptr` | — |
-| `size` | `cgltf_size` | — |
-| `out_data` | `@@cgltf_data` | — |
+| `options` | `@const_cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
+| `data` | `const_void_ptr` | Encoded glTF JSON or GLB file bytes to parse. † |
+| `size` | `cgltf_size` | Number of encoded asset bytes available in the input. † |
+| `out_data` | `@@cgltf_data` | Receives the allocated parsed glTF asset graph. † |
 
 **LMX result type:** `cgltf_result`.
 
@@ -1023,8 +971,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:843](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L843)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_parse](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L843)
 
 
@@ -1035,9 +981,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_cgltf_options` | — |
+| `options` | `@const_cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `out_data` | `@@cgltf_data` | — |
+| `out_data` | `@@cgltf_data` | Receives the allocated parsed glTF asset graph. † |
 
 **LMX result type:** `cgltf_result`.
 
@@ -1067,8 +1013,8 @@ Source: [cgltf.h:849](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_sampler` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_sampler` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -1088,8 +1034,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:896](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L896)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_sampler_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L896)
 
 
@@ -1100,8 +1044,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_scene` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_scene` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -1121,8 +1065,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:901](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L901)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_scene_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L901)
 
 
@@ -1133,8 +1075,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_skin` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_skin` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -1154,8 +1096,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:897](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L897)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_skin_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L897)
 
 
@@ -1166,8 +1106,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | — |
-| `object` | `@const_cgltf_texture` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `@const_cgltf_texture` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -1187,8 +1127,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:895](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L895)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_texture_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L895)
 
 
@@ -1199,7 +1137,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@cgltf_data` | — |
+| `data` | `@cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
 
 **LMX result type:** `cgltf_result`.
 
@@ -1219,8 +1157,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf.h:864](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L864)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_validate](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L864)
 
 
@@ -1231,10 +1167,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_cgltf_options` | — |
-| `buffer` | `@char` | — |
-| `size` | `cgltf_size` | — |
-| `data` | `@const_cgltf_data` | — |
+| `options` | `@const_cgltf_options` | Options parameter retained by the writer interface and unused by the JSON-writing implementation. † |
+| `buffer` | `@char` | Destination for serialized JSON, or null to request the required size only. † |
+| `size` | `cgltf_size` | Output-buffer capacity in bytes, including the terminating zero. † |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -1254,8 +1190,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cgltf_write.h:43](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf_write.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_write](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf_write.h#L43)
 
 
@@ -1266,9 +1200,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_cgltf_options` | — |
+| `options` | `@const_cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `data` | `@const_cgltf_data` | — |
+| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
 
 **LMX result type:** `cgltf_result`.
 

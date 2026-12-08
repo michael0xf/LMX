@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_dd7e63da60204428"></a>
 ## `lmx_stroud_ball_f1_nd`
 
@@ -721,7 +723,7 @@ Source: [lmx_stroud.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `rw` | `double_array_parameter` | [out] the R abscissas and weights. (argument 2 of the source group `ra, rw`). |
 | `ta` | `double_array_parameter` | [out] the THETA abscissas and weights. (argument 1 of the source group `ta, tw`). |
 | `tw` | `double_array_parameter` | [out] the THETA abscissas and weights. (argument 2 of the source group `ta, tw`). |
-| `cw` | `@double` | — |
+| `cw` | `@double` | Receives the quadrature weight of the circle center. † |
 
 ```c
 void lmx_stroud_circle_rt_set ( int rule , int nr , int nt , int nc , double ra [ ] , double rw [ ] , double ta [ ] , double tw [ ] , double * cw )
@@ -4215,7 +4217,7 @@ Source: [lmx_stroud.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the size of the set from which subsets are drawn. N must be positive. |
 | `k` | `int` | [in] the size of the desired subset. K must be between 0 and N. |
-| `a` | `int_array_parameter` | — |
+| `a` | `int_array_parameter` | Sorted k-element subset of indices from 1 through n, replaced in place by the next subset. † |
 | `in` | `@int` | [out] the element of the output subset which was not in the input set. Each new subset differs from the last one by adding one element and deleting another. |
 | `iout` | `@int` | [out] the element of the input subset which is not in the output subset. |
 
@@ -5274,7 +5276,7 @@ Source: [lmx_stroud.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `a` | `double` | [in] the lower and upper limits of X integration. (argument 1 of the source group `a, b`). |
 | `b` | `double` | [in] the lower and upper limits of X integration. (argument 2 of the source group `a, b`). |
 | `fup` | `lmx_stroud_qmult_2d_fup_callback` | [in] double FLO ( double x ), the names of the user supplied functions which evaluate the upper and lower limits of the Y integration. |
-| `flo` | `lmx_stroud_qmult_2d_flo_callback` | — |
+| `flo` | `lmx_stroud_qmult_2d_flo_callback` | Callback giving the lower y-integration limit for the current x. † |
 
 **LMX result type:** `double`.
 
@@ -5308,8 +5310,8 @@ Source: [lmx_stroud.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `a` | `double` | [in] the lower and upper limits of X integration. (argument 1 of the source group `a, b`). |
 | `b` | `double` | [in] the lower and upper limits of X integration. (argument 2 of the source group `a, b`). |
 | `fup1` | `lmx_stroud_qmult_3d_fup1_callback` | [in] double FLO1 ( double x ), the names of the user supplied functions which evaluate the upper and lower limits of the Y integration. |
-| `flo1` | `lmx_stroud_qmult_3d_flo1_callback` | — |
-| `fup2` | `lmx_stroud_qmult_3d_fup2_callback` | — |
+| `flo1` | `lmx_stroud_qmult_3d_flo1_callback` | Callback giving the lower y-integration limit for the current x. † |
+| `fup2` | `lmx_stroud_qmult_3d_fup2_callback` | Callback giving the upper z-integration limit for the current x and y. † |
 | `flo2` | `lmx_stroud_qmult_3d_flo2_callback` | [in] the names of the user supplied functions which evaluate the upper and lower limits of the Z integration. |
 
 **LMX result type:** `double`.
@@ -5525,7 +5527,7 @@ Source: [lmx_stroud.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@double` | [in] *Y: the values to swap. |
-| `y` | `@double` | — |
+| `y` | `@double` | Mutable scalar participating in the pairwise swap or three-value cyclic permutation. † |
 
 ```c
 void lmx_stroud_r8_swap ( double * x , double * y )
@@ -5554,8 +5556,8 @@ Source: [lmx_stroud.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@double` | [in] *Y, *Z, three values to be swapped. |
-| `y` | `@double` | — |
-| `z` | `@double` | — |
+| `y` | `@double` | Mutable scalar participating in the pairwise swap or three-value cyclic permutation. † |
+| `z` | `@double` | Mutable scalar participating in the pairwise swap or three-value cyclic permutation. † |
 
 ```c
 void lmx_stroud_r8_swap3 ( double * x , double * y , double * z )
@@ -5967,7 +5969,7 @@ Source: [lmx_stroud.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function which evaluates F(X). |
 | `n` | `int` | [in] the dimension of the space. |
-| `v` | `double_array_parameter` | — |
+| `v` | `double_array_parameter` | Coordinates of the n+1 simplex vertices in an n by (n+1) array, used and overwritten while computing the integral and volume. † |
 
 **LMX result type:** `double`.
 
@@ -6497,7 +6499,7 @@ Source: [lmx_stroud.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dim_num` | `int` | — |
+| `dim_num` | `int` | Dimension of the ambient space containing the spherical cap. † |
 | `r` | `double` | [in] the radius of the sphere. |
 | `h` | `double` | [in] the "thickness" of the spherical cap, which is normally between 0 and 2 * R. |
 
@@ -7023,7 +7025,7 @@ Source: [lmx_stroud.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n_data` | `@int` | — |
+| `n_data` | `@int` | Table cursor: initialize to zero, then retain the updated value; zero returned after the last entry marks exhaustion. † |
 | `n` | `@int` | [out] the spatial dimension. |
 | `area` | `@double` | [out] the area of the unit sphere in that dimension. |
 
@@ -7114,7 +7116,7 @@ Source: [lmx_stroud.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n_data` | `@int` | — |
+| `n_data` | `@int` | Table cursor: initialize to zero, then retain the updated value; zero returned after the last entry marks exhaustion. † |
 | `n` | `@int` | [out] the spatial dimension. |
 | `volume` | `@double` | [out] the volume of the unit sphere in that dimension. |
 
@@ -7368,8 +7370,8 @@ Source: [lmx_stroud.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the order of the total set from which subsets will be drawn. |
-| `a` | `int_array_parameter` | — |
-| `more` | `@int` | — |
+| `a` | `int_array_parameter` | Binary membership vector of the current subset, updated to the next Gray-code subset by toggling one entry. † |
+| `more` | `@int` | Iteration state: set false before the first call; the returned flag indicates whether more vectors or subsets remain. † |
 | `ncard` | `@int` | [in] the cardinality of the current set returned. |
 | `iadd` | `@int` | [out] the element which was added or removed to the previous subset to generate the current one. Exception: the empty set is returned on the first call, and IADD is set to -1. |
 
@@ -7508,7 +7510,7 @@ Source: [lmx_stroud.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `order` | `int` | [in] the order of the rule. |
 | `xtab` | `double_array_parameter` | [out] ZTAB[ORDER], the abscissas. (argument 1 of the source group `xtab, ytab`). |
 | `ytab` | `double_array_parameter` | [out] ZTAB[ORDER], the abscissas. (argument 2 of the source group `xtab, ytab`). |
-| `ztab` | `double_array_parameter` | — |
+| `ztab` | `double_array_parameter` | Output z coordinates of the quadrature nodes in the unit tetrahedron. † |
 | `weight` | `double_array_parameter` | [out] the weights. |
 
 ```c
@@ -8532,7 +8534,7 @@ Source: [lmx_stroud.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `dim_num` | `int` | [in] the size of the vectors to be used. |
 | `base` | `int` | [in] the base to be used. BASE = 2 will give vectors of 0's and 1's, for instance. |
 | `a` | `int_array_parameter` | [out] the next vector. |
-| `more` | `@int` | — |
+| `more` | `@int` | Iteration state: set false before the first call; the returned flag indicates whether more vectors or subsets remain. † |
 
 ```c
 void lmx_stroud_vec_lex_next ( int dim_num , int base , int a [ ] , int * more )

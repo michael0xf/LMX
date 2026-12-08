@@ -2055,7 +2055,7 @@ Source: [mat.c:2811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `mat` | `@mat_t` | Pointer to the MAT file |
-| `pred` | `mat_iter_pred_t` | — |
+| `pred` | `mat_iter_pred_t` | Optional callback selecting variables by name and user context; a zero result skips the variable, while null accepts all. † |
 | `user_data` | `const_void_ptr` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `@EXTERN_matvar_t`.

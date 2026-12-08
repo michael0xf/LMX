@@ -15,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `adler` | `uLong` | — |
-| `buf` | `@const_Bytef` | — |
-| `len` | `uInt` | — |
+| `adler` | `uLong` | Checksum accumulated before processing this byte block; use the algorithm's initial value for the first block. † |
+| `buf` | `@const_Bytef` | Bytes added to the checksum; a null buffer requests its initial value. † |
+| `len` | `uInt` | Number of input bytes included in the checksum update. † |
 
 **LMX result type:** `uLong`.
 
@@ -49,9 +49,9 @@ Source: [zlib.h:1813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uLong` | — |
-| `arg2` | `uLong` | — |
-| `arg3` | `z_off_t` | — |
+| `arg1` | `uLong` | Checksum of the first byte sequence in the concatenation. † |
+| `arg2` | `uLong` | Checksum of the second byte sequence appended after the first. † |
+| `arg3` | `z_off_t` | Length in bytes of the second sequence whose checksum is being combined. † |
 
 **LMX result type:** `uLong`.
 
@@ -69,9 +69,7 @@ archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [zlib.h:2030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2030)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [zlib.h:2030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2030) · [adler32.c:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/adler32.c#L158)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -83,9 +81,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uLong` | — |
-| `arg2` | `uLong` | — |
-| `arg3` | `z_off64_t` | — |
+| `arg1` | `uLong` | Checksum of the first byte sequence in the concatenation. † |
+| `arg2` | `uLong` | Checksum of the second byte sequence appended after the first. † |
+| `arg3` | `z_off64_t` | Length in bytes of the second sequence whose checksum is being combined. † |
 
 **LMX result type:** `uLong`.
 
@@ -103,9 +101,7 @@ archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [zlib.h:1993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1993)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [zlib.h:1993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1993) · [adler32.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/adler32.c#L162)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -117,9 +113,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `adler` | `uLong` | — |
-| `buf` | `@const_Bytef` | — |
-| `len` | `z_size_t` | — |
+| `adler` | `uLong` | Checksum accumulated before processing this byte block; use the algorithm's initial value for the first block. † |
+| `buf` | `@const_Bytef` | Bytes added to the checksum; a null buffer requests its initial value. † |
+| `len` | `z_size_t` | Number of input bytes included in the checksum update. † |
 
 **LMX result type:** `uLong`.
 
@@ -202,7 +198,7 @@ Source: [zlib.h:1266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `destLen` | `@uLongf` | Length or extent of the data referenced by `dest`. † |
 | `source` | `@const_Bytef` | Source data used by the operation. † |
 | `sourceLen` | `uLong` | Length or extent of the data referenced by `source`. † |
-| `level` | `int` | — |
+| `level` | `int` | Compression effort level, including Z_DEFAULT_COMPRESSION; higher levels generally spend more work finding matches. † |
 
 **LMX result type:** `int`.
 
@@ -242,7 +238,7 @@ Source: [zlib.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `destLen` | `@z_size_t` | Length or extent of the data referenced by `dest`. † |
 | `source` | `@const_Bytef` | Source data used by the operation. † |
 | `sourceLen` | `z_size_t` | Length or extent of the data referenced by `source`. † |
-| `level` | `int` | — |
+| `level` | `int` | Compression effort level, including Z_DEFAULT_COMPRESSION; higher levels generally spend more work finding matches. † |
 
 **LMX result type:** `int`.
 
@@ -280,7 +276,7 @@ Source: [compress.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sourceLen` | `uLong` | — |
+| `sourceLen` | `uLong` | Uncompressed input length in bytes for which a worst-case output size is calculated. † |
 
 **LMX result type:** `uLong`.
 
@@ -316,7 +312,7 @@ Source: [zlib.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sourceLen` | `z_size_t` | — |
+| `sourceLen` | `z_size_t` | Uncompressed input length in bytes for which a worst-case output size is calculated. † |
 
 **LMX result type:** `z_size_t`.
 
@@ -381,9 +377,9 @@ Source: [zlib.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `uLong` | — |
-| `buf` | `@const_Bytef` | — |
-| `len` | `uInt` | — |
+| `crc` | `uLong` | Checksum accumulated before processing this byte block; use the algorithm's initial value for the first block. † |
+| `buf` | `@const_Bytef` | Bytes added to the checksum; a null buffer requests its initial value. † |
+| `len` | `uInt` | Number of input bytes included in the checksum update. † |
 
 **LMX result type:** `uLong`.
 
@@ -422,9 +418,9 @@ Source: [zlib.h:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uLong` | — |
-| `arg2` | `uLong` | — |
-| `arg3` | `z_off_t` | — |
+| `arg1` | `uLong` | Checksum of the first byte sequence in the concatenation. † |
+| `arg2` | `uLong` | Checksum of the second byte sequence appended after the first. † |
+| `arg3` | `z_off_t` | Length in bytes of the second sequence whose checksum is being combined. † |
 
 **LMX result type:** `uLong`.
 
@@ -442,9 +438,7 @@ archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [zlib.h:2031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2031)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [zlib.h:2031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2031) · [crc32.c:981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L981)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -456,9 +450,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uLong` | — |
-| `arg2` | `uLong` | — |
-| `arg3` | `z_off64_t` | — |
+| `arg1` | `uLong` | Checksum of the first byte sequence in the concatenation. † |
+| `arg2` | `uLong` | Checksum of the second byte sequence appended after the first. † |
+| `arg3` | `z_off64_t` | Length in bytes of the second sequence whose checksum is being combined. † |
 
 **LMX result type:** `uLong`.
 
@@ -476,9 +470,7 @@ archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [zlib.h:1994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1994)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [zlib.h:1994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1994) · [crc32.c:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L976)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -490,7 +482,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `z_off_t` | — |
+| `arg1` | `z_off_t` | Length in bytes of the second sequence whose checksum is being combined. † |
 
 **LMX result type:** `uLong`.
 
@@ -508,9 +500,7 @@ archive\zlib\crc32_combine_gen(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [zlib.h:2032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2032)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [zlib.h:2032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2032) · [crc32.c:964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L964)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -522,7 +512,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `z_off64_t` | — |
+| `arg1` | `z_off64_t` | Length in bytes of the second sequence whose checksum is being combined. † |
 
 **LMX result type:** `uLong`.
 
@@ -540,9 +530,7 @@ archive\zlib\crc32_combine_gen64(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [zlib.h:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1995)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [zlib.h:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1995) · [crc32.c:954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L954)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -554,9 +542,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc1` | `uLong` | — |
-| `crc2` | `uLong` | — |
-| `op` | `uLong` | — |
+| `crc1` | `uLong` | Checksum of the first byte sequence in the concatenation. † |
+| `crc2` | `uLong` | Checksum of the second byte sequence appended after the first. † |
+| `op` | `uLong` | CRC combination operator previously generated for the second sequence length. † |
 
 **LMX result type:** `uLong`.
 
@@ -591,9 +579,9 @@ Source: [zlib.h:1893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `uLong` | — |
-| `buf` | `@const_Bytef` | — |
-| `len` | `z_size_t` | — |
+| `crc` | `uLong` | Checksum accumulated before processing this byte block; use the algorithm's initial value for the first block. † |
+| `buf` | `@const_Bytef` | Bytes added to the checksum; a null buffer requests its initial value. † |
+| `len` | `z_size_t` | Number of input bytes included in the checksum update. † |
 
 **LMX result type:** `uLong`.
 
@@ -635,7 +623,7 @@ Source: [zlib.h:1859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `flush` | `int` | — |
+| `flush` | `int` | Z_* flush or completion mode controlling how the current stream operation stops or emits pending data. † |
 
 **LMX result type:** `int`.
 
@@ -686,7 +674,7 @@ Source: [zlib.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `sourceLen` | `uLong` | — |
+| `sourceLen` | `uLong` | Uncompressed input length in bytes for which a worst-case output size is calculated. † |
 
 **LMX result type:** `uLong`.
 
@@ -722,7 +710,7 @@ Source: [zlib.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `sourceLen` | `z_size_t` | — |
+| `sourceLen` | `z_size_t` | Uncompressed input length in bytes for which a worst-case output size is calculated. † |
 
 **LMX result type:** `z_size_t`.
 
@@ -958,8 +946,8 @@ Source: [zlib.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `dictionary` | `@Bytef` | — |
-| `dictLength` | `@uInt` | — |
+| `dictionary` | `@Bytef` | Destination for the current sliding-window dictionary bytes. † |
+| `dictLength` | `@uInt` | Receives the number of dictionary bytes currently retained. † |
 
 **LMX result type:** `int`.
 
@@ -1020,13 +1008,13 @@ Source: [zlib.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `level` | `int` | — |
-| `method` | `int` | — |
-| `windowBits` | `int` | — |
-| `memLevel` | `int` | — |
-| `strategy` | `int` | — |
-| `version` | `const_char_ptr` | — |
-| `stream_size` | `int` | — |
+| `level` | `int` | Compression effort level, including Z_DEFAULT_COMPRESSION; higher levels generally spend more work finding matches. † |
+| `method` | `int` | Compression method identifier; this implementation requires Z_DEFLATED. † |
+| `windowBits` | `int` | Logarithmic sliding-window size plus the raw-deflate or gzip wrapper selection. † |
+| `memLevel` | `int` | Internal compression-memory level controlling hash tables and pending-symbol storage. † |
+| `strategy` | `int` | Z_* compression strategy selecting match-search and coding behavior for the data. † |
+| `version` | `const_char_ptr` | Caller's zlib version string checked for ABI compatibility during initialization. † |
+| `stream_size` | `int` | Caller's sizeof(z_stream), checked against the library's stream structure size. † |
 
 **LMX result type:** `int`.
 
@@ -1057,9 +1045,9 @@ Source: [zlib.h:1917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `level` | `int` | — |
-| `version` | `const_char_ptr` | — |
-| `stream_size` | `int` | — |
+| `level` | `int` | Compression effort level, including Z_DEFAULT_COMPRESSION; higher levels generally spend more work finding matches. † |
+| `version` | `const_char_ptr` | Caller's zlib version string checked for ABI compatibility during initialization. † |
+| `stream_size` | `int` | Caller's sizeof(z_stream), checked against the library's stream structure size. † |
 
 **LMX result type:** `int`.
 
@@ -1092,8 +1080,8 @@ Source: [zlib.h:1910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `level` | `int` | — |
-| `strategy` | `int` | — |
+| `level` | `int` | Compression effort level, including Z_DEFAULT_COMPRESSION; higher levels generally spend more work finding matches. † |
+| `strategy` | `int` | Z_* compression strategy selecting match-search and coding behavior for the data. † |
 
 **LMX result type:** `int`.
 
@@ -1129,8 +1117,8 @@ Source: [zlib.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `pending` | `@uint` | — |
-| `bits` | `@int` | — |
+| `pending` | `@uint` | Receives the number of output bytes generated but not yet delivered. † |
+| `bits` | `@int` | Receives the number of pending bits not yet forming a complete output byte. † |
 
 **LMX result type:** `int`.
 
@@ -1166,8 +1154,8 @@ Source: [zlib.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `bits` | `int` | — |
-| `value` | `int` | — |
+| `bits` | `int` | Number of low bits of value to insert into the raw-deflate output. † |
+| `value` | `int` | Integer whose requested low bits are inserted into the stream bit buffer. † |
 
 **LMX result type:** `int`.
 
@@ -1279,8 +1267,8 @@ Source: [zlib.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `dictionary` | `@const_Bytef` | — |
-| `dictLength` | `uInt` | — |
+| `dictionary` | `@const_Bytef` | Preset dictionary bytes used to initialize the compression or decompression history. † |
+| `dictLength` | `uInt` | Number of preset dictionary bytes. † |
 
 **LMX result type:** `int`.
 
@@ -1380,7 +1368,7 @@ Source: [zlib.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `head` | `gz_headerp` | — |
+| `head` | `gz_headerp` | Gzip header metadata to emit, including optional filename, comment, and extra data. † |
 
 **LMX result type:** `int`.
 
@@ -1417,10 +1405,10 @@ Source: [zlib.h:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `good_length` | `int` | — |
-| `max_lazy` | `int` | — |
-| `nice_length` | `int` | — |
-| `max_chain` | `int` | — |
+| `good_length` | `int` | Match length at which the search switches to a faster, shorter search. † |
+| `max_lazy` | `int` | Match-length threshold below which another position is searched for a better match. † |
+| `nice_length` | `int` | Match length sufficient to stop looking for a better match. † |
+| `max_chain` | `int` | Maximum number of hash-chain candidates examined during match search. † |
 
 **LMX result type:** `int`.
 
@@ -1474,7 +1462,7 @@ Source: [zlib.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `bits` | `@int` | — |
+| `bits` | `@int` | Receives the number of used bits in the last byte at the latest byte-boundary flush; zero if no such flush occurred. † |
 
 **LMX result type:** `int`.
 
@@ -1543,7 +1531,7 @@ Source: [crc32.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `size` | `uint` | — |
+| `size` | `uint` | Requested internal gzip file buffer size in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -1795,8 +1783,8 @@ Source: [gzread.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `int` | — |
-| `mode` | `const_char_ptr` | — |
+| `fd` | `int` | Existing file descriptor to wrap as a gzip stream. † |
+| `mode` | `const_char_ptr` | File open mode selecting read/write/append and optional compression level or strategy. † |
 
 **LMX result type:** `gzFile`.
 
@@ -1915,7 +1903,7 @@ Source: [gzlib.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `errnum` | `@int` | — |
+| `errnum` | `@int` | Receives the gzip stream's current zlib error code. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -1950,7 +1938,7 @@ Source: [gzlib.c:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `flush` | `int` | — |
+| `flush` | `int` | Z_* flush or completion mode controlling how the current stream operation stops or emits pending data. † |
 
 **LMX result type:** `int`.
 
@@ -1989,9 +1977,9 @@ Source: [gzwrite.c:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `voidp` | — |
-| `size` | `z_size_t` | — |
-| `nitems` | `z_size_t` | — |
+| `buf` | `voidp` | Destination for decompressed bytes; gzgets adds a C-string terminator. † |
+| `size` | `z_size_t` | Size in bytes of one transferred element. † |
+| `nitems` | `z_size_t` | Number of elements to transfer. † |
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
 
 **LMX result type:** `z_size_t`.
@@ -2055,9 +2043,9 @@ Source: [gzread.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `voidpc` | — |
-| `size` | `z_size_t` | — |
-| `nitems` | `z_size_t` | — |
+| `buf` | `voidpc` | Uncompressed source bytes to write through the gzip stream. † |
+| `size` | `z_size_t` | Size in bytes of one transferred element. † |
+| `nitems` | `z_size_t` | Number of elements to transfer. † |
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
 
 **LMX result type:** `z_size_t`.
@@ -2161,8 +2149,8 @@ Source: [zlib.h:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `buf` | `@char` | — |
-| `len` | `int` | — |
+| `buf` | `@char` | Destination for decompressed bytes; gzgets adds a C-string terminator. † |
+| `len` | `int` | Destination buffer capacity including space for the terminating zero. † |
 
 **LMX result type:** `@char`.
 
@@ -2268,7 +2256,7 @@ Source: [gzlib.c:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | File open mode selecting read/write/append and optional compression level or strategy. † |
 
 **LMX result type:** `gzFile`.
 
@@ -2301,7 +2289,7 @@ Source: [gzlib.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | File open mode selecting read/write/append and optional compression level or strategy. † |
 
 **LMX result type:** `gzFile`.
 
@@ -2335,8 +2323,8 @@ Source: [gzlib.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_wchar_t_ptr` | — |
-| `mode` | `const_char_ptr` | — |
+| `path` | `const_wchar_t_ptr` | Wide-character filesystem path of the gzip file. † |
+| `mode` | `const_char_ptr` | File open mode selecting read/write/append and optional compression level or strategy. † |
 
 **LMX result type:** `gzFile`.
 
@@ -2409,7 +2397,7 @@ Source: [zlib.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `c` | `int` | — |
+| `c` | `int` | Byte value to write or push back for the next read. † |
 
 **LMX result type:** `int`.
 
@@ -2453,7 +2441,7 @@ Source: [gzwrite.c:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Zero-terminated text to write without its terminating zero. † |
 
 **LMX result type:** `int`.
 
@@ -2500,8 +2488,8 @@ Source: [gzwrite.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `buf` | `voidp` | — |
-| `len` | `uint` | — |
+| `buf` | `voidp` | Destination for decompressed bytes; gzgets adds a C-string terminator. † |
+| `len` | `uint` | Number of uncompressed bytes requested from or supplied to the gzip stream. † |
 
 **LMX result type:** `int`.
 
@@ -2592,8 +2580,8 @@ Source: [gzlib.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `arg2` | `z_off_t` | — |
-| `arg3` | `int` | — |
+| `arg2` | `z_off_t` | Offset in the uncompressed data, interpreted relative to whence. † |
+| `arg3` | `int` | Seek origin such as SEEK_SET or SEEK_CUR in uncompressed coordinates. † |
 
 **LMX result type:** `z_off_t`.
 
@@ -2626,8 +2614,8 @@ Source: [gzlib.c:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `arg2` | `z_off64_t` | — |
-| `arg3` | `int` | — |
+| `arg2` | `z_off64_t` | Offset in the uncompressed data, interpreted relative to whence. † |
+| `arg3` | `int` | Seek origin such as SEEK_SET or SEEK_CUR in uncompressed coordinates. † |
 
 **LMX result type:** `z_off64_t`.
 
@@ -2660,8 +2648,8 @@ Source: [gzlib.c:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `level` | `int` | — |
-| `strategy` | `int` | — |
+| `level` | `int` | Compression effort level, including Z_DEFAULT_COMPRESSION; higher levels generally spend more work finding matches. † |
+| `strategy` | `int` | Z_* compression strategy selecting match-search and coding behavior for the data. † |
 
 **LMX result type:** `int`.
 
@@ -2764,7 +2752,7 @@ Source: [gzlib.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `int` | — |
+| `c` | `int` | Byte value to write or push back for the next read. † |
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
 
 **LMX result type:** `int`.
@@ -2843,8 +2831,8 @@ Source: [gzwrite.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `buf` | `voidpc` | — |
-| `len` | `uint` | — |
+| `buf` | `voidpc` | Uncompressed source bytes to write through the gzip stream. † |
+| `len` | `uint` | Number of uncompressed bytes requested from or supplied to the gzip stream. † |
 
 **LMX result type:** `int`.
 
@@ -2899,7 +2887,7 @@ Source: [gzwrite.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `flush` | `int` | — |
+| `flush` | `int` | Z_* flush or completion mode controlling how the current stream operation stops or emits pending data. † |
 
 **LMX result type:** `int`.
 
@@ -3028,10 +3016,10 @@ Source: [inflate.c:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `in` | `in_func` | — |
-| `in_desc` | `@void_FAR` | — |
-| `out` | `out_func` | — |
-| `out_desc` | `@void_FAR` | — |
+| `in` | `in_func` | Callback that supplies the next block of compressed input bytes. † |
+| `in_desc` | `@void_FAR` | Application context passed to the compressed-input callback. † |
+| `out` | `out_func` | Callback that consumes a block of decompressed output bytes. † |
+| `out_desc` | `@void_FAR` | Application context passed to the decompressed-output callback. † |
 
 **LMX result type:** `int`.
 
@@ -3175,10 +3163,10 @@ Source: [zlib.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `windowBits` | `int` | — |
-| `window` | `@unsigned_char_FAR` | — |
-| `version` | `const_char_ptr` | — |
-| `stream_size` | `int` | — |
+| `windowBits` | `int` | Base-two logarithm of the caller-supplied decompression window size. † |
+| `window` | `@unsigned_char_FAR` | Caller-provided buffer of 2^windowBits bytes used as the decompression sliding window. † |
+| `version` | `const_char_ptr` | Caller's zlib version string checked for ABI compatibility during initialization. † |
+| `stream_size` | `int` | Caller's sizeof(z_stream), checked against the library's stream structure size. † |
 
 **LMX result type:** `int`.
 
@@ -3432,8 +3420,8 @@ Source: [zlib.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `dictionary` | `@Bytef` | — |
-| `dictLength` | `@uInt` | — |
+| `dictionary` | `@Bytef` | Destination for the current sliding-window dictionary bytes. † |
+| `dictLength` | `@uInt` | Receives the number of dictionary bytes currently retained. † |
 
 **LMX result type:** `int`.
 
@@ -3473,7 +3461,7 @@ Source: [zlib.h:917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `head` | `gz_headerp` | — |
+| `head` | `gz_headerp` | Gzip header record to populate; its optional buffers receive extra data, filename, and comment. † |
 
 **LMX result type:** `int`.
 
@@ -3519,9 +3507,9 @@ Source: [zlib.h:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `windowBits` | `int` | — |
-| `version` | `const_char_ptr` | — |
-| `stream_size` | `int` | — |
+| `windowBits` | `int` | Window-size bound and zlib/gzip/raw wrapper acceptance mode for decompression. † |
+| `version` | `const_char_ptr` | Caller's zlib version string checked for ABI compatibility during initialization. † |
+| `stream_size` | `int` | Caller's sizeof(z_stream), checked against the library's stream structure size. † |
 
 **LMX result type:** `int`.
 
@@ -3552,8 +3540,8 @@ Source: [zlib.h:1921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `version` | `const_char_ptr` | — |
-| `stream_size` | `int` | — |
+| `version` | `const_char_ptr` | Caller's zlib version string checked for ABI compatibility during initialization. † |
+| `stream_size` | `int` | Caller's sizeof(z_stream), checked against the library's stream structure size. † |
 
 **LMX result type:** `int`.
 
@@ -3632,8 +3620,8 @@ Source: [zlib.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `bits` | `int` | — |
-| `value` | `int` | — |
+| `bits` | `int` | Number of low bits of value to prepend to compressed input; a negative value clears the bit buffer. † |
+| `value` | `int` | Integer whose requested low bits are inserted into the stream bit buffer. † |
 
 **LMX result type:** `int`.
 
@@ -3714,7 +3702,7 @@ Source: [zlib.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `windowBits` | `int` | — |
+| `windowBits` | `int` | Window-size bound and zlib/gzip/raw wrapper acceptance mode for decompression. † |
 
 **LMX result type:** `int`.
 
@@ -3780,8 +3768,8 @@ Source: [zlib.h:2050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `dictionary` | `@const_Bytef` | — |
-| `dictLength` | `uInt` | — |
+| `dictionary` | `@const_Bytef` | Preset dictionary bytes used to initialize the compression or decompression history. † |
+| `dictLength` | `uInt` | Number of preset dictionary bytes. † |
 
 **LMX result type:** `int`.
 
@@ -3930,7 +3918,7 @@ Source: [inflate.c:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Requests acceptance of invalid too-far match distances; effective only in a build enabling INFLATE_ALLOW_INVALID_DISTANCE_TOOFAR_ARRR. † |
 
 **LMX result type:** `int`.
 
@@ -3961,7 +3949,7 @@ Source: [zlib.h:2047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Enable or disable wrapper checksum validation during decompression. † |
 
 **LMX result type:** `int`.
 
@@ -4142,7 +4130,7 @@ Source: [zlib.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Zlib error code to translate to a diagnostic string. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4165,7 +4153,7 @@ archive\zlib\zError(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [zutil.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zutil.c#L136) · [zlib.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2043) · [zlib.h:2044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2044)
+Source: [zutil.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zutil.c#L136) · [zlib.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2043) · [zlib.h:2044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2044) · [zutil.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zutil.c#L139)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 

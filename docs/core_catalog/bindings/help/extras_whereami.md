@@ -16,8 +16,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@char` | Storage for the result produced by the operation. † |
-| `capacity` | `int` | — |
-| `dirname_length` | `@int` | — |
+| `capacity` | `int` | Capacity in bytes of the caller-provided path buffer. † |
+| `dirname_length` | `@int` | Optional output receiving the directory-prefix length within the returned path. † |
 
 **LMX result type:** `int`.
 
@@ -68,8 +68,8 @@ Source: [whereami.h:41](https://github.com/gpakosz/whereami/blob/dcb52a058dc1453
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@char` | Storage for the result produced by the operation. † |
-| `capacity` | `int` | — |
-| `dirname_length` | `@int` | — |
+| `capacity` | `int` | Capacity in bytes of the caller-provided path buffer. † |
+| `dirname_length` | `@int` | Optional output receiving the directory-prefix length within the returned path. † |
 
 **LMX result type:** `int`.
 

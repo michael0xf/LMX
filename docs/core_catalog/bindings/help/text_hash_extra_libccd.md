@@ -15,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ccd_real_t` | — |
-| `b` | `ccd_real_t` | — |
+| `a` | `ccd_real_t` | Real values compared using the library floating-point tolerance. † |
+| `b` | `ccd_real_t` | Real values compared using the library floating-point tolerance. † |
 
 **LMX result type:** `ccd_inline_int`.
 
@@ -48,9 +48,9 @@ Source: [vec3.h:109](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `o1` | `const_void_ptr` | — |
-| `o2` | `const_void_ptr` | — |
-| `dir` | `@ccd_vec3_t` | — |
+| `o1` | `const_void_ptr` | Object arguments of the initial-direction callback; the default implementation ignores them. † |
+| `o2` | `const_void_ptr` | Object arguments of the initial-direction callback; the default implementation ignores them. † |
+| `dir` | `@ccd_vec3_t` | Destination for the default initial search direction. † |
 
 ```c
 CCD_EXPORT void ccdFirstDirDefault ( const void * o1 , const void * o2 , ccd_vec3_t * dir )
@@ -80,9 +80,9 @@ Source: [ccd.h:72](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `const_void_ptr` | — |
-| `obj2` | `const_void_ptr` | — |
-| `ccd` | `@const_ccd_t` | — |
+| `obj1` | `const_void_ptr` | First or second convex object, interpreted by the support/center callbacks in ccd. † |
+| `obj2` | `const_void_ptr` | First or second convex object, interpreted by the support/center callbacks in ccd. † |
+| `ccd` | `@const_ccd_t` | Collision-query configuration: support/center callbacks, initial direction, iteration limit and geometric tolerances. † |
 
 **LMX result type:** `int`.
 
@@ -114,12 +114,12 @@ Source: [ccd.h:93](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `const_void_ptr` | — |
-| `obj2` | `const_void_ptr` | — |
-| `ccd` | `@const_ccd_t` | — |
-| `depth` | `@ccd_real_t` | — |
-| `dir` | `@ccd_vec3_t` | — |
-| `pos` | `@ccd_vec3_t` | — |
+| `obj1` | `const_void_ptr` | First or second convex object, interpreted by the support/center callbacks in ccd. † |
+| `obj2` | `const_void_ptr` | First or second convex object, interpreted by the support/center callbacks in ccd. † |
+| `ccd` | `@const_ccd_t` | Collision-query configuration: support/center callbacks, initial direction, iteration limit and geometric tolerances. † |
+| `depth` | `@ccd_real_t` | Output penetration distance for moving obj2 to touching contact with obj1. † |
+| `dir` | `@ccd_vec3_t` | Output direction in which obj2 is moved by depth to reach touching contact. † |
+| `pos` | `@ccd_vec3_t` | Output contact position in global coordinates. † |
 
 **LMX result type:** `int`.
 
@@ -158,10 +158,10 @@ Source: [ccd.h:110](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `const_void_ptr` | — |
-| `obj2` | `const_void_ptr` | — |
-| `ccd` | `@const_ccd_t` | — |
-| `sep` | `@ccd_vec3_t` | — |
+| `obj1` | `const_void_ptr` | First or second convex object, interpreted by the support/center callbacks in ccd. † |
+| `obj2` | `const_void_ptr` | First or second convex object, interpreted by the support/center callbacks in ccd. † |
+| `ccd` | `@const_ccd_t` | Collision-query configuration: support/center callbacks, initial direction, iteration limit and geometric tolerances. † |
+| `sep` | `@ccd_vec3_t` | Output minimum translation vector that separates obj2 from obj1. † |
 
 **LMX result type:** `int`.
 
@@ -193,7 +193,7 @@ Source: [ccd.h:99](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `val` | `ccd_real_t` | — |
+| `val` | `ccd_real_t` | Real value tested for near-zero magnitude or numerical sign. † |
 
 **LMX result type:** `ccd_inline_int`.
 
@@ -225,9 +225,9 @@ Source: [vec3.h:107](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `const_void_ptr` | — |
-| `obj2` | `const_void_ptr` | — |
-| `ccd` | `@const_ccd_t` | — |
+| `obj1` | `const_void_ptr` | First or second convex object, interpreted by the support/center callbacks in ccd. † |
+| `obj2` | `const_void_ptr` | First or second convex object, interpreted by the support/center callbacks in ccd. † |
+| `ccd` | `@const_ccd_t` | Collision-query configuration: support/center callbacks, initial direction, iteration limit and geometric tolerances. † |
 
 **LMX result type:** `int`.
 
@@ -259,12 +259,12 @@ Source: [ccd.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `const_void_ptr` | — |
-| `obj2` | `const_void_ptr` | — |
-| `ccd` | `@const_ccd_t` | — |
-| `depth` | `@ccd_real_t` | — |
-| `dir` | `@ccd_vec3_t` | — |
-| `pos` | `@ccd_vec3_t` | — |
+| `obj1` | `const_void_ptr` | First or second convex object, interpreted by the support/center callbacks in ccd. † |
+| `obj2` | `const_void_ptr` | First or second convex object, interpreted by the support/center callbacks in ccd. † |
+| `ccd` | `@const_ccd_t` | Collision-query configuration: support/center callbacks, initial direction, iteration limit and geometric tolerances. † |
+| `depth` | `@ccd_real_t` | Output penetration distance for moving obj2 to touching contact with obj1. † |
+| `dir` | `@ccd_vec3_t` | Output direction in which obj2 is moved by depth to reach touching contact. † |
+| `pos` | `@ccd_vec3_t` | Output contact position in global coordinates. † |
 
 **LMX result type:** `int`.
 
@@ -332,7 +332,7 @@ Source: [quat.h:40](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
+| `q` | `@ccd_quat_t` | Quaternion modified in place by inversion, normalization, scaling or right multiplication by q2. † |
 
 **LMX result type:** `ccd_inline_int`.
 
@@ -364,8 +364,8 @@ Source: [quat.h:60](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@ccd_quat_t` | — |
-| `src` | `@const_ccd_quat_t` | — |
+| `dest` | `@ccd_quat_t` | Destination quaternion for the inverse of src. † |
+| `src` | `@const_ccd_quat_t` | Source quaternion to invert. † |
 
 **LMX result type:** `ccd_inline_int`.
 
@@ -385,8 +385,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [quat.h:65](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L65)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatInvert2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L65)
 
 
@@ -397,7 +395,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@const_ccd_quat_t` | — |
+| `q` | `@const_ccd_quat_t` | Input quaternion whose norm is measured or whose rotation is applied to v. † |
 
 **LMX result type:** `ccd_inline_ccd_real_t`.
 
@@ -417,8 +415,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [quat.h:37](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatLen](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L37)
 
 
@@ -429,7 +425,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@const_ccd_quat_t` | — |
+| `q` | `@const_ccd_quat_t` | Input quaternion whose norm is measured or whose rotation is applied to v. † |
 
 **LMX result type:** `ccd_inline_ccd_real_t`.
 
@@ -461,8 +457,8 @@ Source: [quat.h:74](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
-| `q2` | `@const_ccd_quat_t` | — |
+| `q` | `@ccd_quat_t` | Quaternion modified in place by inversion, normalization, scaling or right multiplication by q2. † |
+| `q2` | `@const_ccd_quat_t` | Right quaternion factor in q = q*q2. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -494,9 +490,9 @@ Source: [quat.h:49](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
-| `a` | `@const_ccd_quat_t` | — |
-| `b` | `@const_ccd_quat_t` | — |
+| `q` | `@ccd_quat_t` | Destination quaternion receiving the supplied components, axis-angle rotation or product a*b. † |
+| `a` | `@const_ccd_quat_t` | Left (a) or right (b) factor of the quaternion product a*b. † |
+| `b` | `@const_ccd_quat_t` | Left (a) or right (b) factor of the quaternion product a*b. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -528,7 +524,7 @@ Source: [quat.h:54](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
+| `q` | `@ccd_quat_t` | Quaternion modified in place by inversion, normalization, scaling or right multiplication by q2. † |
 
 **LMX result type:** `ccd_inline_int`.
 
@@ -548,8 +544,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [quat.h:42](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatNormalize](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L42)
 
 
@@ -560,8 +554,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@ccd_vec3_t` | — |
-| `q` | `@const_ccd_quat_t` | — |
+| `v` | `@ccd_vec3_t` | Vector rotated in place by q. † |
+| `q` | `@const_ccd_quat_t` | Input quaternion whose norm is measured or whose rotation is applied to v. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -593,8 +587,8 @@ Source: [quat.h:68](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
-| `k` | `ccd_real_t` | — |
+| `q` | `@ccd_quat_t` | Quaternion modified in place by inversion, normalization, scaling or right multiplication by q2. † |
+| `k` | `ccd_real_t` | Scalar multiplier applied to every component. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -614,8 +608,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [quat.h:47](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatScale](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L47)
 
 
@@ -626,11 +618,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
-| `x` | `ccd_real_t` | — |
-| `y` | `ccd_real_t` | — |
-| `z` | `ccd_real_t` | — |
-| `w` | `ccd_real_t` | — |
+| `q` | `@ccd_quat_t` | Destination quaternion receiving the supplied components, axis-angle rotation or product a*b. † |
+| `x` | `ccd_real_t` | Corresponding explicitly supplied Cartesian or quaternion component. † |
+| `y` | `ccd_real_t` | Corresponding explicitly supplied Cartesian or quaternion component. † |
+| `z` | `ccd_real_t` | Corresponding explicitly supplied Cartesian or quaternion component. † |
+| `w` | `ccd_real_t` | Corresponding explicitly supplied Cartesian or quaternion component. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -650,8 +642,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [quat.h:39](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatSet](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L39)
 
 
@@ -662,9 +652,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
-| `angle` | `ccd_real_t` | — |
-| `axis` | `@const_ccd_vec3_t` | — |
+| `q` | `@ccd_quat_t` | Destination quaternion receiving the supplied components, axis-angle rotation or product a*b. † |
+| `angle` | `ccd_real_t` | Rotation angle in radians. † |
+| `axis` | `@const_ccd_vec3_t` | Axis vector defining the rotation. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -684,8 +674,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [quat.h:44](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L44)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatSetAngleAxis](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L44)
 
 
@@ -696,7 +684,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `val` | `ccd_real_t` | — |
+| `val` | `ccd_real_t` | Real value tested for near-zero magnitude or numerical sign. † |
 
 **LMX result type:** `ccd_inline_int`.
 
@@ -728,8 +716,8 @@ Source: [vec3.h:105](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@ccd_vec3_t` | — |
-| `w` | `@const_ccd_vec3_t` | — |
+| `v` | `@ccd_vec3_t` | Destination vector updated by adding w, subtracting w, or copying w, respectively. † |
+| `w` | `@const_ccd_vec3_t` | Source vector used as the addend, subtrahend or copied value. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -761,8 +749,8 @@ Source: [vec3.h:151](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@ccd_vec3_t` | — |
-| `w` | `@const_ccd_vec3_t` | — |
+| `v` | `@ccd_vec3_t` | Destination vector updated by adding w, subtracting w, or copying w, respectively. † |
+| `w` | `@const_ccd_vec3_t` | Source vector used as the addend, subtrahend or copied value. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -794,9 +782,9 @@ Source: [vec3.h:141](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@ccd_vec3_t` | — |
-| `a` | `@const_ccd_vec3_t` | — |
-| `b` | `@const_ccd_vec3_t` | — |
+| `d` | `@ccd_vec3_t` | Destination vector receiving a cross b. † |
+| `a` | `@const_ccd_vec3_t` | Input three-dimensional vectors used for the scalar product, distance, comparison or cross product. † |
+| `b` | `@const_ccd_vec3_t` | Input three-dimensional vectors used for the scalar product, distance, comparison or cross product. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -828,8 +816,8 @@ Source: [vec3.h:177](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_ccd_vec3_t` | — |
-| `b` | `@const_ccd_vec3_t` | — |
+| `a` | `@const_ccd_vec3_t` | Input three-dimensional vectors used for the scalar product, distance, comparison or cross product. † |
+| `b` | `@const_ccd_vec3_t` | Input three-dimensional vectors used for the scalar product, distance, comparison or cross product. † |
 
 **LMX result type:** `ccd_inline_ccd_real_t`.
 
@@ -861,8 +849,8 @@ Source: [vec3.h:133](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_ccd_vec3_t` | — |
-| `b` | `@const_ccd_vec3_t` | — |
+| `a` | `@const_ccd_vec3_t` | Input three-dimensional vectors used for the scalar product, distance, comparison or cross product. † |
+| `b` | `@const_ccd_vec3_t` | Input three-dimensional vectors used for the scalar product, distance, comparison or cross product. † |
 
 **LMX result type:** `ccd_inline_ccd_real_t`.
 
@@ -894,8 +882,8 @@ Source: [vec3.h:172](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_ccd_vec3_t` | — |
-| `b` | `@const_ccd_vec3_t` | — |
+| `a` | `@const_ccd_vec3_t` | Input three-dimensional vectors used for the scalar product, distance, comparison or cross product. † |
+| `b` | `@const_ccd_vec3_t` | Input three-dimensional vectors used for the scalar product, distance, comparison or cross product. † |
 
 **LMX result type:** `ccd_inline_int`.
 
@@ -927,7 +915,7 @@ Source: [vec3.h:123](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@const_ccd_vec3_t` | — |
+| `v` | `@const_ccd_vec3_t` | Three-component vector whose selected coordinate or squared norm is read. † |
 
 **LMX result type:** `ccd_inline_ccd_real_t`.
 
@@ -959,7 +947,7 @@ Source: [vec3.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@ccd_vec3_t` | — |
+| `d` | `@ccd_vec3_t` | Vector scaled in place or normalized to unit length. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -991,10 +979,10 @@ Source: [vec3.h:166](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `P` | `@const_ccd_vec3_t` | — |
-| `a` | `@const_ccd_vec3_t` | — |
-| `b` | `@const_ccd_vec3_t` | — |
-| `witness` | `@ccd_vec3_t` | — |
+| `P` | `@const_ccd_vec3_t` | Point whose squared distance to the segment or triangle is measured. † |
+| `a` | `@const_ccd_vec3_t` | Endpoint of the segment or vertex of the triangle used for the distance query. † |
+| `b` | `@const_ccd_vec3_t` | Endpoint of the segment or vertex of the triangle used for the distance query. † |
+| `witness` | `@ccd_vec3_t` | Destination for the closest point on the segment or triangle. † |
 
 **LMX result type:** `ccd_real_t`.
 
@@ -1026,11 +1014,11 @@ Source: [vec3.h:183](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `P` | `@const_ccd_vec3_t` | — |
-| `a` | `@const_ccd_vec3_t` | — |
-| `b` | `@const_ccd_vec3_t` | — |
-| `c` | `@const_ccd_vec3_t` | — |
-| `witness` | `@ccd_vec3_t` | — |
+| `P` | `@const_ccd_vec3_t` | Point whose squared distance to the segment or triangle is measured. † |
+| `a` | `@const_ccd_vec3_t` | Endpoint of the segment or vertex of the triangle used for the distance query. † |
+| `b` | `@const_ccd_vec3_t` | Endpoint of the segment or vertex of the triangle used for the distance query. † |
+| `c` | `@const_ccd_vec3_t` | Endpoint of the segment or vertex of the triangle used for the distance query. † |
+| `witness` | `@ccd_vec3_t` | Destination for the closest point on the segment or triangle. † |
 
 **LMX result type:** `ccd_real_t`.
 
@@ -1062,8 +1050,8 @@ Source: [vec3.h:193](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@ccd_vec3_t` | — |
-| `k` | `ccd_real_t` | — |
+| `d` | `@ccd_vec3_t` | Vector scaled in place or normalized to unit length. † |
+| `k` | `ccd_real_t` | Scalar multiplier applied to every component. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -1095,10 +1083,10 @@ Source: [vec3.h:161](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@ccd_vec3_t` | — |
-| `x` | `ccd_real_t` | — |
-| `y` | `ccd_real_t` | — |
-| `z` | `ccd_real_t` | — |
+| `v` | `@ccd_vec3_t` | Destination vector receiving the supplied x, y and z components. † |
+| `x` | `ccd_real_t` | Corresponding explicitly supplied Cartesian or quaternion component. † |
+| `y` | `ccd_real_t` | Corresponding explicitly supplied Cartesian or quaternion component. † |
+| `z` | `ccd_real_t` | Corresponding explicitly supplied Cartesian or quaternion component. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -1118,8 +1106,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vec3.h:139](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L139)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Set](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L139)
 
 
@@ -1130,8 +1116,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@ccd_vec3_t` | — |
-| `w` | `@const_ccd_vec3_t` | — |
+| `v` | `@ccd_vec3_t` | Destination vector updated by adding w, subtracting w, or copying w, respectively. † |
+| `w` | `@const_ccd_vec3_t` | Source vector used as the addend, subtrahend or copied value. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -1163,9 +1149,9 @@ Source: [vec3.h:146](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@ccd_vec3_t` | — |
-| `v` | `@const_ccd_vec3_t` | — |
-| `w` | `@const_ccd_vec3_t` | — |
+| `d` | `@ccd_vec3_t` | Destination vector receiving v minus w. † |
+| `v` | `@const_ccd_vec3_t` | Minuend vector in v minus w. † |
+| `w` | `@const_ccd_vec3_t` | Source vector used as the addend, subtrahend or copied value. † |
 
 **LMX result type:** `ccd_inline_void`.
 
@@ -1197,7 +1183,7 @@ Source: [vec3.h:156](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@const_ccd_vec3_t` | — |
+| `v` | `@const_ccd_vec3_t` | Three-component vector whose selected coordinate or squared norm is read. † |
 
 **LMX result type:** `ccd_inline_ccd_real_t`.
 
@@ -1217,8 +1203,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vec3.h:119](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L119)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3X](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L119)
 
 
@@ -1229,7 +1213,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@const_ccd_vec3_t` | — |
+| `v` | `@const_ccd_vec3_t` | Three-component vector whose selected coordinate or squared norm is read. † |
 
 **LMX result type:** `ccd_inline_ccd_real_t`.
 
@@ -1249,8 +1233,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vec3.h:120](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L120)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Y](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L120)
 
 
@@ -1261,7 +1243,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@const_ccd_vec3_t` | — |
+| `v` | `@const_ccd_vec3_t` | Three-component vector whose selected coordinate or squared norm is read. † |
 
 **LMX result type:** `ccd_inline_ccd_real_t`.
 
@@ -1280,7 +1262,5 @@ geo\collision\libccd\ccdVec3Z(input_v)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [vec3.h:121](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L121)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Z](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L121)

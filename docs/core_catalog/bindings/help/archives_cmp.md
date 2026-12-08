@@ -16,10 +16,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `buf` | `@` | — |
-| `read` | `cmp_reader` | — |
-| `skip` | `cmp_skipper` | — |
-| `write` | `cmp_writer` | — |
+| `buf` | `@` | Application I/O state stored in ctx.buf for the supplied reader, skipper and writer callbacks. † |
+| `read` | `cmp_reader` | Callback that reads the requested number of bytes through the CMP context. † |
+| `skip` | `cmp_skipper` | Callback that skips the requested number of input bytes. † |
+| `write` | `cmp_writer` | Callback that writes the supplied bytes through the CMP context. † |
 
 ```c
 void cmp_init ( cmp_ctx_t * ctx , void * buf , cmp_reader read , cmp_skipper skip , cmp_writer write )
@@ -88,7 +88,7 @@ Source: [cmp.h:144](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `size` | `@uint32_t` | — |
+| `size` | `@uint32_t` | Destination receiving the element count declared by the MessagePack array header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -119,7 +119,7 @@ Source: [cmp.h:546](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `size` | `@uint32_t` | — |
+| `size` | `@uint32_t` | Destination receiving the payload length in bytes from the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -150,7 +150,7 @@ Source: [cmp.h:545](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `b` | `@native_bool` | — |
+| `b` | `@native_bool` | Destination receiving the decoded MessagePack Boolean value. † |
 
 **LMX result type:** `native_bool`.
 
@@ -181,7 +181,7 @@ Source: [cmp.h:543](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `c` | `@int8_t` | — |
+| `c` | `@int8_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -212,7 +212,7 @@ Source: [cmp.h:531](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `d` | `@double` | — |
+| `d` | `@double` | Destination receiving the decoded MessagePack floating-point number. † |
 
 **LMX result type:** `native_bool`.
 
@@ -243,8 +243,8 @@ Source: [cmp.h:542](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `type` | `@int8_t` | — |
-| `size` | `@uint32_t` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `size` | `@uint32_t` | Destination receiving the payload length in bytes from the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -275,7 +275,7 @@ Source: [cmp.h:548](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `f` | `@float` | — |
+| `f` | `@float` | Destination receiving the decoded MessagePack floating-point number. † |
 
 **LMX result type:** `native_bool`.
 
@@ -306,7 +306,7 @@ Source: [cmp.h:541](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `i` | `@int32_t` | — |
+| `i` | `@int32_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -337,7 +337,7 @@ Source: [cmp.h:533](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `d` | `@int64_t` | — |
+| `d` | `@int64_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -368,7 +368,7 @@ Source: [cmp.h:534](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `size` | `@uint32_t` | — |
+| `size` | `@uint32_t` | Destination receiving the number of key/value pairs declared by the MessagePack map header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -399,7 +399,7 @@ Source: [cmp.h:547](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `s` | `@int16_t` | — |
+| `s` | `@int16_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -430,7 +430,7 @@ Source: [cmp.h:532](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `d` | `@int64_t` | — |
+| `d` | `@int64_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -461,7 +461,7 @@ Source: [cmp.h:535](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `size` | `@uint32_t` | — |
+| `size` | `@uint32_t` | Destination receiving the payload length in bytes from the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -492,7 +492,7 @@ Source: [cmp.h:544](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `c` | `@uint8_t` | — |
+| `c` | `@uint8_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -523,7 +523,7 @@ Source: [cmp.h:536](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `i` | `@uint32_t` | — |
+| `i` | `@uint32_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -554,7 +554,7 @@ Source: [cmp.h:538](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `u` | `@uint64_t` | — |
+| `u` | `@uint64_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -585,7 +585,7 @@ Source: [cmp.h:540](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `u` | `@uint64_t` | — |
+| `u` | `@uint64_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -616,7 +616,7 @@ Source: [cmp.h:539](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `s` | `@uint16_t` | — |
+| `s` | `@uint16_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1231,8 +1231,8 @@ Source: [cmp.h:517](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `data` | `@` | — |
-| `buf_size` | `uint32_t` | — |
+| `data` | `@` | Destination storage for the MessagePack string, binary or extension payload read through ctx. † |
+| `buf_size` | `uint32_t` | Capacity of data in bytes; string conversion requires room for a final zero byte. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1264,8 +1264,8 @@ Source: [cmp.h:551](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `data` | `@char` | — |
-| `buf_size` | `uint32_t` | — |
+| `data` | `@char` | Destination storage for the MessagePack string, binary or extension payload read through ctx. † |
+| `buf_size` | `uint32_t` | Capacity of data in bytes; string conversion requires room for a final zero byte. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1296,7 +1296,7 @@ Source: [cmp.h:550](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `@uint32_t` | — |
+| `size` | `@uint32_t` | Destination receiving the element count declared by the MessagePack array header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1329,8 +1329,8 @@ Source: [cmp.h:311](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `data` | `@` | — |
-| `size` | `@uint32_t` | — |
+| `data` | `@` | Destination storage for the MessagePack string, binary or extension payload read through ctx. † |
+| `size` | `@uint32_t` | On entry, capacity of data in bytes; after a successful read, the payload length. A string additionally needs room for its terminating zero. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1363,7 +1363,7 @@ Source: [cmp.h:308](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `@uint32_t` | — |
+| `size` | `@uint32_t` | Destination receiving the payload length in bytes from the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1396,7 +1396,7 @@ Source: [cmp.h:305](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `b` | `@native_bool` | — |
+| `b` | `@native_bool` | Destination receiving the decoded MessagePack Boolean value. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1429,7 +1429,7 @@ Source: [cmp.h:287](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `b` | `@uint8_t` | — |
+| `b` | `@uint8_t` | Destination receiving the decoded MessagePack Boolean value. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1462,7 +1462,7 @@ Source: [cmp.h:290](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `@int8_t` | — |
+| `c` | `@int8_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1495,7 +1495,7 @@ Source: [cmp.h:246](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `d` | `@double` | — |
+| `d` | `@double` | Destination receiving the decoded MessagePack floating-point number. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1528,7 +1528,7 @@ Source: [cmp.h:276](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `d` | `@double` | — |
+| `d` | `@double` | Destination receiving the decoded MessagePack floating-point number. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1559,9 +1559,9 @@ Source: [cmp.h:484](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
-| `size` | `@uint32_t` | — |
-| `data` | `@` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `size` | `@uint32_t` | Destination receiving the extension payload length in bytes; data must have sufficient storage for that payload. † |
+| `data` | `@` | Destination storage for the MessagePack string, binary or extension payload read through ctx. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1594,9 +1594,9 @@ Source: [cmp.h:320](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
-| `size` | `@uint16_t` | — |
-| `data` | `@` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `size` | `@uint16_t` | Destination receiving the extension payload length in bytes; data must have sufficient storage for that payload. † |
+| `data` | `@` | Destination storage for the MessagePack string, binary or extension payload read through ctx. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1627,8 +1627,8 @@ Source: [cmp.h:501](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
-| `size` | `@uint16_t` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `size` | `@uint16_t` | Destination receiving the payload length in bytes from the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1659,9 +1659,9 @@ Source: [cmp.h:500](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
-| `size` | `@uint32_t` | — |
-| `data` | `@` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `size` | `@uint32_t` | Destination receiving the extension payload length in bytes; data must have sufficient storage for that payload. † |
+| `data` | `@` | Destination storage for the MessagePack string, binary or extension payload read through ctx. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1692,8 +1692,8 @@ Source: [cmp.h:503](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
-| `size` | `@uint32_t` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `size` | `@uint32_t` | Destination receiving the payload length in bytes from the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1724,9 +1724,9 @@ Source: [cmp.h:502](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
-| `size` | `@uint8_t` | — |
-| `data` | `@` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `size` | `@uint8_t` | Destination receiving the extension payload length in bytes; data must have sufficient storage for that payload. † |
+| `data` | `@` | Destination storage for the MessagePack string, binary or extension payload read through ctx. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1757,8 +1757,8 @@ Source: [cmp.h:499](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
-| `size` | `@uint8_t` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `size` | `@uint8_t` | Destination receiving the payload length in bytes from the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1789,8 +1789,8 @@ Source: [cmp.h:498](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
-| `size` | `@uint32_t` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `size` | `@uint32_t` | Destination receiving the payload length in bytes from the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1823,8 +1823,8 @@ Source: [cmp.h:317](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
-| `data` | `@` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `data` | `@` | Destination storage for the MessagePack string, binary or extension payload read through ctx. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1855,8 +1855,8 @@ Source: [cmp.h:488](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
-| `data` | `@` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `data` | `@` | Destination storage for the MessagePack string, binary or extension payload read through ctx. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1887,7 +1887,7 @@ Source: [cmp.h:496](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1918,7 +1918,7 @@ Source: [cmp.h:495](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1949,8 +1949,8 @@ Source: [cmp.h:487](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
-| `data` | `@` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `data` | `@` | Destination storage for the MessagePack string, binary or extension payload read through ctx. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1981,7 +1981,7 @@ Source: [cmp.h:490](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2012,8 +2012,8 @@ Source: [cmp.h:489](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
-| `data` | `@` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `data` | `@` | Destination storage for the MessagePack string, binary or extension payload read through ctx. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2044,7 +2044,7 @@ Source: [cmp.h:492](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2075,8 +2075,8 @@ Source: [cmp.h:491](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
-| `data` | `@` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
+| `data` | `@` | Destination storage for the MessagePack string, binary or extension payload read through ctx. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2107,7 +2107,7 @@ Source: [cmp.h:494](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `@int8_t` | — |
+| `type` | `@int8_t` | Destination receiving the signed MessagePack extension type tag. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2138,7 +2138,7 @@ Source: [cmp.h:493](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `f` | `@float` | — |
+| `f` | `@float` | Destination receiving the decoded MessagePack floating-point number. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2169,7 +2169,7 @@ Source: [cmp.h:483](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `i` | `@int32_t` | — |
+| `i` | `@int32_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2202,7 +2202,7 @@ Source: [cmp.h:252](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `d` | `@int64_t` | — |
+| `d` | `@int64_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2235,7 +2235,7 @@ Source: [cmp.h:258](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `d` | `@int64_t` | — |
+| `d` | `@int64_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2268,7 +2268,7 @@ Source: [cmp.h:255](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `@uint32_t` | — |
+| `size` | `@uint32_t` | Destination receiving the number of key/value pairs declared by the MessagePack map header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2301,7 +2301,7 @@ Source: [cmp.h:314](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `@int8_t` | — |
+| `c` | `@int8_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2397,7 +2397,7 @@ Source: [cmp.h:323](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `@uint8_t` | — |
+| `c` | `@uint8_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2428,7 +2428,7 @@ Source: [cmp.h:467](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `s` | `@int16_t` | — |
+| `s` | `@int16_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2459,7 +2459,7 @@ Source: [cmp.h:472](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `i` | `@int32_t` | — |
+| `i` | `@int32_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2490,7 +2490,7 @@ Source: [cmp.h:473](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `l` | `@int64_t` | — |
+| `l` | `@int64_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2521,7 +2521,7 @@ Source: [cmp.h:474](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `@int8_t` | — |
+| `c` | `@int8_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2552,7 +2552,7 @@ Source: [cmp.h:471](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `@int8_t` | — |
+| `c` | `@int8_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2583,7 +2583,7 @@ Source: [cmp.h:470](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `s` | `@int16_t` | — |
+| `s` | `@int16_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2616,8 +2616,8 @@ Source: [cmp.h:249](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `data` | `@char` | — |
-| `size` | `@uint32_t` | — |
+| `data` | `@char` | Destination storage for the MessagePack string, binary or extension payload read through ctx. † |
+| `size` | `@uint32_t` | On entry, capacity of data in bytes; after a successful read, the payload length. A string additionally needs room for its terminating zero. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2650,7 +2650,7 @@ Source: [cmp.h:299](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `@uint32_t` | — |
+| `size` | `@uint32_t` | Destination receiving the payload length in bytes from the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2683,7 +2683,7 @@ Source: [cmp.h:296](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `s` | `@uint16_t` | — |
+| `s` | `@uint16_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2714,7 +2714,7 @@ Source: [cmp.h:478](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `i` | `@uint32_t` | — |
+| `i` | `@uint32_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2745,7 +2745,7 @@ Source: [cmp.h:479](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `l` | `@uint64_t` | — |
+| `l` | `@uint64_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2776,7 +2776,7 @@ Source: [cmp.h:480](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `@uint8_t` | — |
+| `c` | `@uint8_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2807,7 +2807,7 @@ Source: [cmp.h:477](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `@uint8_t` | — |
+| `c` | `@uint8_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2840,7 +2840,7 @@ Source: [cmp.h:261](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `@uint8_t` | — |
+| `c` | `@uint8_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2871,7 +2871,7 @@ Source: [cmp.h:476](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `i` | `@uint32_t` | — |
+| `i` | `@uint32_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2904,7 +2904,7 @@ Source: [cmp.h:267](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `u` | `@uint64_t` | — |
+| `u` | `@uint64_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2937,7 +2937,7 @@ Source: [cmp.h:273](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `u` | `@uint64_t` | — |
+| `u` | `@uint64_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2970,7 +2970,7 @@ Source: [cmp.h:270](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `s` | `@uint16_t` | — |
+| `s` | `@uint16_t` | Destination receiving the decoded MessagePack integer. Assigned only after the type/range check succeeds. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3074,7 +3074,7 @@ Source: [cmp.h:338](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `obj` | `@cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
-| `limit` | `uint32_t` | — |
+| `limit` | `uint32_t` | Maximum allowed nesting depth while skipping a MessagePack object. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3223,7 +3223,7 @@ Source: [cmp.h:141](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint32_t` | — |
+| `size` | `uint32_t` | Number of elements declared by the MessagePack array header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3256,7 +3256,7 @@ Source: [cmp.h:220](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint16_t` | — |
+| `size` | `uint16_t` | Number of elements declared by the MessagePack array header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3287,7 +3287,7 @@ Source: [cmp.h:439](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint32_t` | — |
+| `size` | `uint32_t` | Number of elements declared by the MessagePack array header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3318,8 +3318,8 @@ Source: [cmp.h:440](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `data` | `const_void_ptr` | — |
-| `size` | `uint32_t` | — |
+| `data` | `const_void_ptr` | Payload bytes to serialize after the MessagePack header. † |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3352,8 +3352,8 @@ Source: [cmp.h:211](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `data` | `const_void_ptr` | — |
-| `size` | `uint16_t` | — |
+| `data` | `const_void_ptr` | Payload bytes to serialize after the MessagePack header. † |
+| `size` | `uint16_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3384,7 +3384,7 @@ Source: [cmp.h:434](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint16_t` | — |
+| `size` | `uint16_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3415,8 +3415,8 @@ Source: [cmp.h:433](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `data` | `const_void_ptr` | — |
-| `size` | `uint32_t` | — |
+| `data` | `const_void_ptr` | Payload bytes to serialize after the MessagePack header. † |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3447,7 +3447,7 @@ Source: [cmp.h:436](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint32_t` | — |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3478,8 +3478,8 @@ Source: [cmp.h:435](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `data` | `const_void_ptr` | — |
-| `size` | `uint8_t` | — |
+| `data` | `const_void_ptr` | Payload bytes to serialize after the MessagePack header. † |
+| `size` | `uint8_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3510,7 +3510,7 @@ Source: [cmp.h:432](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint8_t` | — |
+| `size` | `uint8_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3541,7 +3541,7 @@ Source: [cmp.h:431](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint32_t` | — |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3574,7 +3574,7 @@ Source: [cmp.h:214](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `b` | `native_bool` | — |
+| `b` | `native_bool` | Value to encode as a MessagePack Boolean value. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3607,7 +3607,7 @@ Source: [cmp.h:173](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `d` | `double` | — |
+| `d` | `double` | Value to encode as a MessagePack floating-point number. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3640,7 +3640,7 @@ Source: [cmp.h:156](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `d` | `double` | — |
+| `d` | `double` | Value to encode as a MessagePack floating-point number. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3671,9 +3671,9 @@ Source: [cmp.h:419](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
-| `size` | `uint32_t` | — |
-| `data` | `const_void_ptr` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
+| `data` | `const_void_ptr` | Payload bytes to serialize after the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3706,9 +3706,9 @@ Source: [cmp.h:226](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
-| `size` | `uint16_t` | — |
-| `data` | `const_void_ptr` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
+| `size` | `uint16_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
+| `data` | `const_void_ptr` | Payload bytes to serialize after the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3739,8 +3739,8 @@ Source: [cmp.h:461](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
-| `size` | `uint16_t` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
+| `size` | `uint16_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3771,9 +3771,9 @@ Source: [cmp.h:460](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
-| `size` | `uint32_t` | — |
-| `data` | `const_void_ptr` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
+| `data` | `const_void_ptr` | Payload bytes to serialize after the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3804,8 +3804,8 @@ Source: [cmp.h:464](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
-| `size` | `uint32_t` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3836,9 +3836,9 @@ Source: [cmp.h:463](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
-| `size` | `uint8_t` | — |
-| `data` | `const_void_ptr` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
+| `size` | `uint8_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
+| `data` | `const_void_ptr` | Payload bytes to serialize after the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3869,8 +3869,8 @@ Source: [cmp.h:458](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
-| `size` | `uint8_t` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
+| `size` | `uint8_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3901,8 +3901,8 @@ Source: [cmp.h:457](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
-| `size` | `uint32_t` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3967,7 +3967,7 @@ Source: [cmp.h:170](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint8_t` | — |
+| `size` | `uint8_t` | Number of elements declared by the MessagePack array header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3998,8 +3998,8 @@ Source: [cmp.h:438](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
-| `data` | `const_void_ptr` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
+| `data` | `const_void_ptr` | Payload bytes to serialize after the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4030,8 +4030,8 @@ Source: [cmp.h:447](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
-| `data` | `const_void_ptr` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
+| `data` | `const_void_ptr` | Payload bytes to serialize after the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4062,7 +4062,7 @@ Source: [cmp.h:455](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4093,7 +4093,7 @@ Source: [cmp.h:454](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4124,8 +4124,8 @@ Source: [cmp.h:446](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
-| `data` | `const_void_ptr` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
+| `data` | `const_void_ptr` | Payload bytes to serialize after the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4156,7 +4156,7 @@ Source: [cmp.h:449](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4187,8 +4187,8 @@ Source: [cmp.h:448](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
-| `data` | `const_void_ptr` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
+| `data` | `const_void_ptr` | Payload bytes to serialize after the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4219,7 +4219,7 @@ Source: [cmp.h:451](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4250,8 +4250,8 @@ Source: [cmp.h:450](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
-| `data` | `const_void_ptr` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
+| `data` | `const_void_ptr` | Payload bytes to serialize after the MessagePack header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4282,7 +4282,7 @@ Source: [cmp.h:453](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `type` | `int8_t` | — |
+| `type` | `int8_t` | Signed MessagePack extension type tag written to the extension header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4313,7 +4313,7 @@ Source: [cmp.h:452](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint8_t` | — |
+| `size` | `uint8_t` | Number of key/value pairs declared by the MessagePack map header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4344,8 +4344,8 @@ Source: [cmp.h:442](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `data` | `const_char_ptr` | — |
-| `size` | `uint8_t` | — |
+| `data` | `const_char_ptr` | Payload bytes to serialize after the MessagePack header. † |
+| `size` | `uint8_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4376,7 +4376,7 @@ Source: [cmp.h:423](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint8_t` | — |
+| `size` | `uint8_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4407,7 +4407,7 @@ Source: [cmp.h:422](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `f` | `float` | — |
+| `f` | `float` | Value to encode as a MessagePack floating-point number. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4438,7 +4438,7 @@ Source: [cmp.h:418](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `d` | `int64_t` | — |
+| `d` | `int64_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4471,7 +4471,7 @@ Source: [cmp.h:150](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint32_t` | — |
+| `size` | `uint32_t` | Number of key/value pairs declared by the MessagePack map header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4504,7 +4504,7 @@ Source: [cmp.h:223](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint16_t` | — |
+| `size` | `uint16_t` | Number of key/value pairs declared by the MessagePack map header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4535,7 +4535,7 @@ Source: [cmp.h:443](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint32_t` | — |
+| `size` | `uint32_t` | Number of key/value pairs declared by the MessagePack map header. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4566,7 +4566,7 @@ Source: [cmp.h:444](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `int8_t` | — |
+| `c` | `int8_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4695,7 +4695,7 @@ Source: [cmp.h:239](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `uint8_t` | — |
+| `c` | `uint8_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4726,7 +4726,7 @@ Source: [cmp.h:402](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `s` | `int16_t` | — |
+| `s` | `int16_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4757,7 +4757,7 @@ Source: [cmp.h:407](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `i` | `int32_t` | — |
+| `i` | `int32_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4788,7 +4788,7 @@ Source: [cmp.h:408](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `l` | `int64_t` | — |
+| `l` | `int64_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4819,7 +4819,7 @@ Source: [cmp.h:409](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `int8_t` | — |
+| `c` | `int8_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4850,7 +4850,7 @@ Source: [cmp.h:406](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `int8_t` | — |
+| `c` | `int8_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4881,8 +4881,8 @@ Source: [cmp.h:405](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `data` | `const_char_ptr` | — |
-| `size` | `uint32_t` | — |
+| `data` | `const_char_ptr` | Payload bytes to serialize after the MessagePack header. † |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4915,8 +4915,8 @@ Source: [cmp.h:182](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `data` | `const_char_ptr` | — |
-| `size` | `uint16_t` | — |
+| `data` | `const_char_ptr` | Payload bytes to serialize after the MessagePack header. † |
+| `size` | `uint16_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4947,7 +4947,7 @@ Source: [cmp.h:427](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint16_t` | — |
+| `size` | `uint16_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4978,8 +4978,8 @@ Source: [cmp.h:426](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `data` | `const_char_ptr` | — |
-| `size` | `uint32_t` | — |
+| `data` | `const_char_ptr` | Payload bytes to serialize after the MessagePack header. † |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5010,7 +5010,7 @@ Source: [cmp.h:429](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint32_t` | — |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5041,8 +5041,8 @@ Source: [cmp.h:428](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `data` | `const_char_ptr` | — |
-| `size` | `uint8_t` | — |
+| `data` | `const_char_ptr` | Payload bytes to serialize after the MessagePack header. † |
+| `size` | `uint8_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5073,7 +5073,7 @@ Source: [cmp.h:425](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint8_t` | — |
+| `size` | `uint8_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5104,7 +5104,7 @@ Source: [cmp.h:424](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint32_t` | — |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5137,7 +5137,7 @@ Source: [cmp.h:196](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `size` | `uint32_t` | — |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5170,8 +5170,8 @@ Source: [cmp.h:202](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `data` | `const_char_ptr` | — |
-| `size` | `uint32_t` | — |
+| `data` | `const_char_ptr` | Payload bytes to serialize after the MessagePack header. † |
+| `size` | `uint32_t` | Payload length in bytes recorded in the MessagePack header; a string terminator is not part of that length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5236,7 +5236,7 @@ Source: [cmp.h:167](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `s` | `uint16_t` | — |
+| `s` | `uint16_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5267,7 +5267,7 @@ Source: [cmp.h:413](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `i` | `uint32_t` | — |
+| `i` | `uint32_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5298,7 +5298,7 @@ Source: [cmp.h:414](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `l` | `uint64_t` | — |
+| `l` | `uint64_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5329,7 +5329,7 @@ Source: [cmp.h:415](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `uint8_t` | — |
+| `c` | `uint8_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5360,7 +5360,7 @@ Source: [cmp.h:412](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `b` | `uint8_t` | — |
+| `b` | `uint8_t` | Value to encode as a MessagePack Boolean value. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5393,7 +5393,7 @@ Source: [cmp.h:176](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `c` | `uint8_t` | — |
+| `c` | `uint8_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5424,7 +5424,7 @@ Source: [cmp.h:411](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
-| `u` | `uint64_t` | — |
+| `u` | `uint64_t` | Value to encode as a MessagePack integer. Its value is serialized by the context writer. † |
 
 **LMX result type:** `native_bool`.
 

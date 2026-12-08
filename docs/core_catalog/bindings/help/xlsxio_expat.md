@@ -43,7 +43,7 @@ Source: [expat.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `enum_XML_Error` | — |
+| `code` | `enum_XML_Error` | Expat parse-error code whose explanatory text is requested. † |
 
 **LMX result type:** `@const_XML_LChar`.
 
@@ -82,8 +82,6 @@ document\markup\expat\XML_ErrorString(input_code)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [expat.h:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1035) · [elements.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L110)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
 
@@ -156,8 +154,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `context` | `@const_XML_Char` | — |
-| `encoding` | `@const_XML_Char` | — |
+| `context` | `@const_XML_Char` | Entity-reference context supplied by the external-entity callback, including namespace and open-entity information. † |
+| `encoding` | `@const_XML_Char` | Explicit input character-encoding name, or null to use XML encoding detection where permitted. † |
 
 **LMX result type:** `XML_Parser`.
 
@@ -188,7 +186,7 @@ Source: [expat.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `model` | `@XML_Content` | — |
+| `model` | `@XML_Content` | Element-content model allocated for an element-declaration callback to release. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_FreeContentModel ( XML_Parser parser , XML_Content * model )
@@ -267,7 +265,7 @@ Source: [expat.h:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `len` | `int` | — |
+| `len` | `int` | Minimum writable byte capacity requested for the next input chunk. † |
 
 **LMX result type:** `@`.
 
@@ -318,7 +316,7 @@ Source: [expat.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Minimum writable byte capacity requested for the next input chunk. † |
 
 **LMX result type:** `@`.
 
@@ -695,8 +693,8 @@ Source: [expat.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `offset` | `@int` | — |
-| `size` | `@int` | — |
+| `offset` | `@int` | Receives the current parse position as a byte offset inside the returned context buffer. † |
+| `size` | `@int` | Receives the total byte length of the available input-context buffer. † |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI ( const char * ) XML_GetInputContext ( XML_Parser parser , int * offset , int * size )
@@ -721,8 +719,8 @@ Source: [xmlparse.c:2998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `offset` | `@int64_t` | — |
-| `size` | `@uint64_t` | — |
+| `offset` | `@int64_t` | Receives the current parse position as a byte offset inside the returned context buffer. † |
+| `size` | `@uint64_t` | Receives the total byte length of the available input-context buffer. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -753,7 +751,7 @@ Source: [expat.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `status` | `@XML_ParsingStatus` | — |
+| `status` | `@XML_ParsingStatus` | Receives the parser's active, suspended or finished state and final-buffer flag. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_GetParsingStatus ( XML_Parser parser , XML_ParsingStatus * status )
@@ -782,8 +780,8 @@ Source: [expat.h:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `property` | `enum_XML_Parser_Property` | — |
-| `value` | `@XML_Bool` | — |
+| `property` | `enum_XML_Parser_Property` | Parser-property identifier whose value type must match this accessor. † |
+| `value` | `@XML_Bool` | Receives the current value of the selected parser property. † |
 
 **LMX result type:** `enum_XML_Prop_Error`.
 
@@ -814,8 +812,8 @@ Source: [expat.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `property` | `enum_XML_Parser_Property` | — |
-| `value` | `@double` | — |
+| `property` | `enum_XML_Parser_Property` | Parser-property identifier whose value type must match this accessor. † |
+| `value` | `@double` | Receives the current value of the selected parser property. † |
 
 **LMX result type:** `enum_XML_Prop_Error`.
 
@@ -846,8 +844,8 @@ Source: [expat.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `property` | `enum_XML_Parser_Property` | — |
-| `value` | `@uint64_t` | — |
+| `property` | `enum_XML_Parser_Property` | Parser-property identifier whose value type must match this accessor. † |
+| `value` | `@uint64_t` | Receives the current value of the selected parser property. † |
 
 **LMX result type:** `enum_XML_Prop_Error`.
 
@@ -908,7 +906,7 @@ Source: [expat.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `ptr` | `@` | — |
+| `ptr` | `@` | Existing allocation managed by this parser's memory functions. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_MemFree ( XML_Parser parser , void * ptr )
@@ -937,7 +935,7 @@ Source: [expat.h:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Requested allocation size in bytes. † |
 
 ```c
 XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc ( XML_Parser parser , size_t size )
@@ -960,8 +958,8 @@ Source: [expat.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `ptr` | `@` | — |
-| `size` | `size_t` | — |
+| `ptr` | `@` | Existing allocation managed by this parser's memory functions. † |
+| `size` | `size_t` | Requested allocation size in bytes. † |
 
 ```c
 XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser parser , void * ptr , size_t size )
@@ -984,9 +982,9 @@ Source: [expat.h:1024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `s` | `const_char_ptr` | — |
-| `len` | `int` | — |
-| `isFinal` | `int` | — |
+| `s` | `const_char_ptr` | Next encoded XML input chunk to feed to the parser. † |
+| `len` | `int` | Number of bytes supplied in the current input chunk. † |
+| `isFinal` | `int` | Nonzero marks this chunk as the final input, requiring a complete XML document. † |
 
 **LMX result type:** `enum_XML_Status`.
 
@@ -1017,9 +1015,9 @@ Source: [expat.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `s` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
-| `isFinal` | `XML_Bool` | — |
+| `s` | `const_char_ptr` | Next encoded XML input chunk to feed to the parser. † |
+| `len` | `size_t` | Number of bytes supplied in the current input chunk. † |
+| `isFinal` | `XML_Bool` | Nonzero marks this chunk as the final input, requiring a complete XML document. † |
 
 **LMX result type:** `enum_XML_Status`.
 
@@ -1050,8 +1048,8 @@ Source: [expat.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `len` | `int` | — |
-| `isFinal` | `int` | — |
+| `len` | `int` | Number of bytes supplied in the current input chunk. † |
+| `isFinal` | `int` | Nonzero marks this chunk as the final input, requiring a complete XML document. † |
 
 **LMX result type:** `enum_XML_Status`.
 
@@ -1082,8 +1080,8 @@ Source: [expat.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `len` | `size_t` | — |
-| `isFinal` | `XML_Bool` | — |
+| `len` | `size_t` | Number of bytes supplied in the current input chunk. † |
+| `isFinal` | `XML_Bool` | Nonzero marks this chunk as the final input, requiring a complete XML document. † |
 
 **LMX result type:** `enum_XML_Status`.
 
@@ -1133,7 +1131,7 @@ Source: [expat.h:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoding` | `@const_XML_Char` | — |
+| `encoding` | `@const_XML_Char` | Explicit input character-encoding name, or null to use XML encoding detection where permitted. † |
 
 **LMX result type:** `XML_Parser`.
 
@@ -1173,8 +1171,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [expat.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L262) · [elements.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
 
 
@@ -1185,8 +1181,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoding` | `@const_XML_Char` | — |
-| `namespaceSeparator` | `XML_Char` | — |
+| `encoding` | `@const_XML_Char` | Explicit input character-encoding name, or null to use XML encoding detection where permitted. † |
+| `namespaceSeparator` | `XML_Char` | Character separating namespace URI from local name in expanded element and attribute names. † |
 
 **LMX result type:** `XML_Parser`.
 
@@ -1206,8 +1202,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [expat.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L287)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
 
 
@@ -1218,9 +1212,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoding` | `@const_XML_Char` | — |
-| `memsuite` | `@const_XML_Memory_Handling_Suite` | — |
-| `namespaceSeparator` | `@const_XML_Char` | — |
+| `encoding` | `@const_XML_Char` | Explicit input character-encoding name, or null to use XML encoding detection where permitted. † |
+| `memsuite` | `@const_XML_Memory_Handling_Suite` | Allocation, reallocation and free callbacks used by the parser. † |
+| `namespaceSeparator` | `@const_XML_Char` | Optional pointer to the namespace separator character, or null to disable namespace expansion. † |
 
 **LMX result type:** `XML_Parser`.
 
@@ -1239,8 +1233,6 @@ document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_na
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [expat.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L299)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
 
@@ -1301,7 +1293,7 @@ Source: [expat.h:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `encoding` | `@const_XML_Char` | — |
+| `encoding` | `@const_XML_Char` | Explicit input character-encoding name, or null to use XML encoding detection where permitted. † |
 
 **LMX result type:** `XML_Bool`.
 
@@ -1362,7 +1354,7 @@ Source: [expat.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `activationThresholdBytes` | `ulonglong` | — |
+| `activationThresholdBytes` | `ulonglong` | Allocated-memory threshold in bytes after which memory-amplification checks activate. † |
 
 **LMX result type:** `XML_Bool`.
 
@@ -1393,7 +1385,7 @@ Source: [expat.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `maximumAmplificationFactor` | `float` | — |
+| `maximumAmplificationFactor` | `float` | Maximum permitted ratio used by the parser's allocation-amplification protection. † |
 
 **LMX result type:** `XML_Bool`.
 
@@ -1424,7 +1416,7 @@ Source: [expat.h:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `attdecl` | `XML_AttlistDeclHandler` | — |
+| `attdecl` | `XML_AttlistDeclHandler` | Callback for attribute-list declarations. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetAttlistDeclHandler ( XML_Parser parser , XML_AttlistDeclHandler attdecl )
@@ -1453,7 +1445,7 @@ Source: [expat.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `base` | `@const_XML_Char` | — |
+| `base` | `@const_XML_Char` | Base URI used to resolve relative external-entity system identifiers. † |
 
 **LMX result type:** `enum_XML_Status`.
 
@@ -1484,7 +1476,7 @@ Source: [expat.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `activationThresholdBytes` | `ulonglong` | — |
+| `activationThresholdBytes` | `ulonglong` | Processed-input byte threshold after which entity-expansion amplification checks activate. † |
 
 **LMX result type:** `XML_Bool`.
 
@@ -1515,7 +1507,7 @@ Source: [expat.h:1135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `maximumAmplificationFactor` | `float` | — |
+| `maximumAmplificationFactor` | `float` | Maximum permitted amplification factor for entity-expanded input. † |
 
 **LMX result type:** `XML_Bool`.
 
@@ -1546,8 +1538,8 @@ Source: [expat.h:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `start` | `XML_StartCdataSectionHandler` | — |
-| `end` | `XML_EndCdataSectionHandler` | — |
+| `start` | `XML_StartCdataSectionHandler` | Callback invoked at the start of CDATA sections. † |
+| `end` | `XML_EndCdataSectionHandler` | Callback invoked at the end of CDATA sections. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCdataSectionHandler ( XML_Parser parser , XML_StartCdataSectionHandler start , XML_EndCdataSectionHandler end )
@@ -1576,7 +1568,7 @@ Source: [expat.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_CharacterDataHandler` | — |
+| `handler` | `XML_CharacterDataHandler` | Callback for character-data fragments. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCharacterDataHandler ( XML_Parser parser , XML_CharacterDataHandler handler )
@@ -1605,7 +1597,7 @@ Source: [expat.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_CommentHandler` | — |
+| `handler` | `XML_CommentHandler` | Callback for XML comments. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCommentHandler ( XML_Parser parser , XML_CommentHandler handler )
@@ -1634,7 +1626,7 @@ Source: [expat.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_DefaultHandler` | — |
+| `handler` | `XML_DefaultHandler` | Callback for raw markup not handled by a more specific callback. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDefaultHandler ( XML_Parser parser , XML_DefaultHandler handler )
@@ -1663,7 +1655,7 @@ Source: [expat.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_DefaultHandler` | — |
+| `handler` | `XML_DefaultHandler` | Callback for otherwise unhandled text with internal-entity expansion. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDefaultHandlerExpand ( XML_Parser parser , XML_DefaultHandler handler )
@@ -1692,8 +1684,8 @@ Source: [expat.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `start` | `XML_StartDoctypeDeclHandler` | — |
-| `end` | `XML_EndDoctypeDeclHandler` | — |
+| `start` | `XML_StartDoctypeDeclHandler` | Callback invoked at the start of document-type declarations. † |
+| `end` | `XML_EndDoctypeDeclHandler` | Callback invoked at the end of document-type declarations. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDoctypeDeclHandler ( XML_Parser parser , XML_StartDoctypeDeclHandler start , XML_EndDoctypeDeclHandler end )
@@ -1722,7 +1714,7 @@ Source: [expat.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `eldecl` | `XML_ElementDeclHandler` | — |
+| `eldecl` | `XML_ElementDeclHandler` | Callback for element-content model declarations. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetElementDeclHandler ( XML_Parser parser , XML_ElementDeclHandler eldecl )
@@ -1771,8 +1763,8 @@ Source: [expat.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `start` | `XML_StartElementHandler` | — |
-| `end` | `XML_EndElementHandler` | — |
+| `start` | `XML_StartElementHandler` | Callback invoked at the start of elements. † |
+| `end` | `XML_EndElementHandler` | Callback invoked at the end of elements. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetElementHandler ( XML_Parser parser , XML_StartElementHandler start , XML_EndElementHandler end )
@@ -1821,7 +1813,7 @@ Source: [expat.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `encoding` | `@const_XML_Char` | — |
+| `encoding` | `@const_XML_Char` | Explicit input character-encoding name, or null to use XML encoding detection where permitted. † |
 
 **LMX result type:** `enum_XML_Status`.
 
@@ -1852,7 +1844,7 @@ Source: [expat.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `end` | `XML_EndCdataSectionHandler` | — |
+| `end` | `XML_EndCdataSectionHandler` | Callback invoked at the end of CDATA sections. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndCdataSectionHandler ( XML_Parser parser , XML_EndCdataSectionHandler end )
@@ -1881,7 +1873,7 @@ Source: [expat.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `end` | `XML_EndDoctypeDeclHandler` | — |
+| `end` | `XML_EndDoctypeDeclHandler` | Callback invoked at the end of document-type declarations. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndDoctypeDeclHandler ( XML_Parser parser , XML_EndDoctypeDeclHandler end )
@@ -1910,7 +1902,7 @@ Source: [expat.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_EndElementHandler` | — |
+| `handler` | `XML_EndElementHandler` | Callback for closing element tags. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndElementHandler ( XML_Parser parser , XML_EndElementHandler handler )
@@ -1939,7 +1931,7 @@ Source: [expat.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `end` | `XML_EndNamespaceDeclHandler` | — |
+| `end` | `XML_EndNamespaceDeclHandler` | Callback invoked at the end of namespace declarations. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndNamespaceDeclHandler ( XML_Parser parser , XML_EndNamespaceDeclHandler end )
@@ -1968,7 +1960,7 @@ Source: [expat.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_EntityDeclHandler` | — |
+| `handler` | `XML_EntityDeclHandler` | Callback for entity declarations. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEntityDeclHandler ( XML_Parser parser , XML_EntityDeclHandler handler )
@@ -1997,7 +1989,7 @@ Source: [expat.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_ExternalEntityRefHandler` | — |
+| `handler` | `XML_ExternalEntityRefHandler` | Callback for references requiring external-entity input. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandler ( XML_Parser parser , XML_ExternalEntityRefHandler handler )
@@ -2026,7 +2018,7 @@ Source: [expat.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `arg` | `@` | — |
+| `arg` | `@` | Custom value passed in place of the parser pointer to external-entity callbacks. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandlerArg ( XML_Parser parser , void * arg )
@@ -2055,7 +2047,7 @@ Source: [expat.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `hash_salt` | `ulong` | — |
+| `hash_salt` | `ulong` | Salt value randomizing the parser's internal hash tables. † |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI ( int ) XML_SetHashSalt ( XML_Parser parser , unsigned long hash_salt )
@@ -2080,7 +2072,7 @@ Source: [xmlparse.c:2309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `entropy` | `const_uint8_t_array_16_parameter` | — |
+| `entropy` | `const_uint8_t_array_16_parameter` | Sixteen entropy bytes used to randomize the parser's hash state. † |
 
 **LMX result type:** `XML_Bool`.
 
@@ -2111,8 +2103,8 @@ Source: [expat.h:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `start` | `XML_StartNamespaceDeclHandler` | — |
-| `end` | `XML_EndNamespaceDeclHandler` | — |
+| `start` | `XML_StartNamespaceDeclHandler` | Callback invoked at the start of namespace declarations. † |
+| `end` | `XML_EndNamespaceDeclHandler` | Callback invoked at the end of namespace declarations. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNamespaceDeclHandler ( XML_Parser parser , XML_StartNamespaceDeclHandler start , XML_EndNamespaceDeclHandler end )
@@ -2141,7 +2133,7 @@ Source: [expat.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_NotStandaloneHandler` | — |
+| `handler` | `XML_NotStandaloneHandler` | Callback for dependence on external declarations in a non-standalone document. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNotStandaloneHandler ( XML_Parser parser , XML_NotStandaloneHandler handler )
@@ -2170,7 +2162,7 @@ Source: [expat.h:657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_NotationDeclHandler` | — |
+| `handler` | `XML_NotationDeclHandler` | Callback for notation declarations. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNotationDeclHandler ( XML_Parser parser , XML_NotationDeclHandler handler )
@@ -2199,7 +2191,7 @@ Source: [expat.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `parsing` | `enum_XML_ParamEntityParsing` | — |
+| `parsing` | `enum_XML_ParamEntityParsing` | Policy selecting whether parameter entities are never parsed, parsed unless standalone, or always parsed. † |
 
 **LMX result type:** `int`.
 
@@ -2230,7 +2222,7 @@ Source: [expat.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_ProcessingInstructionHandler` | — |
+| `handler` | `XML_ProcessingInstructionHandler` | Callback for processing instructions and their target/data. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetProcessingInstructionHandler ( XML_Parser parser , XML_ProcessingInstructionHandler handler )
@@ -2259,8 +2251,8 @@ Source: [expat.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `property` | `enum_XML_Parser_Property` | — |
-| `value` | `XML_Bool` | — |
+| `property` | `enum_XML_Parser_Property` | Parser-property identifier whose value type must match this accessor. † |
+| `value` | `XML_Bool` | New value assigned to the selected parser property. † |
 
 **LMX result type:** `enum_XML_Prop_Error`.
 
@@ -2291,8 +2283,8 @@ Source: [expat.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `property` | `enum_XML_Parser_Property` | — |
-| `value` | `double` | — |
+| `property` | `enum_XML_Parser_Property` | Parser-property identifier whose value type must match this accessor. † |
+| `value` | `double` | New value assigned to the selected parser property. † |
 
 **LMX result type:** `enum_XML_Prop_Error`.
 
@@ -2323,8 +2315,8 @@ Source: [expat.h:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `property` | `enum_XML_Parser_Property` | — |
-| `value` | `uint64_t` | — |
+| `property` | `enum_XML_Parser_Property` | Parser-property identifier whose value type must match this accessor. † |
+| `value` | `uint64_t` | New value assigned to the selected parser property. † |
 
 **LMX result type:** `enum_XML_Prop_Error`.
 
@@ -2355,7 +2347,7 @@ Source: [expat.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `enabled` | `XML_Bool` | — |
+| `enabled` | `XML_Bool` | True defers repeated parsing of unfinished large tokens until sufficient additional input arrives. † |
 
 **LMX result type:** `XML_Bool`.
 
@@ -2386,7 +2378,7 @@ Source: [expat.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `do_nst` | `int` | — |
+| `do_nst` | `int` | Nonzero includes the original namespace prefix in expanded name triplets. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetReturnNSTriplet ( XML_Parser parser , int do_nst )
@@ -2415,7 +2407,7 @@ Source: [expat.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_SkippedEntityHandler` | — |
+| `handler` | `XML_SkippedEntityHandler` | Callback for entity references skipped by the parser. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetSkippedEntityHandler ( XML_Parser parser , XML_SkippedEntityHandler handler )
@@ -2444,7 +2436,7 @@ Source: [expat.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `start` | `XML_StartCdataSectionHandler` | — |
+| `start` | `XML_StartCdataSectionHandler` | Callback invoked at the start of CDATA sections. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartCdataSectionHandler ( XML_Parser parser , XML_StartCdataSectionHandler start )
@@ -2473,7 +2465,7 @@ Source: [expat.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `start` | `XML_StartDoctypeDeclHandler` | — |
+| `start` | `XML_StartDoctypeDeclHandler` | Callback invoked at the start of document-type declarations. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartDoctypeDeclHandler ( XML_Parser parser , XML_StartDoctypeDeclHandler start )
@@ -2502,7 +2494,7 @@ Source: [expat.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_StartElementHandler` | — |
+| `handler` | `XML_StartElementHandler` | Callback for opening element tags and their attributes. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartElementHandler ( XML_Parser parser , XML_StartElementHandler handler )
@@ -2531,7 +2523,7 @@ Source: [expat.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `start` | `XML_StartNamespaceDeclHandler` | — |
+| `start` | `XML_StartNamespaceDeclHandler` | Callback invoked at the start of namespace declarations. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartNamespaceDeclHandler ( XML_Parser parser , XML_StartNamespaceDeclHandler start )
@@ -2560,8 +2552,8 @@ Source: [expat.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_UnknownEncodingHandler` | — |
-| `encodingHandlerData` | `@` | — |
+| `handler` | `XML_UnknownEncodingHandler` | Callback for mapping an unrecognized encoding name to character-conversion information. † |
+| `encodingHandlerData` | `@` | Application context passed to the unknown-encoding callback. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetUnknownEncodingHandler ( XML_Parser parser , XML_UnknownEncodingHandler handler , void * encodingHandlerData )
@@ -2590,7 +2582,7 @@ Source: [expat.h:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `handler` | `XML_UnparsedEntityDeclHandler` | — |
+| `handler` | `XML_UnparsedEntityDeclHandler` | Callback for unparsed entity declarations. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetUnparsedEntityDeclHandler ( XML_Parser parser , XML_UnparsedEntityDeclHandler handler )
@@ -2619,7 +2611,7 @@ Source: [expat.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `userData` | `@` | — |
+| `userData` | `@` | Application context forwarded to parser event callbacks. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetUserData ( XML_Parser parser , void * userData )
@@ -2668,7 +2660,7 @@ Source: [expat.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `xmldecl` | `XML_XmlDeclHandler` | — |
+| `xmldecl` | `XML_XmlDeclHandler` | Callback for XML declarations containing version, encoding and standalone information. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetXmlDeclHandler ( XML_Parser parser , XML_XmlDeclHandler xmldecl )
@@ -2697,7 +2689,7 @@ Source: [expat.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `resumable` | `XML_Bool` | — |
+| `resumable` | `XML_Bool` | True suspends parsing for later resumption, while false aborts it permanently. † |
 
 **LMX result type:** `enum_XML_Status`.
 
@@ -2748,7 +2740,7 @@ Source: [expat.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `XML_Parser` | XML parser instance with its parsing state and registered handlers. † |
-| `useDTD` | `XML_Bool` | — |
+| `useDTD` | `XML_Bool` | True requests external-DTD processing even when no external subset is declared in the document. † |
 
 **LMX result type:** `enum_XML_Error`.
 

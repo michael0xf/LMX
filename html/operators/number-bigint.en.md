@@ -3107,7 +3107,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   **Call form `mp_expt_d_ex`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
-  Source: [tommath.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L561)
+  Source: [tommath.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L561) · [bn_deprecated.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_deprecated.c#L234)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_faa180432200c00b).
 
@@ -3273,7 +3273,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   **Call form `mp_n_root_ex`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
-  Source: [tommath.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L570)
+  Source: [tommath.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L570) · [bn_deprecated.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_deprecated.c#L234)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0e5e0c8808e062d).
 

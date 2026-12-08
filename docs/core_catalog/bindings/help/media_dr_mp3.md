@@ -16,8 +16,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
-| `seekPointCount` | `drmp3_uint32` | — |
-| `pSeekPoints` | `@drmp3_seek_point` | — |
+| `seekPointCount` | `drmp3_uint32` | Number of entries in the seek-point table bound to the decoder. † |
+| `pSeekPoints` | `@drmp3_seek_point` | Seek-point entries mapping stream byte offsets to PCM positions; the decoder references this array while it is bound. † |
 
 **LMX result type:** `drmp3_bool32`.
 
@@ -55,8 +55,8 @@ Source: [dr_mp3.h:544](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
-| `pSeekPointCount` | `@drmp3_uint32` | — |
-| `pSeekPoints` | `@drmp3_seek_point` | — |
+| `pSeekPointCount` | `@drmp3_uint32` | On input, requested number of seek points; on output, actual number generated, which may be smaller. † |
+| `pSeekPoints` | `@drmp3_seek_point` | Destination array for calculated seek points; its capacity covers the requested input count. † |
 
 **LMX result type:** `drmp3_bool32`.
 
@@ -94,8 +94,8 @@ Source: [dr_mp3.h:533](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `p` | `@` | Memory allocated by this decoder library to release. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 ```c
 DRMP3_API void drmp3_free ( void * p , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -126,8 +126,8 @@ Source: [dr_mp3.h:578](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
-| `pMP3FrameCount` | `@drmp3_uint64` | — |
-| `pPCMFrameCount` | `@drmp3_uint64` | — |
+| `pMP3FrameCount` | `@drmp3_uint64` | Receives the count of compressed MP3 frames in the stream. † |
+| `pPCMFrameCount` | `@drmp3_uint64` | Receives the count of decoded multichannel PCM frames in the stream. † |
 
 **LMX result type:** `drmp3_bool32`.
 
@@ -226,12 +226,12 @@ Source: [dr_mp3.h:513](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
-| `onRead` | `drmp3_read_proc` | — |
-| `onSeek` | `drmp3_seek_proc` | — |
-| `onTell` | `drmp3_tell_proc` | — |
-| `onMeta` | `drmp3_meta_proc` | — |
+| `onRead` | `drmp3_read_proc` | Callback that reads encoded stream bytes and returns the number actually read. † |
+| `onSeek` | `drmp3_seek_proc` | Callback that changes the byte position in the underlying stream. † |
+| `onTell` | `drmp3_tell_proc` | Callback that reports the current byte position in the underlying stream. † |
+| `onMeta` | `drmp3_meta_proc` | Callback receiving the metadata records found while opening the stream. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `drmp3_bool32`.
 
@@ -275,8 +275,8 @@ Source: [dr_mp3.h:445](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
-| `pFilePath` | `const_char_ptr` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pFilePath` | `const_char_ptr` | Filesystem path of the encoded audio file to open. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `drmp3_bool32`.
 
@@ -307,8 +307,8 @@ Source: [dr_mp3.h:483](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
-| `pFilePath` | `const_wchar_t_ptr` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pFilePath` | `const_wchar_t_ptr` | Filesystem path of the encoded audio file as a wide-character string. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `drmp3_bool32`.
 
@@ -339,10 +339,10 @@ Source: [dr_mp3.h:484](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
-| `pFilePath` | `const_char_ptr` | — |
-| `onMeta` | `drmp3_meta_proc` | — |
-| `pUserDataMeta` | `@` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pFilePath` | `const_char_ptr` | Filesystem path of the encoded audio file to open. † |
+| `onMeta` | `drmp3_meta_proc` | Callback receiving the metadata records found while opening the stream. † |
+| `pUserDataMeta` | `@` | Application context supplied to the metadata callback. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `drmp3_bool32`.
 
@@ -379,10 +379,10 @@ Source: [dr_mp3.h:473](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
-| `pFilePath` | `const_wchar_t_ptr` | — |
-| `onMeta` | `drmp3_meta_proc` | — |
-| `pUserDataMeta` | `@` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pFilePath` | `const_wchar_t_ptr` | Filesystem path of the encoded audio file as a wide-character string. † |
+| `onMeta` | `drmp3_meta_proc` | Callback receiving the metadata records found while opening the stream. † |
+| `pUserDataMeta` | `@` | Application context supplied to the metadata callback. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `drmp3_bool32`.
 
@@ -413,9 +413,9 @@ Source: [dr_mp3.h:481](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
-| `pData` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pData` | `const_void_ptr` | Memory buffer containing the complete encoded audio stream to decode. † |
+| `dataSize` | `size_t` | Number of encoded audio bytes available in the input memory buffer. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `drmp3_bool32`.
 
@@ -446,11 +446,11 @@ Source: [dr_mp3.h:470](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
-| `pData` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
-| `onMeta` | `drmp3_meta_proc` | — |
-| `pUserDataMeta` | `@` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pData` | `const_void_ptr` | Memory buffer containing the complete encoded audio stream to decode. † |
+| `dataSize` | `size_t` | Number of encoded audio bytes available in the input memory buffer. † |
+| `onMeta` | `drmp3_meta_proc` | Callback receiving the metadata records found while opening the stream. † |
+| `pUserDataMeta` | `@` | Application context supplied to the metadata callback. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `drmp3_bool32`.
 
@@ -487,8 +487,8 @@ Source: [dr_mp3.h:461](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sz` | `size_t` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `sz` | `size_t` | Number of heap bytes to allocate. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@`.
 
@@ -520,13 +520,13 @@ Source: [dr_mp3.h:573](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drmp3_read_proc` | — |
-| `onSeek` | `drmp3_seek_proc` | — |
-| `onTell` | `drmp3_tell_proc` | — |
+| `onRead` | `drmp3_read_proc` | Callback that reads encoded stream bytes and returns the number actually read. † |
+| `onSeek` | `drmp3_seek_proc` | Callback that changes the byte position in the underlying stream. † |
+| `onTell` | `drmp3_tell_proc` | Callback that reports the current byte position in the underlying stream. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `pConfig` | `@drmp3_config` | — |
-| `pTotalFrameCount` | `@drmp3_uint64` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pConfig` | `@drmp3_config` | Receives the decoded stream channel count and sample rate. † |
+| `pTotalFrameCount` | `@drmp3_uint64` | Receives the number of PCM frames in the returned decoded sample array. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@float`.
 
@@ -562,13 +562,13 @@ Source: [dr_mp3.h:555](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drmp3_read_proc` | — |
-| `onSeek` | `drmp3_seek_proc` | — |
-| `onTell` | `drmp3_tell_proc` | — |
+| `onRead` | `drmp3_read_proc` | Callback that reads encoded stream bytes and returns the number actually read. † |
+| `onSeek` | `drmp3_seek_proc` | Callback that changes the byte position in the underlying stream. † |
+| `onTell` | `drmp3_tell_proc` | Callback that reports the current byte position in the underlying stream. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `pConfig` | `@drmp3_config` | — |
-| `pTotalFrameCount` | `@drmp3_uint64` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pConfig` | `@drmp3_config` | Receives the decoded stream channel count and sample rate. † |
+| `pTotalFrameCount` | `@drmp3_uint64` | Receives the number of PCM frames in the returned decoded sample array. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drmp3_int16`.
 
@@ -598,10 +598,10 @@ Source: [dr_mp3.h:563](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filePath` | `const_char_ptr` | — |
-| `pConfig` | `@drmp3_config` | — |
-| `pTotalFrameCount` | `@drmp3_uint64` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `filePath` | `const_char_ptr` | Filesystem path of the encoded audio file to open. † |
+| `pConfig` | `@drmp3_config` | Receives the decoded stream channel count and sample rate. † |
+| `pTotalFrameCount` | `@drmp3_uint64` | Receives the number of PCM frames in the returned decoded sample array. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@float`.
 
@@ -621,8 +621,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:569](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L569)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_file_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L569)
 
 
@@ -633,10 +631,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filePath` | `const_char_ptr` | — |
-| `pConfig` | `@drmp3_config` | — |
-| `pTotalFrameCount` | `@drmp3_uint64` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `filePath` | `const_char_ptr` | Filesystem path of the encoded audio file to open. † |
+| `pConfig` | `@drmp3_config` | Receives the decoded stream channel count and sample rate. † |
+| `pTotalFrameCount` | `@drmp3_uint64` | Receives the number of PCM frames in the returned decoded sample array. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drmp3_int16`.
 
@@ -656,8 +654,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:570](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L570)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_file_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L570)
 
 
@@ -668,11 +664,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pData` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
-| `pConfig` | `@drmp3_config` | — |
-| `pTotalFrameCount` | `@drmp3_uint64` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pData` | `const_void_ptr` | Memory buffer containing the complete encoded audio stream to decode. † |
+| `dataSize` | `size_t` | Number of encoded audio bytes available in the input memory buffer. † |
+| `pConfig` | `@drmp3_config` | Receives the decoded stream channel count and sample rate. † |
+| `pTotalFrameCount` | `@drmp3_uint64` | Receives the number of PCM frames in the returned decoded sample array. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@float`.
 
@@ -692,8 +688,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:565](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L565)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_memory_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L565)
 
 
@@ -704,11 +698,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pData` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
-| `pConfig` | `@drmp3_config` | — |
-| `pTotalFrameCount` | `@drmp3_uint64` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pData` | `const_void_ptr` | Memory buffer containing the complete encoded audio stream to decode. † |
+| `dataSize` | `size_t` | Number of encoded audio bytes available in the input memory buffer. † |
+| `pConfig` | `@drmp3_config` | Receives the decoded stream channel count and sample rate. † |
+| `pTotalFrameCount` | `@drmp3_uint64` | Receives the number of PCM frames in the returned decoded sample array. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drmp3_int16`.
 
@@ -728,8 +722,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:566](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L566)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_memory_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L566)
 
 
@@ -741,8 +733,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
-| `framesToRead` | `drmp3_uint64` | — |
-| `pBufferOut` | `@float` | — |
+| `framesToRead` | `drmp3_uint64` | Maximum number of decoded PCM frames to read; each contains one sample per channel. † |
+| `pBufferOut` | `@float` | Destination array of interleaved 32-bit floating-point PCM samples. † |
 
 **LMX result type:** `drmp3_uint64`.
 
@@ -777,8 +769,8 @@ Source: [dr_mp3.h:492](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
-| `framesToRead` | `drmp3_uint64` | — |
-| `pBufferOut` | `@drmp3_int16` | — |
+| `framesToRead` | `drmp3_uint64` | Maximum number of decoded PCM frames to read; each contains one sample per channel. † |
+| `pBufferOut` | `@drmp3_int16` | Destination array of interleaved signed 16-bit integer PCM samples. † |
 
 **LMX result type:** `drmp3_uint64`.
 
@@ -813,7 +805,7 @@ Source: [dr_mp3.h:499](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
-| `frameIndex` | `drmp3_uint64` | — |
+| `frameIndex` | `drmp3_uint64` | PCM-frame index to seek to from the start of decoded audio, distinct from an encoded MP3-frame number. † |
 
 **LMX result type:** `drmp3_bool32`.
 
@@ -877,9 +869,9 @@ Source: [dr_mp3.h:487](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMajor` | `@drmp3_uint32` | — |
-| `pMinor` | `@drmp3_uint32` | — |
-| `pRevision` | `@drmp3_uint32` | — |
+| `pMajor` | `@drmp3_uint32` | Receives the major component of the library version. † |
+| `pMinor` | `@drmp3_uint32` | Receives the minor component of the library version. † |
+| `pRevision` | `@drmp3_uint32` | Receives the revision component of the library version. † |
 
 ```c
 DRMP3_API void drmp3_version ( drmp3_uint32 * pMajor , drmp3_uint32 * pMinor , drmp3_uint32 * pRevision )
@@ -939,11 +931,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@drmp3dec` | — |
-| `mp3` | `@const_drmp3_uint8` | — |
-| `mp3_bytes` | `int` | — |
-| `pcm` | `@` | — |
-| `info` | `@drmp3dec_frame_info` | — |
+| `dec` | `@drmp3dec` | Low-level MP3 decoder state, including synthesis history and the compressed-data reservoir. † |
+| `mp3` | `@const_drmp3_uint8` | Input bytes containing the MP3 frame to locate and decode. † |
+| `mp3_bytes` | `int` | Number of input MP3 bytes available to the low-level decoder. † |
+| `pcm` | `@` | Destination buffer for the frame's decoded interleaved PCM samples. † |
+| `info` | `@drmp3dec_frame_info` | Receives frame byte consumption, channel count, sample rate, MPEG layer and bitrate. † |
 
 **LMX result type:** `int`.
 
@@ -975,9 +967,9 @@ Source: [dr_mp3.h:308](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `const_float_ptr` | — |
-| `out` | `@drmp3_int16` | — |
-| `num_samples` | `size_t` | — |
+| `in` | `const_float_ptr` | Input array of floating-point audio samples. † |
+| `out` | `@drmp3_int16` | Destination array for signed 16-bit PCM samples. † |
+| `num_samples` | `size_t` | Number of individual samples to convert. † |
 
 ```c
 DRMP3_API void drmp3dec_f32_to_s16 ( const float * in , drmp3_int16 * out , size_t num_samples )
@@ -1007,7 +999,7 @@ Source: [dr_mp3.h:311](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@drmp3dec` | — |
+| `dec` | `@drmp3dec` | Low-level MP3 decoder state, including synthesis history and the compressed-data reservoir. † |
 
 ```c
 DRMP3_API void drmp3dec_init ( drmp3dec * dec )

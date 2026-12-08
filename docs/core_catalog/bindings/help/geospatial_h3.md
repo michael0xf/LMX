@@ -17,7 +17,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 |---|---|---|
 | `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `destination` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `out` | `@int` | — |
+| `out` | `@int` | Receives whether the two cells share an edge. † |
 
 **LMX result type:** `H3Error`.
 
@@ -48,7 +48,7 @@ Source: [h3api.h.in:699](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `out` | `@double` | — |
+| `out` | `@double` | Receives the cell area in square kilometres. † |
 
 **LMX result type:** `H3Error`.
 
@@ -79,7 +79,7 @@ Source: [h3api.h.in:405](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `out` | `@double` | — |
+| `out` | `@double` | Receives the cell area in square metres. † |
 
 **LMX result type:** `H3Error`.
 
@@ -110,7 +110,7 @@ Source: [h3api.h.in:408](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `out` | `@double` | — |
+| `out` | `@double` | Receives the cell area in steradians (square radians). † |
 
 **LMX result type:** `H3Error`.
 
@@ -141,7 +141,7 @@ Source: [h3api.h.in:401](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `h3` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `gp` | `@CellBoundary` | — |
+| `gp` | `@CellBoundary` | Destination boundary containing the vertex count and geographic coordinates in radians. † |
 
 **LMX result type:** `H3Error`.
 
@@ -192,7 +192,7 @@ Source: [h3api.h.in:251](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `childRes` | `int` | — |
+| `childRes` | `int` | Resolution of the requested descendant cells, from 0 to 15. † |
 | `child` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -224,8 +224,8 @@ Source: [h3api.h.in:616](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `child` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `parentRes` | `int` | — |
-| `out` | `@int64_t` | — |
+| `parentRes` | `int` | Resolution of the ancestor cell used for the hierarchy operation. † |
+| `out` | `@int64_t` | Receives the cell's position in the ordered children of the selected ancestor. † |
 
 **LMX result type:** `H3Error`.
 
@@ -256,7 +256,7 @@ Source: [h3api.h.in:626](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `childRes` | `int` | — |
+| `childRes` | `int` | Resolution of the requested descendant cells, from 0 to 15. † |
 | `children` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -288,8 +288,8 @@ Source: [h3api.h.in:606](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `childRes` | `int` | — |
-| `out` | `@int64_t` | — |
+| `childRes` | `int` | Resolution of the requested descendant cells, from 0 to 15. † |
+| `out` | `@int64_t` | Receives the number of descendants at the requested resolution. † |
 
 **LMX result type:** `H3Error`.
 
@@ -371,8 +371,8 @@ Source: [h3api.h.in:243](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 |---|---|---|
 | `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `h3` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `mode` | `uint32_t` | — |
-| `out` | `@CoordIJ` | — |
+| `mode` | `uint32_t` | Coordinate-conversion mode, currently required to be zero. † |
+| `out` | `@CoordIJ` | Receives local integer I/J grid coordinates relative to the origin cell. † |
 
 **LMX result type:** `H3Error`.
 
@@ -403,7 +403,7 @@ Source: [h3api.h.in:853](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `parentRes` | `int` | — |
+| `parentRes` | `int` | Resolution of the ancestor cell used for the hierarchy operation. † |
 | `parent` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -435,7 +435,7 @@ Source: [h3api.h.in:592](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `vertexNum` | `int` | — |
+| `vertexNum` | `int` | Zero-based corner number within the cell boundary. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -550,8 +550,8 @@ Source: [h3api.h.in:709](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `h3Set` | `@const_H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `numHexes` | `const_int` | — |
-| `out` | `@LinkedGeoPolygon` | — |
+| `numHexes` | `const_int` | Number of input H3 cell indices. † |
+| `out` | `@LinkedGeoPolygon` | Destination linked polygon structure receiving outer loops and holes. † |
 
 **LMX result type:** `H3Error`.
 
@@ -581,9 +581,9 @@ Source: [h3api.h.in:343](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `childPos` | `int64_t` | — |
+| `childPos` | `int64_t` | Ordered descendant position identifying a child at the requested resolution. † |
 | `parent` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `childRes` | `int` | — |
+| `childRes` | `int` | Resolution of the requested descendant cells, from 0 to 15. † |
 | `child` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -616,7 +616,7 @@ Source: [h3api.h.in:636](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 |---|---|---|
 | `h3Set` | `@const_H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `compactedSet` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `numHexes` | `const_int64_t` | — |
+| `numHexes` | `const_int64_t` | Number of input H3 cell indices. † |
 
 **LMX result type:** `H3Error`.
 
@@ -666,9 +666,9 @@ Source: [h3api.h.in:645](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `int` | — |
-| `baseCellNumber` | `int` | — |
-| `digits` | `const_int_ptr` | — |
+| `res` | `int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
+| `baseCellNumber` | `int` | Base-cell number selecting the root cell of the index hierarchy. † |
+| `digits` | `const_int_ptr` | Resolution-by-resolution child-direction digits forming the cell index. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -699,7 +699,7 @@ Source: [h3api.h.in:545](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `degrees` | `double` | — |
+| `degrees` | `double` | Angle in degrees to convert to radians. † |
 
 **LMX result type:** `double`.
 
@@ -739,8 +739,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:356](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L356) · [index.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/index.c#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: degsToRads](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L356)
 
 
@@ -751,7 +749,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `H3Error` | — |
+| `err` | `H3Error` | H3 error code whose explanatory text is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -771,8 +769,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:121](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L121)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: describeH3Error](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L121)
 
 
@@ -783,7 +779,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `polygon` | `@LinkedGeoPolygon` | — |
+| `polygon` | `@LinkedGeoPolygon` | Linked geographic polygon structure whose allocated loops and vertices are released. † |
 
 ```c
 void destroyLinkedMultiPolygon ( LinkedGeoPolygon * polygon )
@@ -801,8 +797,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:348](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L348)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: destroyLinkedMultiPolygon](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L348)
 
 
@@ -814,7 +808,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `gb` | `@CellBoundary` | — |
+| `gb` | `@CellBoundary` | Destination boundary containing the vertex count and geographic coordinates in radians. † |
 
 **LMX result type:** `H3Error`.
 
@@ -896,7 +890,7 @@ Source: [h3api.h.in:750](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `length` | `@double` | — |
+| `length` | `@double` | Receives the directed-edge length in kilometres. † |
 
 **LMX result type:** `H3Error`.
 
@@ -927,7 +921,7 @@ Source: [h3api.h.in:430](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `length` | `@double` | — |
+| `length` | `@double` | Receives the directed-edge length in metres. † |
 
 **LMX result type:** `H3Error`.
 
@@ -958,7 +952,7 @@ Source: [h3api.h.in:433](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `length` | `@double` | — |
+| `length` | `@double` | Receives the directed-edge angular length in radians. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1112,7 +1106,7 @@ Source: [h3api.h.in:729](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `int` | — |
+| `res` | `int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
 | `out` | `@double` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `H3Error`.
@@ -1143,7 +1137,7 @@ Source: [h3api.h.in:390](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `int` | — |
+| `res` | `int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
 | `out` | `@double` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `H3Error`.
@@ -1174,7 +1168,7 @@ Source: [h3api.h.in:393](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `int` | — |
+| `res` | `int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
 | `out` | `@double` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `H3Error`.
@@ -1205,7 +1199,7 @@ Source: [h3api.h.in:416](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `int` | — |
+| `res` | `int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
 | `out` | `@double` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `H3Error`.
@@ -1268,7 +1262,7 @@ Source: [h3api.h.in:691](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `res` | `int` | — |
+| `res` | `int` | Hierarchy resolution whose child-direction digit is requested. † |
 | `out` | `@int` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `H3Error`.
@@ -1299,7 +1293,7 @@ Source: [h3api.h.in:535](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `int` | — |
+| `res` | `int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
 | `out` | `@int64_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `H3Error`.
@@ -1330,7 +1324,7 @@ Source: [h3api.h.in:482](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `int` | — |
+| `res` | `int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -1515,7 +1509,7 @@ Source: [h3api.h.in:372](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `k` | `int` | — |
+| `k` | `int` | Grid radius measured in cell-to-cell steps from the origin. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -1567,9 +1561,9 @@ Source: [h3api.h.in:281](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `k` | `int` | — |
+| `k` | `int` | Grid radius measured in cell-to-cell steps from the origin. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `distances` | `@int` | — |
+| `distances` | `@int` | Output array of step distances corresponding to the returned cell indices. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1600,9 +1594,9 @@ Source: [h3api.h.in:290](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `k` | `int` | — |
+| `k` | `int` | Grid radius measured in cell-to-cell steps from the origin. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `distances` | `@int` | — |
+| `distances` | `@int` | Output array of step distances corresponding to the returned cell indices. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1633,9 +1627,9 @@ Source: [h3api.h.in:273](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `k` | `int` | — |
+| `k` | `int` | Grid radius measured in cell-to-cell steps from the origin. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `distances` | `@int` | — |
+| `distances` | `@int` | Output array of step distances corresponding to the returned cell indices. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1666,7 +1660,7 @@ Source: [h3api.h.in:267](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `k` | `int` | — |
+| `k` | `int` | Grid radius measured in cell-to-cell steps from the origin. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -1698,8 +1692,8 @@ Source: [h3api.h.in:262](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `h3Set` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `length` | `int` | — |
-| `k` | `int` | — |
+| `length` | `int` | Number of origin cells whose grid disks are generated. † |
+| `k` | `int` | Grid radius measured in cell-to-cell steps from the origin. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -1732,7 +1726,7 @@ Source: [h3api.h.in:277](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 |---|---|---|
 | `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `h3` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `distance` | `@int64_t` | — |
+| `distance` | `@int64_t` | Receives the shortest grid-step distance between the cells. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1816,7 +1810,7 @@ Source: [h3api.h.in:844](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 |---|---|---|
 | `start` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `end` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `size` | `@int64_t` | — |
+| `size` | `@int64_t` | Receives the number of cells needed to store the grid path. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1847,7 +1841,7 @@ Source: [h3api.h.in:840](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `k` | `int` | — |
+| `k` | `int` | Grid radius measured in cell-to-cell steps from the origin. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -1879,7 +1873,7 @@ Source: [h3api.h.in:305](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `k` | `int` | — |
+| `k` | `int` | Grid radius measured in cell-to-cell steps from the origin. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -1912,7 +1906,7 @@ Source: [h3api.h.in:302](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 |---|---|---|
 | `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `str` | `@char` | Character data processed by this text operation. † |
-| `sz` | `size_t` | — |
+| `sz` | `size_t` | Capacity of the textual index buffer in bytes, including the terminating zero. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2123,7 +2117,7 @@ Source: [h3api.h.in:823](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `g` | `@const_LatLng` | Geographic latitude/longitude coordinate. † |
-| `res` | `int` | — |
+| `res` | `int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -2175,8 +2169,8 @@ Source: [h3api.h.in:234](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `ij` | `@const_CoordIJ` | — |
-| `mode` | `uint32_t` | — |
+| `ij` | `@const_CoordIJ` | Local integer I/J coordinates interpreted relative to the origin cell. † |
+| `mode` | `uint32_t` | Coordinate-conversion mode, currently required to be zero. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -2208,7 +2202,7 @@ Source: [h3api.h.in:862](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `h3` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `out` | `@int` | — |
+| `out` | `@int` | Receives the maximum number of icosahedron faces intersected by the cell. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2238,8 +2232,8 @@ Source: [h3api.h.in:688](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `int` | — |
-| `out` | `@int64_t` | — |
+| `k` | `int` | Grid radius measured in cell-to-cell steps from the origin. † |
+| `out` | `@int64_t` | Receives the maximum number of cell indices required for the requested grid neighbourhood. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2279,8 +2273,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:259](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L259) · [neighbors.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/neighbors.c#L31)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxGridDiskSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L259)
 
 
@@ -2291,8 +2283,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `int` | — |
-| `out` | `@int64_t` | — |
+| `k` | `int` | Grid radius measured in cell-to-cell steps from the origin. † |
+| `out` | `@int64_t` | Receives the maximum number of cell indices required for the requested grid neighbourhood. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2312,8 +2304,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:299](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L299)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxGridRingSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L299)
 
 
@@ -2324,10 +2314,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `geoPolygon` | `@const_GeoPolygon` | — |
-| `res` | `int` | — |
-| `flags` | `uint32_t` | — |
-| `out` | `@int64_t` | — |
+| `geoPolygon` | `@const_GeoPolygon` | Geographic polygon containing an outer loop and optional holes, with angular coordinates in radians. † |
+| `res` | `int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
+| `flags` | `uint32_t` | Reserved polygon-fill options, required to be zero by this API variant. † |
+| `out` | `@int64_t` | Receives an upper bound on the number of output cell indices needed for polygon coverage. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2347,8 +2337,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:313](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L313)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxPolygonToCellsSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L313)
 
 
@@ -2359,10 +2347,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `polygon` | `@const_GeoPolygon` | — |
-| `res` | `int` | — |
-| `flags` | `uint32_t` | — |
-| `out` | `@int64_t` | — |
+| `polygon` | `@const_GeoPolygon` | Geographic polygon containing an outer loop and optional holes, with angular coordinates in radians. † |
+| `res` | `int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
+| `flags` | `uint32_t` | Containment selection: cell centre, full cell, any overlap or bounding-box overlap. † |
+| `out` | `@int64_t` | Receives an upper bound on the number of output cell indices needed for polygon coverage. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2381,8 +2369,6 @@ geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags inp
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [h3api.h.in:329](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L329)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxPolygonToCellsSizeExperimental](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L329)
 
@@ -2455,9 +2441,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `geoPolygon` | `@const_GeoPolygon` | — |
-| `res` | `int` | — |
-| `flags` | `uint32_t` | — |
+| `geoPolygon` | `@const_GeoPolygon` | Geographic polygon containing an outer loop and optional holes, with angular coordinates in radians. † |
+| `res` | `int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
+| `flags` | `uint32_t` | Reserved polygon-fill options, required to be zero by this API variant. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -2488,10 +2474,10 @@ Source: [h3api.h.in:318](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `polygon` | `@const_GeoPolygon` | — |
-| `res` | `int` | — |
-| `flags` | `uint32_t` | — |
-| `size` | `int64_t` | — |
+| `polygon` | `@const_GeoPolygon` | Geographic polygon containing an outer loop and optional holes, with angular coordinates in radians. † |
+| `res` | `int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
+| `flags` | `uint32_t` | Containment selection: cell centre, full cell, any overlap or bounding-box overlap. † |
+| `size` | `int64_t` | Capacity of the output array measured in H3 indices. † |
 | `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
@@ -2522,7 +2508,7 @@ Source: [h3api.h.in:333](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `radians` | `double` | — |
+| `radians` | `double` | Angle in radians to convert to degrees. † |
 
 **LMX result type:** `double`.
 
@@ -2561,8 +2547,6 @@ geo\h3\radsToDegs(input_radians)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [h3api.h.in:364](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L364) · [edge.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/edge.c#L37)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: radsToDegs](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L364)
 
@@ -2687,10 +2671,10 @@ Source: [h3api.h.in:554](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compactedSet` | `@const_H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `numCompacted` | `const_int64_t` | — |
+| `numCompacted` | `const_int64_t` | Number of input compacted cell indices. † |
 | `outSet` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `numOut` | `const_int64_t` | — |
-| `res` | `const_int` | — |
+| `numOut` | `const_int64_t` | Capacity of the expanded output cell-index array. † |
+| `res` | `const_int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2741,9 +2725,9 @@ Source: [h3api.h.in:661](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compactedSet` | `@const_H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
-| `numCompacted` | `const_int64_t` | — |
-| `res` | `const_int` | — |
-| `out` | `@int64_t` | — |
+| `numCompacted` | `const_int64_t` | Number of input compacted cell indices. † |
+| `res` | `const_int` | H3 grid resolution from 0 for the coarsest cells to 15 for the finest. † |
+| `out` | `@int64_t` | Receives the required number of cell indices after expansion to the target resolution. † |
 
 **LMX result type:** `H3Error`.
 

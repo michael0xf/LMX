@@ -15,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@NCjson` | — |
-| `sort` | `int` | — |
-| `s` | `const_char_ptr` | — |
+| `json` | `@NCjson` | Mutable JSON object/array receiving the inserted or appended value. † |
+| `sort` | `int` | JSON value kind, such as string, integer, double, Boolean, object, array or null. † |
+| `s` | `const_char_ptr` | Textual content used to construct the JSON string or selected primitive value. † |
 
 **LMX result type:** `int`.
 
@@ -49,8 +49,8 @@ Source: [ncjson.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `value` | `@NCjson` | — |
+| `object` | `@NCjson` | Mutable JSON object/array receiving the inserted or appended value. † |
+| `value` | `@NCjson` | JSON value node to attach to the container at the selected member or array position. † |
 
 **LMX result type:** `int`.
 
@@ -82,8 +82,8 @@ Source: [ncjson.c:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `n` | `longlong` | — |
+| `object` | `@NCjson` | Mutable JSON object/array receiving the inserted or appended value. † |
+| `n` | `longlong` | Integer value to append or store in the JSON container. † |
 
 **LMX result type:** `int`.
 
@@ -117,9 +117,9 @@ Source: [ncjson.c:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `sort` | `int` | — |
-| `s` | `const_char_ptr` | — |
+| `object` | `@NCjson` | Mutable JSON object/array receiving the inserted or appended value. † |
+| `sort` | `int` | JSON value kind, such as string, integer, double, Boolean, object, array or null. † |
+| `s` | `const_char_ptr` | Textual content used to construct the JSON string or selected primitive value. † |
 
 **LMX result type:** `int`.
 
@@ -151,8 +151,8 @@ Source: [ncjson.c:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@const_NCjson` | — |
-| `clonep` | `@@NCjson` | — |
+| `json` | `@const_NCjson` | JSON tree or primitive value to copy, convert, serialize or release according to this operation. † |
+| `clonep` | `@@NCjson` | Receives the independently cloned JSON tree. † |
 
 **LMX result type:** `int`.
 
@@ -184,9 +184,9 @@ Source: [ncjson.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_NCjson` | — |
-| `outsort` | `int` | — |
-| `output` | `@struct_NCJconst` | — |
+| `value` | `@const_NCjson` | JSON tree or primitive value to copy, convert, serialize or release according to this operation. † |
+| `outsort` | `int` | JSON value kind, such as string, integer, double, Boolean, object, array or null. † |
+| `output` | `@struct_NCJconst` | Destination for the converted primitive Boolean, integer, floating-point or string value. † |
 
 **LMX result type:** `int`.
 
@@ -220,9 +220,9 @@ Source: [ncjson.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@const_NCjson` | — |
-| `key` | `const_char_ptr` | — |
-| `valuep` | `@@const_NCjson` | — |
+| `dict` | `@const_NCjson` | JSON object whose named members are searched or reordered. † |
+| `key` | `const_char_ptr` | JSON object member name to find, insert or replace. † |
+| `valuep` | `@@const_NCjson` | Receives the existing JSON value associated with the requested member name. † |
 
 **LMX result type:** `int`.
 
@@ -254,8 +254,8 @@ Source: [ncjson.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@const_NCjson` | — |
-| `key` | `const_char_ptr` | — |
+| `dict` | `@const_NCjson` | JSON object whose named members are searched or reordered. † |
+| `key` | `const_char_ptr` | JSON object member name to find, insert or replace. † |
 
 **LMX result type:** `@NCjson`.
 
@@ -287,7 +287,7 @@ Source: [ncjson.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jdict` | `@NCjson` | — |
+| `jdict` | `@NCjson` | JSON object whose named members are searched or reordered. † |
 
 ```c
 extern void NCJdictsort ( NCjson * jdict )
@@ -317,8 +317,8 @@ Source: [ncjson.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@const_NCjson` | — |
-| `flags` | `uint` | — |
+| `json` | `@const_NCjson` | JSON tree or primitive value to copy, convert, serialize or release according to this operation. † |
+| `flags` | `uint` | JSON output-format flag slot; this vendored serializer does not change its output according to these flags. † |
 | `arg3` | `@FILE` | C file stream used by the operation. † |
 
 ```c
@@ -349,9 +349,9 @@ Source: [ncjson.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `key` | `const_char_ptr` | — |
-| `jvalue` | `@NCjson` | — |
+| `object` | `@NCjson` | Mutable JSON object/array receiving the inserted or appended value. † |
+| `key` | `const_char_ptr` | JSON object member name to find, insert or replace. † |
+| `jvalue` | `@NCjson` | JSON value node to attach to the container at the selected member or array position. † |
 
 **LMX result type:** `int`.
 
@@ -386,9 +386,9 @@ Source: [ncjson.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `key` | `const_char_ptr` | — |
-| `n` | `longlong` | — |
+| `object` | `@NCjson` | Mutable JSON object/array receiving the inserted or appended value. † |
+| `key` | `const_char_ptr` | JSON object member name to find, insert or replace. † |
+| `n` | `longlong` | Integer value to append or store in the JSON container. † |
 
 **LMX result type:** `int`.
 
@@ -422,9 +422,9 @@ Source: [ncjson.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `key` | `const_char_ptr` | — |
-| `value` | `const_char_ptr` | — |
+| `object` | `@NCjson` | Mutable JSON object/array receiving the inserted or appended value. † |
+| `key` | `const_char_ptr` | JSON object member name to find, insert or replace. † |
+| `value` | `const_char_ptr` | Textual content used to construct the JSON string or selected primitive value. † |
 
 **LMX result type:** `int`.
 
@@ -458,8 +458,8 @@ Source: [ncjson.c:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sort` | `int` | — |
-| `objectp` | `@@NCjson` | — |
+| `sort` | `int` | JSON value kind, such as string, integer, double, Boolean, object, array or null. † |
+| `objectp` | `@@NCjson` | Receives the newly parsed or constructed JSON value node. † |
 
 **LMX result type:** `int`.
 
@@ -493,9 +493,9 @@ Source: [ncjson.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sort` | `int` | — |
-| `value` | `const_char_ptr` | — |
-| `jsonp` | `@@NCjson` | — |
+| `sort` | `int` | JSON value kind, such as string, integer, double, Boolean, object, array or null. † |
+| `value` | `const_char_ptr` | Textual content used to construct the JSON string or selected primitive value. † |
+| `jsonp` | `@@NCjson` | Receives the newly parsed or constructed JSON value node. † |
 
 **LMX result type:** `int`.
 
@@ -527,10 +527,10 @@ Source: [ncjson.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sort` | `int` | — |
-| `len` | `size_t` | — |
-| `value` | `const_char_ptr` | — |
-| `jsonp` | `@@NCjson` | — |
+| `sort` | `int` | JSON value kind, such as string, integer, double, Boolean, object, array or null. † |
+| `len` | `size_t` | Number of input text bytes to parse or store. † |
+| `value` | `const_char_ptr` | Textual content used to construct the JSON string or selected primitive value. † |
+| `jsonp` | `@@NCjson` | Receives the newly parsed or constructed JSON value node. † |
 
 **LMX result type:** `int`.
 
@@ -562,9 +562,9 @@ Source: [ncjson.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `key` | `const_char_ptr` | — |
-| `value` | `@NCjson` | — |
+| `object` | `@NCjson` | Mutable JSON object/array receiving the inserted or appended value. † |
+| `key` | `const_char_ptr` | JSON object member name to find, insert or replace. † |
+| `value` | `@NCjson` | JSON value node to attach to the container at the selected member or array position. † |
 
 **LMX result type:** `int`.
 
@@ -600,8 +600,8 @@ Source: [ncjson.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text` | `const_char_ptr` | Character data processed by this text operation. † |
-| `flags` | `uint` | — |
-| `jsonp` | `@@NCjson` | — |
+| `flags` | `uint` | Parser option flags passed to the JSON parser context. † |
+| `jsonp` | `@@NCjson` | Receives the newly parsed or constructed JSON value node. † |
 
 **LMX result type:** `int`.
 
@@ -633,10 +633,10 @@ Source: [ncjson.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `size_t` | — |
+| `len` | `size_t` | Number of input text bytes to parse or store. † |
 | `text` | `const_char_ptr` | Character data processed by this text operation. † |
-| `flags` | `uint` | — |
-| `jsonp` | `@@NCjson` | — |
+| `flags` | `uint` | Parser option flags passed to the JSON parser context. † |
+| `jsonp` | `@@NCjson` | Receives the newly parsed or constructed JSON value node. † |
 
 **LMX result type:** `int`.
 
@@ -668,7 +668,7 @@ Source: [ncjson.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@NCjson` | — |
+| `json` | `@NCjson` | JSON tree or primitive value to copy, convert, serialize or release according to this operation. † |
 
 ```c
 OPTEXPORT void NCJreclaim ( NCjson * json )
@@ -698,8 +698,8 @@ Source: [ncjson.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@const_NCjson` | — |
-| `flags` | `uint` | — |
+| `json` | `@const_NCjson` | JSON tree or primitive value to copy, convert, serialize or release according to this operation. † |
+| `flags` | `uint` | JSON output-format flag slot; this vendored serializer does not change its output according to these flags. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -731,9 +731,9 @@ Source: [ncjson.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@const_NCjson` | — |
-| `flags` | `uint` | — |
-| `textp` | `@@char` | — |
+| `json` | `@const_NCjson` | JSON tree or primitive value to copy, convert, serialize or release according to this operation. † |
+| `flags` | `uint` | JSON output-format flag slot; this vendored serializer does not change its output according to these flags. † |
+| `textp` | `@@char` | Receives the generated JSON serialization text. † |
 
 **LMX result type:** `int`.
 
@@ -1054,7 +1054,7 @@ Source: [dnotnc4.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Operation slot for the opaque value size in bytes; this dispatch stub ignores it and returns NC_ENOTNC4. † |
 | `arg3` | `const_char_ptr` | Ignored. |
 | `arg4` | `@nc_type` | Ignored. |
 
@@ -1076,7 +1076,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dnotnc4.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L295) · [netcdf_dispatch.h.in:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L213)
+Source: [dnotnc4.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L295) · [netcdf_dispatch.h.in:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L213) · [dnotnc4.c:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L307)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -1412,9 +1412,9 @@ Source: [dnotnc4.c:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg3` | `int` | Ignored. |
 | `arg4` | `@char` | Ignored. |
 | `arg5` | `@size_t` | Ignored. |
-| `arg6` | `@nc_type` | — |
+| `arg6` | `@nc_type` | Operation slot for the member type result slot; this dispatch stub ignores it and returns NC_ENOTNC4. † |
 | `arg7` | `@int` | Ignored. |
-| `arg8` | `@int` | — |
+| `arg8` | `@int` | Operation slot for the member dimension-size result array; this dispatch stub ignores it and returns NC_ENOTNC4. † |
 
 **LMX result type:** `int`.
 
@@ -1434,7 +1434,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dnotnc4.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L253) · [netcdf_dispatch.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L203)
+Source: [dnotnc4.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L253) · [netcdf_dispatch.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L203) · [dnotnc4.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L269)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -2035,13 +2035,13 @@ Source: [dnotnc4.c:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `nc_type` | — |
-| `arg3` | `const_char_ptr` | — |
-| `arg4` | `size_t` | — |
-| `arg5` | `nc_type` | — |
-| `arg6` | `int` | — |
-| `arg7` | `const_int_ptr` | — |
+| `arg1` | `int` | Operation slot for the file/group identifier; this dispatch stub ignores it and returns NC_ENOTNC4. † |
+| `arg2` | `nc_type` | Operation slot for the compound type identifier; this dispatch stub ignores it and returns NC_ENOTNC4. † |
+| `arg3` | `const_char_ptr` | Operation slot for the new member name; this dispatch stub ignores it and returns NC_ENOTNC4. † |
+| `arg4` | `size_t` | Operation slot for the member byte offset; this dispatch stub ignores it and returns NC_ENOTNC4. † |
+| `arg5` | `nc_type` | Operation slot for the member value type identifier; this dispatch stub ignores it and returns NC_ENOTNC4. † |
+| `arg6` | `int` | Operation slot for the member array dimension count; this dispatch stub ignores it and returns NC_ENOTNC4. † |
+| `arg7` | `const_int_ptr` | Operation slot for the member array dimension extents; this dispatch stub ignores it and returns NC_ENOTNC4. † |
 
 **LMX result type:** `int`.
 
@@ -2059,9 +2059,7 @@ document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [netcdf_dispatch.h.in:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L200)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [netcdf_dispatch.h.in:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L200) · [dnotnc4.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L246)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -2077,7 +2075,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `arg2` | `nc_type` | Ignored. |
 | `arg3` | `const_char_ptr` | Ignored. |
 | `arg4` | `size_t` | Ignored. |
-| `arg5` | `nc_type` | — |
+| `arg5` | `nc_type` | Operation slot for the member value type identifier; this dispatch stub ignores it and returns NC_ENOTNC4. † |
 
 **LMX result type:** `int`.
 
@@ -2097,7 +2095,7 @@ document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dnotnc4.c:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L212) · [netcdf_dispatch.h.in:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L199)
+Source: [dnotnc4.c:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L212) · [netcdf_dispatch.h.in:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L199) · [dnotnc4.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L225)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -2507,7 +2505,7 @@ Source: [dreadonly.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | `datatype` | `nc_type` | Ignored. |
 | `len` | `size_t` | Ignored. |
 | `value` | `const_void_ptr` | Ignored. |
-| `arg7` | `nc_type` | — |
+| `arg7` | `nc_type` | Operation slot for the attribute input memory type; this dispatch stub ignores it and returns NC_EPERM. † |
 
 **LMX result type:** `int`.
 
@@ -2527,7 +2525,7 @@ document\netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_dat
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dreadonly.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L46) · [netcdf_dispatch.h.in:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L174)
+Source: [dreadonly.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L46) · [netcdf_dispatch.h.in:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L174) · [dreadonly.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L61)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -2539,12 +2537,12 @@ Source: [dreadonly.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ncid` | `int` | — |
-| `varid` | `int` | — |
-| `start` | `const_size_t_ptr` | — |
-| `count` | `const_size_t_ptr` | — |
-| `value` | `const_void_ptr` | — |
-| `arg6` | `nc_type` | — |
+| `ncid` | `int` | Operation slot for the file/group identifier; this dispatch stub ignores it and returns NC_EPERM. † |
+| `varid` | `int` | Operation slot for the variable identifier; this dispatch stub ignores it and returns NC_EPERM. † |
+| `start` | `const_size_t_ptr` | Operation slot for the starting index vector; this dispatch stub ignores it and returns NC_EPERM. † |
+| `count` | `const_size_t_ptr` | Operation slot for the element-count vector; this dispatch stub ignores it and returns NC_EPERM. † |
+| `value` | `const_void_ptr` | Operation slot for the source value memory; this dispatch stub ignores it and returns NC_EPERM. † |
+| `arg6` | `nc_type` | Operation slot for the source memory type; this dispatch stub ignores it and returns NC_EPERM. † |
 
 **LMX result type:** `int`.
 
@@ -2562,9 +2560,7 @@ document\netcdf\netcdf\NC_RO_put_vara(input_ncid input_varid input_start input_c
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [netcdf_dispatch.h.in:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L179)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [netcdf_dispatch.h.in:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L179) · [dreadonly.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L168)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -3083,7 +3079,7 @@ Source: [dfile.c:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cdf_routine_name` | `const_char_ptr` | — |
+| `cdf_routine_name` | `const_char_ptr` | Name of the netCDF routine associated with the diagnostic message. † |
 | `err` | `int` | error code |
 | `fmt` | `const_char_ptr` | pointer to a char array containing string format |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
@@ -5282,7 +5278,7 @@ Source: [dfile.c:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `id` | `int` | — |
+| `id` | `int` | Filter identifier whose plugin search-path availability is queried by this declared API. † |
 
 **LMX result type:** `int`.
 
@@ -16200,8 +16196,8 @@ Source: [drc.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
-| `value` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | netCDF runtime-configuration key to set. † |
+| `value` | `const_char_ptr` | New textual value of the selected netCDF runtime setting. † |
 
 **LMX result type:** `int`.
 
@@ -16283,7 +16279,7 @@ Source: [dinstance.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | root id |
-| `xtypeid` | `nc_type` | — |
+| `xtypeid` | `nc_type` | netCDF type identifier describing the layout and nested members of the values. † |
 | `memory` | `@` | ptr to top-level memory to reclaim |
 | `nelems` | `size_t` | number of instances of the type in memory block |
 
@@ -17569,7 +17565,7 @@ Source: [dv2i.c:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@` | — |
+| `tag` | `@` | Compound-type construction context holding its fields and computed layout. † |
 
 **LMX result type:** `int`.
 
@@ -17589,8 +17585,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_aux.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L95)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -17601,11 +17595,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@` | — |
-| `name` | `const_char_ptr` | — |
-| `field_type` | `nc_type` | — |
-| `ndims` | `int` | — |
-| `dimsizes` | `const_int_ptr` | — |
+| `tag` | `@` | Compound-type construction context holding its fields and computed layout. † |
+| `name` | `const_char_ptr` | Name of the compound member being added. † |
+| `field_type` | `nc_type` | netCDF type identifier of the new member values. † |
+| `ndims` | `int` | Number of dimensions of the member array; zero describes a scalar member. † |
+| `dimsizes` | `const_int_ptr` | Extent of each dimension of the compound member array. † |
 
 **LMX result type:** `int`.
 
@@ -17625,8 +17619,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_aux.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L96)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -17637,10 +17629,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ncid` | `int` | — |
-| `name` | `const_char_ptr` | — |
-| `alignmode` | `int` | — |
-| `tag` | `@@` | — |
+| `ncid` | `int` | Open netCDF file/group identifier providing the user-defined type namespace. † |
+| `name` | `const_char_ptr` | Name to give the new netCDF compound type. † |
+| `alignmode` | `int` | Alignment policy used to compute compound-field offsets and total size. † |
+| `tag` | `@@` | Receives the context used to add fields and finish the new compound type. † |
 
 **LMX result type:** `int`.
 
@@ -17673,7 +17665,7 @@ Source: [daux.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncclass` | `int` | - type class for which alignment is requested; excludes ENUM\|COMPOUND |
-| `alignp` | `@size_t` | — |
+| `alignp` | `@size_t` | Receives the required memory alignment in bytes for the selected type/class. † |
 
 **LMX result type:** `int`.
 
@@ -17703,11 +17695,11 @@ Source: [daux.c:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ncid` | `int` | — |
-| `xtype` | `int` | — |
-| `memory` | `@` | — |
-| `count` | `size_t` | — |
-| `copy` | `@` | — |
+| `ncid` | `int` | Open netCDF file/group identifier providing the user-defined type namespace. † |
+| `xtype` | `int` | netCDF type identifier describing the layout and nested members of the values. † |
+| `memory` | `@` | Source memory containing count values of the specified netCDF type, including their nested data. † |
+| `count` | `size_t` | Number of typed values in the source memory. † |
+| `copy` | `@` | Caller-provided destination storage for copies of the typed values. † |
 
 **LMX result type:** `int`.
 
@@ -17721,8 +17713,6 @@ EXTERNL int ncaux_copy_data ( int ncid , int xtype , void * memory , size_t coun
 
 Source: [netcdf_aux.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -17733,11 +17723,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ncid` | `int` | — |
-| `xtype` | `int` | — |
-| `memory` | `@` | — |
-| `count` | `size_t` | — |
-| `copyp` | `@@` | — |
+| `ncid` | `int` | Open netCDF file/group identifier providing the user-defined type namespace. † |
+| `xtype` | `int` | netCDF type identifier describing the layout and nested members of the values. † |
+| `memory` | `@` | Source memory containing count values of the specified netCDF type, including their nested data. † |
+| `count` | `size_t` | Number of typed values in the source memory. † |
+| `copyp` | `@@` | Receives newly allocated storage holding the copied typed values. † |
 
 **LMX result type:** `int`.
 
@@ -17751,8 +17741,6 @@ EXTERNL int ncaux_copy_data_all ( int ncid , int xtype , void * memory , size_t 
 
 Source: [netcdf_aux.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -17763,11 +17751,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ncid` | `int` | — |
-| `xtypeid` | `nc_type` | — |
-| `memory` | `@` | — |
-| `count` | `size_t` | — |
-| `buf` | `@@char` | — |
+| `ncid` | `int` | Open netCDF file/group identifier providing the user-defined type namespace. † |
+| `xtypeid` | `nc_type` | netCDF type identifier describing the layout and nested members of the values. † |
+| `memory` | `@` | Source memory containing count values of the specified netCDF type, including their nested data. † |
+| `count` | `size_t` | Number of typed values in the source memory. † |
+| `buf` | `@@char` | Receives text describing the typed values in memory. † |
 
 **LMX result type:** `int`.
 
@@ -17787,8 +17775,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_aux.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -17799,8 +17785,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@` | — |
-| `xtypeid` | `@nc_type` | — |
+| `tag` | `@` | Compound-type construction context holding its fields and computed layout. † |
+| `xtypeid` | `@nc_type` | Receives the netCDF identifier of the completed compound type. † |
 
 **LMX result type:** `int`.
 
@@ -17820,8 +17806,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_aux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L94)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -17832,8 +17816,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `@uchar` | — |
-| `decode` | `int` | — |
+| `mem` | `@uchar` | Eight-byte filter parameter whose byte layout is adjusted in place for the HDF5 parameter representation. † |
+| `decode` | `int` | Nonzero selects decoding from the HDF5 filter layout; zero selects encoding into it. † |
 
 ```c
 EXTERNL void ncaux_h5filterspec_fix8 ( unsigned char * mem , int decode )
@@ -17867,7 +17851,7 @@ Source: [daux.c:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@struct_NC_H5_Filterspec` | — |
+| `f` | `@struct_NC_H5_Filterspec` | Parsed filter specification containing its filter ID and parameter vector to release. † |
 
 ```c
 EXTERNL void ncaux_h5filterspec_free ( struct NC_H5_Filterspec * f )
@@ -17884,8 +17868,6 @@ document\netcdf\netcdf\ncaux_h5filterspec_free(input_f)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [netcdf_aux.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L72)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -17935,7 +17917,7 @@ Source: [daux.c:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `txt` | `const_char_ptr` | - a string containing the parameter string. |
 | `nuiparamsp` | `@size_t` | - store the number of unsigned ints here |
-| `uiparams` | `@uint` | — |
+| `uiparams` | `@uint` | Destination unsigned-int words encoding the parsed filter parameter. † |
 
 **LMX result type:** `int`.
 
@@ -17968,10 +17950,10 @@ Source: [daux.c:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `txt0` | `const_char_ptr` | — |
-| `formatp` | `@int` | — |
-| `nspecsp` | `@size_t` | — |
-| `vectorp` | `@@@struct_NC_H5_Filterspec` | — |
+| `txt0` | `const_char_ptr` | Textual list of filter IDs and their parameter specifications to parse. † |
+| `formatp` | `@int` | Receives the filter-specification format identified by the parser. † |
+| `nspecsp` | `@size_t` | Receives the number of parsed filter specifications. † |
+| `vectorp` | `@@@struct_NC_H5_Filterspec` | Receives the vector of parsed filter-specification objects. † |
 
 **LMX result type:** `int`.
 
@@ -17991,8 +17973,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_aux.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L70)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -18003,13 +17983,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ncid` | `int` | — |
-| `typeid` | `nc_type` | — |
-| `name` | `@char` | — |
-| `size` | `@size_t` | — |
-| `basetypep` | `@nc_type` | — |
-| `nfieldsp` | `@size_t` | — |
-| `classp` | `@int` | — |
+| `ncid` | `int` | Open netCDF file/group identifier providing the user-defined type namespace. † |
+| `typeid` | `nc_type` | netCDF type identifier describing the layout and nested members of the values. † |
+| `name` | `@char` | Destination for the selected netCDF type name. † |
+| `size` | `@size_t` | Receives the size in bytes of one value of the selected type. † |
+| `basetypep` | `@nc_type` | Receives the base type of an enum or variable-length type. † |
+| `nfieldsp` | `@size_t` | Receives the number of compound fields or enum members where applicable. † |
+| `classp` | `@int` | Receives the netCDF type class, such as compound, enum, opaque or variable-length. † |
 
 **LMX result type:** `int`.
 
@@ -18028,8 +18008,6 @@ document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name inp
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [netcdf_aux.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L57)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -18078,7 +18056,7 @@ Source: [daux.c:1307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dirs` | `@struct_NCPluginList` | a pointer to an  NCPluginList object giving the number and vector of directories to which 'dir' argument is appended. |
-| `dir` | `const_char_ptr` | — |
+| `dir` | `const_char_ptr` | Plugin search directory to add at the end or beginning of the search path. † |
 
 **LMX result type:** `int`.
 
@@ -18233,7 +18211,7 @@ Source: [netcdf_aux.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dirs` | `@struct_NCPluginList` | a pointer to an  NCPluginList object giving the number and vector of directories to which 'dir' argument is appended. |
-| `dir` | `const_char_ptr` | — |
+| `dir` | `const_char_ptr` | Plugin search directory to add at the end or beginning of the search path. † |
 
 **LMX result type:** `int`.
 
@@ -18410,7 +18388,7 @@ Source: [netcdf_aux.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `dirs` | `@const_struct_NCPluginList` | a pointer to an  NCPluginList object giving the number and vector of directories to concatenate. |
 | `sep` | `char` | one of ';', ':', or '\0' |
-| `catp` | `@@char` | — |
+| `catp` | `@@char` | Receives the combined textual plugin search-path list. † |
 
 **LMX result type:** `int`.
 
@@ -18457,8 +18435,8 @@ Source: [netcdf_aux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `sizep` | `@size_t` | — |
-| `content` | `@@` | — |
+| `sizep` | `@size_t` | Receives the file-content length in bytes. † |
+| `content` | `@@` | Receives an allocated buffer holding the file contents. † |
 
 **LMX result type:** `int`.
 
@@ -18585,7 +18563,7 @@ Source: [daux.c:908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `xtype` | `int` | - type for which alignment is requested |
 | `ncid` | `int` | - only needed for a compound type |
-| `alignp` | `@size_t` | — |
+| `alignp` | `@size_t` | Receives the required memory alignment in bytes for the selected type/class. † |
 
 **LMX result type:** `int`.
 
@@ -18618,8 +18596,8 @@ Source: [daux.c:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `size` | `size_t` | — |
-| `content` | `@` | — |
+| `size` | `size_t` | Number of content bytes to write. † |
+| `content` | `@` | File-content bytes to write. † |
 
 **LMX result type:** `int`.
 
@@ -18934,8 +18912,8 @@ Source: [dv2i.c:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `plist` | `@NCproplist` | into which the value is be inserted. |
-| `key` | `const_char_ptr` | — |
-| `value` | `uintptr_t` | — |
+| `key` | `const_char_ptr` | Property name to insert into the netCDF property list. † |
+| `value` | `uintptr_t` | Word-sized property value stored without an associated reclamation operation. † |
 
 **LMX result type:** `int`.
 
@@ -18970,7 +18948,7 @@ Source: [ncproplist.c:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `plist` | `@NCproplist` | into which the value is be inserted. |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Property name to insert into the netCDF property list. † |
 | `value` | `@` | ptr to memory chunk |
 | `size` | `uintptr_t` | \|value\| |
 
@@ -19008,7 +18986,7 @@ Source: [ncproplist.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `plist` | `@NCproplist` | into which the value is be inserted. |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Property name to insert into the netCDF property list. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `int`.
@@ -19046,9 +19024,9 @@ Source: [ncproplist.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `plist` | `@NCproplist` | into which the value is be inserted. |
-| `key` | `const_char_ptr` | — |
-| `value` | `@` | — |
-| `size` | `uintptr_t` | — |
+| `key` | `const_char_ptr` | Property name to insert into the netCDF property list. † |
+| `value` | `@` | Complex property object managed through the supplied type-operation callback. † |
+| `size` | `uintptr_t` | Size of the complex property data passed to the type-operation callback. † |
 | `userdata` | `uintptr_t` | extra environment data for the reclaim function. |
 | `typefcn` | `NCPtypefcn` | the type operations function |
 
@@ -19086,8 +19064,8 @@ Source: [ncproplist.c:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_NCproplist` | — |
-| `clone` | `@NCproplist` | — |
+| `src` | `@const_NCproplist` | Source property list whose keys and typed values are cloned. † |
+| `clone` | `@NCproplist` | Destination property list receiving cloned keys and typed values. † |
 
 **LMX result type:** `int`.
 
@@ -19196,7 +19174,7 @@ Source: [ncproplist.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `i` | `size_t` | which property to get. |
 | `keyp` | `char_ptr_const_ptr` | return i'th key |
 | `valuep` | `const_uintptr_t_ptr` | return i'th value return i'th size |
-| `sizep` | `@uintptr_t` | — |
+| `sizep` | `@uintptr_t` | Receives the stored size of the selected property value. † |
 
 **LMX result type:** `int`.
 
@@ -19922,7 +19900,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@VList` | — |
+| `l` | `@VList` | Resizable ordered collection of pointers, with its element count and allocated capacity. † |
 
 ```c
 static void vlistexpand ( VList * l )
@@ -19940,8 +19918,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19952,7 +19928,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@VList` | — |
+| `l` | `@VList` | Resizable ordered collection of pointers, with its element count and allocated capacity. † |
 
 **LMX result type:** `@`.
 
@@ -19972,8 +19948,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19984,7 +19958,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@VList` | — |
+| `l` | `@VList` | Resizable ordered collection of pointers, with its element count and allocated capacity. † |
 
 ```c
 static void vlistfree ( VList * l )
@@ -20002,8 +19976,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20014,7 +19986,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@VList` | — |
+| `l` | `@VList` | Resizable ordered collection of pointers, with its element count and allocated capacity. † |
 
 ```c
 static void vlistfreeall ( VList * l )
@@ -20032,8 +20004,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L46)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20044,8 +20014,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@VList` | — |
-| `index` | `size_t` | — |
+| `l` | `@VList` | Resizable ordered collection of pointers, with its element count and allocated capacity. † |
+| `index` | `size_t` | Zero-based element position in the pointer list. † |
 
 **LMX result type:** `@`.
 
@@ -20065,8 +20035,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20077,9 +20045,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@VList` | — |
-| `pos` | `size_t` | — |
-| `elem` | `@` | — |
+| `l` | `@VList` | Resizable ordered collection of pointers, with its element count and allocated capacity. † |
+| `pos` | `size_t` | Zero-based element position in the pointer list. † |
+| `elem` | `@` | Pointer value to insert into the ordered list. † |
 
 ```c
 static void vlistinsert ( VList * l , size_t pos , void * elem )
@@ -20096,8 +20064,6 @@ document\netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [netcdf_vutils.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L44)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -20139,8 +20105,8 @@ Source: [netcdf_vutils.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@VList` | — |
-| `elem` | `@` | — |
+| `l` | `@VList` | Resizable ordered collection of pointers, with its element count and allocated capacity. † |
+| `elem` | `@` | Pointer value to insert into the ordered list. † |
 
 ```c
 static void vlistpush ( VList * l , void * elem )
@@ -20158,8 +20124,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20170,8 +20134,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@VList` | — |
-| `pos` | `size_t` | — |
+| `l` | `@VList` | Resizable ordered collection of pointers, with its element count and allocated capacity. † |
+| `pos` | `size_t` | Zero-based element position in the pointer list. † |
 
 **LMX result type:** `@`.
 
@@ -20191,8 +20155,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20203,8 +20165,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@VString` | — |
-| `elem` | `const_char` | — |
+| `vs` | `@VString` | Resizable byte/string buffer with current contents, length and allocated capacity. † |
+| `elem` | `const_char` | Single character byte to append to the resizable string. † |
 
 ```c
 static void vsappend ( VString * vs , const char elem )
@@ -20222,8 +20184,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20234,9 +20194,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@VString` | — |
-| `elem` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `vs` | `@VString` | Resizable byte/string buffer with current contents, length and allocated capacity. † |
+| `elem` | `const_char_ptr` | Character bytes to append to the string. † |
+| `n` | `size_t` | Number of character bytes to append. † |
 
 ```c
 static void vsappendn ( VString * vs , const char * elem , size_t n )
@@ -20254,8 +20214,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20266,7 +20224,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@VString` | — |
+| `vs` | `@VString` | Resizable byte/string buffer with current contents, length and allocated capacity. † |
 
 **LMX result type:** `@VString`.
 
@@ -20286,8 +20244,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20298,7 +20254,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@VString` | — |
+| `vs` | `@VString` | Resizable byte/string buffer with current contents, length and allocated capacity. † |
 
 ```c
 static void vsexpand ( VString * vs )
@@ -20316,8 +20272,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20328,7 +20282,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@VString` | — |
+| `vs` | `@VString` | Resizable byte/string buffer with current contents, length and allocated capacity. † |
 
 **LMX result type:** `@char`.
 
@@ -20348,8 +20302,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20360,7 +20312,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@VString` | — |
+| `vs` | `@VString` | Resizable byte/string buffer with current contents, length and allocated capacity. † |
 
 ```c
 static void vsfree ( VString * vs )
@@ -20378,8 +20330,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20390,8 +20340,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@VString` | — |
-| `index` | `size_t` | — |
+| `vs` | `@VString` | Resizable byte/string buffer with current contents, length and allocated capacity. † |
+| `index` | `size_t` | Byte position in the string whose address is requested. † |
 
 **LMX result type:** `@char`.
 
@@ -20411,8 +20361,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L58)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20423,9 +20371,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@VString` | — |
+| `vs` | `@VString` | Resizable byte/string buffer with current contents, length and allocated capacity. † |
 | `pos` | `size_t` | where to insert; if pos > \|vs->content\| then expand vs. |
-| `s` | `const_void_ptr` | — |
+| `s` | `const_void_ptr` | Source bytes to insert at the selected string position. † |
 | `slen` | `size_t` | Length or extent of the data referenced by `s`. † |
 
 ```c
@@ -20484,7 +20432,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@VString` | — |
+| `vs` | `@VString` | Resizable byte/string buffer with current contents, length and allocated capacity. † |
 | `pos` | `size_t` | where to remove; if pos > \|vs->content\| then do nothing |
 | `elide` | `size_t` | no. of elems remove |
 
@@ -20543,9 +20491,9 @@ Source: [netcdf_vutils.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@VString` | — |
-| `contents` | `@char` | — |
-| `length` | `size_t` | — |
+| `vs` | `@VString` | Resizable byte/string buffer with current contents, length and allocated capacity. † |
+| `contents` | `@char` | Buffer adopted as the new string contents. † |
+| `length` | `size_t` | Length of the replacement string contents in bytes. † |
 
 ```c
 static void vssetcontents ( VString * vs , char * contents , size_t length )
@@ -20563,8 +20511,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [netcdf_vutils.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20575,8 +20521,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@VString` | — |
-| `newlen` | `size_t` | — |
+| `vs` | `@VString` | Resizable byte/string buffer with current contents, length and allocated capacity. † |
+| `newlen` | `size_t` | New logical byte length of the string buffer. † |
 
 ```c
 static void vssetlength ( VString * vs , size_t newlen )
@@ -20593,7 +20539,5 @@ document\netcdf\netcdf\vssetlength(input_vs input_newlen)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [netcdf_vutils.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L55)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)

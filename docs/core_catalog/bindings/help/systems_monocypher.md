@@ -15,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_aead_ctx` | — |
-| `key` | `const_uint8_t_array_32_parameter` | — |
-| `nonce` | `const_uint8_t_array_8_parameter` | — |
+| `ctx` | `@crypto_aead_ctx` | Authenticated-stream state holding the encryption key, nonce and block counter. † |
+| `key` | `const_uint8_t_array_32_parameter` | 32-byte secret key used to encrypt and authenticate the message. † |
+| `nonce` | `const_uint8_t_array_8_parameter` | 8-byte nonce selecting this authenticated stream under the key. † |
 
 ```c
 void crypto_aead_init_djb ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 8 ] )
@@ -35,8 +35,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:105](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L105)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_aead_init_djb](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L105)
 
 
@@ -47,9 +45,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_aead_ctx` | — |
-| `key` | `const_uint8_t_array_32_parameter` | — |
-| `nonce` | `const_uint8_t_array_12_parameter` | — |
+| `ctx` | `@crypto_aead_ctx` | Authenticated-stream state holding the encryption key, nonce and block counter. † |
+| `key` | `const_uint8_t_array_32_parameter` | 32-byte secret key used to encrypt and authenticate the message. † |
+| `nonce` | `const_uint8_t_array_12_parameter` | 12-byte nonce selecting this authenticated stream under the key. † |
 
 ```c
 void crypto_aead_init_ietf ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 12 ] )
@@ -67,8 +65,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:107](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L107)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_aead_init_ietf](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L107)
 
 
@@ -79,9 +75,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_aead_ctx` | — |
-| `key` | `const_uint8_t_array_32_parameter` | — |
-| `nonce` | `const_uint8_t_array_24_parameter` | — |
+| `ctx` | `@crypto_aead_ctx` | Authenticated-stream state holding the encryption key, nonce and block counter. † |
+| `key` | `const_uint8_t_array_32_parameter` | 32-byte secret key used to encrypt and authenticate the message. † |
+| `nonce` | `const_uint8_t_array_24_parameter` | 24-byte nonce selecting this XChaCha20 message or stream under the key. † |
 
 ```c
 void crypto_aead_init_x ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] )
@@ -99,8 +95,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:103](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L103)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_aead_init_x](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L103)
 
 
@@ -111,14 +105,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cipher_text` | `@uint8_t` | — |
-| `mac` | `uint8_t_array_16_parameter` | — |
-| `key` | `const_uint8_t_array_32_parameter` | — |
-| `nonce` | `const_uint8_t_array_24_parameter` | — |
-| `ad` | `const_uint8_t_ptr` | — |
+| `cipher_text` | `@uint8_t` | Destination for the encrypted message bytes. † |
+| `mac` | `uint8_t_array_16_parameter` | Destination for the 16-byte message authentication tag. † |
+| `key` | `const_uint8_t_array_32_parameter` | 32-byte secret key used to encrypt and authenticate the message. † |
+| `nonce` | `const_uint8_t_array_24_parameter` | 24-byte nonce selecting this XChaCha20 message or stream under the key. † |
+| `ad` | `const_uint8_t_ptr` | Additional message-associated bytes authenticated together with the ciphertext but left unencrypted. † |
 | `ad_size` | `size_t` | Length or extent of the data referenced by `ad`. † |
-| `plain_text` | `const_uint8_t_ptr` | — |
-| `text_size` | `size_t` | — |
+| `plain_text` | `const_uint8_t_ptr` | Original message bytes to encrypt and authenticate. † |
+| `text_size` | `size_t` | Length of the plaintext and ciphertext buffers in bytes. † |
 
 ```c
 void crypto_aead_lock ( uint8_t * cipher_text , uint8_t mac [ 16 ] , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] , const uint8_t * ad , size_t ad_size , const uint8_t * plain_text , size_t text_size )
@@ -146,13 +140,13 @@ Source: [monocypher.h:82](https://github.com/LoupVaillant/Monocypher/blob/ab2b16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_aead_ctx` | — |
-| `plain_text` | `@uint8_t` | — |
-| `mac` | `const_uint8_t_array_16_parameter` | — |
-| `ad` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_aead_ctx` | Authenticated-stream state holding the encryption key, nonce and block counter. † |
+| `plain_text` | `@uint8_t` | Destination for the decrypted message bytes when authentication succeeds. † |
+| `mac` | `const_uint8_t_array_16_parameter` | Supplied 16-byte authentication tag to verify against the message. † |
+| `ad` | `const_uint8_t_ptr` | Additional message-associated bytes authenticated together with the ciphertext but left unencrypted. † |
 | `ad_size` | `size_t` | Length or extent of the data referenced by `ad`. † |
-| `cipher_text` | `const_uint8_t_ptr` | — |
-| `text_size` | `size_t` | — |
+| `cipher_text` | `const_uint8_t_ptr` | Encrypted message bytes to authenticate and decrypt. † |
+| `text_size` | `size_t` | Length of the plaintext and ciphertext buffers in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -182,14 +176,14 @@ Source: [monocypher.h:115](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `plain_text` | `@uint8_t` | — |
-| `mac` | `const_uint8_t_array_16_parameter` | — |
-| `key` | `const_uint8_t_array_32_parameter` | — |
-| `nonce` | `const_uint8_t_array_24_parameter` | — |
-| `ad` | `const_uint8_t_ptr` | — |
+| `plain_text` | `@uint8_t` | Destination for the decrypted message bytes when authentication succeeds. † |
+| `mac` | `const_uint8_t_array_16_parameter` | Supplied 16-byte authentication tag to verify against the message. † |
+| `key` | `const_uint8_t_array_32_parameter` | 32-byte secret key used to encrypt and authenticate the message. † |
+| `nonce` | `const_uint8_t_array_24_parameter` | 24-byte nonce selecting this XChaCha20 message or stream under the key. † |
+| `ad` | `const_uint8_t_ptr` | Additional message-associated bytes authenticated together with the ciphertext but left unencrypted. † |
 | `ad_size` | `size_t` | Length or extent of the data referenced by `ad`. † |
-| `cipher_text` | `const_uint8_t_ptr` | — |
-| `text_size` | `size_t` | — |
+| `cipher_text` | `const_uint8_t_ptr` | Encrypted message bytes to authenticate and decrypt. † |
+| `text_size` | `size_t` | Length of the plaintext and ciphertext buffers in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -219,13 +213,13 @@ Source: [monocypher.h:88](https://github.com/LoupVaillant/Monocypher/blob/ab2b16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_aead_ctx` | — |
-| `cipher_text` | `@uint8_t` | — |
-| `mac` | `uint8_t_array_16_parameter` | — |
-| `ad` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_aead_ctx` | Authenticated-stream state holding the encryption key, nonce and block counter. † |
+| `cipher_text` | `@uint8_t` | Destination for the encrypted message bytes. † |
+| `mac` | `uint8_t_array_16_parameter` | Destination for the 16-byte message authentication tag. † |
+| `ad` | `const_uint8_t_ptr` | Additional message-associated bytes authenticated together with the ciphertext but left unencrypted. † |
 | `ad_size` | `size_t` | Length or extent of the data referenced by `ad`. † |
-| `plain_text` | `const_uint8_t_ptr` | — |
-| `text_size` | `size_t` | — |
+| `plain_text` | `const_uint8_t_ptr` | Original message bytes to encrypt and authenticate. † |
+| `text_size` | `size_t` | Length of the plaintext and ciphertext buffers in bytes. † |
 
 ```c
 void crypto_aead_write ( crypto_aead_ctx * ctx , uint8_t * cipher_text , uint8_t mac [ 16 ] , const uint8_t * ad , size_t ad_size , const uint8_t * plain_text , size_t text_size )
@@ -253,12 +247,12 @@ Source: [monocypher.h:110](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hash` | `@uint8_t` | — |
+| `hash` | `@uint8_t` | Destination for the password-derived key bytes. † |
 | `hash_size` | `uint32_t` | Length or extent of the data referenced by `hash`. † |
-| `work_area` | `@` | — |
-| `config` | `crypto_argon2_config` | — |
-| `inputs` | `crypto_argon2_inputs` | — |
-| `extras` | `crypto_argon2_extras` | — |
+| `work_area` | `@` | Caller-provided working memory for Argon2 blocks, sized from the configured memory cost. † |
+| `config` | `crypto_argon2_config` | Argon2 variant, memory-block count, pass count and parallelism-lane count. † |
+| `inputs` | `crypto_argon2_inputs` | Password and salt byte sequences, each accompanied by its length. † |
+| `extras` | `crypto_argon2_extras` | Optional secret key and additional authenticated data, with their byte lengths. † |
 
 ```c
 void crypto_argon2 ( uint8_t * hash , uint32_t hash_size , void * work_area , crypto_argon2_config config , crypto_argon2_inputs inputs , crypto_argon2_extras extras )
@@ -286,9 +280,9 @@ Source: [monocypher.h:181](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hash` | `@uint8_t` | — |
+| `hash` | `@uint8_t` | Destination buffer receiving the BLAKE2b digest of the selected length. † |
 | `hash_size` | `size_t` | Length or extent of the data referenced by `hash`. † |
-| `message` | `const_uint8_t_ptr` | — |
+| `message` | `const_uint8_t_ptr` | Message bytes, or the next message fragment, incorporated into the hash or authenticator. † |
 | `message_size` | `size_t` | Length or extent of the data referenced by `message`. † |
 
 ```c
@@ -317,8 +311,8 @@ Source: [monocypher.h:126](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_blake2b_ctx` | — |
-| `hash` | `@uint8_t` | — |
+| `ctx` | `@crypto_blake2b_ctx` | Incremental BLAKE2b state containing the chaining value, buffered input, byte count and selected digest length. † |
+| `hash` | `@uint8_t` | Destination buffer receiving the BLAKE2b digest of the selected length. † |
 
 ```c
 void crypto_blake2b_final ( crypto_blake2b_ctx * ctx , uint8_t * hash )
@@ -336,8 +330,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:149](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L149)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_blake2b_final](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L149)
 
 
@@ -348,8 +340,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_blake2b_ctx` | — |
-| `hash_size` | `size_t` | — |
+| `ctx` | `@crypto_blake2b_ctx` | Incremental BLAKE2b state containing the chaining value, buffered input, byte count and selected digest length. † |
+| `hash_size` | `size_t` | Requested BLAKE2b digest length in bytes. † |
 
 ```c
 void crypto_blake2b_init ( crypto_blake2b_ctx * ctx , size_t hash_size )
@@ -367,8 +359,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:144](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L144)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_blake2b_init](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L144)
 
 
@@ -379,11 +369,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hash` | `@uint8_t` | — |
+| `hash` | `@uint8_t` | Destination buffer receiving the BLAKE2b digest of the selected length. † |
 | `hash_size` | `size_t` | Length or extent of the data referenced by `hash`. † |
-| `key` | `const_uint8_t_ptr` | — |
+| `key` | `const_uint8_t_ptr` | Secret key bytes for the keyed BLAKE2b calculation. † |
 | `key_size` | `size_t` | Length or extent of the data referenced by `key`. † |
-| `message` | `const_uint8_t_ptr` | — |
+| `message` | `const_uint8_t_ptr` | Message bytes, or the next message fragment, incorporated into the hash or authenticator. † |
 | `message_size` | `size_t` | Length or extent of the data referenced by `message`. † |
 
 ```c
@@ -412,9 +402,9 @@ Source: [monocypher.h:129](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_blake2b_ctx` | — |
-| `hash_size` | `size_t` | — |
-| `key` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_blake2b_ctx` | Incremental BLAKE2b state containing the chaining value, buffered input, byte count and selected digest length. † |
+| `hash_size` | `size_t` | Requested BLAKE2b digest length in bytes. † |
+| `key` | `const_uint8_t_ptr` | Secret key bytes for the keyed BLAKE2b calculation. † |
 | `key_size` | `size_t` | Length or extent of the data referenced by `key`. † |
 
 ```c
@@ -443,8 +433,8 @@ Source: [monocypher.h:145](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_blake2b_ctx` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_blake2b_ctx` | Incremental BLAKE2b state containing the chaining value, buffered input, byte count and selected digest length. † |
+| `message` | `const_uint8_t_ptr` | Message bytes, or the next message fragment, incorporated into the hash or authenticator. † |
 | `message_size` | `size_t` | Length or extent of the data referenced by `message`. † |
 
 ```c
@@ -624,9 +614,9 @@ Source: [monocypher.c:288](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `signature` | `const_uint8_t_array_64_parameter` | — |
-| `public_key` | `const_uint8_t_array_32_parameter` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `signature` | `const_uint8_t_array_64_parameter` | 64-byte digital signature whose validity is checked. † |
+| `public_key` | `const_uint8_t_array_32_parameter` | Signer's 32-byte public key used to verify the signature. † |
+| `message` | `const_uint8_t_ptr` | Original message bytes to sign or whose signature is being verified. † |
 | `message_size` | `size_t` | Length or extent of the data referenced by `message`. † |
 
 **LMX result type:** `int`.
@@ -657,9 +647,9 @@ Source: [monocypher-ed25519.h:124](https://github.com/LoupVaillant/Monocypher/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `secret_key` | `uint8_t_array_64_parameter` | — |
-| `public_key` | `uint8_t_array_32_parameter` | — |
-| `seed` | `uint8_t_array_32_parameter` | — |
+| `secret_key` | `uint8_t_array_64_parameter` | Destination for the generated 64-byte signing secret-key representation. † |
+| `public_key` | `uint8_t_array_32_parameter` | Destination for the generated 32-byte signing public key. † |
+| `seed` | `uint8_t_array_32_parameter` | Mutable 32-byte random seed from which the key pair is derived. † |
 
 ```c
 void crypto_ed25519_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 32 ] , uint8_t seed [ 32 ] )
@@ -677,8 +667,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher-ed25519.h:118](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L118)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_ed25519_key_pair](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L118)
 
 
@@ -689,9 +677,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `signature` | `const_uint8_t_array_64_parameter` | — |
-| `public_key` | `const_uint8_t_array_32_parameter` | — |
-| `message_hash` | `const_uint8_t_array_64_parameter` | — |
+| `signature` | `const_uint8_t_array_64_parameter` | 64-byte digital signature whose validity is checked. † |
+| `public_key` | `const_uint8_t_array_32_parameter` | Signer's 32-byte public key used to verify the signature. † |
+| `message_hash` | `const_uint8_t_array_64_parameter` | 64-byte precomputed SHA-512 digest of the message for the prehash signature variant. † |
 
 **LMX result type:** `int`.
 
@@ -711,8 +699,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher-ed25519.h:132](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L132)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_ed25519_ph_check](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L132)
 
 
@@ -723,9 +709,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `signature` | `uint8_t_array_64_parameter` | — |
-| `secret_key` | `const_uint8_t_array_64_parameter` | — |
-| `message_hash` | `const_uint8_t_array_64_parameter` | — |
+| `signature` | `uint8_t_array_64_parameter` | Destination for the 64-byte digital signature. † |
+| `secret_key` | `const_uint8_t_array_64_parameter` | Signer's 64-byte secret-key representation used to create the signature. † |
+| `message_hash` | `const_uint8_t_array_64_parameter` | 64-byte precomputed SHA-512 digest of the message for the prehash signature variant. † |
 
 ```c
 void crypto_ed25519_ph_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 64 ] , const uint8_t message_hash [ 64 ] )
@@ -755,9 +741,9 @@ Source: [monocypher-ed25519.h:128](https://github.com/LoupVaillant/Monocypher/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `signature` | `uint8_t_array_64_parameter` | — |
-| `secret_key` | `const_uint8_t_array_64_parameter` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `signature` | `uint8_t_array_64_parameter` | Destination for the 64-byte digital signature. † |
+| `secret_key` | `const_uint8_t_array_64_parameter` | Signer's 64-byte secret-key representation used to create the signature. † |
+| `message` | `const_uint8_t_ptr` | Original message bytes to sign or whose signature is being verified. † |
 | `message_size` | `size_t` | Length or extent of the data referenced by `message`. † |
 
 ```c
@@ -786,9 +772,9 @@ Source: [monocypher-ed25519.h:121](https://github.com/LoupVaillant/Monocypher/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `signature` | `const_uint8_t_array_64_parameter` | — |
-| `public_key` | `const_uint8_t_array_32_parameter` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `signature` | `const_uint8_t_array_64_parameter` | 64-byte digital signature whose validity is checked. † |
+| `public_key` | `const_uint8_t_array_32_parameter` | Signer's 32-byte public key used to verify the signature. † |
+| `message` | `const_uint8_t_ptr` | Original message bytes to sign or whose signature is being verified. † |
 | `message_size` | `size_t` | Length or extent of the data referenced by `message`. † |
 
 **LMX result type:** `int`.
@@ -819,9 +805,9 @@ Source: [monocypher.h:225](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `signature` | `const_uint8_t_array_64_parameter` | — |
-| `public_key` | `const_uint8_t_array_32_parameter` | — |
-| `h_ram` | `const_uint8_t_array_32_parameter` | — |
+| `signature` | `const_uint8_t_array_64_parameter` | 64-byte digital signature whose validity is checked. † |
+| `public_key` | `const_uint8_t_array_32_parameter` | Signer's 32-byte public key used to verify the signature. † |
+| `h_ram` | `const_uint8_t_array_32_parameter` | Reduced 32-byte challenge scalar derived from the signature commitment, public key and message. † |
 
 **LMX result type:** `int`.
 
@@ -841,8 +827,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:240](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L240)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_eddsa_check_equation](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L240)
 
 
@@ -853,9 +837,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `secret_key` | `uint8_t_array_64_parameter` | — |
-| `public_key` | `uint8_t_array_32_parameter` | — |
-| `seed` | `uint8_t_array_32_parameter` | — |
+| `secret_key` | `uint8_t_array_64_parameter` | Destination for the generated 64-byte signing secret-key representation. † |
+| `public_key` | `uint8_t_array_32_parameter` | Destination for the generated 32-byte signing public key. † |
+| `seed` | `uint8_t_array_32_parameter` | Mutable 32-byte random seed from which the key pair is derived. † |
 
 ```c
 void crypto_eddsa_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 32 ] , uint8_t seed [ 32 ] )
@@ -873,8 +857,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:219](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L219)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_eddsa_key_pair](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L219)
 
 
@@ -885,10 +867,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `uint8_t_array_32_parameter` | — |
-| `a` | `const_uint8_t_array_32_parameter` | — |
-| `b` | `const_uint8_t_array_32_parameter` | — |
-| `c` | `const_uint8_t_array_32_parameter` | — |
+| `r` | `uint8_t_array_32_parameter` | Destination for the scalar (a × b + c) reduced modulo the group order. † |
+| `a` | `const_uint8_t_array_32_parameter` | One of the two input scalar factors in (a × b + c). † |
+| `b` | `const_uint8_t_array_32_parameter` | One of the two input scalar factors in (a × b + c). † |
+| `c` | `const_uint8_t_array_32_parameter` | Input scalar added to the product a × b before reduction. † |
 
 ```c
 void crypto_eddsa_mul_add ( uint8_t r [ 32 ] , const uint8_t a [ 32 ] , const uint8_t b [ 32 ] , const uint8_t c [ 32 ] )
@@ -906,8 +888,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:235](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L235)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_eddsa_mul_add](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L235)
 
 
@@ -918,8 +898,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reduced` | `uint8_t_array_32_parameter` | — |
-| `expanded` | `const_uint8_t_array_64_parameter` | — |
+| `reduced` | `uint8_t_array_32_parameter` | Destination for the 32-byte little-endian scalar reduced modulo the group order. † |
+| `expanded` | `const_uint8_t_array_64_parameter` | Input 64-byte little-endian integer to reduce modulo the group order. † |
 
 ```c
 void crypto_eddsa_reduce ( uint8_t reduced [ 32 ] , const uint8_t expanded [ 64 ] )
@@ -937,8 +917,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:234](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L234)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_eddsa_reduce](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L234)
 
 
@@ -949,8 +927,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `point` | `uint8_t_array_32_parameter` | — |
-| `scalar` | `const_uint8_t_array_32_parameter` | — |
+| `point` | `uint8_t_array_32_parameter` | Destination for the encoded curve point obtained by multiplying the base point by scalar. † |
+| `scalar` | `const_uint8_t_array_32_parameter` | 32-byte scalar multiplier of the curve's base point. † |
 
 ```c
 void crypto_eddsa_scalarbase ( uint8_t point [ 32 ] , const uint8_t scalar [ 32 ] )
@@ -968,8 +946,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:239](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L239)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_eddsa_scalarbase](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L239)
 
 
@@ -980,9 +956,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `signature` | `uint8_t_array_64_parameter` | — |
-| `secret_key` | `const_uint8_t_array_64_parameter` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `signature` | `uint8_t_array_64_parameter` | Destination for the 64-byte digital signature. † |
+| `secret_key` | `const_uint8_t_array_64_parameter` | Signer's 64-byte secret-key representation used to create the signature. † |
+| `message` | `const_uint8_t_ptr` | Original message bytes to sign or whose signature is being verified. † |
 | `message_size` | `size_t` | Length or extent of the data referenced by `message`. † |
 
 ```c
@@ -1011,8 +987,8 @@ Source: [monocypher.h:222](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x25519` | `uint8_t_array_32_parameter` | — |
-| `eddsa` | `const_uint8_t_array_32_parameter` | — |
+| `x25519` | `uint8_t_array_32_parameter` | Destination for the public key converted to the X25519 curve representation. † |
+| `eddsa` | `const_uint8_t_array_32_parameter` | Encoded EdDSA public key to convert to X25519. † |
 
 ```c
 void crypto_eddsa_to_x25519 ( uint8_t x25519 [ 32 ] , const uint8_t eddsa [ 32 ] )
@@ -1042,8 +1018,8 @@ Source: [monocypher.h:229](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `uint8_t_array_32_parameter` | — |
-| `in` | `const_uint8_t_array_32_parameter` | — |
+| `out` | `uint8_t_array_32_parameter` | Destination for the scalar after applying the EdDSA bit-clamping rules. † |
+| `in` | `const_uint8_t_array_32_parameter` | Input scalar bytes to which the EdDSA bit-clamping rules are applied. † |
 
 ```c
 void crypto_eddsa_trim_scalar ( uint8_t out [ 32 ] , const uint8_t in [ 32 ] )
@@ -1073,9 +1049,9 @@ Source: [monocypher.h:232](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hidden` | `uint8_t_array_32_parameter` | — |
-| `secret_key` | `uint8_t_array_32_parameter` | — |
-| `seed` | `uint8_t_array_32_parameter` | — |
+| `hidden` | `uint8_t_array_32_parameter` | Destination for the 32-byte Elligator representative of the public curve point. † |
+| `secret_key` | `uint8_t_array_32_parameter` | Destination for the 32-byte secret scalar paired with the hidden public-key representative. † |
+| `seed` | `uint8_t_array_32_parameter` | Mutable 32-byte random seed from which the key pair is derived. † |
 
 ```c
 void crypto_elligator_key_pair ( uint8_t hidden [ 32 ] , uint8_t secret_key [ 32 ] , uint8_t seed [ 32 ] )
@@ -1105,8 +1081,8 @@ Source: [monocypher.h:313](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curve` | `uint8_t_array_32_parameter` | — |
-| `hidden` | `const_uint8_t_array_32_parameter` | — |
+| `curve` | `uint8_t_array_32_parameter` | Destination for the encoded curve point mapped from the hidden representative. † |
+| `hidden` | `const_uint8_t_array_32_parameter` | 32-byte Elligator representative to map to a curve point. † |
 
 ```c
 void crypto_elligator_map ( uint8_t curve [ 32 ] , const uint8_t hidden [ 32 ] )
@@ -1124,8 +1100,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:309](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L309)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_elligator_map](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L309)
 
 
@@ -1136,9 +1110,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hidden` | `uint8_t_array_32_parameter` | — |
-| `curve` | `const_uint8_t_array_32_parameter` | — |
-| `tweak` | `uint8_t` | — |
+| `hidden` | `uint8_t_array_32_parameter` | Destination for the 32-byte Elligator representative of the public curve point. † |
+| `curve` | `const_uint8_t_array_32_parameter` | Encoded curve point for which an Elligator representative is sought. † |
+| `tweak` | `uint8_t` | Bit choices selecting an inverse representative and the two padding bits of its encoding. † |
 
 **LMX result type:** `int`.
 
@@ -1158,8 +1132,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:310](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L310)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_elligator_rev](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L310)
 
 
@@ -1170,10 +1142,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mac` | `uint8_t_array_16_parameter` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `mac` | `uint8_t_array_16_parameter` | Destination for the 16-byte Poly1305 message authentication tag. † |
+| `message` | `const_uint8_t_ptr` | Message bytes, or the next message fragment, incorporated into the hash or authenticator. † |
 | `message_size` | `size_t` | Length or extent of the data referenced by `message`. † |
-| `key` | `const_uint8_t_array_32_parameter` | — |
+| `key` | `const_uint8_t_array_32_parameter` | 32-byte one-time authentication key for Poly1305. † |
 
 ```c
 void crypto_poly1305 ( uint8_t mac [ 16 ] , const uint8_t * message , size_t message_size , const uint8_t key [ 32 ] )
@@ -1209,8 +1181,8 @@ Source: [monocypher.h:276](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_poly1305_ctx` | — |
-| `mac` | `uint8_t_array_16_parameter` | — |
+| `ctx` | `@crypto_poly1305_ctx` | Incremental Poly1305 state containing the accumulator, key material and partially filled message block. † |
+| `mac` | `uint8_t_array_16_parameter` | Destination for the 16-byte Poly1305 message authentication tag. † |
 
 ```c
 void crypto_poly1305_final ( crypto_poly1305_ctx * ctx , uint8_t mac [ 16 ] )
@@ -1228,8 +1200,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:302](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L302)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_poly1305_final](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L302)
 
 
@@ -1240,8 +1210,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_poly1305_ctx` | — |
-| `key` | `const_uint8_t_array_32_parameter` | — |
+| `ctx` | `@crypto_poly1305_ctx` | Incremental Poly1305 state containing the accumulator, key material and partially filled message block. † |
+| `key` | `const_uint8_t_array_32_parameter` | 32-byte one-time authentication key for Poly1305. † |
 
 ```c
 void crypto_poly1305_init ( crypto_poly1305_ctx * ctx , const uint8_t key [ 32 ] )
@@ -1259,8 +1229,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:299](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L299)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_poly1305_init](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L299)
 
 
@@ -1271,8 +1239,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_poly1305_ctx` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_poly1305_ctx` | Incremental Poly1305 state containing the accumulator, key material and partially filled message block. † |
+| `message` | `const_uint8_t_ptr` | Message bytes, or the next message fragment, incorporated into the hash or authenticator. † |
 | `message_size` | `size_t` | Length or extent of the data referenced by `message`. † |
 
 ```c
@@ -1301,8 +1269,8 @@ Source: [monocypher.h:300](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hash` | `uint8_t_array_64_parameter` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `hash` | `uint8_t_array_64_parameter` | Destination for the 64-byte SHA-512 digest. † |
+| `message` | `const_uint8_t_ptr` | Message bytes, or the next message fragment, incorporated into the hash or authenticator. † |
 | `message_size` | `size_t` | Length or extent of the data referenced by `message`. † |
 
 ```c
@@ -1331,8 +1299,8 @@ Source: [monocypher-ed25519.h:90](https://github.com/LoupVaillant/Monocypher/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_sha512_ctx` | — |
-| `hash` | `uint8_t_array_64_parameter` | — |
+| `ctx` | `@crypto_sha512_ctx` | Incremental SHA-512 state holding the hash accumulator, input count and buffered partial block. † |
+| `hash` | `uint8_t_array_64_parameter` | Destination for the 64-byte SHA-512 digest. † |
 
 ```c
 void crypto_sha512_final ( crypto_sha512_ctx * ctx , uint8_t hash [ 64 ] )
@@ -1350,8 +1318,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher-ed25519.h:89](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L89)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_sha512_final](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L89)
 
 
@@ -1362,13 +1328,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `okm` | `@uint8_t` | — |
+| `okm` | `@uint8_t` | Destination for the derived output key material. † |
 | `okm_size` | `size_t` | Length or extent of the data referenced by `okm`. † |
-| `ikm` | `const_uint8_t_ptr` | — |
+| `ikm` | `const_uint8_t_ptr` | Input key material from which HKDF extracts a pseudorandom key. † |
 | `ikm_size` | `size_t` | Length or extent of the data referenced by `ikm`. † |
-| `salt` | `const_uint8_t_ptr` | — |
+| `salt` | `const_uint8_t_ptr` | Salt bytes used during the HKDF extraction stage. † |
 | `salt_size` | `size_t` | Length or extent of the data referenced by `salt`. † |
-| `info` | `const_uint8_t_ptr` | — |
+| `info` | `const_uint8_t_ptr` | Application-specific context bytes that distinguish the derived key's purpose. † |
 | `info_size` | `size_t` | Length or extent of the data referenced by `info`. † |
 
 ```c
@@ -1397,11 +1363,11 @@ Source: [monocypher-ed25519.h:109](https://github.com/LoupVaillant/Monocypher/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `okm` | `@uint8_t` | — |
+| `okm` | `@uint8_t` | Destination for the derived output key material. † |
 | `okm_size` | `size_t` | Length or extent of the data referenced by `okm`. † |
-| `prk` | `const_uint8_t_ptr` | — |
+| `prk` | `const_uint8_t_ptr` | Pseudorandom key produced by the HKDF extraction stage. † |
 | `prk_size` | `size_t` | Length or extent of the data referenced by `prk`. † |
-| `info` | `const_uint8_t_ptr` | — |
+| `info` | `const_uint8_t_ptr` | Application-specific context bytes that distinguish the derived key's purpose. † |
 | `info_size` | `size_t` | Length or extent of the data referenced by `info`. † |
 
 ```c
@@ -1430,10 +1396,10 @@ Source: [monocypher-ed25519.h:106](https://github.com/LoupVaillant/Monocypher/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hmac` | `uint8_t_array_64_parameter` | — |
-| `key` | `const_uint8_t_ptr` | — |
+| `hmac` | `uint8_t_array_64_parameter` | Destination for the 64-byte HMAC-SHA-512 authentication code. † |
+| `key` | `const_uint8_t_ptr` | Secret key bytes used by HMAC-SHA-512. † |
 | `key_size` | `size_t` | Length or extent of the data referenced by `key`. † |
-| `message` | `const_uint8_t_ptr` | — |
+| `message` | `const_uint8_t_ptr` | Message bytes, or the next message fragment, incorporated into the hash or authenticator. † |
 | `message_size` | `size_t` | Length or extent of the data referenced by `message`. † |
 
 ```c
@@ -1462,8 +1428,8 @@ Source: [monocypher-ed25519.h:100](https://github.com/LoupVaillant/Monocypher/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_sha512_hmac_ctx` | — |
-| `hmac` | `uint8_t_array_64_parameter` | — |
+| `ctx` | `@crypto_sha512_hmac_ctx` | Incremental HMAC-SHA-512 state containing the keyed hash calculation. † |
+| `hmac` | `uint8_t_array_64_parameter` | Destination for the 64-byte HMAC-SHA-512 authentication code. † |
 
 ```c
 void crypto_sha512_hmac_final ( crypto_sha512_hmac_ctx * ctx , uint8_t hmac [ 64 ] )
@@ -1481,8 +1447,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher-ed25519.h:99](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L99)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_sha512_hmac_final](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L99)
 
 
@@ -1493,8 +1457,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_sha512_hmac_ctx` | — |
-| `key` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_sha512_hmac_ctx` | Incremental HMAC-SHA-512 state containing the keyed hash calculation. † |
+| `key` | `const_uint8_t_ptr` | Secret key bytes used by HMAC-SHA-512. † |
 | `key_size` | `size_t` | Length or extent of the data referenced by `key`. † |
 
 ```c
@@ -1523,8 +1487,8 @@ Source: [monocypher-ed25519.h:95](https://github.com/LoupVaillant/Monocypher/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_sha512_hmac_ctx` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_sha512_hmac_ctx` | Incremental HMAC-SHA-512 state containing the keyed hash calculation. † |
+| `message` | `const_uint8_t_ptr` | Message bytes, or the next message fragment, incorporated into the hash or authenticator. † |
 | `message_size` | `size_t` | Length or extent of the data referenced by `message`. † |
 
 ```c
@@ -1553,7 +1517,7 @@ Source: [monocypher-ed25519.h:97](https://github.com/LoupVaillant/Monocypher/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_sha512_ctx` | — |
+| `ctx` | `@crypto_sha512_ctx` | Incremental SHA-512 state holding the hash accumulator, input count and buffered partial block. † |
 
 ```c
 void crypto_sha512_init ( crypto_sha512_ctx * ctx )
@@ -1583,8 +1547,8 @@ Source: [monocypher-ed25519.h:84](https://github.com/LoupVaillant/Monocypher/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@crypto_sha512_ctx` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_sha512_ctx` | Incremental SHA-512 state holding the hash accumulator, input count and buffered partial block. † |
+| `message` | `const_uint8_t_ptr` | Message bytes, or the next message fragment, incorporated into the hash or authenticator. † |
 | `message_size` | `size_t` | Length or extent of the data referenced by `message`. † |
 
 ```c
@@ -1613,8 +1577,8 @@ Source: [monocypher-ed25519.h:87](https://github.com/LoupVaillant/Monocypher/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_uint8_t_array_16_parameter` | — |
-| `b` | `const_uint8_t_array_16_parameter` | — |
+| `a` | `const_uint8_t_array_16_parameter` | One of the two fixed-length byte sequences compared for equality. † |
+| `b` | `const_uint8_t_array_16_parameter` | One of the two fixed-length byte sequences compared for equality. † |
 
 **LMX result type:** `int`.
 
@@ -1634,8 +1598,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:70](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L70)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_verify16](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L70)
 
 
@@ -1646,8 +1608,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_uint8_t_array_32_parameter` | — |
-| `b` | `const_uint8_t_array_32_parameter` | — |
+| `a` | `const_uint8_t_array_32_parameter` | One of the two fixed-length byte sequences compared for equality. † |
+| `b` | `const_uint8_t_array_32_parameter` | One of the two fixed-length byte sequences compared for equality. † |
 
 **LMX result type:** `int`.
 
@@ -1667,8 +1629,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:71](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L71)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_verify32](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L71)
 
 
@@ -1679,8 +1639,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_uint8_t_array_64_parameter` | — |
-| `b` | `const_uint8_t_array_64_parameter` | — |
+| `a` | `const_uint8_t_array_64_parameter` | One of the two fixed-length byte sequences compared for equality. † |
+| `b` | `const_uint8_t_array_64_parameter` | One of the two fixed-length byte sequences compared for equality. † |
 
 **LMX result type:** `int`.
 
@@ -1700,8 +1660,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:72](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L72)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_verify64](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L72)
 
 
@@ -1712,8 +1670,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `secret` | `@` | — |
-| `size` | `size_t` | — |
+| `secret` | `@` | Memory containing sensitive bytes to overwrite. † |
+| `size` | `size_t` | Number of bytes to overwrite in the secret memory region. † |
 
 ```c
 void crypto_wipe ( void * secret , size_t size )
@@ -1731,8 +1689,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:77](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_wipe](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L77)
 
 
@@ -1743,9 +1699,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `raw_shared_secret` | `uint8_t_array_32_parameter` | — |
-| `your_secret_key` | `const_uint8_t_array_32_parameter` | — |
-| `their_public_key` | `const_uint8_t_array_32_parameter` | — |
+| `raw_shared_secret` | `uint8_t_array_32_parameter` | Destination for the raw 32-byte shared curve value before key derivation. † |
+| `your_secret_key` | `const_uint8_t_array_32_parameter` | Local participant's 32-byte secret scalar. † |
+| `their_public_key` | `const_uint8_t_array_32_parameter` | Remote participant's 32-byte encoded public curve point. † |
 
 ```c
 void crypto_x25519 ( uint8_t raw_shared_secret [ 32 ] , const uint8_t your_secret_key [ 32 ] , const uint8_t their_public_key [ 32 ] )
@@ -1763,8 +1719,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:194](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L194)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_x25519](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L194)
 
 
@@ -1775,8 +1729,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `uint8_t_array_32_parameter` | — |
-| `sk` | `const_uint8_t_array_32_parameter` | — |
+| `pk` | `uint8_t_array_32_parameter` | Destination for the public curve point suitable for Elligator reverse mapping. † |
+| `sk` | `const_uint8_t_array_32_parameter` | Secret scalar used by the Elligator-compatible public-key calculation. † |
 
 ```c
 void crypto_x25519_dirty_fast ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
@@ -1794,8 +1748,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [monocypher.h:212](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L212)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_x25519_dirty_fast](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L212)
 
 
@@ -1806,8 +1758,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `uint8_t_array_32_parameter` | — |
-| `sk` | `const_uint8_t_array_32_parameter` | — |
+| `pk` | `uint8_t_array_32_parameter` | Destination for the public curve point suitable for Elligator reverse mapping. † |
+| `sk` | `const_uint8_t_array_32_parameter` | Secret scalar used by the Elligator-compatible public-key calculation. † |
 
 ```c
 void crypto_x25519_dirty_small ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
@@ -1837,9 +1789,9 @@ Source: [monocypher.h:208](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `blind_salt` | `uint8_t_array_32_parameter` | — |
-| `private_key` | `const_uint8_t_array_32_parameter` | — |
-| `curve_point` | `const_uint8_t_array_32_parameter` | — |
+| `blind_salt` | `uint8_t_array_32_parameter` | Destination for the curve point after scalar division by the private key. † |
+| `private_key` | `const_uint8_t_array_32_parameter` | Secret scalar whose multiplicative inverse is applied to the curve point. † |
+| `curve_point` | `const_uint8_t_array_32_parameter` | Encoded curve point to divide by the private scalar. † |
 
 ```c
 void crypto_x25519_inverse ( uint8_t blind_salt [ 32 ] , const uint8_t private_key [ 32 ] , const uint8_t curve_point [ 32 ] )
@@ -1869,8 +1821,8 @@ Source: [monocypher.h:201](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `public_key` | `uint8_t_array_32_parameter` | — |
-| `secret_key` | `const_uint8_t_array_32_parameter` | — |
+| `public_key` | `uint8_t_array_32_parameter` | Destination for the 32-byte X25519 public key derived from the secret scalar. † |
+| `secret_key` | `const_uint8_t_array_32_parameter` | 32-byte secret scalar from which the public key is derived. † |
 
 ```c
 void crypto_x25519_public_key ( uint8_t public_key [ 32 ] , const uint8_t secret_key [ 32 ] )
@@ -1903,8 +1855,8 @@ Source: [monocypher.h:187](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `eddsa` | `uint8_t_array_32_parameter` | — |
-| `x25519` | `const_uint8_t_array_32_parameter` | — |
+| `eddsa` | `uint8_t_array_32_parameter` | Destination for the public key converted to the EdDSA curve representation. † |
+| `x25519` | `const_uint8_t_array_32_parameter` | Encoded X25519 public key to convert to EdDSA. † |
 
 ```c
 void crypto_x25519_to_eddsa ( uint8_t eddsa [ 32 ] , const uint8_t x25519 [ 32 ] )

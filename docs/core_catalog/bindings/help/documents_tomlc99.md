@@ -15,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `@toml_array_t`.
 
@@ -68,8 +68,8 @@ Source: [toml.h:102](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `@toml_array_t`.
 
@@ -121,7 +121,7 @@ Source: [toml.h:120](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
+| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -153,7 +153,7 @@ Source: [toml.h:138](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
+| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 
 **LMX result type:** `char`.
 
@@ -205,7 +205,7 @@ Source: [toml.h:129](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
+| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 
 **LMX result type:** `int`.
 
@@ -257,7 +257,7 @@ Source: [toml.h:94](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
+| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 
 **LMX result type:** `char`.
 
@@ -289,8 +289,8 @@ Source: [toml.h:132](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -330,8 +330,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:98](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L98) · [toml_cat.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L246)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_bool_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L98)
 
 
@@ -342,8 +340,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `arr` | `@const_toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -383,8 +381,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:114](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L114) · [toml_cat.c:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L170)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_bool_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L114)
 
 
@@ -395,8 +391,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -436,8 +432,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:100](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L100) · [toml_cat.c:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L260)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_double_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L100)
 
 
@@ -448,8 +442,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `arr` | `@const_toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -489,8 +483,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:116](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L116) · [toml_cat.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L184)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_double_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L116)
 
 
@@ -501,7 +493,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@toml_table_t` | — |
+| `tab` | `@toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
 
 ```c
 TOML_EXTERN void toml_free ( toml_table_t * tab )
@@ -551,8 +543,8 @@ Source: [toml.h:58](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -592,8 +584,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:99](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L99) · [toml_cat.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L253)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_int_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L99)
 
 
@@ -604,8 +594,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `arr` | `@const_toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -645,8 +635,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:115](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L115) · [toml_cat.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L177)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_int_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L115)
 
 
@@ -657,8 +645,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `int`.
 
@@ -690,8 +678,8 @@ Source: [toml.h:109](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
-| `keyidx` | `int` | — |
+| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `keyidx` | `int` | Zero-based position of the table key to enumerate. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -744,8 +732,8 @@ Source: [toml.h:107](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conf` | `@char` | NUL terminated, please. |
-| `errbuf` | `@char` | — |
-| `errbufsz` | `int` | — |
+| `errbuf` | `@char` | Destination for an explanatory parsing-error message. † |
+| `errbufsz` | `int` | Error-message buffer capacity in bytes. † |
 
 **LMX result type:** `@toml_table_t`.
 
@@ -778,8 +766,8 @@ Source: [toml.h:51](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fp` | `@FILE` | C file stream used by the operation. † |
-| `errbuf` | `@char` | — |
-| `errbufsz` | `int` | — |
+| `errbuf` | `@char` | Destination for an explanatory parsing-error message. † |
+| `errbufsz` | `int` | Error-message buffer capacity in bytes. † |
 
 **LMX result type:** `@toml_table_t`.
 
@@ -831,8 +819,8 @@ Source: [toml.h:46](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `toml_raw_t`.
 
@@ -872,8 +860,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:167](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L167) · [toml_json.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L178)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_raw_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L167)
 
 
@@ -884,8 +870,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `toml_raw_t`.
 
@@ -925,8 +911,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:166](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L166) · [toml_json.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L127)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_raw_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L166)
 
 
@@ -937,8 +921,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `toml_raw_t` | — |
-| `ret` | `@int` | — |
+| `s` | `toml_raw_t` | Raw TOML value text to convert to the requested native value. † |
+| `ret` | `@int` | Receives the parsed Boolean as zero or nonzero. † |
 
 **LMX result type:** `int`.
 
@@ -990,8 +974,8 @@ Source: [toml.c:2054](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `toml_raw_t` | — |
-| `ret` | `@double` | — |
+| `s` | `toml_raw_t` | Raw TOML value text to convert to the requested native value. † |
+| `ret` | `@double` | Receives the parsed double-precision real number. † |
 
 **LMX result type:** `int`.
 
@@ -1011,8 +995,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:171](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L171)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_rtod](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L171)
 
 
@@ -1023,9 +1005,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `toml_raw_t` | — |
-| `ret` | `@double` | — |
-| `buf` | `@char` | — |
+| `s` | `toml_raw_t` | Raw TOML value text to convert to the requested native value. † |
+| `ret` | `@double` | Receives the parsed double-precision real number. † |
+| `buf` | `@char` | Caller-provided temporary text buffer used while converting the real literal. † |
 | `buflen` | `int` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `int`.
@@ -1076,8 +1058,8 @@ Source: [toml.h:172](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `toml_raw_t` | — |
-| `ret` | `@int64_t` | — |
+| `s` | `toml_raw_t` | Raw TOML value text to convert to the requested native value. † |
+| `ret` | `@int64_t` | Receives the parsed signed 64-bit integer. † |
 
 **LMX result type:** `int`.
 
@@ -1129,8 +1111,8 @@ Source: [toml.c:2072](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `toml_raw_t` | — |
-| `ret` | `@@char` | — |
+| `s` | `toml_raw_t` | Raw TOML value text to convert to the requested native value. † |
+| `ret` | `@@char` | Receives an allocated decoded string, with escapes interpreted. † |
 
 **LMX result type:** `int`.
 
@@ -1170,8 +1152,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:168](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L168) · [toml_json.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L76)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_rtos](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L168)
 
 
@@ -1182,8 +1162,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `toml_raw_t` | — |
-| `ret` | `@toml_timestamp_t` | — |
+| `s` | `toml_raw_t` | Raw TOML value text to convert to the requested native value. † |
+| `ret` | `@toml_timestamp_t` | Receives the parsed date/time components and any time-zone offset. † |
 
 **LMX result type:** `int`.
 
@@ -1223,8 +1203,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:173](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L173) · [toml_json.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L87)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_rtots](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L173)
 
 
@@ -1235,8 +1213,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xxmalloc` | `allocator` | — |
-| `xxfree` | `toml_set_memutil_xxfree_callback` | — |
+| `xxmalloc` | `allocator` | Custom allocation callback used for parsed TOML storage. † |
+| `xxfree` | `toml_set_memutil_xxfree_callback` | Custom deallocation callback matching the configured allocator. † |
 
 ```c
 TOML_EXTERN void toml_set_memutil ( void * ( * xxmalloc ) ( size_t ) , void ( * xxfree ) ( void * ) )
@@ -1254,8 +1232,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:158](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L158)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_set_memutil](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L158)
 
 
@@ -1266,8 +1242,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -1319,8 +1295,8 @@ Source: [toml.h:96](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `arr` | `@const_toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -1372,8 +1348,8 @@ Source: [toml.h:111](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `@toml_table_t`.
 
@@ -1413,8 +1389,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:104](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L104) · [toml_json.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L145)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_table_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L104)
 
 
@@ -1425,8 +1399,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `@toml_table_t`.
 
@@ -1466,8 +1440,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:123](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L123) · [toml_json.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L131)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_table_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L123)
 
 
@@ -1478,7 +1450,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
+| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -1510,7 +1482,7 @@ Source: [toml.h:150](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
+| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
 
 **LMX result type:** `int`.
 
@@ -1542,7 +1514,7 @@ Source: [toml.h:144](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
+| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
 
 **LMX result type:** `int`.
 
@@ -1574,7 +1546,7 @@ Source: [toml.h:141](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
+| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
 
 **LMX result type:** `int`.
 
@@ -1606,8 +1578,8 @@ Source: [toml.h:147](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -1647,8 +1619,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:101](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L101) · [toml_cat.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L267)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_timestamp_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L101)
 
 
@@ -1659,8 +1629,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `arr` | `@const_toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -1700,8 +1670,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [toml.h:118](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L118) · [toml_cat.c:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L191)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_timestamp_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L118)
 
 
@@ -1712,8 +1680,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `int64_t` | — |
-| `buf` | `char_array_6_parameter` | — |
+| `code` | `int64_t` | Unicode code point to encode into UTF-8 bytes. † |
+| `buf` | `char_array_6_parameter` | Destination for the UTF-8 byte sequence of one code point. † |
 
 **LMX result type:** `int`.
 
@@ -1745,9 +1713,9 @@ Source: [toml.c:193](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `orig` | `const_char_ptr` | — |
-| `len` | `int` | — |
-| `ret` | `@int64_t` | — |
+| `orig` | `const_char_ptr` | Input UTF-8 sequence from which one code point is decoded. † |
+| `len` | `int` | Number of available input bytes. † |
+| `ret` | `@int64_t` | Receives the decoded Unicode code point. † |
 
 **LMX result type:** `int`.
 

@@ -15,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | — |
-| `func` | `ActivationFunction` | — |
+| `x` | `double` | Скалярное значение до активации для преобразования. † |
+| `func` | `ActivationFunction` | Перечисление выбора ReLU, sigmoid, tanh, линейной либо leaky ReLU активации. † |
 
 **Тип результата LMX:** `double`.
 
@@ -36,8 +36,6 @@ ml\afan_neural_network\activation_function(input_x input_func)
 
 Источник: [neural_network.h:52](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L52)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -48,8 +46,8 @@ ml\afan_neural_network\activation_function(input_x input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | — |
-| `func` | `ActivationFunction` | — |
+| `x` | `double` | Выход активации для формул производных sigmoid/tanh; выпрямители используют его знак. † |
+| `func` | `ActivationFunction` | Перечисление выбора ReLU, sigmoid, tanh, линейной либо leaky ReLU активации. † |
 
 **Тип результата LMX:** `double`.
 
@@ -69,8 +67,6 @@ ml\afan_neural_network\activation_function_derivative(input_x input_func)
 
 Источник: [neural_network.h:53](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -81,9 +77,9 @@ ml\afan_neural_network\activation_function_derivative(input_x input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `@NeuralNetwork` | — |
-| `expected_output` | `@double` | — |
-| `learning_rate` | `double` | — |
+| `network` | `@NeuralNetwork` | Сеть со слоями нейронов, весами/смещениями, выходами/дельтами и выбранными функциями активации/потерь. † |
+| `expected_output` | `@double` | Целевое значение каждого выхода сети для сравнения с предсказанными значениями. † |
+| `learning_rate` | `double` | Размер шага обновления весов и смещений по обратным градиентам. † |
 
 ```c
 void backward_propagation ( NeuralNetwork * network , double * expected_output , double learning_rate )
@@ -101,8 +97,6 @@ ml\afan_neural_network\backward_propagation(input_network input_expected_output 
 
 Источник: [neural_network.h:51](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -113,8 +107,8 @@ ml\afan_neural_network\backward_propagation(input_network input_expected_output 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output` | `double` | — |
-| `expected_output` | `double` | — |
+| `output` | `double` | Предсказанное значение выхода для вычисления расхождения или производной потерь. † |
+| `expected_output` | `double` | Целевое значение, соответствующее предсказанному скалярному выходу. † |
 
 **Тип результата LMX:** `double`.
 
@@ -142,8 +136,6 @@ ml\afan_neural_network\compute_error(input_output input_expected_output)
 
 Источник: [neural_network.h:56](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -155,9 +147,9 @@ ml\afan_neural_network\compute_error(input_output input_expected_output)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `output` | `@double` | Предсказанные выходы сети, сравниваемые с целевыми значениями при вычислении ошибки. † |
-| `expected_output` | `@double` | — |
-| `length` | `int` | — |
-| `loss_function` | `LossFunction` | — |
+| `expected_output` | `@double` | Целевое значение каждого выхода сети для сравнения с предсказанными значениями. † |
+| `length` | `int` | Число пар предсказание–цель, учитываемых в потерях. † |
+| `loss_function` | `LossFunction` | Выбор функции потерь: MSE, перекрёстная энтропия, бинарная перекрёстная энтропия или абсолютная ошибка. † |
 
 **Тип результата LMX:** `double`.
 
@@ -187,9 +179,9 @@ ml\afan_neural_network\compute_loss(input_output input_expected_output input_len
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output` | `double` | — |
-| `expected_output` | `double` | — |
-| `loss_function` | `LossFunction` | — |
+| `output` | `double` | Предсказанное значение выхода для вычисления расхождения или производной потерь. † |
+| `expected_output` | `double` | Целевое значение, соответствующее предсказанному скалярному выходу. † |
+| `loss_function` | `LossFunction` | Выбор функции потерь: MSE, перекрёстная энтропия, бинарная перекрёстная энтропия или абсолютная ошибка. † |
 
 **Тип результата LMX:** `double`.
 
@@ -209,8 +201,6 @@ ml\afan_neural_network\compute_loss_derivative(input_output input_expected_outpu
 
 Источник: [neural_network.h:55](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -221,10 +211,10 @@ ml\afan_neural_network\compute_loss_derivative(input_output input_expected_outpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num_layers` | `int` | — |
-| `neurons_per_layer` | `const_int_ptr` | — |
-| `activation` | `ActivationFunction` | — |
-| `lossFunction` | `LossFunction` | — |
+| `num_layers` | `int` | Полное число слоёв, включая входной и выходной. † |
+| `neurons_per_layer` | `const_int_ptr` | Число нейронов каждого из num_layers слоёв. † |
+| `activation` | `ActivationFunction` | Функция активации вычисляемых выходов нейронов сети. † |
+| `lossFunction` | `LossFunction` | Выбор функции потерь: MSE, перекрёстная энтропия, бинарная перекрёстная энтропия или абсолютная ошибка. † |
 
 **Тип результата LMX:** `@NeuralNetwork`.
 
@@ -256,8 +246,8 @@ ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `@NeuralNetwork` | — |
-| `input` | `const_double_ptr` | — |
+| `network` | `@NeuralNetwork` | Сеть со слоями нейронов, весами/смещениями, выходами/дельтами и выбранными функциями активации/потерь. † |
+| `input` | `const_double_ptr` | Значения признаков для выходов нейронов входного слоя. † |
 
 ```c
 void forward_propagation ( NeuralNetwork * network , const double * input )
@@ -275,8 +265,6 @@ ml\afan_neural_network\forward_propagation(input_network input_input)
 
 Источник: [neural_network.h:50](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L50)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -287,7 +275,7 @@ ml\afan_neural_network\forward_propagation(input_network input_input)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `@NeuralNetwork` | — |
+| `network` | `@NeuralNetwork` | Сеть со слоями нейронов, весами/смещениями, выходами/дельтами и выбранными функциями активации/потерь. † |
 
 ```c
 void free_network ( NeuralNetwork * network )
@@ -305,8 +293,6 @@ ml\afan_neural_network\free_network(input_network)
 
 Источник: [neural_network.h:48](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 
@@ -317,9 +303,9 @@ ml\afan_neural_network\free_network(input_network)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `@NeuralNetwork` | — |
-| `min` | `double` | — |
-| `max` | `double` | — |
+| `network` | `@NeuralNetwork` | Сеть со слоями нейронов, весами/смещениями, выходами/дельтами и выбранными функциями активации/потерь. † |
+| `min` | `double` | Нижняя граница случайной инициализации смещений; масштаб весов отдельно выбирается по виду активации. † |
+| `max` | `double` | Верхняя граница случайной инициализации смещений; не ограничивает начальные веса. † |
 
 ```c
 void initialize_weights ( NeuralNetwork * network , double min , double max )
@@ -335,9 +321,7 @@ ml\afan_neural_network\initialize_weights(input_network input_min input_max)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [neural_network.h:49](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L49)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [neural_network.h:49](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L49) · [neural_network.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c#L47)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -379,7 +363,7 @@ ml\afan_neural_network\load_network(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `@NeuralNetwork` | — |
+| `network` | `@NeuralNetwork` | Сеть со слоями нейронов, весами/смещениями, выходами/дельтами и выбранными функциями активации/потерь. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 ```c

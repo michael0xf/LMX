@@ -104,7 +104,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `seed` | `uint64_t` | Seed used to initialize the pseudorandom-number state. † |
-| `seq` | `uint64_t` | — |
+| `seq` | `uint64_t` | Sequence selector that chooses the PCG random stream independently of the initial state seed. † |
 
 ```c
 extern void pcg32_srandom ( uint64_t seed , uint64_t seq )
@@ -221,7 +221,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `seed` | `pcg128_t` | Seed used to initialize the pseudorandom-number state. † |
-| `seq` | `pcg128_t` | — |
+| `seq` | `pcg128_t` | Sequence selector that chooses the PCG random stream independently of the initial state seed. † |
 
 ```c
 extern void pcg64_srandom ( pcg128_t seed , pcg128_t seq )
@@ -4109,7 +4109,7 @@ Source: [pcg_variants.h:250](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `pcg128_t` | — |
+| `value` | `pcg128_t` | Unsigned word whose bits are rotated to the right. † |
 | `rot` | `uint` | Bit-rotation count used by the PCG output permutation. † |
 
 **LMX result type:** `pcg128_t`.
@@ -4140,7 +4140,7 @@ Source: [pcg_variants.h:109](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `uint16_t` | — |
+| `value` | `uint16_t` | Unsigned word whose bits are rotated to the right. † |
 | `rot` | `uint` | Bit-rotation count used by the PCG output permutation. † |
 
 **LMX result type:** `uint16_t`.
@@ -4171,7 +4171,7 @@ Source: [pcg_variants.h:76](https://github.com/imneme/pcg-c/blob/83252d9c23df9c8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `uint32_t` | — |
+| `value` | `uint32_t` | Unsigned word whose bits are rotated to the right. † |
 | `rot` | `uint` | Bit-rotation count used by the PCG output permutation. † |
 
 **LMX result type:** `uint32_t`.
@@ -4202,7 +4202,7 @@ Source: [pcg_variants.h:86](https://github.com/imneme/pcg-c/blob/83252d9c23df9c8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `uint64_t` | — |
+| `value` | `uint64_t` | Unsigned word whose bits are rotated to the right. † |
 | `rot` | `uint` | Bit-rotation count used by the PCG output permutation. † |
 
 **LMX result type:** `uint64_t`.
@@ -4233,7 +4233,7 @@ Source: [pcg_variants.h:96](https://github.com/imneme/pcg-c/blob/83252d9c23df9c8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `uint8_t` | — |
+| `value` | `uint8_t` | Unsigned word whose bits are rotated to the right. † |
 | `rot` | `uint` | Bit-rotation count used by the PCG output permutation. † |
 
 **LMX result type:** `uint8_t`.

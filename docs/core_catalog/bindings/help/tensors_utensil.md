@@ -16,9 +16,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | Storage for the result produced by the operation. † |
-| `a` | `const_float_ptr` | — |
-| `b` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `a` | `const_float_ptr` | First or sole input float array for the elementwise operation. † |
+| `b` | `const_float_ptr` | Second input float array; subtraction and division use a minus b and a divided by b. † |
+| `n` | `int` | Number of float elements to process. † |
 
 ```c
 static void ew_add ( float * out , const float * a , const float * b , int n )
@@ -53,8 +53,8 @@ Source: [utensil.h:1155](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 |---|---|---|
 | `a` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `b` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `kern` | `const_char_ptr` | — |
-| `fn` | `ew_binary_fn_callback` | — |
+| `kern` | `const_char_ptr` | Metal compute-kernel name used for the GPU elementwise implementation. † |
+| `fn` | `ew_binary_fn_callback` | CPU fallback function receiving output, input array(s), and element count. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -90,9 +90,9 @@ Source: [utensil.h:1182](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | Storage for the result produced by the operation. † |
-| `a` | `const_float_ptr` | — |
-| `b` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `a` | `const_float_ptr` | First or sole input float array for the elementwise operation. † |
+| `b` | `const_float_ptr` | Second input float array; subtraction and division use a minus b and a divided by b. † |
+| `n` | `int` | Number of float elements to process. † |
 
 ```c
 static void ew_div ( float * out , const float * a , const float * b , int n )
@@ -125,9 +125,9 @@ Source: [utensil.h:1164](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Destination array receiving the elementwise transformed values. † |
+| `a` | `const_float_ptr` | First or sole input float array for the elementwise operation. † |
+| `n` | `int` | Number of float elements to process. † |
 
 ```c
 static void ew_exp ( float * out , const float * a , int n )
@@ -150,8 +150,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:1134](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1134)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ew_exp](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1134)
 
 
@@ -162,9 +160,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Destination array receiving the elementwise transformed values. † |
+| `a` | `const_float_ptr` | First or sole input float array for the elementwise operation. † |
+| `n` | `int` | Number of float elements to process. † |
 
 ```c
 static void ew_hardsigmoid ( float * out , const float * a , int n )
@@ -187,8 +185,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:1149](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1149)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ew_hardsigmoid](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1149)
 
 
@@ -199,9 +195,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Destination array receiving the elementwise transformed values. † |
+| `a` | `const_float_ptr` | First or sole input float array for the elementwise operation. † |
+| `n` | `int` | Number of float elements to process. † |
 
 ```c
 static void ew_hardswish ( float * out , const float * a , int n )
@@ -224,8 +220,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:1152](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1152)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ew_hardswish](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1152)
 
 
@@ -237,9 +231,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | Storage for the result produced by the operation. † |
-| `a` | `const_float_ptr` | — |
-| `b` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `a` | `const_float_ptr` | First or sole input float array for the elementwise operation. † |
+| `b` | `const_float_ptr` | Second input float array; subtraction and division use a minus b and a divided by b. † |
+| `n` | `int` | Number of float elements to process. † |
 
 ```c
 static void ew_mul ( float * out , const float * a , const float * b , int n )
@@ -272,9 +266,9 @@ Source: [utensil.h:1161](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Destination array receiving the elementwise transformed values. † |
+| `a` | `const_float_ptr` | First or sole input float array for the elementwise operation. † |
+| `n` | `int` | Number of float elements to process. † |
 
 ```c
 static void ew_neg ( float * out , const float * a , int n )
@@ -297,8 +291,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:1131](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1131)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ew_neg](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1131)
 
 
@@ -309,9 +301,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Destination array receiving the elementwise transformed values. † |
+| `a` | `const_float_ptr` | First or sole input float array for the elementwise operation. † |
+| `n` | `int` | Number of float elements to process. † |
 
 ```c
 static void ew_relu ( float * out , const float * a , int n )
@@ -334,8 +326,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:1143](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1143)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ew_relu](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1143)
 
 
@@ -346,9 +336,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Destination array receiving the elementwise transformed values. † |
+| `a` | `const_float_ptr` | First or sole input float array for the elementwise operation. † |
+| `n` | `int` | Number of float elements to process. † |
 
 ```c
 static void ew_relu6 ( float * out , const float * a , int n )
@@ -371,8 +361,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:1146](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1146)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ew_relu6](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1146)
 
 
@@ -383,9 +371,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Destination array receiving the elementwise transformed values. † |
+| `a` | `const_float_ptr` | First or sole input float array for the elementwise operation. † |
+| `n` | `int` | Number of float elements to process. † |
 
 ```c
 static void ew_sigmoid ( float * out , const float * a , int n )
@@ -408,8 +396,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:1137](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1137)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ew_sigmoid](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1137)
 
 
@@ -421,9 +407,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | Storage for the result produced by the operation. † |
-| `a` | `const_float_ptr` | — |
-| `b` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `a` | `const_float_ptr` | First or sole input float array for the elementwise operation. † |
+| `b` | `const_float_ptr` | Second input float array; subtraction and division use a minus b and a divided by b. † |
+| `n` | `int` | Number of float elements to process. † |
 
 ```c
 static void ew_sub ( float * out , const float * a , const float * b , int n )
@@ -456,9 +442,9 @@ Source: [utensil.h:1158](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Destination array receiving the elementwise transformed values. † |
+| `a` | `const_float_ptr` | First or sole input float array for the elementwise operation. † |
+| `n` | `int` | Number of float elements to process. † |
 
 ```c
 static void ew_tanh ( float * out , const float * a , int n )
@@ -481,8 +467,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:1140](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1140)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ew_tanh](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1140)
 
 
@@ -494,8 +478,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `kern` | `const_char_ptr` | — |
-| `fn` | `ew_unary_fn_callback` | — |
+| `kern` | `const_char_ptr` | Metal compute-kernel name used for the GPU elementwise implementation. † |
+| `fn` | `ew_unary_fn_callback` | CPU fallback function receiving output, input array(s), and element count. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -530,14 +514,14 @@ Source: [utensil.h:1167](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_float_ptr` | — |
-| `b` | `const_float_ptr` | — |
-| `c` | `@float` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `k` | `int` | — |
-| `ta` | `native_bool` | — |
-| `tb` | `native_bool` | — |
+| `a` | `const_float_ptr` | Left matrix operand of C = op(A) × op(B). † |
+| `b` | `const_float_ptr` | Right matrix operand of C = op(A) × op(B). † |
+| `c` | `@float` | Destination matrix for the product. † |
+| `m` | `int` | Number of rows of the output matrix. † |
+| `n` | `int` | Number of columns of the output matrix. † |
+| `k` | `int` | Shared inner dimension of the matrix product. † |
+| `ta` | `native_bool` | Treat the left matrix operand as transposed. † |
+| `tb` | `native_bool` | Treat the right matrix operand as transposed. † |
 
 ```c
 static void gemm ( const float * a , const float * b , float * c , int m , int n , int k , bool ta , bool tb )
@@ -560,8 +544,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:1235](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1235)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: gemm](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1235)
 
 
@@ -573,12 +555,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `params` | `@@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `n` | `int` | — |
-| `lr` | `float` | — |
-| `beta1` | `float` | — |
-| `beta2` | `float` | — |
-| `eps` | `float` | — |
-| `wd` | `float` | — |
+| `n` | `int` | Number of parameter tensors attached to the optimizer. † |
+| `lr` | `float` | Step size multiplying the optimizer's parameter updates. † |
+| `beta1` | `float` | Exponential averaging coefficient for the gradient first moment. † |
+| `beta2` | `float` | Exponential averaging coefficient for the squared-gradient second moment. † |
+| `eps` | `float` | Stabilizing value added in the adaptive update denominator. † |
+| `wd` | `float` | Decoupled weight-decay coefficient used by the AdamW update. † |
 
 **LMX result type:** `ut_adam`.
 
@@ -613,7 +595,7 @@ Source: [utensil.h:2879](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `@ut_adam` | — |
+| `o` | `@ut_adam` | Adam optimizer with parameters, gradient accumulators, first/second moments, learning settings, and step count. † |
 
 ```c
 void ut_adam_free ( ut_adam * o )
@@ -636,8 +618,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:2924](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2924)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_adam_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2924)
 
 
@@ -648,8 +628,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `@ut_adam` | — |
-| `clip` | `float` | — |
+| `o` | `@ut_adam` | Adam optimizer with parameters, gradient accumulators, first/second moments, learning settings, and step count. † |
+| `clip` | `float` | Absolute per-element gradient limit applied before the parameter update. † |
 
 ```c
 void ut_adam_step ( ut_adam * o , float clip )
@@ -671,8 +651,6 @@ tensor\utensil\ut_adam_step(input_o input_clip)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [utensil.h:2898](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2898)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_adam_step](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2898)
 
@@ -721,8 +699,8 @@ Source: [utensil.h:1209](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ndim` | `int` | Number of entries in `dim`. † |
-| `dim` | `const_int_ptr` | — |
-| `dev` | `ut_dev` | — |
+| `dim` | `const_int_ptr` | Array of tensor dimension lengths. † |
+| `dev` | `ut_dev` | Execution/storage device: CPU or Metal GPU. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -758,10 +736,10 @@ Source: [utensil.h:993](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], mean over each kh x kw window per channel |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
+| `kh` | `int` | Convolution or pooling kernel height in spatial elements. † |
+| `kw` | `int` | Convolution or pooling kernel width in spatial elements. † |
+| `stride` | `int` | Spatial step between adjacent windows. † |
+| `pad` | `int` | Symmetric zero-padding width on each spatial side. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -799,14 +777,14 @@ Source: [utensil.h:2689](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `grad_out` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `N` | `int` | — |
-| `C` | `int` | — |
-| `H` | `int` | — |
-| `W` | `int` | — |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
+| `N` | `int` | Batch item count. † |
+| `C` | `int` | Number of input channels. † |
+| `H` | `int` | Input image height in spatial elements. † |
+| `W` | `int` | Input image width in spatial elements. † |
+| `kh` | `int` | Convolution or pooling kernel height in spatial elements. † |
+| `kw` | `int` | Convolution or pooling kernel width in spatial elements. † |
+| `stride` | `int` | Spatial step between adjacent windows. † |
+| `pad` | `int` | Symmetric zero-padding width on each spatial side. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -841,8 +819,8 @@ Source: [utensil.h:2713](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `int` | — |
-| `dev` | `ut_dev` | — |
+| `c` | `int` | Number of channels processed independently by the layer. † |
+| `dev` | `ut_dev` | Execution/storage device: CPU or Metal GPU. † |
 
 **LMX result type:** `ut_batchnorm2d`.
 
@@ -867,8 +845,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:2373](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2373)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_batchnorm2d_alloc](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2373)
 
 
@@ -879,8 +855,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_batchnorm2d` | — |
-| `cache` | `@ut_batchnorm2d_cache` | — |
+| `l` | `@ut_batchnorm2d` | Channel normalization parameters with gain, bias, running mean/variance, epsilon, and momentum. † |
+| `cache` | `@ut_batchnorm2d_cache` | Normalized channel values and reciprocal standard deviations retained for backpropagation. † |
 | `grad_out` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `dW` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `db` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
@@ -906,7 +882,7 @@ tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2497](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2497)
+Source: [utensil.h:2497](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2497) · [utensil.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L112) · [utensil.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L103)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_batchnorm2d_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2497)
 
@@ -918,7 +894,7 @@ Source: [utensil.h:2497](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@ut_batchnorm2d_cache` | — |
+| `c` | `@ut_batchnorm2d_cache` | Normalized channel values and reciprocal standard deviations retained for backpropagation. † |
 
 ```c
 void ut_batchnorm2d_cache_free ( ut_batchnorm2d_cache * c )
@@ -939,9 +915,7 @@ tensor\utensil\ut_batchnorm2d_cache_free(input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2573](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2573)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:2573](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2573) · [utensil.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L112)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_batchnorm2d_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2573)
 
@@ -953,10 +927,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_batchnorm2d` | — |
+| `l` | `@ut_batchnorm2d` | Channel normalization parameters with gain, bias, running mean/variance, epsilon, and momentum. † |
 | `x` | `@ut_tensor` | [N,C,H,W] — normalises each channel over N,H,W. training=true uses batch |
-| `training` | `native_bool` | — |
-| `cache` | `@ut_batchnorm2d_cache` | — |
+| `training` | `native_bool` | Use current batch statistics and update running statistics when true; otherwise use stored running statistics. † |
+| `cache` | `@ut_batchnorm2d_cache` | Normalized channel values and reciprocal standard deviations retained for backpropagation. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -981,7 +955,7 @@ tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2389](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2389) · [utensil.h:2392](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2392)
+Source: [utensil.h:2389](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2389) · [utensil.h:2392](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2392) · [utensil.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L112) · [utensil.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L103)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_batchnorm2d_forward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2392)
 
@@ -993,7 +967,7 @@ Source: [utensil.h:2389](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_batchnorm2d` | — |
+| `l` | `@ut_batchnorm2d` | Channel normalization parameters with gain, bias, running mean/variance, epsilon, and momentum. † |
 
 ```c
 void ut_batchnorm2d_free ( ut_batchnorm2d * l )
@@ -1014,9 +988,7 @@ tensor\utensil\ut_batchnorm2d_free(input_l)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2577](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2577)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:2577](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2577) · [utensil.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L103)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_batchnorm2d_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2577)
 
@@ -1064,14 +1036,14 @@ Source: [utensil.h:1027](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `col` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `N` | `int` | — |
-| `C` | `int` | — |
-| `H` | `int` | — |
-| `W` | `int` | — |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
+| `N` | `int` | Batch item count. † |
+| `C` | `int` | Number of input channels. † |
+| `H` | `int` | Input image height in spatial elements. † |
+| `W` | `int` | Input image width in spatial elements. † |
+| `kh` | `int` | Convolution or pooling kernel height in spatial elements. † |
+| `kw` | `int` | Convolution or pooling kernel width in spatial elements. † |
+| `stride` | `int` | Spatial step between adjacent windows. † |
+| `pad` | `int` | Symmetric zero-padding width on each spatial side. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -1106,13 +1078,13 @@ Source: [utensil.h:1636](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in_c` | `int` | — |
-| `out_c` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
-| `bias` | `native_bool` | — |
-| `dev` | `ut_dev` | — |
+| `in_c` | `int` | Number of channels accepted by the convolution. † |
+| `out_c` | `int` | Number of learned filters and output channels. † |
+| `kw` | `int` | Convolution or pooling kernel width in spatial elements. † |
+| `stride` | `int` | Spatial step between adjacent windows. † |
+| `pad` | `int` | Symmetric zero-padding width on each spatial side. † |
+| `bias` | `native_bool` | Whether to allocate an additive bias parameter. † |
+| `dev` | `ut_dev` | Execution/storage device: CPU or Metal GPU. † |
 
 **LMX result type:** `ut_conv1d`.
 
@@ -1137,8 +1109,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:1676](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1676)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_conv1d_alloc](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1676)
 
 
@@ -1149,8 +1119,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_conv1d` | — |
-| `cache` | `@ut_conv1d_cache` | — |
+| `l` | `@ut_conv1d` | One-dimensional convolution layer with kernel weights, bias, channel counts, stride, and padding. † |
+| `cache` | `@ut_conv1d_cache` | Retained input and column-expanded input used by convolution backpropagation. † |
 | `grad_out` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `dW` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `db` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
@@ -1176,7 +1146,7 @@ tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1723](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1723)
+Source: [utensil.h:1723](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1723) · [utensil.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L57) · [utensil.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L51)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_conv1d_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1723)
 
@@ -1188,7 +1158,7 @@ Source: [utensil.h:1723](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@ut_conv1d_cache` | — |
+| `c` | `@ut_conv1d_cache` | Retained input and column-expanded input used by convolution backpropagation. † |
 
 ```c
 void ut_conv1d_cache_free ( ut_conv1d_cache * c )
@@ -1209,9 +1179,7 @@ tensor\utensil\ut_conv1d_cache_free(input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1768](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1768)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:1768](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1768) · [utensil.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L57)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_conv1d_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1768)
 
@@ -1223,9 +1191,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_conv1d` | — |
+| `l` | `@ut_conv1d` | One-dimensional convolution layer with kernel weights, bias, channel counts, stride, and padding. † |
 | `x` | `@ut_tensor` | [N, C, L] — treat as [N, C, 1, L] for conv2d im2col |
-| `cache` | `@ut_conv1d_cache` | — |
+| `cache` | `@ut_conv1d_cache` | Retained input and column-expanded input used by convolution backpropagation. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -1248,7 +1216,7 @@ tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1684) · [utensil.h:1685](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1685)
+Source: [utensil.h:1684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1684) · [utensil.h:1685](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1685) · [utensil.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L57) · [utensil.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L51)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_conv1d_forward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1685)
 
@@ -1260,7 +1228,7 @@ Source: [utensil.h:1684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_conv1d` | — |
+| `l` | `@ut_conv1d` | One-dimensional convolution layer with kernel weights, bias, channel counts, stride, and padding. † |
 
 ```c
 void ut_conv1d_free ( ut_conv1d * l )
@@ -1281,9 +1249,7 @@ tensor\utensil\ut_conv1d_free(input_l)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1772](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1772)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:1772](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1772) · [utensil.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L51)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_conv1d_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1772)
 
@@ -1295,14 +1261,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in_c` | `int` | — |
-| `out_c` | `int` | — |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
-| `bias` | `native_bool` | — |
-| `dev` | `ut_dev` | — |
+| `in_c` | `int` | Number of channels accepted by the convolution. † |
+| `out_c` | `int` | Number of learned filters and output channels. † |
+| `kh` | `int` | Convolution or pooling kernel height in spatial elements. † |
+| `kw` | `int` | Convolution or pooling kernel width in spatial elements. † |
+| `stride` | `int` | Spatial step between adjacent windows. † |
+| `pad` | `int` | Symmetric zero-padding width on each spatial side. † |
+| `bias` | `native_bool` | Whether to allocate an additive bias parameter. † |
+| `dev` | `ut_dev` | Execution/storage device: CPU or Metal GPU. † |
 
 **LMX result type:** `ut_conv2d`.
 
@@ -1327,8 +1293,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:2023](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2023)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_conv2d_alloc](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2023)
 
 
@@ -1339,8 +1303,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_conv2d` | — |
-| `cache` | `@ut_conv2d_cache` | — |
+| `l` | `@ut_conv2d` | Two-dimensional convolution layer with kernel weights, bias, spatial sizes, stride, and padding. † |
+| `cache` | `@ut_conv2d_cache` | Retained input and column-expanded input used by convolution backpropagation. † |
 | `grad_out` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `dW` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `db` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
@@ -1366,7 +1330,7 @@ tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2110](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2110)
+Source: [utensil.h:2110](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2110) · [utensil.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L88) · [utensil.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L81)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_conv2d_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2110)
 
@@ -1378,7 +1342,7 @@ Source: [utensil.h:2110](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@ut_conv2d_cache` | — |
+| `c` | `@ut_conv2d_cache` | Retained input and column-expanded input used by convolution backpropagation. † |
 
 ```c
 void ut_conv2d_cache_free ( ut_conv2d_cache * c )
@@ -1399,9 +1363,7 @@ tensor\utensil\ut_conv2d_cache_free(input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2196](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2196)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:2196](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2196) · [utensil.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L88)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_conv2d_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2196)
 
@@ -1413,9 +1375,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_conv2d` | — |
+| `l` | `@ut_conv2d` | Two-dimensional convolution layer with kernel weights, bias, spatial sizes, stride, and padding. † |
 | `x` | `@ut_tensor` | [N, in_c, H, W] |
-| `cache` | `@ut_conv2d_cache` | — |
+| `cache` | `@ut_conv2d_cache` | Retained input and column-expanded input used by convolution backpropagation. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -1438,7 +1400,7 @@ tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2032](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2032) · [utensil.h:2033](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2033)
+Source: [utensil.h:2032](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2032) · [utensil.h:2033](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2033) · [utensil.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L88) · [utensil.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L81)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_conv2d_forward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2033)
 
@@ -1450,7 +1412,7 @@ Source: [utensil.h:2032](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_conv2d` | — |
+| `l` | `@ut_conv2d` | Two-dimensional convolution layer with kernel weights, bias, spatial sizes, stride, and padding. † |
 
 ```c
 void ut_conv2d_free ( ut_conv2d * l )
@@ -1471,9 +1433,7 @@ tensor\utensil\ut_conv2d_free(input_l)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2201](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2201)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:2201](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2201) · [utensil.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L81)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_conv2d_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2201)
 
@@ -1486,7 +1446,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `logits` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `labels` | `const_int_ptr` | — |
+| `labels` | `const_int_ptr` | Integer target-class index for each item in the batch. † |
 | `grad_in` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 
 **LMX result type:** `float`.
@@ -1558,13 +1518,13 @@ Source: [utensil.h:1212](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `int` | — |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
-| `bias` | `native_bool` | — |
-| `dev` | `ut_dev` | — |
+| `c` | `int` | Number of channels processed independently by the layer. † |
+| `kh` | `int` | Convolution or pooling kernel height in spatial elements. † |
+| `kw` | `int` | Convolution or pooling kernel width in spatial elements. † |
+| `stride` | `int` | Spatial step between adjacent windows. † |
+| `pad` | `int` | Symmetric zero-padding width on each spatial side. † |
+| `bias` | `native_bool` | Whether to allocate an additive bias parameter. † |
+| `dev` | `ut_dev` | Execution/storage device: CPU or Metal GPU. † |
 
 **LMX result type:** `ut_dwconv2d`.
 
@@ -1589,8 +1549,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:2213](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2213)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_dwconv2d_alloc](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2213)
 
 
@@ -1601,8 +1559,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_dwconv2d` | — |
-| `cache` | `@ut_dwconv2d_cache` | — |
+| `l` | `@ut_dwconv2d` | Depthwise convolution layer with a separate spatial filter and bias per channel. † |
+| `cache` | `@ut_dwconv2d_cache` | Retained forward input used for depthwise-convolution gradients. † |
 | `grad_out` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `dW` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `db` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
@@ -1628,7 +1586,7 @@ tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2283](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2283)
+Source: [utensil.h:2283](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2283) · [utensil.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L99) · [utensil.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L93)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_dwconv2d_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2283)
 
@@ -1640,7 +1598,7 @@ Source: [utensil.h:2283](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@ut_dwconv2d_cache` | — |
+| `c` | `@ut_dwconv2d_cache` | Retained forward input used for depthwise-convolution gradients. † |
 
 ```c
 void ut_dwconv2d_cache_free ( ut_dwconv2d_cache * c )
@@ -1661,9 +1619,7 @@ tensor\utensil\ut_dwconv2d_cache_free(input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2361](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2361)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:2361](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2361) · [utensil.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L99)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_dwconv2d_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2361)
 
@@ -1675,9 +1631,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_dwconv2d` | — |
+| `l` | `@ut_dwconv2d` | Depthwise convolution layer with a separate spatial filter and bias per channel. † |
 | `x` | `@ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], each channel convolved with its own kh x kw |
-| `cache` | `@ut_dwconv2d_cache` | — |
+| `cache` | `@ut_dwconv2d_cache` | Retained forward input used for depthwise-convolution gradients. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -1702,7 +1658,7 @@ tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2221](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2221) · [utensil.h:2224](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2224)
+Source: [utensil.h:2221](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2221) · [utensil.h:2224](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2224) · [utensil.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L99) · [utensil.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L93)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_dwconv2d_forward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2224)
 
@@ -1714,7 +1670,7 @@ Source: [utensil.h:2221](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_dwconv2d` | — |
+| `l` | `@ut_dwconv2d` | Depthwise convolution layer with a separate spatial filter and bias per channel. † |
 
 ```c
 void ut_dwconv2d_free ( ut_dwconv2d * l )
@@ -1735,9 +1691,7 @@ tensor\utensil\ut_dwconv2d_free(input_l)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2365](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2365)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:2365](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2365) · [utensil.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L93)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_dwconv2d_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2365)
 
@@ -1818,9 +1772,9 @@ Source: [utensil.h:1035](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ndim` | `int` | Number of entries in `dim`. † |
-| `dim` | `const_int_ptr` | — |
-| `data` | `const_float_ptr` | — |
-| `dev` | `ut_dev` | — |
+| `dim` | `const_int_ptr` | Array of tensor dimension lengths. † |
+| `data` | `const_float_ptr` | Float values copied into the newly created tensor. † |
+| `dev` | `ut_dev` | Execution/storage device: CPU or Metal GPU. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -1895,8 +1849,8 @@ Source: [utensil.h:2582](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `grad_out` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `H` | `int` | — |
-| `W` | `int` | — |
+| `H` | `int` | Input image height in spatial elements. † |
+| `W` | `int` | Input image width in spatial elements. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -2002,10 +1956,10 @@ Source: [utensil.h:1208](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
+| `kh` | `int` | Convolution or pooling kernel height in spatial elements. † |
+| `kw` | `int` | Convolution or pooling kernel width in spatial elements. † |
+| `stride` | `int` | Spatial step between adjacent windows. † |
+| `pad` | `int` | Symmetric zero-padding width on each spatial side. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -2040,8 +1994,8 @@ Source: [utensil.h:1598](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `ut_shape` | — |
-| `idx` | `const_int_ptr` | — |
+| `s` | `ut_shape` | Shape and strides used to convert multidimensional coordinates to a flat index. † |
+| `idx` | `const_int_ptr` | Coordinate index for each tensor dimension. † |
 
 **LMX result type:** `int`.
 
@@ -2066,8 +2020,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:938](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L938)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_index](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L938)
 
 
@@ -2078,8 +2030,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `int` | — |
-| `dev` | `ut_dev` | — |
+| `d` | `int` | Length of the last dimension normalized independently in each row. † |
+| `dev` | `ut_dev` | Execution/storage device: CPU or Metal GPU. † |
 
 **LMX result type:** `ut_layernorm`.
 
@@ -2104,8 +2056,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:1430](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1430)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_layernorm_alloc](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1430)
 
 
@@ -2116,8 +2066,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_layernorm` | — |
-| `cache` | `@ut_layernorm_cache` | — |
+| `l` | `@ut_layernorm` | Layer normalization parameters: gain, bias, normalized dimension length, and stabilizing epsilon. † |
+| `cache` | `@ut_layernorm_cache` | Normalized values, means, and reciprocal standard deviations retained for backpropagation. † |
 | `grad_out` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `dW` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `db` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
@@ -2143,7 +2093,7 @@ tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1526](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1526)
+Source: [utensil.h:1526](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1526) · [utensil.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L45) · [utensil.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L38)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_layernorm_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1526)
 
@@ -2155,7 +2105,7 @@ Source: [utensil.h:1526](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@ut_layernorm_cache` | — |
+| `c` | `@ut_layernorm_cache` | Normalized values, means, and reciprocal standard deviations retained for backpropagation. † |
 
 ```c
 void ut_layernorm_cache_free ( ut_layernorm_cache * c )
@@ -2176,9 +2126,7 @@ tensor\utensil\ut_layernorm_cache_free(input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1585](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1585)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:1585](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1585) · [utensil.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L45)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_layernorm_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1585)
 
@@ -2190,9 +2138,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_layernorm` | — |
+| `l` | `@ut_layernorm` | Layer normalization parameters: gain, bias, normalized dimension length, and stabilizing epsilon. † |
 | `x` | `@ut_tensor` | [..., d]  — normalises the last dimension |
-| `cache` | `@ut_layernorm_cache` | — |
+| `cache` | `@ut_layernorm_cache` | Normalized values, means, and reciprocal standard deviations retained for backpropagation. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -2215,7 +2163,7 @@ tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1445](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1445) · [utensil.h:1446](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1446)
+Source: [utensil.h:1445](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1445) · [utensil.h:1446](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1446) · [utensil.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L45) · [utensil.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L38)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_layernorm_forward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1446)
 
@@ -2227,7 +2175,7 @@ Source: [utensil.h:1445](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_layernorm` | — |
+| `l` | `@ut_layernorm` | Layer normalization parameters: gain, bias, normalized dimension length, and stabilizing epsilon. † |
 
 ```c
 void ut_layernorm_free ( ut_layernorm * l )
@@ -2248,9 +2196,7 @@ tensor\utensil\ut_layernorm_free(input_l)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1589](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1589)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:1589](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1589) · [utensil.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L38)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_layernorm_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1589)
 
@@ -2262,10 +2208,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `int` | — |
-| `out` | `int` | — |
-| `bias` | `native_bool` | — |
-| `dev` | `ut_dev` | — |
+| `in` | `int` | Number of input features per item or time step. † |
+| `out` | `int` | Number of output features of the affine layer. † |
+| `bias` | `native_bool` | Whether to allocate an additive bias parameter. † |
+| `dev` | `ut_dev` | Execution/storage device: CPU or Metal GPU. † |
 
 **LMX result type:** `ut_linear`.
 
@@ -2290,8 +2236,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:1330](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1330)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_linear_alloc](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1330)
 
 
@@ -2302,7 +2246,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_linear` | — |
+| `l` | `@ut_linear` | Affine layer containing input/output dimensions, weights, and optional bias. † |
 | `x` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `grad_out` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `dW` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
@@ -2329,7 +2273,7 @@ tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1362](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1362)
+Source: [utensil.h:1362](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1362) · [utensil.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L32)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_linear_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1362)
 
@@ -2341,7 +2285,7 @@ Source: [utensil.h:1362](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_linear` | — |
+| `l` | `@ut_linear` | Affine layer containing input/output dimensions, weights, and optional bias. † |
 | `x` | `@ut_tensor` | [B,in], W:[in,out] → out:[B,out] |
 
 **LMX result type:** `@ut_tensor`.
@@ -2367,7 +2311,7 @@ tensor\utensil\ut_linear_forward(input_l input_x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1337](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1337) · [utensil.h:1339](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1339)
+Source: [utensil.h:1337](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1337) · [utensil.h:1339](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1339) · [utensil.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L32)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_linear_forward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1339)
 
@@ -2379,7 +2323,7 @@ Source: [utensil.h:1337](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_linear` | — |
+| `l` | `@ut_linear` | Affine layer containing input/output dimensions, weights, and optional bias. † |
 
 ```c
 void ut_linear_free ( ut_linear * l )
@@ -2400,9 +2344,7 @@ tensor\utensil\ut_linear_free(input_l)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1385](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1385)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:1385](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1385) · [utensil.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L32)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_linear_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1385)
 
@@ -2414,9 +2356,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `int` | — |
-| `hidden` | `int` | — |
-| `dev` | `ut_dev` | — |
+| `in` | `int` | Number of input features per item or time step. † |
+| `hidden` | `int` | Number of hidden and cell-state components in each LSTM step. † |
+| `dev` | `ut_dev` | Execution/storage device: CPU or Metal GPU. † |
 
 **LMX result type:** `ut_lstm`.
 
@@ -2453,8 +2395,8 @@ Source: [utensil.h:1777](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_lstm` | — |
-| `c` | `@ut_lstm_cache` | — |
+| `l` | `@ut_lstm` | LSTM parameters containing input/recurrent gate weights, gate biases, and input/hidden dimensions. † |
+| `c` | `@ut_lstm_cache` | Per-step saved input, prior hidden/cell states, gate activations, and new cell state. † |
 | `dh` | `@ut_tensor` | gradient w.r.t. this step's h (recurrent + any direct consumer). |
 | `dc` | `@ut_tensor` | gradient w.r.t. this step's c flowing in from the next step (pass a |
 | `dW_ih` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
@@ -2485,7 +2427,7 @@ tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1859](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1859) · [utensil.h:1864](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1864)
+Source: [utensil.h:1859](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1859) · [utensil.h:1864](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1864) · [utensil.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L71) · [utensil.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L62)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_lstm_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1864)
 
@@ -2497,8 +2439,8 @@ Source: [utensil.h:1859](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_lstm` | — |
-| `cache` | `@ut_lstm_seq_cache` | — |
+| `l` | `@ut_lstm` | LSTM parameters containing input/recurrent gate weights, gate biases, and input/hidden dimensions. † |
+| `cache` | `@ut_lstm_seq_cache` | Array of per-step LSTM caches and its time-step count. † |
 | `grad_h_seq` | `@ut_tensor` | [T,B,hidden], the external gradient contribution to h at each |
 | `dW_ih` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `dW_hh` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
@@ -2527,7 +2469,7 @@ tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_d
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1981](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1981) · [utensil.h:1985](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1985)
+Source: [utensil.h:1981](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1981) · [utensil.h:1985](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1985) · [utensil.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L76) · [utensil.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L62)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_lstm_backward_seq](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1985)
 
@@ -2539,7 +2481,7 @@ Source: [utensil.h:1981](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@ut_lstm_cache` | — |
+| `c` | `@ut_lstm_cache` | Per-step saved input, prior hidden/cell states, gate activations, and new cell state. † |
 
 ```c
 void ut_lstm_cache_free ( ut_lstm_cache * c )
@@ -2560,9 +2502,7 @@ tensor\utensil\ut_lstm_cache_free(input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1931](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1931)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:1931](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1931) · [utensil.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L71)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_lstm_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1931)
 
@@ -2574,11 +2514,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_lstm` | — |
+| `l` | `@ut_lstm` | LSTM parameters containing input/recurrent gate weights, gate biases, and input/hidden dimensions. † |
 | `x_seq` | `@ut_tensor` | [T,B,in]. h0/c0: [B,hidden], or NULL for a zero initial state. |
 | `h0` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `c0` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `cache` | `@ut_lstm_seq_cache` | — |
+| `cache` | `@ut_lstm_seq_cache` | Array of per-step LSTM caches and its time-step count. † |
 | `h_n` | `@@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `c_n` | `@@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 
@@ -2605,7 +2545,7 @@ tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_c
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1941](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1941) · [utensil.h:1946](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1946)
+Source: [utensil.h:1941](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1941) · [utensil.h:1946](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1946) · [utensil.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L76) · [utensil.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L62)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_lstm_forward_seq](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1946)
 
@@ -2617,7 +2557,7 @@ Source: [utensil.h:1941](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_lstm` | — |
+| `l` | `@ut_lstm` | LSTM parameters containing input/recurrent gate weights, gate biases, and input/hidden dimensions. † |
 
 ```c
 void ut_lstm_free ( ut_lstm * l )
@@ -2638,9 +2578,7 @@ tensor\utensil\ut_lstm_free(input_l)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1936](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1936)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:1936](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1936) · [utensil.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L62)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_lstm_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1936)
 
@@ -2652,7 +2590,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@ut_lstm_seq_cache` | — |
+| `c` | `@ut_lstm_seq_cache` | Array of per-step LSTM caches and its time-step count. † |
 
 ```c
 void ut_lstm_seq_cache_free ( ut_lstm_seq_cache * c )
@@ -2673,9 +2611,7 @@ tensor\utensil\ut_lstm_seq_cache_free(input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2013](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2013)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:2013](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2013) · [utensil.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L76)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_lstm_seq_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2013)
 
@@ -2687,12 +2623,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@ut_lstm` | — |
+| `l` | `@ut_lstm` | LSTM parameters containing input/recurrent gate weights, gate biases, and input/hidden dimensions. † |
 | `x` | `@ut_tensor` | [B,in], h_prev/c_prev:[B,hidden] -> returns h:[B,hidden], writes new cell |
 | `h_prev` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `c_prev` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `c_out` | `@@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `cache` | `@ut_lstm_cache` | — |
+| `cache` | `@ut_lstm_cache` | Per-step saved input, prior hidden/cell states, gate activations, and new cell state. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -2717,7 +2653,7 @@ tensor\utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_ou
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:1801](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1801) · [utensil.h:1804](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1804)
+Source: [utensil.h:1801](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1801) · [utensil.h:1804](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1804) · [utensil.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L71) · [utensil.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L62)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_lstm_step](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1804)
 
@@ -2767,8 +2703,8 @@ Source: [utensil.h:1250](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 |---|---|---|
 | `a` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `b` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `ta` | `native_bool` | — |
-| `tb` | `native_bool` | — |
+| `ta` | `native_bool` | Treat the left matrix operand as transposed. † |
+| `tb` | `native_bool` | Treat the right matrix operand as transposed. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -2804,11 +2740,11 @@ Source: [utensil.h:1301](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], max over each kh x kw window per channel |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
-| `cache` | `@ut_maxpool2d_cache` | — |
+| `kh` | `int` | Convolution or pooling kernel height in spatial elements. † |
+| `kw` | `int` | Convolution or pooling kernel width in spatial elements. † |
+| `stride` | `int` | Spatial step between adjacent windows. † |
+| `pad` | `int` | Symmetric zero-padding width on each spatial side. † |
+| `cache` | `@ut_maxpool2d_cache` | Selected maximum indices and original input dimensions used to route backward gradients. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -2831,7 +2767,7 @@ tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2642](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2642) · [utensil.h:2643](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2643)
+Source: [utensil.h:2642](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2642) · [utensil.h:2643](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2643) · [utensil.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L117)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_maxpool2d](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2643)
 
@@ -2843,7 +2779,7 @@ Source: [utensil.h:2642](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cache` | `@ut_maxpool2d_cache` | — |
+| `cache` | `@ut_maxpool2d_cache` | Selected maximum indices and original input dimensions used to route backward gradients. † |
 | `grad_out` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 
 **LMX result type:** `@ut_tensor`.
@@ -2867,7 +2803,7 @@ tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2675](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2675)
+Source: [utensil.h:2675](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2675) · [utensil.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L117)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_maxpool2d_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2675)
 
@@ -2879,7 +2815,7 @@ Source: [utensil.h:2675](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@ut_maxpool2d_cache` | — |
+| `c` | `@ut_maxpool2d_cache` | Selected maximum indices and original input dimensions used to route backward gradients. † |
 
 ```c
 void ut_maxpool2d_cache_free ( ut_maxpool2d_cache * c )
@@ -2900,9 +2836,7 @@ tensor\utensil\ut_maxpool2d_cache_free(input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [utensil.h:2684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2684)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [utensil.h:2684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2684) · [utensil.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L117)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_maxpool2d_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2684)
 
@@ -3053,10 +2987,10 @@ Source: [utensil.h:1201](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ndim` | `int` | Number of entries in `dim`. † |
-| `dim` | `@int` | — |
-| `mean` | `float` | — |
-| `stddev` | `float` | — |
-| `dev` | `ut_dev` | — |
+| `dim` | `@int` | Array of tensor dimension lengths. † |
+| `mean` | `float` | Mean of the normal distribution used to initialize tensor values. † |
+| `stddev` | `float` | Standard deviation of the normal initialization distribution. † |
+| `dev` | `ut_dev` | Execution/storage device: CPU or Metal GPU. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -3235,7 +3169,7 @@ Source: [utensil.h:1390](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 |---|---|---|
 | `t` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `ndim` | `int` | Number of entries in `dims`. † |
-| `dims` | `const_int_ptr` | — |
+| `dims` | `const_int_ptr` | New dimension lengths preserving the number of tensor elements. † |
 
 ```c
 void ut_reshape ( ut_tensor * t , int ndim , const int * dims )
@@ -3304,7 +3238,7 @@ Source: [utensil.h:1052](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `s` | `float` | — |
+| `s` | `float` | Scalar multiplier applied to every tensor element. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -3340,9 +3274,9 @@ Source: [utensil.h:1213](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `params` | `@@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `n` | `int` | — |
-| `lr` | `float` | — |
-| `mom` | `float` | — |
+| `n` | `int` | Number of parameter tensors attached to the optimizer. † |
+| `lr` | `float` | Step size multiplying the optimizer's parameter updates. † |
+| `mom` | `float` | Momentum coefficient blending the previous update with the current gradient. † |
 
 **LMX result type:** `ut_sgd`.
 
@@ -3377,7 +3311,7 @@ Source: [utensil.h:2826](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `@ut_sgd` | — |
+| `o` | `@ut_sgd` | SGD optimizer with parameters, gradient accumulators, optional momentum buffers, and learning rate. † |
 
 ```c
 void ut_sgd_free ( ut_sgd * o )
@@ -3400,8 +3334,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:2869](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2869)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_sgd_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2869)
 
 
@@ -3412,8 +3344,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `@ut_sgd` | — |
-| `clip` | `float` | — |
+| `o` | `@ut_sgd` | SGD optimizer with parameters, gradient accumulators, optional momentum buffers, and learning rate. † |
+| `clip` | `float` | Absolute per-element gradient limit applied before the parameter update. † |
 
 ```c
 void ut_sgd_step ( ut_sgd * o , float clip )
@@ -3436,8 +3368,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:2849](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2849)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_sgd_step](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2849)
 
 
@@ -3448,7 +3378,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `@ut_sgd` | — |
+| `o` | `@ut_sgd` | SGD optimizer with parameters, gradient accumulators, optional momentum buffers, and learning rate. † |
 
 ```c
 void ut_sgd_zero ( ut_sgd * o )
@@ -3471,8 +3401,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utensil.h:2844](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2844)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_sgd_zero](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2844)
 
 
@@ -3484,7 +3412,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ndim` | `int` | Number of entries in `dim`. † |
-| `dim` | `const_int_ptr` | — |
+| `dim` | `const_int_ptr` | Array of tensor dimension lengths. † |
 
 **LMX result type:** `ut_shape`.
 
@@ -3555,7 +3483,7 @@ Source: [utensil.h:1203](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `dim` | `int` | — |
+| `dim` | `int` | Tensor dimension over which values are normalized by softmax. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -3728,7 +3656,7 @@ Source: [utensil.h:1204](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `dev` | `ut_dev` | — |
+| `dev` | `ut_dev` | Execution/storage device: CPU or Metal GPU. † |
 
 ```c
 void ut_to_device ( ut_tensor * t , ut_dev dev )
@@ -3762,8 +3690,8 @@ Source: [utensil.h:965](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
-| `dim0` | `int` | — |
-| `dim1` | `int` | — |
+| `dim0` | `int` | One of the two tensor dimensions exchanged by the transpose. † |
+| `dim1` | `int` | One of the two tensor dimensions exchanged by the transpose. † |
 
 **LMX result type:** `@ut_tensor`.
 
@@ -3800,7 +3728,7 @@ Source: [utensil.h:1073](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 |---|---|---|
 | `t` | `@ut_tensor` | Tensor object describing an array of values and its dimensions. † |
 | `ndim` | `int` | Number of entries in `dim`. † |
-| `dim` | `const_int_ptr` | — |
+| `dim` | `const_int_ptr` | Array of tensor dimension lengths. † |
 
 **LMX result type:** `@ut_tensor`.
 

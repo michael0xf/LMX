@@ -15,10 +15,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
-| `decoded` | `@uchar` | — |
-| `n_decoded_bits` | `uint` | — |
-| `_mystery` | `uint` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
+| `decoded` | `@uchar` | Буфер для уже декодированных байтов из внутреннего буфера оболочки. † |
+| `n_decoded_bits` | `uint` | Запрошенное число декодированных битов для копирования из накопленного результата. † |
+| `_mystery` | `uint` | Аргумент совместимости, игнорируемый этой оболочкой; он не выбирает конечное состояние решётки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -36,9 +36,7 @@ code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_deco
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [fec_shim.h:43](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L43)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [fec_shim.h:43](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L43) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: chainback_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L43)
 
@@ -50,10 +48,10 @@ code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_deco
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
-| `decoded` | `@uchar` | — |
-| `n_decoded_bits` | `uint` | — |
-| `_mystery` | `uint` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
+| `decoded` | `@uchar` | Буфер для уже декодированных байтов из внутреннего буфера оболочки. † |
+| `n_decoded_bits` | `uint` | Запрошенное число декодированных битов для копирования из накопленного результата. † |
+| `_mystery` | `uint` | Аргумент совместимости, игнорируемый этой оболочкой; он не выбирает конечное состояние решётки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -71,9 +69,7 @@ code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_deco
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [fec_shim.h:49](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L49)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [fec_shim.h:49](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L49) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: chainback_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L49)
 
@@ -85,10 +81,10 @@ code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_deco
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
-| `decoded` | `@uchar` | — |
-| `n_decoded_bits` | `uint` | — |
-| `_mystery` | `uint` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
+| `decoded` | `@uchar` | Буфер для уже декодированных байтов из внутреннего буфера оболочки. † |
+| `n_decoded_bits` | `uint` | Запрошенное число декодированных битов для копирования из накопленного результата. † |
+| `_mystery` | `uint` | Аргумент совместимости, игнорируемый этой оболочкой; он не выбирает конечное состояние решётки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -106,9 +102,7 @@ code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_deco
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [fec_shim.h:55](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L55)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [fec_shim.h:55](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L55) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: chainback_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L55)
 
@@ -120,10 +114,10 @@ code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_deco
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
-| `decoded` | `@uchar` | — |
-| `n_decoded_bits` | `uint` | — |
-| `_mystery` | `uint` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
+| `decoded` | `@uchar` | Буфер для уже декодированных байтов из внутреннего буфера оболочки. † |
+| `n_decoded_bits` | `uint` | Запрошенное число декодированных битов для копирования из накопленного результата. † |
+| `_mystery` | `uint` | Аргумент совместимости, игнорируемый этой оболочкой; он не выбирает конечное состояние решётки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -141,9 +135,7 @@ code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_dec
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [fec_shim.h:61](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L61)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [fec_shim.h:61](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L61) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: chainback_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L61)
 
@@ -155,9 +147,9 @@ code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_dec
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inv_rate` | `size_t` | — |
-| `order` | `size_t` | — |
-| `poly` | `@const_correct_convolutional_polynomial_t` | — |
+| `inv_rate` | `size_t` | Число закодированных выходных битов на входной бит; скорость кода равна обратной величине. † |
+| `order` | `size_t` | Длина ограничения свёрточного кода, определяющая память кодера и размер решётки. † |
+| `poly` | `@const_correct_convolutional_polynomial_t` | По одному порождающему полиному на каждый кодовый бит, выдаваемый для входного бита. † |
 
 **Тип результата LMX:** `@correct_convolutional`.
 
@@ -191,10 +183,10 @@ code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@correct_convolutional` | — |
-| `encoded` | `const_uint8_t_ptr` | — |
-| `num_encoded_bits` | `size_t` | — |
-| `msg` | `@uint8_t` | — |
+| `conv` | `@correct_convolutional` | Экземпляр свёрточного кода с частотой/порядком, порождающими полиномами и состоянием кодера/декодера Витерби. † |
+| `encoded` | `const_uint8_t_ptr` | Упакованные кодовые биты для декодирования по решётке Витерби. † |
+| `num_encoded_bits` | `size_t` | Число закодированных битов, кратное обратной скорости кода; мягкий вход содержит один байт достоверности на бит. † |
+| `msg` | `@uint8_t` | Буфер восстановленных байтов сообщения. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -235,10 +227,10 @@ code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@correct_convolutional` | — |
-| `encoded` | `@const_correct_convolutional_soft_t` | — |
-| `num_encoded_bits` | `size_t` | — |
-| `msg` | `@uint8_t` | — |
+| `conv` | `@correct_convolutional` | Экземпляр свёрточного кода с частотой/порядком, порождающими полиномами и состоянием кодера/декодера Витерби. † |
+| `encoded` | `@const_correct_convolutional_soft_t` | Значения мягких решений: 0 означает бит 0, 255 — бит 1, 128 — стёртый или неопределённый бит. † |
+| `num_encoded_bits` | `size_t` | Число закодированных битов, кратное обратной скорости кода; мягкий вход содержит один байт достоверности на бит. † |
+| `msg` | `@uint8_t` | Буфер восстановленных байтов сообщения. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -277,7 +269,7 @@ code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@correct_convolutional` | — |
+| `conv` | `@correct_convolutional` | Экземпляр свёрточного кода с частотой/порядком, порождающими полиномами и состоянием кодера/декодера Витерби. † |
 
 ```c
 void correct_convolutional_destroy ( correct_convolutional * conv )
@@ -307,10 +299,10 @@ code\channel\libcorrect\correct_convolutional_destroy(input_conv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@correct_convolutional` | — |
-| `msg` | `const_uint8_t_ptr` | — |
+| `conv` | `@correct_convolutional` | Экземпляр свёрточного кода с частотой/порядком, порождающими полиномами и состоянием кодера/декодера Витерби. † |
+| `msg` | `const_uint8_t_ptr` | Некодированные байты сообщения для защиты свёрточным кодом. † |
 | `msg_len` | `size_t` | Длина или размер данных, на которые ссылается `msg`. † |
-| `encoded` | `@uint8_t` | — |
+| `encoded` | `@uint8_t` | Буфер упакованных кодовых битов, включая завершение кода. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -348,8 +340,8 @@ code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@correct_convolutional` | — |
-| `msg_len` | `size_t` | — |
+| `conv` | `@correct_convolutional` | Экземпляр свёрточного кода с частотой/порядком, порождающими полиномами и состоянием кодера/декодера Витерби. † |
+| `msg_len` | `size_t` | Длина входного сообщения в байтах; возвращаемая кодовая длина измеряется в битах. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -381,9 +373,9 @@ code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_le
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rate` | `size_t` | — |
-| `order` | `size_t` | — |
-| `poly` | `@const_correct_convolutional_polynomial_t` | — |
+| `rate` | `size_t` | Число закодированных выходных битов на входной бит; скорость кода равна обратной величине. † |
+| `order` | `size_t` | Длина ограничения свёрточного кода, определяющая память кодера и размер решётки. † |
+| `poly` | `@const_correct_convolutional_polynomial_t` | По одному порождающему полиному на каждый кодовый бит, выдаваемый для входного бита. † |
 
 **Тип результата LMX:** `@correct_convolutional_sse`.
 
@@ -415,10 +407,10 @@ code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@correct_convolutional_sse` | — |
-| `encoded` | `const_uint8_t_ptr` | — |
-| `num_encoded_bits` | `size_t` | — |
-| `msg` | `@uint8_t` | — |
+| `conv` | `@correct_convolutional_sse` | Экземпляр свёрточного кода с частотой/порядком, порождающими полиномами и состоянием кодера/декодера Витерби. † |
+| `encoded` | `const_uint8_t_ptr` | Упакованные кодовые биты для декодирования по решётке Витерби. † |
+| `num_encoded_bits` | `size_t` | Число закодированных битов, кратное обратной скорости кода; мягкий вход содержит один байт достоверности на бит. † |
+| `msg` | `@uint8_t` | Буфер восстановленных байтов сообщения. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -438,8 +430,6 @@ code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encode
 
 Источник: [correct-sse.h:23](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_sse_decode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L23)
 
 
@@ -450,10 +440,10 @@ code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encode
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@correct_convolutional_sse` | — |
-| `encoded` | `@const_correct_convolutional_soft_t` | — |
-| `num_encoded_bits` | `size_t` | — |
-| `msg` | `@uint8_t` | — |
+| `conv` | `@correct_convolutional_sse` | Экземпляр свёрточного кода с частотой/порядком, порождающими полиномами и состоянием кодера/декодера Витерби. † |
+| `encoded` | `@const_correct_convolutional_soft_t` | Значения мягких решений: 0 означает бит 0, 255 — бит 1, 128 — стёртый или неопределённый бит. † |
+| `num_encoded_bits` | `size_t` | Число закодированных битов, кратное обратной скорости кода; мягкий вход содержит один байт достоверности на бит. † |
+| `msg` | `@uint8_t` | Буфер восстановленных байтов сообщения. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -473,8 +463,6 @@ code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_e
 
 Источник: [correct-sse.h:26](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_sse_decode_soft](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L26)
 
 
@@ -485,7 +473,7 @@ code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_e
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@correct_convolutional_sse` | — |
+| `conv` | `@correct_convolutional_sse` | Экземпляр свёрточного кода с частотой/порядком, порождающими полиномами и состоянием кодера/декодера Витерби. † |
 
 ```c
 void correct_convolutional_sse_destroy ( correct_convolutional_sse * conv )
@@ -503,8 +491,6 @@ code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
 
 Источник: [correct-sse.h:16](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L16)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_sse_destroy](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L16)
 
 
@@ -515,10 +501,10 @@ code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@correct_convolutional_sse` | — |
-| `msg` | `const_uint8_t_ptr` | — |
+| `conv` | `@correct_convolutional_sse` | Экземпляр свёрточного кода с частотой/порядком, порождающими полиномами и состоянием кодера/декодера Витерби. † |
+| `msg` | `const_uint8_t_ptr` | Некодированные байты сообщения для защиты свёрточным кодом. † |
 | `msg_len` | `size_t` | Длина или размер данных, на которые ссылается `msg`. † |
-| `encoded` | `@uint8_t` | — |
+| `encoded` | `@uint8_t` | Буфер упакованных кодовых битов, включая завершение кода. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -548,8 +534,8 @@ code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@correct_convolutional_sse` | — |
-| `msg_len` | `size_t` | — |
+| `conv` | `@correct_convolutional_sse` | Экземпляр свёрточного кода с частотой/порядком, порождающими полиномами и состоянием кодера/декодера Витерби. † |
+| `msg_len` | `size_t` | Длина входного сообщения в байтах; возвращаемая кодовая длина измеряется в битах. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -569,8 +555,6 @@ code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_ms
 
 Источник: [correct-sse.h:18](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_sse_encode_len](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L18)
 
 
@@ -581,10 +565,10 @@ code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_ms
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `primitive_polynomial` | `uint16_t` | — |
-| `first_consecutive_root` | `uint8_t` | — |
-| `generator_root_gap` | `uint8_t` | — |
-| `num_roots` | `size_t` | — |
+| `primitive_polynomial` | `uint16_t` | Примитивный неприводимый полином, задающий конечное поле восьмибитных символов. † |
+| `first_consecutive_root` | `uint8_t` | Показатель первого корня порождающего полинома. † |
+| `generator_root_gap` | `uint8_t` | Шаг показателей соседних корней порождающего полинома. † |
+| `num_roots` | `size_t` | Число корней генератора, равное числу проверочных символов. † |
 
 **Тип результата LMX:** `@correct_reed_solomon`.
 
@@ -620,10 +604,10 @@ code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@correct_reed_solomon` | — |
-| `encoded` | `const_uint8_t_ptr` | — |
+| `rs` | `@correct_reed_solomon` | Экземпляр кода Рида–Соломона с таблицами конечного поля, корнями генератора и состоянием чётности/исправления. † |
+| `encoded` | `const_uint8_t_ptr` | Принятое кодовое слово с полезными и проверочными байтами, возможно с ошибками. † |
 | `encoded_length` | `size_t` | Длина или размер данных, на которые ссылается `encoded`. † |
-| `msg` | `@uint8_t` | — |
+| `msg` | `@uint8_t` | Буфер исправленных полезных байтов. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -661,12 +645,12 @@ code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@correct_reed_solomon` | — |
-| `encoded` | `const_uint8_t_ptr` | — |
+| `rs` | `@correct_reed_solomon` | Экземпляр кода Рида–Соломона с таблицами конечного поля, корнями генератора и состоянием чётности/исправления. † |
+| `encoded` | `const_uint8_t_ptr` | Принятое кодовое слово с полезными и проверочными байтами, возможно с ошибками. † |
 | `encoded_length` | `size_t` | Длина или размер данных, на которые ссылается `encoded`. † |
-| `erasure_locations` | `const_uint8_t_ptr` | — |
-| `erasure_length` | `size_t` | — |
-| `msg` | `@uint8_t` | — |
+| `erasure_locations` | `const_uint8_t_ptr` | Позиции известных стёртых символов в предоставленном кодовом блоке. † |
+| `erasure_length` | `size_t` | Число позиций известных стёртых символов. † |
+| `msg` | `@uint8_t` | Буфер исправленных полезных байтов. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -709,7 +693,7 @@ code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@correct_reed_solomon` | — |
+| `rs` | `@correct_reed_solomon` | Экземпляр кода Рида–Соломона с таблицами конечного поля, корнями генератора и состоянием чётности/исправления. † |
 
 ```c
 void correct_reed_solomon_destroy ( correct_reed_solomon * rs )
@@ -739,10 +723,10 @@ code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@correct_reed_solomon` | — |
-| `msg` | `const_uint8_t_ptr` | — |
+| `rs` | `@correct_reed_solomon` | Экземпляр кода Рида–Соломона с таблицами конечного поля, корнями генератора и состоянием чётности/исправления. † |
+| `msg` | `const_uint8_t_ptr` | Байты полезного сообщения для добавления проверочных символов Рида–Соломона. † |
 | `msg_length` | `size_t` | Длина или размер данных, на которые ссылается `msg`. † |
-| `encoded` | `@uint8_t` | — |
+| `encoded` | `@uint8_t` | Буфер полезных байтов с последующими проверочными символами Рида–Соломона. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -780,7 +764,7 @@ code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num_decoded_bits` | `int` | — |
+| `num_decoded_bits` | `int` | Ожидаемое число декодированных битов для выделения выходного буфера оболочки. † |
 
 **Тип результата LMX:** `@`.
 
@@ -814,7 +798,7 @@ code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num_decoded_bits` | `int` | — |
+| `num_decoded_bits` | `int` | Ожидаемое число декодированных битов для выделения выходного буфера оболочки. † |
 
 **Тип результата LMX:** `@`.
 
@@ -846,7 +830,7 @@ code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num_decoded_bits` | `int` | — |
+| `num_decoded_bits` | `int` | Ожидаемое число декодированных битов для выделения выходного буфера оболочки. † |
 
 **Тип результата LMX:** `@`.
 
@@ -878,7 +862,7 @@ code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num_decoded_bits` | `int` | — |
+| `num_decoded_bits` | `int` | Ожидаемое число декодированных битов для выделения выходного буфера оболочки. † |
 
 **Тип результата LMX:** `@`.
 
@@ -910,10 +894,10 @@ code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@` | — |
-| `block` | `@uchar` | — |
-| `erasure_locations` | `@int` | — |
-| `num_erasures` | `int` | — |
+| `rs` | `@` | Оболочка совместимости с экземпляром Рида–Соломона, размерами укороченных блоков, дополнением и рабочими буферами. † |
+| `block` | `@uchar` | Принятое укороченное кодовое слово; исправленные полезные данные записываются в начало этого буфера. † |
+| `erasure_locations` | `@int` | Позиции стираний в координатах полного кодового слова; оболочка вычитает настроенное укорочение. † |
+| `num_erasures` | `int` | Число позиций известных стёртых символов. † |
 
 ```c
 void decode_rs_char ( void * rs , unsigned char * block , int * erasure_locations , int num_erasures )
@@ -931,8 +915,6 @@ code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locati
 
 Источник: [fec_shim.h:13](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L13)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: decode_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L13)
 
 
@@ -943,7 +925,7 @@ code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locati
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
 
 ```c
 void delete_viterbi27 ( void * vit )
@@ -961,8 +943,6 @@ code\channel\libcorrect\delete_viterbi27(input_vit)
 
 Источник: [fec_shim.h:44](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: delete_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L44)
 
 
@@ -973,7 +953,7 @@ code\channel\libcorrect\delete_viterbi27(input_vit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
 
 ```c
 void delete_viterbi29 ( void * vit )
@@ -991,8 +971,6 @@ code\channel\libcorrect\delete_viterbi29(input_vit)
 
 Источник: [fec_shim.h:50](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L50)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: delete_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L50)
 
 
@@ -1003,7 +981,7 @@ code\channel\libcorrect\delete_viterbi29(input_vit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
 
 ```c
 void delete_viterbi39 ( void * vit )
@@ -1021,8 +999,6 @@ code\channel\libcorrect\delete_viterbi39(input_vit)
 
 Источник: [fec_shim.h:56](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: delete_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L56)
 
 
@@ -1033,7 +1009,7 @@ code\channel\libcorrect\delete_viterbi39(input_vit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
 
 ```c
 void delete_viterbi615 ( void * vit )
@@ -1051,8 +1027,6 @@ code\channel\libcorrect\delete_viterbi615(input_vit)
 
 Источник: [fec_shim.h:62](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L62)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: delete_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L62)
 
 
@@ -1063,9 +1037,9 @@ code\channel\libcorrect\delete_viterbi615(input_vit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@` | — |
-| `msg` | `const_uchar_ptr` | — |
-| `parity` | `@uchar` | — |
+| `rs` | `@` | Оболочка совместимости с экземпляром Рида–Соломона, размерами укороченных блоков, дополнением и рабочими буферами. † |
+| `msg` | `const_uchar_ptr` | Байты полезного сообщения для добавления проверочных символов Рида–Соломона. † |
+| `parity` | `@uchar` | Буфер только для сформированных проверочных символов. † |
 
 ```c
 void encode_rs_char ( void * rs , const unsigned char * msg , unsigned char * parity )
@@ -1083,8 +1057,6 @@ code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
 
 Источник: [fec_shim.h:12](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L12)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: encode_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L12)
 
 
@@ -1095,7 +1067,7 @@ code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@` | — |
+| `rs` | `@` | Оболочка совместимости с экземпляром Рида–Соломона, размерами укороченных блоков, дополнением и рабочими буферами. † |
 
 ```c
 void free_rs_char ( void * rs )
@@ -1113,8 +1085,6 @@ code\channel\libcorrect\free_rs_char(input_rs)
 
 Источник: [fec_shim.h:11](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L11)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: free_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L11)
 
 
@@ -1125,12 +1095,12 @@ code\channel\libcorrect\free_rs_char(input_rs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `symbol_size` | `int` | — |
-| `primitive_polynomial` | `int` | — |
-| `first_consecutive_root` | `int` | — |
-| `root_gap` | `int` | — |
-| `number_roots` | `int` | — |
-| `pad` | `uint` | — |
+| `symbol_size` | `int` | Число битов символа Рида–Соломона; сохранённая реализация принимает только 8. † |
+| `primitive_polynomial` | `int` | Примитивный неприводимый полином, задающий конечное поле восьмибитных символов. † |
+| `first_consecutive_root` | `int` | Показатель первого корня порождающего полинома. † |
+| `root_gap` | `int` | Шаг показателей соседних корней порождающего полинома. † |
+| `number_roots` | `int` | Число корней генератора, равное числу проверочных символов. † |
+| `pad` | `uint` | Число неявных начальных символов, исключаемых для укорочения 255-символьного кодового слова. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1162,8 +1132,8 @@ code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomia
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
-| `_mystery` | `int` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
+| `_mystery` | `int` | Аргумент совместимости, игнорируемый этой оболочкой; он не выбирает конечное состояние решётки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1181,9 +1151,7 @@ code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [fec_shim.h:41](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L41)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [fec_shim.h:41](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L41) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: init_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L41)
 
@@ -1195,8 +1163,8 @@ code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
-| `_mystery` | `int` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
+| `_mystery` | `int` | Аргумент совместимости, игнорируемый этой оболочкой; он не выбирает конечное состояние решётки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1214,9 +1182,7 @@ code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [fec_shim.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L47)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [fec_shim.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L47) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: init_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L47)
 
@@ -1228,8 +1194,8 @@ code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
-| `_mystery` | `int` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
+| `_mystery` | `int` | Аргумент совместимости, игнорируемый этой оболочкой; он не выбирает конечное состояние решётки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1247,9 +1213,7 @@ code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [fec_shim.h:53](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L53)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [fec_shim.h:53](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L53) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: init_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L53)
 
@@ -1261,8 +1225,8 @@ code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
-| `_mystery` | `int` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
+| `_mystery` | `int` | Аргумент совместимости, игнорируемый этой оболочкой; он не выбирает конечное состояние решётки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1280,9 +1244,7 @@ code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [fec_shim.h:59](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L59)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [fec_shim.h:59](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L59) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: init_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L59)
 
@@ -1294,7 +1256,7 @@ code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `uint` | — |
+| `x` | `uint` | Битовое слово для вычисления чётности числа установленных битов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1334,9 +1296,9 @@ code\channel\libcorrect\parity(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
-| `encoded_soft` | `@uchar` | — |
-| `n_encoded_groups` | `int` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
+| `encoded_soft` | `@uchar` | Байт мягкого решения для каждого принятого кодового бита. † |
+| `n_encoded_groups` | `int` | Число групп мягких битов размера rate, включая завершение; декодер получает это число, умноженное на обратную скорость кода. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1356,8 +1318,6 @@ code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_
 
 Источник: [fec_shim.h:42](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: update_viterbi27_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L42)
 
 
@@ -1368,9 +1328,9 @@ code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
-| `encoded_soft` | `@uchar` | — |
-| `n_encoded_groups` | `int` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
+| `encoded_soft` | `@uchar` | Байт мягкого решения для каждого принятого кодового бита. † |
+| `n_encoded_groups` | `int` | Число групп мягких битов размера rate, включая завершение; декодер получает это число, умноженное на обратную скорость кода. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1390,8 +1350,6 @@ code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_
 
 Источник: [fec_shim.h:48](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: update_viterbi29_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L48)
 
 
@@ -1402,9 +1360,9 @@ code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
-| `encoded_soft` | `@uchar` | — |
-| `n_encoded_groups` | `int` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
+| `encoded_soft` | `@uchar` | Байт мягкого решения для каждого принятого кодового бита. † |
+| `n_encoded_groups` | `int` | Число групп мягких битов размера rate, включая завершение; декодер получает это число, умноженное на обратную скорость кода. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1424,8 +1382,6 @@ code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_
 
 Источник: [fec_shim.h:54](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: update_viterbi39_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L54)
 
 
@@ -1436,9 +1392,9 @@ code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vit` | `@` | — |
-| `encoded_soft` | `@uchar` | — |
-| `n_encoded_groups` | `int` | — |
+| `vit` | `@` | Состояние совместимости Витерби со свёрточным декодером и буфером декодированных байтов. † |
+| `encoded_soft` | `@uchar` | Байт мягкого решения для каждого принятого кодового бита. † |
+| `n_encoded_groups` | `int` | Число групп мягких битов размера rate, включая завершение; декодер получает это число, умноженное на обратную скорость кода. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1457,7 +1413,5 @@ code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fec_shim.h:60](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L60)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: update_viterbi615_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L60)

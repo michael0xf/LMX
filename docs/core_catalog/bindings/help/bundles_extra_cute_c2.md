@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_1f7619bffab42ace"></a>
 ## `c2AABBtoAABB`
 
@@ -13,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2AABB` | — |
-| `B` | `c2AABB` | — |
+| `A` | `c2AABB` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `c2AABB` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
 
 **LMX result type:** `int`.
 
@@ -34,8 +36,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L289)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -46,9 +46,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2AABB` | — |
-| `B` | `c2AABB` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2AABB` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `c2AABB` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `m` | `@c2Manifold` | Output contact manifold with contact points, penetration depths and a normal from A to B. † |
 
 ```c
 CUTE_C2_API void c2AABBtoAABBManifold ( c2AABB A , c2AABB B , c2Manifold * m )
@@ -66,8 +66,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L314)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -78,8 +76,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2AABB` | — |
-| `B` | `c2Capsule` | — |
+| `A` | `c2AABB` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `c2Capsule` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
 
 **LMX result type:** `int`.
 
@@ -99,8 +97,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L290)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -111,9 +107,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2AABB` | — |
-| `B` | `c2Capsule` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2AABB` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `c2Capsule` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `m` | `@c2Manifold` | Output contact manifold with contact points, penetration depths and a normal from A to B. † |
 
 ```c
 CUTE_C2_API void c2AABBtoCapsuleManifold ( c2AABB A , c2Capsule B , c2Manifold * m )
@@ -131,8 +127,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L315)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -143,9 +137,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2AABB` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
+| `A` | `c2AABB` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `@const_c2Poly` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `bx` | `@const_c2x` | Optional rotation and translation mapping shape B's local coordinates into the common collision space. † |
 
 **LMX result type:** `int`.
 
@@ -165,8 +159,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L293)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -177,10 +169,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2AABB` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2AABB` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `@const_c2Poly` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `bx` | `@const_c2x` | Optional rotation and translation mapping shape B's local coordinates into the common collision space. † |
+| `m` | `@c2Manifold` | Output contact manifold with contact points, penetration depths and a normal from A to B. † |
 
 ```c
 CUTE_C2_API void c2AABBtoPolyManifold ( c2AABB A , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -210,7 +202,7 @@ Source: [cute_c2.h:1931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Two-dimensional vector transformed, normalized or reduced by the selected operation. † |
 
 **LMX result type:** `c2v`.
 
@@ -230,8 +222,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L474)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -242,8 +232,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | First two-dimensional vector operand. † |
+| `b` | `c2v` | Second two-dimensional vector operand. † |
 
 **LMX result type:** `c2v`.
 
@@ -263,8 +253,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L462)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -275,8 +263,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@c2v` | — |
-| `bb` | `@c2AABB` | — |
+| `out` | `@c2v` | Destination for the four corner vertices of the axis-aligned box. † |
+| `bb` | `@c2AABB` | Axis-aligned box defined by its minimum and maximum corner coordinates. † |
 
 ```c
 C2_INLINE void c2BBVerts ( c2v * out , c2AABB * bb )
@@ -294,8 +282,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L521)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -306,7 +292,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Two-dimensional vector transformed, normalized or reduced by the selected operation. † |
 
 **LMX result type:** `c2v`.
 
@@ -326,8 +312,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L469)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -338,8 +322,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Capsule` | — |
-| `B` | `c2Capsule` | — |
+| `A` | `c2Capsule` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `c2Capsule` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
 
 **LMX result type:** `int`.
 
@@ -359,8 +343,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L291)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -371,9 +353,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Capsule` | — |
-| `B` | `c2Capsule` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2Capsule` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `c2Capsule` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `m` | `@c2Manifold` | Output contact manifold with contact points, penetration depths and a normal from A to B. † |
 
 ```c
 CUTE_C2_API void c2CapsuletoCapsuleManifold ( c2Capsule A , c2Capsule B , c2Manifold * m )
@@ -391,8 +373,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L316)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -403,9 +383,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Capsule` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
+| `A` | `c2Capsule` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `@const_c2Poly` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `bx` | `@const_c2x` | Optional rotation and translation mapping shape B's local coordinates into the common collision space. † |
 
 **LMX result type:** `int`.
 
@@ -425,8 +405,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L294)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -437,10 +415,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Capsule` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2Capsule` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `@const_c2Poly` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `bx` | `@const_c2x` | Optional rotation and translation mapping shape B's local coordinates into the common collision space. † |
+| `m` | `@c2Manifold` | Output contact manifold with contact points, penetration depths and a normal from A to B. † |
 
 ```c
 CUTE_C2_API void c2CapsuletoPolyManifold ( c2Capsule A , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -458,8 +436,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L319)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -470,11 +446,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Ray` | — |
-| `B` | `const_void_ptr` | — |
-| `bx` | `@const_c2x` | — |
-| `typeB` | `C2_TYPE` | — |
-| `out` | `@c2Raycast` | — |
+| `A` | `c2Ray` | Ray containing origin, direction and maximum travel parameter. † |
+| `B` | `const_void_ptr` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `bx` | `@const_c2x` | Optional model-to-world transform for polygon B; ignored for boxes, circles and capsules, with null selecting the identity. † |
+| `typeB` | `C2_TYPE` | Shape-kind tag identifying how the B pointer is interpreted. † |
+| `out` | `@c2Raycast` | Receives ray-hit distance parameter and the unit surface normal at impact. † |
 
 **LMX result type:** `int`.
 
@@ -494,8 +470,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L429)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -506,8 +480,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `c2AABB` | — |
+| `A` | `c2Circle` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `c2AABB` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
 
 **LMX result type:** `int`.
 
@@ -527,8 +501,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L287)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -539,9 +511,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `c2AABB` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2Circle` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `c2AABB` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `m` | `@c2Manifold` | Output contact manifold with contact points, penetration depths and a normal from A to B. † |
 
 ```c
 CUTE_C2_API void c2CircletoAABBManifold ( c2Circle A , c2AABB B , c2Manifold * m )
@@ -559,8 +531,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L312)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -571,8 +541,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `c2Capsule` | — |
+| `A` | `c2Circle` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `c2Capsule` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
 
 **LMX result type:** `int`.
 
@@ -604,9 +574,9 @@ Source: [cute_c2.h:1401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `c2Capsule` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2Circle` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `c2Capsule` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `m` | `@c2Manifold` | Output contact manifold with contact points, penetration depths and a normal from A to B. † |
 
 ```c
 CUTE_C2_API void c2CircletoCapsuleManifold ( c2Circle A , c2Capsule B , c2Manifold * m )
@@ -624,8 +594,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L313)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -636,8 +604,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `c2Circle` | — |
+| `A` | `c2Circle` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `c2Circle` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
 
 **LMX result type:** `int`.
 
@@ -669,9 +637,9 @@ Source: [cute_c2.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `c2Circle` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2Circle` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `c2Circle` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `m` | `@c2Manifold` | Output contact manifold with contact points, penetration depths and a normal from A to B. † |
 
 ```c
 CUTE_C2_API void c2CircletoCircleManifold ( c2Circle A , c2Circle B , c2Manifold * m )
@@ -701,9 +669,9 @@ Source: [cute_c2.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
+| `A` | `c2Circle` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `@const_c2Poly` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `bx` | `@const_c2x` | Optional rotation and translation mapping shape B's local coordinates into the common collision space. † |
 
 **LMX result type:** `int`.
 
@@ -723,8 +691,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L292)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -735,10 +701,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `c2Circle` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `B` | `@const_c2Poly` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `bx` | `@const_c2x` | Optional rotation and translation mapping shape B's local coordinates into the common collision space. † |
+| `m` | `@c2Manifold` | Output contact manifold with contact points, penetration depths and a normal from A to B. † |
 
 ```c
 CUTE_C2_API void c2CircletoPolyManifold ( c2Circle A , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -756,8 +722,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L317)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -768,9 +732,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
-| `lo` | `c2v` | — |
-| `hi` | `c2v` | — |
+| `a` | `c2v` | Vector whose coordinates are clamped independently. † |
+| `lo` | `c2v` | Per-coordinate lower bounds of the permitted vector range. † |
+| `hi` | `c2v` | Per-coordinate upper bounds of the permitted vector range. † |
 
 **LMX result type:** `c2v`.
 
@@ -790,8 +754,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L473)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -802,13 +764,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `const_void_ptr` | — |
-| `ax` | `@const_c2x` | — |
-| `typeA` | `C2_TYPE` | — |
-| `B` | `const_void_ptr` | — |
-| `bx` | `@const_c2x` | — |
-| `typeB` | `C2_TYPE` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `const_void_ptr` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `ax` | `@const_c2x` | Optional model-to-world transform for polygon A; ignored for boxes, circles and capsules, with null selecting the identity. † |
+| `typeA` | `C2_TYPE` | Shape-kind tag identifying how the A pointer is interpreted. † |
+| `B` | `const_void_ptr` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `bx` | `@const_c2x` | Optional model-to-world transform for polygon B; ignored for boxes, circles and capsules, with null selecting the identity. † |
+| `typeB` | `C2_TYPE` | Shape-kind tag identifying how the B pointer is interpreted. † |
+| `m` | `@c2Manifold` | Output contact manifold with contact points, penetration depths and a normal from A to B. † |
 
 ```c
 CUTE_C2_API void c2Collide ( const void * A , const c2x * ax , C2_TYPE typeA , const void * B , const c2x * bx , C2_TYPE typeB , c2Manifold * m )
@@ -826,8 +788,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L428)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -838,12 +798,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `const_void_ptr` | — |
-| `ax` | `@const_c2x` | — |
-| `typeA` | `C2_TYPE` | — |
-| `B` | `const_void_ptr` | — |
-| `bx` | `@const_c2x` | — |
-| `typeB` | `C2_TYPE` | — |
+| `A` | `const_void_ptr` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `ax` | `@const_c2x` | Optional model-to-world transform for polygon A; ignored for boxes, circles and capsules, with null selecting the identity. † |
+| `typeA` | `C2_TYPE` | Shape-kind tag identifying how the A pointer is interpreted. † |
+| `B` | `const_void_ptr` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `bx` | `@const_c2x` | Optional model-to-world transform for polygon B; ignored for boxes, circles and capsules, with null selecting the identity. † |
+| `typeB` | `C2_TYPE` | Shape-kind tag identifying how the B pointer is interpreted. † |
 
 **LMX result type:** `int`.
 
@@ -875,8 +835,8 @@ Source: [cute_c2.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | First two-dimensional vector operand. † |
+| `b` | `c2v` | Second two-dimensional vector operand. † |
 
 **LMX result type:** `float`.
 
@@ -896,8 +856,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L470)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -908,8 +866,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c2h` | — |
-| `p` | `c2v` | — |
+| `h` | `c2h` | Half-space boundary described by its normal and signed offset from the origin. † |
+| `p` | `c2v` | Point whose signed distance or projection onto the boundary is calculated. † |
 
 **LMX result type:** `float`.
 
@@ -929,8 +887,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L515)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -941,8 +897,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `float` | — |
+| `a` | `c2v` | Two-dimensional vector to divide or multiply by the scalar. † |
+| `b` | `float` | Scalar divisor applied to both vector coordinates. † |
 
 **LMX result type:** `c2v`.
 
@@ -962,8 +918,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L467)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -974,8 +928,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | First two-dimensional vector operand. † |
+| `b` | `c2v` | Second two-dimensional vector operand. † |
 
 **LMX result type:** `float`.
 
@@ -995,8 +949,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L464)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1007,17 +959,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `const_void_ptr` | — |
-| `typeA` | `C2_TYPE` | — |
-| `ax_ptr` | `@const_c2x` | — |
-| `B` | `const_void_ptr` | — |
-| `typeB` | `C2_TYPE` | — |
-| `bx_ptr` | `@const_c2x` | — |
-| `outA` | `@c2v` | — |
-| `outB` | `@c2v` | — |
-| `use_radius` | `int` | — |
-| `iterations` | `@int` | — |
-| `cache` | `@c2GJKCache` | — |
+| `A` | `const_void_ptr` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `typeA` | `C2_TYPE` | Shape-kind tag identifying how the A pointer is interpreted. † |
+| `ax_ptr` | `@const_c2x` | Optional rotation and translation mapping shape A's local coordinates into the common collision space. † |
+| `B` | `const_void_ptr` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `typeB` | `C2_TYPE` | Shape-kind tag identifying how the B pointer is interpreted. † |
+| `bx_ptr` | `@const_c2x` | Optional rotation and translation mapping shape B's local coordinates into the common collision space. † |
+| `outA` | `@c2v` | Optional destination for the closest point on shape A. † |
+| `outB` | `@c2v` | Optional destination for the closest point on shape B. † |
+| `use_radius` | `int` | Nonzero includes the rounded radius of circles and capsules in the distance or impact calculation. † |
+| `iterations` | `@int` | Optional destination for the number of GJK iterations performed. † |
+| `cache` | `@c2GJKCache` | In/out simplex cache retaining support-point indices and metrics for repeated distance queries. † |
 
 **LMX result type:** `float`.
 
@@ -1064,7 +1016,7 @@ Source: [cute_c2.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Two-dimensional vector transformed, normalized or reduced by the selected operation. † |
 
 **LMX result type:** `float`.
 
@@ -1084,8 +1036,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L476)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1096,7 +1046,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Two-dimensional vector transformed, normalized or reduced by the selected operation. † |
 
 **LMX result type:** `float`.
 
@@ -1116,8 +1066,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L475)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1128,8 +1076,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verts` | `@c2v` | — |
-| `count` | `int` | — |
+| `verts` | `@c2v` | In/out vertex array rearranged to contain the convex hull. † |
+| `count` | `int` | Number of vertices supplied in the polygon array. † |
 
 **LMX result type:** `int`.
 
@@ -1161,9 +1109,9 @@ Source: [cute_c2.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shape` | `@` | — |
-| `type` | `C2_TYPE` | — |
-| `skin_factor` | `float` | — |
+| `shape` | `@` | Mutable collision shape to enlarge or shrink. † |
+| `type` | `C2_TYPE` | Shape-kind tag selecting the appropriate inflation procedure. † |
+| `skin_factor` | `float` | Signed distance added to the shape's radius or supporting boundaries. † |
 
 ```c
 CUTE_C2_API void c2Inflate ( void * shape , C2_TYPE type , float skin_factor )
@@ -1204,10 +1152,10 @@ Source: [cute_c2.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
-| `da` | `float` | — |
-| `db` | `float` | — |
+| `a` | `c2v` | One endpoint of the segment intersecting the clipping boundary. † |
+| `b` | `c2v` | One endpoint of the segment intersecting the clipping boundary. † |
+| `da` | `float` | Signed boundary distance of endpoint a. † |
+| `db` | `float` | Signed boundary distance of endpoint b. † |
 
 **LMX result type:** `c2v`.
 
@@ -1227,8 +1175,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L519)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1239,7 +1185,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Two-dimensional vector transformed, normalized or reduced by the selected operation. † |
 
 **LMX result type:** `float`.
 
@@ -1259,8 +1205,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L477)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1271,9 +1215,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
-| `t` | `float` | — |
+| `a` | `c2v` | First two-dimensional vector operand. † |
+| `b` | `c2v` | Second two-dimensional vector operand. † |
+| `t` | `float` | Interpolation fraction, with 0 selecting a and 1 selecting b. † |
 
 **LMX result type:** `c2v`.
 
@@ -1293,8 +1237,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L481)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1305,7 +1247,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c2Poly` | — |
+| `p` | `@c2Poly` | In/out polygon whose supplied vertices are converted to a convex hull with edge normals. † |
 
 ```c
 CUTE_C2_API void c2MakePoly ( c2Poly * p )
@@ -1335,8 +1277,8 @@ Source: [cute_c2.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | First two-dimensional vector operand. † |
+| `b` | `c2v` | Second two-dimensional vector operand. † |
 
 **LMX result type:** `c2v`.
 
@@ -1356,8 +1298,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L472)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1368,8 +1308,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | First two-dimensional vector operand. † |
+| `b` | `c2v` | Second two-dimensional vector operand. † |
 
 **LMX result type:** `c2v`.
 
@@ -1389,8 +1329,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L471)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1401,8 +1339,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2m` | — |
-| `b` | `c2m` | — |
+| `a` | `c2m` | 2×2 matrix applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2m` | Right-hand matrix factor. † |
 
 **LMX result type:** `c2m`.
 
@@ -1422,8 +1360,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L502)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1434,8 +1370,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2m` | — |
-| `b` | `c2m` | — |
+| `a` | `c2m` | 2×2 matrix applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2m` | Right-hand matrix factor. † |
 
 **LMX result type:** `c2m`.
 
@@ -1455,8 +1391,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L503)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1467,8 +1401,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2m` | — |
-| `b` | `c2v` | — |
+| `a` | `c2m` | 2×2 matrix applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2v` | Vector being transformed. † |
 
 **LMX result type:** `c2v`.
 
@@ -1488,8 +1422,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L500)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1500,8 +1432,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2m` | — |
-| `b` | `c2v` | — |
+| `a` | `c2m` | 2×2 matrix applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2v` | Vector being transformed. † |
 
 **LMX result type:** `c2v`.
 
@@ -1521,8 +1453,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L501)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1533,8 +1463,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2r` | — |
-| `b` | `c2r` | — |
+| `a` | `c2r` | Rotation represented by sine and cosine applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2r` | Right-hand rotation factor. † |
 
 **LMX result type:** `c2r`.
 
@@ -1554,8 +1484,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L497)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1566,8 +1494,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2r` | — |
-| `b` | `c2r` | — |
+| `a` | `c2r` | Rotation represented by sine and cosine applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2r` | Right-hand rotation factor. † |
 
 **LMX result type:** `c2r`.
 
@@ -1587,8 +1515,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L498)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1599,8 +1525,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2r` | — |
-| `b` | `c2v` | — |
+| `a` | `c2r` | Rotation represented by sine and cosine applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2v` | Vector being transformed. † |
 
 **LMX result type:** `c2v`.
 
@@ -1620,8 +1546,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L495)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1632,8 +1556,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2r` | — |
-| `b` | `c2v` | — |
+| `a` | `c2r` | Rotation represented by sine and cosine applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2v` | Vector being transformed. † |
 
 **LMX result type:** `c2v`.
 
@@ -1653,8 +1577,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L496)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1665,8 +1587,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `float` | — |
+| `a` | `c2v` | Two-dimensional vector to divide or multiply by the scalar. † |
+| `b` | `float` | Scalar multiplier applied to both vector coordinates. † |
 
 **LMX result type:** `c2v`.
 
@@ -1686,8 +1608,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L465)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1698,8 +1618,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | First two-dimensional vector operand. † |
+| `b` | `c2v` | Second two-dimensional vector operand. † |
 
 **LMX result type:** `c2v`.
 
@@ -1719,8 +1639,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L466)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1731,8 +1649,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2x` | — |
-| `b` | `c2h` | — |
+| `a` | `c2x` | Rigid transform containing rotation and translation applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2h` | Half-space boundary being transformed. † |
 
 **LMX result type:** `c2h`.
 
@@ -1752,8 +1670,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L517)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1764,8 +1680,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2x` | — |
-| `b` | `c2h` | — |
+| `a` | `c2x` | Rigid transform containing rotation and translation applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2h` | Half-space boundary being transformed. † |
 
 **LMX result type:** `c2h`.
 
@@ -1785,8 +1701,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L518)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1797,8 +1711,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2x` | — |
-| `b` | `c2v` | — |
+| `a` | `c2x` | Rigid transform containing rotation and translation applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2v` | Vector being transformed. † |
 
 **LMX result type:** `c2v`.
 
@@ -1818,8 +1732,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L507)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1830,8 +1742,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2x` | — |
-| `b` | `c2v` | — |
+| `a` | `c2x` | Rigid transform containing rotation and translation applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2v` | Vector being transformed. † |
 
 **LMX result type:** `c2v`.
 
@@ -1851,8 +1763,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L508)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1863,8 +1773,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2x` | — |
-| `b` | `c2x` | — |
+| `a` | `c2x` | Rigid transform containing rotation and translation applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2x` | Right-hand rigid-transform factor. † |
 
 **LMX result type:** `c2x`.
 
@@ -1884,8 +1794,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L509)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1896,8 +1804,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2x` | — |
-| `b` | `c2x` | — |
+| `a` | `c2x` | Rigid transform containing rotation and translation applied to the right operand, inversely or transposed in the T variant. † |
+| `b` | `c2x` | Right-hand rigid-transform factor. † |
 
 **LMX result type:** `c2x`.
 
@@ -1917,8 +1825,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L510)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1929,7 +1835,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Two-dimensional vector transformed, normalized or reduced by the selected operation. † |
 
 **LMX result type:** `c2v`.
 
@@ -1949,8 +1855,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L480)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1961,7 +1865,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Two-dimensional vector transformed, normalized or reduced by the selected operation. † |
 
 **LMX result type:** `c2v`.
 
@@ -1981,8 +1885,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L478)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1993,9 +1895,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verts` | `@c2v` | — |
-| `norms` | `@c2v` | — |
-| `count` | `int` | — |
+| `verts` | `@c2v` | Ordered polygon vertices from which edge normals are calculated. † |
+| `norms` | `@c2v` | Destination array for one normal per polygon edge. † |
+| `count` | `int` | Number of vertices supplied in the polygon array. † |
 
 ```c
 CUTE_C2_API void c2Norms ( c2v * verts , c2v * norms , int count )
@@ -2013,8 +1915,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L418)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2025,7 +1925,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c2h` | — |
+| `h` | `c2h` | Half-space boundary described by its normal and signed offset from the origin. † |
 
 **LMX result type:** `c2v`.
 
@@ -2057,9 +1957,9 @@ Source: [cute_c2.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
-| `kTol` | `float` | — |
+| `a` | `c2v` | First two-dimensional vector operand. † |
+| `b` | `c2v` | Second two-dimensional vector operand. † |
+| `kTol` | `float` | Componentwise tolerance after scaling the vectors to equal length. † |
 
 **LMX result type:** `int`.
 
@@ -2079,8 +1979,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L482)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2091,10 +1989,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `@const_c2Poly` | — |
-| `ax` | `@const_c2x` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
+| `A` | `@const_c2Poly` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `ax` | `@const_c2x` | Optional rotation and translation mapping shape A's local coordinates into the common collision space. † |
+| `B` | `@const_c2Poly` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `bx` | `@const_c2x` | Optional rotation and translation mapping shape B's local coordinates into the common collision space. † |
 
 **LMX result type:** `int`.
 
@@ -2114,8 +2012,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L295)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2126,11 +2022,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `@const_c2Poly` | — |
-| `ax` | `@const_c2x` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx` | `@const_c2x` | — |
-| `m` | `@c2Manifold` | — |
+| `A` | `@const_c2Poly` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `ax` | `@const_c2x` | Optional rotation and translation mapping shape A's local coordinates into the common collision space. † |
+| `B` | `@const_c2Poly` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `bx` | `@const_c2x` | Optional rotation and translation mapping shape B's local coordinates into the common collision space. † |
+| `m` | `@c2Manifold` | Output contact manifold with contact points, penetration depths and a normal from A to B. † |
 
 ```c
 CUTE_C2_API void c2PolytoPolyManifold ( const c2Poly * A , const c2x * ax , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -2160,8 +2056,8 @@ Source: [cute_c2.h:2187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c2h` | — |
-| `p` | `c2v` | — |
+| `h` | `c2h` | Half-space boundary described by its normal and signed offset from the origin. † |
+| `p` | `c2v` | Point whose signed distance or projection onto the boundary is calculated. † |
 
 **LMX result type:** `c2v`.
 
@@ -2181,8 +2077,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L516)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2193,9 +2087,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Ray` | — |
-| `B` | `c2AABB` | — |
-| `out` | `@c2Raycast` | — |
+| `A` | `c2Ray` | Ray containing origin, direction and maximum travel parameter. † |
+| `B` | `c2AABB` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `out` | `@c2Raycast` | Receives ray-hit distance parameter and the unit surface normal at impact. † |
 
 **LMX result type:** `int`.
 
@@ -2215,8 +2109,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L302)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2227,9 +2119,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Ray` | — |
-| `B` | `c2Capsule` | — |
-| `out` | `@c2Raycast` | — |
+| `A` | `c2Ray` | Ray containing origin, direction and maximum travel parameter. † |
+| `B` | `c2Capsule` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `out` | `@c2Raycast` | Receives ray-hit distance parameter and the unit surface normal at impact. † |
 
 **LMX result type:** `int`.
 
@@ -2249,8 +2141,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L303)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2261,9 +2151,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Ray` | — |
-| `B` | `c2Circle` | — |
-| `out` | `@c2Raycast` | — |
+| `A` | `c2Ray` | Ray containing origin, direction and maximum travel parameter. † |
+| `B` | `c2Circle` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `out` | `@c2Raycast` | Receives ray-hit distance parameter and the unit surface normal at impact. † |
 
 **LMX result type:** `int`.
 
@@ -2295,10 +2185,10 @@ Source: [cute_c2.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Ray` | — |
-| `B` | `@const_c2Poly` | — |
-| `bx_ptr` | `@const_c2x` | — |
-| `out` | `@c2Raycast` | — |
+| `A` | `c2Ray` | Ray containing origin, direction and maximum travel parameter. † |
+| `B` | `@const_c2Poly` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `bx_ptr` | `@const_c2x` | Optional rotation and translation mapping shape B's local coordinates into the common collision space. † |
+| `out` | `@c2Raycast` | Receives ray-hit distance parameter and the unit surface normal at impact. † |
 
 **LMX result type:** `int`.
 
@@ -2318,8 +2208,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L304)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2330,7 +2218,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `radians` | `float` | — |
+| `radians` | `float` | Rotation angle measured in radians. † |
 
 **LMX result type:** `c2r`.
 
@@ -2392,7 +2280,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c2r` | — |
+| `r` | `c2r` | Rotation represented by its sine and cosine. † |
 
 **LMX result type:** `c2v`.
 
@@ -2412,8 +2300,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L493)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2424,7 +2310,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c2r` | — |
+| `r` | `c2r` | Rotation represented by its sine and cosine. † |
 
 **LMX result type:** `c2v`.
 
@@ -2444,8 +2330,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L494)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2456,7 +2340,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Two-dimensional vector transformed, normalized or reduced by the selected operation. † |
 
 **LMX result type:** `c2v`.
 
@@ -2476,8 +2360,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L479)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2488,9 +2370,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `radians` | `float` | — |
-| `s` | `@float` | — |
-| `c` | `@float` | — |
+| `radians` | `float` | Rotation angle measured in radians. † |
+| `s` | `@float` | Receives the sine of the supplied angle. † |
+| `c` | `@float` | Receives the cosine of the supplied angle. † |
 
 ```c
 C2_INLINE void c2SinCos ( float radians , float * s , float * c )
@@ -2508,8 +2390,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L447)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2520,7 +2400,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
+| `a` | `c2v` | Two-dimensional vector transformed, normalized or reduced by the selected operation. † |
 
 **LMX result type:** `c2v`.
 
@@ -2540,8 +2420,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L468)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2552,8 +2430,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | — |
-| `b` | `c2v` | — |
+| `a` | `c2v` | First two-dimensional vector operand. † |
+| `b` | `c2v` | Second two-dimensional vector operand. † |
 
 **LMX result type:** `c2v`.
 
@@ -2573,8 +2451,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L463)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2585,15 +2461,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `const_void_ptr` | — |
-| `typeA` | `C2_TYPE` | — |
-| `ax_ptr` | `@const_c2x` | — |
-| `vA` | `c2v` | — |
-| `B` | `const_void_ptr` | — |
-| `typeB` | `C2_TYPE` | — |
-| `bx_ptr` | `@const_c2x` | — |
-| `vB` | `c2v` | — |
-| `use_radius` | `int` | — |
+| `A` | `const_void_ptr` | First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon vertices. † |
+| `typeA` | `C2_TYPE` | Shape-kind tag identifying how the A pointer is interpreted. † |
+| `ax_ptr` | `@const_c2x` | Optional rotation and translation mapping shape A's local coordinates into the common collision space. † |
+| `vA` | `c2v` | Linear displacement of shape A during the normalized motion interval. † |
+| `B` | `const_void_ptr` | Second collision shape or ray-test target, in the representation selected by its shape type. † |
+| `typeB` | `C2_TYPE` | Shape-kind tag identifying how the B pointer is interpreted. † |
+| `bx_ptr` | `@const_c2x` | Optional rotation and translation mapping shape B's local coordinates into the common collision space. † |
+| `vB` | `c2v` | Linear displacement of shape B during the normalized motion interval. † |
+| `use_radius` | `int` | Nonzero includes the rounded radius of circles and capsules in the distance or impact calculation. † |
 
 **LMX result type:** `c2TOIResult`.
 
@@ -2653,8 +2529,8 @@ Source: [cute_c2.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c2v` | — |
-| `radians` | `float` | — |
+| `p` | `c2v` | Translation vector of the constructed rigid transform. † |
+| `radians` | `float` | Rotation angle measured in radians. † |
 
 **LMX result type:** `c2x`.
 
@@ -2674,8 +2550,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_c2.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L511)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 
@@ -2686,8 +2560,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | — |
-| `y` | `float` | — |
+| `x` | `float` | Horizontal coordinate of the constructed vector. † |
+| `y` | `float` | Vertical coordinate of the constructed vector. † |
 
 **LMX result type:** `c2v`.
 

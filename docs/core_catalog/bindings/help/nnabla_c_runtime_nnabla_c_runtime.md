@@ -6088,9 +6088,9 @@ Source: [functions.h:476](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `rt_context_pointer` | — |
-| `data` | `@` | — |
-| `size` | `size_t` | — |
+| `context` | `rt_context_pointer` | NNabla runtime context to initialize from the validated model records. † |
+| `data` | `@` | Serialized NNB model bytes inspected for format compatibility and used to initialize the runtime. † |
+| `size` | `size_t` | Available size of the serialized NNB model in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -6110,8 +6110,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_nnabla_nnb.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include/lmx_nnabla_nnb.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnabla_c_runtime](https://github.com/sony/nnabla-c-runtime)
 
 
@@ -6122,8 +6120,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `data` | `const_void_ptr` | Serialized NNB model bytes inspected for format compatibility and used to initialize the runtime. † |
+| `size` | `size_t` | Available size of the serialized NNB model in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -6142,8 +6140,6 @@ ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lmx_nnabla_nnb.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include/lmx_nnabla_nnb.h#L26)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnabla_c_runtime](https://github.com/sony/nnabla-c-runtime)
 

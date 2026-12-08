@@ -16,7 +16,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
-| `a` | `double` | — |
+| `a` | `double` | Scalar pre-activation value transformed by the selected activation function. † |
 
 **LMX result type:** `double`.
 
@@ -47,7 +47,7 @@ Source: [genann.h:101](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
-| `a` | `double` | — |
+| `a` | `double` | Scalar pre-activation value transformed by the selected activation function. † |
 
 **LMX result type:** `double`.
 
@@ -78,7 +78,7 @@ Source: [genann.h:103](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
-| `a` | `double` | — |
+| `a` | `double` | Scalar pre-activation value transformed by the selected activation function. † |
 
 **LMX result type:** `double`.
 
@@ -109,7 +109,7 @@ Source: [genann.h:98](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
-| `a` | `double` | — |
+| `a` | `double` | Scalar pre-activation value transformed by the selected activation function. † |
 
 **LMX result type:** `double`.
 
@@ -140,7 +140,7 @@ Source: [genann.h:99](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
-| `a` | `double` | — |
+| `a` | `double` | Scalar pre-activation value transformed by the selected activation function. † |
 
 **LMX result type:** `double`.
 
@@ -171,7 +171,7 @@ Source: [genann.h:102](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
-| `a` | `double` | — |
+| `a` | `double` | Scalar pre-activation value transformed by the selected activation function. † |
 
 **LMX result type:** `double`.
 
@@ -263,10 +263,10 @@ Source: [genann.h:85](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inputs` | `int` | — |
-| `hidden_layers` | `int` | — |
-| `hidden` | `int` | — |
-| `outputs` | `int` | — |
+| `inputs` | `int` | Number of input features. † |
+| `hidden_layers` | `int` | Number of hidden layers. † |
+| `hidden` | `int` | Number of neurons in each hidden layer. † |
+| `outputs` | `int` | Number of output neurons. † |
 
 **LMX result type:** `@genann`.
 
@@ -389,7 +389,7 @@ Source: [genann.h:76](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ann` | `@genann_const` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
-| `inputs` | `const_double_ptr` | — |
+| `inputs` | `const_double_ptr` | Input feature vector for a single network evaluation or training step. † |
 
 **LMX result type:** `const_double_ptr`.
 
@@ -422,9 +422,9 @@ Source: [genann.h:88](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ann` | `@genann_const` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
-| `inputs` | `const_double_ptr` | — |
-| `desired_outputs` | `const_double_ptr` | — |
-| `learning_rate` | `double` | — |
+| `inputs` | `const_double_ptr` | Input feature vector for a single network evaluation or training step. † |
+| `desired_outputs` | `const_double_ptr` | Desired output value for each output neuron. † |
+| `learning_rate` | `double` | Step size scaling weight updates during backpropagation. † |
 
 ```c
 void genann_train ( genann const * ann , double const * inputs , double const * desired_outputs , double learning_rate )

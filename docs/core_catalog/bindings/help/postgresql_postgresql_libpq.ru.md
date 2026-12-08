@@ -76,7 +76,7 @@ db\sql\postgresql_libpq\PQbinaryTuples(input_res)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cancel` | `@PGcancel` | Дескриптор отмены запроса PostgreSQL. † |
-| `errbuf` | `@char` | — |
+| `errbuf` | `@char` | Место записи сообщения об ошибке при неудачной отправке отмены запроса. † |
 | `errbufsize` | `int` | Длина или размер данных, на которые ссылается `errbuf`. † |
 
 **Тип результата LMX:** `int`.
@@ -435,7 +435,7 @@ db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `user` | `const_char_ptr` | — |
+| `user` | `const_char_ptr` | Имя роли или пользователя PostgreSQL для аутентификации либо обработки пароля. † |
 | `passwd` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
 
 **Тип результата LMX:** `@PGresult`.
@@ -559,7 +559,7 @@ db\sql\postgresql_libpq\PQclientEncoding(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `portal` | `const_char_ptr` | — |
+| `portal` | `const_char_ptr` | Имя серверного портала, обозначающего выполнение запроса или курсор. † |
 
 **Тип результата LMX:** `@PGresult`.
 
@@ -594,7 +594,7 @@ db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `stmt` | `const_char_ptr` | — |
+| `stmt` | `const_char_ptr` | Имя подготовленного оператора на сервере; пустое имя выбирает безымянный оператор. † |
 
 **Тип результата LMX:** `@PGresult`.
 
@@ -781,7 +781,7 @@ db\sql\postgresql_libpq\PQconnectPoll(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conninfo` | `const_char_ptr` | — |
+| `conninfo` | `const_char_ptr` | Спецификация соединения с параметрами подключения PostgreSQL или URI соединения. † |
 
 **Тип результата LMX:** `@PGconn`.
 
@@ -823,9 +823,9 @@ db\sql\postgresql_libpq\PQconnectStart(input_conninfo)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `keywords` | `const_char_ptr_const_ptr` | — |
-| `values` | `const_char_ptr_const_ptr` | — |
-| `expand_dbname` | `int` | — |
+| `keywords` | `const_char_ptr_const_ptr` | Массив имён параметров подключения PostgreSQL с завершающим NULL. † |
+| `values` | `const_char_ptr_const_ptr` | Значения параметров подключения, соответствующие массиву keywords. † |
+| `expand_dbname` | `int` | Признак разрешения развёртывания первого значения dbname как строки или URI подключения. † |
 
 **Тип результата LMX:** `@PGconn`.
 
@@ -865,7 +865,7 @@ db\sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_e
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conninfo` | `const_char_ptr` | — |
+| `conninfo` | `const_char_ptr` | Спецификация соединения с параметрами подключения PostgreSQL или URI соединения. † |
 
 **Тип результата LMX:** `@PGconn`.
 
@@ -932,9 +932,9 @@ db\sql\postgresql_libpq\PQconnectdb(input_conninfo)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `keywords` | `const_char_ptr_const_ptr` | — |
-| `values` | `const_char_ptr_const_ptr` | — |
-| `expand_dbname` | `int` | — |
+| `keywords` | `const_char_ptr_const_ptr` | Массив имён параметров подключения PostgreSQL с завершающим NULL. † |
+| `values` | `const_char_ptr_const_ptr` | Значения параметров подключения, соответствующие массиву keywords. † |
+| `expand_dbname` | `int` | Признак разрешения развёртывания первого значения dbname как строки или URI подключения. † |
 
 **Тип результата LMX:** `@PGconn`.
 
@@ -1105,7 +1105,7 @@ db\sql\postgresql_libpq\PQconninfo(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `connOptions` | `@PQconninfoOption` | — |
+| `connOptions` | `@PQconninfoOption` | Освобождаемый массив разобранных параметров подключения. † |
 
 ```c
 extern void PQconninfoFree ( PQconninfoOption * connOptions )
@@ -1135,8 +1135,8 @@ db\sql\postgresql_libpq\PQconninfoFree(input_connOptions)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conninfo` | `const_char_ptr` | — |
-| `errmsg` | `@@char` | — |
+| `conninfo` | `const_char_ptr` | Спецификация соединения с параметрами подключения PostgreSQL или URI соединения. † |
+| `errmsg` | `@@char` | Принимает выделенный диагностический текст при ошибке разбора строки подключения. † |
 
 **Тип результата LMX:** `@PQconninfoOption`.
 
@@ -1230,7 +1230,7 @@ db\sql\postgresql_libpq\PQconsumeInput(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `src` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Битовая маска выбора копируемого содержимого результата либо деталей трассировки протокола согласно этой операции. † |
 
 **Тип результата LMX:** `@PGresult`.
 
@@ -1311,9 +1311,9 @@ db\sql\postgresql_libpq\PQdb(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `PGauthData` | — |
+| `type` | `PGauthData` | Вид запроса данных аутентификации, определяющий интерпретацию data. † |
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `data` | `@` | — |
+| `data` | `@` | Структура данных конкретного запроса аутентификации, интерпретируемая согласно type. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1343,8 +1343,8 @@ db\sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@char` | — |
-| `size` | `int` | — |
+| `buf` | `@char` | Место записи пароля расшифрования закрытого ключа клиента TLS. † |
+| `size` | `int` | Вместимость выходного буфера пароля в байтах. † |
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
@@ -1378,7 +1378,7 @@ db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `portal` | `const_char_ptr` | — |
+| `portal` | `const_char_ptr` | Имя серверного портала, обозначающего выполнение запроса или курсор. † |
 
 **Тип результата LMX:** `@PGresult`.
 
@@ -1414,7 +1414,7 @@ db\sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `stmt` | `const_char_ptr` | — |
+| `stmt` | `const_char_ptr` | Имя подготовленного оператора на сервере; пустое имя выбирает безымянный оператор. † |
 
 **Тип результата LMX:** `@PGresult`.
 
@@ -1457,7 +1457,7 @@ db\sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
 | `fillAlign` | `int` | Дополнять поля пробелами. |
 | `fieldSep` | `const_char_ptr` | Разделитель полей. |
 | `printHeader` | `int` | Выводить ли headers. |
-| `quiet` | `int` | — |
+| `quiet` | `int` | Признак подавления заключительного сообщения о числе строк запроса старым средством печати таблиц. † |
 
 ```c
 extern void PQdisplayTuples ( const PGresult * res , FILE * fp , int fillAlign , const char * fieldSep , int printHeader , int quiet )
@@ -1487,8 +1487,8 @@ db\sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `encoding` | `int` | — |
+| `s` | `const_char_ptr` | Начало закодированного символа, длина в байтах или ширина отображения которого запрашивается. † |
+| `encoding` | `int` | Идентификатор кодировки PostgreSQL для трактовки текста. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1523,7 +1523,7 @@ db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `passwd` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
-| `user` | `const_char_ptr` | — |
+| `user` | `const_char_ptr` | Имя роли или пользователя PostgreSQL для аутентификации либо обработки пароля. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1559,8 +1559,8 @@ db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `passwd` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
-| `user` | `const_char_ptr` | — |
-| `algorithm` | `const_char_ptr` | — |
+| `user` | `const_char_ptr` | Имя роли или пользователя PostgreSQL для аутентификации либо обработки пароля. † |
+| `algorithm` | `const_char_ptr` | Запрошенный алгоритм шифрования пароля роли PostgreSQL. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1759,9 +1759,9 @@ db\sql\postgresql_libpq\PQerrorMessage(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `const_uchar_ptr` | — |
+| `from` | `const_uchar_ptr` | Исходный текст или двоичное содержимое bytea для экранирования в SQL-представление. † |
 | `from_length` | `size_t` | Длина или размер данных, на которые ссылается `from`. † |
-| `to_length` | `@size_t` | — |
+| `to_length` | `@size_t` | Принимает длину экранированного представления bytea, включая завершающий ноль. † |
 
 **Тип результата LMX:** `@uchar`.
 
@@ -1792,9 +1792,9 @@ db\sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_leng
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `from` | `const_uchar_ptr` | — |
+| `from` | `const_uchar_ptr` | Исходный текст или двоичное содержимое bytea для экранирования в SQL-представление. † |
 | `from_length` | `size_t` | Длина или размер данных, на которые ссылается `from`. † |
-| `to_length` | `@size_t` | — |
+| `to_length` | `@size_t` | Принимает длину экранированного представления bytea, включая завершающий ноль. † |
 
 **Тип результата LMX:** `@uchar`.
 
@@ -1826,7 +1826,7 @@ db\sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_lengt
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина исходного текста или двоичного значения для экранирования в байтах. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1858,7 +1858,7 @@ db\sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина исходного текста или двоичного значения для экранирования в байтах. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1888,9 +1888,9 @@ db\sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `to` | `@char` | — |
-| `from` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
+| `to` | `@char` | Целевой буфер для SQL-экранированного текста. † |
+| `from` | `const_char_ptr` | Исходный текст или двоичное содержимое bytea для экранирования в SQL-представление. † |
+| `length` | `size_t` | Длина исходного текста или двоичного значения для экранирования в байтах. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1923,10 +1923,10 @@ db\sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `to` | `@char` | — |
-| `from` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
-| `error` | `@int` | — |
+| `to` | `@char` | Целевой буфер для SQL-экранированного текста. † |
+| `from` | `const_char_ptr` | Исходный текст или двоичное содержимое bytea для экранирования в SQL-представление. † |
+| `length` | `size_t` | Длина исходного текста или двоичного значения для экранирования в байтах. † |
+| `error` | `@int` | Принимает признак некорректного ввода для кодировки соединения при экранировании. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1959,7 +1959,7 @@ db\sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `query` | `const_char_ptr` | — |
+| `query` | `const_char_ptr` | Текст SQL-команды, передаваемый PostgreSQL для подготовки или выполнения. † |
 
 **Тип результата LMX:** `@PGresult`.
 
@@ -2018,13 +2018,13 @@ db\sql\postgresql_libpq\PQexec(input_conn input_query)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `command` | `const_char_ptr` | — |
-| `nParams` | `int` | — |
-| `paramTypes` | `@const_Oid` | — |
-| `paramValues` | `const_char_ptr_const_ptr` | — |
-| `paramLengths` | `const_int_ptr` | — |
-| `paramFormats` | `const_int_ptr` | — |
-| `resultFormat` | `int` | — |
+| `command` | `const_char_ptr` | Текст SQL-команды, передаваемый PostgreSQL для подготовки или выполнения. † |
+| `nParams` | `int` | Число SQL-параметров, описанных сопровождающими массивами параметров. † |
+| `paramTypes` | `@const_Oid` | Массив OID типов PostgreSQL для SQL-параметров; неуказанный тип определяется сервером. † |
+| `paramValues` | `const_char_ptr_const_ptr` | Массив адресов значений параметров; элемент NULL означает SQL NULL, остальные значения имеют соответствующий текстовый или двоичный формат. † |
+| `paramLengths` | `const_int_ptr` | Длины двоичных значений SQL-параметров в байтах; текстовые параметры используют строки с завершающим нулём. † |
+| `paramFormats` | `const_int_ptr` | Коды формата каждого параметра: 0 — текстовый, 1 — двоичный. † |
+| `resultFormat` | `int` | Запрошенный формат полей результата: 0 — текстовый, 1 — двоичный. † |
 
 **Тип результата LMX:** `@PGresult`.
 
@@ -2077,12 +2077,12 @@ db\sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `stmtName` | `const_char_ptr` | — |
-| `nParams` | `int` | — |
-| `paramValues` | `const_char_ptr_const_ptr` | — |
-| `paramLengths` | `const_int_ptr` | — |
-| `paramFormats` | `const_int_ptr` | — |
-| `resultFormat` | `int` | — |
+| `stmtName` | `const_char_ptr` | Имя подготовленного оператора на сервере; пустое имя выбирает безымянный оператор. † |
+| `nParams` | `int` | Число SQL-параметров, описанных сопровождающими массивами параметров. † |
+| `paramValues` | `const_char_ptr_const_ptr` | Массив адресов значений параметров; элемент NULL означает SQL NULL, остальные значения имеют соответствующий текстовый или двоичный формат. † |
+| `paramLengths` | `const_int_ptr` | Длины двоичных значений SQL-параметров в байтах; текстовые параметры используют строки с завершающим нулём. † |
+| `paramFormats` | `const_int_ptr` | Коды формата каждого параметра: 0 — текстовый, 1 — двоичный. † |
+| `resultFormat` | `int` | Запрошенный формат полей результата: 0 — текстовый, 1 — двоичный. † |
 
 **Тип результата LMX:** `@PGresult`.
 
@@ -2151,7 +2151,7 @@ db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Индекс столбца результата запроса, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2305,7 +2305,7 @@ db\sql\postgresql_libpq\PQflush(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Индекс столбца результата запроса, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2384,7 +2384,7 @@ db\sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Индекс столбца результата запроса, начиная с нуля. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2437,7 +2437,7 @@ db\sql\postgresql_libpq\PQfname(input_res input_field_num)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `field_name` | `const_char_ptr` | — |
+| `field_name` | `const_char_ptr` | Имя столбца результата, индекс которого запрашивается. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2526,7 +2526,7 @@ db\sql\postgresql_libpq\PQfreeCancel(input_cancel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Память, ранее возвращённая libpq и теперь освобождаемая. † |
 
 ```c
 extern void PQfreemem ( void * ptr )
@@ -2581,7 +2581,7 @@ db\sql\postgresql_libpq\PQfreemem(input_ptr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Индекс столбца результата запроса, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2612,7 +2612,7 @@ db\sql\postgresql_libpq\PQfsize(input_res input_field_num)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Индекс столбца результата запроса, начиная с нуля. † |
 
 **Тип результата LMX:** `Oid`.
 
@@ -2643,7 +2643,7 @@ db\sql\postgresql_libpq\PQftable(input_res input_field_num)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Индекс столбца результата запроса, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2674,7 +2674,7 @@ db\sql\postgresql_libpq\PQftablecol(input_res input_field_num)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `field_num` | `int` | — |
+| `field_num` | `int` | Индекс столбца результата запроса, начиная с нуля. † |
 
 **Тип результата LMX:** `Oid`.
 
@@ -2801,8 +2801,8 @@ db\sql\postgresql_libpq\PQgetCancel(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `buffer` | `@@char` | — |
-| `async` | `int` | — |
+| `buffer` | `@@char` | Принимает очередной блок данных COPY от PostgreSQL. † |
+| `async` | `int` | Признак немедленного возврата, если блок данных COPY пока недоступен. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2968,8 +2968,8 @@ db\sql\postgresql_libpq\PQgetgssctx(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `tup_num` | `int` | — |
-| `field_num` | `int` | — |
+| `tup_num` | `int` | Индекс строки результата запроса, начиная с нуля. † |
+| `field_num` | `int` | Индекс столбца результата запроса, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3002,8 +3002,8 @@ db\sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `tup_num` | `int` | — |
-| `field_num` | `int` | — |
+| `tup_num` | `int` | Индекс строки результата запроса, начиная с нуля. † |
+| `field_num` | `int` | Индекс столбца результата запроса, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3056,8 +3056,8 @@ db\sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `buffer` | `@char` | — |
-| `length` | `int` | — |
+| `buffer` | `@char` | Целевой буфер для текста, полученного из потока COPY. † |
+| `length` | `int` | Вместимость целевого буфера приёма COPY в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3101,8 +3101,8 @@ db\sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `buffer` | `@char` | — |
-| `bufsize` | `int` | — |
+| `buffer` | `@char` | Целевой буфер для текста, полученного из потока COPY. † |
+| `bufsize` | `int` | Вместимость целевого буфера приёма COPY в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3178,8 +3178,8 @@ db\sql\postgresql_libpq\PQgetssl(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `tup_num` | `int` | — |
-| `field_num` | `int` | — |
+| `tup_num` | `int` | Индекс строки результата запроса, начиная с нуля. † |
+| `field_num` | `int` | Индекс столбца результата запроса, начиная с нуля. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -3325,8 +3325,8 @@ db\sql\postgresql_libpq\PQhostaddr(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `do_ssl` | `int` | — |
-| `do_crypto` | `int` | — |
+| `do_ssl` | `int` | Признак инициализации подсистемы SSL OpenSSL библиотекой libpq. † |
+| `do_crypto` | `int` | Признак инициализации криптографической подсистемы OpenSSL библиотекой libpq. † |
 
 ```c
 extern void PQinitOpenSSL ( int do_ssl , int do_crypto )
@@ -3358,7 +3358,7 @@ db\sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `do_init` | `int` | — |
+| `do_init` | `int` | Признак выполнения libpq инициализации библиотеки SSL от имени приложения. † |
 
 ```c
 extern void PQinitSSL ( int do_init )
@@ -3391,7 +3391,7 @@ db\sql\postgresql_libpq\PQinitSSL(input_do_init)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `proc` | `PGEventProc` | — |
+| `proc` | `PGEventProc` | Зарегистрированный обработчик событий libpq, идентифицирующий прикладное состояние событий. † |
 
 **Тип результата LMX:** `@`.
 
@@ -3554,7 +3554,7 @@ db\sql\postgresql_libpq\PQlibVersion()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `status` | `ExecStatusType` | — |
+| `status` | `ExecStatusType` | Код состояния выполнения запроса из ExecStatusType. † |
 
 **Тип результата LMX:** `@PGresult`.
 
@@ -3591,8 +3591,8 @@ db\sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `encoding` | `int` | — |
+| `s` | `const_char_ptr` | Начало закодированного символа, длина в байтах или ширина отображения которого запрашивается. † |
+| `encoding` | `int` | Идентификатор кодировки PostgreSQL для трактовки текста. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3626,8 +3626,8 @@ db\sql\postgresql_libpq\PQmblen(input_s input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `encoding` | `int` | — |
+| `s` | `const_char_ptr` | Начало закодированного символа, длина в байтах или ширина отображения которого запрашивается. † |
+| `encoding` | `int` | Идентификатор кодировки PostgreSQL для трактовки текста. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3952,7 +3952,7 @@ db\sql\postgresql_libpq\PQoptions(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `paramName` | `const_char_ptr` | — |
+| `paramName` | `const_char_ptr` | Имя серверного параметра времени выполнения, сообщённое значение которого запрашивается. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -3983,7 +3983,7 @@ db\sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `param_num` | `int` | — |
+| `param_num` | `int` | Индекс параметра в описании подготовленного SQL-оператора, начиная с нуля. † |
 
 **Тип результата LMX:** `Oid`.
 
@@ -4045,7 +4045,7 @@ db\sql\postgresql_libpq\PQpass(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conninfo` | `const_char_ptr` | — |
+| `conninfo` | `const_char_ptr` | Спецификация соединения с параметрами подключения PostgreSQL или URI соединения. † |
 
 **Тип результата LMX:** `PGPing`.
 
@@ -4079,9 +4079,9 @@ db\sql\postgresql_libpq\PQping(input_conninfo)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `keywords` | `const_char_ptr_const_ptr` | — |
-| `values` | `const_char_ptr_const_ptr` | — |
-| `expand_dbname` | `int` | — |
+| `keywords` | `const_char_ptr_const_ptr` | Массив имён параметров подключения PostgreSQL с завершающим NULL. † |
+| `values` | `const_char_ptr_const_ptr` | Значения параметров подключения, соответствующие массиву keywords. † |
+| `expand_dbname` | `int` | Признак разрешения развёртывания первого значения dbname как строки или URI подключения. † |
 
 **Тип результата LMX:** `PGPing`.
 
@@ -4208,10 +4208,10 @@ db\sql\postgresql_libpq\PQport(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `stmtName` | `const_char_ptr` | — |
-| `query` | `const_char_ptr` | — |
-| `nParams` | `int` | — |
-| `paramTypes` | `@const_Oid` | — |
+| `stmtName` | `const_char_ptr` | Имя подготовленного оператора на сервере; пустое имя выбирает безымянный оператор. † |
+| `query` | `const_char_ptr` | Текст SQL-команды, передаваемый PostgreSQL для подготовки или выполнения. † |
+| `nParams` | `int` | Число SQL-параметров, описанных сопровождающими массивами параметров. † |
+| `paramTypes` | `@const_Oid` | Массив OID типов PostgreSQL для SQL-параметров; неуказанный тип определяется сервером. † |
 
 **Тип результата LMX:** `@PGresult`.
 
@@ -4249,7 +4249,7 @@ db\sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nP
 |---|---|---|
 | `fout` | `@FILE` | Output stream. |
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `po` | `@const_PQprintOpt` | — |
+| `po` | `@const_PQprintOpt` | Настройки оформления таблицы результата запроса, включая заголовки, разделители полей, выравнивание и вид вывода. † |
 
 ```c
 extern void PQprint ( FILE * fout , const PGresult * res , const PQprintOpt * po )
@@ -4350,7 +4350,7 @@ db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `buffer` | `const_char_ptr` | — |
+| `buffer` | `const_char_ptr` | Исходные байты для отправки в потоке COPY. † |
 | `nbytes` | `int` | Объём данных в байтах. † |
 
 **Тип результата LMX:** `int`.
@@ -4388,7 +4388,7 @@ db\sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `errormsg` | `const_char_ptr` | — |
+| `errormsg` | `const_char_ptr` | Сообщение об ошибке при прерывании COPY; отсутствие сообщения означает нормальное завершение. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4460,7 +4460,7 @@ db\sql\postgresql_libpq\PQputline(input_conn input_string)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `buffer` | `const_char_ptr` | — |
+| `buffer` | `const_char_ptr` | Исходные байты для отправки в потоке COPY. † |
 | `nbytes` | `int` | Объём данных в байтах. † |
 
 **Тип результата LMX:** `int`.
@@ -4494,9 +4494,9 @@ db\sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `proc` | `PGEventProc` | — |
-| `name` | `const_char_ptr` | — |
-| `passThrough` | `@` | — |
+| `proc` | `PGEventProc` | Зарегистрированный обработчик событий libpq, идентифицирующий прикладное состояние событий. † |
+| `name` | `const_char_ptr` | Диагностическое имя регистрируемого обработчика событий libpq. † |
+| `passThrough` | `@` | Контекст приложения, передаваемый зарегистрированному обработчику событий libpq. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4539,7 +4539,7 @@ db\sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `newhandler` | `pgthreadlock_t` | — |
+| `newhandler` | `pgthreadlock_t` | Прикладной обработчик блокировки и разблокировки для общих средств libpq, чувствительных к многопоточности. † |
 
 **Тип результата LMX:** `pgthreadlock_t`.
 
@@ -4558,8 +4558,6 @@ db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [libpq-fe.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L470)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
@@ -4611,7 +4609,7 @@ db\sql\postgresql_libpq\PQrequestCancel(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `status` | `ExecStatusType` | — |
+| `status` | `ExecStatusType` | Код состояния выполнения запроса из ExecStatusType. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -4630,8 +4628,6 @@ db\sql\postgresql_libpq\PQresStatus(input_status)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [libpq-fe.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L583)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
@@ -4743,7 +4739,7 @@ db\sql\postgresql_libpq\PQresetStart(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `nBytes` | `size_t` | — |
+| `nBytes` | `size_t` | Число байтов для выделения со временем жизни объекта результата. † |
 
 **Тип результата LMX:** `@`.
 
@@ -4778,7 +4774,7 @@ db\sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `fieldcode` | `int` | — |
+| `fieldcode` | `int` | Код PG_DIAG_*, выбирающий поле серверной диагностики ошибки. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -4839,7 +4835,7 @@ db\sql\postgresql_libpq\PQresultErrorMessage(input_res)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `result` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `proc` | `PGEventProc` | — |
+| `proc` | `PGEventProc` | Зарегистрированный обработчик событий libpq, идентифицирующий прикладное состояние событий. † |
 
 **Тип результата LMX:** `@`.
 
@@ -4906,8 +4902,8 @@ db\sql\postgresql_libpq\PQresultMemorySize(input_res)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `result` | `@PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `proc` | `PGEventProc` | — |
-| `data` | `@` | — |
+| `proc` | `PGEventProc` | Зарегистрированный обработчик событий libpq, идентифицирующий прикладное состояние событий. † |
+| `data` | `@` | Прикладное состояние, связываемое с этим соединением или результатом и указанным обработчиком событий. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4997,8 +4993,8 @@ db\sql\postgresql_libpq\PQresultStatus(input_res)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `verbosity` | `PGVerbosity` | — |
-| `show_context` | `PGContextVisibility` | — |
+| `verbosity` | `PGVerbosity` | Уровень подробности форматирования сообщений об ошибках PostgreSQL. † |
+| `show_context` | `PGContextVisibility` | Правило включения контекста в сообщение об ошибке PostgreSQL. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -5029,7 +5025,7 @@ db\sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `portal` | `const_char_ptr` | — |
+| `portal` | `const_char_ptr` | Имя серверного портала, обозначающего выполнение запроса или курсор. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5062,7 +5058,7 @@ db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `stmt` | `const_char_ptr` | — |
+| `stmt` | `const_char_ptr` | Имя подготовленного оператора на сервере; пустое имя выбирает безымянный оператор. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5095,7 +5091,7 @@ db\sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `portal` | `const_char_ptr` | — |
+| `portal` | `const_char_ptr` | Имя серверного портала, обозначающего выполнение запроса или курсор. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5128,7 +5124,7 @@ db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `stmt` | `const_char_ptr` | — |
+| `stmt` | `const_char_ptr` | Имя подготовленного оператора на сервере; пустое имя выбирает безымянный оператор. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5225,10 +5221,10 @@ db\sql\postgresql_libpq\PQsendPipelineSync(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `stmtName` | `const_char_ptr` | — |
-| `query` | `const_char_ptr` | — |
-| `nParams` | `int` | — |
-| `paramTypes` | `@const_Oid` | — |
+| `stmtName` | `const_char_ptr` | Имя подготовленного оператора на сервере; пустое имя выбирает безымянный оператор. † |
+| `query` | `const_char_ptr` | Текст SQL-команды, передаваемый PostgreSQL для подготовки или выполнения. † |
+| `nParams` | `int` | Число SQL-параметров, описанных сопровождающими массивами параметров. † |
+| `paramTypes` | `@const_Oid` | Массив OID типов PostgreSQL для SQL-параметров; неуказанный тип определяется сервером. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5261,7 +5257,7 @@ db\sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `query` | `const_char_ptr` | — |
+| `query` | `const_char_ptr` | Текст SQL-команды, передаваемый PostgreSQL для подготовки или выполнения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5298,13 +5294,13 @@ db\sql\postgresql_libpq\PQsendQuery(input_conn input_query)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `command` | `const_char_ptr` | — |
-| `nParams` | `int` | — |
-| `paramTypes` | `@const_Oid` | — |
-| `paramValues` | `const_char_ptr_const_ptr` | — |
-| `paramLengths` | `const_int_ptr` | — |
-| `paramFormats` | `const_int_ptr` | — |
-| `resultFormat` | `int` | — |
+| `command` | `const_char_ptr` | Текст SQL-команды, передаваемый PostgreSQL для подготовки или выполнения. † |
+| `nParams` | `int` | Число SQL-параметров, описанных сопровождающими массивами параметров. † |
+| `paramTypes` | `@const_Oid` | Массив OID типов PostgreSQL для SQL-параметров; неуказанный тип определяется сервером. † |
+| `paramValues` | `const_char_ptr_const_ptr` | Массив адресов значений параметров; элемент NULL означает SQL NULL, остальные значения имеют соответствующий текстовый или двоичный формат. † |
+| `paramLengths` | `const_int_ptr` | Длины двоичных значений SQL-параметров в байтах; текстовые параметры используют строки с завершающим нулём. † |
+| `paramFormats` | `const_int_ptr` | Коды формата каждого параметра: 0 — текстовый, 1 — двоичный. † |
+| `resultFormat` | `int` | Запрошенный формат полей результата: 0 — текстовый, 1 — двоичный. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5337,12 +5333,12 @@ db\sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `stmtName` | `const_char_ptr` | — |
-| `nParams` | `int` | — |
-| `paramValues` | `const_char_ptr_const_ptr` | — |
-| `paramLengths` | `const_int_ptr` | — |
-| `paramFormats` | `const_int_ptr` | — |
-| `resultFormat` | `int` | — |
+| `stmtName` | `const_char_ptr` | Имя подготовленного оператора на сервере; пустое имя выбирает безымянный оператор. † |
+| `nParams` | `int` | Число SQL-параметров, описанных сопровождающими массивами параметров. † |
+| `paramValues` | `const_char_ptr_const_ptr` | Массив адресов значений параметров; элемент NULL означает SQL NULL, остальные значения имеют соответствующий текстовый или двоичный формат. † |
+| `paramLengths` | `const_int_ptr` | Длины двоичных значений SQL-параметров в байтах; текстовые параметры используют строки с завершающим нулём. † |
+| `paramFormats` | `const_int_ptr` | Коды формата каждого параметра: 0 — текстовый, 1 — двоичный. † |
+| `resultFormat` | `int` | Запрошенный формат полей результата: 0 — текстовый, 1 — двоичный. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5404,7 +5400,7 @@ db\sql\postgresql_libpq\PQserverVersion(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hook` | `PQauthDataHook_type` | — |
+| `hook` | `PQauthDataHook_type` | Прикладной обработчик предоставления дополнительных данных аутентификации, например учётных данных OAuth. † |
 
 ```c
 extern void PQsetAuthDataHook ( PQauthDataHook_type hook )
@@ -5422,8 +5418,6 @@ db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
 
 Источник: [libpq-fe.h:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L815)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetAuthDataHook](https://www.postgresql.org/docs/18/libpq-oauth.html#LIBPQ-OAUTH-AUTHDATA-HOOKS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
@@ -5435,7 +5429,7 @@ db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `chunkSize` | `int` | — |
+| `chunkSize` | `int` | Максимальное число строк результата, выдаваемых вместе одной порцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5468,7 +5462,7 @@ db\sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `encoding` | `const_char_ptr` | — |
+| `encoding` | `const_char_ptr` | Имя кодировки обмена текстом между клиентом и сервером. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5499,7 +5493,7 @@ db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `show_context` | `PGContextVisibility` | — |
+| `show_context` | `PGContextVisibility` | Правило включения контекста в сообщение об ошибке PostgreSQL. † |
 
 **Тип результата LMX:** `PGContextVisibility`.
 
@@ -5532,7 +5526,7 @@ db\sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_contex
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `verbosity` | `PGVerbosity` | — |
+| `verbosity` | `PGVerbosity` | Уровень подробности форматирования сообщений об ошибках PostgreSQL. † |
 
 **Тип результата LMX:** `PGVerbosity`.
 
@@ -5565,8 +5559,8 @@ db\sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `proc` | `PGEventProc` | — |
-| `data` | `@` | — |
+| `proc` | `PGEventProc` | Зарегистрированный обработчик событий libpq, идентифицирующий прикладное состояние событий. † |
+| `data` | `@` | Прикладное состояние, связываемое с этим соединением или результатом и указанным обработчиком событий. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5602,8 +5596,8 @@ db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `proc` | `PQnoticeProcessor` | — |
-| `arg` | `@` | — |
+| `proc` | `PQnoticeProcessor` | Обработчик приложения, получающий уведомления PostgreSQL текстом или структурированным результатом. † |
+| `arg` | `@` | Контекст приложения, передаваемый обработчику уведомлений. † |
 
 **Тип результата LMX:** `PQnoticeProcessor`.
 
@@ -5634,8 +5628,8 @@ db\sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `proc` | `PQnoticeReceiver` | — |
-| `arg` | `@` | — |
+| `proc` | `PQnoticeReceiver` | Обработчик приложения, получающий уведомления PostgreSQL текстом или структурированным результатом. † |
+| `arg` | `@` | Контекст приложения, передаваемый обработчику уведомлений. † |
 
 **Тип результата LMX:** `PQnoticeReceiver`.
 
@@ -5668,8 +5662,8 @@ db\sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `numAttributes` | `int` | — |
-| `attDescs` | `@PGresAttDesc` | — |
+| `numAttributes` | `int` | Число переданных описаний столбцов результата. † |
+| `attDescs` | `@PGresAttDesc` | Описания столбцов результата с именами, идентификаторами таблиц и типов, размерами и форматами. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5703,7 +5697,7 @@ db\sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_att
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hook` | `PQsslKeyPassHook_OpenSSL_type` | — |
+| `hook` | `PQsslKeyPassHook_OpenSSL_type` | Прикладной обработчик предоставления пароля зашифрованного закрытого ключа TLS. † |
 
 ```c
 extern void PQsetSSLKeyPassHook_OpenSSL ( PQsslKeyPassHook_OpenSSL_type hook )
@@ -5720,8 +5714,6 @@ db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [libpq-fe.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L830)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetSSLKeyPassHook_OpenSSL](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
@@ -5766,7 +5758,7 @@ db\sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Битовая маска выбора копируемого содержимого результата либо деталей трассировки протокола согласно этой операции. † |
 
 ```c
 extern void PQsetTraceFlags ( PGconn * conn , int flags )
@@ -5798,13 +5790,13 @@ db\sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pghost` | `const_char_ptr` | — |
-| `pgport` | `const_char_ptr` | — |
-| `pgoptions` | `const_char_ptr` | — |
-| `pgtty` | `const_char_ptr` | — |
-| `dbName` | `const_char_ptr` | — |
-| `login` | `const_char_ptr` | — |
-| `pwd` | `const_char_ptr` | — |
+| `pghost` | `const_char_ptr` | Имя или адрес сервера PostgreSQL либо каталог сокета Unix. † |
+| `pgport` | `const_char_ptr` | Номер порта сервера, заданный текстом. † |
+| `pgoptions` | `const_char_ptr` | Параметры командной строки сервера, передаваемые при открытии сеанса PostgreSQL. † |
+| `pgtty` | `const_char_ptr` | Устаревший параметр подключения tty, сохранённый для совместимости API. † |
+| `dbName` | `const_char_ptr` | Имя базы PostgreSQL для подключения. † |
+| `login` | `const_char_ptr` | Имя роли или пользователя PostgreSQL для аутентификации либо обработки пароля. † |
+| `pwd` | `const_char_ptr` | Пароль для аутентификации соединения PostgreSQL. † |
 
 **Тип результата LMX:** `@PGconn`.
 
@@ -5844,7 +5836,7 @@ db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `arg` | `int` | — |
+| `arg` | `int` | Признак перевода соединения libpq в неблокирующий режим. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5881,10 +5873,10 @@ db\sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
-| `tup_num` | `int` | — |
-| `field_num` | `int` | — |
-| `value` | `@char` | — |
-| `len` | `int` | — |
+| `tup_num` | `int` | Индекс строки результата запроса, начиная с нуля. † |
+| `field_num` | `int` | Индекс столбца результата запроса, начиная с нуля. † |
+| `value` | `@char` | Новое содержимое выбранной ячейки результата; NULL означает SQL NULL. † |
+| `len` | `int` | Длина переданного содержимого ячейки результата в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5968,10 +5960,10 @@ db\sql\postgresql_libpq\PQsocket(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `forRead` | `int` | — |
-| `forWrite` | `int` | — |
-| `end_time` | `pg_usec_time_t` | — |
+| `sock` | `int` | Сокет соединения, готовность которого проверяется. † |
+| `forRead` | `int` | Признак ожидания готовности сокета к чтению. † |
+| `forWrite` | `int` | Признак ожидания готовности сокета к записи. † |
+| `end_time` | `pg_usec_time_t` | Абсолютный срок ожидания в микросекундном представлении времени, возвращаемом PQgetCurrentTimeUSec. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6010,7 +6002,7 @@ db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `attribute_name` | `const_char_ptr` | — |
+| `attribute_name` | `const_char_ptr` | Имя атрибута соединения TLS для получения. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -6103,7 +6095,7 @@ db\sql\postgresql_libpq\PQsslInUse(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `struct_name` | `const_char_ptr` | — |
+| `struct_name` | `const_char_ptr` | Имя реализации TLS для выбора структуры соединения конкретной реализации. † |
 
 **Тип результата LMX:** `@`.
 
@@ -6278,8 +6270,8 @@ db\sql\postgresql_libpq\PQtty(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strtext` | `const_uchar_ptr` | — |
-| `retbuflen` | `@size_t` | — |
+| `strtext` | `const_uchar_ptr` | Текстовое SQL-представление bytea для декодирования в исходные байты. † |
+| `retbuflen` | `@size_t` | Принимает число декодированных двоичных байтов. † |
 
 **Тип результата LMX:** `@uchar`.
 
@@ -6375,7 +6367,7 @@ db\sql\postgresql_libpq\PQuser(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `fd` | `int` | — |
+| `fd` | `int` | Дескриптор открытого большого объекта PostgreSQL в рамках соединения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6410,7 +6402,7 @@ db\sql\postgresql_libpq\lo_close(input_conn input_fd)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `mode` | `int` | — |
+| `mode` | `int` | Флаги доступа к большому объекту, выбирающие чтение и/или запись. † |
 
 **Тип результата LMX:** `Oid`.
 
@@ -6445,7 +6437,7 @@ db\sql\postgresql_libpq\lo_creat(input_conn input_mode)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `lobjId` | `Oid` | — |
+| `lobjId` | `Oid` | OID, идентифицирующий большой объект PostgreSQL. † |
 
 **Тип результата LMX:** `Oid`.
 
@@ -6480,7 +6472,7 @@ db\sql\postgresql_libpq\lo_create(input_conn input_lobjId)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `lobjId` | `Oid` | — |
+| `lobjId` | `Oid` | OID, идентифицирующий большой объект PostgreSQL. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `int`.
@@ -6550,7 +6542,7 @@ db\sql\postgresql_libpq\lo_import(input_conn input_filename)
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `lobjId` | `Oid` | — |
+| `lobjId` | `Oid` | OID, идентифицирующий большой объект PostgreSQL. † |
 
 **Тип результата LMX:** `Oid`.
 
@@ -6585,9 +6577,9 @@ db\sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjI
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `fd` | `int` | — |
-| `offset` | `int` | — |
-| `whence` | `int` | — |
+| `fd` | `int` | Дескриптор открытого большого объекта PostgreSQL в рамках соединения. † |
+| `offset` | `int` | Смещение в байтах для перемещения курсора большого объекта. † |
+| `whence` | `int` | Точка отсчёта смещения: начало, текущая позиция или конец. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6620,9 +6612,9 @@ db\sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `fd` | `int` | — |
-| `offset` | `int64_t` | — |
-| `whence` | `int` | — |
+| `fd` | `int` | Дескриптор открытого большого объекта PostgreSQL в рамках соединения. † |
+| `offset` | `int64_t` | Смещение в байтах для перемещения курсора большого объекта. † |
+| `whence` | `int` | Точка отсчёта смещения: начало, текущая позиция или конец. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -6655,8 +6647,8 @@ db\sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `lobjId` | `Oid` | — |
-| `mode` | `int` | — |
+| `lobjId` | `Oid` | OID, идентифицирующий большой объект PostgreSQL. † |
+| `mode` | `int` | Флаги доступа к большому объекту, выбирающие чтение и/или запись. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6693,9 +6685,9 @@ db\sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `fd` | `int` | — |
-| `buf` | `@char` | — |
-| `len` | `size_t` | — |
+| `fd` | `int` | Дескриптор открытого большого объекта PostgreSQL в рамках соединения. † |
+| `buf` | `@char` | Место записи байтов, прочитанных из большого объекта. † |
+| `len` | `size_t` | Максимальное число байтов для передачи при чтении или записи большого объекта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6731,7 +6723,7 @@ db\sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `fd` | `int` | — |
+| `fd` | `int` | Дескриптор открытого большого объекта PostgreSQL в рамках соединения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6764,7 +6756,7 @@ db\sql\postgresql_libpq\lo_tell(input_conn input_fd)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `fd` | `int` | — |
+| `fd` | `int` | Дескриптор открытого большого объекта PostgreSQL в рамках соединения. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -6797,8 +6789,8 @@ db\sql\postgresql_libpq\lo_tell64(input_conn input_fd)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `fd` | `int` | — |
-| `len` | `size_t` | — |
+| `fd` | `int` | Дескриптор открытого большого объекта PostgreSQL в рамках соединения. † |
+| `len` | `size_t` | Новая длина большого объекта в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6833,8 +6825,8 @@ db\sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `fd` | `int` | — |
-| `len` | `int64_t` | — |
+| `fd` | `int` | Дескриптор открытого большого объекта PostgreSQL в рамках соединения. † |
+| `len` | `int64_t` | Новая длина большого объекта в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6869,7 +6861,7 @@ db\sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `lobjId` | `Oid` | — |
+| `lobjId` | `Oid` | OID, идентифицирующий большой объект PostgreSQL. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6902,9 +6894,9 @@ db\sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
-| `fd` | `int` | — |
-| `buf` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `fd` | `int` | Дескриптор открытого большого объекта PostgreSQL в рамках соединения. † |
+| `buf` | `const_char_ptr` | Исходные байты для записи в большой объект. † |
+| `len` | `size_t` | Максимальное число байтов для передачи при чтении или записи большого объекта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6938,7 +6930,7 @@ db\sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Имя кодировки для преобразования в идентификатор кодировки PostgreSQL. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6974,7 +6966,7 @@ db\sql\postgresql_libpq\pg_char_to_encoding(input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `int` | — |
+| `encoding` | `int` | Идентификатор кодировки PostgreSQL для трактовки текста. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -6994,8 +6986,6 @@ db\sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
 
 Источник: [libpq-fe.h:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L822)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
@@ -7006,7 +6996,7 @@ db\sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `int` | — |
+| `encoding` | `int` | Идентификатор кодировки PostgreSQL для трактовки текста. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7025,7 +7015,5 @@ db\sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [libpq-fe.h:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L823)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)

@@ -43,9 +43,9 @@ Source: [kfc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nfft` | `int` | — |
-| `fin` | `@const_kiss_fft_cpx` | — |
-| `fout` | `@kiss_fft_cpx` | — |
+| `nfft` | `int` | Number of sample points in the one-dimensional Fourier transform. † |
+| `fin` | `@const_kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
+| `fout` | `@kiss_fft_cpx` | Destination array for the transformed complex samples. † |
 
 ```c
 void KISS_FFT_API kfc_fft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -75,9 +75,9 @@ Source: [kfc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nfft` | `int` | — |
-| `fin` | `@const_kiss_fft_cpx` | — |
-| `fout` | `@kiss_fft_cpx` | — |
+| `nfft` | `int` | Number of sample points in the one-dimensional Fourier transform. † |
+| `fin` | `@const_kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
+| `fout` | `@kiss_fft_cpx` | Destination array for the transformed complex samples. † |
 
 ```c
 void KISS_FFT_API kfc_ifft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -107,9 +107,9 @@ Source: [kfc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fft_cfg` | — |
-| `fin` | `@const_kiss_fft_cpx` | — |
-| `fout` | `@kiss_fft_cpx` | — |
+| `cfg` | `kiss_fft_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
+| `fin` | `@const_kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
+| `fout` | `@kiss_fft_cpx` | Destination array for the transformed complex samples. † |
 
 ```c
 void KISS_FFT_API kiss_fft ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -146,10 +146,10 @@ Source: [kiss_fft.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nfft` | `int` | — |
-| `inverse_fft` | `int` | — |
-| `mem` | `@` | — |
-| `lenmem` | `@size_t` | — |
+| `nfft` | `int` | Number of sample points in the one-dimensional Fourier transform. † |
+| `inverse_fft` | `int` | Nonzero selects an inverse Fourier transform; zero selects the forward transform. † |
+| `mem` | `@` | Optional caller-supplied storage for the transform configuration, used together with lenmem. † |
+| `lenmem` | `@size_t` | Optional in/out configuration-buffer size in bytes: supplied capacity on entry and required/used size on return. † |
 
 **LMX result type:** `kiss_fft_cfg`.
 
@@ -233,7 +233,7 @@ Source: [kiss_fft.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Minimum transform length; the result is the next length having only factors 2, 3 and 5. † |
 
 **LMX result type:** `int`.
 
@@ -273,10 +273,10 @@ Source: [kiss_fft.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fft_cfg` | — |
-| `fin` | `@const_kiss_fft_cpx` | — |
-| `fout` | `@kiss_fft_cpx` | — |
-| `fin_stride` | `int` | — |
+| `cfg` | `kiss_fft_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
+| `fin` | `@const_kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
+| `fout` | `@kiss_fft_cpx` | Destination array for the transformed complex samples. † |
+| `fin_stride` | `int` | Distance between successive input samples, measured in complex elements. † |
 
 ```c
 void KISS_FFT_API kiss_fft_stride ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout , int fin_stride )
@@ -306,9 +306,9 @@ Source: [kiss_fft.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fftnd_cfg` | — |
-| `fin` | `@const_kiss_fft_cpx` | — |
-| `fout` | `@kiss_fft_cpx` | — |
+| `cfg` | `kiss_fftnd_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
+| `fin` | `@const_kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
+| `fout` | `@kiss_fft_cpx` | Destination array for the transformed complex samples. † |
 
 ```c
 void KISS_FFT_API kiss_fftnd ( kiss_fftnd_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -396,11 +396,11 @@ Source: [kiss_fftnd.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dims` | `const_int_ptr` | — |
+| `dims` | `const_int_ptr` | Array of transform lengths, one length for each of the ndims axes. † |
 | `ndims` | `int` | Number of entries in `dims`. † |
-| `inverse_fft` | `int` | — |
-| `mem` | `@` | — |
-| `lenmem` | `@size_t` | — |
+| `inverse_fft` | `int` | Nonzero selects an inverse Fourier transform; zero selects the forward transform. † |
+| `mem` | `@` | Optional caller-supplied storage for the transform configuration, used together with lenmem. † |
+| `lenmem` | `@size_t` | Optional in/out configuration-buffer size in bytes: supplied capacity on entry and required/used size on return. † |
 
 **LMX result type:** `kiss_fftnd_cfg`.
 
@@ -430,9 +430,9 @@ Source: [kiss_fftnd.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fftndr_cfg` | — |
-| `timedata` | `@const_kiss_fft_scalar` | — |
-| `freqdata` | `@kiss_fft_cpx` | — |
+| `cfg` | `kiss_fftndr_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
+| `timedata` | `@const_kiss_fft_scalar` | Input real samples in the time/spatial domain. † |
+| `freqdata` | `@kiss_fft_cpx` | Output complex spectrum of the real input transform. † |
 
 ```c
 void KISS_FFT_API kiss_fftndr ( kiss_fftndr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )
@@ -464,11 +464,11 @@ Source: [kiss_fftndr.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dims` | `const_int_ptr` | — |
+| `dims` | `const_int_ptr` | Array of transform lengths, one length for each of the ndims axes. † |
 | `ndims` | `int` | Number of entries in `dims`. † |
-| `inverse_fft` | `int` | — |
-| `mem` | `@` | — |
-| `lenmem` | `@size_t` | — |
+| `inverse_fft` | `int` | Nonzero selects an inverse Fourier transform; zero selects the forward transform. † |
+| `mem` | `@` | Optional caller-supplied storage for the transform configuration, used together with lenmem. † |
+| `lenmem` | `@size_t` | Optional in/out configuration-buffer size in bytes: supplied capacity on entry and required/used size on return. † |
 
 **LMX result type:** `kiss_fftndr_cfg`.
 
@@ -498,9 +498,9 @@ Source: [kiss_fftndr.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fftndr_cfg` | — |
-| `freqdata` | `@const_kiss_fft_cpx` | — |
-| `timedata` | `@kiss_fft_scalar` | — |
+| `cfg` | `kiss_fftndr_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
+| `freqdata` | `@const_kiss_fft_cpx` | Input complex spectrum for the inverse real transform. † |
+| `timedata` | `@kiss_fft_scalar` | Destination real samples reconstructed by the inverse transform. † |
 
 ```c
 void KISS_FFT_API kiss_fftndri ( kiss_fftndr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )
@@ -530,9 +530,9 @@ Source: [kiss_fftndr.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fftr_cfg` | — |
-| `timedata` | `@const_kiss_fft_scalar` | — |
-| `freqdata` | `@kiss_fft_cpx` | — |
+| `cfg` | `kiss_fftr_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
+| `timedata` | `@const_kiss_fft_scalar` | Input real samples in the time/spatial domain. † |
+| `freqdata` | `@kiss_fft_cpx` | Output complex spectrum of the real input transform. † |
 
 ```c
 void KISS_FFT_API kiss_fftr ( kiss_fftr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )
@@ -564,10 +564,10 @@ Source: [kiss_fftr.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nfft` | `int` | — |
-| `inverse_fft` | `int` | — |
-| `mem` | `@` | — |
-| `lenmem` | `@size_t` | — |
+| `nfft` | `int` | Number of sample points in the one-dimensional Fourier transform. † |
+| `inverse_fft` | `int` | Nonzero selects an inverse Fourier transform; zero selects the forward transform. † |
+| `mem` | `@` | Optional caller-supplied storage for the transform configuration, used together with lenmem. † |
+| `lenmem` | `@size_t` | Optional in/out configuration-buffer size in bytes: supplied capacity on entry and required/used size on return. † |
 
 **LMX result type:** `kiss_fftr_cfg`.
 
@@ -587,8 +587,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kiss_fftr.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
 
@@ -599,9 +597,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `kiss_fftr_cfg` | — |
-| `freqdata` | `@const_kiss_fft_cpx` | — |
-| `timedata` | `@kiss_fft_scalar` | — |
+| `cfg` | `kiss_fftr_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
+| `freqdata` | `@const_kiss_fft_cpx` | Input complex spectrum for the inverse real transform. † |
+| `timedata` | `@kiss_fft_scalar` | Destination real samples reconstructed by the inverse transform. † |
 
 ```c
 void KISS_FFT_API kiss_fftri ( kiss_fftr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )

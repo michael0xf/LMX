@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_211e472aa0d2e50a"></a>
 ## `conv_init`
 
@@ -13,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
-| `L` | `int` | — |
+| `N` | `int` | Length of the first input sequence to convolve. † |
+| `L` | `int` | Length of the second input sequence to convolve. † |
 
 **LMX result type:** `conv_object`.
 
@@ -34,8 +36,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:74](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L74)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: conv_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L74)
 
 
@@ -46,8 +46,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `cwt_object` | — |
-| `inp` | `const_double_ptr` | — |
+| `wt` | `cwt_object` | Continuous-wavelet state with mother wavelet, sampling interval, scales, periods, and complex coefficient storage. † |
+| `inp` | `const_double_ptr` | Input signal samples to decompose. † |
 
 ```c
 void cwt ( cwt_object wt , const double * inp )
@@ -65,8 +65,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:265](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L265)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: cwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L265)
 
 
@@ -77,7 +75,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cwt_object` | — |
+| `object` | `cwt_object` | Continuous-wavelet state with mother wavelet, sampling interval, scales, periods, and complex coefficient storage. † |
 
 ```c
 void cwt_free ( cwt_object object )
@@ -95,8 +93,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:307](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L307)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: cwt_free](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L307)
 
 
@@ -107,11 +103,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `const_char_ptr` | — |
-| `param` | `double` | — |
-| `siglength` | `int` | — |
-| `dt` | `double` | — |
-| `J` | `int` | — |
+| `wave` | `const_char_ptr` | Continuous mother-wavelet name, such as Morlet, Paul, or derivative of Gaussian. † |
+| `param` | `double` | Mother-wavelet shape/order parameter; zero selects the implementation's family-specific default. † |
+| `siglength` | `int` | Number of samples in the original signal. † |
+| `dt` | `double` | Time interval between adjacent input samples, defining the scale units. † |
+| `J` | `int` | Number of continuous-wavelet scales; a supplied vector must match the initialized transform. † |
 
 **LMX result type:** `cwt_object`.
 
@@ -131,8 +127,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:169](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L169)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: cwt_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L169)
 
 
@@ -143,7 +137,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `cwt_object` | — |
+| `wt` | `cwt_object` | Continuous-wavelet state with mother wavelet, sampling interval, scales, periods, and complex coefficient storage. † |
 
 ```c
 void cwt_summary ( cwt_object wt )
@@ -161,8 +155,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:295](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L295)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: cwt_summary](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L295)
 
 
@@ -173,9 +165,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `denoise_object` | — |
-| `signal` | `@double` | — |
-| `denoised` | `@double` | — |
+| `obj` | `denoise_object` | Denoising settings containing signal length, wavelet/transform method, threshold rule, and noise-estimation policy. † |
+| `signal` | `@double` | Noisy input signal samples. † |
+| `denoised` | `@double` | Destination for the signal reconstructed after coefficient thresholding. † |
 
 ```c
 void denoise ( denoise_object obj , double * signal , double * denoised )
@@ -187,8 +179,6 @@ void denoise ( denoise_object obj , double * signal , double * denoised )
 
 Source: [wauxlib.h:37](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -199,7 +189,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `denoise_object` | — |
+| `object` | `denoise_object` | Denoising settings containing signal length, wavelet/transform method, threshold rule, and noise-estimation policy. † |
 
 ```c
 void denoise_free ( denoise_object object )
@@ -211,8 +201,6 @@ void denoise_free ( denoise_object object )
 
 Source: [wauxlib.h:47](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -223,9 +211,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `length` | `int` | — |
-| `J` | `int` | — |
-| `wname` | `const_char_ptr` | — |
+| `length` | `int` | Number of samples in signals processed by this denoiser. † |
+| `J` | `int` | Number of wavelet decomposition levels. † |
+| `wname` | `const_char_ptr` | Wavelet-family name selecting its analysis and reconstruction filters. † |
 
 **LMX result type:** `denoise_object`.
 
@@ -239,8 +227,6 @@ denoise_object denoise_init ( int length , int J , const char * wname )
 
 Source: [wauxlib.h:15](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L15)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -251,9 +237,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `@double` | — |
-| `row` | `int` | — |
-| `col` | `int` | — |
+| `A` | `@double` | Row-major coefficient matrix to display. † |
+| `row` | `int` | Number of matrix rows. † |
+| `col` | `int` | Number of matrix columns. † |
 
 ```c
 void dispWT2Coeffs ( double * A , int row , int col )
@@ -271,8 +257,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:285](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L285)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: dispWT2Coeffs](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L285)
 
 
@@ -283,8 +267,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | — |
-| `inp` | `const_double_ptr` | — |
+| `wt` | `wpt_object` | Wavelet-packet state with entropy selection, best-basis costs, node indices, and packet coefficients. † |
+| `inp` | `const_double_ptr` | Input signal samples to decompose. † |
 
 ```c
 void dwpt ( wpt_object wt , const double * inp )
@@ -302,8 +286,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:223](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L223)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: dwpt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L223)
 
 
@@ -314,8 +296,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `inp` | `const_double_ptr` | — |
+| `wt` | `wt_object` | One-dimensional wavelet transform state with filter bank, signal length, levels, boundary mode, coefficient lengths, and coefficient storage. † |
+| `inp` | `const_double_ptr` | Input signal samples to decompose. † |
 
 ```c
 void dwt ( wt_object wt , const double * inp )
@@ -333,8 +315,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:215](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L215)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: dwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L215)
 
 
@@ -345,8 +325,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `inp` | `@double` | — |
+| `wt` | `wt2_object` | Two-dimensional transform settings containing input rows/columns, levels, filters, and subband offsets/dimensions. † |
+| `inp` | `@double` | Row-major input matrix of signal/image samples. † |
 
 **LMX result type:** `@double`.
 
@@ -366,8 +346,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:271](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L271)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: dwt2](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L271)
 
 
@@ -378,8 +356,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
-| `sgn` | `int` | — |
+| `N` | `int` | Number of samples in the planned Fourier transform. † |
+| `sgn` | `int` | Sign selector controlling forward or inverse Fourier-transform phase. † |
 
 **LMX result type:** `fft_object`.
 
@@ -414,8 +392,8 @@ Source: [hsfft.c:1](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d81
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
-| `sgn` | `int` | — |
+| `N` | `int` | Number of samples in the planned Fourier transform. † |
+| `sgn` | `int` | Sign selector controlling forward or inverse Fourier-transform phase. † |
 
 **LMX result type:** `fft_real_object`.
 
@@ -450,7 +428,7 @@ Source: [real.c:1](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d819
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Number of input signal samples. † |
 
 **LMX result type:** `int`.
 
@@ -478,8 +456,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:269](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L269)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: getCWTScaleLength](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L269)
 
 
@@ -490,11 +466,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | — |
-| `X` | `int` | — |
-| `Y` | `int` | — |
-| `coeffs` | `@double` | — |
-| `N` | `int` | — |
+| `wt` | `wpt_object` | Wavelet-packet state with entropy selection, best-basis costs, node indices, and packet coefficients. † |
+| `X` | `int` | Decomposition level selecting a row of the packet/tree hierarchy. † |
+| `Y` | `int` | Zero-based node index within decomposition level X. † |
+| `coeffs` | `@double` | Destination for coefficients of the selected tree node. † |
+| `N` | `int` | Number of coefficients copied from the selected node. † |
 
 ```c
 void getDWPTCoeffs ( wpt_object wt , int X , int Y , double * coeffs , int N )
@@ -512,8 +488,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:257](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L257)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: getDWPTCoeffs](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L257)
 
 
@@ -524,8 +498,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | — |
-| `X` | `int` | — |
+| `wt` | `wpt_object` | Wavelet-packet state with entropy selection, best-basis costs, node indices, and packet coefficients. † |
+| `X` | `int` | Decomposition level selecting a row of the packet/tree hierarchy. † |
 
 **LMX result type:** `int`.
 
@@ -545,8 +519,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:255](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L255)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: getDWPTNodelength](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L255)
 
 
@@ -557,17 +529,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `coeff` | `@double` | — |
-| `length` | `@int` | — |
-| `ctype` | `const_char_ptr` | — |
-| `ext` | `const_char_ptr` | — |
-| `level` | `int` | — |
-| `J` | `int` | — |
-| `lpr` | `@double` | — |
-| `hpr` | `@double` | — |
-| `lf` | `int` | — |
-| `siglength` | `int` | — |
-| `reccoeff` | `@double` | — |
+| `coeff` | `@double` | Approximation or detail coefficients for the selected reconstruction level. † |
+| `length` | `@int` | Per-level coefficient-length vector from the wavelet decomposition. † |
+| `ctype` | `const_char_ptr` | Coefficient kind: appx for approximation or det for detail reconstruction. † |
+| `ext` | `const_char_ptr` | Boundary extension mode: periodic (per) or symmetric (sym). † |
+| `level` | `int` | Decomposition level whose coefficients are reconstructed or accessed. † |
+| `J` | `int` | Number of wavelet decomposition levels. † |
+| `lpr` | `@double` | Low-pass reconstruction-filter coefficients. † |
+| `hpr` | `@double` | High-pass reconstruction-filter coefficients. † |
+| `lf` | `int` | Number of coefficients in the reconstruction filters. † |
+| `siglength` | `int` | Number of samples in the original signal. † |
+| `reccoeff` | `@double` | Destination for the reconstructed signal component. † |
 
 ```c
 void getDWTRecCoeff ( double * coeff , int * length , const char * ctype , const char * ext , int level , int J , double * lpr , double * hpr , int lf , int siglength , double * reccoeff )
@@ -579,8 +551,6 @@ void getDWTRecCoeff ( double * coeff , int * length , const char * ctype , const
 
 Source: [wauxlib.h:49](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -591,8 +561,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `wavecoeffs` | `@double` | — |
+| `wt` | `wt_object` | One-dimensional wavelet transform state with filter bank, signal length, levels, boundary mode, coefficient lengths, and coefficient storage. † |
+| `wavecoeffs` | `@double` | Compatibility argument unused by the retained implementation; reconstruction reads coefficients from wt->output. † |
 
 **LMX result type:** `@double`.
 
@@ -610,9 +580,7 @@ math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [wavelib.h:219](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L219)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [wavelib.h:219](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L219) · [wavelib.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L986) · [wavelib.c:2468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L2468) · [wavelib.c:2943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L2943)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: getDWTmra](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L219)
 
@@ -624,8 +592,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `wavecoeffs` | `@double` | — |
+| `wt` | `wt_object` | One-dimensional wavelet transform state with filter bank, signal length, levels, boundary mode, coefficient lengths, and coefficient storage. † |
+| `wavecoeffs` | `@double` | Compatibility argument unused by the retained implementation; reconstruction reads coefficients from wt->output. † |
 
 **LMX result type:** `@double`.
 
@@ -643,9 +611,7 @@ math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [wavelib.h:237](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L237)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [wavelib.h:237](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L237) · [wavelib.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L986) · [wavelib.c:2468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L2468) · [wavelib.c:2943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L2943)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: getMODWTmra](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L237)
 
@@ -657,8 +623,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `wavecoeffs` | `@double` | — |
+| `wt` | `wt_object` | One-dimensional wavelet transform state with filter bank, signal length, levels, boundary mode, coefficient lengths, and coefficient storage. † |
+| `wavecoeffs` | `@double` | Compatibility argument unused by the retained implementation; reconstruction reads coefficients from wt->output. † |
 
 **LMX result type:** `@double`.
 
@@ -676,9 +642,7 @@ math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [wavelib.h:231](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L231)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [wavelib.h:231](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L231) · [wavelib.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L986) · [wavelib.c:2468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L2468) · [wavelib.c:2943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L2943)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: getSWTmra](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L231)
 
@@ -690,12 +654,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `wcoeffs` | `@double` | — |
-| `level` | `int` | — |
-| `type` | `@char` | — |
-| `rows` | `@int` | — |
-| `cols` | `@int` | — |
+| `wt` | `wt2_object` | Two-dimensional transform settings containing input rows/columns, levels, filters, and subband offsets/dimensions. † |
+| `wcoeffs` | `@double` | Complete coefficient storage from the two-dimensional transform. † |
+| `level` | `int` | Decomposition level whose coefficients are reconstructed or accessed. † |
+| `type` | `@char` | Subband selector A, H, V, or D for approximation or directional details. † |
+| `rows` | `@int` | Receives the number of rows in the selected subband. † |
+| `cols` | `@int` | Receives the number of columns in the selected subband. † |
 
 **LMX result type:** `@double`.
 
@@ -715,8 +679,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:283](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L283)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: getWT2Coeffs](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L283)
 
 
@@ -727,11 +689,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wtree_object` | — |
-| `X` | `int` | — |
-| `Y` | `int` | — |
-| `coeffs` | `@double` | — |
-| `N` | `int` | — |
+| `wt` | `wtree_object` | Wavelet-tree state containing per-level node lengths and the complete decomposition coefficient tree. † |
+| `X` | `int` | Decomposition level selecting a row of the packet/tree hierarchy. † |
+| `Y` | `int` | Zero-based node index within decomposition level X. † |
+| `coeffs` | `@double` | Destination for coefficients of the selected tree node. † |
+| `N` | `int` | Number of coefficients copied from the selected node. † |
 
 ```c
 void getWTREECoeffs ( wtree_object wt , int X , int Y , double * coeffs , int N )
@@ -749,8 +711,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:253](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L253)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: getWTREECoeffs](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L253)
 
 
@@ -761,8 +721,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wtree_object` | — |
-| `X` | `int` | — |
+| `wt` | `wtree_object` | Wavelet-tree state containing per-level node lengths and the complete decomposition coefficient tree. † |
+| `X` | `int` | Decomposition level selecting a row of the packet/tree hierarchy. † |
 
 **LMX result type:** `int`.
 
@@ -782,8 +742,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:251](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L251)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: getWTREENodelength](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L251)
 
 
@@ -794,8 +752,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `cwt_object` | — |
-| `cwtop` | `@double` | — |
+| `wt` | `cwt_object` | Continuous-wavelet state with mother wavelet, sampling interval, scales, periods, and complex coefficient storage. † |
+| `cwtop` | `@double` | Destination for the reconstructed time-domain signal. † |
 
 ```c
 void icwt ( cwt_object wt , double * cwtop )
@@ -813,8 +771,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:267](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L267)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: icwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L267)
 
 
@@ -825,8 +781,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | — |
-| `dwtop` | `@double` | — |
+| `wt` | `wpt_object` | Wavelet-packet state with entropy selection, best-basis costs, node indices, and packet coefficients. † |
+| `dwtop` | `@double` | Destination for the reconstructed time-domain signal. † |
 
 ```c
 void idwpt ( wpt_object wt , double * dwtop )
@@ -844,8 +800,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:225](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L225)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: idwpt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L225)
 
 
@@ -856,8 +810,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `dwtop` | `@double` | — |
+| `wt` | `wt_object` | One-dimensional wavelet transform state with filter bank, signal length, levels, boundary mode, coefficient lengths, and coefficient storage. † |
+| `dwtop` | `@double` | Destination for the reconstructed time-domain signal. † |
 
 ```c
 void idwt ( wt_object wt , double * dwtop )
@@ -875,8 +829,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:217](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L217)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: idwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L217)
 
 
@@ -887,9 +839,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `wavecoeff` | `@double` | — |
-| `oup` | `@double` | — |
+| `wt` | `wt2_object` | Two-dimensional transform settings containing input rows/columns, levels, filters, and subband offsets/dimensions. † |
+| `wavecoeff` | `@double` | Wavelet subband coefficients to reconstruct using the transform layout. † |
+| `oup` | `@double` | Destination for the reconstructed row-major matrix. † |
 
 ```c
 void idwt2 ( wt2_object wt , double * wavecoeff , double * oup )
@@ -907,8 +859,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:273](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L273)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: idwt2](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L273)
 
 
@@ -919,8 +869,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `dwtop` | `@double` | — |
+| `wt` | `wt_object` | One-dimensional wavelet transform state with filter bank, signal length, levels, boundary mode, coefficient lengths, and coefficient storage. † |
+| `dwtop` | `@double` | Destination for the reconstructed time-domain signal. † |
 
 ```c
 void imodwt ( wt_object wt , double * dwtop )
@@ -938,8 +888,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:235](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L235)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: imodwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L235)
 
 
@@ -950,9 +898,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `wavecoeff` | `@double` | — |
-| `oup` | `@double` | — |
+| `wt` | `wt2_object` | Two-dimensional transform settings containing input rows/columns, levels, filters, and subband offsets/dimensions. † |
+| `wavecoeff` | `@double` | Wavelet subband coefficients to reconstruct using the transform layout. † |
+| `oup` | `@double` | Destination for the reconstructed row-major matrix. † |
 
 ```c
 void imodwt2 ( wt2_object wt , double * wavecoeff , double * oup )
@@ -970,8 +918,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:281](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L281)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: imodwt2](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L281)
 
 
@@ -982,8 +928,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `swtop` | `@double` | — |
+| `wt` | `wt_object` | One-dimensional wavelet transform state with filter bank, signal length, levels, boundary mode, coefficient lengths, and coefficient storage. † |
+| `swtop` | `@double` | Destination for the reconstructed time-domain signal. † |
 
 ```c
 void iswt ( wt_object wt , double * swtop )
@@ -1001,8 +947,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:229](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L229)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: iswt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L229)
 
 
@@ -1013,9 +957,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `wavecoeffs` | `@double` | — |
-| `oup` | `@double` | — |
+| `wt` | `wt2_object` | Two-dimensional transform settings containing input rows/columns, levels, filters, and subband offsets/dimensions. † |
+| `wavecoeffs` | `@double` | Wavelet subband coefficients to reconstruct using the transform layout. † |
+| `oup` | `@double` | Destination for the reconstructed row-major matrix. † |
 
 ```c
 void iswt2 ( wt2_object wt , double * wavecoeffs , double * oup )
@@ -1033,8 +977,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:277](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L277)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: iswt2](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L277)
 
 
@@ -1045,8 +987,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@double` | — |
-| `N` | `int` | — |
+| `x` | `@double` | Sample values used to estimate median absolute deviation. † |
+| `N` | `int` | Number of input signal samples. † |
 
 **LMX result type:** `double`.
 
@@ -1060,8 +1002,6 @@ double mad ( double * x , int N )
 
 Source: [wauxlib.h:52](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1072,8 +1012,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `inp` | `const_double_ptr` | — |
+| `wt` | `wt_object` | One-dimensional wavelet transform state with filter bank, signal length, levels, boundary mode, coefficient lengths, and coefficient storage. † |
+| `inp` | `const_double_ptr` | Input signal samples to decompose. † |
 
 ```c
 void modwt ( wt_object wt , const double * inp )
@@ -1091,8 +1031,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:233](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L233)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: modwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L233)
 
 
@@ -1103,8 +1041,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `inp` | `@double` | — |
+| `wt` | `wt2_object` | Two-dimensional transform settings containing input rows/columns, levels, filters, and subband offsets/dimensions. † |
+| `inp` | `@double` | Row-major input matrix of signal/image samples. † |
 
 **LMX result type:** `@double`.
 
@@ -1124,8 +1062,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:279](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L279)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: modwt2](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L279)
 
 
@@ -1136,14 +1072,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `signal` | `@double` | — |
-| `N` | `int` | — |
-| `J` | `int` | — |
-| `wname` | `const_char_ptr` | — |
-| `cmethod` | `const_char_ptr` | — |
-| `ext` | `const_char_ptr` | — |
-| `thresh` | `const_char_ptr` | — |
-| `denoised` | `@double` | — |
+| `signal` | `@double` | Noisy input signal samples. † |
+| `N` | `int` | Number of input signal samples. † |
+| `J` | `int` | Number of wavelet decomposition levels. † |
+| `wname` | `const_char_ptr` | Wavelet-family name selecting its analysis and reconstruction filters. † |
+| `cmethod` | `const_char_ptr` | Convolution implementation selected as direct or FFT. † |
+| `ext` | `const_char_ptr` | Boundary extension mode: periodic (per) or symmetric (sym). † |
+| `thresh` | `const_char_ptr` | Soft or hard thresholding rule for wavelet coefficients. † |
+| `denoised` | `@double` | Destination for the signal reconstructed after coefficient thresholding. † |
 
 ```c
 void modwtshrink ( double * signal , int N , int J , const char * wname , const char * cmethod , const char * ext , const char * thresh , double * denoised )
@@ -1155,8 +1091,6 @@ void modwtshrink ( double * signal , int N , int J , const char * wname , const 
 
 Source: [wauxlib.h:35](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1167,8 +1101,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `cwt_object` | — |
-| `pad` | `int` | — |
+| `wt` | `cwt_object` | Continuous-wavelet state with mother wavelet, sampling interval, scales, periods, and complex coefficient storage. † |
+| `pad` | `int` | Enable or disable padding of the signal for continuous-wavelet processing. † |
 
 ```c
 void setCWTPadding ( cwt_object wt , int pad )
@@ -1186,8 +1120,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:263](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L263)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: setCWTPadding](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L263)
 
 
@@ -1198,11 +1130,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `cwt_object` | — |
-| `scale` | `const_double_ptr` | — |
-| `J` | `int` | — |
-| `s0` | `double` | — |
-| `dj` | `double` | — |
+| `wt` | `cwt_object` | Continuous-wavelet state with mother wavelet, sampling interval, scales, periods, and complex coefficient storage. † |
+| `scale` | `const_double_ptr` | Explicit list of continuous-wavelet scales. † |
+| `J` | `int` | Number of continuous-wavelet scales; a supplied vector must match the initialized transform. † |
+| `s0` | `double` | Initial/smallest scale associated with the scale grid. † |
+| `dj` | `double` | Spacing parameter of the linear or power scale grid. † |
 
 ```c
 void setCWTScaleVector ( cwt_object wt , const double * scale , int J , double s0 , double dj )
@@ -1220,8 +1152,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:261](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L261)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: setCWTScaleVector](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L261)
 
 
@@ -1232,11 +1162,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `cwt_object` | — |
-| `s0` | `double` | — |
-| `dj` | `double` | — |
-| `type` | `const_char_ptr` | — |
-| `power` | `int` | — |
+| `wt` | `cwt_object` | Continuous-wavelet state with mother wavelet, sampling interval, scales, periods, and complex coefficient storage. † |
+| `s0` | `double` | Initial/smallest scale associated with the scale grid. † |
+| `dj` | `double` | Spacing parameter of the linear or power scale grid. † |
+| `type` | `const_char_ptr` | Linear or power-law scale-grid selector. † |
+| `power` | `int` | Exponential base used by the power scale grid. † |
 
 ```c
 void setCWTScales ( cwt_object wt , double s0 , double dj , const char * type , int power )
@@ -1254,8 +1184,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:259](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L259)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: setCWTScales](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L259)
 
 
@@ -1266,9 +1194,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | — |
-| `entropy` | `const_char_ptr` | — |
-| `eparam` | `double` | — |
+| `wt` | `wpt_object` | Wavelet-packet state with entropy selection, best-basis costs, node indices, and packet coefficients. † |
+| `entropy` | `const_char_ptr` | Best-basis cost selector such as Shannon entropy, threshold, norm, or log-energy. † |
+| `eparam` | `double` | Threshold or norm parameter used by the selected packet cost; unused for parameter-free cost types. † |
 
 ```c
 void setDWPTEntropy ( wpt_object wt , const char * entropy , double eparam )
@@ -1286,8 +1214,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:247](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L247)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: setDWPTEntropy](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L247)
 
 
@@ -1298,8 +1224,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | — |
-| `extension` | `const_char_ptr` | — |
+| `wt` | `wpt_object` | Wavelet-packet state with entropy selection, best-basis costs, node indices, and packet coefficients. † |
+| `extension` | `const_char_ptr` | Boundary extension mode: periodic (per) or symmetric (sym). † |
 
 ```c
 void setDWPTExtension ( wpt_object wt , const char * extension )
@@ -1317,8 +1243,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:243](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L243)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: setDWPTExtension](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L243)
 
 
@@ -1329,8 +1253,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `extension` | `const_char_ptr` | — |
+| `wt` | `wt2_object` | Two-dimensional transform settings containing input rows/columns, levels, filters, and subband offsets/dimensions. † |
+| `extension` | `const_char_ptr` | Boundary extension mode: periodic (per) or symmetric (sym). † |
 
 ```c
 void setDWT2Extension ( wt2_object wt , const char * extension )
@@ -1348,8 +1272,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:245](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L245)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: setDWT2Extension](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L245)
 
 
@@ -1360,8 +1282,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `extension` | `const_char_ptr` | — |
+| `wt` | `wt_object` | One-dimensional wavelet transform state with filter bank, signal length, levels, boundary mode, coefficient lengths, and coefficient storage. † |
+| `extension` | `const_char_ptr` | Boundary extension mode: periodic (per) or symmetric (sym). † |
 
 ```c
 void setDWTExtension ( wt_object wt , const char * extension )
@@ -1379,8 +1301,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:239](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L239)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: setDWTExtension](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L239)
 
 
@@ -1391,8 +1311,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `denoise_object` | — |
-| `dmethod` | `const_char_ptr` | — |
+| `obj` | `denoise_object` | Denoising settings containing signal length, wavelet/transform method, threshold rule, and noise-estimation policy. † |
+| `dmethod` | `const_char_ptr` | Wavelet denoising algorithm, such as sureshrink or visushrink. † |
 
 ```c
 void setDenoiseMethod ( denoise_object obj , const char * dmethod )
@@ -1404,8 +1324,6 @@ void setDenoiseMethod ( denoise_object obj , const char * dmethod )
 
 Source: [wauxlib.h:39](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1416,9 +1334,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `denoise_object` | — |
-| `thresh` | `const_char_ptr` | — |
-| `level` | `const_char_ptr` | — |
+| `obj` | `denoise_object` | Denoising settings containing signal length, wavelet/transform method, threshold rule, and noise-estimation policy. † |
+| `thresh` | `const_char_ptr` | Soft or hard thresholding rule for wavelet coefficients. † |
+| `level` | `const_char_ptr` | Noise-estimation policy using the first level or all decomposition levels. † |
 
 ```c
 void setDenoiseParameters ( denoise_object obj , const char * thresh , const char * level )
@@ -1430,8 +1348,6 @@ void setDenoiseParameters ( denoise_object obj , const char * thresh , const cha
 
 Source: [wauxlib.h:45](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1442,8 +1358,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `denoise_object` | — |
-| `extension` | `const_char_ptr` | — |
+| `obj` | `denoise_object` | Denoising settings containing signal length, wavelet/transform method, threshold rule, and noise-estimation policy. † |
+| `extension` | `const_char_ptr` | Boundary extension mode: periodic (per) or symmetric (sym). † |
 
 ```c
 void setDenoiseWTExtension ( denoise_object obj , const char * extension )
@@ -1455,8 +1371,6 @@ void setDenoiseWTExtension ( denoise_object obj , const char * extension )
 
 Source: [wauxlib.h:43](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1467,8 +1381,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `denoise_object` | — |
-| `wmethod` | `const_char_ptr` | — |
+| `obj` | `denoise_object` | Denoising settings containing signal length, wavelet/transform method, threshold rule, and noise-estimation policy. † |
+| `wmethod` | `const_char_ptr` | Wavelet transform variant such as DWT, SWT, or MODWT as supported by this operation. † |
 
 ```c
 void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )
@@ -1480,8 +1394,6 @@ void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )
 
 Source: [wauxlib.h:41](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1492,8 +1404,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `cmethod` | `const_char_ptr` | — |
+| `wt` | `wt_object` | One-dimensional wavelet transform state with filter bank, signal length, levels, boundary mode, coefficient lengths, and coefficient storage. † |
+| `cmethod` | `const_char_ptr` | Convolution implementation selected as direct or FFT. † |
 
 ```c
 void setWTConv ( wt_object wt , const char * cmethod )
@@ -1511,8 +1423,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:249](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L249)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: setWTConv](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L249)
 
 
@@ -1523,8 +1433,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wtree_object` | — |
-| `extension` | `const_char_ptr` | — |
+| `wt` | `wtree_object` | Wavelet-tree state containing per-level node lengths and the complete decomposition coefficient tree. † |
+| `extension` | `const_char_ptr` | Boundary extension mode: periodic (per) or symmetric (sym). † |
 
 ```c
 void setWTREEExtension ( wtree_object wt , const char * extension )
@@ -1542,8 +1452,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:241](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L241)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: setWTREEExtension](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L241)
 
 
@@ -1554,15 +1462,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `signal` | `@double` | — |
-| `N` | `int` | — |
-| `J` | `int` | — |
-| `wname` | `const_char_ptr` | — |
-| `method` | `const_char_ptr` | — |
-| `ext` | `const_char_ptr` | — |
-| `thresh` | `const_char_ptr` | — |
-| `level` | `const_char_ptr` | — |
-| `denoised` | `@double` | — |
+| `signal` | `@double` | Noisy input signal samples. † |
+| `N` | `int` | Number of input signal samples. † |
+| `J` | `int` | Number of wavelet decomposition levels. † |
+| `wname` | `const_char_ptr` | Wavelet-family name selecting its analysis and reconstruction filters. † |
+| `method` | `const_char_ptr` | Wavelet transform variant such as DWT, SWT, or MODWT as supported by this operation. † |
+| `ext` | `const_char_ptr` | Boundary extension mode: periodic (per) or symmetric (sym). † |
+| `thresh` | `const_char_ptr` | Soft or hard thresholding rule for wavelet coefficients. † |
+| `level` | `const_char_ptr` | Noise-estimation policy using the first level or all decomposition levels. † |
+| `denoised` | `@double` | Destination for the signal reconstructed after coefficient thresholding. † |
 
 ```c
 void sureshrink ( double * signal , int N , int J , const char * wname , const char * method , const char * ext , const char * thresh , const char * level , double * denoised )
@@ -1574,8 +1482,6 @@ void sureshrink ( double * signal , int N , int J , const char * wname , const c
 
 Source: [wauxlib.h:33](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1586,8 +1492,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `inp` | `const_double_ptr` | — |
+| `wt` | `wt_object` | One-dimensional wavelet transform state with filter bank, signal length, levels, boundary mode, coefficient lengths, and coefficient storage. † |
+| `inp` | `const_double_ptr` | Input signal samples to decompose. † |
 
 ```c
 void swt ( wt_object wt , const double * inp )
@@ -1605,8 +1511,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:227](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L227)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: swt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L227)
 
 
@@ -1617,8 +1521,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `inp` | `@double` | — |
+| `wt` | `wt2_object` | Two-dimensional transform settings containing input rows/columns, levels, filters, and subband offsets/dimensions. † |
+| `inp` | `@double` | Row-major input matrix of signal/image samples. † |
 
 **LMX result type:** `@double`.
 
@@ -1638,8 +1542,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:275](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L275)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: swt2](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L275)
 
 
@@ -1650,15 +1552,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `signal` | `@double` | — |
-| `N` | `int` | — |
-| `J` | `int` | — |
-| `wname` | `const_char_ptr` | — |
-| `method` | `const_char_ptr` | — |
-| `ext` | `const_char_ptr` | — |
-| `thresh` | `const_char_ptr` | — |
-| `level` | `const_char_ptr` | — |
-| `denoised` | `@double` | — |
+| `signal` | `@double` | Noisy input signal samples. † |
+| `N` | `int` | Number of input signal samples. † |
+| `J` | `int` | Number of wavelet decomposition levels. † |
+| `wname` | `const_char_ptr` | Wavelet-family name selecting its analysis and reconstruction filters. † |
+| `method` | `const_char_ptr` | Wavelet transform variant such as DWT, SWT, or MODWT as supported by this operation. † |
+| `ext` | `const_char_ptr` | Boundary extension mode: periodic (per) or symmetric (sym). † |
+| `thresh` | `const_char_ptr` | Soft or hard thresholding rule for wavelet coefficients. † |
+| `level` | `const_char_ptr` | Noise-estimation policy using the first level or all decomposition levels. † |
+| `denoised` | `@double` | Destination for the signal reconstructed after coefficient thresholding. † |
 
 ```c
 void visushrink ( double * signal , int N , int J , const char * wname , const char * method , const char * ext , const char * thresh , const char * level , double * denoised )
@@ -1670,8 +1572,6 @@ void visushrink ( double * signal , int N , int J , const char * wname , const c
 
 Source: [wauxlib.h:31](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L31)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1682,7 +1582,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `wave_object` | — |
+| `object` | `wave_object` | Wavelet filter bank containing decomposition/reconstruction low-pass and high-pass coefficients and lengths. † |
 
 ```c
 void wave_free ( wave_object object )
@@ -1700,8 +1600,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:299](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L299)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wave_free](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L299)
 
 
@@ -1712,7 +1610,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wname` | `const_char_ptr` | — |
+| `wname` | `const_char_ptr` | Wavelet-family name selecting its analysis and reconstruction filters. † |
 
 **LMX result type:** `wave_object`.
 
@@ -1732,8 +1630,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:29](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wave_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L29)
 
 
@@ -1744,7 +1640,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `wave_object` | — |
+| `obj` | `wave_object` | Wavelet filter bank containing decomposition/reconstruction low-pass and high-pass coefficients and lengths. † |
 
 ```c
 void wave_summary ( wave_object obj )
@@ -1762,8 +1658,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:287](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L287)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wave_summary](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L287)
 
 
@@ -1774,7 +1668,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `wpt_object` | — |
+| `object` | `wpt_object` | Wavelet-packet state with entropy selection, best-basis costs, node indices, and packet coefficients. † |
 
 ```c
 void wpt_free ( wpt_object object )
@@ -1792,8 +1686,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:305](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L305)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wpt_free](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L305)
 
 
@@ -1804,9 +1696,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `wave_object` | — |
-| `siglength` | `int` | — |
-| `J` | `int` | — |
+| `wave` | `wave_object` | Wavelet filter bank containing decomposition/reconstruction low-pass and high-pass coefficients and lengths. † |
+| `siglength` | `int` | Number of samples in the original signal. † |
+| `J` | `int` | Number of wavelet decomposition levels. † |
 
 **LMX result type:** `wpt_object`.
 
@@ -1826,8 +1718,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:139](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L139)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wpt_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L139)
 
 
@@ -1838,7 +1728,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | — |
+| `wt` | `wpt_object` | Wavelet-packet state with entropy selection, best-basis costs, node indices, and packet coefficients. † |
 
 ```c
 void wpt_summary ( wpt_object wt )
@@ -1856,8 +1746,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:293](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L293)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wpt_summary](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L293)
 
 
@@ -1868,7 +1756,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | — |
+| `wt` | `wt2_object` | Two-dimensional transform settings containing input rows/columns, levels, filters, and subband offsets/dimensions. † |
 
 ```c
 void wt2_free ( wt2_object wt )
@@ -1886,8 +1774,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:309](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L309)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wt2_free](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L309)
 
 
@@ -1898,11 +1784,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `wave_object` | — |
-| `method` | `const_char_ptr` | — |
-| `rows` | `int` | — |
-| `cols` | `int` | — |
-| `J` | `int` | — |
+| `wave` | `wave_object` | Wavelet filter bank containing decomposition/reconstruction low-pass and high-pass coefficients and lengths. † |
+| `method` | `const_char_ptr` | Wavelet transform variant such as DWT, SWT, or MODWT as supported by this operation. † |
+| `rows` | `int` | Number of matrix rows. † |
+| `cols` | `int` | Number of matrix columns. † |
+| `J` | `int` | Number of wavelet decomposition levels. † |
 
 **LMX result type:** `wt2_object`.
 
@@ -1922,8 +1808,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:196](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L196)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wt2_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L196)
 
 
@@ -1934,7 +1818,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | — |
+| `wt` | `wt2_object` | Two-dimensional transform settings containing input rows/columns, levels, filters, and subband offsets/dimensions. † |
 
 ```c
 void wt2_summary ( wt2_object wt )
@@ -1952,8 +1836,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:297](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L297)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wt2_summary](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L297)
 
 
@@ -1964,7 +1846,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `wt_object` | — |
+| `object` | `wt_object` | One-dimensional wavelet transform state with filter bank, signal length, levels, boundary mode, coefficient lengths, and coefficient storage. † |
 
 ```c
 void wt_free ( wt_object object )
@@ -1982,8 +1864,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:301](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L301)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wt_free](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L301)
 
 
@@ -1994,10 +1874,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `wave_object` | — |
-| `method` | `const_char_ptr` | — |
-| `siglength` | `int` | — |
-| `J` | `int` | — |
+| `wave` | `wave_object` | Wavelet filter bank containing decomposition/reconstruction low-pass and high-pass coefficients and lengths. † |
+| `method` | `const_char_ptr` | Wavelet transform variant such as DWT, SWT, or MODWT as supported by this operation. † |
+| `siglength` | `int` | Number of samples in the original signal. † |
+| `J` | `int` | Number of wavelet decomposition levels. † |
 
 **LMX result type:** `wt_object`.
 
@@ -2017,8 +1897,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:86](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L86)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wt_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L86)
 
 
@@ -2029,7 +1907,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | — |
+| `wt` | `wt_object` | One-dimensional wavelet transform state with filter bank, signal length, levels, boundary mode, coefficient lengths, and coefficient storage. † |
 
 ```c
 void wt_summary ( wt_object wt )
@@ -2047,8 +1925,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:289](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L289)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wt_summary](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L289)
 
 
@@ -2059,8 +1935,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wtree_object` | — |
-| `inp` | `const_double_ptr` | — |
+| `wt` | `wtree_object` | Wavelet-tree state containing per-level node lengths and the complete decomposition coefficient tree. † |
+| `inp` | `const_double_ptr` | Input signal samples to decompose. † |
 
 ```c
 void wtree ( wtree_object wt , const double * inp )
@@ -2078,8 +1954,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:221](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L221)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wtree](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L221)
 
 
@@ -2090,7 +1964,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `wtree_object` | — |
+| `object` | `wtree_object` | Wavelet-tree state containing per-level node lengths and the complete decomposition coefficient tree. † |
 
 ```c
 void wtree_free ( wtree_object object )
@@ -2108,8 +1982,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:303](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L303)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wtree_free](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L303)
 
 
@@ -2120,9 +1992,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `wave_object` | — |
-| `siglength` | `int` | — |
-| `J` | `int` | — |
+| `wave` | `wave_object` | Wavelet filter bank containing decomposition/reconstruction low-pass and high-pass coefficients and lengths. † |
+| `siglength` | `int` | Number of samples in the original signal. † |
+| `J` | `int` | Number of wavelet decomposition levels. † |
 
 **LMX result type:** `wtree_object`.
 
@@ -2142,8 +2014,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [wavelib.h:112](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L112)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wtree_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L112)
 
 
@@ -2154,7 +2024,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wtree_object` | — |
+| `wt` | `wtree_object` | Wavelet-tree state containing per-level node lengths and the complete decomposition coefficient tree. † |
 
 ```c
 void wtree_summary ( wtree_object wt )
@@ -2171,7 +2041,5 @@ math\transform\wavelib\wtree_summary(input_wt)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [wavelib.h:291](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L291)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: wtree_summary](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L291)

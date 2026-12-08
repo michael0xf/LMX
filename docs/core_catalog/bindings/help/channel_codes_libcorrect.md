@@ -15,10 +15,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
-| `decoded` | `@uchar` | — |
-| `n_decoded_bits` | `uint` | — |
-| `_mystery` | `uint` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
+| `decoded` | `@uchar` | Destination receiving already decoded bytes from the wrapper buffer. † |
+| `n_decoded_bits` | `uint` | Requested number of decoded bits to copy from the buffered result. † |
+| `_mystery` | `uint` | Compatibility argument ignored by this wrapper; it does not select a trellis endpoint state. † |
 
 **LMX result type:** `int`.
 
@@ -36,9 +36,7 @@ code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_deco
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [fec_shim.h:43](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L43)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [fec_shim.h:43](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L43) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: chainback_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L43)
 
@@ -50,10 +48,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
-| `decoded` | `@uchar` | — |
-| `n_decoded_bits` | `uint` | — |
-| `_mystery` | `uint` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
+| `decoded` | `@uchar` | Destination receiving already decoded bytes from the wrapper buffer. † |
+| `n_decoded_bits` | `uint` | Requested number of decoded bits to copy from the buffered result. † |
+| `_mystery` | `uint` | Compatibility argument ignored by this wrapper; it does not select a trellis endpoint state. † |
 
 **LMX result type:** `int`.
 
@@ -71,9 +69,7 @@ code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_deco
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [fec_shim.h:49](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L49)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [fec_shim.h:49](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L49) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: chainback_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L49)
 
@@ -85,10 +81,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
-| `decoded` | `@uchar` | — |
-| `n_decoded_bits` | `uint` | — |
-| `_mystery` | `uint` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
+| `decoded` | `@uchar` | Destination receiving already decoded bytes from the wrapper buffer. † |
+| `n_decoded_bits` | `uint` | Requested number of decoded bits to copy from the buffered result. † |
+| `_mystery` | `uint` | Compatibility argument ignored by this wrapper; it does not select a trellis endpoint state. † |
 
 **LMX result type:** `int`.
 
@@ -106,9 +102,7 @@ code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_deco
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [fec_shim.h:55](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L55)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [fec_shim.h:55](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L55) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: chainback_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L55)
 
@@ -120,10 +114,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
-| `decoded` | `@uchar` | — |
-| `n_decoded_bits` | `uint` | — |
-| `_mystery` | `uint` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
+| `decoded` | `@uchar` | Destination receiving already decoded bytes from the wrapper buffer. † |
+| `n_decoded_bits` | `uint` | Requested number of decoded bits to copy from the buffered result. † |
+| `_mystery` | `uint` | Compatibility argument ignored by this wrapper; it does not select a trellis endpoint state. † |
 
 **LMX result type:** `int`.
 
@@ -141,9 +135,7 @@ code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_dec
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [fec_shim.h:61](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L61)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [fec_shim.h:61](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L61) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: chainback_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L61)
 
@@ -155,9 +147,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inv_rate` | `size_t` | — |
-| `order` | `size_t` | — |
-| `poly` | `@const_correct_convolutional_polynomial_t` | — |
+| `inv_rate` | `size_t` | Number of encoded output bits per input bit; code rate is its reciprocal. † |
+| `order` | `size_t` | Convolutional-code constraint length, determining the encoder memory and trellis size. † |
+| `poly` | `@const_correct_convolutional_polynomial_t` | One generator polynomial per encoded bit emitted for each input bit. † |
 
 **LMX result type:** `@correct_convolutional`.
 
@@ -191,10 +183,10 @@ Source: [correct.h:36](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@correct_convolutional` | — |
-| `encoded` | `const_uint8_t_ptr` | — |
-| `num_encoded_bits` | `size_t` | — |
-| `msg` | `@uint8_t` | — |
+| `conv` | `@correct_convolutional` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
+| `encoded` | `const_uint8_t_ptr` | Packed encoded bits to decode through the Viterbi trellis. † |
+| `num_encoded_bits` | `size_t` | Number of encoded bits, a multiple of the code's inverse rate; soft input stores one reliability byte per bit. † |
+| `msg` | `@uint8_t` | Destination for the recovered message bytes. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -244,10 +236,10 @@ Source: [decode.c:292](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@correct_convolutional` | — |
-| `encoded` | `@const_correct_convolutional_soft_t` | — |
-| `num_encoded_bits` | `size_t` | — |
-| `msg` | `@uint8_t` | — |
+| `conv` | `@correct_convolutional` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
+| `encoded` | `@const_correct_convolutional_soft_t` | Soft-decision values: zero represents bit 0, 255 represents bit 1, and 128 an erased/uncertain bit. † |
+| `num_encoded_bits` | `size_t` | Number of encoded bits, a multiple of the code's inverse rate; soft input stores one reliability byte per bit. † |
+| `msg` | `@uint8_t` | Destination for the recovered message bytes. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -294,7 +286,7 @@ Source: [correct.h:102](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@correct_convolutional` | — |
+| `conv` | `@correct_convolutional` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
 
 ```c
 void correct_convolutional_destroy ( correct_convolutional * conv )
@@ -324,10 +316,10 @@ Source: [correct.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@correct_convolutional` | — |
-| `msg` | `const_uint8_t_ptr` | — |
+| `conv` | `@correct_convolutional` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
+| `msg` | `const_uint8_t_ptr` | Uncoded message bytes to protect with the convolutional code. † |
 | `msg_len` | `size_t` | Length or extent of the data referenced by `msg`. † |
-| `encoded` | `@uint8_t` | — |
+| `encoded` | `@uint8_t` | Destination for packed encoded bits, including code-termination output. † |
 
 **LMX result type:** `size_t`.
 
@@ -369,8 +361,8 @@ Source: [encode.c:9](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@correct_convolutional` | — |
-| `msg_len` | `size_t` | — |
+| `conv` | `@correct_convolutional` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
+| `msg_len` | `size_t` | Input message length in bytes; the returned encoded length is measured in bits. † |
 
 **LMX result type:** `size_t`.
 
@@ -402,9 +394,9 @@ Source: [correct.h:53](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rate` | `size_t` | — |
-| `order` | `size_t` | — |
-| `poly` | `@const_correct_convolutional_polynomial_t` | — |
+| `rate` | `size_t` | Number of encoded output bits per input bit; code rate is its reciprocal. † |
+| `order` | `size_t` | Convolutional-code constraint length, determining the encoder memory and trellis size. † |
+| `poly` | `@const_correct_convolutional_polynomial_t` | One generator polynomial per encoded bit emitted for each input bit. † |
 
 **LMX result type:** `@correct_convolutional_sse`.
 
@@ -436,10 +428,10 @@ Source: [correct-sse.h:8](https://github.com/quiet/libcorrect/blob/ee82e6673a806
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@correct_convolutional_sse` | — |
-| `encoded` | `const_uint8_t_ptr` | — |
-| `num_encoded_bits` | `size_t` | — |
-| `msg` | `@uint8_t` | — |
+| `conv` | `@correct_convolutional_sse` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
+| `encoded` | `const_uint8_t_ptr` | Packed encoded bits to decode through the Viterbi trellis. † |
+| `num_encoded_bits` | `size_t` | Number of encoded bits, a multiple of the code's inverse rate; soft input stores one reliability byte per bit. † |
+| `msg` | `@uint8_t` | Destination for the recovered message bytes. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -459,8 +451,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [correct-sse.h:23](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_sse_decode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L23)
 
 
@@ -471,10 +461,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@correct_convolutional_sse` | — |
-| `encoded` | `@const_correct_convolutional_soft_t` | — |
-| `num_encoded_bits` | `size_t` | — |
-| `msg` | `@uint8_t` | — |
+| `conv` | `@correct_convolutional_sse` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
+| `encoded` | `@const_correct_convolutional_soft_t` | Soft-decision values: zero represents bit 0, 255 represents bit 1, and 128 an erased/uncertain bit. † |
+| `num_encoded_bits` | `size_t` | Number of encoded bits, a multiple of the code's inverse rate; soft input stores one reliability byte per bit. † |
+| `msg` | `@uint8_t` | Destination for the recovered message bytes. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -494,8 +484,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [correct-sse.h:26](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_sse_decode_soft](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L26)
 
 
@@ -506,7 +494,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@correct_convolutional_sse` | — |
+| `conv` | `@correct_convolutional_sse` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
 
 ```c
 void correct_convolutional_sse_destroy ( correct_convolutional_sse * conv )
@@ -524,8 +512,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [correct-sse.h:16](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L16)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_sse_destroy](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L16)
 
 
@@ -536,10 +522,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@correct_convolutional_sse` | — |
-| `msg` | `const_uint8_t_ptr` | — |
+| `conv` | `@correct_convolutional_sse` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
+| `msg` | `const_uint8_t_ptr` | Uncoded message bytes to protect with the convolutional code. † |
 | `msg_len` | `size_t` | Length or extent of the data referenced by `msg`. † |
-| `encoded` | `@uint8_t` | — |
+| `encoded` | `@uint8_t` | Destination for packed encoded bits, including code-termination output. † |
 
 **LMX result type:** `size_t`.
 
@@ -569,8 +555,8 @@ Source: [correct-sse.h:20](https://github.com/quiet/libcorrect/blob/ee82e6673a80
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@correct_convolutional_sse` | — |
-| `msg_len` | `size_t` | — |
+| `conv` | `@correct_convolutional_sse` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
+| `msg_len` | `size_t` | Input message length in bytes; the returned encoded length is measured in bits. † |
 
 **LMX result type:** `size_t`.
 
@@ -590,8 +576,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [correct-sse.h:18](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_sse_encode_len](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L18)
 
 
@@ -602,10 +586,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `primitive_polynomial` | `uint16_t` | — |
-| `first_consecutive_root` | `uint8_t` | — |
-| `generator_root_gap` | `uint8_t` | — |
-| `num_roots` | `size_t` | — |
+| `primitive_polynomial` | `uint16_t` | Irreducible primitive polynomial defining the 8-bit-symbol finite field. † |
+| `first_consecutive_root` | `uint8_t` | Exponent of the first generator-polynomial root. † |
+| `generator_root_gap` | `uint8_t` | Exponent spacing between successive generator-polynomial roots. † |
+| `num_roots` | `size_t` | Number of generator roots, equal to the number of parity symbols. † |
 
 **LMX result type:** `@correct_reed_solomon`.
 
@@ -648,10 +632,10 @@ Source: [correct.h:183](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `@correct_reed_solomon` | — |
-| `encoded` | `const_uint8_t_ptr` | — |
+| `rs` | `@correct_reed_solomon` | Reed–Solomon code instance containing finite-field tables, generator roots, and parity/correction state. † |
+| `encoded` | `const_uint8_t_ptr` | Received codeword containing payload and parity bytes, possibly with errors. † |
 | `encoded_length` | `size_t` | Length or extent of the data referenced by `encoded`. † |
-| `msg` | `@uint8_t` | — |
+| `msg` | `@uint8_t` | Destination for the corrected payload bytes. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -694,12 +678,12 @@ Source: [correct.h:220](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `@correct_reed_solomon` | — |
-| `encoded` | `const_uint8_t_ptr` | — |
+| `rs` | `@correct_reed_solomon` | Reed–Solomon code instance containing finite-field tables, generator roots, and parity/correction state. † |
+| `encoded` | `const_uint8_t_ptr` | Received codeword containing payload and parity bytes, possibly with errors. † |
 | `encoded_length` | `size_t` | Length or extent of the data referenced by `encoded`. † |
-| `erasure_locations` | `const_uint8_t_ptr` | — |
-| `erasure_length` | `size_t` | — |
-| `msg` | `@uint8_t` | — |
+| `erasure_locations` | `const_uint8_t_ptr` | Known erased symbol positions within the supplied encoded block. † |
+| `erasure_length` | `size_t` | Number of known erased symbol positions. † |
+| `msg` | `@uint8_t` | Destination for the corrected payload bytes. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -750,7 +734,7 @@ Source: [correct.h:238](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `@correct_reed_solomon` | — |
+| `rs` | `@correct_reed_solomon` | Reed–Solomon code instance containing finite-field tables, generator roots, and parity/correction state. † |
 
 ```c
 void correct_reed_solomon_destroy ( correct_reed_solomon * rs )
@@ -780,10 +764,10 @@ Source: [correct.h:270](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `@correct_reed_solomon` | — |
-| `msg` | `const_uint8_t_ptr` | — |
+| `rs` | `@correct_reed_solomon` | Reed–Solomon code instance containing finite-field tables, generator roots, and parity/correction state. † |
+| `msg` | `const_uint8_t_ptr` | Payload message bytes to which Reed–Solomon parity is added. † |
 | `msg_length` | `size_t` | Length or extent of the data referenced by `msg`. † |
-| `encoded` | `@uint8_t` | — |
+| `encoded` | `@uint8_t` | Destination for payload bytes followed by Reed–Solomon parity. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -823,7 +807,7 @@ Source: [correct.h:203](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `num_decoded_bits` | `int` | — |
+| `num_decoded_bits` | `int` | Expected decoded bit count used to allocate the wrapper's output buffer. † |
 
 **LMX result type:** `@`.
 
@@ -857,7 +841,7 @@ Source: [fec_shim.c:161](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `num_decoded_bits` | `int` | — |
+| `num_decoded_bits` | `int` | Expected decoded bit count used to allocate the wrapper's output buffer. † |
 
 **LMX result type:** `@`.
 
@@ -889,7 +873,7 @@ Source: [fec_shim.c:185](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `num_decoded_bits` | `int` | — |
+| `num_decoded_bits` | `int` | Expected decoded bit count used to allocate the wrapper's output buffer. † |
 
 **LMX result type:** `@`.
 
@@ -921,7 +905,7 @@ Source: [fec_shim.c:209](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `num_decoded_bits` | `int` | — |
+| `num_decoded_bits` | `int` | Expected decoded bit count used to allocate the wrapper's output buffer. † |
 
 **LMX result type:** `@`.
 
@@ -953,10 +937,10 @@ Source: [fec_shim.c:233](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `@` | — |
-| `block` | `@uchar` | — |
-| `erasure_locations` | `@int` | — |
-| `num_erasures` | `int` | — |
+| `rs` | `@` | Compatibility wrapper containing the Reed–Solomon instance, shortened block sizes, padding, and work buffers. † |
+| `block` | `@uchar` | Received shortened codeword; corrected payload is written back at the start of this buffer. † |
+| `erasure_locations` | `@int` | Erasure positions in the full codeword coordinates; the wrapper subtracts its configured shortening pad. † |
+| `num_erasures` | `int` | Number of known erased symbol positions. † |
 
 ```c
 void decode_rs_char ( void * rs , unsigned char * block , int * erasure_locations , int num_erasures )
@@ -974,8 +958,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fec_shim.h:13](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L13)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: decode_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L13)
 
 
@@ -986,7 +968,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
 
 ```c
 void delete_viterbi27 ( void * vit )
@@ -1004,8 +986,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fec_shim.h:44](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L44)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: delete_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L44)
 
 
@@ -1016,7 +996,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
 
 ```c
 void delete_viterbi29 ( void * vit )
@@ -1034,8 +1014,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fec_shim.h:50](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: delete_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L50)
 
 
@@ -1046,7 +1024,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
 
 ```c
 void delete_viterbi39 ( void * vit )
@@ -1064,8 +1042,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fec_shim.h:56](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: delete_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L56)
 
 
@@ -1076,7 +1052,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
 
 ```c
 void delete_viterbi615 ( void * vit )
@@ -1094,8 +1070,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fec_shim.h:62](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L62)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: delete_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L62)
 
 
@@ -1106,9 +1080,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `@` | — |
-| `msg` | `const_uchar_ptr` | — |
-| `parity` | `@uchar` | — |
+| `rs` | `@` | Compatibility wrapper containing the Reed–Solomon instance, shortened block sizes, padding, and work buffers. † |
+| `msg` | `const_uchar_ptr` | Payload message bytes to which Reed–Solomon parity is added. † |
+| `parity` | `@uchar` | Destination for the generated parity symbols only. † |
 
 ```c
 void encode_rs_char ( void * rs , const unsigned char * msg , unsigned char * parity )
@@ -1126,8 +1100,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fec_shim.h:12](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L12)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: encode_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L12)
 
 
@@ -1138,7 +1110,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `@` | — |
+| `rs` | `@` | Compatibility wrapper containing the Reed–Solomon instance, shortened block sizes, padding, and work buffers. † |
 
 ```c
 void free_rs_char ( void * rs )
@@ -1156,8 +1128,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fec_shim.h:11](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L11)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: free_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L11)
 
 
@@ -1168,12 +1138,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `symbol_size` | `int` | — |
-| `primitive_polynomial` | `int` | — |
-| `first_consecutive_root` | `int` | — |
-| `root_gap` | `int` | — |
-| `number_roots` | `int` | — |
-| `pad` | `uint` | — |
+| `symbol_size` | `int` | Bits per Reed–Solomon symbol; the retained implementation accepts only 8. † |
+| `primitive_polynomial` | `int` | Irreducible primitive polynomial defining the 8-bit-symbol finite field. † |
+| `first_consecutive_root` | `int` | Exponent of the first generator-polynomial root. † |
+| `root_gap` | `int` | Exponent spacing between successive generator-polynomial roots. † |
+| `number_roots` | `int` | Number of generator roots, equal to the number of parity symbols. † |
+| `pad` | `uint` | Number of implicit leading symbols omitted to shorten the 255-symbol codeword. † |
 
 **LMX result type:** `@`.
 
@@ -1205,8 +1175,8 @@ Source: [fec_shim.h:8](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
-| `_mystery` | `int` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
+| `_mystery` | `int` | Compatibility argument ignored by this wrapper; it does not select a trellis endpoint state. † |
 
 **LMX result type:** `int`.
 
@@ -1224,9 +1194,7 @@ code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [fec_shim.h:41](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L41)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [fec_shim.h:41](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L41) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: init_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L41)
 
@@ -1238,8 +1206,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
-| `_mystery` | `int` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
+| `_mystery` | `int` | Compatibility argument ignored by this wrapper; it does not select a trellis endpoint state. † |
 
 **LMX result type:** `int`.
 
@@ -1257,9 +1225,7 @@ code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [fec_shim.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L47)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [fec_shim.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L47) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: init_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L47)
 
@@ -1271,8 +1237,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
-| `_mystery` | `int` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
+| `_mystery` | `int` | Compatibility argument ignored by this wrapper; it does not select a trellis endpoint state. † |
 
 **LMX result type:** `int`.
 
@@ -1290,9 +1256,7 @@ code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [fec_shim.h:53](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L53)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [fec_shim.h:53](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L53) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: init_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L53)
 
@@ -1304,8 +1268,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
-| `_mystery` | `int` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
+| `_mystery` | `int` | Compatibility argument ignored by this wrapper; it does not select a trellis endpoint state. † |
 
 **LMX result type:** `int`.
 
@@ -1323,9 +1287,7 @@ code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [fec_shim.h:59](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L59)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [fec_shim.h:59](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L59) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: init_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L59)
 
@@ -1337,7 +1299,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `uint` | — |
+| `x` | `uint` | Bit word whose population-count parity is calculated. † |
 
 **LMX result type:** `int`.
 
@@ -1377,9 +1339,9 @@ Source: [fec_shim.h:64](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
-| `encoded_soft` | `@uchar` | — |
-| `n_encoded_groups` | `int` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
+| `encoded_soft` | `@uchar` | Soft-decision byte for each received encoded bit. † |
+| `n_encoded_groups` | `int` | Number of groups of rate soft bits, including termination groups; the decoder receives this count times the inverse rate. † |
 
 **LMX result type:** `int`.
 
@@ -1399,8 +1361,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fec_shim.h:42](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: update_viterbi27_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L42)
 
 
@@ -1411,9 +1371,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
-| `encoded_soft` | `@uchar` | — |
-| `n_encoded_groups` | `int` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
+| `encoded_soft` | `@uchar` | Soft-decision byte for each received encoded bit. † |
+| `n_encoded_groups` | `int` | Number of groups of rate soft bits, including termination groups; the decoder receives this count times the inverse rate. † |
 
 **LMX result type:** `int`.
 
@@ -1433,8 +1393,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fec_shim.h:48](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: update_viterbi29_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L48)
 
 
@@ -1445,9 +1403,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
-| `encoded_soft` | `@uchar` | — |
-| `n_encoded_groups` | `int` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
+| `encoded_soft` | `@uchar` | Soft-decision byte for each received encoded bit. † |
+| `n_encoded_groups` | `int` | Number of groups of rate soft bits, including termination groups; the decoder receives this count times the inverse rate. † |
 
 **LMX result type:** `int`.
 
@@ -1467,8 +1425,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fec_shim.h:54](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: update_viterbi39_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L54)
 
 
@@ -1479,9 +1435,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vit` | `@` | — |
-| `encoded_soft` | `@uchar` | — |
-| `n_encoded_groups` | `int` | — |
+| `vit` | `@` | Viterbi compatibility state with the convolutional decoder and buffered decoded bytes. † |
+| `encoded_soft` | `@uchar` | Soft-decision byte for each received encoded bit. † |
+| `n_encoded_groups` | `int` | Number of groups of rate soft bits, including termination groups; the decoder receives this count times the inverse rate. † |
 
 **LMX result type:** `int`.
 
@@ -1500,7 +1456,5 @@ code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [fec_shim.h:60](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L60)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: update_viterbi615_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L60)

@@ -16,8 +16,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `func` | `c99_quad_1d_func` | Integrand callback evaluated by the quadrature routine. † |
-| `bound` | `double` | — |
-| `inf` | `int` | — |
+| `bound` | `double` | Finite endpoint of a semi-infinite integration interval; ignored for the whole real line. † |
+| `inf` | `int` | Interval selector: 1 for bound to +infinity, -1 for -infinity to bound, 2 for the whole real line. † |
 | `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
 | `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
@@ -131,8 +131,8 @@ Source: [c99_quad.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `func` | `c99_quad_nd_func` | Integrand callback evaluated by the quadrature routine. † |
-| `dim` | `int` | — |
-| `num_samples` | `int` | — |
+| `dim` | `int` | Number of coordinates in each multidimensional Sobol integration sample. † |
+| `num_samples` | `int` | Number of Sobol samples used to estimate the integral. † |
 | `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
@@ -204,8 +204,8 @@ Source: [lmx_quadpack.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
-| `boun` | `double` | — |
-| `inf` | `int` | — |
+| `boun` | `double` | Finite endpoint of a semi-infinite integration interval; ignored for the whole real line. † |
+| `inf` | `int` | Interval selector: 1 for bound to +infinity, -1 for -infinity to bound, 2 for the whole real line. † |
 | `a` | `double` | First endpoint of the integration interval. † |
 | `b` | `double` | Second endpoint of the integration interval. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
@@ -244,12 +244,12 @@ Source: [lmx_quadpack.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
-| `w` | `lmx_quadpack_G_K15W_w_callback` | — |
-| `p1` | `double` | — |
-| `p2` | `double` | — |
-| `p3` | `double` | — |
-| `p4` | `double` | — |
-| `kp` | `int` | — |
+| `w` | `lmx_quadpack_G_K15W_w_callback` | Weight evaluator called at quadrature points with p1 through p4 and kp; its value multiplies the integrand. † |
+| `p1` | `double` | Numeric weight-function parameter forwarded unchanged to w. † |
+| `p2` | `double` | Numeric weight-function parameter forwarded unchanged to w. † |
+| `p3` | `double` | Numeric weight-function parameter forwarded unchanged to w. † |
+| `p4` | `double` | Numeric weight-function parameter forwarded unchanged to w. † |
+| `kp` | `int` | Integer weight-function selector forwarded to w. † |
 | `a` | `double` | First endpoint of the integration interval. † |
 | `b` | `double` | Second endpoint of the integration interval. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
@@ -472,7 +472,7 @@ Source: [lmx_quadpack.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `b` | `double` | Second endpoint of the integration interval. † |
 | `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
 | `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
-| `irule` | `int` | — |
+| `irule` | `int` | Gauss–Kronrod rule selector from the available 15-, 21-, 31-, 41-, 51-, and 61-point rules. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
 | `neval` | `@int` | Number of integrand evaluations performed. † |
 | `ier` | `@int` | Status code reporting convergence or an integration problem. † |
@@ -511,7 +511,7 @@ Source: [lmx_quadpack.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `b` | `double` | Second endpoint of the integration interval. † |
 | `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
 | `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
-| `irule` | `int` | — |
+| `irule` | `int` | Gauss–Kronrod rule selector from the available 15-, 21-, 31-, 41-, 51-, and 61-point rules. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
 | `neval` | `@int` | Number of integrand evaluations performed. † |
 | `ier` | `@int` | Status code reporting convergence or an integration problem. † |
@@ -547,8 +547,8 @@ Source: [lmx_quadpack.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
-| `bound` | `double` | — |
-| `inf` | `int` | — |
+| `bound` | `double` | Finite endpoint of a semi-infinite integration interval; ignored for the whole real line. † |
+| `inf` | `int` | Interval selector: 1 for bound to +infinity, -1 for -infinity to bound, 2 for the whole real line. † |
 | `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
 | `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
@@ -587,8 +587,8 @@ Source: [lmx_quadpack.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
 | `a` | `double` | First endpoint of the integration interval. † |
 | `b` | `double` | Second endpoint of the integration interval. † |
-| `npts2` | `int` | — |
-| `points` | `@double` | — |
+| `npts2` | `int` | Number of supplied internal breakpoints plus two interval endpoints. † |
+| `points` | `@double` | Locations of internal singularities or discontinuities at which to split the interval. † |
 | `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
 | `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
@@ -665,7 +665,7 @@ Source: [lmx_quadpack.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
 | `a` | `double` | First endpoint of the integration interval. † |
 | `b` | `double` | Second endpoint of the integration interval. † |
-| `c` | `double` | — |
+| `c` | `double` | Location of the Cauchy principal-value pole in the weight 1/(x-c). † |
 | `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
 | `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
@@ -704,7 +704,7 @@ Source: [lmx_quadpack.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
 | `a` | `double` | First endpoint of the integration interval. † |
 | `b` | `double` | Second endpoint of the integration interval. † |
-| `c` | `double` | — |
+| `c` | `double` | Location of the Cauchy principal-value pole in the weight 1/(x-c). † |
 | `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
 | `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
@@ -743,7 +743,7 @@ Source: [lmx_quadpack.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
 | `a` | `double` | First endpoint of the integration interval. † |
 | `omega` | `double` | Frequency parameter of the oscillatory integration weight. † |
-| `integr` | `int` | — |
+| `integr` | `int` | Oscillatory weight selector: 1 for cosine, 2 for sine. † |
 | `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
 | `neval` | `@int` | Number of integrand evaluations performed. † |
@@ -781,17 +781,17 @@ Source: [lmx_quadpack.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
 | `a` | `double` | First endpoint of the integration interval. † |
 | `omega` | `double` | Frequency parameter of the oscillatory integration weight. † |
-| `integr` | `int` | — |
+| `integr` | `int` | Oscillatory weight selector: 1 for cosine, 2 for sine. † |
 | `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
-| `limlst` | `int` | — |
-| `maxp1` | `int` | — |
+| `limlst` | `int` | Maximum number of Fourier integration cycles stored and summed. † |
+| `maxp1` | `int` | Maximum number of interval-length levels whose Chebyshev moments can be cached. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
 | `neval` | `@int` | Number of integrand evaluations performed. † |
 | `ier` | `@int` | Status code reporting convergence or an integration problem. † |
-| `rslst` | `@double` | — |
-| `erlist` | `@double` | — |
-| `ierlst` | `@int` | — |
-| `chebmo` | `@@double` | — |
+| `rslst` | `@double` | Receives individual cycle integral estimates. † |
+| `erlist` | `@double` | Receives absolute-error estimates for individual cycles. † |
+| `ierlst` | `@int` | Receives diagnostic status codes for individual cycles. † |
+| `chebmo` | `@@double` | Reusable Chebyshev moment table indexed by interval-length level and moment order. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
@@ -826,7 +826,7 @@ Source: [lmx_quadpack.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `a` | `double` | First endpoint of the integration interval. † |
 | `b` | `double` | Second endpoint of the integration interval. † |
 | `omega` | `double` | Frequency parameter of the oscillatory integration weight. † |
-| `integr` | `int` | — |
+| `integr` | `int` | Oscillatory weight selector: 1 for cosine, 2 for sine. † |
 | `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
 | `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
@@ -865,9 +865,9 @@ Source: [lmx_quadpack.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
 | `a` | `double` | First endpoint of the integration interval. † |
 | `b` | `double` | Second endpoint of the integration interval. † |
-| `alfa` | `double` | — |
-| `beta` | `double` | — |
-| `wgtfunc` | `int` | — |
+| `alfa` | `double` | Algebraic exponent at the left endpoint in the weight (x-a)^alpha*(b-x)^beta. † |
+| `beta` | `double` | Algebraic exponent at the right endpoint in the weight (x-a)^alpha*(b-x)^beta. † |
+| `wgtfunc` | `int` | Endpoint-weight selector: 1 for algebraic only, 2 adds log(x-a), 3 adds log(b-x), 4 adds both. † |
 | `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
 | `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
@@ -906,9 +906,9 @@ Source: [lmx_quadpack.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
 | `a` | `double` | First endpoint of the integration interval. † |
 | `b` | `double` | Second endpoint of the integration interval. † |
-| `alfa` | `double` | — |
-| `beta` | `double` | — |
-| `wgtfunc` | `int` | — |
+| `alfa` | `double` | Algebraic exponent at the left endpoint in the weight (x-a)^alpha*(b-x)^beta. † |
+| `beta` | `double` | Algebraic exponent at the right endpoint in the weight (x-a)^alpha*(b-x)^beta. † |
+| `wgtfunc` | `int` | Endpoint-weight selector: 1 for algebraic only, 2 adds log(x-a), 3 adds log(b-x), 4 adds both. † |
 | `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
 | `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
@@ -947,9 +947,9 @@ Source: [lmx_quadpack.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
 | `a` | `double` | First endpoint of the integration interval. † |
 | `b` | `double` | Second endpoint of the integration interval. † |
-| `c` | `double` | — |
+| `c` | `double` | Location of the Cauchy principal-value pole in the weight 1/(x-c). † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
-| `krul` | `@int` | — |
+| `krul` | `@int` | Updated rule-use counter distinguishing ordinary Gauss–Kronrod evaluation from the singular Clenshaw–Curtis branch. † |
 | `neval` | `@int` | Number of integrand evaluations performed. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
@@ -985,16 +985,16 @@ Source: [lmx_quadpack.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `a` | `double` | First endpoint of the integration interval. † |
 | `b` | `double` | Second endpoint of the integration interval. † |
 | `omega` | `double` | Frequency parameter of the oscillatory integration weight. † |
-| `integr` | `int` | — |
-| `nrmom` | `int` | — |
-| `maxp1` | `int` | — |
-| `ksave` | `int` | — |
+| `integr` | `int` | Oscillatory weight selector: 1 for cosine, 2 for sine. † |
+| `nrmom` | `int` | Subdivision level identifying the current interval length for moment reuse. † |
+| `maxp1` | `int` | Maximum number of interval-length levels whose Chebyshev moments can be cached. † |
+| `ksave` | `int` | Reuse indicator allowing moments already computed for an equal-length neighboring interval. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
 | `neval` | `@int` | Number of integrand evaluations performed. † |
 | `resabs` | `@double` | Quadrature estimate of the integral of the absolute integrand. † |
 | `resasc` | `@double` | Quadrature estimate of the absolute deviation from the interval mean. † |
-| `momcom` | `@int` | — |
-| `chebmo` | `@@double` | — |
+| `momcom` | `@int` | Current number of computed moment levels, updated as new levels are cached. † |
+| `chebmo` | `@@double` | Reusable Chebyshev moment table indexed by interval-length level and moment order. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
@@ -1028,18 +1028,18 @@ Source: [lmx_quadpack.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
 | `a` | `double` | First endpoint of the integration interval. † |
 | `b` | `double` | Second endpoint of the integration interval. † |
-| `bl` | `double` | — |
-| `br` | `double` | — |
-| `alfa` | `double` | — |
-| `beta` | `double` | — |
-| `ri` | `double_array_parameter` | — |
-| `rj` | `double_array_parameter` | — |
-| `rg` | `double_array_parameter` | — |
-| `rh` | `double_array_parameter` | — |
+| `bl` | `double` | Left endpoint of the subinterval currently being integrated. † |
+| `br` | `double` | Right endpoint of the subinterval currently being integrated. † |
+| `alfa` | `double` | Algebraic exponent at the left endpoint in the weight (x-a)^alpha*(b-x)^beta. † |
+| `beta` | `double` | Algebraic exponent at the right endpoint in the weight (x-a)^alpha*(b-x)^beta. † |
+| `ri` | `double_array_parameter` | Precomputed left-endpoint algebraic Chebyshev moments used by endpoint quadrature. † |
+| `rj` | `double_array_parameter` | Precomputed right-endpoint algebraic Chebyshev moments used by endpoint quadrature. † |
+| `rg` | `double_array_parameter` | Precomputed left-endpoint logarithmic Chebyshev moments used by endpoint quadrature. † |
+| `rh` | `double_array_parameter` | Precomputed right-endpoint logarithmic Chebyshev moments used by endpoint quadrature. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
 | `resasc` | `@double` | Quadrature estimate of the absolute deviation from the interval mean. † |
-| `wgtfunc` | `int` | — |
-| `nev` | `@int` | — |
+| `wgtfunc` | `int` | Endpoint-weight selector: 1 for algebraic only, 2 adds log(x-a), 3 adds log(b-x), 4 adds both. † |
+| `nev` | `@int` | Receives the number of integrand evaluations used for this subinterval. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
@@ -1070,10 +1070,10 @@ Source: [lmx_quadpack.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@double` | — |
-| `fval` | `@double` | — |
-| `cheb12` | `@double` | — |
-| `cheb24` | `@double` | — |
+| `x` | `@double` | Eleven precomputed cosine nodes used in the degree-12/24 Chebyshev transform. † |
+| `fval` | `@double` | Twenty-five sampled function values, with endpoint weighting, overwritten as transform workspace. † |
+| `cheb12` | `@double` | Receives thirteen Chebyshev coefficients for the degree-12 approximation. † |
+| `cheb24` | `@double` | Receives twenty-five Chebyshev coefficients for the degree-24 approximation. † |
 
 ```c
 void lmx_quadpack_dqcheb ( double * x , double * fval , double * cheb12 , double * cheb24 )
@@ -1091,8 +1091,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
@@ -1103,11 +1101,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `@int` | — |
-| `epstab` | `double_array_parameter` | — |
+| `n` | `@int` | Zero-based index of the newest active epsilon-table entry, updated when the table is shortened. † |
+| `epstab` | `double_array_parameter` | Mutable epsilon-algorithm table of successive integral estimates and extrapolants. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
-| `res3la` | `double_array_parameter` | — |
-| `nres` | `@int` | — |
+| `res3la` | `double_array_parameter` | History of the last three extrapolated results used for error estimation. † |
+| `nres` | `@int` | Running count of extrapolation calls, incremented by this routine. † |
 
 **LMX result type:** `double`.
 
@@ -1125,7 +1123,7 @@ math\integrate\cquadpack\lmx_quadpack_dqext(input_n input_epstab input_abserr in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_quadpack.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L33)
+Source: [lmx_quadpack.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L33) · [dqext.c:4](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cquadpack/src/dqext.c#L4)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
@@ -1141,16 +1139,16 @@ Source: [lmx_quadpack.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `a` | `double` | First endpoint of the integration interval. † |
 | `b` | `double` | Second endpoint of the integration interval. † |
 | `omega` | `double` | Frequency parameter of the oscillatory integration weight. † |
-| `integr` | `int` | — |
+| `integr` | `int` | Oscillatory weight selector: 1 for cosine, 2 for sine. † |
 | `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
 | `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
-| `icall` | `int` | — |
-| `maxp1` | `int` | — |
+| `icall` | `int` | Call/reuse indicator: the first call initializes moment storage, later calls may reuse it. † |
+| `maxp1` | `int` | Maximum number of interval-length levels whose Chebyshev moments can be cached. † |
 | `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
 | `neval` | `@int` | Number of integrand evaluations performed. † |
 | `ier` | `@int` | Status code reporting convergence or an integration problem. † |
-| `momcom` | `@int` | — |
-| `chebmo` | `@@double` | — |
+| `momcom` | `@int` | Current number of computed moment levels, updated as new levels are cached. † |
+| `chebmo` | `@@double` | Reusable Chebyshev moment table indexed by interval-length level and moment order. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
@@ -1181,13 +1179,13 @@ Source: [lmx_quadpack.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `alfa` | `double` | — |
-| `beta` | `double` | — |
-| `ri` | `double_array_parameter` | — |
-| `rj` | `double_array_parameter` | — |
-| `rg` | `double_array_parameter` | — |
-| `rh` | `double_array_parameter` | — |
-| `wgtfunc` | `int` | — |
+| `alfa` | `double` | Algebraic exponent at the left endpoint in the weight (x-a)^alpha*(b-x)^beta. † |
+| `beta` | `double` | Algebraic exponent at the right endpoint in the weight (x-a)^alpha*(b-x)^beta. † |
+| `ri` | `double_array_parameter` | Storage for left-endpoint algebraic Chebyshev moments generated for endpoint quadrature. † |
+| `rj` | `double_array_parameter` | Storage for right-endpoint algebraic Chebyshev moments generated for endpoint quadrature. † |
+| `rg` | `double_array_parameter` | Storage for left-endpoint logarithmic Chebyshev moments generated for endpoint quadrature. † |
+| `rh` | `double_array_parameter` | Storage for right-endpoint logarithmic Chebyshev moments generated for endpoint quadrature. † |
+| `wgtfunc` | `int` | Endpoint-weight selector: 1 for algebraic only, 2 adds log(x-a), 3 adds log(b-x), 4 adds both. † |
 
 ```c
 void lmx_quadpack_dqmomo ( double alfa , double beta , double ri [ ] , double rj [ ] , double rg [ ] , double rh [ ] , int wgtfunc )
@@ -1204,8 +1202,6 @@ math\integrate\cquadpack\lmx_quadpack_dqmomo(input_alfa input_beta input_ri inpu
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lmx_quadpack.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L75)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
@@ -1255,13 +1251,13 @@ Source: [lmx_quadpack.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `limit` | `int` | — |
+| `limit` | `int` | Maximum number of adaptive subinterval entries in the error-ordering arrays. † |
 | `last` | `int` | Number of subintervals produced by the adaptive integration. † |
-| `maxerr` | `@int` | — |
-| `ermax` | `@double` | — |
-| `elist` | `double_array_parameter` | — |
-| `iord` | `int_array_parameter` | — |
-| `nrmax` | `@int` | — |
+| `maxerr` | `@int` | Index in elist of the selected largest remaining error, updated after reordering. † |
+| `ermax` | `@double` | Receives elist[maxerr], the error estimate selected for further subdivision. † |
+| `elist` | `double_array_parameter` | Absolute-error estimates for the current subintervals. † |
+| `iord` | `int_array_parameter` | Subinterval-index array maintained in descending error order. † |
+| `nrmax` | `@int` | Position within the ordered error-index list used to choose maxerr. † |
 
 ```c
 void lmx_quadpack_dqsort ( int limit , int last , int * maxerr , double * ermax , double elist [ ] , int iord [ ] , int * nrmax )
@@ -1289,12 +1285,12 @@ Source: [lmx_quadpack.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `double` | — |
-| `c` | `double` | — |
-| `p2` | `double` | — |
-| `p3` | `double` | — |
-| `p4` | `double` | — |
-| `kp` | `int` | — |
+| `x` | `double` | Integration coordinate at which the weight is evaluated. † |
+| `c` | `double` | Location of the Cauchy principal-value pole in the weight 1/(x-c). † |
+| `p2` | `double` | Unused compatibility slot in the common weight-callback signature. † |
+| `p3` | `double` | Unused compatibility slot in the common weight-callback signature. † |
+| `p4` | `double` | Unused compatibility slot in the common weight-callback signature. † |
+| `kp` | `int` | Unused selector retained for the common weight-callback signature. † |
 
 **LMX result type:** `double`.
 
@@ -1322,8 +1318,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
@@ -1334,12 +1328,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `double` | — |
+| `x` | `double` | Integration coordinate at which the weight is evaluated. † |
 | `omega` | `double` | Frequency parameter of the oscillatory integration weight. † |
-| `p2` | `double` | — |
-| `p3` | `double` | — |
-| `p4` | `double` | — |
-| `integr` | `int` | — |
+| `p2` | `double` | Unused compatibility slot in the common weight-callback signature. † |
+| `p3` | `double` | Unused compatibility slot in the common weight-callback signature. † |
+| `p4` | `double` | Unused compatibility slot in the common weight-callback signature. † |
+| `integr` | `int` | Oscillatory weight selector: 1 for cosine, 2 for sine. † |
 
 **LMX result type:** `double`.
 
@@ -1369,12 +1363,12 @@ Source: [lmx_quadpack.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `double` | — |
+| `x` | `double` | Integration coordinate at which the weight is evaluated. † |
 | `a` | `double` | First endpoint of the integration interval. † |
 | `b` | `double` | Second endpoint of the integration interval. † |
-| `alpha` | `double` | — |
-| `beta` | `double` | — |
-| `integr` | `int` | — |
+| `alpha` | `double` | Algebraic exponent at the left endpoint in the weight (x-a)^alpha*(b-x)^beta. † |
+| `beta` | `double` | Algebraic exponent at the right endpoint in the weight (x-a)^alpha*(b-x)^beta. † |
+| `integr` | `int` | Endpoint-weight selector: 1 for algebraic only, 2 adds log(x-a), 3 adds log(b-x), 4 adds both. † |
 
 **LMX result type:** `double`.
 

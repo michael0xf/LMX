@@ -46,8 +46,8 @@ document\json\jsmn\jsmn_init(input_parser)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `@jsmn_parser` | Состояние поэтапного выделения токенов JSON. † |
-| `js` | `const_char_ptr` | — |
-| `len` | `const_size_t` | — |
+| `js` | `const_char_ptr` | Исходные байты JSON для извлечения границ токенов. † |
+| `len` | `const_size_t` | Число доступных байтов исходного JSON. † |
 | `tokens` | `@jsmntok_t` | Токен JSON, описывающий значение и его положение во входном тексте. † |
 | `num_tokens` | `const_uint` | Количество элементов `tokens`. † |
 

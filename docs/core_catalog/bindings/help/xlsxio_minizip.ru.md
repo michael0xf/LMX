@@ -15,9 +15,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pfilefunc` | `@const_zlib_filefunc64_32_def` | — |
-| `filename` | `const_void_ptr` | — |
-| `mode` | `int` | — |
+| `pfilefunc` | `@const_zlib_filefunc64_32_def` | Таблица файловых функций ввода-вывода, объединяющая 32- и 64-битные open, seek, tell и их непрозрачный контекст. † |
+| `filename` | `const_void_ptr` | Имя файла, передаваемое выбранной функции открытия без изменений; представление определяется реализацией ввода-вывода. † |
+| `mode` | `int` | Маска ZLIB_FILEFUNC_MODE, выбирающая чтение или запись и открытие существующего либо создание файла. † |
 
 **Тип результата LMX:** `voidpf`.
 
@@ -51,10 +51,10 @@ archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pfilefunc` | `@const_zlib_filefunc64_32_def` | — |
-| `filestream` | `voidpf` | — |
-| `offset` | `ZPOS64_T` | — |
-| `origin` | `int` | — |
+| `pfilefunc` | `@const_zlib_filefunc64_32_def` | Таблица файловых функций ввода-вывода, объединяющая 32- и 64-битные open, seek, tell и их непрозрачный контекст. † |
+| `filestream` | `voidpf` | Дескриптор потока, возвращённый настроенной функцией открытия. † |
+| `offset` | `ZPOS64_T` | Смещение в байтах, передаваемое функции позиционирования относительно origin. † |
+| `origin` | `int` | Начало отсчёта позиции: начало, текущая позиция или конец согласно константам ZLIB_FILEFUNC_SEEK. † |
 
 **Тип результата LMX:** `long`.
 
@@ -74,8 +74,6 @@ archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input
 
 Источник: [ioapi.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L170)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
 
@@ -86,8 +84,8 @@ archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pfilefunc` | `@const_zlib_filefunc64_32_def` | — |
-| `filestream` | `voidpf` | — |
+| `pfilefunc` | `@const_zlib_filefunc64_32_def` | Таблица файловых функций ввода-вывода, объединяющая 32- и 64-битные open, seek, tell и их непрозрачный контекст. † |
+| `filestream` | `voidpf` | Дескриптор потока, возвращённый настроенной функцией открытия. † |
 
 **Тип результата LMX:** `ZPOS64_T`.
 
@@ -107,8 +105,6 @@ archive\minizip\call_ztell64(input_pfilefunc input_filestream)
 
 Источник: [ioapi.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L171)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
 
@@ -119,7 +115,7 @@ archive\minizip\call_ztell64(input_pfilefunc input_filestream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | — |
+| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | Выходная таблица функций, заполняемая стандартными операциями над C FILE. † |
 
 ```c
 void fill_fopen64_filefunc ( zlib_filefunc64_def * pzlib_filefunc_def )
@@ -137,8 +133,6 @@ archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
 
 Источник: [ioapi.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L149)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
 
@@ -149,7 +143,7 @@ archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pzlib_filefunc_def` | `@zlib_filefunc_def` | — |
+| `pzlib_filefunc_def` | `@zlib_filefunc_def` | Выходная таблица функций, заполняемая стандартными операциями над C FILE. † |
 
 ```c
 void fill_fopen_filefunc ( zlib_filefunc_def * pzlib_filefunc_def )
@@ -167,8 +161,6 @@ archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
 
 Источник: [ioapi.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L150)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
 
@@ -179,8 +171,8 @@ archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_filefunc64_32` | `@zlib_filefunc64_32_def` | — |
-| `p_filefunc32` | `@const_zlib_filefunc_def` | — |
+| `p_filefunc64_32` | `@zlib_filefunc64_32_def` | Выходная таблица функций смешанной разрядности, инициализируемая 32-битным интерфейсом. † |
+| `p_filefunc32` | `@const_zlib_filefunc_def` | Входные 32-битные функции файлового ввода-вывода для адаптации. † |
 
 ```c
 void fill_zlib_filefunc64_32_def_from_filefunc32 ( zlib_filefunc64_32_def * p_filefunc64_32 , const zlib_filefunc_def * p_filefunc32 )
@@ -197,8 +189,6 @@ archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_3
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ioapi.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L173)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -281,13 +271,13 @@ archive\minizip\unzCloseCurrentFile(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `pfile_info` | `@unz_file_info` | — |
-| `szFileName` | `@char` | — |
-| `fileNameBufferSize` | `uLong` | — |
-| `extraField` | `@` | — |
-| `extraFieldBufferSize` | `uLong` | — |
-| `szComment` | `@char` | — |
-| `commentBufferSize` | `uLong` | — |
+| `pfile_info` | `@unz_file_info` | Необязательные выходные сведения о текущем члене архива: метод, размеры, CRC, время и атрибуты. † |
+| `szFileName` | `@char` | Выходной буфер имени текущего члена архива. † |
+| `fileNameBufferSize` | `uLong` | Вместимость выходного буфера имени члена архива в байтах. † |
+| `extraField` | `@` | Выходной буфер дополнительного поля члена архива из центрального каталога. † |
+| `extraFieldBufferSize` | `uLong` | Вместимость выходного буфера дополнительного поля центрального каталога в байтах. † |
+| `szComment` | `@char` | Выходной буфер комментария текущего члена архива. † |
+| `commentBufferSize` | `uLong` | Вместимость выходного буфера комментария члена архива в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -318,13 +308,13 @@ archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileNa
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `pfile_info` | `@unz_file_info64` | — |
-| `szFileName` | `@char` | — |
-| `fileNameBufferSize` | `uLong` | — |
-| `extraField` | `@` | — |
-| `extraFieldBufferSize` | `uLong` | — |
-| `szComment` | `@char` | — |
-| `commentBufferSize` | `uLong` | — |
+| `pfile_info` | `@unz_file_info64` | Необязательные выходные сведения о текущем члене архива: метод, размеры, CRC, время и атрибуты. † |
+| `szFileName` | `@char` | Выходной буфер имени текущего члена архива. † |
+| `fileNameBufferSize` | `uLong` | Вместимость выходного буфера имени члена архива в байтах. † |
+| `extraField` | `@` | Выходной буфер дополнительного поля члена архива из центрального каталога. † |
+| `extraFieldBufferSize` | `uLong` | Вместимость выходного буфера дополнительного поля центрального каталога в байтах. † |
+| `szComment` | `@char` | Выходной буфер комментария текущего члена архива. † |
+| `commentBufferSize` | `uLong` | Вместимость выходного буфера комментария члена архива в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -389,7 +379,7 @@ archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `file_pos` | `@unz_file_pos` | — |
+| `file_pos` | `@unz_file_pos` | Получает текущую позицию центрального каталога и номер члена архива для последующего восстановления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -420,7 +410,7 @@ archive\minizip\unzGetFilePos(input_file input_file_pos)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `file_pos` | `@unz64_file_pos` | — |
+| `file_pos` | `@unz64_file_pos` | Получает текущую позицию центрального каталога и номер члена архива для последующего восстановления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -453,8 +443,8 @@ archive\minizip\unzGetFilePos64(input_file input_file_pos)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `szComment` | `@char` | — |
-| `uSizeBuf` | `uLong` | — |
+| `szComment` | `@char` | Выходной буфер общего комментария архива. † |
+| `uSizeBuf` | `uLong` | Вместимость выходного буфера комментария архива в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -491,7 +481,7 @@ archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `pglobal_info` | `@unz_global_info` | — |
+| `pglobal_info` | `@unz_global_info` | Получает число членов архива и длину общего комментария. † |
 
 **Тип результата LMX:** `int`.
 
@@ -524,7 +514,7 @@ archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `pglobal_info` | `@unz_global_info64` | — |
+| `pglobal_info` | `@unz_global_info64` | Получает число членов архива и длину общего комментария. † |
 
 **Тип результата LMX:** `int`.
 
@@ -557,8 +547,8 @@ archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `buf` | `voidp` | — |
-| `len` | `uint` | — |
+| `buf` | `voidp` | Выходной буфер дополнительного поля локального заголовка; NULL запрашивает размер без копирования. † |
+| `len` | `uint` | Вместимость выходного буфера локального дополнительного поля в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -662,7 +652,7 @@ archive\minizip\unzGetOffset64(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `file_pos` | `@unz_file_pos` | — |
+| `file_pos` | `@unz_file_pos` | Ранее сохранённые позиция центрального каталога и номер члена архива для восстановления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -693,7 +683,7 @@ archive\minizip\unzGoToFilePos(input_file input_file_pos)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `file_pos` | `@const_unz64_file_pos` | — |
+| `file_pos` | `@const_unz64_file_pos` | Ранее сохранённые позиция центрального каталога и номер члена архива для восстановления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -794,8 +784,8 @@ archive\minizip\unzGoToNextFile(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `szFileName` | `const_char_ptr` | — |
-| `iCaseSensitivity` | `int` | — |
+| `szFileName` | `const_char_ptr` | Имя члена архива для поиска в центральном каталоге, а не путь файловой системы. † |
+| `iCaseSensitivity` | `int` | Режим сравнения имён: 1 учитывает регистр, 2 игнорирует, 0 использует правило платформы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -864,7 +854,7 @@ archive\minizip\unzOpen(input_path)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `pzlib_filefunc_def` | `@zlib_filefunc_def` | — |
+| `pzlib_filefunc_def` | `@zlib_filefunc_def` | Необязательные функции файлового ввода-вывода и контекст для доступа к архиву. † |
 
 **Тип результата LMX:** `unzFile`.
 
@@ -896,8 +886,8 @@ archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const_void_ptr` | — |
-| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | — |
+| `path` | `const_void_ptr` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
+| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | Необязательные функции файлового ввода-вывода и контекст для доступа к архиву. † |
 
 **Тип результата LMX:** `unzFile`.
 
@@ -929,7 +919,7 @@ archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const_void_ptr` | — |
+| `path` | `const_void_ptr` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
 
 **Тип результата LMX:** `unzFile`.
 
@@ -948,8 +938,6 @@ archive\minizip\unzOpen64(input_path)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [unzip.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L168)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -994,9 +982,9 @@ archive\minizip\unzOpenCurrentFile(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `method` | `@int` | — |
-| `level` | `@int` | — |
-| `raw` | `int` | — |
+| `method` | `@int` | Получает записанный метод сжатия текущего члена архива. † |
+| `level` | `@int` | Необязательный результат уровня сжатия, определяемого по флагам члена архива. † |
+| `raw` | `int` | Ненулевое значение включает чтение сжатых байтов члена архива без распаковки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1029,9 +1017,9 @@ archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_ra
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `method` | `@int` | — |
-| `level` | `@int` | — |
-| `raw` | `int` | — |
+| `method` | `@int` | Получает записанный метод сжатия текущего члена архива. † |
+| `level` | `@int` | Необязательный результат уровня сжатия, определяемого по флагам члена архива. † |
+| `raw` | `int` | Ненулевое значение включает чтение сжатых байтов члена архива без распаковки. † |
 | `password` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
 
 **Тип результата LMX:** `int`.
@@ -1101,8 +1089,8 @@ archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `buf` | `voidp` | — |
-| `len` | `uint` | — |
+| `buf` | `voidp` | Буфер назначения для байтов, читаемых из открытого члена архива. † |
+| `len` | `uint` | Максимальное число байтов члена архива для копирования в выходной буфер. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1142,8 +1130,8 @@ archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
 | `file` | `const_char_ptr` | файл для восстановления |
 | `fileOut` | `const_char_ptr` | выходной файл после восстановления |
 | `fileOutTmp` | `const_char_ptr` | имя временного файла, используемое для восстановления |
-| `nRecovered` | `@uLong` | — |
-| `bytesRecovered` | `@uLong` | — |
+| `nRecovered` | `@uLong` | Получает число восстановленных записей архива. † |
+| `bytesRecovered` | `@uLong` | Получает число восстановленных байтов сжатых данных членов архива. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1176,7 +1164,7 @@ archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecov
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `pos` | `uLong` | — |
+| `pos` | `uLong` | Смещение в байтах в центральном каталоге, определяющее текущий член архива. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1207,7 +1195,7 @@ archive\minizip\unzSetOffset(input_file input_pos)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `pos` | `ZPOS64_T` | — |
+| `pos` | `ZPOS64_T` | Смещение в байтах в центральном каталоге, определяющее текущий член архива. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1239,9 +1227,9 @@ archive\minizip\unzSetOffset64(input_file input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fileName1` | `const_char_ptr` | — |
-| `fileName2` | `const_char_ptr` | — |
-| `iCaseSensitivity` | `int` | — |
+| `fileName1` | `const_char_ptr` | Одно из двух сравниваемых имён членов архива. † |
+| `fileName2` | `const_char_ptr` | Одно из двух сравниваемых имён членов архива. † |
+| `iCaseSensitivity` | `int` | Режим сравнения имён: 1 учитывает регистр, 2 игнорирует, 0 использует правило платформы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1374,7 +1362,7 @@ archive\minizip\unztell64(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Имя члена архива для поиска в центральном каталоге, а не путь файловой системы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1407,7 +1395,7 @@ archive\minizip\zipAlreadyThere(input_file input_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `global_comment` | `const_char_ptr` | — |
+| `global_comment` | `const_char_ptr` | Общий комментарий архива, записываемый при завершении ZIP. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1472,8 +1460,8 @@ archive\minizip\zipCloseFileInZip(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `uncompressed_size` | `uLong` | — |
-| `crc32` | `uLong` | — |
+| `uncompressed_size` | `uLong` | Исходный размер в байтах несжатого члена архива, переданного в уже сжатом виде. † |
+| `crc32` | `uLong` | CRC-32 исходных несжатых данных члена архива для итоговых метаданных ZIP. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1506,8 +1494,8 @@ archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_cr
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `uncompressed_size` | `ZPOS64_T` | — |
-| `crc32` | `uLong` | — |
+| `uncompressed_size` | `ZPOS64_T` | Исходный размер в байтах несжатого члена архива, переданного в уже сжатом виде. † |
+| `crc32` | `uLong` | CRC-32 исходных несжатых данных члена архива для итоговых метаданных ZIP. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1538,7 +1526,7 @@ archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pathname` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `append` | `int` | — |
+| `append` | `int` | Режим открытия: 0 создаёт архив, 1 добавляет новый архив после существующих байтов, 2 добавляет членов в существующий ZIP. † |
 
 **Тип результата LMX:** `zipFile`.
 
@@ -1569,9 +1557,9 @@ archive\minizip\zipOpen(input_pathname input_append)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pathname` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `append` | `int` | — |
-| `globalcomment` | `@zipcharpc` | — |
-| `pzlib_filefunc_def` | `@zlib_filefunc_def` | — |
+| `append` | `int` | Режим открытия: 0 создаёт архив, 1 добавляет новый архив после существующих байтов, 2 добавляет членов в существующий ZIP. † |
+| `globalcomment` | `@zipcharpc` | Необязательный выходной указатель на имеющийся комментарий архива при открытии для добавления. † |
+| `pzlib_filefunc_def` | `@zlib_filefunc_def` | Необязательные функции файлового ввода-вывода и контекст для доступа к архиву. † |
 
 **Тип результата LMX:** `zipFile`.
 
@@ -1603,10 +1591,10 @@ archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathname` | `const_void_ptr` | — |
-| `append` | `int` | — |
-| `globalcomment` | `@zipcharpc` | — |
-| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | — |
+| `pathname` | `const_void_ptr` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
+| `append` | `int` | Режим открытия: 0 создаёт архив, 1 добавляет новый архив после существующих байтов, 2 добавляет членов в существующий ZIP. † |
+| `globalcomment` | `@zipcharpc` | Необязательный выходной указатель на имеющийся комментарий архива при открытии для добавления. † |
+| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | Необязательные функции файлового ввода-вывода и контекст для доступа к архиву. † |
 
 **Тип результата LMX:** `zipFile`.
 
@@ -1626,8 +1614,6 @@ archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment inpu
 
 Источник: [zip.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L143)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
 
@@ -1638,10 +1624,10 @@ archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathname` | `const_void_ptr` | — |
-| `append` | `int` | — |
-| `globalcomment` | `@zipcharpc` | — |
-| `pzlib_filefunc64_32_def` | `@zlib_filefunc64_32_def` | — |
+| `pathname` | `const_void_ptr` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
+| `append` | `int` | Режим открытия: 0 создаёт архив, 1 добавляет новый архив после существующих байтов, 2 добавляет членов в существующий ZIP. † |
+| `globalcomment` | `@zipcharpc` | Необязательный выходной указатель на имеющийся комментарий архива при открытии для добавления. † |
+| `pzlib_filefunc64_32_def` | `@zlib_filefunc64_32_def` | Необязательные функции файлового ввода-вывода и контекст для доступа к архиву. † |
 
 **Тип результата LMX:** `zipFile`.
 
@@ -1661,8 +1647,6 @@ archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_p
 
 Источник: [zip.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L148)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
 
@@ -1673,8 +1657,8 @@ archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathname` | `const_void_ptr` | — |
-| `append` | `int` | — |
+| `pathname` | `const_void_ptr` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
+| `append` | `int` | Режим открытия: 0 создаёт архив, 1 добавляет новый архив после существующих байтов, 2 добавляет членов в существующий ZIP. † |
 
 **Тип результата LMX:** `zipFile`.
 
@@ -1694,8 +1678,6 @@ archive\minizip\zipOpen64(input_pathname input_append)
 
 Источник: [zip.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L118)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
 
@@ -1708,14 +1690,14 @@ archive\minizip\zipOpen64(input_pathname input_append)
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
 | `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
+| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
+| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
+| `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1747,15 +1729,15 @@ archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
 | `filename` | `const_char_ptr` | имя файла в zip (если будет использоваться NULL, '-'  без кавычек) |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `raw` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
+| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
+| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
+| `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
+| `raw` | `int` | Ненулевое значение означает передачу уже сжатых байтов; исходный размер и CRC задаются при закрытии члена архива. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1789,16 +1771,16 @@ archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
 | `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `raw` | `int` | — |
-| `zip64` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
+| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
+| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
+| `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
+| `raw` | `int` | Ненулевое значение означает передачу уже сжатых байтов; исходный размер и CRC задаются при закрытии члена архива. † |
+| `zip64` | `int` | Запрашивает расширенное поле ZIP64 локального заголовка; обязательно при несжатом размере от 0xffffffff байтов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1830,20 +1812,20 @@ archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi in
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
 | `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `raw` | `int` | — |
-| `windowBits` | `int` | — |
-| `memLevel` | `int` | — |
-| `strategy` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
+| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
+| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
+| `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
+| `raw` | `int` | Ненулевое значение означает передачу уже сжатых байтов; исходный размер и CRC задаются при закрытии члена архива. † |
+| `windowBits` | `int` | Настройка окна истории DEFLATE для deflateInit2; поток члена ZIP не содержит обрамления zlib. † |
+| `memLevel` | `int` | Уровень памяти компрессора, передаваемый deflateInit2. † |
+| `strategy` | `int` | Стратегия сжатия DEFLATE для deflateInit2. † |
 | `password` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
-| `crcForCrypting` | `uLong` | — |
+| `crcForCrypting` | `uLong` | CRC-32 несжатого члена архива для формирования заголовка традиционного шифрования ZIP. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1877,21 +1859,21 @@ archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
 | `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `raw` | `int` | — |
-| `windowBits` | `int` | — |
-| `memLevel` | `int` | — |
-| `strategy` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
+| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
+| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
+| `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
+| `raw` | `int` | Ненулевое значение означает передачу уже сжатых байтов; исходный размер и CRC задаются при закрытии члена архива. † |
+| `windowBits` | `int` | Настройка окна истории DEFLATE для deflateInit2; поток члена ZIP не содержит обрамления zlib. † |
+| `memLevel` | `int` | Уровень памяти компрессора, передаваемый deflateInit2. † |
+| `strategy` | `int` | Стратегия сжатия DEFLATE для deflateInit2. † |
 | `password` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
-| `crcForCrypting` | `uLong` | — |
-| `zip64` | `int` | — |
+| `crcForCrypting` | `uLong` | CRC-32 несжатого члена архива для формирования заголовка традиционного шифрования ZIP. † |
+| `zip64` | `int` | Запрашивает расширенное поле ZIP64 локального заголовка; обязательно при несжатом размере от 0xffffffff байтов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1923,22 +1905,22 @@ archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi in
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
 | `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `raw` | `int` | — |
-| `windowBits` | `int` | — |
-| `memLevel` | `int` | — |
-| `strategy` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
+| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
+| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
+| `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
+| `raw` | `int` | Ненулевое значение означает передачу уже сжатых байтов; исходный размер и CRC задаются при закрытии члена архива. † |
+| `windowBits` | `int` | Настройка окна истории DEFLATE для deflateInit2; поток члена ZIP не содержит обрамления zlib. † |
+| `memLevel` | `int` | Уровень памяти компрессора, передаваемый deflateInit2. † |
+| `strategy` | `int` | Стратегия сжатия DEFLATE для deflateInit2. † |
 | `password` | `const_char_ptr` | пароль шифрования (NULL для отсутствия шифрования) |
 | `crcForCrypting` | `uLong` | crc файла для сжатия (необходим для шифрования) |
-| `versionMadeBy` | `uLong` | — |
-| `flagBase` | `uLong` | — |
+| `versionMadeBy` | `uLong` | Значение поля Version made by в центральном каталоге ZIP. † |
+| `flagBase` | `uLong` | Базовые флаги общего назначения ZIP, объединяемые с флагами сжатия и шифрования. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1972,23 +1954,23 @@ archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
 | `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `raw` | `int` | — |
-| `windowBits` | `int` | — |
-| `memLevel` | `int` | — |
-| `strategy` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
+| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
+| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
+| `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
+| `raw` | `int` | Ненулевое значение означает передачу уже сжатых байтов; исходный размер и CRC задаются при закрытии члена архива. † |
+| `windowBits` | `int` | Настройка окна истории DEFLATE для deflateInit2; поток члена ZIP не содержит обрамления zlib. † |
+| `memLevel` | `int` | Уровень памяти компрессора, передаваемый deflateInit2. † |
+| `strategy` | `int` | Стратегия сжатия DEFLATE для deflateInit2. † |
 | `password` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
-| `crcForCrypting` | `uLong` | — |
-| `versionMadeBy` | `uLong` | — |
-| `flagBase` | `uLong` | — |
-| `zip64` | `int` | — |
+| `crcForCrypting` | `uLong` | CRC-32 несжатого члена архива для формирования заголовка традиционного шифрования ZIP. † |
+| `versionMadeBy` | `uLong` | Значение поля Version made by в центральном каталоге ZIP. † |
+| `flagBase` | `uLong` | Базовые флаги общего назначения ZIP, объединяемые с флагами сжатия и шифрования. † |
+| `zip64` | `int` | Запрашивает расширенное поле ZIP64 локального заголовка; обязательно при несжатом размере от 0xffffffff байтов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2024,15 +2006,15 @@ archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi in
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
 | `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | — |
-| `extrafield_local` | `const_void_ptr` | — |
-| `size_extrafield_local` | `uInt` | — |
-| `extrafield_global` | `const_void_ptr` | — |
-| `size_extrafield_global` | `uInt` | — |
-| `comment` | `const_char_ptr` | — |
-| `method` | `int` | — |
-| `level` | `int` | — |
-| `zip64` | `int` | — |
+| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
+| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
+| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
+| `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
+| `zip64` | `int` | Запрашивает расширенное поле ZIP64 локального заголовка; обязательно при несжатом размере от 0xffffffff байтов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2062,9 +2044,9 @@ archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pData` | `@char` | — |
-| `dataLen` | `@int` | — |
-| `sHeader` | `short` | — |
+| `pData` | `@char` | Буфер дополнительного поля, изменяемый на месте при удалении блоков с указанным идентификатором. † |
+| `dataLen` | `@int` | Длина дополнительного поля в байтах на входе, обновляемая после удаления подходящих блоков. † |
+| `sHeader` | `short` | Идентификатор удаляемого дополнительного поля, например 0x0001 для ZIP64. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2097,8 +2079,8 @@ archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `buf` | `const_void_ptr` | — |
-| `len` | `uint` | — |
+| `buf` | `const_void_ptr` | Входные данные члена архива для записи; в режиме raw они уже сжаты. † |
+| `len` | `uint` | Число входных байтов для записи в текущий член архива. † |
 
 **Тип результата LMX:** `int`.
 

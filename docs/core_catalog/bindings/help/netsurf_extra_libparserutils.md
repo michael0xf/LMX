@@ -244,7 +244,7 @@ Source: [buffer.c:166](https://github.com/netsurf-browser/libparserutils/blob/c9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@parserutils_buffer` | — |
+| `buffer` | `@parserutils_buffer` | Resizable buffer whose storage is relocated in debug builds while its contents are preserved, to expose stale-pointer assumptions. † |
 
 **LMX result type:** `parserutils_error`.
 
@@ -263,8 +263,6 @@ text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [buffer.h:42](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L42)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_buffer_randomise](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L42)
 

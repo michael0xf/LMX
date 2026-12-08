@@ -81,8 +81,8 @@ Source: [utf8.h:238](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
-| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | Writable zero-terminated UTF-8 destination string with capacity for the appended bytes. † |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | Zero-terminated UTF-8 source string whose bytes are appended. † |
 
 **LMX result type:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
@@ -115,8 +115,8 @@ Source: [utf8.h:138](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `@utf8_int8_t` | UTF-8 encoded character data. † |
-| `chr` | `utf8_int32_t` | — |
-| `n` | `size_t` | — |
+| `chr` | `utf8_int32_t` | Unicode code point to encode, locate or inspect. † |
+| `n` | `size_t` | Number of writable bytes remaining for the encoded code point. † |
 
 **LMX result type:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
@@ -149,7 +149,7 @@ Source: [utf8.h:270](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `src` | `@const_utf8_int8_t` | UTF-8 encoded character data. † |
-| `chr` | `utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | Unicode code point to encode, locate or inspect. † |
 
 **LMX result type:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
@@ -214,8 +214,8 @@ Source: [utf8.h:146](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
-| `out_codepoint` | `utf8_int32_t_ptr_utf8_restrict` | — |
+| `str` | `const_utf8_int8_t_ptr_utf8_restrict` | Position in a UTF-8 string from which the current code point is decoded before moving to the next or previous one. † |
+| `out_codepoint` | `utf8_int32_t_ptr_utf8_restrict` | Receives the decoded Unicode code point. † |
 
 **LMX result type:** `@utf8_nonnull_utf8_int8_t`.
 
@@ -279,7 +279,7 @@ Source: [utf8.h:263](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chr` | `utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | Unicode code point to encode, locate or inspect. † |
 
 **LMX result type:** `size_t`.
 
@@ -435,7 +435,7 @@ Source: [utf8.h:160](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `src` | `@const_utf8_int8_t` | UTF-8 encoded character data. † |
-| `alloc_func_ptr` | `utf8dup_ex_alloc_func_ptr_callback` | — |
+| `alloc_func_ptr` | `utf8dup_ex_alloc_func_ptr_callback` | Optional allocation callback used to obtain storage for the duplicated UTF-8 string. † |
 | `user_data` | `@utf8_int8_t` | UTF-8 encoded character data. † |
 
 **LMX result type:** `@utf8_weak_utf8_int8_t`.
@@ -492,7 +492,7 @@ Source: [utf8.h:540](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chr` | `utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | Unicode code point to encode, locate or inspect. † |
 
 **LMX result type:** `int`.
 
@@ -524,7 +524,7 @@ Source: [utf8.h:277](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chr` | `utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | Unicode code point to encode, locate or inspect. † |
 
 **LMX result type:** `int`.
 
@@ -588,7 +588,7 @@ Source: [utf8.h:164](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `utf8_int8_t_ptr_utf8_restrict` | — |
+| `str` | `utf8_int8_t_ptr_utf8_restrict` | Mutable UTF-8 string whose supported letters are converted to lowercase in place. † |
 
 **LMX result type:** `utf8_nonnull_utf8_weak_void`.
 
@@ -620,7 +620,7 @@ Source: [utf8.h:283](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cp` | `utf8_int32_t` | — |
+| `cp` | `utf8_int32_t` | Unicode code point mapped to the corresponding supported lowercase or uppercase form. † |
 
 **LMX result type:** `utf8_int32_t`.
 
@@ -653,7 +653,7 @@ Source: [utf8.h:289](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `@utf8_int8_t` | UTF-8 encoded character data. † |
-| `replacement` | `const_utf8_int32_t` | — |
+| `replacement` | `const_utf8_int32_t` | One-byte replacement code point used to overwrite invalid UTF-8 input sequences. † |
 
 **LMX result type:** `utf8_nonnull_utf8_weak_int`.
 
@@ -687,7 +687,7 @@ Source: [utf8.h:252](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 |---|---|---|
 | `src1` | `@const_utf8_int8_t` | UTF-8 encoded character data. † |
 | `src2` | `@const_utf8_int8_t` | UTF-8 encoded character data. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Maximum number of source bytes examined or copied; this is not a code-point count. † |
 
 **LMX result type:** `utf8_nonnull_utf8_pure_int`.
 
@@ -719,9 +719,9 @@ Source: [utf8.h:172](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
-| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
-| `n` | `size_t` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | Writable zero-terminated UTF-8 destination string with capacity for the appended bytes. † |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | Zero-terminated UTF-8 source string whose bytes are appended. † |
+| `n` | `size_t` | Maximum number of source bytes to append, excluding the added terminating zero. † |
 
 **LMX result type:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
@@ -755,7 +755,7 @@ Source: [utf8.h:178](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 |---|---|---|
 | `src1` | `@const_utf8_int8_t` | UTF-8 encoded character data. † |
 | `src2` | `@const_utf8_int8_t` | UTF-8 encoded character data. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Maximum number of source bytes examined or copied; this is not a code-point count. † |
 
 **LMX result type:** `utf8_nonnull_utf8_pure_int`.
 
@@ -789,7 +789,7 @@ Source: [utf8.h:185](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 |---|---|---|
 | `dst` | `utf8_int8_t_ptr_utf8_restrict` | Destination storage for the operation result. † |
 | `src` | `const_utf8_int8_t_ptr_utf8_restrict` | Source data used by the operation. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Destination copy limit in bytes; copying is shortened to preserve a complete UTF-8 sequence and termination. † |
 
 **LMX result type:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
@@ -822,7 +822,7 @@ Source: [utf8.h:191](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `src` | `@const_utf8_int8_t` | UTF-8 encoded character data. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Maximum number of source bytes examined or copied; this is not a code-point count. † |
 
 **LMX result type:** `@utf8_weak_utf8_int8_t`.
 
@@ -857,8 +857,8 @@ Source: [utf8.h:201](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `src` | `@const_utf8_int8_t` | UTF-8 encoded character data. † |
-| `n` | `size_t` | — |
-| `alloc_func_ptr` | `utf8ndup_ex_alloc_func_ptr_callback` | — |
+| `n` | `size_t` | Maximum number of source bytes examined or copied; this is not a code-point count. † |
+| `alloc_func_ptr` | `utf8ndup_ex_alloc_func_ptr_callback` | Optional allocation callback used to obtain storage for the duplicated UTF-8 string. † |
 | `user_data` | `@utf8_int8_t` | UTF-8 encoded character data. † |
 
 **LMX result type:** `@utf8_weak_utf8_int8_t`.
@@ -894,7 +894,7 @@ Source: [utf8.h:309](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `@const_utf8_int8_t` | UTF-8 encoded character data. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Maximum number of source bytes examined or copied; this is not a code-point count. † |
 
 **LMX result type:** `utf8_nonnull_utf8_pure_size_t`.
 
@@ -927,7 +927,7 @@ Source: [utf8.h:168](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `@const_utf8_int8_t` | UTF-8 encoded character data. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Maximum number of source bytes examined or copied; this is not a code-point count. † |
 
 **LMX result type:** `utf8_nonnull_utf8_pure_size_t`.
 
@@ -960,7 +960,7 @@ Source: [utf8.h:224](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `@const_utf8_int8_t` | UTF-8 encoded character data. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Maximum number of source bytes examined or copied; this is not a code-point count. † |
 
 **LMX result type:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
@@ -1026,7 +1026,7 @@ Source: [utf8.h:207](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `src` | `@const_utf8_int8_t` | UTF-8 encoded character data. † |
-| `chr` | `int` | — |
+| `chr` | `int` | Unicode code point to encode, locate or inspect. † |
 
 **LMX result type:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
@@ -1058,8 +1058,8 @@ Source: [utf8.h:212](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
-| `out_codepoint` | `utf8_int32_t_ptr_utf8_restrict` | — |
+| `str` | `const_utf8_int8_t_ptr_utf8_restrict` | Position in a UTF-8 string from which the current code point is decoded before moving to the next or previous one. † |
+| `out_codepoint` | `utf8_int32_t_ptr_utf8_restrict` | Receives the decoded Unicode code point. † |
 
 **LMX result type:** `@utf8_nonnull_utf8_int8_t`.
 
@@ -1221,7 +1221,7 @@ Source: [utf8.h:234](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `utf8_int8_t_ptr_utf8_restrict` | — |
+| `str` | `utf8_int8_t_ptr_utf8_restrict` | Mutable UTF-8 string whose supported letters are converted to uppercase in place. † |
 
 **LMX result type:** `utf8_nonnull_utf8_weak_void`.
 
@@ -1253,7 +1253,7 @@ Source: [utf8.h:286](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cp` | `utf8_int32_t` | — |
+| `cp` | `utf8_int32_t` | Unicode code point mapped to the corresponding supported lowercase or uppercase form. † |
 
 **LMX result type:** `utf8_int32_t`.
 

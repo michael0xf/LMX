@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_a98b7ab22c3a203c"></a>
 ## `msf_gif_begin`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@MsfGifState` | — |
+| `handle` | `@MsfGifState` | GIF encoder state for the animation being assembled. † |
 | `width` | `int` | Image width in pixels. |
 | `height` | `int` | Image height in pixels. |
 
@@ -33,7 +35,7 @@ image\msf_gif\msf_gif_begin(input_handle input_width input_height)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [msf_gif.h:114](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L114) · [msf_gif.h:119](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119)
+Source: [msf_gif.h:114](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L114) · [msf_gif.h:119](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119) · [msf_gif.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L119)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_begin](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119)
 
@@ -45,11 +47,11 @@ Source: [msf_gif.h:114](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@MsfGifState` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
-| `func` | `MsfGifFileWriteFunc` | — |
-| `filePointer` | `@` | — |
+| `handle` | `@MsfGifState` | GIF encoder state for the animation being assembled. † |
+| `width` | `int` | Animation image width in pixels. † |
+| `height` | `int` | Animation image height in pixels. † |
+| `func` | `MsfGifFileWriteFunc` | Callback that writes encoded GIF bytes to the output stream. † |
+| `filePointer` | `@` | Output-stream context passed to the write callback. † |
 
 **LMX result type:** `int`.
 
@@ -69,7 +71,7 @@ image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [msf_gif.h:162](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L162) · [msf_gif.h:176](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L176)
+Source: [msf_gif.h:162](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L162) · [msf_gif.h:176](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L176) · [msf_gif.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L176)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_begin_to_file](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L176)
 
@@ -81,7 +83,7 @@ Source: [msf_gif.h:162](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@MsfGifState` | — |
+| `handle` | `@MsfGifState` | GIF encoder state for the animation being assembled. † |
 
 **LMX result type:** `MsfGifResult`.
 
@@ -100,7 +102,7 @@ image\msf_gif\msf_gif_end(input_handle)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [msf_gif.h:140](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L140) · [msf_gif.h:144](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L144)
+Source: [msf_gif.h:140](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L140) · [msf_gif.h:144](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L144) · [msf_gif.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L144)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_end](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L144)
 
@@ -112,7 +114,7 @@ Source: [msf_gif.h:140](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@MsfGifState` | — |
+| `handle` | `@MsfGifState` | GIF encoder state for the animation being assembled. † |
 
 **LMX result type:** `int`.
 
@@ -130,9 +132,7 @@ image\msf_gif\msf_gif_end_to_file(input_handle)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [msf_gif.h:178](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L178)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [msf_gif.h:178](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L178) · [msf_gif.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L178)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_end_to_file](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L178)
 
@@ -144,7 +144,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@MsfGifState` | — |
+| `handle` | `@MsfGifState` | GIF encoder state for the animation being assembled. † |
 | `pixelData` | `@uint8_t` | Pointer to raw framebuffer data. Rows must be contiguous in memory, in RGBA8 format (or BGRA8 if you have set `msf_gif_bgra_flag = true`). Note: This function does NOT free `pixelData`. You must free it yourself afterwards. |
 | `centiSecondsPerFrame` | `int` | How many hundredths of a second this frame should be displayed for. Note: This being specified in centiseconds is a limitation of the GIF format. |
 | `quality` | `int` | This parameter limits the maximum color accuracy for quantization. Actual color accuracy varies dynamically based on how many colors are used in the frame. `quality` is clamped between 1 and 16. The recommended default is 16. Lowering this value can result in smaller gifs and slightly faster exports, but the resulting gifs may look noticeably worse with a more extreme dither pattern. |
@@ -166,7 +166,7 @@ image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFr
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [msf_gif.h:121](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L121) · [msf_gif.h:138](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L138)
+Source: [msf_gif.h:121](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L121) · [msf_gif.h:138](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L138) · [msf_gif.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L138)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_frame](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L138)
 
@@ -178,11 +178,11 @@ Source: [msf_gif.h:121](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@MsfGifState` | — |
-| `pixelData` | `@uint8_t` | — |
-| `centiSecondsPerFrame` | `int` | — |
-| `quality` | `int` | — |
-| `pitchInBytes` | `int` | — |
+| `handle` | `@MsfGifState` | GIF encoder state for the animation being assembled. † |
+| `pixelData` | `@uint8_t` | Frame pixels in RGBA8, or BGRA8 when the library BGRA flag is enabled. † |
+| `centiSecondsPerFrame` | `int` | Display duration of this frame in hundredths of a second. † |
+| `quality` | `int` | Requested GIF color-quantization quality. † |
+| `pitchInBytes` | `int` | Byte distance between consecutive rows of the frame pixels. † |
 
 **LMX result type:** `int`.
 
@@ -200,9 +200,7 @@ image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSeco
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [msf_gif.h:177](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L177)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [msf_gif.h:177](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L177) · [msf_gif.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L177)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_frame_to_file](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L177)
 

@@ -15,11 +15,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@PFFASTCONV_Setup` | — |
-| `input` | `const_float_ptr` | — |
+| `s` | `@PFFASTCONV_Setup` | Настройка свёртки с преобразованным фильтром, планом FFT и внутренними рабочими буферами. † |
+| `input` | `const_float_ptr` | Входные отсчёты для фильтрации; необработанный остаток сохраняется для следующего вызова. † |
 | `inputLen` | `int` | Длина или размер данных, на которые ссылается `input`. † |
-| `output` | `@float` | — |
-| `applyFlush` | `int` | — |
+| `output` | `@float` | Буфер отсчётов, полученных свёрткой. † |
+| `applyFlush` | `int` | Обработать оставшийся хвост входа, даже если он не заполняет обычный рабочий блок. † |
 
 **Тип результата LMX:** `int`.
 
@@ -66,7 +66,7 @@ math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@PFFASTCONV_Setup` | — |
+| `arg1` | `@PFFASTCONV_Setup` | Настройка свёртки с преобразованным фильтром, планом FFT и внутренними рабочими буферами. † |
 
 ```c
 PFFASTCONV_EXPORT void pffastconv_destroy_setup ( PFFASTCONV_Setup * )
@@ -82,9 +82,7 @@ math\transform\pffft\pffastconv_destroy_setup(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pffastconv.h:147](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L147)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pffastconv.h:147](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L147) · [pffastconv.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pffft/src/pffastconv.c#L128)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: pffft: pffastconv_destroy_setup](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L147)
 
@@ -96,7 +94,7 @@ math\transform\pffft\pffastconv_destroy_setup(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Блок, полученный соответствующим выровненным распределителем. † |
 
 ```c
 PFFASTCONV_EXPORT void pffastconv_free ( void * )
@@ -112,9 +110,7 @@ math\transform\pffft\pffastconv_free(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pffastconv.h:177](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L177)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pffastconv.h:177](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L177) · [pffastconv.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pffft/src/pffastconv.c#L32)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: pffft: pffastconv_free](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L177)
 
@@ -126,7 +122,7 @@ math\transform\pffft\pffastconv_free(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nb_bytes` | `size_t` | — |
+| `nb_bytes` | `size_t` | Требуемый размер выровненного блока памяти в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -158,10 +154,10 @@ math\transform\pffft\pffastconv_malloc(input_nb_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filterCoeffs` | `const_float_ptr` | — |
-| `filterLen` | `int` | — |
-| `blockLen` | `@int` | — |
-| `flags` | `int` | — |
+| `filterCoeffs` | `const_float_ptr` | Временные коэффициенты фильтра свёртки либо корреляции при соответствующем флаге. † |
+| `filterLen` | `int` | Число коэффициентов фильтра. † |
+| `blockLen` | `@int` | Запрошенная длина рабочего блока на входе; принимает скорректированную длину для FFT-свёртки. † |
+| `flags` | `int` | Маска PFFASTCONV_* для порядка данных, прямых буферов, симметрии фильтра и режима корреляции. † |
 
 **Тип результата LMX:** `@PFFASTCONV_Setup`.
 
@@ -221,7 +217,7 @@ PFFASTCONV_EXPORT int pffastconv_simd_size ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Блок, полученный соответствующим выровненным распределителем. † |
 
 ```c
 PFFFT_EXPORT void pffft_aligned_free ( void * )
@@ -237,9 +233,7 @@ math\transform\pffft\pffft_aligned_free(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pffft.h:320](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L320)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pffft.h:320](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L320) · [pffft_common.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pffft/src/pffft_common.c#L48)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: pffft: pffft_aligned_free](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L320)
 
@@ -251,7 +245,7 @@ math\transform\pffft\pffft_aligned_free(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nb_bytes` | `size_t` | — |
+| `nb_bytes` | `size_t` | Требуемый размер выровненного блока памяти в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -283,7 +277,7 @@ math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@PFFFT_Setup` | — |
+| `arg1` | `@PFFFT_Setup` | План FFT, полученный соответствующей функцией new_setup. † |
 
 ```c
 PFFFT_EXPORT void pffft_destroy_setup ( PFFFT_Setup * )
@@ -301,8 +295,6 @@ math\transform\pffft\pffft_destroy_setup(input_arg1)
 
 Источник: [pffft.h:135](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L135)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: pffft: pffft_destroy_setup](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L135)
 
 
@@ -313,7 +305,7 @@ math\transform\pffft\pffft_destroy_setup(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Длина преобразования в отсчётах либо длина, проверяемая или округляемая вспомогательной функцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -345,8 +337,8 @@ math\transform\pffft\pffft_is_power_of_two(input_N)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
-| `cplx` | `pffft_transform_t` | — |
+| `N` | `int` | Длина преобразования в отсчётах либо длина, проверяемая или округляемая вспомогательной функцией. † |
+| `cplx` | `pffft_transform_t` | Режим преобразования PFFFT_REAL либо PFFFT_COMPLEX. † |
 
 **Тип результата LMX:** `int`.
 
@@ -378,7 +370,7 @@ math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `transform` | `pffft_transform_t` | — |
+| `transform` | `pffft_transform_t` | Режим преобразования PFFFT_REAL либо PFFFT_COMPLEX. † |
 
 **Тип результата LMX:** `int`.
 
@@ -410,8 +402,8 @@ math\transform\pffft\pffft_min_fft_size(input_transform)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
-| `cplx` | `pffft_transform_t` | — |
+| `N` | `int` | Длина преобразования в отсчётах либо длина, проверяемая или округляемая вспомогательной функцией. † |
+| `cplx` | `pffft_transform_t` | Режим преобразования PFFFT_REAL либо PFFFT_COMPLEX. † |
 | `higher` | `int` | bool-flag для поиска ближайшего более высокого значения; остальное ниже. |
 
 **Тип результата LMX:** `int`.
@@ -444,8 +436,8 @@ math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_highe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
-| `transform` | `pffft_transform_t` | — |
+| `N` | `int` | Длина преобразования в отсчётах либо длина, проверяемая или округляемая вспомогательной функцией. † |
+| `transform` | `pffft_transform_t` | Режим преобразования PFFFT_REAL либо PFFFT_COMPLEX. † |
 
 **Тип результата LMX:** `@PFFFT_Setup`.
 
@@ -477,7 +469,7 @@ math\transform\pffft\pffft_new_setup(input_N input_transform)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Длина преобразования в отсчётах либо длина, проверяемая или округляемая вспомогательной функцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -569,11 +561,11 @@ math\transform\pffft\pffft_simd_size()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
+| `setup` | `@const_PFFFT_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
 | `input` | `const_float_ptr` | Входные данные, используемые операцией. † |
-| `output` | `@float` | — |
-| `work` | `@float` | — |
-| `direction` | `pffft_direction_t` | — |
+| `output` | `@float` | Буфер спектральных коэффициентов прямого преобразования либо временных отсчётов обратного. † |
+| `work` | `@float` | Необязательный выровненный рабочий массив из N вещественных элементов либо 2*N для комплексного преобразования; null использует стек. † |
+| `direction` | `pffft_direction_t` | Направление преобразования Фурье PFFFT_FORWARD или PFFFT_BACKWARD. † |
 
 ```c
 PFFFT_EXPORT void pffft_transform ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
@@ -616,11 +608,11 @@ math\transform\pffft\pffft_transform(input_setup input_input input_output input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
+| `setup` | `@const_PFFFT_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
 | `input` | `const_float_ptr` | Входные данные, используемые операцией. † |
-| `output` | `@float` | — |
-| `work` | `@float` | — |
-| `direction` | `pffft_direction_t` | — |
+| `output` | `@float` | Буфер спектральных коэффициентов прямого преобразования либо временных отсчётов обратного. † |
+| `work` | `@float` | Необязательный выровненный рабочий массив из N вещественных элементов либо 2*N для комплексного преобразования; null использует стек. † |
+| `direction` | `pffft_direction_t` | Направление преобразования Фурье PFFFT_FORWARD или PFFFT_BACKWARD. † |
 
 ```c
 PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
@@ -652,10 +644,10 @@ math\transform\pffft\pffft_transform_ordered(input_setup input_input input_outpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `in` | `const_float_ptr` | — |
+| `setup` | `@const_PFFFT_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `in` | `const_float_ptr` | Спектр фильтра вещественного преобразования во внутреннем порядке для перевода в специальное представление с нулевой фазой. † |
 | `out` | `@float` | Место для результата операции. † |
-| `scaling` | `float` | — |
+| `scaling` | `float` | Дополнительное усиление фильтра сверх встроенной нормировки обратного преобразования. † |
 
 **Тип результата LMX:** `int`.
 
@@ -695,10 +687,10 @@ math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scal
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `dft_a` | `const_float_ptr` | — |
-| `dft_b` | `const_float_ptr` | — |
-| `dft_ab` | `@float` | — |
+| `setup` | `@const_PFFFT_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `dft_a` | `const_float_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_b` | `const_float_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_ab` | `@float` | Выходной спектр, заменяемый частотным произведением. † |
 
 ```c
 PFFFT_EXPORT void pffft_zconvolve ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab )
@@ -732,11 +724,11 @@ math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `dft_a` | `const_float_ptr` | — |
-| `dft_b` | `const_float_ptr` | — |
-| `dft_ab` | `@float` | — |
-| `scaling` | `float` | — |
+| `setup` | `@const_PFFFT_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `dft_a` | `const_float_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_b` | `const_float_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_ab` | `@float` | Спектр, обновляемый добавлением dft_a*dft_b*scaling. † |
+| `scaling` | `float` | Коэффициент усиления спектрального произведения. † |
 
 ```c
 PFFFT_EXPORT void pffft_zconvolve_accumulate ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
@@ -770,11 +762,11 @@ math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_df
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `dft_a` | `const_float_ptr` | — |
-| `dft_b` | `const_float_ptr` | — |
-| `dft_ab` | `@float` | — |
-| `scaling` | `float` | — |
+| `setup` | `@const_PFFFT_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `dft_a` | `const_float_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_b` | `const_float_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_ab` | `@float` | Выходной спектр, заменяемый частотным произведением. † |
+| `scaling` | `float` | Коэффициент усиления спектрального произведения. † |
 
 **Тип результата LMX:** `void_PFFFT_DEPRECATED`.
 
@@ -808,11 +800,11 @@ math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `dft_a` | `const_float_ptr` | — |
-| `dft_b` | `const_float_ptr` | — |
-| `dft_ab` | `@float` | — |
-| `scaling` | `float` | — |
+| `setup` | `@const_PFFFT_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `dft_a` | `const_float_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_b` | `const_float_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_ab` | `@float` | Выходной спектр, заменяемый частотным произведением. † |
+| `scaling` | `float` | Коэффициент усиления спектрального произведения. † |
 
 ```c
 PFFFT_EXPORT void pffft_zconvolve_scale ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
@@ -846,10 +838,10 @@ math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `dft_x` | `const_float_ptr` | — |
-| `dft_hzp` | `const_float_ptr` | — |
-| `dft_ab` | `@float` | — |
+| `setup` | `@const_PFFFT_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `dft_x` | `const_float_ptr` | Спектр прямого PFFFT_REAL входного сигнала во внутреннем порядке. † |
+| `dft_hzp` | `const_float_ptr` | Специальный спектр фильтра с нулевой фазой из zconvert_zp с его обработкой DC/Nyquist. † |
+| `dft_ab` | `@float` | Выходной спектр, заменяемый частотным произведением. † |
 
 **Тип результата LMX:** `int`.
 
@@ -883,10 +875,10 @@ math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `input` | `const_float_ptr` | — |
-| `output` | `@float` | — |
-| `direction` | `pffft_direction_t` | — |
+| `setup` | `@const_PFFFT_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `input` | `const_float_ptr` | Спектральный массив для преобразования между внутренним порядком PFFFT и каноническим чередованием. † |
+| `output` | `@float` | Выходной спектральный массив в порядке, выбранном direction. † |
+| `direction` | `pffft_direction_t` | FORWARD преобразует внутренний порядок в канонический; BACKWARD выполняет обратную перестановку. † |
 
 ```c
 PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * input , float * output , pffft_direction_t direction )
@@ -920,7 +912,7 @@ math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Блок, полученный соответствующим выровненным распределителем. † |
 
 ```c
 PFFFT_EXPORT void pffftd_aligned_free ( void * )
@@ -936,9 +928,7 @@ math\transform\pffft\pffftd_aligned_free(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pffft_double.h:314](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L314)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pffft_double.h:314](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L314) · [pffft_common.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pffft/src/pffft_common.c#L53)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: pffft: pffftd_aligned_free](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L314)
 
@@ -950,7 +940,7 @@ math\transform\pffft\pffftd_aligned_free(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nb_bytes` | `size_t` | — |
+| `nb_bytes` | `size_t` | Требуемый размер выровненного блока памяти в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -982,7 +972,7 @@ math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@PFFFTD_Setup` | — |
+| `arg1` | `@PFFFTD_Setup` | План FFT, полученный соответствующей функцией new_setup. † |
 
 ```c
 PFFFT_EXPORT void pffftd_destroy_setup ( PFFFTD_Setup * )
@@ -1000,8 +990,6 @@ math\transform\pffft\pffftd_destroy_setup(input_arg1)
 
 Источник: [pffft_double.h:140](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L140)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: pffft: pffftd_destroy_setup](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L140)
 
 
@@ -1012,7 +1000,7 @@ math\transform\pffft\pffftd_destroy_setup(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Длина преобразования в отсчётах либо длина, проверяемая или округляемая вспомогательной функцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1044,8 +1032,8 @@ math\transform\pffft\pffftd_is_power_of_two(input_N)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
-| `cplx` | `pffft_transform_t` | — |
+| `N` | `int` | Длина преобразования в отсчётах либо длина, проверяемая или округляемая вспомогательной функцией. † |
+| `cplx` | `pffft_transform_t` | Режим преобразования PFFFT_REAL либо PFFFT_COMPLEX. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1077,7 +1065,7 @@ math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `transform` | `pffft_transform_t` | — |
+| `transform` | `pffft_transform_t` | Режим преобразования PFFFT_REAL либо PFFFT_COMPLEX. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1109,8 +1097,8 @@ math\transform\pffft\pffftd_min_fft_size(input_transform)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
-| `cplx` | `pffft_transform_t` | — |
+| `N` | `int` | Длина преобразования в отсчётах либо длина, проверяемая или округляемая вспомогательной функцией. † |
+| `cplx` | `pffft_transform_t` | Режим преобразования PFFFT_REAL либо PFFFT_COMPLEX. † |
 | `higher` | `int` | bool-flag для поиска ближайшего более высокого значения; остальное ниже. |
 
 **Тип результата LMX:** `int`.
@@ -1143,8 +1131,8 @@ math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_high
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
-| `transform` | `pffft_transform_t` | — |
+| `N` | `int` | Длина преобразования в отсчётах либо длина, проверяемая или округляемая вспомогательной функцией. † |
+| `transform` | `pffft_transform_t` | Режим преобразования PFFFT_REAL либо PFFFT_COMPLEX. † |
 
 **Тип результата LMX:** `@PFFFTD_Setup`.
 
@@ -1176,7 +1164,7 @@ math\transform\pffft\pffftd_new_setup(input_N input_transform)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Длина преобразования в отсчётах либо длина, проверяемая или округляемая вспомогательной функцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1256,11 +1244,11 @@ PFFFT_EXPORT int pffftd_simd_size ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
+| `setup` | `@const_PFFFTD_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
 | `input` | `const_double_ptr` | Входные данные, используемые операцией. † |
-| `output` | `@double` | — |
-| `work` | `@double` | — |
-| `direction` | `pffft_direction_t` | — |
+| `output` | `@double` | Буфер спектральных коэффициентов прямого преобразования либо временных отсчётов обратного. † |
+| `work` | `@double` | Необязательный выровненный рабочий массив из N вещественных элементов либо 2*N для комплексного преобразования; null использует стек. † |
+| `direction` | `pffft_direction_t` | Направление преобразования Фурье PFFFT_FORWARD или PFFFT_BACKWARD. † |
 
 ```c
 PFFFT_EXPORT void pffftd_transform ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
@@ -1298,11 +1286,11 @@ math\transform\pffft\pffftd_transform(input_setup input_input input_output input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
+| `setup` | `@const_PFFFTD_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
 | `input` | `const_double_ptr` | Входные данные, используемые операцией. † |
-| `output` | `@double` | — |
-| `work` | `@double` | — |
-| `direction` | `pffft_direction_t` | — |
+| `output` | `@double` | Буфер спектральных коэффициентов прямого преобразования либо временных отсчётов обратного. † |
+| `work` | `@double` | Необязательный выровненный рабочий массив из N вещественных элементов либо 2*N для комплексного преобразования; null использует стек. † |
+| `direction` | `pffft_direction_t` | Направление преобразования Фурье PFFFT_FORWARD или PFFFT_BACKWARD. † |
 
 ```c
 PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
@@ -1334,10 +1322,10 @@ math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_outp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `in` | `const_double_ptr` | — |
+| `setup` | `@const_PFFFTD_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `in` | `const_double_ptr` | Спектр фильтра вещественного преобразования во внутреннем порядке для перевода в специальное представление с нулевой фазой. † |
 | `out` | `@double` | Место для результата операции. † |
-| `scaling` | `double` | — |
+| `scaling` | `double` | Дополнительное усиление фильтра сверх встроенной нормировки обратного преобразования. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1378,10 +1366,10 @@ math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_sca
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `dft_a` | `const_double_ptr` | — |
-| `dft_b` | `const_double_ptr` | — |
-| `dft_ab` | `@double` | — |
+| `setup` | `@const_PFFFTD_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `dft_a` | `const_double_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_b` | `const_double_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_ab` | `@double` | Выходной спектр, заменяемый частотным произведением. † |
 
 ```c
 PFFFT_EXPORT void pffftd_zconvolve ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab )
@@ -1415,11 +1403,11 @@ math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `dft_a` | `const_double_ptr` | — |
-| `dft_b` | `const_double_ptr` | — |
-| `dft_ab` | `@double` | — |
-| `scaling` | `double` | — |
+| `setup` | `@const_PFFFTD_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `dft_a` | `const_double_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_b` | `const_double_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_ab` | `@double` | Спектр, обновляемый добавлением dft_a*dft_b*scaling. † |
+| `scaling` | `double` | Коэффициент усиления спектрального произведения. † |
 
 ```c
 PFFFT_EXPORT void pffftd_zconvolve_accumulate ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
@@ -1453,11 +1441,11 @@ math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `dft_a` | `const_double_ptr` | — |
-| `dft_b` | `const_double_ptr` | — |
-| `dft_ab` | `@double` | — |
-| `scaling` | `double` | — |
+| `setup` | `@const_PFFFTD_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `dft_a` | `const_double_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_b` | `const_double_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_ab` | `@double` | Выходной спектр, заменяемый частотным произведением. † |
+| `scaling` | `double` | Коэффициент усиления спектрального произведения. † |
 
 **Тип результата LMX:** `void_PFFFT_DEPRECATED`.
 
@@ -1491,11 +1479,11 @@ math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `dft_a` | `const_double_ptr` | — |
-| `dft_b` | `const_double_ptr` | — |
-| `dft_ab` | `@double` | — |
-| `scaling` | `double` | — |
+| `setup` | `@const_PFFFTD_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `dft_a` | `const_double_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_b` | `const_double_ptr` | Спектр прямого FFT во внутреннем порядке PFFFT без перестановки. † |
+| `dft_ab` | `@double` | Выходной спектр, заменяемый частотным произведением. † |
+| `scaling` | `double` | Коэффициент усиления спектрального произведения. † |
 
 ```c
 PFFFT_EXPORT void pffftd_zconvolve_scale ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
@@ -1529,10 +1517,10 @@ math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `dft_x` | `const_double_ptr` | — |
-| `dft_hzp` | `const_double_ptr` | — |
-| `dft_ab` | `@double` | — |
+| `setup` | `@const_PFFFTD_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `dft_x` | `const_double_ptr` | Спектр прямого PFFFT_REAL входного сигнала во внутреннем порядке. † |
+| `dft_hzp` | `const_double_ptr` | Специальный спектр фильтра с нулевой фазой из zconvert_zp с его обработкой DC/Nyquist. † |
+| `dft_ab` | `@double` | Выходной спектр, заменяемый частотным произведением. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1566,10 +1554,10 @@ math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `input` | `const_double_ptr` | — |
-| `output` | `@double` | — |
-| `direction` | `pffft_direction_t` | — |
+| `setup` | `@const_PFFFTD_Setup` | План преобразования с длиной FFT, вещественным/комплексным режимом и заранее вычисленными множителями. † |
+| `input` | `const_double_ptr` | Спектральный массив для преобразования между внутренним порядком PFFFT и каноническим чередованием. † |
+| `output` | `@double` | Выходной спектральный массив в порядке, выбранном direction. † |
+| `direction` | `pffft_direction_t` | FORWARD преобразует внутренний порядок в канонический; BACKWARD выполняет обратную перестановку. † |
 
 ```c
 PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * input , double * output , pffft_direction_t direction )

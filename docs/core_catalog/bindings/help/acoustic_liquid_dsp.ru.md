@@ -1932,8 +1932,8 @@ audio\dsp\liquid_dsp\ampmodem_create(input__mod_index input__type input__suppres
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ampmodem` | Состояние модема амплитудной модуляции. † |
-| `_y` | `liquid_float_complex` | — |
-| `_x` | `@float` | — |
+| `_y` | `liquid_float_complex` | Входной принятый комплексный отсчёт для демодуляции. † |
+| `_x` | `@float` | Получает восстановленный вещественный отсчёт сообщения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1966,9 +1966,9 @@ audio\dsp\liquid_dsp\ampmodem_demodulate(input__q input__y input__x)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ampmodem` | Состояние модема амплитудной модуляции. † |
-| `_r` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_m` | `@float` | — |
+| `_r` | `@liquid_float_complex` | Входные комплексные принятые отсчёты для демодуляции. † |
+| `_n` | `uint` | Число обрабатываемых пар отсчётов сообщения и комплексного сигнала. † |
+| `_m` | `@float` | Выходные восстановленные вещественные отсчёты сообщения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2099,8 +2099,8 @@ audio\dsp\liquid_dsp\ampmodem_get_delay_mod(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ampmodem` | Состояние модема амплитудной модуляции. † |
-| `_x` | `float` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `float` | Входной вещественный отсчёт сообщения для амплитудной модуляции. † |
+| `_y` | `@liquid_float_complex` | Получает комплексный амплитудно-модулированный отсчёт. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2133,9 +2133,9 @@ audio\dsp\liquid_dsp\ampmodem_modulate(input__q input__x input__y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ampmodem` | Состояние модема амплитудной модуляции. † |
-| `_m` | `@float` | — |
-| `_n` | `uint` | — |
-| `_s` | `@liquid_float_complex` | — |
+| `_m` | `@float` | Входные вещественные отсчёты сообщения для модуляции. † |
+| `_n` | `uint` | Число обрабатываемых пар отсчётов сообщения и комплексного сигнала. † |
+| `_s` | `@liquid_float_complex` | Выходные комплексные амплитудно-модулированные отсчёты. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3611,8 +3611,8 @@ audio\dsp\liquid_dsp\autocorr_rrrf_write(input__q input__x input__n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_nstd` | `float` | — |
+| `_x` | `@float` | Вещественный отсчёт, к которому на месте добавляется гауссов шум с нулевым средним. † |
+| `_nstd` | `float` | Стандартное отклонение добавляемого вещественного гауссова шума. † |
 
 ```c
 void awgn ( float * _x , float _nstd )
@@ -3630,8 +3630,6 @@ audio\dsp\liquid_dsp\awgn(input__x input__nstd)
 
 Источник: [liquid.h:10499](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10499)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: awgn](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10499)
 
 
@@ -3642,10 +3640,10 @@ audio\dsp\liquid_dsp\awgn(input__x input__nstd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_n` | `uint` | — |
-| `_z` | `@liquid_float_complex` | — |
-| `_p` | `@liquid_float_complex` | — |
-| `_k` | `@liquid_float_complex` | — |
+| `_n` | `uint` | Порядок аналогового прототипа фильтра нижних частот. † |
+| `_z` | `@liquid_float_complex` | Неиспользуемый параметр массива нулей: аналоговый прототип Бесселя не имеет конечных нулей, поэтому реализация не записывает элементы. † |
+| `_p` | `@liquid_float_complex` | Выходные комплексные полюса аналогового прототипа фильтра. † |
+| `_k` | `@liquid_float_complex` | Выходной множитель усиления аналогового представления нули — полюса — усиление. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3663,9 +3661,7 @@ audio\dsp\liquid_dsp\bessel_azpkf(input__n input__z input__p input__k)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [liquid.h:3025](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3025)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [liquid.h:3025](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3025) · [bessel.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/bessel.c#L66)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: bessel_azpkf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3025)
 
@@ -3725,7 +3721,7 @@ audio\dsp\liquid_dsp\bilinear_nd(input__b input__b_order input__a input__a_order
 | `_nza` | `uint` | количество аналоговых нулей |
 | `_pa` | `@liquid_float_complex` | аналоговые полюса [длина: _npa] |
 | `_npa` | `uint` | количество аналоговых полюсов |
-| `_ka` | `liquid_float_complex` | — |
+| `_ka` | `liquid_float_complex` | Входное усиление аналоговой модели нули — полюса — усиление при переходе в цифровую область. † |
 | `_m` | `float` | коэффициент предварительной деформации частоты |
 | `_zd` | `@liquid_float_complex` | выводить цифровые нули [длина: _npa] |
 | `_pd` | `@liquid_float_complex` | выходные цифровые полюса [длина: _npa] |
@@ -4127,7 +4123,7 @@ audio\dsp\liquid_dsp\bpacketsync_execute(input__q input__bytes input__n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `bpacketsync` | Состояние синхронизации кадров или пакетов. † |
-| `_bit` | `uchar` | — |
+| `_bit` | `uchar` | Следующий принятый бит жёсткого решения для синхронизатора пакетов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4619,7 +4615,7 @@ audio\dsp\liquid_dsp\bsequence_correlate(input__bs1 input__bs2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num_bits` | `uint` | — |
+| `num_bits` | `uint` | Число битов, сохраняемых объектом двоичной последовательности. † |
 
 **Тип результата LMX:** `bsequence`.
 
@@ -4757,7 +4753,7 @@ audio\dsp\liquid_dsp\bsequence_get_length(input__bs)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_bs` | `bsequence` | Состояние упакованной битовой последовательности: блоки битов, логическое число битов, маска последнего блока и число выделенных блоков. |
-| `_i` | `uint` | — |
+| `_i` | `uint` | Индекс бита внутри сохранённой двоичной последовательности. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -4792,7 +4788,7 @@ audio\dsp\liquid_dsp\bsequence_index(input__bs input__i)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_bs` | `bsequence` | Состояние упакованной битовой последовательности: блоки битов, логическое число битов, маска последнего блока и число выделенных блоков. |
-| `_v` | `@uchar` | — |
+| `_v` | `@uchar` | Упакованные входные байты для инициализации битов двоичной последовательности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4926,7 +4922,7 @@ audio\dsp\liquid_dsp\bsequence_print(input__bs)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_bs` | `bsequence` | Состояние упакованной битовой последовательности: блоки битов, логическое число битов, маска последнего блока и число выделенных блоков. |
-| `_bit` | `uint` | — |
+| `_bit` | `uint` | Новое двоичное значение, сдвигаемое в историю последовательности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5521,8 +5517,8 @@ audio\dsp\liquid_dsp\butter_azpkf(input__n input__za input__pa input__ka)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_nstd` | `float` | — |
+| `_x` | `@liquid_float_complex` | Комплексный отсчёт, к которому на месте добавляется круговой гауссов шум. † |
+| `_nstd` | `float` | Среднеквадратичный модуль комплексного шума; каждая вещественная или мнимая компонента масштабируется на nstd/sqrt(2). † |
 
 ```c
 void cawgn ( liquid_float_complex * _x , float _nstd )
@@ -5539,8 +5535,6 @@ audio\dsp\liquid_dsp\cawgn(input__x input__nstd)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [liquid.h:10501](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10501)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: cawgn](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10501)
 
@@ -7026,7 +7020,7 @@ audio\dsp\liquid_dsp\cheby1_azpkf(input__n input__ep input__z input__p input__k)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_n` | `uint` | порядок фильтра |
-| `_es` | `float` | — |
+| `_es` | `float` | Параметр epsilon, связанный с неравномерностью полосы задерживания, не значение в децибелах. † |
 | `_z` | `@liquid_float_complex` | Выходные analog zeros [length: 2*floor(_n/2)] |
 | `_p` | `@liquid_float_complex` | Выходные analog poles [length: _n] |
 | `_k` | `@liquid_float_complex` | Выходной analog gain |
@@ -7302,7 +7296,7 @@ audio\dsp\liquid_dsp\chromosome_get_num_traits(input__c)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_c` | `chromosome` | Хромосома-кандидат генетического оптимизатора. † |
-| `_v` | `@uint` | — |
+| `_v` | `@uint` | Входное целое значение каждого признака хромосомы, ограниченное разрядностью признака. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7367,7 +7361,7 @@ audio\dsp\liquid_dsp\chromosome_init_random(input__c)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_c` | `chromosome` | Хромосома-кандидат генетического оптимизатора. † |
-| `_v` | `@float` | — |
+| `_v` | `@float` | Входные значения признаков в [0, 1], квантуемые согласно разрядности каждого признака. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7400,7 +7394,7 @@ audio\dsp\liquid_dsp\chromosome_initf(input__c input__v)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_c` | `chromosome` | Хромосома-кандидат генетического оптимизатора. † |
-| `_index` | `uint` | — |
+| `_index` | `uint` | Позиция инвертируемого бита в сцепленном представлении хромосомы, а не индекс признака. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7422,7 +7416,7 @@ audio\dsp\liquid_dsp\chromosome_mutate(input__c input__index)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [gasearch.c:270](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L270) · [liquid.h:10313](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10313) · [liquid.h:10314](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10314)
+Источник: [gasearch.c:270](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L270) · [liquid.h:10313](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10313) · [liquid.h:10314](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10314) · [gasearch.c:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/optim/src/gasearch.c#L271)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: chromosome_mutate](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10314)
 
@@ -7531,7 +7525,7 @@ audio\dsp\liquid_dsp\chromosome_reset(input__c)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_c` | `chromosome` | Хромосома-кандидат генетического оптимизатора. † |
-| `_index` | `uint` | — |
+| `_index` | `uint` | Индекс признака, целое либо нормированное вещественное значение которого возвращается. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -7564,7 +7558,7 @@ audio\dsp\liquid_dsp\chromosome_value(input__c input__index)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_c` | `chromosome` | Хромосома-кандидат генетического оптимизатора. † |
-| `_index` | `uint` | — |
+| `_index` | `uint` | Индекс признака, целое либо нормированное вещественное значение которого возвращается. † |
 
 **Тип результата LMX:** `float`.
 
@@ -7596,9 +7590,9 @@ audio\dsp\liquid_dsp\chromosome_valuef(input__c input__index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `liquid_float_complex` | — |
-| `_mu` | `float` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `liquid_float_complex` | Входной комплексный отсчёт, модуль которого сжимается с сохранением фазы. † |
+| `_mu` | `float` | Положительный параметр mu-закона, управляющий нелинейной амплитудной характеристикой. † |
+| `_y` | `@liquid_float_complex` | Получает комплексный отсчёт со сжатым модулем. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7618,8 +7612,6 @@ audio\dsp\liquid_dsp\compress_cf_mulaw(input__x input__mu input__y)
 
 Источник: [liquid.h:10408](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10408)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: compress_cf_mulaw](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10408)
 
 
@@ -7630,8 +7622,8 @@ audio\dsp\liquid_dsp\compress_cf_mulaw(input__x input__mu input__y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_mu` | `float` | — |
+| `_x` | `float` | Входной отсчёт для амплитудного сжатия по mu-закону. † |
+| `_mu` | `float` | Положительный параметр mu-закона, управляющий нелинейной амплитудной характеристикой. † |
 
 **Тип результата LMX:** `float`.
 
@@ -7663,8 +7655,8 @@ audio\dsp\liquid_dsp\compress_mulaw(input__x input__mu)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_s1` | `uint` | — |
-| `_s2` | `uint` | — |
+| `_s1` | `uint` | Одно из двух битовых слов, различающиеся позиции которых подсчитываются через XOR. † |
+| `_s2` | `uint` | Одно из двух битовых слов, различающиеся позиции которых подсчитываются через XOR. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -8649,7 +8641,7 @@ audio\dsp\liquid_dsp\cpfskmod_reset(input__q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_y` | `@liquid_float_complex` | — |
+| `_y` | `@liquid_float_complex` | Получает комплексный гауссов отсчёт с независимыми вещественной и мнимой компонентами единичной дисперсии. † |
 
 ```c
 void crandnf ( liquid_float_complex * _y )
@@ -8666,8 +8658,6 @@ audio\dsp\liquid_dsp\crandnf(input__y)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [liquid.h:10500](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10500)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: crandnf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10500)
 
@@ -8918,7 +8908,7 @@ audio\dsp\liquid_dsp\cvsd_create(input__num_bits input__zeta input__alpha)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `cvsd` | Состояние кодека дельта-модуляции с непрерывно изменяемым наклоном. † |
-| `_bit` | `uchar` | — |
+| `_bit` | `uchar` | Принятый бит дельта-модуляции CVSD для восстановления следующего аудиоотсчёта. † |
 
 **Тип результата LMX:** `float`.
 
@@ -9023,7 +9013,7 @@ audio\dsp\liquid_dsp\cvsd_destroy(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `cvsd` | Состояние кодека дельта-модуляции с непрерывно изменяемым наклоном. † |
-| `_audio_sample` | `float` | — |
+| `_audio_sample` | `float` | Входной аудиоотсчёт, преобразуемый в бит дельта-модуляции CVSD. † |
 
 **Тип результата LMX:** `uchar`.
 
@@ -10249,8 +10239,8 @@ audio\dsp\liquid_dsp\dotprod_crcf_print(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dotprod_crcf` | Объект вычисления скалярного произведения и состояние коэффициентов. † |
-| `_v` | `@float` | — |
-| `_n` | `uint` | — |
+| `_v` | `@float` | Входной вектор коэффициентов; вариант rev сохраняет их в обратном порядке. † |
+| `_n` | `uint` | Число коэффициентов и входных элементов скалярного произведения. † |
 
 **Тип результата LMX:** `dotprod_crcf`.
 
@@ -10285,8 +10275,8 @@ audio\dsp\liquid_dsp\dotprod_crcf_recreate(input__q input__v input__n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dotprod_crcf` | Объект вычисления скалярного произведения и состояние коэффициентов. † |
-| `_v` | `@float` | — |
-| `_n` | `uint` | — |
+| `_v` | `@float` | Входной вектор коэффициентов; вариант rev сохраняет их в обратном порядке. † |
+| `_n` | `uint` | Число коэффициентов и входных элементов скалярного произведения. † |
 
 **Тип результата LMX:** `dotprod_crcf`.
 
@@ -10556,8 +10546,8 @@ audio\dsp\liquid_dsp\dotprod_rrrf_destroy(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dotprod_rrrf` | Объект вычисления скалярного произведения и состояние коэффициентов. † |
-| `_x` | `@float` | — |
-| `_y` | `@float` | — |
+| `_x` | `@float` | Входной вещественный вектор, умножаемый на сохранённый вектор коэффициентов. † |
+| `_y` | `@float` | Получает скалярную сумму произведений коэффициентов и входных элементов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10626,8 +10616,8 @@ audio\dsp\liquid_dsp\dotprod_rrrf_print(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dotprod_rrrf` | Объект вычисления скалярного произведения и состояние коэффициентов. † |
-| `_v` | `@float` | — |
-| `_n` | `uint` | — |
+| `_v` | `@float` | Входной вектор коэффициентов; вариант rev сохраняет их в обратном порядке. † |
+| `_n` | `uint` | Число коэффициентов и входных элементов скалярного произведения. † |
 
 **Тип результата LMX:** `dotprod_rrrf`.
 
@@ -10662,8 +10652,8 @@ audio\dsp\liquid_dsp\dotprod_rrrf_recreate(input__q input__v input__n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dotprod_rrrf` | Объект вычисления скалярного произведения и состояние коэффициентов. † |
-| `_v` | `@float` | — |
-| `_n` | `uint` | — |
+| `_v` | `@float` | Входной вектор коэффициентов; вариант rev сохраняет их в обратном порядке. † |
+| `_n` | `uint` | Число коэффициентов и входных элементов скалярного произведения. † |
 
 **Тип результата LMX:** `dotprod_rrrf`.
 
@@ -10897,7 +10887,7 @@ audio\dsp\liquid_dsp\dsssframe64gen_destroy(input__q)
 | `_q` | `dsssframe64gen` | object генератора frame |
 | `_header` | `const_uchar_ptr` | 8-байтовые данные заголовка, NULL для случайных значений. |
 | `_payload` | `const_uchar_ptr` | 64-байтные данные payload, NULL для случайных значений |
-| `_buf` | `@liquid_float_complex` | — |
+| `_buf` | `@liquid_float_complex` | Выходной буфер комплексных отсчётов формируемого кадра DSSS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11384,7 +11374,7 @@ audio\dsp\liquid_dsp\dsssframe64sync_set_callback(input__q input__callback)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dsssframe64sync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_context` | `@` | — |
+| `_context` | `@` | Контекст вызывающей стороны для функции обратного вызова синхронизатора. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11417,7 +11407,7 @@ audio\dsp\liquid_dsp\dsssframe64sync_set_context(input__q input__context)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dsssframe64sync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_dphi_max` | `float` | — |
+| `_dphi_max` | `float` | Максимальное искомое смещение несущей в радианах на входной отсчёт. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11450,7 +11440,7 @@ audio\dsp\liquid_dsp\dsssframe64sync_set_range(input__q input__dphi_max)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dsssframe64sync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_threshold` | `float` | — |
+| `_threshold` | `float` | Порог корреляционного обнаружения известной синхронизирующей последовательности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11699,7 +11689,7 @@ audio\dsp\liquid_dsp\dsssframegen_reset(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dsssframegen` | Состояние генератора кадров связи. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Длина пользовательского заголовка кадра в байтах для формирования либо приёма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11792,7 +11782,7 @@ audio\dsp\liquid_dsp\dsssframegen_setprops(input__q input__props)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dsssframegen` | Состояние генератора кадров связи. † |
-| `_buffer` | `@liquid_float_complex` | — |
+| `_buffer` | `@liquid_float_complex` | Выходной буфер комплексных отсчётов формируемого кадра DSSS. † |
 | `_buffer_len` | `uint` | Длина или размер данных, на которые ссылается `_buffer`. † |
 
 **Тип результата LMX:** `int`.
@@ -11946,7 +11936,7 @@ audio\dsp\liquid_dsp\dsssframesync_debug_print(input__q input__filename)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dsssframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_soft` | `int` | — |
+| `_soft` | `int` | Включает декодирование заголовка кадра по мягким решениям вместо жёстких битов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11977,7 +11967,7 @@ audio\dsp\liquid_dsp\dsssframesync_decode_header_soft(input__q input__soft)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dsssframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_soft` | `int` | — |
+| `_soft` | `int` | Включает декодирование полезной нагрузки по мягким решениям вместо жёстких битов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12038,8 +12028,8 @@ audio\dsp\liquid_dsp\dsssframesync_destroy(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dsssframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Входные комплексные отсчёты базовой полосы для синхронизатора кадров. † |
+| `_n` | `uint` | Число принятых комплексных отсчётов, обрабатываемых этим вызовом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12220,7 +12210,7 @@ audio\dsp\liquid_dsp\dsssframesync_reset_framedatastats(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `dsssframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Длина пользовательского заголовка кадра в байтах для формирования либо приёма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12281,12 +12271,12 @@ audio\dsp\liquid_dsp\dsssframesync_set_header_props(input__q input__props)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_n` | `uint` | — |
-| `_ep` | `float` | — |
-| `_es` | `float` | — |
-| `_z` | `@liquid_float_complex` | — |
-| `_p` | `@liquid_float_complex` | — |
-| `_k` | `@liquid_float_complex` | — |
+| `_n` | `uint` | Порядок аналогового прототипа фильтра нижних частот. † |
+| `_ep` | `float` | Параметр epsilon, связанный с неравномерностью полосы пропускания, не значение в децибелах. † |
+| `_es` | `float` | Параметр epsilon, связанный с неравномерностью полосы задерживания, не значение в децибелах. † |
+| `_z` | `@liquid_float_complex` | Выходные конечные нули аналогового эллиптического прототипа фильтра. † |
+| `_p` | `@liquid_float_complex` | Выходные комплексные полюса аналогового прототипа фильтра. † |
+| `_k` | `@liquid_float_complex` | Выходной множитель усиления аналогового представления нули — полюса — усиление. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12305,8 +12295,6 @@ audio\dsp\liquid_dsp\ellip_azpkf(input__n input__ep input__es input__z input__p 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [liquid.h:3019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3019)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: ellip_azpkf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3019)
 
@@ -12718,7 +12706,7 @@ audio\dsp\liquid_dsp\eqlms_cccf_get_length(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `eqlms_cccf` | Состояние и коэффициенты адаптивного эквалайзера. † |
-| `_w` | `@liquid_float_complex` | — |
+| `_w` | `@liquid_float_complex` | Выходной массив коэффициентов адаптивного эквалайзера. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
@@ -13014,10 +13002,10 @@ audio\dsp\liquid_dsp\eqlms_cccf_step_blind(input__q input__d_hat)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `eqlms_cccf` | Состояние и коэффициенты адаптивного эквалайзера. † |
-| `_w` | `@liquid_float_complex` | — |
-| `_x` | `@liquid_float_complex` | — |
-| `_d` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_w` | `@liquid_float_complex` | Начальные коэффициенты эквалайзера на входе, заменяемые обученными коэффициентами на выходе. † |
+| `_x` | `@liquid_float_complex` | Последовательность принятых отсчётов для обучения эквалайзера. † |
+| `_d` | `@liquid_float_complex` | Требуемая выходная последовательность, сопоставленная принятым отсчётам при обучении. † |
+| `_n` | `uint` | Число пар принятых и требуемых обучающих отсчётов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13447,7 +13435,7 @@ audio\dsp\liquid_dsp\eqlms_rrrf_get_length(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `eqlms_rrrf` | Состояние и коэффициенты адаптивного эквалайзера. † |
-| `_w` | `@float` | — |
+| `_w` | `@float` | Выходной массив коэффициентов адаптивного эквалайзера. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
@@ -13743,10 +13731,10 @@ audio\dsp\liquid_dsp\eqlms_rrrf_step_blind(input__q input__d_hat)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `eqlms_rrrf` | Состояние и коэффициенты адаптивного эквалайзера. † |
-| `_w` | `@float` | — |
-| `_x` | `@float` | — |
-| `_d` | `@float` | — |
-| `_n` | `uint` | — |
+| `_w` | `@float` | Начальные коэффициенты эквалайзера на входе, заменяемые обученными коэффициентами на выходе. † |
+| `_x` | `@float` | Последовательность принятых отсчётов для обучения эквалайзера. † |
+| `_d` | `@float` | Требуемая выходная последовательность, сопоставленная принятым отсчётам при обучении. † |
+| `_n` | `uint` | Число пар принятых и требуемых обучающих отсчётов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14735,9 +14723,9 @@ audio\dsp\liquid_dsp\estimate_req_filter_len(input__df input__as)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_y` | `liquid_float_complex` | — |
-| `_mu` | `float` | — |
-| `_x` | `@liquid_float_complex` | — |
+| `_y` | `liquid_float_complex` | Входной комплексный отсчёт для развёртки сжатого модуля. † |
+| `_mu` | `float` | Положительный параметр mu-закона, управляющий нелинейной амплитудной характеристикой. † |
+| `_x` | `@liquid_float_complex` | Получает развёрнутый комплексный отсчёт с сохранением фазы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14757,8 +14745,6 @@ audio\dsp\liquid_dsp\expand_cf_mulaw(input__y input__mu input__x)
 
 Источник: [liquid.h:10409](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10409)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: expand_cf_mulaw](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10409)
 
 
@@ -14769,8 +14755,8 @@ audio\dsp\liquid_dsp\expand_cf_mulaw(input__y input__mu input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_mu` | `float` | — |
+| `_x` | `float` | Входной отсчёт, сжатый по mu-закону и восстанавливаемый в линейную амплитуду. † |
+| `_mu` | `float` | Положительный параметр mu-закона, управляющий нелинейной амплитудной характеристикой. † |
 
 **Тип результата LMX:** `float`.
 
@@ -14790,8 +14776,6 @@ audio\dsp\liquid_dsp\expand_mulaw(input__x input__mu)
 
 Источник: [liquid.h:10406](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10406)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: expand_mulaw](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10406)
 
 
@@ -14803,7 +14787,7 @@ audio\dsp\liquid_dsp\expand_mulaw(input__x input__mu)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `fdelay_crcf` | Состояние дробной задержки: максимальная и текущая задержки, окно истории для целой задержки, полифазный банк дробной задержки и выбранные индексы истории/фильтра. |
-| `_delta` | `float` | — |
+| `_delta` | `float` | Приращение текущей дробной задержки, измеряемое во входных отсчётах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15326,7 +15310,7 @@ audio\dsp\liquid_dsp\fdelay_crcf_write(input__q input__x input__n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `fdelay_rrrf` | Состояние дробной задержки: максимальная и текущая задержки, окно истории для целой задержки, полифазный банк дробной задержки и выбранные индексы истории/фильтра. |
-| `_delta` | `float` | — |
+| `_delta` | `float` | Приращение текущей дробной задержки, измеряемое во входных отсчётах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -16201,11 +16185,11 @@ audio\dsp\liquid_dsp\fec_recreate(input__q input__scheme input__opts)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_n` | `uint` | — |
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
-| `_dir` | `int` | — |
-| `_flags` | `int` | — |
+| `_n` | `uint` | Число отсчётов одномерного преобразования. † |
+| `_x` | `@liquid_float_complex` | Входной массив, используемый планом преобразования. † |
+| `_y` | `@liquid_float_complex` | Выходной массив результата при выполнении плана преобразования. † |
+| `_dir` | `int` | Направление преобразования LIQUID_FFT_FORWARD либо LIQUID_FFT_BACKWARD. † |
+| `_flags` | `int` | Флаги планировщика или реализации; сохранённый собственный комплексный планировщик выбирает алгоритм автоматически, без принудительного выбора метода этими флагами. † |
 
 **Тип результата LMX:** `fftplan`.
 
@@ -16225,8 +16209,6 @@ audio\dsp\liquid_dsp\fft_create_plan(input__n input__x input__y input__dir input
 
 Источник: [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: fft_create_plan](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
 
 
@@ -16237,11 +16219,11 @@ audio\dsp\liquid_dsp\fft_create_plan(input__n input__x input__y input__dir input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_n` | `uint` | — |
-| `_x` | `@float` | — |
-| `_y` | `@float` | — |
-| `_type` | `int` | — |
-| `_flags` | `int` | — |
+| `_n` | `uint` | Число отсчётов одномерного преобразования. † |
+| `_x` | `@float` | Входной массив, используемый планом преобразования. † |
+| `_y` | `@float` | Выходной массив результата при выполнении плана преобразования. † |
+| `_type` | `int` | Вид вещественного преобразования, выбирающий поддерживаемый вариант синусного либо косинусного преобразования. † |
+| `_flags` | `int` | Флаги планировщика или реализации; сохранённый собственный комплексный планировщик выбирает алгоритм автоматически, без принудительного выбора метода этими флагами. † |
 
 **Тип результата LMX:** `fftplan`.
 
@@ -16260,8 +16242,6 @@ audio\dsp\liquid_dsp\fft_create_plan_r2r_1d(input__n input__x input__y input__ty
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: fft_create_plan_r2r_1d](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
 
@@ -16431,7 +16411,7 @@ audio\dsp\liquid_dsp\fft_print_plan(input__p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Число отсчётов одномерного преобразования. † |
 | `_x` | `@float` | входной array, [размер: _nfft x 1] |
 | `_y` | `@float` | выходной array, [размер: _nfft x 1] |
 | `_type` | `int` | type fft, например LIQUID_FFT_REDFT10 |
@@ -16467,7 +16447,7 @@ audio\dsp\liquid_dsp\fft_r2r_1d_run(input__n input__x input__y input__type input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Число отсчётов одномерного преобразования. † |
 | `_x` | `@liquid_float_complex` | входной array, [размер: _nfft x 1] |
 | `_y` | `@liquid_float_complex` | выходной array, [размер: _nfft x 1] |
 | `_dir` | `int` | направление fft: LIQUID_FFT_{FORWARD,BACKWARD} |
@@ -18897,7 +18877,7 @@ audio\dsp\liquid_dsp\firdespm_destroy(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `firdespm` | Состояние проектирования КИХ-фильтра методом Паркса — Макклеллана. † |
-| `_h` | `@float` | — |
+| `_h` | `@float` | Выходные коэффициенты КИХ-фильтра, рассчитанного методом Паркса — Макклеллана. † |
 
 **Тип результата LMX:** `int`.
 
@@ -24689,7 +24669,7 @@ audio\dsp\liquid_dsp\firpfb_cccf_set_scale(input__q input__scale)
 |---|---|---|
 | `_q` | `firpfb_cccf` | фильтровать object |
 | `_x` | `@liquid_float_complex` | одиночный входной образец |
-| `_n` | `uint` | — |
+| `_n` | `uint` | Число отсчётов, записываемых во входную историю полифазного банка фильтров. † |
 
 **Тип результата LMX:** `int`.
 
@@ -25229,7 +25209,7 @@ audio\dsp\liquid_dsp\firpfb_crcf_set_scale(input__q input__scale)
 |---|---|---|
 | `_q` | `firpfb_crcf` | фильтровать object |
 | `_x` | `@liquid_float_complex` | одиночный входной образец |
-| `_n` | `uint` | — |
+| `_n` | `uint` | Число отсчётов, записываемых во входную историю полифазного банка фильтров. † |
 
 **Тип результата LMX:** `int`.
 
@@ -25769,7 +25749,7 @@ audio\dsp\liquid_dsp\firpfb_rrrf_set_scale(input__q input__scale)
 |---|---|---|
 | `_q` | `firpfb_rrrf` | фильтровать object |
 | `_x` | `@float` | одиночный входной образец |
-| `_n` | `uint` | — |
+| `_n` | `uint` | Число отсчётов, записываемых во входную историю полифазного банка фильтров. † |
 
 **Тип результата LMX:** `int`.
 
@@ -27361,7 +27341,7 @@ audio\dsp\liquid_dsp\flexframegen_reset(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `flexframegen` | Состояние генератора кадров связи. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Длина пользовательского заголовка кадра в байтах для формирования либо приёма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -27664,7 +27644,7 @@ audio\dsp\liquid_dsp\flexframesync_debug_print(input__q input__filename)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `flexframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_soft` | `int` | — |
+| `_soft` | `int` | Включает декодирование заголовка кадра по мягким решениям вместо жёстких битов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -27697,7 +27677,7 @@ audio\dsp\liquid_dsp\flexframesync_decode_header_soft(input__q input__soft)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `flexframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_soft` | `int` | — |
+| `_soft` | `int` | Включает декодирование полезной нагрузки по мягким решениям вместо жёстких битов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -27966,7 +27946,7 @@ audio\dsp\liquid_dsp\flexframesync_reset_framedatastats(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `flexframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Длина пользовательского заголовка кадра в байтах для формирования либо приёма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -28031,7 +28011,7 @@ audio\dsp\liquid_dsp\flexframesync_set_header_props(input__q input__props)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_stats` | `@framedatastats_s` | — |
+| `_stats` | `@framedatastats_s` | Счётчики обнаруженных кадров, корректных заголовков и полезных нагрузок, принятых байтов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -28063,7 +28043,7 @@ audio\dsp\liquid_dsp\framedatastats_print(input__stats)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_stats` | `@framedatastats_s` | — |
+| `_stats` | `@framedatastats_s` | Счётчики обнаруженных кадров, корректных заголовков и полезных нагрузок, принятых байтов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -28931,7 +28911,7 @@ audio\dsp\liquid_dsp\framesync64_set_userdata(input__q input__userdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_stats` | `@framesyncstats_s` | — |
+| `_stats` | `@framesyncstats_s` | Запись качества кадра с EVM, уровнем приёма, смещением частоты, восстановленными символами и метаданными модуляции или FEC. † |
 
 **Тип результата LMX:** `int`.
 
@@ -28963,7 +28943,7 @@ audio\dsp\liquid_dsp\framesyncstats_init_default(input__stats)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_stats` | `@framesyncstats_s` | — |
+| `_stats` | `@framesyncstats_s` | Запись качества кадра с EVM, уровнем приёма, смещением частоты, восстановленными символами и метаданными модуляции или FEC. † |
 
 **Тип результата LMX:** `int`.
 
@@ -29557,8 +29537,8 @@ audio\dsp\liquid_dsp\fskdem_get_frequency_error(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `fskdem` | Состояние модема частотной манипуляции. † |
-| `_s` | `uint` | — |
-| `_range` | `uint` | — |
+| `_s` | `uint` | Индекс символа FSK, выбирающий соответствующий отсчёт FFT для измерения энергии. † |
+| `_range` | `uint` | Число смещений соседних отсчётов FFT с каждой стороны при суммировании энергии символа. † |
 
 **Тип результата LMX:** `float`.
 
@@ -30645,7 +30625,7 @@ audio\dsp\liquid_dsp\gasearch_run(input__q input__max_iterations input__target_u
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `gasearch` | Состояние поиска генетического алгоритма. † |
-| `_mutation_rate` | `float` | — |
+| `_mutation_rate` | `float` | Вероятность мутации хромосомы при генетическом поиске. † |
 
 **Тип результата LMX:** `int`.
 
@@ -30914,7 +30894,7 @@ audio\dsp\liquid_dsp\gmskdem_reset(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `gmskdem` | Состояние модема гауссовской модуляции с минимальным сдвигом. † |
-| `_bw` | `float` | — |
+| `_bw` | `float` | Полоса адаптации (скорость обучения) эквалайзера демодулятора GMSK. † |
 
 **Тип результата LMX:** `int`.
 
@@ -31240,7 +31220,7 @@ audio\dsp\liquid_dsp\gmskframegen_reset(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `gmskframegen` | Состояние генератора кадров связи. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Длина пользовательского заголовка кадра в байтах для формирования либо приёма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -31543,7 +31523,7 @@ audio\dsp\liquid_dsp\gmskframesync_destroy(input__q)
 |---|---|---|
 | `_q` | `gmskframesync` | Состояние синхронизации и декодирования кадров связи. † |
 | `_x` | `@liquid_float_complex` | Входной отсчёт или последовательность отсчётов сигнальной операции. † |
-| `_n` | `uint` | — |
+| `_n` | `uint` | Число принятых комплексных отсчётов, обрабатываемых этим вызовом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -31734,7 +31714,7 @@ audio\dsp\liquid_dsp\gmskframesync_reset_framedatastats(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `gmskframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Длина пользовательского заголовка кадра в байтах для формирования либо приёма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -31967,7 +31947,7 @@ audio\dsp\liquid_dsp\gmskmod_reset(input__q)
 | `_userdata` | `@` | Pointer на объект user data |
 | `_v` | `@float` | Array оптимизируемых параметров |
 | `_num_parameters` | `uint` | Длина array (число оптимизируемых параметров) |
-| `_utility` | `utility_function` | — |
+| `_utility` | `utility_function` | Целевая функция, получающая пользовательские данные, вектор параметров и его длину и возвращающая скалярную оценку. † |
 | `_direction` | `int` | Направление поиска (например, LIQUID_OPTIM_MAXIMIZE) |
 
 **Тип результата LMX:** `gradsearch`.
@@ -32132,7 +32112,7 @@ audio\dsp\liquid_dsp\gradsearch_step(input__q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `symbol_in` | `uint` | — |
+| `symbol_in` | `uint` | Символ в коде Грея, преобразуемый обратно в обычное двоичное представление. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -32166,7 +32146,7 @@ audio\dsp\liquid_dsp\gray_decode(input_symbol_in)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `symbol_in` | `uint` | — |
+| `symbol_in` | `uint` | Обычный двоичный символ, преобразуемый в код Грея. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -38399,7 +38379,7 @@ audio\dsp\liquid_dsp\interleaver_set_depth(input__q input__depth)
 | `_i` | `uint` | Index window, _i в [0,_wlen-1] |
 | `_wlen` | `uint` | Полная длина window |
 | `_beta` | `float` | Параметр формы Kaiser-Bessel window |
-| `_dt` | `float` | — |
+| `_dt` | `float` | Устаревший параметр дробного смещения, игнорируемый обёрткой, вызывающей liquid_kaiser(i, wlen, beta). † |
 
 **Тип результата LMX:** `float`.
 
@@ -38529,8 +38509,8 @@ audio\dsp\liquid_dsp\kbd_window(input__wlen input__beta input__w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_alpha` | `float` | — |
-| `_beta` | `float` | — |
+| `_alpha` | `float` | Параметр нецентральности или амплитуды Q-функции Маркума. † |
+| `_beta` | `float` | Нижний радиальный порог хвостового интеграла Q-функции Маркума. † |
 
 **Тип результата LMX:** `float`.
 
@@ -38565,9 +38545,9 @@ audio\dsp\liquid_dsp\liquid_MarcumQ1f(input__alpha input__beta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_M` | `int` | — |
-| `_alpha` | `float` | — |
-| `_beta` | `float` | — |
+| `_M` | `int` | Порядок обобщённой Q-функции Маркума. † |
+| `_alpha` | `float` | Параметр нецентральности или амплитуды Q-функции Маркума. † |
+| `_beta` | `float` | Нижний радиальный порог хвостового интеграла Q-функции Маркума. † |
 
 **Тип результата LMX:** `float`.
 
@@ -38601,7 +38581,7 @@ audio\dsp\liquid_dsp\liquid_MarcumQf(input__M input__alpha input__beta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_z` | `float` | — |
+| `_z` | `float` | Нижний предел интегрирования верхней хвостовой вероятности стандартного нормального распределения. † |
 
 **Тип результата LMX:** `float`.
 
@@ -38670,7 +38650,7 @@ audio\dsp\liquid_dsp\liquid_aligned_alloc(input__alignment input__size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_p` | `@` | — |
+| `_p` | `@` | Освобождаемый блок, выделенный распределителем выровненной памяти liquid. † |
 
 **Тип результата LMX:** `int`.
 
@@ -38702,8 +38682,8 @@ audio\dsp\liquid_dsp\liquid_aligned_free(input__p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint` | — |
-| `_y` | `uint` | — |
+| `_x` | `uint` | Упакованный двоичный вектор; скалярное произведение равно чётности побитового AND двух слов. † |
+| `_y` | `uint` | Упакованный двоичный вектор; скалярное произведение равно чётности побитового AND двух слов. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -38737,8 +38717,8 @@ audio\dsp\liquid_dsp\liquid_bdotprod(input__x input__y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint16_t` | — |
-| `_y` | `uint16_t` | — |
+| `_x` | `uint16_t` | Упакованный двоичный вектор; скалярное произведение равно чётности побитового AND двух слов. † |
+| `_y` | `uint16_t` | Упакованный двоичный вектор; скалярное произведение равно чётности побитового AND двух слов. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -38770,8 +38750,8 @@ audio\dsp\liquid_dsp\liquid_bdotprod_uint16(input__x input__y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint32_t` | — |
-| `_y` | `uint32_t` | — |
+| `_x` | `uint32_t` | Упакованный двоичный вектор; скалярное произведение равно чётности побитового AND двух слов. † |
+| `_y` | `uint32_t` | Упакованный двоичный вектор; скалярное произведение равно чётности побитового AND двух слов. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -38803,8 +38783,8 @@ audio\dsp\liquid_dsp\liquid_bdotprod_uint32(input__x input__y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint8_t` | — |
-| `_y` | `uint8_t` | — |
+| `_x` | `uint8_t` | Упакованный двоичный вектор; скалярное произведение равно чётности побитового AND двух слов. † |
+| `_y` | `uint8_t` | Упакованный двоичный вектор; скалярное произведение равно чётности побитового AND двух слов. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -38836,7 +38816,7 @@ audio\dsp\liquid_dsp\liquid_bdotprod_uint8(input__x input__y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_z` | `float` | — |
+| `_z` | `float` | Вещественный аргумент вычисляемой функции Бесселя. † |
 
 **Тип результата LMX:** `float`.
 
@@ -38870,8 +38850,8 @@ audio\dsp\liquid_dsp\liquid_besseli0f(input__z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_nu` | `float` | — |
-| `_z` | `float` | — |
+| `_nu` | `float` | Порядок функции Бесселя. † |
+| `_z` | `float` | Вещественный аргумент вычисляемой функции Бесселя. † |
 
 **Тип результата LMX:** `float`.
 
@@ -38903,7 +38883,7 @@ audio\dsp\liquid_dsp\liquid_besselif(input__nu input__z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_z` | `float` | — |
+| `_z` | `float` | Вещественный аргумент вычисляемой функции Бесселя. † |
 
 **Тип результата LMX:** `float`.
 
@@ -38935,8 +38915,8 @@ audio\dsp\liquid_dsp\liquid_besselj0f(input__z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_nu` | `float` | — |
-| `_z` | `float` | — |
+| `_nu` | `float` | Порядок функции Бесселя. † |
+| `_z` | `float` | Вещественный аргумент вычисляемой функции Бесселя. † |
 
 **Тип результата LMX:** `float`.
 
@@ -39068,8 +39048,8 @@ audio\dsp\liquid_dsp\liquid_build_info_print()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_a` | `const_void_ptr` | — |
-| `_b` | `const_void_ptr` | — |
+| `_a` | `const_void_ptr` | Указатель на одно из значений float, сравниваемых функцией сортировки. † |
+| `_b` | `const_void_ptr` | Указатель на одно из значений float, сравниваемых функцией сортировки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -39101,7 +39081,7 @@ audio\dsp\liquid_dsp\liquid_compare_float(input__a input__b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_v` | `@float` | — |
+| `_v` | `@float` | Значение, масштабируемое на месте согласно возвращаемому инженерному префиксу единиц. † |
 
 **Тип результата LMX:** `char`.
 
@@ -39136,7 +39116,7 @@ audio\dsp\liquid_dsp\liquid_convert_units(input__v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Беззнаковое слово для подсчёта ведущих нулевых битов. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -39170,7 +39150,7 @@ audio\dsp\liquid_dsp\liquid_count_leading_zeros(input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Беззнаковое слово для подсчёта установленных битов; варианты mod2 возвращают их чётность. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -39204,7 +39184,7 @@ audio\dsp\liquid_dsp\liquid_count_ones(input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Беззнаковое слово для подсчёта установленных битов; варианты mod2 возвращают их чётность. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -39238,7 +39218,7 @@ audio\dsp\liquid_dsp\liquid_count_ones_mod2(input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint16_t` | — |
+| `_x` | `uint16_t` | Беззнаковое слово для подсчёта установленных битов; варианты mod2 возвращают их чётность. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -39270,7 +39250,7 @@ audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint16(input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint32_t` | — |
+| `_x` | `uint32_t` | Беззнаковое слово для подсчёта установленных битов; варианты mod2 возвращают их чётность. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -39302,7 +39282,7 @@ audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint32(input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint16_t` | — |
+| `_x` | `uint16_t` | Беззнаковое слово для подсчёта установленных битов; варианты mod2 возвращают их чётность. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -39334,7 +39314,7 @@ audio\dsp\liquid_dsp\liquid_count_ones_uint16(input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint32_t` | — |
+| `_x` | `uint32_t` | Беззнаковое слово для подсчёта установленных битов; варианты mod2 возвращают их чётность. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -39366,9 +39346,9 @@ audio\dsp\liquid_dsp\liquid_count_ones_uint32(input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_file` | `const_char_ptr` | — |
-| `_line` | `int` | — |
-| `_format` | `const_char_ptr` | — |
+| `_file` | `const_char_ptr` | Имя исходного файла кода, сопровождающее диагностику, а не файл данных для открытия. † |
+| `_line` | `int` | Номер строки исходного кода, сопровождающий диагностику. † |
+| `_format` | `const_char_ptr` | Строка формата printf для диагностического сообщения и дополнительных вариативных аргументов. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -39397,10 +39377,10 @@ void * liquid_error_config_fl ( const char * _file , int _line , const char * _f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_code` | `int` | — |
-| `_file` | `const_char_ptr` | — |
-| `_line` | `int` | — |
-| `_format` | `const_char_ptr` | — |
+| `_code` | `int` | Код ошибки библиотеки liquid для сообщения либо преобразования в поясняющий текст. † |
+| `_file` | `const_char_ptr` | Имя исходного файла кода, сопровождающее диагностику, а не файл данных для открытия. † |
+| `_line` | `int` | Номер строки исходного кода, сопровождающий диагностику. † |
+| `_format` | `const_char_ptr` | Строка формата printf для диагностического сообщения и дополнительных вариативных аргументов. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -39429,7 +39409,7 @@ int liquid_error_fl ( int _code , const char * _file , int _line , const char * 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_code` | `liquid_error_code` | — |
+| `_code` | `liquid_error_code` | Код ошибки библиотеки liquid для сообщения либо преобразования в поясняющий текст. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -39497,7 +39477,7 @@ audio\dsp\liquid_dsp\liquid_factor(input__n input__factors input__num_factors)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Неотрицательное целое для вычисления факториала. † |
 
 **Тип результата LMX:** `float`.
 
@@ -40570,7 +40550,7 @@ audio\dsp\liquid_dsp\liquid_freqrespf(input__h input__h_len input__fc input__H)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_z` | `float` | — |
+| `_z` | `float` | Аргумент полной гамма-функции либо её натурального логарифма. † |
 
 **Тип результата LMX:** `float`.
 
@@ -40602,8 +40582,8 @@ audio\dsp\liquid_dsp\liquid_gammaf(input__z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_p` | `uint` | — |
-| `_q` | `uint` | — |
+| `_p` | `uint` | Одно из двух беззнаковых целых для вычисления наибольшего общего делителя. † |
+| `_q` | `uint` | Одно из двух беззнаковых целых для вычисления наибольшего общего делителя. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -40635,7 +40615,7 @@ audio\dsp\liquid_dsp\liquid_gcd(input__p input__q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_cpu` | `liquid_cpuinfo` | — |
+| `_cpu` | `liquid_cpuinfo` | Выходные признаки возможностей процессора, например поддержки SIMD и векторных наборов инструкций. † |
 
 **Тип результата LMX:** `int`.
 
@@ -41010,7 +40990,7 @@ audio\dsp\liquid_dsp\liquid_invgauss(input__userdata input__v input__n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Беззнаковое целое, проверяемое на простоту. † |
 
 **Тип результата LMX:** `int`.
 
@@ -41394,8 +41374,8 @@ audio\dsp\liquid_dsp\liquid_libversion_number()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_nu` | `float` | — |
-| `_z` | `float` | — |
+| `_nu` | `float` | Порядок функции Бесселя. † |
+| `_z` | `float` | Вещественный аргумент вычисляемой функции Бесселя. † |
 
 **Тип результата LMX:** `float`.
 
@@ -41429,7 +41409,7 @@ audio\dsp\liquid_dsp\liquid_lnbesselif(input__nu input__z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_z` | `float` | — |
+| `_z` | `float` | Аргумент полной гамма-функции либо её натурального логарифма. † |
 
 **Тип результата LMX:** `float`.
 
@@ -41467,8 +41447,8 @@ audio\dsp\liquid_dsp\liquid_lngammaf(input__z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_z` | `float` | — |
-| `_alpha` | `float` | — |
+| `_z` | `float` | Параметр формы или порядка z неполной гамма-функции gamma(z, alpha) либо Gamma(z, alpha). † |
+| `_alpha` | `float` | Граница интегрирования неполной гамма-функции: верхний предел нижней формы либо нижний предел верхней формы. † |
 
 **Тип результата LMX:** `float`.
 
@@ -41488,7 +41468,7 @@ audio\dsp\liquid_dsp\liquid_lnlowergammaf(input__z input__alpha)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [math.gamma.c:93](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L93) · [liquid.h:7810](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7810) · [liquid.h:7811](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7811)
+Источник: [math.gamma.c:93](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L93) · [liquid.h:7810](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7810) · [liquid.h:7811](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7811) · [math.gamma.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/math.gamma.c#L96)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: liquid_lnlowergammaf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7811)
 
@@ -41500,8 +41480,8 @@ audio\dsp\liquid_dsp\liquid_lnlowergammaf(input__z input__alpha)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_z` | `float` | — |
-| `_alpha` | `float` | — |
+| `_z` | `float` | Параметр формы или порядка z неполной гамма-функции gamma(z, alpha) либо Gamma(z, alpha). † |
+| `_alpha` | `float` | Граница интегрирования неполной гамма-функции: верхний предел нижней формы либо нижний предел верхней формы. † |
 
 **Тип результата LMX:** `float`.
 
@@ -41521,7 +41501,7 @@ audio\dsp\liquid_dsp\liquid_lnuppergammaf(input__z input__alpha)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [math.gamma.c:135](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L135) · [liquid.h:7813](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7813) · [liquid.h:7814](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7814)
+Источник: [math.gamma.c:135](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L135) · [liquid.h:7813](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7813) · [liquid.h:7814](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7814) · [math.gamma.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/math.gamma.c#L96)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: liquid_lnuppergammaf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7814)
 
@@ -42153,7 +42133,7 @@ audio\dsp\liquid_dsp\liquid_logger_reset(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `q` | `liquid_logger` | Объект журналирования Liquid-DSP. † |
-| `_config` | `int` | — |
+| `_config` | `int` | Битовая маска оформления журнала: время, обозначение уровня, место в исходнике и цвет. † |
 
 **Тип результата LMX:** `int`.
 
@@ -42188,7 +42168,7 @@ audio\dsp\liquid_dsp\liquid_logger_set_config(input_q input__config)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `q` | `liquid_logger` | Объект журналирования Liquid-DSP. † |
-| `_config` | `const_char_ptr` | — |
+| `_config` | `const_char_ptr` | Разделённые запятыми настройки журнала, задающие оформление и уровень. † |
 
 **Тип результата LMX:** `int`.
 
@@ -42223,7 +42203,7 @@ audio\dsp\liquid_dsp\liquid_logger_set_config_str(input_q input__config)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `q` | `liquid_logger` | Объект журналирования Liquid-DSP. † |
-| `_level` | `int` | — |
+| `_level` | `int` | Минимальная важность сообщений, выдаваемых в журнал. † |
 
 **Тип результата LMX:** `int`.
 
@@ -42289,8 +42269,8 @@ audio\dsp\liquid_dsp\liquid_logger_set_lock(input__q input__callback input__cont
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_z` | `float` | — |
-| `_alpha` | `float` | — |
+| `_z` | `float` | Параметр формы или порядка z неполной гамма-функции gamma(z, alpha) либо Gamma(z, alpha). † |
+| `_alpha` | `float` | Граница интегрирования неполной гамма-функции: верхний предел нижней формы либо нижний предел верхней формы. † |
 
 **Тип результата LMX:** `float`.
 
@@ -42310,7 +42290,7 @@ audio\dsp\liquid_dsp\liquid_lowergammaf(input__z input__alpha)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [math.gamma.c:142](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L142) · [liquid.h:7816](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7816) · [liquid.h:7817](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7817)
+Источник: [math.gamma.c:142](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L142) · [liquid.h:7816](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7816) · [liquid.h:7817](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7817) · [math.gamma.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/math.gamma.c#L96)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: liquid_lowergammaf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7817)
 
@@ -42326,7 +42306,7 @@ audio\dsp\liquid_dsp\liquid_lowergammaf(input__z input__alpha)
 | `_n` | `uint` | длина входного сигнала |
 | `_p` | `uint` | Порядок prediction filter |
 | `_a` | `@float` | Prediction filter, [size: _p+1 x 1] |
-| `_g` | `@float` | — |
+| `_g` | `@float` | Выходные дисперсии ошибки предсказания для порядков от нуля до p, вычисляемые рекурсией Левинсона — Дурбина. † |
 
 ```c
 void liquid_lpc ( float * _x , unsigned int _n , unsigned int _p , float * _a , float * _g )
@@ -42348,7 +42328,7 @@ audio\dsp\liquid_dsp\liquid_lpc(input__x input__n input__p input__a input__g)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lpc.c:34](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/lpc.c#L34) · [liquid.h:3179](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3179) · [liquid.h:3189](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3189) · [liquid.h:3187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3187) · [liquid.h:3185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3185) · [liquid.h:3186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3186) · [liquid.h:3184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3184)
+Источник: [lpc.c:34](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/lpc.c#L34) · [liquid.h:3179](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3179) · [liquid.h:3189](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3189) · [liquid.h:3187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3187) · [lpc.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/lpc.c#L39) · [liquid.h:3185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3185) · [liquid.h:3186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3186) · [liquid.h:3184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3184)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: liquid_lpc](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3189)
 
@@ -42586,9 +42566,9 @@ audio\dsp\liquid_dsp\liquid_modem_is_qam(input__ms)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_base` | `uint` | — |
-| `_exp` | `uint` | — |
-| `_n` | `uint` | — |
+| `_base` | `uint` | Основание степени base^exp mod n. † |
+| `_exp` | `uint` | Неотрицательный показатель степени по модулю. † |
+| `_n` | `uint` | Модуль результата возведения в степень. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -42620,7 +42600,7 @@ audio\dsp\liquid_dsp\liquid_modpow(input__base input__exp input__n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Беззнаковое слово, в котором ищется старший установленный бит. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -42710,8 +42690,8 @@ audio\dsp\liquid_dsp\liquid_multimodal(input__userdata input__v input__n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_n` | `uint` | — |
-| `_k` | `uint` | — |
+| `_n` | `uint` | Число доступных элементов в биномиальном коэффициенте «из n по k». † |
+| `_k` | `uint` | Число выбираемых без учёта порядка элементов в «из n по k». † |
 
 **Тип результата LMX:** `float`.
 
@@ -42743,7 +42723,7 @@ audio\dsp\liquid_dsp\liquid_nchoosek(input__n input__k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Положительное целое, округлённый вверх двоичный логарифм которого задаёт показатель ближайшей не меньшей степени двойки. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -42887,7 +42867,7 @@ audio\dsp\liquid_dsp\liquid_pack_soft_bits(input__soft_bits input__bps input__sy
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Модуль, для которого ищется первообразный корень; вариант prime ожидает простой модуль. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -42919,7 +42899,7 @@ audio\dsp\liquid_dsp\liquid_primitive_root(input__n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Модуль, для которого ищется первообразный корень; вариант prime ожидает простой модуль. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -42953,8 +42933,8 @@ audio\dsp\liquid_dsp\liquid_primitive_root_prime(input__n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint` | — |
-| `_n` | `uint` | — |
+| `_x` | `uint` | Беззнаковое слово, выводимое двоичной строкой. † |
+| `_n` | `uint` | Число выводимых битов двоичного представления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -43300,7 +43280,7 @@ audio\dsp\liquid_dsp\liquid_repack_bytes(input__sym_in input__sym_in_bps input__
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uchar` | — |
+| `_x` | `uchar` | Битовое слово, порядок битов указанной разрядности которого обращается. † |
 
 **Тип результата LMX:** `uchar`.
 
@@ -43336,7 +43316,7 @@ audio\dsp\liquid_dsp\liquid_reverse_byte(input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Битовое слово, порядок битов указанной разрядности которого обращается. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -43368,7 +43348,7 @@ audio\dsp\liquid_dsp\liquid_reverse_uint16(input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Битовое слово, порядок битов указанной разрядности которого обращается. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -43400,7 +43380,7 @@ audio\dsp\liquid_dsp\liquid_reverse_uint24(input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Битовое слово, порядок битов указанной разрядности которого обращается. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -43538,7 +43518,7 @@ audio\dsp\liquid_dsp\liquid_runtime_detect(input__impl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_q` | `liquid_sysinfo` | — |
+| `_q` | `liquid_sysinfo` | Выходная запись сведений о системе, заполняемая обнаруженными возможностями процессора и числом ядер. † |
 
 **Тип результата LMX:** `int`.
 
@@ -43558,7 +43538,7 @@ audio\dsp\liquid_dsp\liquid_runtime_supported(input__q)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [runtime.c:208](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/runtime.c#L208) · [liquid.h:141](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L141) · [liquid.h:142](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L142)
+Источник: [runtime.c:208](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/runtime.c#L208) · [liquid.h:141](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L141) · [liquid.h:142](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L142) · [runtime.c:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/core/src/runtime.c#L209)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: liquid_runtime_supported](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L142)
 
@@ -43607,8 +43587,8 @@ audio\dsp\liquid_dsp\liquid_spiral(input__userdata input__v input__n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_str` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `_x` | `uint` | — |
-| `_n` | `uint` | — |
+| `_x` | `uint` | Беззнаковое слово, выводимое двоичной строкой. † |
+| `_n` | `uint` | Число выводимых битов двоичного представления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -43640,8 +43620,8 @@ audio\dsp\liquid_dsp\liquid_sprintf_bitstring(input__str input__x input__n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_v` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_v` | `@liquid_float_complex` | Комплексный входной вектор, квадраты модулей которого суммируются. † |
+| `_n` | `uint` | Число комплексных отсчётов, включаемых в сумму. † |
 
 **Тип результата LMX:** `float`.
 
@@ -43660,8 +43640,6 @@ audio\dsp\liquid_dsp\liquid_sumsqcf(input__v input__n)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [liquid.h:1426](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1426)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: liquid_sumsqcf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1426)
 
@@ -43736,7 +43714,7 @@ audio\dsp\liquid_dsp\liquid_tic()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_type` | `int` | — |
+| `_type` | `int` | Источник измерения времени: LIQUID_TIMER_CLOCK для часов либо LIQUID_TIMER_RUSAGE для учёта использования ресурсов. † |
 
 **Тип результата LMX:** `liquid_timer`.
 
@@ -43904,7 +43882,7 @@ audio\dsp\liquid_dsp\liquid_toc(input__q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Целое для вычисления функции Эйлера, подсчитывающей взаимно простые с ним положительные вычеты. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -44120,8 +44098,8 @@ audio\dsp\liquid_dsp\liquid_unpack_soft_bits(input__sym_in input__bps input__sof
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_theta` | `@float` | — |
-| `_n` | `uint` | — |
+| `_theta` | `@float` | Массив фазовых углов в радианах, изменяемый на месте для удаления скачков на кратные 2pi. † |
+| `_n` | `uint` | Число фазовых углов для развёртки. † |
 
 ```c
 void liquid_unwrap_phase ( float * _theta , unsigned int _n )
@@ -44155,8 +44133,8 @@ audio\dsp\liquid_dsp\liquid_unwrap_phase(input__theta input__n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_theta` | `@float` | — |
-| `_n` | `uint` | — |
+| `_theta` | `@float` | Массив фазовых углов в радианах, изменяемый на месте для удаления скачков на кратные 2pi. † |
+| `_n` | `uint` | Число фазовых углов для развёртки. † |
 
 ```c
 void liquid_unwrap_phase2 ( float * _theta , unsigned int _n )
@@ -44188,8 +44166,8 @@ audio\dsp\liquid_dsp\liquid_unwrap_phase2(input__theta input__n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_z` | `float` | — |
-| `_alpha` | `float` | — |
+| `_z` | `float` | Параметр формы или порядка z неполной гамма-функции gamma(z, alpha) либо Gamma(z, alpha). † |
+| `_alpha` | `float` | Граница интегрирования неполной гамма-функции: верхний предел нижней формы либо нижний предел верхней формы. † |
 
 **Тип результата LMX:** `float`.
 
@@ -44209,7 +44187,7 @@ audio\dsp\liquid_dsp\liquid_uppergammaf(input__z input__alpha)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [math.gamma.c:148](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L148) · [liquid.h:7819](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7819) · [liquid.h:7820](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7820)
+Источник: [math.gamma.c:148](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L148) · [liquid.h:7819](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7819) · [liquid.h:7820](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7820) · [math.gamma.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/math.gamma.c#L96)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: liquid_uppergammaf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7820)
 
@@ -44221,9 +44199,9 @@ audio\dsp\liquid_dsp\liquid_uppergammaf(input__z input__alpha)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_y` | `@float` | — |
+| `_x` | `@liquid_float_complex` | Входные вещественные или комплексные отсчёты для вычисления модулей. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_y` | `@float` | Вещественный выходной вектор с абсолютными значениями или комплексными модулями каждого входа. † |
 
 ```c
 void liquid_vectorcf_abs ( liquid_float_complex * _x , unsigned int _n , float * _y )
@@ -44253,10 +44231,10 @@ audio\dsp\liquid_dsp\liquid_vectorcf_abs(input__x input__n input__y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_z` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Один из двух входных векторов, объединяемых поэлементно. † |
+| `_y` | `@liquid_float_complex` | Один из двух входных векторов, объединяемых поэлементно. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_z` | `@liquid_float_complex` | Выходной вектор с z[i] = x[i] + y[i]. † |
 
 ```c
 void liquid_vectorcf_add ( liquid_float_complex * _x , liquid_float_complex * _y , unsigned int _n , liquid_float_complex * _z )
@@ -44286,10 +44264,10 @@ audio\dsp\liquid_dsp\liquid_vectorcf_add(input__x input__y input__n input__z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_c` | `liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Входной вектор для поэлементного прибавления скаляра либо умножения на него. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_c` | `liquid_float_complex` | Скаляр, прибавляемый к каждому входному элементу. † |
+| `_y` | `@liquid_float_complex` | Выходной вектор после прибавления скаляра либо умножения на него. † |
 
 ```c
 void liquid_vectorcf_addscalar ( liquid_float_complex * _x , unsigned int _n , liquid_float_complex _c , liquid_float_complex * _y )
@@ -44319,9 +44297,9 @@ audio\dsp\liquid_dsp\liquid_vectorcf_addscalar(input__x input__n input__c input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_theta` | `@float` | — |
+| `_x` | `@liquid_float_complex` | Входные отсчёты для извлечения фазы; у вещественных отсчётов знак определяет фазу ноль либо pi. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_theta` | `@float` | Выходные фазовые углы в радианах. † |
 
 ```c
 void liquid_vectorcf_carg ( liquid_float_complex * _x , unsigned int _n , float * _theta )
@@ -44351,9 +44329,9 @@ audio\dsp\liquid_dsp\liquid_vectorcf_carg(input__x input__n input__theta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_theta` | `@float` | — |
-| `_n` | `uint` | — |
-| `_x` | `@liquid_float_complex` | — |
+| `_theta` | `@float` | Входные фазовые углы в радианах для exp(i × theta[i]). † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_x` | `@liquid_float_complex` | Выходные комплексные значения единичного модуля exp(i × theta[i]). † |
 
 ```c
 void liquid_vectorcf_cexpj ( float * _theta , unsigned int _n , liquid_float_complex * _x )
@@ -44383,9 +44361,9 @@ audio\dsp\liquid_dsp\liquid_vectorcf_cexpj(input__theta input__n input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_c` | `liquid_float_complex` | — |
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_c` | `liquid_float_complex` | Постоянное значение, присваиваемое всем элементам вектора. † |
+| `_x` | `@liquid_float_complex` | Выходной вектор, заполняемый постоянным значением c. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
 
 ```c
 void liquid_vectorcf_init ( liquid_float_complex _c , liquid_float_complex * _x , unsigned int _n )
@@ -44409,10 +44387,10 @@ void liquid_vectorcf_init ( liquid_float_complex _c , liquid_float_complex * _x 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_z` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Один из двух входных векторов, объединяемых поэлементно. † |
+| `_y` | `@liquid_float_complex` | Один из двух входных векторов, объединяемых поэлементно. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_z` | `@liquid_float_complex` | Выходной вектор с z[i] = x[i] × y[i]. † |
 
 ```c
 void liquid_vectorcf_mul ( liquid_float_complex * _x , liquid_float_complex * _y , unsigned int _n , liquid_float_complex * _z )
@@ -44442,10 +44420,10 @@ audio\dsp\liquid_dsp\liquid_vectorcf_mul(input__x input__y input__n input__z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_c` | `liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Входной вектор для поэлементного прибавления скаляра либо умножения на него. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_c` | `liquid_float_complex` | Скаляр, на который умножается каждый входной элемент. † |
+| `_y` | `@liquid_float_complex` | Выходной вектор после прибавления скаляра либо умножения на него. † |
 
 ```c
 void liquid_vectorcf_mulscalar ( liquid_float_complex * _x , unsigned int _n , liquid_float_complex _c , liquid_float_complex * _y )
@@ -44475,8 +44453,8 @@ audio\dsp\liquid_dsp\liquid_vectorcf_mulscalar(input__x input__n input__c input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Входной вектор, модули которого используются для нормы, суммы квадратов либо нормировки. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
 
 **Тип результата LMX:** `float`.
 
@@ -44508,9 +44486,9 @@ audio\dsp\liquid_dsp\liquid_vectorcf_norm(input__x input__n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Входной вектор, модули которого используются для нормы, суммы квадратов либо нормировки. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_y` | `@liquid_float_complex` | Выходной вектор x, поделённый на его евклидову норму. † |
 
 ```c
 void liquid_vectorcf_normalize ( liquid_float_complex * _x , unsigned int _n , liquid_float_complex * _y )
@@ -44540,9 +44518,9 @@ audio\dsp\liquid_dsp\liquid_vectorcf_normalize(input__x input__n input__y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_p` | `float` | — |
+| `_x` | `@liquid_float_complex` | Входной вектор, модули которого используются для нормы, суммы квадратов либо нормировки. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_p` | `float` | Порядок p-нормы: (sum \|x[i]\|^p)^(1/p). † |
 
 **Тип результата LMX:** `float`.
 
@@ -44568,8 +44546,8 @@ float liquid_vectorcf_pnorm ( liquid_float_complex * _x , unsigned int _n , floa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Входной вектор, модули которого используются для нормы, суммы квадратов либо нормировки. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
 
 **Тип результата LMX:** `float`.
 
@@ -44595,9 +44573,9 @@ float liquid_vectorcf_sumsq ( liquid_float_complex * _x , unsigned int _n )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
-| `_y` | `@float` | — |
+| `_x` | `@float` | Входные вещественные или комплексные отсчёты для вычисления модулей. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_y` | `@float` | Вещественный выходной вектор с абсолютными значениями или комплексными модулями каждого входа. † |
 
 ```c
 void liquid_vectorf_abs ( float * _x , unsigned int _n , float * _y )
@@ -44627,10 +44605,10 @@ audio\dsp\liquid_dsp\liquid_vectorf_abs(input__x input__n input__y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_y` | `@float` | — |
-| `_n` | `uint` | — |
-| `_z` | `@float` | — |
+| `_x` | `@float` | Один из двух входных векторов, объединяемых поэлементно. † |
+| `_y` | `@float` | Один из двух входных векторов, объединяемых поэлементно. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_z` | `@float` | Выходной вектор с z[i] = x[i] + y[i]. † |
 
 ```c
 void liquid_vectorf_add ( float * _x , float * _y , unsigned int _n , float * _z )
@@ -44660,10 +44638,10 @@ audio\dsp\liquid_dsp\liquid_vectorf_add(input__x input__y input__n input__z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
-| `_c` | `float` | — |
-| `_y` | `@float` | — |
+| `_x` | `@float` | Входной вектор для поэлементного прибавления скаляра либо умножения на него. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_c` | `float` | Скаляр, прибавляемый к каждому входному элементу. † |
+| `_y` | `@float` | Выходной вектор после прибавления скаляра либо умножения на него. † |
 
 ```c
 void liquid_vectorf_addscalar ( float * _x , unsigned int _n , float _c , float * _y )
@@ -44693,9 +44671,9 @@ audio\dsp\liquid_dsp\liquid_vectorf_addscalar(input__x input__n input__c input__
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
-| `_theta` | `@float` | — |
+| `_x` | `@float` | Входные отсчёты для извлечения фазы; у вещественных отсчётов знак определяет фазу ноль либо pi. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_theta` | `@float` | Выходные фазовые углы в радианах. † |
 
 ```c
 void liquid_vectorf_carg ( float * _x , unsigned int _n , float * _theta )
@@ -44725,9 +44703,9 @@ audio\dsp\liquid_dsp\liquid_vectorf_carg(input__x input__n input__theta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_theta` | `@float` | — |
-| `_n` | `uint` | — |
-| `_x` | `@float` | — |
+| `_theta` | `@float` | Входные вещественные значения: в этой вещественной специализации положительный знак выбирает +1, остальные значения — -1. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_x` | `@float` | Выходные вещественные знаки: +1 при theta[i] > 0, иначе -1; эта специализация не вычисляет комплексную экспоненту. † |
 
 ```c
 void liquid_vectorf_cexpj ( float * _theta , unsigned int _n , float * _x )
@@ -44745,7 +44723,7 @@ audio\dsp\liquid_dsp\liquid_vectorf_cexpj(input__theta input__n input__x)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [liquid.h:11059](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11059) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
+Источник: [liquid.h:11059](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11059) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092) · [vector_trig.proto.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vector_trig.proto.c#L37)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: liquid_vectorf_cexpj](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
 
@@ -44757,9 +44735,9 @@ audio\dsp\liquid_dsp\liquid_vectorf_cexpj(input__theta input__n input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_c` | `float` | — |
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
+| `_c` | `float` | Постоянное значение, присваиваемое всем элементам вектора. † |
+| `_x` | `@float` | Выходной вектор, заполняемый постоянным значением c. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
 
 ```c
 void liquid_vectorf_init ( float _c , float * _x , unsigned int _n )
@@ -44783,10 +44761,10 @@ void liquid_vectorf_init ( float _c , float * _x , unsigned int _n )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_y` | `@float` | — |
-| `_n` | `uint` | — |
-| `_z` | `@float` | — |
+| `_x` | `@float` | Один из двух входных векторов, объединяемых поэлементно. † |
+| `_y` | `@float` | Один из двух входных векторов, объединяемых поэлементно. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_z` | `@float` | Выходной вектор с z[i] = x[i] × y[i]. † |
 
 ```c
 void liquid_vectorf_mul ( float * _x , float * _y , unsigned int _n , float * _z )
@@ -44818,10 +44796,10 @@ audio\dsp\liquid_dsp\liquid_vectorf_mul(input__x input__y input__n input__z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
-| `_c` | `float` | — |
-| `_y` | `@float` | — |
+| `_x` | `@float` | Входной вектор для поэлементного прибавления скаляра либо умножения на него. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_c` | `float` | Скаляр, на который умножается каждый входной элемент. † |
+| `_y` | `@float` | Выходной вектор после прибавления скаляра либо умножения на него. † |
 
 ```c
 void liquid_vectorf_mulscalar ( float * _x , unsigned int _n , float _c , float * _y )
@@ -44853,8 +44831,8 @@ audio\dsp\liquid_dsp\liquid_vectorf_mulscalar(input__x input__n input__c input__
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
+| `_x` | `@float` | Входной вектор, модули которого используются для нормы, суммы квадратов либо нормировки. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
 
 **Тип результата LMX:** `float`.
 
@@ -44886,9 +44864,9 @@ audio\dsp\liquid_dsp\liquid_vectorf_norm(input__x input__n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
-| `_y` | `@float` | — |
+| `_x` | `@float` | Входной вектор, модули которого используются для нормы, суммы квадратов либо нормировки. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_y` | `@float` | Выходной вектор x, поделённый на его евклидову норму. † |
 
 ```c
 void liquid_vectorf_normalize ( float * _x , unsigned int _n , float * _y )
@@ -44918,9 +44896,9 @@ audio\dsp\liquid_dsp\liquid_vectorf_normalize(input__x input__n input__y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
-| `_p` | `float` | — |
+| `_x` | `@float` | Входной вектор, модули которого используются для нормы, суммы квадратов либо нормировки. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
+| `_p` | `float` | Порядок p-нормы: (sum \|x[i]\|^p)^(1/p). † |
 
 **Тип результата LMX:** `float`.
 
@@ -44946,8 +44924,8 @@ float liquid_vectorf_pnorm ( float * _x , unsigned int _n , float _p )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
+| `_x` | `@float` | Входной вектор, модули которого используются для нормы, суммы квадратов либо нормировки. † |
+| `_n` | `uint` | Число обрабатываемых элементов вектора, а не размер буфера в байтах. † |
 
 **Тип результата LMX:** `float`.
 
@@ -49478,7 +49456,7 @@ audio\dsp\liquid_dsp\modem_get_demodulator_phase_error(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `modem` | Состояние цифрового модема с выбранным созвездием модуляции. † |
-| `_x_hat` | `@liquid_float_complex` | — |
+| `_x_hat` | `@liquid_float_complex` | Получает идеальный отсчёт созвездия, соответствующий последнему решению демодулятора. † |
 
 **Тип результата LMX:** `int`.
 
@@ -50000,7 +49978,7 @@ audio\dsp\liquid_dsp\modemcf_get_demodulator_phase_error(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `modemcf` | Состояние цифрового модема с выбранным созвездием модуляции. † |
-| `_x_hat` | `@liquid_float_complex` | — |
+| `_x_hat` | `@liquid_float_complex` | Получает идеальный отсчёт созвездия, соответствующий последнему решению демодулятора. † |
 
 **Тип результата LMX:** `int`.
 
@@ -50297,7 +50275,7 @@ audio\dsp\liquid_dsp\msequence_create(input__m input__g input__a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_m` | `uint` | — |
+| `_m` | `uint` | Длина или порядок сдвигового регистра с обратной связью для выбора стандартного полинома m-последовательности. † |
 
 **Тип результата LMX:** `msequence`.
 
@@ -50331,7 +50309,7 @@ audio\dsp\liquid_dsp\msequence_create_default(input__m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_g` | `uint` | — |
+| `_g` | `uint` | Упакованный в биты порождающий полином, задающий отводы обратной связи. † |
 
 **Тип результата LMX:** `msequence`.
 
@@ -50432,7 +50410,7 @@ audio\dsp\liquid_dsp\msequence_generate_symbol(input__ms input__bps)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_g` | `uint` | — |
+| `_g` | `uint` | Упакованный в биты порождающий полином, задающий отводы обратной связи. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -50705,7 +50683,7 @@ audio\dsp\liquid_dsp\msequence_reset(input__ms)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_ms` | `msequence` | Состояние генератора последовательности максимальной длины. † |
-| `_a` | `uint` | — |
+| `_a` | `uint` | Новое битовое состояние сдвигового регистра с обратной связью. † |
 
 **Тип результата LMX:** `int`.
 
@@ -50740,12 +50718,12 @@ audio\dsp\liquid_dsp\msequence_set_state(input__ms input__a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `msourcecf` | object-источник мультисигнала |
-| `_fc` | `float` | — |
-| `_bw` | `float` | — |
-| `_gain` | `float` | — |
+| `_fc` | `float` | Центральная частота источника относительно выходной частоты дискретизации, в циклах на отсчёт. † |
+| `_bw` | `float` | Полоса источника, нормированная на выходную частоту дискретизации. † |
+| `_gain` | `float` | Усиление амплитуды источника в децибелах; внутри преобразуется как 10^(gain/20). † |
 | `_duration` | `float` | продолжительность чириканья [выборки] |
 | `_negate` | `int` | отрицание направления частоты |
-| `_repeat` | `int` | — |
+| `_repeat` | `int` | Несмотря на открытое имя repeat, реализация передаёт значение как single: неноль отключает источник после одного chirp, ноль включает повторение. † |
 
 **Тип результата LMX:** `int`.
 
@@ -50765,7 +50743,7 @@ audio\dsp\liquid_dsp\msourcecf_add_chirp(input__q input__fc input__bw input__gai
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [liquid.h:7535](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7535) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Источник: [liquid.h:7535](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7535) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106) · [msource.proto.c:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/msource.proto.c#L213) · [qsource.proto.c:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L255) · [qsource.proto.c:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L459)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: msourcecf_add_chirp](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -50778,9 +50756,9 @@ audio\dsp\liquid_dsp\msourcecf_add_chirp(input__q input__fc input__bw input__gai
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `msourcecf` | object-источник мультисигнала |
-| `_fc` | `float` | — |
-| `_bw` | `float` | — |
-| `_gain` | `float` | — |
+| `_fc` | `float` | Центральная частота источника относительно выходной частоты дискретизации, в циклах на отсчёт. † |
+| `_bw` | `float` | Нормированный параметр полосы или скорости источника; для этого семейства модемов внутренний тракт передискретизации создаётся с полосой 2 × bw. † |
+| `_gain` | `float` | Усиление амплитуды источника в децибелах; внутри преобразуется как 10^(gain/20). † |
 | `_m` | `uint` | bit на символ, _bps > 0 |
 | `_k` | `uint` | образцы/символ, _k >= 2^_m |
 
@@ -50802,7 +50780,7 @@ audio\dsp\liquid_dsp\msourcecf_add_fsk(input__q input__fc input__bw input__gain 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [liquid.h:7571](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7571) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Источник: [liquid.h:7571](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7571) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Модуляция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: msourcecf_add_fsk](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -50815,9 +50793,9 @@ audio\dsp\liquid_dsp\msourcecf_add_fsk(input__q input__fc input__bw input__gain 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `msourcecf` | object-источник мультисигнала |
-| `_fc` | `float` | — |
-| `_bw` | `float` | — |
-| `_gain` | `float` | — |
+| `_fc` | `float` | Центральная частота источника относительно выходной частоты дискретизации, в циклах на отсчёт. † |
+| `_bw` | `float` | Нормированный параметр полосы или скорости источника; для этого семейства модемов внутренний тракт передискретизации создаётся с полосой 2 × bw. † |
+| `_gain` | `float` | Усиление амплитуды источника в децибелах; внутри преобразуется как 10^(gain/20). † |
 | `_m` | `uint` | задержка фильтра (символы), _m > 0 |
 | `_bt` | `float` | коэффициент полосы пропускания фильтра, 0 < _bt <= 1 |
 
@@ -50839,7 +50817,7 @@ audio\dsp\liquid_dsp\msourcecf_add_gmsk(input__q input__fc input__bw input__gain
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [liquid.h:7583](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7583) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Источник: [liquid.h:7583](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7583) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: msourcecf_add_gmsk](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -50852,9 +50830,9 @@ audio\dsp\liquid_dsp\msourcecf_add_gmsk(input__q input__fc input__bw input__gain
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `msourcecf` | object-источник мультисигнала |
-| `_fc` | `float` | — |
-| `_bw` | `float` | — |
-| `_gain` | `float` | — |
+| `_fc` | `float` | Центральная частота источника относительно выходной частоты дискретизации, в циклах на отсчёт. † |
+| `_bw` | `float` | Нормированный параметр полосы или скорости источника; для этого семейства модемов внутренний тракт передискретизации создаётся с полосой 2 × bw. † |
+| `_gain` | `float` | Усиление амплитуды источника в децибелах; внутри преобразуется как 10^(gain/20). † |
 | `_ms` | `int` | схема модуляции, например. LIQUID_MODEM_QPSK |
 | `_m` | `uint` | задержка фильтра (символы), _m > 0 |
 | `_beta` | `float` | фильтровать избыточную полосу пропускания, 0 < _beta <= 1 |
@@ -50877,7 +50855,7 @@ audio\dsp\liquid_dsp\msourcecf_add_modem(input__q input__fc input__bw input__gai
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [liquid.h:7558](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7558) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Источник: [liquid.h:7558](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7558) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Модуляция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: msourcecf_add_modem](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -50892,7 +50870,7 @@ audio\dsp\liquid_dsp\msourcecf_add_modem(input__q input__fc input__bw input__gai
 | `_q` | `msourcecf` | object-источник мультисигнала |
 | `_fc` | `float` | ... |
 | `_bw` | `float` | ... |
-| `_gain` | `float` | — |
+| `_gain` | `float` | Усиление амплитуды источника в децибелах; внутри преобразуется как 10^(gain/20). † |
 
 **Тип результата LMX:** `int`.
 
@@ -50912,7 +50890,7 @@ audio\dsp\liquid_dsp\msourcecf_add_noise(input__q input__fc input__bw input__gai
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [liquid.h:7548](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7548) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Источник: [liquid.h:7548](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7548) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: msourcecf_add_noise](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -50925,9 +50903,9 @@ audio\dsp\liquid_dsp\msourcecf_add_noise(input__q input__fc input__bw input__gai
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `msourcecf` | Состояние генератора составного источника сигнала. † |
-| `_fc` | `float` | — |
-| `_bw` | `float` | — |
-| `_gain` | `float` | — |
+| `_fc` | `float` | Центральная частота источника относительно выходной частоты дискретизации, в циклах на отсчёт. † |
+| `_bw` | `float` | Полоса источника, нормированная на выходную частоту дискретизации. † |
+| `_gain` | `float` | Усиление амплитуды источника в децибелах; внутри преобразуется как 10^(gain/20). † |
 
 **Тип результата LMX:** `int`.
 
@@ -50947,7 +50925,7 @@ audio\dsp\liquid_dsp\msourcecf_add_tone(input__q input__fc input__bw input__gain
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [liquid.h:7529](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7529) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Источник: [liquid.h:7529](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7529) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: msourcecf_add_tone](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -50960,11 +50938,11 @@ audio\dsp\liquid_dsp\msourcecf_add_tone(input__q input__fc input__bw input__gain
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `msourcecf` | Состояние генератора составного источника сигнала. † |
-| `_fc` | `float` | — |
-| `_bw` | `float` | — |
-| `_gain` | `float` | — |
+| `_fc` | `float` | Центральная частота источника относительно выходной частоты дискретизации, в циклах на отсчёт. † |
+| `_bw` | `float` | Полоса источника, нормированная на выходную частоту дискретизации. † |
+| `_gain` | `float` | Усиление амплитуды источника в децибелах; внутри преобразуется как 10^(gain/20). † |
 | `_userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `_callback` | `msourcecf_callback` | — |
+| `_callback` | `msourcecf_callback` | Пользовательская функция источника, заполняющая запрошенные комплексные отсчёты и получающая контекст пользовательских данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -50984,7 +50962,7 @@ audio\dsp\liquid_dsp\msourcecf_add_user(input__q input__fc input__bw input__gain
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [liquid.h:7521](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7521) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Источник: [liquid.h:7521](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7521) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: msourcecf_add_user](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -51125,7 +51103,7 @@ audio\dsp\liquid_dsp\msourcecf_destroy(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `msourcecf` | Состояние генератора составного источника сигнала. † |
-| `_id` | `int` | — |
+| `_id` | `int` | Идентификатор, возвращённый при добавлении источника и выбирающий включаемый либо отключаемый сигнал. † |
 
 **Тип результата LMX:** `int`.
 
@@ -51158,7 +51136,7 @@ audio\dsp\liquid_dsp\msourcecf_disable(input__q input__id)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `msourcecf` | Состояние генератора составного источника сигнала. † |
-| `_id` | `int` | — |
+| `_id` | `int` | Идентификатор, возвращённый при добавлении источника и выбирающий включаемый либо отключаемый сигнал. † |
 
 **Тип результата LMX:** `int`.
 
@@ -51192,7 +51170,7 @@ audio\dsp\liquid_dsp\msourcecf_enable(input__q input__id)
 |---|---|---|
 | `_q` | `msourcecf` | object msource |
 | `_id` | `int` | идентификатор источника |
-| `_dphi` | `@float` | — |
+| `_dphi` | `@float` | Получает центральную частоту источника в циклах на выходной отсчёт. † |
 
 **Тип результата LMX:** `int`.
 
@@ -51423,7 +51401,7 @@ audio\dsp\liquid_dsp\msourcecf_reset(input__q)
 |---|---|---|
 | `_q` | `msourcecf` | object msource |
 | `_id` | `int` | идентификатор источника |
-| `_dphi` | `float` | — |
+| `_dphi` | `float` | Новая центральная частота источника, нормированная на выходную частоту дискретизации, в циклах на отсчёт. † |
 
 **Тип результата LMX:** `int`.
 
@@ -54445,7 +54423,7 @@ audio\dsp\liquid_dsp\ofdmflexframegen_reset(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ofdmflexframegen` | Состояние генератора кадров связи. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Длина пользовательского заголовка кадра в байтах для формирования либо приёма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -54752,7 +54730,7 @@ audio\dsp\liquid_dsp\ofdmflexframesync_debug_print(input__q input__filename)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ofdmflexframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_soft` | `int` | — |
+| `_soft` | `int` | Включает декодирование заголовка кадра по мягким решениям вместо жёстких битов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -54785,7 +54763,7 @@ audio\dsp\liquid_dsp\ofdmflexframesync_decode_header_soft(input__q input__soft)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ofdmflexframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_soft` | `int` | — |
+| `_soft` | `int` | Включает декодирование полезной нагрузки по мягким решениям вместо жёстких битов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -54850,8 +54828,8 @@ audio\dsp\liquid_dsp\ofdmflexframesync_destroy(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ofdmflexframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Входные комплексные отсчёты базовой полосы для синхронизатора кадров. † |
+| `_n` | `uint` | Число принятых комплексных отсчётов, обрабатываемых этим вызовом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -55153,7 +55131,7 @@ audio\dsp\liquid_dsp\ofdmflexframesync_set_callback(input__q input__callback)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ofdmflexframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_cfo` | `float` | — |
+| `_cfo` | `float` | Поправка смещения несущей в радианах на входной отсчёт. † |
 
 **Тип результата LMX:** `int`.
 
@@ -55190,7 +55168,7 @@ audio\dsp\liquid_dsp\ofdmflexframesync_set_cfo(input__q input__cfo)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ofdmflexframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Длина пользовательского заголовка кадра в байтах для формирования либо приёма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -55571,7 +55549,7 @@ audio\dsp\liquid_dsp\ofdmframegen_reset(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ofdmframegen` | Состояние генератора кадров связи. † |
-| `_y` | `@liquid_float_complex` | — |
+| `_y` | `@liquid_float_complex` | Выходные временные отсчёты выбранного символа синхронизации или обучения OFDM. † |
 
 **Тип результата LMX:** `int`.
 
@@ -55604,7 +55582,7 @@ audio\dsp\liquid_dsp\ofdmframegen_write_S0a(input__q input__y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ofdmframegen` | Состояние генератора кадров связи. † |
-| `_y` | `@liquid_float_complex` | — |
+| `_y` | `@liquid_float_complex` | Выходные временные отсчёты выбранного символа синхронизации или обучения OFDM. † |
 
 **Тип результата LMX:** `int`.
 
@@ -55637,7 +55615,7 @@ audio\dsp\liquid_dsp\ofdmframegen_write_S0b(input__q input__y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ofdmframegen` | Состояние генератора кадров связи. † |
-| `_y` | `@liquid_float_complex` | — |
+| `_y` | `@liquid_float_complex` | Выходные временные отсчёты выбранного символа синхронизации или обучения OFDM. † |
 
 **Тип результата LMX:** `int`.
 
@@ -55670,8 +55648,8 @@ audio\dsp\liquid_dsp\ofdmframegen_write_S1(input__q input__y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ofdmframegen` | Состояние генератора кадров связи. † |
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Входные частотные символы поднесущих для формирования символа OFDM. † |
+| `_y` | `@liquid_float_complex` | Выходные временные отсчёты OFDM с обработкой циклического префикса и сглаживания. † |
 
 **Тип результата LMX:** `int`.
 
@@ -55704,7 +55682,7 @@ audio\dsp\liquid_dsp\ofdmframegen_writesymbol(input__q input__x input__y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ofdmframegen` | Состояние генератора кадров связи. † |
-| `_x` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Выходные хвостовые отсчёты, завершающие сглаживание или перекрытие кадра. † |
 
 **Тип результата LMX:** `int`.
 
@@ -55907,8 +55885,8 @@ audio\dsp\liquid_dsp\ofdmframesync_destroy(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ofdmframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Входные комплексные отсчёты базовой полосы для синхронизатора кадров. † |
+| `_n` | `uint` | Число принятых комплексных отсчётов, обрабатываемых этим вызовом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -56103,7 +56081,7 @@ audio\dsp\liquid_dsp\ofdmframesync_reset(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `ofdmframesync` | Состояние синхронизации и декодирования кадров связи. † |
-| `_cfo` | `float` | — |
+| `_cfo` | `float` | Поправка смещения несущей в радианах на входной отсчёт. † |
 
 **Тип результата LMX:** `int`.
 
@@ -57229,8 +57207,8 @@ audio\dsp\liquid_dsp\poly_expandroots2(input__a input__b input__n input__p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_poly` | `@double` | — |
-| `_n` | `uint` | — |
+| `_poly` | `@double` | Входные коэффициенты полинома для поиска корней. † |
+| `_n` | `uint` | Число коэффициентов полинома; полином степени n−1 имеет n−1 корней. † |
 | `_roots` | `@liquid_double_complex` | полученные комплексные корни, [размер: _k-1 x 1] |
 
 **Тип результата LMX:** `int`.
@@ -57701,8 +57679,8 @@ audio\dsp\liquid_dsp\polyc_expandroots2(input__a input__b input__n input__p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_poly` | `@liquid_double_complex` | — |
-| `_n` | `uint` | — |
+| `_poly` | `@liquid_double_complex` | Входные коэффициенты полинома для поиска корней. † |
+| `_n` | `uint` | Число коэффициентов полинома; полином степени n−1 имеет n−1 корней. † |
 | `_roots` | `@liquid_double_complex` | полученные комплексные корни, [размер: _k-1 x 1] |
 
 **Тип результата LMX:** `int`.
@@ -58173,8 +58151,8 @@ audio\dsp\liquid_dsp\polycf_expandroots2(input__a input__b input__n input__p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_poly` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_poly` | `@liquid_float_complex` | Входные коэффициенты полинома для поиска корней. † |
+| `_n` | `uint` | Число коэффициентов полинома; полином степени n−1 имеет n−1 корней. † |
 | `_roots` | `@liquid_float_complex` | полученные комплексные корни, [размер: _k-1 x 1] |
 
 **Тип результата LMX:** `int`.
@@ -58645,8 +58623,8 @@ audio\dsp\liquid_dsp\polyf_expandroots2(input__a input__b input__n input__p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_poly` | `@float` | — |
-| `_n` | `uint` | — |
+| `_poly` | `@float` | Входные коэффициенты полинома для поиска корней. † |
+| `_n` | `uint` | Число коэффициентов полинома; полином степени n−1 имеет n−1 корней. † |
 | `_roots` | `@liquid_float_complex` | полученные комплексные корни, [размер: _k-1 x 1] |
 
 **Тип результата LMX:** `int`.
@@ -59389,7 +59367,7 @@ audio\dsp\liquid_dsp\qdetector_cccf_destroy(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `qdetector_cccf` | Состояние детектора известной последовательности: шаблон во временной/частотной области и буферы FFT, порог и диапазон поиска несущей, пик корреляции и оценки временного сдвига, усиления, частоты и фазы. |
-| `_x` | `liquid_float_complex` | — |
+| `_x` | `liquid_float_complex` | Следующий принятый комплексный отсчёт, проверяемый относительно известной последовательности. † |
 
 **Тип результата LMX:** `@`.
 
@@ -59872,7 +59850,7 @@ audio\dsp\liquid_dsp\qdetector_cccf_set_range_index(input__q input__index_max)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `qdetector_cccf` | Состояние детектора известной последовательности: шаблон во временной/частотной области и буферы FFT, порог и диапазон поиска несущей, пик корреляции и оценки временного сдвига, усиления, частоты и фазы. |
-| `_threshold` | `float` | — |
+| `_threshold` | `float` | Порог корреляционного обнаружения известной синхронизирующей последовательности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -60050,7 +60028,7 @@ audio\dsp\liquid_dsp\qdsync_cccf_destroy(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `qdsync_cccf` | Состояние кадровой синхронизации по последовательности: детектор преамбулы, смеситель несущей, согласованный фильтр/дециматор и временной индекс, буфер и счётчики символов, обработчик и контекст приложения. |
-| `_buf` | `@liquid_float_complex` | — |
+| `_buf` | `@liquid_float_complex` | Входной блок комплексных отсчётов для обнаружения последовательности и синхронизации. † |
 | `_buf_len` | `uint` | Длина или размер данных, на которые ссылается `_buf`. † |
 
 **Тип результата LMX:** `int`.
@@ -60500,7 +60478,7 @@ audio\dsp\liquid_dsp\qdsync_cccf_reset(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `qdsync_cccf` | Состояние кадровой синхронизации по последовательности: детектор преамбулы, смеситель несущей, согласованный фильтр/дециматор и временной индекс, буфер и счётчики символов, обработчик и контекст приложения. |
-| `_buf_len` | `uint` | — |
+| `_buf_len` | `uint` | Число восстановленных символов, накапливаемых перед вызовом обработчика. † |
 
 **Тип результата LMX:** `int`.
 
@@ -60533,7 +60511,7 @@ audio\dsp\liquid_dsp\qdsync_cccf_set_buf_len(input__q input__buf_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `qdsync_cccf` | Состояние кадровой синхронизации по последовательности: детектор преамбулы, смеситель несущей, согласованный фильтр/дециматор и временной индекс, буфер и счётчики символов, обработчик и контекст приложения. |
-| `_callback` | `qdsync_cccf_callback` | — |
+| `_callback` | `qdsync_cccf_callback` | Функция получения блоков синхронизированных символов и контекста вызывающей стороны. † |
 
 **Тип результата LMX:** `int`.
 
@@ -60566,7 +60544,7 @@ audio\dsp\liquid_dsp\qdsync_cccf_set_callback(input__q input__callback)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `qdsync_cccf` | Состояние кадровой синхронизации по последовательности: детектор преамбулы, смеситель несущей, согласованный фильтр/дециматор и временной индекс, буфер и счётчики символов, обработчик и контекст приложения. |
-| `_context` | `@` | — |
+| `_context` | `@` | Контекст вызывающей стороны для функции обратного вызова синхронизатора. † |
 
 **Тип результата LMX:** `int`.
 
@@ -60599,7 +60577,7 @@ audio\dsp\liquid_dsp\qdsync_cccf_set_context(input__q input__context)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `qdsync_cccf` | Состояние кадровой синхронизации по последовательности: детектор преамбулы, смеситель несущей, согласованный фильтр/дециматор и временной индекс, буфер и счётчики символов, обработчик и контекст приложения. |
-| `_dphi_max` | `float` | — |
+| `_dphi_max` | `float` | Максимальное искомое смещение несущей в радианах на входной отсчёт. † |
 
 **Тип результата LMX:** `int`.
 
@@ -60632,7 +60610,7 @@ audio\dsp\liquid_dsp\qdsync_cccf_set_range(input__q input__dphi_max)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `qdsync_cccf` | Состояние кадровой синхронизации по последовательности: детектор преамбулы, смеситель несущей, согласованный фильтр/дециматор и временной индекс, буфер и счётчики символов, обработчик и контекст приложения. |
-| `_threshold` | `float` | — |
+| `_threshold` | `float` | Порог корреляционного обнаружения известной синхронизирующей последовательности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -60667,7 +60645,7 @@ audio\dsp\liquid_dsp\qdsync_cccf_set_threshold(input__q input__threshold)
 | `_userdata` | `@` | Пользовательские данные userdata |
 | `_v` | `@float` | Array оптимизируемых параметров |
 | `_num_parameters` | `uint` | Длина array |
-| `_u` | `utility_function` | — |
+| `_u` | `utility_function` | Целевая функция, получающая пользовательские данные, вектор параметров и его длину и возвращающая скалярную оценку. † |
 | `_direction` | `int` | Направление поиска (например, LIQUID_OPTIM_MAXIMIZE) |
 
 **Тип результата LMX:** `qnsearch`.
@@ -61580,7 +61558,7 @@ audio\dsp\liquid_dsp\qpacketmodem_reset(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_payload_len` | `uint` | Длина полезной нагрузки кадра связи. † |
-| `_pilot_spacing` | `uint` | — |
+| `_pilot_spacing` | `uint` | Расстояние между пилотами в символах кадра; интервал содержит один пилот и до spacing−1 символов полезной нагрузки. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -61600,7 +61578,7 @@ audio\dsp\liquid_dsp\qpilot_frame_len(input__payload_len input__pilot_spacing)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [qpilotgen.c:43](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L43) · [liquid.h:5963](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5963) · [liquid.h:5964](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5964)
+Источник: [qpilotgen.c:43](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L43) · [liquid.h:5963](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5963) · [liquid.h:5964](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5964) · [qpilotgen.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qpilotgen.c#L34)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: qpilot_frame_len](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5964)
 
@@ -61612,8 +61590,8 @@ audio\dsp\liquid_dsp\qpilot_frame_len(input__payload_len input__pilot_spacing)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_payload_len` | `uint` | — |
-| `_pilot_spacing` | `uint` | — |
+| `_payload_len` | `uint` | Число символов полезной нагрузки до вставки пилотов. † |
+| `_pilot_spacing` | `uint` | Расстояние между пилотами в символах кадра; интервал содержит один пилот и до spacing−1 символов полезной нагрузки. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -61637,7 +61615,7 @@ audio\dsp\liquid_dsp\qpilot_num_pilots(input__payload_len input__pilot_spacing)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [qpilotgen.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L33) · [liquid.h:5955](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5955) · [liquid.h:5960](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5960)
+Источник: [qpilotgen.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L33) · [liquid.h:5955](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5955) · [liquid.h:5960](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5960) · [qpilotgen.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qpilotgen.c#L34)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: qpilot_num_pilots](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5960)
 
@@ -61681,8 +61659,8 @@ audio\dsp\liquid_dsp\qpilotgen_copy(input__q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_payload_len` | `uint` | — |
-| `_pilot_spacing` | `uint` | — |
+| `_payload_len` | `uint` | Число символов полезной нагрузки до вставки пилотов. † |
+| `_pilot_spacing` | `uint` | Расстояние между пилотами в символах кадра; интервал содержит один пилот и до spacing−1 символов полезной нагрузки. † |
 
 **Тип результата LMX:** `qpilotgen`.
 
@@ -61704,7 +61682,7 @@ audio\dsp\liquid_dsp\qpilotgen_create(input__payload_len input__pilot_spacing)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [qpilotgen.c:59](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L59) · [liquid.h:5972](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5972) · [liquid.h:5973](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5973)
+Источник: [qpilotgen.c:59](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L59) · [liquid.h:5972](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5972) · [liquid.h:5973](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5973) · [qpilotgen.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qpilotgen.c#L34)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: qpilotgen_create](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5973)
 
@@ -61849,8 +61827,8 @@ audio\dsp\liquid_dsp\qpilotgen_print(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `qpilotgen` | Состояние формирования пилотных символов. † |
-| `_payload_len` | `uint` | — |
-| `_pilot_spacing` | `uint` | — |
+| `_payload_len` | `uint` | Число символов полезной нагрузки до вставки пилотов. † |
+| `_pilot_spacing` | `uint` | Расстояние между пилотами в символах кадра; интервал содержит один пилот и до spacing−1 символов полезной нагрузки. † |
 
 **Тип результата LMX:** `qpilotgen`.
 
@@ -61872,7 +61850,7 @@ audio\dsp\liquid_dsp\qpilotgen_recreate(input__q input__payload_len input__pilot
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [qpilotgen.c:105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L105) · [liquid.h:5976](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5976) · [liquid.h:5977](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5977)
+Источник: [qpilotgen.c:105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L105) · [liquid.h:5976](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5976) · [liquid.h:5977](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5977) · [qpilotgen.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qpilotgen.c#L34)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: qpilotgen_recreate](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5977)
 
@@ -61948,8 +61926,8 @@ audio\dsp\liquid_dsp\qpilotsync_copy(input__q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_payload_len` | `uint` | — |
-| `_pilot_spacing` | `uint` | — |
+| `_payload_len` | `uint` | Число символов полезной нагрузки до вставки пилотов. † |
+| `_pilot_spacing` | `uint` | Расстояние между пилотами в символах кадра; интервал содержит один пилот и до spacing−1 символов полезной нагрузки. † |
 
 **Тип результата LMX:** `qpilotsync`.
 
@@ -61971,7 +61949,7 @@ audio\dsp\liquid_dsp\qpilotsync_create(input__payload_len input__pilot_spacing)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [qpilotsync.c:54](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotsync.c#L54) · [liquid.h:6008](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6008) · [liquid.h:6009](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6009)
+Источник: [qpilotsync.c:54](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotsync.c#L54) · [liquid.h:6008](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6008) · [liquid.h:6009](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6009) · [qpilotgen.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qpilotgen.c#L34)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: qpilotsync_create](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6009)
 
@@ -62246,8 +62224,8 @@ audio\dsp\liquid_dsp\qpilotsync_print(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `qpilotsync` | Состояние синхронизации по пилотным символам. † |
-| `_payload_len` | `uint` | — |
-| `_pilot_spacing` | `uint` | — |
+| `_payload_len` | `uint` | Число символов полезной нагрузки до вставки пилотов. † |
+| `_pilot_spacing` | `uint` | Расстояние между пилотами в символах кадра; интервал содержит один пилот и до spacing−1 символов полезной нагрузки. † |
 
 **Тип результата LMX:** `qpilotsync`.
 
@@ -62269,7 +62247,7 @@ audio\dsp\liquid_dsp\qpilotsync_recreate(input__q input__payload_len input__pilo
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [qpilotsync.c:105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotsync.c#L105) · [liquid.h:6012](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6012) · [liquid.h:6013](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6013)
+Источник: [qpilotsync.c:105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotsync.c#L105) · [liquid.h:6012](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6012) · [liquid.h:6013](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6013) · [qpilotgen.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qpilotgen.c#L34)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: qpilotsync_recreate](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6013)
 
@@ -62343,9 +62321,9 @@ audio\dsp\liquid_dsp\qs1dsearch_copy(input__q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_u` | `liquid_utility_1d` | — |
+| `_u` | `liquid_utility_1d` | Целевая функция, получающая скалярного кандидата и пользовательские данные и возвращающая оценку. † |
 | `_userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `_direction` | `int` | — |
+| `_direction` | `int` | Цель оптимизации: LIQUID_OPTIM_MINIMIZE либо LIQUID_OPTIM_MAXIMIZE. † |
 
 **Тип результата LMX:** `qs1dsearch`.
 
@@ -62528,7 +62506,7 @@ audio\dsp\liquid_dsp\qs1dsearch_get_opt_v(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `qs1dsearch` | Состояние одномерного численного поиска. † |
-| `_v0` | `float` | — |
+| `_v0` | `float` | Начальная скалярная точка для установления интервала поиска. † |
 
 **Тип результата LMX:** `int`.
 
@@ -62561,8 +62539,8 @@ audio\dsp\liquid_dsp\qs1dsearch_init(input__q input__v0)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `qs1dsearch` | Состояние одномерного численного поиска. † |
-| `_vn` | `float` | — |
-| `_vp` | `float` | — |
+| `_vn` | `float` | Нижняя граница начального скалярного интервала поиска. † |
+| `_vp` | `float` | Верхняя граница начального скалярного интервала поиска. † |
 
 **Тип результата LMX:** `int`.
 
@@ -62593,8 +62571,8 @@ audio\dsp\liquid_dsp\qs1dsearch_init_bounds(input__q input__vn input__vp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `qs1dsearch` | Состояние одномерного численного поиска. † |
-| `_v_init` | `float` | — |
-| `_step` | `float` | — |
+| `_v_init` | `float` | Начальная скалярная точка для установления интервала поиска. † |
+| `_step` | `float` | Знаковый начальный шаг исследования от исходного скалярного значения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -62716,8 +62694,8 @@ audio\dsp\liquid_dsp\qs1dsearch_step(input__q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_num_bits` | `uint` | — |
+| `_x` | `float` | Входная амплитуда номинального интервала [-1, 1] для квантования. † |
+| `_num_bits` | `uint` | Разрядность беззнакового представления квантованного отсчёта. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -62753,8 +62731,8 @@ audio\dsp\liquid_dsp\quantize_adc(input__x input__num_bits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_s` | `uint` | — |
-| `_num_bits` | `uint` | — |
+| `_s` | `uint` | Беззнаковый код квантованного отсчёта, восстанавливаемый в вещественную амплитуду. † |
+| `_num_bits` | `uint` | Разрядность беззнакового представления квантованного отсчёта. † |
 
 **Тип результата LMX:** `float`.
 
@@ -62773,8 +62751,6 @@ audio\dsp\liquid_dsp\quantize_dac(input__s input__num_bits)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [liquid.h:10416](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10416)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: quantize_dac](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10416)
 
@@ -63118,7 +63094,7 @@ audio\dsp\liquid_dsp\quantizerf_print(input__q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_lambda` | `float` | — |
+| `_lambda` | `float` | Положительная интенсивность экспоненциального распределения lambda; среднее равно 1/lambda. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63152,8 +63128,8 @@ audio\dsp\liquid_dsp\randexpf(input__lambda)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_lambda` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_lambda` | `float` | Положительная интенсивность экспоненциального распределения lambda; среднее равно 1/lambda. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63185,8 +63161,8 @@ audio\dsp\liquid_dsp\randexpf_cdf(input__x input__lambda)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_lambda` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_lambda` | `float` | Положительная интенсивность экспоненциального распределения lambda; среднее равно 1/lambda. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63244,7 +63220,7 @@ MODULE : случайный (генератор чисел)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63276,7 +63252,7 @@ audio\dsp\liquid_dsp\randf_cdf(input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63308,8 +63284,8 @@ audio\dsp\liquid_dsp\randf_pdf(input__x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_alpha` | `float` | — |
-| `_beta` | `float` | — |
+| `_alpha` | `float` | Положительный параметр формы гамма-распределения. † |
+| `_beta` | `float` | Положительный масштаб гамма-распределения; среднее равно alpha × beta, поэтому beta не является интенсивностью. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63331,7 +63307,7 @@ audio\dsp\liquid_dsp\randgammaf(input__alpha input__beta)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [randgamma.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L23) · [liquid.h:10525](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10525) · [liquid.h:10534](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10534)
+Источник: [randgamma.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L23) · [liquid.h:10525](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10525) · [liquid.h:10534](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10534) · [randgamma.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/random/src/randgamma.c#L33)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: randgammaf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10534)
 
@@ -63343,9 +63319,9 @@ audio\dsp\liquid_dsp\randgammaf(input__alpha input__beta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_alpha` | `float` | — |
-| `_beta` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_alpha` | `float` | Положительный параметр формы гамма-распределения. † |
+| `_beta` | `float` | Положительный масштаб гамма-распределения; среднее равно alpha × beta, поэтому beta не является интенсивностью. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63365,7 +63341,7 @@ audio\dsp\liquid_dsp\randgammaf_cdf(input__x input__alpha input__beta)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [randgamma.c:98](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L98) · [liquid.h:10536](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10536)
+Источник: [randgamma.c:98](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L98) · [liquid.h:10536](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10536) · [randgamma.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/random/src/randgamma.c#L33)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: randgammaf_cdf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10536)
 
@@ -63377,9 +63353,9 @@ audio\dsp\liquid_dsp\randgammaf_cdf(input__x input__alpha input__beta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_alpha` | `float` | — |
-| `_beta` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_alpha` | `float` | Положительный параметр формы гамма-распределения. † |
+| `_beta` | `float` | Положительный масштаб гамма-распределения; среднее равно alpha × beta, поэтому beta не является интенсивностью. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63399,7 +63375,7 @@ audio\dsp\liquid_dsp\randgammaf_pdf(input__x input__alpha input__beta)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [randgamma.c:65](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L65) · [liquid.h:10535](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10535)
+Источник: [randgamma.c:65](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L65) · [liquid.h:10535](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10535) · [randgamma.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/random/src/randgamma.c#L33)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: randgammaf_pdf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10535)
 
@@ -63411,8 +63387,8 @@ audio\dsp\liquid_dsp\randgammaf_pdf(input__x input__alpha input__beta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_m` | `float` | — |
-| `_omega` | `float` | — |
+| `_m` | `float` | Параметр формы Накагами, не меньше 0.5. † |
+| `_omega` | `float` | Положительное среднее квадрата амплитуды (масштаб мощности) распределения Накагами. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63446,9 +63422,9 @@ audio\dsp\liquid_dsp\randnakmf(input__m input__omega)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_m` | `float` | — |
-| `_omega` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_m` | `float` | Параметр формы Накагами, не меньше 0.5. † |
+| `_omega` | `float` | Положительное среднее квадрата амплитуды (масштаб мощности) распределения Накагами. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63480,9 +63456,9 @@ audio\dsp\liquid_dsp\randnakmf_cdf(input__x input__m input__omega)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_m` | `float` | — |
-| `_omega` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_m` | `float` | Параметр формы Накагами, не меньше 0.5. † |
+| `_omega` | `float` | Положительное среднее квадрата амплитуды (масштаб мощности) распределения Накагами. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63540,9 +63516,9 @@ float randnf ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_eta` | `float` | — |
-| `_sig` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_eta` | `float` | Среднее нормального распределения. † |
+| `_sig` | `float` | Положительное стандартное отклонение нормального распределения. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63574,9 +63550,9 @@ audio\dsp\liquid_dsp\randnf_cdf(input__x input__eta input__sig)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_eta` | `float` | — |
-| `_sig` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_eta` | `float` | Среднее нормального распределения. † |
+| `_sig` | `float` | Положительное стандартное отклонение нормального распределения. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63608,8 +63584,8 @@ audio\dsp\liquid_dsp\randnf_pdf(input__x input__eta input__sig)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_K` | `float` | — |
-| `_omega` | `float` | — |
+| `_K` | `float` | K-фактор Райса: отношение мощности детерминированной составляющей к мощности рассеянной составляющей. † |
+| `_omega` | `float` | Полное среднее квадрата амплитуды распределения Райса. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63643,9 +63619,9 @@ audio\dsp\liquid_dsp\randricekf(input__K input__omega)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_K` | `float` | — |
-| `_omega` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_K` | `float` | K-фактор Райса: отношение мощности детерминированной составляющей к мощности рассеянной составляющей. † |
+| `_omega` | `float` | Полное среднее квадрата амплитуды распределения Райса. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63677,9 +63653,9 @@ audio\dsp\liquid_dsp\randricekf_cdf(input__x input__K input__omega)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_K` | `float` | — |
-| `_omega` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_K` | `float` | K-фактор Райса: отношение мощности детерминированной составляющей к мощности рассеянной составляющей. † |
+| `_omega` | `float` | Полное среднее квадрата амплитуды распределения Райса. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63711,8 +63687,8 @@ audio\dsp\liquid_dsp\randricekf_pdf(input__x input__K input__omega)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_a` | `float` | — |
-| `_b` | `float` | — |
+| `_a` | `float` | Нижняя граница интервала равномерного распределения. † |
+| `_b` | `float` | Верхняя граница интервала равномерного распределения. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63746,9 +63722,9 @@ audio\dsp\liquid_dsp\randuf(input__a input__b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_a` | `float` | — |
-| `_b` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_a` | `float` | Нижняя граница интервала равномерного распределения. † |
+| `_b` | `float` | Верхняя граница интервала равномерного распределения. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63780,9 +63756,9 @@ audio\dsp\liquid_dsp\randuf_cdf(input__x input__a input__b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_a` | `float` | — |
-| `_b` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_a` | `float` | Нижняя граница интервала равномерного распределения. † |
+| `_b` | `float` | Верхняя граница интервала равномерного распределения. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63814,9 +63790,9 @@ audio\dsp\liquid_dsp\randuf_pdf(input__x input__a input__b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_alpha` | `float` | — |
-| `_beta` | `float` | — |
-| `_gamma` | `float` | — |
+| `_alpha` | `float` | Положительный показатель формы распределения Вейбулла. † |
+| `_beta` | `float` | Положительный масштаб Вейбулла, умножающий случайную величину единичного масштаба. † |
+| `_gamma` | `float` | Сдвиг положения Вейбулла, прибавляемый к неотрицательной масштабированной величине. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63850,10 +63826,10 @@ audio\dsp\liquid_dsp\randweibf(input__alpha input__beta input__gamma)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_a` | `float` | — |
-| `_b` | `float` | — |
-| `_g` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_a` | `float` | Положительный показатель формы распределения Вейбулла. † |
+| `_b` | `float` | Положительный масштаб Вейбулла, умножающий случайную величину единичного масштаба. † |
+| `_g` | `float` | Сдвиг положения Вейбулла, прибавляемый к неотрицательной масштабированной величине. † |
 
 **Тип результата LMX:** `float`.
 
@@ -63885,10 +63861,10 @@ audio\dsp\liquid_dsp\randweibf_cdf(input__x input__a input__b input__g)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
-| `_a` | `float` | — |
-| `_b` | `float` | — |
-| `_g` | `float` | — |
+| `_x` | `float` | Точка вычисления плотности вероятности либо функции распределения. † |
+| `_a` | `float` | Положительный показатель формы распределения Вейбулла. † |
+| `_b` | `float` | Положительный масштаб Вейбулла, умножающий случайную величину единичного масштаба. † |
+| `_g` | `float` | Сдвиг положения Вейбулла, прибавляемый к неотрицательной масштабированной величине. † |
 
 **Тип результата LMX:** `float`.
 
@@ -68984,8 +68960,8 @@ audio\dsp\liquid_dsp\rresamp_rrrf_write(input__q input__buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@uchar` | — |
-| `_len` | `uint` | — |
+| `_x` | `@uchar` | Байтовый массив, скремблируемый либо восстанавливаемый на месте фиксированной последовательностью отбеливания. † |
+| `_len` | `uint` | Число скремблируемых либо восстанавливаемых байтов. † |
 
 ```c
 void scramble_data ( unsigned char * _x , unsigned int _len )
@@ -69017,7 +68993,7 @@ audio\dsp\liquid_dsp\scramble_data(input__x input__len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `float` | — |
+| `_x` | `float` | Аргумент нормированной sinc, sin(pi × x)/(pi × x), с непрерывным значением в нуле. † |
 
 **Тип результата LMX:** `float`.
 
@@ -69387,11 +69363,11 @@ audio\dsp\liquid_dsp\smatrixb_mul(input__x input__y input__z)
 |---|---|---|
 | `_A` | `smatrixb` | Объект разреженной матрицы. † |
 | `_x` | `@float` | Входной vector [size: mx x nx ] |
-| `_mx` | `uint` | — |
-| `_nx` | `uint` | — |
+| `_mx` | `uint` | Число строк плотной входной матрицы X; должно совпадать с числом столбцов разреженной матрицы. † |
+| `_nx` | `uint` | Число столбцов плотной входной матрицы X. † |
 | `_y` | `@float` | Выходной vector [size: my x ny ] |
-| `_my` | `uint` | — |
-| `_ny` | `uint` | — |
+| `_my` | `uint` | Число строк плотного выхода Y = A × X; должно совпадать с числом строк разреженной матрицы. † |
+| `_ny` | `uint` | Число столбцов плотного выхода, равное nx. † |
 
 **Тип результата LMX:** `int`.
 
@@ -74216,7 +74192,7 @@ audio\dsp\liquid_dsp\symstreamcf_set_gain(input__q input__gain)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `symstreamcf` | Состояние генератора потока модулированных символов. † |
-| `_ms` | `int` | — |
+| `_ms` | `int` | Идентификатор схемы модуляции, например QPSK либо созвездие QAM. † |
 
 **Тип результата LMX:** `int`.
 
@@ -74734,7 +74710,7 @@ audio\dsp\liquid_dsp\symstreamrcf_set_gain(input__q input__gain)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `symstreamrcf` | Состояние генератора потока модулированных символов. † |
-| `_ms` | `int` | — |
+| `_ms` | `int` | Идентификатор схемы модуляции, например QPSK либо созвездие QAM. † |
 
 **Тип результата LMX:** `int`.
 
@@ -75231,7 +75207,7 @@ audio\dsp\liquid_dsp\symsync_crcf_reset(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `symsync_crcf` | Состояние восстановления символьной синхронизации: входные/выходные отсчёты на символ, накопленные фаза и скорость, фильтр петли временной ошибки, фиксация и согласованный/производный полифазные фильтры. |
-| `_del` | `float` | — |
+| `_del` | `float` | Положительное внутреннее приращение временного шага синхронизатора символов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -75330,7 +75306,7 @@ audio\dsp\liquid_dsp\symsync_crcf_set_output_rate(input__q input__k_out)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `symsync_crcf` | Состояние восстановления символьной синхронизации: входные/выходные отсчёты на символ, накопленные фаза и скорость, фильтр петли временной ошибки, фиксация и согласованный/производный полифазные фильтры. |
-| `_rate` | `float` | — |
+| `_rate` | `float` | Положительная внутренняя настройка скорости передискретизации синхронизатора символов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -75825,7 +75801,7 @@ audio\dsp\liquid_dsp\symsync_rrrf_reset(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `symsync_rrrf` | Состояние восстановления символьной синхронизации: входные/выходные отсчёты на символ, накопленные фаза и скорость, фильтр петли временной ошибки, фиксация и согласованный/производный полифазные фильтры. |
-| `_del` | `float` | — |
+| `_del` | `float` | Положительное внутреннее приращение временного шага синхронизатора символов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -75924,7 +75900,7 @@ audio\dsp\liquid_dsp\symsync_rrrf_set_output_rate(input__q input__k_out)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `symsync_rrrf` | Состояние восстановления символьной синхронизации: входные/выходные отсчёты на символ, накопленные фаза и скорость, фильтр петли временной ошибки, фиксация и согласованный/производный полифазные фильтры. |
-| `_rate` | `float` | — |
+| `_rate` | `float` | Положительная внутренняя настройка скорости передискретизации синхронизатора символов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -77169,7 +77145,7 @@ int symtrack_rrrf_set_modscheme ( symtrack_rrrf _q , int _ms )
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `synth_crcf` | Состояние генератора синтезируемого сигнала: фаза и частота, таблица и индекс синтеза, отсчёты интерполяции и коэффициенты слежения за фазой/частотой. |
-| `_df` | `float` | — |
+| `_df` | `float` | Приращение частоты шага фазы в радианах на отсчёт. † |
 
 ```c
 void synth_crcf_adjust_frequency ( synth_crcf _q , float _df )
@@ -77198,7 +77174,7 @@ audio\dsp\liquid_dsp\synth_crcf_adjust_frequency(input__q input__df)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `synth_crcf` | Состояние генератора синтезируемого сигнала: фаза и частота, таблица и индекс синтеза, отсчёты интерполяции и коэффициенты слежения за фазой/частотой. |
-| `_dphi` | `float` | — |
+| `_dphi` | `float` | Прибавляемая поправка фазы в радианах. † |
 
 ```c
 void synth_crcf_adjust_phase ( synth_crcf _q , float _dphi )
@@ -77226,8 +77202,8 @@ audio\dsp\liquid_dsp\synth_crcf_adjust_phase(input__q input__dphi)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_table` | `@const_liquid_float_complex` | — |
-| `_length` | `uint` | — |
+| `_table` | `@const_liquid_float_complex` | Входная комплексная таблица формы сигнала или расширяющего кода, копируемая в синтезатор. † |
+| `_length` | `uint` | Число комплексных отсчётов одного периода таблицы синтезатора. † |
 
 **Тип результата LMX:** `synth_crcf`.
 
@@ -77247,8 +77223,6 @@ audio\dsp\liquid_dsp\synth_crcf_create(input__table input__length)
 
 Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Циклический избыточный код](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%B4) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: synth_crcf_create](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
 
 
@@ -77260,8 +77234,8 @@ audio\dsp\liquid_dsp\synth_crcf_create(input__table input__length)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `synth_crcf` | Состояние генератора синтезируемого сигнала: фаза и частота, таблица и индекс синтеза, отсчёты интерполяции и коэффициенты слежения за фазой/частотой. |
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Принятый комплексный блок длиной в одну таблицу для корреляции с расширяющим сигналом. † |
+| `_y` | `@liquid_float_complex` | Получает нормированную на энергию сигнала корреляцию входного блока при текущем совмещении расширяющего сигнала. † |
 
 ```c
 void synth_crcf_despread ( synth_crcf _q , liquid_float_complex * _x , liquid_float_complex * _y )
@@ -77290,10 +77264,10 @@ audio\dsp\liquid_dsp\synth_crcf_despread(input__q input__x input__y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `synth_crcf` | Состояние генератора синтезируемого сигнала: фаза и частота, таблица и индекс синтеза, отсчёты интерполяции и коэффициенты слежения за фазой/частотой. |
-| `_x` | `@liquid_float_complex` | — |
-| `_early` | `@liquid_float_complex` | — |
-| `_punctual` | `@liquid_float_complex` | — |
-| `_late` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Принятый комплексный блок длиной в одну таблицу для корреляции с расширяющим сигналом. † |
+| `_early` | `@liquid_float_complex` | Выходная нормированная корреляция при раннем совмещении расширяющего кода. † |
+| `_punctual` | `@liquid_float_complex` | Выходная нормированная корреляция при текущем совмещении расширяющего кода. † |
+| `_late` | `@liquid_float_complex` | Выходная нормированная корреляция при позднем совмещении расширяющего кода. † |
 
 ```c
 void synth_crcf_despread_triple ( synth_crcf _q , liquid_float_complex * _x , liquid_float_complex * _early , liquid_float_complex * _punctual , liquid_float_complex * _late )
@@ -77532,9 +77506,9 @@ audio\dsp\liquid_dsp\synth_crcf_get_phase(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `synth_crcf` | Состояние генератора синтезируемого сигнала: фаза и частота, таблица и индекс синтеза, отсчёты интерполяции и коэффициенты слежения за фазой/частотой. |
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Входной комплексный отсчёт или вектор для умножения на сигнал синтезатора либо его сопряжение. † |
+| `_y` | `@liquid_float_complex` | Выходной комплексный отсчёт либо вектор после смешения. † |
+| `_n` | `uint` | Число смешиваемых отсчётов; синтезатор продвигается один раз на отсчёт. † |
 
 ```c
 void synth_crcf_mix_block_down ( synth_crcf _q , liquid_float_complex * _x , liquid_float_complex * _y , unsigned int _n )
@@ -77565,9 +77539,9 @@ audio\dsp\liquid_dsp\synth_crcf_mix_block_down(input__q input__x input__y input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `synth_crcf` | Состояние генератора синтезируемого сигнала: фаза и частота, таблица и индекс синтеза, отсчёты интерполяции и коэффициенты слежения за фазой/частотой. |
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Входной комплексный отсчёт или вектор для умножения на сигнал синтезатора либо его сопряжение. † |
+| `_y` | `@liquid_float_complex` | Выходной комплексный отсчёт либо вектор после смешения. † |
+| `_n` | `uint` | Число смешиваемых отсчётов; синтезатор продвигается один раз на отсчёт. † |
 
 ```c
 void synth_crcf_mix_block_up ( synth_crcf _q , liquid_float_complex * _x , liquid_float_complex * _y , unsigned int _n )
@@ -77598,8 +77572,8 @@ audio\dsp\liquid_dsp\synth_crcf_mix_block_up(input__q input__x input__y input__n
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `synth_crcf` | Состояние генератора синтезируемого сигнала: фаза и частота, таблица и индекс синтеза, отсчёты интерполяции и коэффициенты слежения за фазой/частотой. |
-| `_x` | `liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `liquid_float_complex` | Входной комплексный отсчёт или вектор для умножения на сигнал синтезатора либо его сопряжение. † |
+| `_y` | `@liquid_float_complex` | Выходной комплексный отсчёт либо вектор после смешения. † |
 
 ```c
 void synth_crcf_mix_down ( synth_crcf _q , liquid_float_complex _x , liquid_float_complex * _y )
@@ -77630,8 +77604,8 @@ audio\dsp\liquid_dsp\synth_crcf_mix_down(input__q input__x input__y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `synth_crcf` | Состояние генератора синтезируемого сигнала: фаза и частота, таблица и индекс синтеза, отсчёты интерполяции и коэффициенты слежения за фазой/частотой. |
-| `_x` | `liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `liquid_float_complex` | Входной комплексный отсчёт или вектор для умножения на сигнал синтезатора либо его сопряжение. † |
+| `_y` | `@liquid_float_complex` | Выходной комплексный отсчёт либо вектор после смешения. † |
 
 ```c
 void synth_crcf_mix_up ( synth_crcf _q , liquid_float_complex _x , liquid_float_complex * _y )
@@ -77662,7 +77636,7 @@ audio\dsp\liquid_dsp\synth_crcf_mix_up(input__q input__x input__y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `synth_crcf` | Состояние генератора синтезируемого сигнала: фаза и частота, таблица и индекс синтеза, отсчёты интерполяции и коэффициенты слежения за фазой/частотой. |
-| `_bandwidth` | `float` | — |
+| `_bandwidth` | `float` | Положительный коэффициент петли: поправка частоты использует его, а поправка фазы — его квадратный корень. † |
 
 ```c
 void synth_crcf_pll_set_bandwidth ( synth_crcf _q , float _bandwidth )
@@ -77693,7 +77667,7 @@ audio\dsp\liquid_dsp\synth_crcf_pll_set_bandwidth(input__q input__bandwidth)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `synth_crcf` | Состояние генератора синтезируемого сигнала: фаза и частота, таблица и индекс синтеза, отсчёты интерполяции и коэффициенты слежения за фазой/частотой. |
-| `_dphi` | `float` | — |
+| `_dphi` | `float` | Измеренная ошибка фазы в радианах для коррекции частоты и фазы синтезатора. † |
 
 ```c
 void synth_crcf_pll_step ( synth_crcf _q , float _dphi )
@@ -77750,7 +77724,7 @@ audio\dsp\liquid_dsp\synth_crcf_reset(input__q)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `synth_crcf` | Состояние генератора синтезируемого сигнала: фаза и частота, таблица и индекс синтеза, отсчёты интерполяции и коэффициенты слежения за фазой/частотой. |
-| `_f` | `float` | — |
+| `_f` | `float` | Приращение фазы на шаг синтезатора в радианах на отсчёт. † |
 
 ```c
 void synth_crcf_set_frequency ( synth_crcf _q , float _f )
@@ -77779,7 +77753,7 @@ audio\dsp\liquid_dsp\synth_crcf_set_frequency(input__q input__f)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `synth_crcf` | Состояние генератора синтезируемого сигнала: фаза и частота, таблица и индекс синтеза, отсчёты интерполяции и коэффициенты слежения за фазой/частотой. |
-| `_phi` | `float` | — |
+| `_phi` | `float` | Фазовый угол синтезатора в радианах. † |
 
 ```c
 void synth_crcf_set_phase ( synth_crcf _q , float _phi )
@@ -77808,8 +77782,8 @@ audio\dsp\liquid_dsp\synth_crcf_set_phase(input__q input__phi)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_q` | `synth_crcf` | Состояние генератора синтезируемого сигнала: фаза и частота, таблица и индекс синтеза, отсчёты интерполяции и коэффициенты слежения за фазой/частотой. |
-| `_x` | `liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `liquid_float_complex` | Один комплексный символ, умножаемый на полный период расширяющего сигнала. † |
+| `_y` | `@liquid_float_complex` | Выходная расширенная последовательность комплексных отсчётов длиной в одну таблицу. † |
 
 ```c
 void synth_crcf_spread ( synth_crcf _q , liquid_float_complex _x , liquid_float_complex * _y )
@@ -78194,8 +78168,8 @@ audio\dsp\liquid_dsp\tvmpch_cccf_reset(input__q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_x` | `@uchar` | — |
-| `_len` | `uint` | — |
+| `_x` | `@uchar` | Байтовый массив, скремблируемый либо восстанавливаемый на месте фиксированной последовательностью отбеливания. † |
+| `_len` | `uint` | Число скремблируемых либо восстанавливаемых байтов. † |
 
 ```c
 void unscramble_data ( unsigned char * _x , unsigned int _len )
@@ -78212,8 +78186,6 @@ audio\dsp\liquid_dsp\unscramble_data(input__x input__len)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [liquid.h:10566](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10566)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: unscramble_data](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10566)
 

@@ -1017,7 +1017,7 @@ crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached(input_c input_mac input_
 |---|---|---|
 | `c` | `@uchar` | Данные шифртекста, обрабатываемые криптографической операцией. † |
 | `mac` | `@uchar` | Тег аутентификации сообщения. † |
-| `maclen_p` | `@ulonglong` | — |
+| `maclen_p` | `@ulonglong` | Принимает длину в байтах отдельно сформированного кода аутентификации. † |
 | `m` | `const_uchar_ptr` | Данные сообщения, обрабатываемые криптографической операцией. † |
 | `mlen` | `ulonglong` | Длина или размер данных, на которые ссылается `m`. † |
 | `ad` | `const_uchar_ptr` | Дополнительные данные, аутентифицируемые вместе с сообщением. † |
@@ -5436,7 +5436,7 @@ crypto\libsodium\crypto_core_ed25519_bytes()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@uchar` | Закодированная точка эллиптической кривой для групповой операции. † |
-| `h` | `const_uchar_ptr` | — |
+| `h` | `const_uchar_ptr` | Байты хеша для детерминированного отображения в закодированный элемент группы Ed25519. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5591,7 +5591,7 @@ crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@uchar` | — |
+| `p` | `@uchar` | Буфер для закодированного случайно созданного элемента группы. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_random ( unsigned char * p ) __attribute__ ( ( nonnull ) )
@@ -5621,9 +5621,9 @@ crypto\libsodium\crypto_core_ed25519_random(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@uchar` | — |
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `z` | `@uchar` | Буфер для результата скалярной арифметики по модулю порядка группы. † |
+| `x` | `const_uchar_ptr` | Левый скалярный операнд сложения, вычитания либо умножения. † |
+| `y` | `const_uchar_ptr` | Правый скалярный операнд сложения, вычитания либо умножения. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_add ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -5641,8 +5641,6 @@ crypto\libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
 
 Источник: [crypto_core_ed25519.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L78)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -5653,8 +5651,8 @@ crypto\libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `comp` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `comp` | `@uchar` | Буфер для разности единицы и входного скаляра по модулю порядка группы. † |
+| `s` | `const_uchar_ptr` | Входной скаляр выбранной унарной операции по модулю порядка группы. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_complement ( unsigned char * comp , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -5672,8 +5670,6 @@ crypto\libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
 
 Источник: [crypto_core_ed25519.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L74)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -5684,8 +5680,8 @@ crypto\libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `recip` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `recip` | `@uchar` | Буфер для обратного скалярного множителя по модулю порядка группы. † |
+| `s` | `const_uchar_ptr` | Входной скаляр выбранной унарной операции по модулю порядка группы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5705,8 +5701,6 @@ crypto\libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
 
 Источник: [crypto_core_ed25519.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -5717,9 +5711,9 @@ crypto\libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@uchar` | — |
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `z` | `@uchar` | Буфер для результата скалярной арифметики по модулю порядка группы. † |
+| `x` | `const_uchar_ptr` | Левый скалярный операнд сложения, вычитания либо умножения. † |
+| `y` | `const_uchar_ptr` | Правый скалярный операнд сложения, вычитания либо умножения. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_mul ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -5737,8 +5731,6 @@ crypto\libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
 
 Источник: [crypto_core_ed25519.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L88)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -5749,8 +5741,8 @@ crypto\libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `neg` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `neg` | `@uchar` | Буфер для противоположного по сложению скаляра по модулю порядка группы. † |
+| `s` | `const_uchar_ptr` | Входной скаляр выбранной унарной операции по модулю порядка группы. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_negate ( unsigned char * neg , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -5767,8 +5759,6 @@ crypto\libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_core_ed25519.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L70)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -5839,9 +5829,9 @@ crypto\libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@uchar` | — |
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `z` | `@uchar` | Буфер для результата скалярной арифметики по модулю порядка группы. † |
+| `x` | `const_uchar_ptr` | Левый скалярный операнд сложения, вычитания либо умножения. † |
+| `y` | `const_uchar_ptr` | Правый скалярный операнд сложения, вычитания либо умножения. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_sub ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -5858,8 +5848,6 @@ crypto\libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_core_ed25519.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L83)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -5963,7 +5951,7 @@ crypto\libsodium\crypto_core_ed25519_uniformbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для выходного блока выбранного преобразования ядра шифра. † |
 | `in` | `const_uchar_ptr` | Входные байты криптографической операции или кодирования. † |
 | `k` | `const_uchar_ptr` | Криптографический ключ выбранного алгоритма. † |
 | `c` | `const_uchar_ptr` | Блок входных констант функции ядра потокового шифра. † |
@@ -6116,7 +6104,7 @@ crypto\libsodium\crypto_core_hchacha20_outputbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для выходного блока выбранного преобразования ядра шифра. † |
 | `in` | `const_uchar_ptr` | Входные байты криптографической операции или кодирования. † |
 | `k` | `const_uchar_ptr` | Криптографический ключ выбранного алгоритма. † |
 | `c` | `const_uchar_ptr` | Блок входных констант функции ядра потокового шифра. † |
@@ -6272,9 +6260,9 @@ crypto\libsodium\crypto_core_hsalsa20_outputbytes()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@const_crypto_core_keccak1600_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `bytes` | `@uchar` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
+| `bytes` | `@uchar` | Буфер для байтов, извлекаемых из состояния Keccak. † |
+| `offset` | `size_t` | Начальное смещение в байтах внутри состояния Keccak. † |
+| `length` | `size_t` | Число байтов состояния для извлечения либо объединения со входом. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_keccak1600_extract_bytes ( const crypto_core_keccak1600_state * state , unsigned char * bytes , size_t offset , size_t length ) __attribute__ ( ( nonnull ) )
@@ -6417,9 +6405,9 @@ crypto\libsodium\crypto_core_keccak1600_statebytes()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_core_keccak1600_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `bytes` | `const_uchar_ptr` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
+| `bytes` | `const_uchar_ptr` | Входные байты, накладываемые исключающим ИЛИ на состояние Keccak с заданного смещения. † |
+| `offset` | `size_t` | Начальное смещение в байтах внутри состояния Keccak. † |
+| `length` | `size_t` | Число байтов состояния для извлечения либо объединения со входом. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_keccak1600_xor_bytes ( crypto_core_keccak1600_state * state , const unsigned char * bytes , size_t offset , size_t length ) __attribute__ ( ( nonnull ) )
@@ -6630,7 +6618,7 @@ crypto\libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@uchar` | — |
+| `p` | `@uchar` | Буфер для закодированного случайно созданного элемента группы. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_random ( unsigned char * p ) __attribute__ ( ( nonnull ) )
@@ -6648,8 +6636,6 @@ crypto\libsodium\crypto_core_ristretto255_random(input_p)
 
 Источник: [crypto_core_ristretto255.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -6660,9 +6646,9 @@ crypto\libsodium\crypto_core_ristretto255_random(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@uchar` | — |
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `z` | `@uchar` | Буфер для результата скалярной арифметики по модулю порядка группы. † |
+| `x` | `const_uchar_ptr` | Левый скалярный операнд сложения, вычитания либо умножения. † |
+| `y` | `const_uchar_ptr` | Правый скалярный операнд сложения, вычитания либо умножения. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_add ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -6680,8 +6666,6 @@ crypto\libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
 
 Источник: [crypto_core_ristretto255.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -6692,8 +6676,8 @@ crypto\libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `comp` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `comp` | `@uchar` | Буфер для разности единицы и входного скаляра по модулю порядка группы. † |
+| `s` | `const_uchar_ptr` | Входной скаляр выбранной унарной операции по модулю порядка группы. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_complement ( unsigned char * comp , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -6711,8 +6695,6 @@ crypto\libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
 
 Источник: [crypto_core_ristretto255.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L65)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -6723,8 +6705,8 @@ crypto\libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `recip` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `recip` | `@uchar` | Буфер для обратного скалярного множителя по модулю порядка группы. † |
+| `s` | `const_uchar_ptr` | Входной скаляр выбранной унарной операции по модулю порядка группы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6744,8 +6726,6 @@ crypto\libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
 
 Источник: [crypto_core_ristretto255.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -6756,9 +6736,9 @@ crypto\libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@uchar` | — |
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `z` | `@uchar` | Буфер для результата скалярной арифметики по модулю порядка группы. † |
+| `x` | `const_uchar_ptr` | Левый скалярный операнд сложения, вычитания либо умножения. † |
+| `y` | `const_uchar_ptr` | Правый скалярный операнд сложения, вычитания либо умножения. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_mul ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -6776,8 +6756,6 @@ crypto\libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
 
 Источник: [crypto_core_ristretto255.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L82)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -6788,8 +6766,8 @@ crypto\libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `neg` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `neg` | `@uchar` | Буфер для противоположного по сложению скаляра по модулю порядка группы. † |
+| `s` | `const_uchar_ptr` | Входной скаляр выбранной унарной операции по модулю порядка группы. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_negate ( unsigned char * neg , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -6806,8 +6784,6 @@ crypto\libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_core_ristretto255.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L60)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -6878,9 +6854,9 @@ crypto\libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@uchar` | — |
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `z` | `@uchar` | Буфер для результата скалярной арифметики по модулю порядка группы. † |
+| `x` | `const_uchar_ptr` | Левый скалярный операнд сложения, вычитания либо умножения. † |
+| `y` | `const_uchar_ptr` | Правый скалярный операнд сложения, вычитания либо умножения. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_sub ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -6897,8 +6873,6 @@ crypto\libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_core_ristretto255.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L76)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -6972,7 +6946,7 @@ crypto\libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для выходного блока выбранного преобразования ядра шифра. † |
 | `in` | `const_uchar_ptr` | Входные байты криптографической операции или кодирования. † |
 | `k` | `const_uchar_ptr` | Криптографический ключ выбранного алгоритма. † |
 | `c` | `const_uchar_ptr` | Блок входных констант функции ядра потокового шифра. † |
@@ -7005,7 +6979,7 @@ crypto\libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для выходного блока выбранного преобразования ядра шифра. † |
 | `in` | `const_uchar_ptr` | Входные байты криптографической операции или кодирования. † |
 | `k` | `const_uchar_ptr` | Криптографический ключ выбранного алгоритма. † |
 | `c` | `const_uchar_ptr` | Блок входных констант функции ядра потокового шифра. † |
@@ -7160,7 +7134,7 @@ crypto\libsodium\crypto_core_salsa2012_outputbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для выходного блока выбранного преобразования ядра шифра. † |
 | `in` | `const_uchar_ptr` | Входные байты криптографической операции или кодирования. † |
 | `k` | `const_uchar_ptr` | Криптографический ключ выбранного алгоритма. † |
 | `c` | `const_uchar_ptr` | Блок входных констант функции ядра потокового шифра. † |
@@ -7663,7 +7637,7 @@ crypto\libsodium\crypto_generichash_blake2b_init(input_state input_key input_key
 | `keylen` | `const_size_t` | Длина или размер данных, на которые ссылается `key`. † |
 | `outlen` | `const_size_t` | Требуемая или доступная длина выходных данных. † |
 | `salt` | `const_uchar_ptr` | Соль операции хеширования пароля или выработки ключа. † |
-| `personal` | `const_uchar_ptr` | — |
+| `personal` | `const_uchar_ptr` | Байты персонализации фиксированной длины, различающие применения BLAKE2b. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7848,7 +7822,7 @@ crypto\libsodium\crypto_generichash_blake2b_personalbytes()
 | `key` | `const_uchar_ptr` | Криптографический ключ выбранного алгоритма. † |
 | `keylen` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 | `salt` | `const_uchar_ptr` | Соль операции хеширования пароля или выработки ключа. † |
-| `personal` | `const_uchar_ptr` | — |
+| `personal` | `const_uchar_ptr` | Байты персонализации фиксированной длины, различающие применения BLAKE2b. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9197,7 +9171,7 @@ crypto\libsodium\crypto_ipcrypt_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | Буфер для расшифрованного двоичного представления IP-адреса. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_BYTES` | Входные байты криптографической операции или кодирования. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_KEYBYTES` | Криптографический ключ выбранного алгоритма. † |
 
@@ -9227,7 +9201,7 @@ crypto\libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | Буфер для зашифрованного двоичного представления IP-адреса. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_BYTES` | Входные байты криптографической операции или кодирования. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_KEYBYTES` | Криптографический ключ выбранного алгоритма. † |
 
@@ -9315,7 +9289,7 @@ crypto\libsodium\crypto_ipcrypt_keygen(input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES` | Буфер для расшифрованного двоичного представления IP-адреса. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES` | Входные байты криптографической операции или кодирования. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | Криптографический ключ выбранного алгоритма. † |
 
@@ -9345,9 +9319,9 @@ crypto\libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES` | Буфер для зашифрованного двоичного представления IP-адреса. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES` | Входные байты криптографической операции или кодирования. † |
-| `t` | `const_unsigned_char_array_crypto_ipcrypt_ND_TWEAKBYTES` | — |
+| `t` | `const_unsigned_char_array_crypto_ipcrypt_ND_TWEAKBYTES` | Байты дополнительного параметра, выбирающего вариант недетерминированного шифрования этого адреса. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | Криптографический ключ выбранного алгоритма. † |
 
 ```c
@@ -9524,7 +9498,7 @@ crypto\libsodium\crypto_ipcrypt_nd_tweakbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES` | Буфер для расшифрованного двоичного представления IP-адреса. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES` | Входные байты криптографической операции или кодирования. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | Криптографический ключ выбранного алгоритма. † |
 
@@ -9554,9 +9528,9 @@ crypto\libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES` | Буфер для зашифрованного двоичного представления IP-адреса. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES` | Входные байты криптографической операции или кодирования. † |
-| `t` | `const_unsigned_char_array_crypto_ipcrypt_NDX_TWEAKBYTES` | — |
+| `t` | `const_unsigned_char_array_crypto_ipcrypt_NDX_TWEAKBYTES` | Байты дополнительного параметра, выбирающего вариант недетерминированного шифрования этого адреса. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | Криптографический ключ выбранного алгоритма. † |
 
 ```c
@@ -9763,7 +9737,7 @@ crypto\libsodium\crypto_ipcrypt_pfx_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | Буфер для расшифрованного двоичного представления IP-адреса. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | Входные байты криптографической операции или кодирования. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | Криптографический ключ выбранного алгоритма. † |
 
@@ -9793,7 +9767,7 @@ crypto\libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | Буфер для зашифрованного двоичного представления IP-адреса. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | Входные байты криптографической операции или кодирования. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | Криптографический ключ выбранного алгоритма. † |
 
@@ -9971,10 +9945,10 @@ crypto\libsodium\crypto_kdf_blake2b_contextbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `subkey` | `@uchar` | — |
+| `subkey` | `@uchar` | Буфер для ключа, полученного из главного ключа, контекста и идентификатора производного ключа. † |
 | `subkey_len` | `size_t` | Длина или размер данных, на которые ссылается `subkey`. † |
-| `subkey_id` | `uint64_t` | — |
-| `ctx` | `const_char_array_crypto_kdf_blake2b_CONTEXTBYTES` | — |
+| `subkey_id` | `uint64_t` | Числовой идентификатор, различающий производные ключи внутри одного контекста. † |
+| `ctx` | `const_char_array_crypto_kdf_blake2b_CONTEXTBYTES` | Метка контекста фиксированной длины, разделяющая независимые применения главного ключа. † |
 | `key` | `const_unsigned_char_array_crypto_kdf_blake2b_KEYBYTES` | Криптографический ключ выбранного алгоритма. † |
 
 **Тип результата LMX:** `int`.
@@ -10125,10 +10099,10 @@ crypto\libsodium\crypto_kdf_contextbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `subkey` | `@uchar` | — |
+| `subkey` | `@uchar` | Буфер для ключа, полученного из главного ключа, контекста и идентификатора производного ключа. † |
 | `subkey_len` | `size_t` | Длина или размер данных, на которые ссылается `subkey`. † |
-| `subkey_id` | `uint64_t` | — |
-| `ctx` | `const_char_array_crypto_kdf_CONTEXTBYTES` | — |
+| `subkey_id` | `uint64_t` | Числовой идентификатор, различающий производные ключи внутри одного контекста. † |
+| `ctx` | `const_char_array_crypto_kdf_CONTEXTBYTES` | Метка контекста фиксированной длины, разделяющая независимые применения главного ключа. † |
 | `key` | `const_unsigned_char_array_crypto_kdf_KEYBYTES` | Криптографический ключ выбранного алгоритма. † |
 
 **Тип результата LMX:** `int`.
@@ -10219,11 +10193,11 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_min()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для выходного ключевого материала этапа расширения HKDF. † |
 | `out_len` | `size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `ctx` | `const_char_ptr` | — |
+| `ctx` | `const_char_ptr` | Байты контекста приложения, включаемые в расширение HKDF. † |
 | `ctx_len` | `size_t` | Длина или размер данных, на которые ссылается `ctx`. † |
-| `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+| `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | Входной псевдослучайный ключ, полученный извлечением HKDF либо генерацией ключа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10253,10 +10227,10 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | Буфер для псевдослучайного ключа, используемого на этапе расширения HKDF. † |
 | `salt` | `const_uchar_ptr` | Соль операции хеширования пароля или выработки ключа. † |
 | `salt_len` | `size_t` | Длина или размер данных, на которые ссылается `salt`. † |
-| `ikm` | `const_uchar_ptr` | — |
+| `ikm` | `const_uchar_ptr` | Входной ключевой материал либо его очередной фрагмент для этапа извлечения HKDF. † |
 | `ikm_len` | `size_t` | Длина или размер данных, на которые ссылается `ikm`. † |
 
 **Тип результата LMX:** `int`.
@@ -10288,7 +10262,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_kdf_hkdf_sha256_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | Буфер для псевдослучайного ключа, используемого на этапе расширения HKDF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10351,7 +10325,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_kdf_hkdf_sha256_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `ikm` | `const_uchar_ptr` | — |
+| `ikm` | `const_uchar_ptr` | Входной ключевой материал либо его очередной фрагмент для этапа извлечения HKDF. † |
 | `ikm_len` | `size_t` | Длина или размер данных, на которые ссылается `ikm`. † |
 
 **Тип результата LMX:** `int`.
@@ -10412,7 +10386,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | Буфер для псевдослучайного ключа, используемого на этапе расширения HKDF. † |
 
 ```c
 SODIUM_EXPORT void crypto_kdf_hkdf_sha256_keygen ( unsigned char prk [ crypto_kdf_hkdf_sha256_KEYBYTES ] )
@@ -10429,8 +10403,6 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_kdf_hkdf_sha256.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h#L38)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -10532,11 +10504,11 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_min()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для выходного ключевого материала этапа расширения HKDF. † |
 | `out_len` | `size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `ctx` | `const_char_ptr` | — |
+| `ctx` | `const_char_ptr` | Байты контекста приложения, включаемые в расширение HKDF. † |
 | `ctx_len` | `size_t` | Длина или размер данных, на которые ссылается `ctx`. † |
-| `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+| `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | Входной псевдослучайный ключ, полученный извлечением HKDF либо генерацией ключа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10566,10 +10538,10 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | Буфер для псевдослучайного ключа, используемого на этапе расширения HKDF. † |
 | `salt` | `const_uchar_ptr` | Соль операции хеширования пароля или выработки ключа. † |
 | `salt_len` | `size_t` | Длина или размер данных, на которые ссылается `salt`. † |
-| `ikm` | `const_uchar_ptr` | — |
+| `ikm` | `const_uchar_ptr` | Входной ключевой материал либо его очередной фрагмент для этапа извлечения HKDF. † |
 | `ikm_len` | `size_t` | Длина или размер данных, на которые ссылается `ikm`. † |
 
 **Тип результата LMX:** `int`.
@@ -10601,7 +10573,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_kdf_hkdf_sha512_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | Буфер для псевдослучайного ключа, используемого на этапе расширения HKDF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10664,7 +10636,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_kdf_hkdf_sha512_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `ikm` | `const_uchar_ptr` | — |
+| `ikm` | `const_uchar_ptr` | Входной ключевой материал либо его очередной фрагмент для этапа извлечения HKDF. † |
 | `ikm_len` | `size_t` | Длина или размер данных, на которые ссылается `ikm`. † |
 
 **Тип результата LMX:** `int`.
@@ -10725,7 +10697,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | Буфер для псевдослучайного ключа, используемого на этапе расширения HKDF. † |
 
 ```c
 SODIUM_EXPORT void crypto_kdf_hkdf_sha512_keygen ( unsigned char prk [ crypto_kdf_hkdf_sha512_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -10742,8 +10714,6 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_kdf_hkdf_sha512.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L38)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -10903,8 +10873,8 @@ crypto\libsodium\crypto_kem_ciphertextbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ss` | `@uchar` | — |
-| `ct` | `const_uchar_ptr` | — |
+| `ss` | `@uchar` | Буфер для общего секрета, созданного инкапсуляцией либо восстановленного декапсуляцией. † |
+| `ct` | `const_uchar_ptr` | Полученный шифротекст инкапсуляции, из которого восстанавливается общий секрет. † |
 | `sk` | `const_uchar_ptr` | Секретный или закрытый ключ криптографической операции. † |
 
 **Тип результата LMX:** `int`.
@@ -10935,8 +10905,8 @@ crypto\libsodium\crypto_kem_dec(input_ss input_ct input_sk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ct` | `@uchar` | — |
-| `ss` | `@uchar` | — |
+| `ct` | `@uchar` | Буфер для шифротекста инкапсуляции, передаваемого обладателю секретного ключа. † |
+| `ss` | `@uchar` | Буфер для общего секрета, созданного инкапсуляцией либо восстановленного декапсуляцией. † |
 | `pk` | `const_uchar_ptr` | Открытый ключ криптографической операции. † |
 
 **Тип результата LMX:** `int`.
@@ -11028,8 +10998,8 @@ crypto\libsodium\crypto_kem_mlkem768_ciphertextbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
-| `ct` | `const_unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
+| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | Буфер для общего секрета, созданного инкапсуляцией либо восстановленного декапсуляцией. † |
+| `ct` | `const_unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | Полученный шифротекст инкапсуляции, из которого восстанавливается общий секрет. † |
 | `sk` | `const_unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | Секретный или закрытый ключ криптографической операции. † |
 
 **Тип результата LMX:** `int`.
@@ -11060,8 +11030,8 @@ crypto\libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
-| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
+| `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | Буфер для шифротекста инкапсуляции, передаваемого обладателю секретного ключа. † |
+| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | Буфер для общего секрета, созданного инкапсуляцией либо восстановленного декапсуляцией. † |
 | `pk` | `const_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | Открытый ключ криптографической операции. † |
 
 **Тип результата LMX:** `int`.
@@ -11092,8 +11062,8 @@ crypto\libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
-| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
+| `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | Буфер для шифротекста инкапсуляции, передаваемого обладателю секретного ключа. † |
+| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | Буфер для общего секрета, созданного инкапсуляцией либо восстановленного декапсуляцией. † |
 | `pk` | `const_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | Открытый ключ криптографической операции. † |
 | `seed` | `const_uchar_array_32_parameter` | Начальный материал для детерминированного формирования криптографического состояния или ключей. † |
 
@@ -11520,8 +11490,8 @@ crypto\libsodium\crypto_kem_xwing_ciphertextbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
-| `ct` | `const_unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
+| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | Буфер для общего секрета, созданного инкапсуляцией либо восстановленного декапсуляцией. † |
+| `ct` | `const_unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | Полученный шифротекст инкапсуляции, из которого восстанавливается общий секрет. † |
 | `sk` | `const_unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | Секретный или закрытый ключ криптографической операции. † |
 
 **Тип результата LMX:** `int`.
@@ -11552,8 +11522,8 @@ crypto\libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
-| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
+| `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | Буфер для шифротекста инкапсуляции, передаваемого обладателю секретного ключа. † |
+| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | Буфер для общего секрета, созданного инкапсуляцией либо восстановленного декапсуляцией. † |
 | `pk` | `const_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | Открытый ключ криптографической операции. † |
 
 **Тип результата LMX:** `int`.
@@ -11584,8 +11554,8 @@ crypto\libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
-| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
+| `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | Буфер для шифротекста инкапсуляции, передаваемого обладателю секретного ключа. † |
+| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | Буфер для общего секрета, созданного инкапсуляцией либо восстановленного декапсуляцией. † |
 | `pk` | `const_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | Открытый ключ криптографической операции. † |
 | `seed` | `const_uchar_array_64_parameter` | Начальный материал для детерминированного формирования криптографического состояния или ключей. † |
 
@@ -11800,11 +11770,11 @@ crypto\libsodium\crypto_kem_xwing_sharedsecretbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
-| `tx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
-| `client_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
-| `client_sk` | `const_unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
-| `server_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+| `rx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | Буфер для сеансового ключа направления приёма своего участника. † |
+| `tx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | Буфер для сеансового ключа направления передачи своего участника. † |
+| `client_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | Открытый ключ клиента, участвующий в получении сеансовых ключей. † |
+| `client_sk` | `const_unsigned_char_array_crypto_kx_SECRETKEYBYTES` | Секретный ключ клиента, используемый на его стороне обмена ключами. † |
+| `server_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | Открытый ключ сервера, участвующий в получении сеансовых ключей. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11823,8 +11793,6 @@ crypto\libsodium\crypto_kx_client_session_keys(input_rx input_tx input_client_pk
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_kx.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L47)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -12019,11 +11987,11 @@ crypto\libsodium\crypto_kx_seedbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
-| `tx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
-| `server_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
-| `server_sk` | `const_unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
-| `client_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+| `rx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | Буфер для сеансового ключа направления приёма своего участника. † |
+| `tx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | Буфер для сеансового ключа направления передачи своего участника. † |
+| `server_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | Открытый ключ сервера, участвующий в получении сеансовых ключей. † |
+| `server_sk` | `const_unsigned_char_array_crypto_kx_SECRETKEYBYTES` | Секретный ключ сервера, используемый на его стороне обмена ключами. † |
+| `client_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | Открытый ключ клиента, участвующий в получении сеансовых ключей. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12042,8 +12010,6 @@ crypto\libsodium\crypto_kx_server_session_keys(input_rx input_tx input_server_pk
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_kx.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L55)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -12678,7 +12644,7 @@ crypto\libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
 | `salt` | `const_uchar_ptr_const` | Соль операции хеширования пароля или выработки ключа. † |
 | `opslimit` | `ulonglong` | Ограничение вычислительной работы для операции хеширования пароля. † |
 | `memlimit` | `size_t` | Ограничение используемой памяти для операции хеширования пароля. † |
-| `alg` | `int` | — |
+| `alg` | `int` | Идентификатор алгоритма хеширования пароля, выбирающий вариант получения ключа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12807,7 +12773,7 @@ crypto\libsodium\crypto_pwhash_alg_default()
 | `salt` | `const_uchar_ptr_const` | Соль операции хеширования пароля или выработки ключа. † |
 | `opslimit` | `ulonglong` | Ограничение вычислительной работы для операции хеширования пароля. † |
 | `memlimit` | `size_t` | Ограничение используемой памяти для операции хеширования пароля. † |
-| `alg` | `int` | — |
+| `alg` | `int` | Идентификатор алгоритма хеширования пароля, выбирающий вариант получения ключа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13317,7 +13283,7 @@ crypto\libsodium\crypto_pwhash_argon2i_saltbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `char_array_crypto_pwhash_argon2i_STRBYTES` | — |
+| `out` | `char_array_crypto_pwhash_argon2i_STRBYTES` | Буфер для строки проверки пароля, содержащей параметры алгоритма и соль. † |
 | `passwd` | `const_char_ptr_const` | Данные пароля для операции хеширования пароля. † |
 | `passwdlen` | `ulonglong` | Длина или размер данных, на которые ссылается `passwd`. † |
 | `opslimit` | `ulonglong` | Ограничение вычислительной работы для операции хеширования пароля. † |
@@ -13482,7 +13448,7 @@ crypto\libsodium\crypto_pwhash_argon2i_strprefix()
 | `salt` | `const_uchar_ptr_const` | Соль операции хеширования пароля или выработки ключа. † |
 | `opslimit` | `ulonglong` | Ограничение вычислительной работы для операции хеширования пароля. † |
 | `memlimit` | `size_t` | Ограничение используемой памяти для операции хеширования пароля. † |
-| `alg` | `int` | — |
+| `alg` | `int` | Идентификатор алгоритма хеширования пароля, выбирающий вариант получения ключа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13992,7 +13958,7 @@ crypto\libsodium\crypto_pwhash_argon2id_saltbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `char_array_crypto_pwhash_argon2id_STRBYTES` | — |
+| `out` | `char_array_crypto_pwhash_argon2id_STRBYTES` | Буфер для строки проверки пароля, содержащей параметры алгоритма и соль. † |
 | `passwd` | `const_char_ptr_const` | Данные пароля для операции хеширования пароля. † |
 | `passwdlen` | `ulonglong` | Длина или размер данных, на которые ссылается `passwd`. † |
 | `opslimit` | `ulonglong` | Ограничение вычислительной работы для операции хеширования пароля. † |
@@ -14730,10 +14696,10 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
 | `passwdlen` | `size_t` | Длина или размер данных, на которые ссылается `passwd`. † |
 | `salt` | `const_uint8_t_ptr` | Соль операции хеширования пароля или выработки ключа. † |
 | `saltlen` | `size_t` | Длина или размер данных, на которые ссылается `salt`. † |
-| `N` | `uint64_t` | — |
-| `r` | `uint32_t` | — |
-| `p` | `uint32_t` | — |
-| `buf` | `@uint8_t` | — |
+| `N` | `uint64_t` | Параметр затрат процессора и памяти scrypt, задающий число итераций перемешивания. † |
+| `r` | `uint32_t` | Параметр размера блока scrypt, задающий размер каждого блока перемешивания. † |
+| `p` | `uint32_t` | Параметр параллелизма scrypt, задающий число независимых последовательностей блоков. † |
+| `buf` | `@uint8_t` | Буфер для выходных байтов ключа, полученного из пароля. † |
 | `buflen` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `int`.
@@ -15094,7 +15060,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `char_array_crypto_pwhash_scryptsalsa208sha256_STRBYTES` | — |
+| `out` | `char_array_crypto_pwhash_scryptsalsa208sha256_STRBYTES` | Буфер для строки проверки пароля, содержащей параметры алгоритма и соль. † |
 | `passwd` | `const_char_ptr_const` | Данные пароля для операции хеширования пароля. † |
 | `passwdlen` | `ulonglong` | Длина или размер данных, на которые ссылается `passwd`. † |
 | `opslimit` | `ulonglong` | Ограничение вычислительной работы для операции хеширования пароля. † |
@@ -15252,7 +15218,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `char_array_crypto_pwhash_STRBYTES` | — |
+| `out` | `char_array_crypto_pwhash_STRBYTES` | Буфер для строки проверки пароля, содержащей параметры алгоритма и соль. † |
 | `passwd` | `const_char_ptr_const` | Данные пароля для операции хеширования пароля. † |
 | `passwdlen` | `ulonglong` | Длина или размер данных, на которые ссылается `passwd`. † |
 | `opslimit` | `ulonglong` | Ограничение вычислительной работы для операции хеширования пароля. † |
@@ -15288,12 +15254,12 @@ crypto\libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `char_array_crypto_pwhash_STRBYTES` | — |
+| `out` | `char_array_crypto_pwhash_STRBYTES` | Буфер для строки проверки пароля, содержащей параметры алгоритма и соль. † |
 | `passwd` | `const_char_ptr_const` | Данные пароля для операции хеширования пароля. † |
 | `passwdlen` | `ulonglong` | Длина или размер данных, на которые ссылается `passwd`. † |
 | `opslimit` | `ulonglong` | Ограничение вычислительной работы для операции хеширования пароля. † |
 | `memlimit` | `size_t` | Ограничение используемой памяти для операции хеширования пароля. † |
-| `alg` | `int` | — |
+| `alg` | `int` | Идентификатор алгоритма хеширования пароля, выбирающий вариант получения ключа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15447,9 +15413,9 @@ crypto\libsodium\crypto_pwhash_strprefix()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
-| `p` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Буфер для закодированной точки кривой, полученной скалярным умножением. † |
+| `n` | `const_uchar_ptr` | Входной скалярный множитель, обычно секретная часть операции на кривой. † |
+| `p` | `const_uchar_ptr` | Закодированная входная точка кривой для умножения на скаляр. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15485,8 +15451,8 @@ crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Буфер для закодированной точки кривой, полученной скалярным умножением. † |
+| `n` | `const_uchar_ptr` | Входной скалярный множитель, обычно секретная часть операции на кривой. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15505,8 +15471,6 @@ crypto\libsodium\crypto_scalarmult_base(input_q input_n)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_scalarmult.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L26)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -15548,9 +15512,9 @@ crypto\libsodium\crypto_scalarmult_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
-| `p` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Буфер для закодированной точки кривой, полученной скалярным умножением. † |
+| `n` | `const_uchar_ptr` | Входной скалярный множитель, обычно секретная часть операции на кривой. † |
+| `p` | `const_uchar_ptr` | Закодированная входная точка кривой для умножения на скаляр. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15586,8 +15550,8 @@ crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Буфер для закодированной точки кривой, полученной скалярным умножением. † |
+| `n` | `const_uchar_ptr` | Входной скалярный множитель, обычно секретная часть операции на кривой. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15606,8 +15570,6 @@ crypto\libsodium\crypto_scalarmult_curve25519_base(input_q input_n)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_scalarmult_curve25519.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_curve25519.h#L34)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -15679,9 +15641,9 @@ crypto\libsodium\crypto_scalarmult_curve25519_scalarbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
-| `p` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Буфер для закодированной точки кривой, полученной скалярным умножением. † |
+| `n` | `const_uchar_ptr` | Входной скалярный множитель, обычно секретная часть операции на кривой. † |
+| `p` | `const_uchar_ptr` | Закодированная входная точка кривой для умножения на скаляр. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15717,8 +15679,8 @@ crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Буфер для закодированной точки кривой, полученной скалярным умножением. † |
+| `n` | `const_uchar_ptr` | Входной скалярный множитель, обычно секретная часть операции на кривой. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15738,8 +15700,6 @@ crypto\libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
 
 Источник: [crypto_scalarmult_ed25519.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L40)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -15750,8 +15710,8 @@ crypto\libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Буфер для закодированной точки кривой, полученной скалярным умножением. † |
+| `n` | `const_uchar_ptr` | Входной скалярный множитель, обычно секретная часть операции на кривой. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15770,8 +15730,6 @@ crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_scalarmult_ed25519.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L44)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -15813,9 +15771,9 @@ crypto\libsodium\crypto_scalarmult_ed25519_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
-| `p` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Буфер для закодированной точки кривой, полученной скалярным умножением. † |
+| `n` | `const_uchar_ptr` | Входной скалярный множитель, обычно секретная часть операции на кривой. † |
+| `p` | `const_uchar_ptr` | Закодированная входная точка кривой для умножения на скаляр. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15834,8 +15792,6 @@ crypto\libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_scalarmult_ed25519.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L35)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -15907,9 +15863,9 @@ crypto\libsodium\crypto_scalarmult_primitive()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
-| `p` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Буфер для закодированной точки кривой, полученной скалярным умножением. † |
+| `n` | `const_uchar_ptr` | Входной скалярный множитель, обычно секретная часть операции на кривой. † |
+| `p` | `const_uchar_ptr` | Закодированная входная точка кривой для умножения на скаляр. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15945,8 +15901,8 @@ crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Буфер для закодированной точки кривой, полученной скалярным умножением. † |
+| `n` | `const_uchar_ptr` | Входной скалярный множитель, обычно секретная часть операции на кривой. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15965,8 +15921,6 @@ crypto\libsodium\crypto_scalarmult_ristretto255_base(input_q input_n)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_scalarmult_ristretto255.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ristretto255.h#L35)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -17107,7 +17061,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_headerbytes()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_secretstream_xchacha20poly1305_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `header` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | — |
+| `header` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | Полученный заголовок потока для инициализации расшифрования с аутентификацией. † |
 | `k` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | Криптографический ключ выбранного алгоритма. † |
 
 **Тип результата LMX:** `int`.
@@ -17139,7 +17093,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_pull(input_state inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_secretstream_xchacha20poly1305_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `header` | `unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | — |
+| `header` | `unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | Буфер для заголовка потока, передаваемого вместе с зашифрованным потоком. † |
 | `k` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | Криптографический ключ выбранного алгоритма. † |
 
 **Тип результата LMX:** `int`.
@@ -17261,7 +17215,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_messagebytes_max()
 | `state` | `@crypto_secretstream_xchacha20poly1305_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
 | `m` | `@uchar` | Данные сообщения, обрабатываемые криптографической операцией. † |
 | `mlen_p` | `@ulonglong` | Место для длины полученного сообщения. † |
-| `tag_p` | `@uchar` | — |
+| `tag_p` | `@uchar` | Принимает проверенную метку блока: например обычное сообщение, смена ключа либо последний блок. † |
 | `c` | `const_uchar_ptr` | Данные шифртекста, обрабатываемые криптографической операцией. † |
 | `clen` | `ulonglong` | Длина или размер данных, на которые ссылается `c`. † |
 | `ad` | `const_uchar_ptr` | Дополнительные данные, аутентифицируемые вместе с сообщением. † |
@@ -17302,7 +17256,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_pull(input_state input_m 
 | `mlen` | `ulonglong` | Длина или размер данных, на которые ссылается `m`. † |
 | `ad` | `const_uchar_ptr` | Дополнительные данные, аутентифицируемые вместе с сообщением. † |
 | `adlen` | `ulonglong` | Длина или размер данных, на которые ссылается `ad`. † |
-| `tag` | `uchar` | — |
+| `tag` | `uchar` | Аутентифицируемая метка, описывающая роль этого блока в потоке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17847,8 +17801,8 @@ crypto\libsodium\crypto_shorthash_siphashx24_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sm` | `@uchar` | — |
-| `smlen_p` | `@ulonglong` | — |
+| `sm` | `@uchar` | Буфер для представления подписанного сообщения, включающего подпись и текст сообщения. † |
+| `smlen_p` | `@ulonglong` | Принимает полную длину выходного подписанного сообщения в байтах. † |
 | `m` | `const_uchar_ptr` | Данные сообщения, обрабатываемые криптографической операцией. † |
 | `mlen` | `ulonglong` | Длина или размер данных, на которые ссылается `m`. † |
 | `sk` | `const_uchar_ptr` | Секретный или закрытый ключ криптографической операции. † |
@@ -17946,7 +17900,7 @@ crypto\libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mle
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sm` | `@uchar` | Представление подписанного сообщения для проверки и извлечения. † |
-| `smlen_p` | `@ulonglong` | — |
+| `smlen_p` | `@ulonglong` | Принимает полную длину выходного подписанного сообщения в байтах. † |
 | `m` | `const_uchar_ptr` | Данные сообщения, обрабатываемые криптографической операцией. † |
 | `mlen` | `ulonglong` | Длина или размер данных, на которые ссылается `m`. † |
 | `sk` | `const_uchar_ptr` | Секретный или закрытый ключ криптографической операции. † |
@@ -18138,8 +18092,8 @@ crypto\libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_sm
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curve25519_pk` | `@uchar` | — |
-| `ed25519_pk` | `const_uchar_ptr` | — |
+| `curve25519_pk` | `@uchar` | Буфер для открытого ключа, преобразованного в Curve25519. † |
+| `ed25519_pk` | `const_uchar_ptr` | Открытый ключ Ed25519 для преобразования в Curve25519. † |
 
 **Тип результата LMX:** `int`.
 
@@ -18158,8 +18112,6 @@ crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_sign_ed25519.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L79)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -18293,8 +18245,8 @@ crypto\libsodium\crypto_sign_ed25519_seedbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curve25519_sk` | `@uchar` | — |
-| `ed25519_sk` | `const_uchar_ptr` | — |
+| `curve25519_sk` | `@uchar` | Буфер для секретного ключа, преобразованного в Curve25519. † |
+| `ed25519_sk` | `const_uchar_ptr` | Представление секретного ключа Ed25519 для преобразования в Curve25519. † |
 
 **Тип результата LMX:** `int`.
 
@@ -18313,8 +18265,6 @@ crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_sign_ed25519.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L84)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -18579,7 +18529,7 @@ crypto\libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sm` | `@uchar` | Представление подписанного сообщения для проверки и извлечения. † |
-| `smlen_p` | `@ulonglong` | — |
+| `smlen_p` | `@ulonglong` | Принимает полную длину выходного подписанного сообщения в байтах. † |
 | `m` | `const_uchar_ptr` | Данные сообщения, обрабатываемые криптографической операцией. † |
 | `mlen` | `ulonglong` | Длина или размер данных, на которые ссылается `m`. † |
 | `sk` | `const_uchar_ptr` | Секретный или закрытый ключ криптографической операции. † |
@@ -20807,8 +20757,8 @@ crypto\libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `x` | `const_uchar_ptr` | Одна из байтовых последовательностей фиксированного размера, сравниваемых на равенство. † |
+| `y` | `const_uchar_ptr` | Одна из байтовых последовательностей фиксированного размера, сравниваемых на равенство. † |
 
 **Тип результата LMX:** `int`.
 
@@ -20827,8 +20777,6 @@ crypto\libsodium\crypto_verify_16(input_x input_y)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_verify_16.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_16.h#L16)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -20870,8 +20818,8 @@ crypto\libsodium\crypto_verify_16_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `x` | `const_uchar_ptr` | Одна из байтовых последовательностей фиксированного размера, сравниваемых на равенство. † |
+| `y` | `const_uchar_ptr` | Одна из байтовых последовательностей фиксированного размера, сравниваемых на равенство. † |
 
 **Тип результата LMX:** `int`.
 
@@ -20890,8 +20838,6 @@ crypto\libsodium\crypto_verify_32(input_x input_y)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_verify_32.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_32.h#L16)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -20933,8 +20879,8 @@ crypto\libsodium\crypto_verify_32_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `x` | `const_uchar_ptr` | Одна из байтовых последовательностей фиксированного размера, сравниваемых на равенство. † |
+| `y` | `const_uchar_ptr` | Одна из байтовых последовательностей фиксированного размера, сравниваемых на равенство. † |
 
 **Тип результата LMX:** `int`.
 
@@ -20953,8 +20899,6 @@ crypto\libsodium\crypto_verify_64(input_x input_y)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_verify_64.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_64.h#L16)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -20996,7 +20940,7 @@ crypto\libsodium\crypto_verify_64_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для байтов, выдаваемых хеш-функцией с расширяемым выходом. † |
 | `outlen` | `size_t` | Длина или размер данных, на которые ссылается `out`. † |
 | `in` | `const_uchar_ptr` | Входные байты криптографической операции или кодирования. † |
 | `inlen` | `ulonglong` | Длина или размер данных, на которые ссылается `in`. † |
@@ -21120,7 +21064,7 @@ crypto\libsodium\crypto_xof_shake128_init(input_state)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_xof_shake128_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `domain` | `uchar` | — |
+| `domain` | `uchar` | Байт разделения областей, различающий это применение губчатой конструкции. † |
 
 **Тип результата LMX:** `int`.
 
@@ -21151,7 +21095,7 @@ crypto\libsodium\crypto_xof_shake128_init_with_domain(input_state input_domain)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_xof_shake128_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для байтов, выдаваемых хеш-функцией с расширяемым выходом. † |
 | `outlen` | `size_t` | Длина или размер данных, на которые ссылается `out`. † |
 
 **Тип результата LMX:** `int`.
@@ -21244,7 +21188,7 @@ crypto\libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для байтов, выдаваемых хеш-функцией с расширяемым выходом. † |
 | `outlen` | `size_t` | Длина или размер данных, на которые ссылается `out`. † |
 | `in` | `const_uchar_ptr` | Входные байты криптографической операции или кодирования. † |
 | `inlen` | `ulonglong` | Длина или размер данных, на которые ссылается `in`. † |
@@ -21372,7 +21316,7 @@ crypto\libsodium\crypto_xof_shake256_init(input_state)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_xof_shake256_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `domain` | `uchar` | — |
+| `domain` | `uchar` | Байт разделения областей, различающий это применение губчатой конструкции. † |
 
 **Тип результата LMX:** `int`.
 
@@ -21405,7 +21349,7 @@ crypto\libsodium\crypto_xof_shake256_init_with_domain(input_state input_domain)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_xof_shake256_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для байтов, выдаваемых хеш-функцией с расширяемым выходом. † |
 | `outlen` | `size_t` | Длина или размер данных, на которые ссылается `out`. † |
 
 **Тип результата LMX:** `int`.
@@ -21498,7 +21442,7 @@ crypto\libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для байтов, выдаваемых хеш-функцией с расширяемым выходом. † |
 | `outlen` | `size_t` | Длина или размер данных, на которые ссылается `out`. † |
 | `in` | `const_uchar_ptr` | Входные байты криптографической операции или кодирования. † |
 | `inlen` | `ulonglong` | Длина или размер данных, на которые ссылается `in`. † |
@@ -21626,7 +21570,7 @@ crypto\libsodium\crypto_xof_turboshake128_init(input_state)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_xof_turboshake128_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `domain` | `uchar` | — |
+| `domain` | `uchar` | Байт разделения областей, различающий это применение губчатой конструкции. † |
 
 **Тип результата LMX:** `int`.
 
@@ -21659,7 +21603,7 @@ crypto\libsodium\crypto_xof_turboshake128_init_with_domain(input_state input_dom
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_xof_turboshake128_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для байтов, выдаваемых хеш-функцией с расширяемым выходом. † |
 | `outlen` | `size_t` | Длина или размер данных, на которые ссылается `out`. † |
 
 **Тип результата LMX:** `int`.
@@ -21752,7 +21696,7 @@ crypto\libsodium\crypto_xof_turboshake128_update(input_state input_in input_inle
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для байтов, выдаваемых хеш-функцией с расширяемым выходом. † |
 | `outlen` | `size_t` | Длина или размер данных, на которые ссылается `out`. † |
 | `in` | `const_uchar_ptr` | Входные байты криптографической операции или кодирования. † |
 | `inlen` | `ulonglong` | Длина или размер данных, на которые ссылается `in`. † |
@@ -21880,7 +21824,7 @@ crypto\libsodium\crypto_xof_turboshake256_init(input_state)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_xof_turboshake256_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `domain` | `uchar` | — |
+| `domain` | `uchar` | Байт разделения областей, различающий это применение губчатой конструкции. † |
 
 **Тип результата LMX:** `int`.
 
@@ -21913,7 +21857,7 @@ crypto\libsodium\crypto_xof_turboshake256_init_with_domain(input_state input_dom
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@crypto_xof_turboshake256_state` | Состояние поэтапного выполнения указанного криптографического алгоритма. † |
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Буфер для байтов, выдаваемых хеш-функцией с расширяемым выходом. † |
 | `outlen` | `size_t` | Длина или размер данных, на которые ссылается `out`. † |
 
 **Тип результата LMX:** `int`.
@@ -22006,7 +21950,7 @@ crypto\libsodium\crypto_xof_turboshake256_update(input_state input_in input_inle
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `uchar_ptr_const` | — |
+| `buf` | `uchar_ptr_const` | Буфер для заполнения созданными случайными байтами. † |
 | `buf_len` | `const_ulonglong` | Длина или размер данных, на которые ссылается `buf`. † |
 
 ```c
@@ -22037,8 +21981,8 @@ random\libsodium\randombytes(input_buf input_buf_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `void_ptr_const` | — |
-| `size` | `const_size_t` | — |
+| `buf` | `void_ptr_const` | Буфер для заполнения созданными случайными байтами. † |
+| `size` | `const_size_t` | Число случайных байтов для записи в целевой буфер. † |
 
 ```c
 SODIUM_EXPORT void randombytes_buf ( void * const buf , const size_t size ) __attribute__ ( ( nonnull ) )
@@ -22056,8 +22000,6 @@ random\libsodium\randombytes_buf(input_buf input_size)
 
 Источник: [randombytes.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22068,9 +22010,9 @@ random\libsodium\randombytes_buf(input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `void_ptr_const` | — |
-| `size` | `const_size_t` | — |
-| `seed` | `const_unsigned_char_array_randombytes_SEEDBYTES` | — |
+| `buf` | `void_ptr_const` | Буфер для заполнения созданными случайными байтами. † |
+| `size` | `const_size_t` | Число случайных байтов для записи в целевой буфер. † |
+| `seed` | `const_unsigned_char_array_randombytes_SEEDBYTES` | Начальное значение фиксированной длины, определяющее воспроизводимую последовательность случайных байтов. † |
 
 ```c
 SODIUM_EXPORT void randombytes_buf_deterministic ( void * const buf , const size_t size , const unsigned char seed [ randombytes_SEEDBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -22087,8 +22029,6 @@ random\libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [randombytes.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L39)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -22220,7 +22160,7 @@ random\libsodium\randombytes_seedbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `impl` | `@const_randombytes_implementation` | — |
+| `impl` | `@const_randombytes_implementation` | Реализация генератора случайных чисел с обработчиками получения байтов и операций жизненного цикла. † |
 
 **Тип результата LMX:** `int`.
 
@@ -22239,8 +22179,6 @@ random\libsodium\randombytes_set_implementation(input_impl)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [randombytes.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L56)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -22280,7 +22218,7 @@ random\libsodium\randombytes_stir()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `upper_bound` | `const_uint32_t` | — |
+| `upper_bound` | `const_uint32_t` | Исключённая верхняя граница диапазона равномерно выбираемого неотрицательного целого. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -22300,8 +22238,6 @@ random\libsodium\randombytes_uniform(input_upper_bound)
 
 Источник: [randombytes.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22312,9 +22248,9 @@ random\libsodium\randombytes_uniform(input_upper_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@uchar` | — |
-| `b` | `const_uchar_ptr` | — |
-| `len` | `const_size_t` | — |
+| `a` | `@uchar` | Буфер беззнакового целого с младшими байтами вперёд, изменяемый на месте сложением либо вычитанием. † |
+| `b` | `const_uchar_ptr` | Беззнаковое целое с младшими байтами вперёд для прибавления к a либо вычитания из a. † |
+| `len` | `const_size_t` | Разрядность обоих целочисленных операндов, выраженная числом байтов. † |
 
 ```c
 SODIUM_EXPORT void sodium_add ( unsigned char * a , const unsigned char * b , const size_t len )
@@ -22332,8 +22268,6 @@ crypto\libsodium\add(input_a input_b input_len)
 
 Источник: [utils.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22344,8 +22278,8 @@ crypto\libsodium\add(input_a input_b input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
+| `count` | `size_t` | Число элементов массива для выделения в защищённой памяти. † |
+| `size` | `size_t` | Размер одного элемента массива в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -22365,8 +22299,6 @@ crypto\libsodium\allocarray(input_count input_size)
 
 Источник: [utils.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L154)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22377,14 +22309,14 @@ crypto\libsodium\allocarray(input_count input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bin` | `uchar_ptr_const` | — |
-| `bin_maxlen` | `const_size_t` | — |
-| `b64` | `const_char_ptr_const` | — |
+| `bin` | `uchar_ptr_const` | Буфер для декодированных двоичных байтов. † |
+| `bin_maxlen` | `const_size_t` | Вместимость двоичного выходного буфера в байтах. † |
+| `b64` | `const_char_ptr_const` | Текст Base64 для декодирования в двоичные данные. † |
 | `b64_len` | `const_size_t` | Длина или размер данных, на которые ссылается `b64`. † |
-| `ignore` | `const_char_ptr_const` | — |
+| `ignore` | `const_char_ptr_const` | Символы, которые разрешается пропускать при декодировании текста. † |
 | `bin_len` | `size_t_ptr_const` | Длина или размер данных, на которые ссылается `bin`. † |
-| `b64_end` | `const_char_ptr_ptr_const` | — |
-| `variant` | `const_int` | — |
+| `b64_end` | `const_char_ptr_ptr_const` | Принимает указатель на первый входной символ, не обработанный декодированием. † |
+| `variant` | `const_int` | Вариант алфавита и дополнения Base64, используемый преобразованием. † |
 
 **Тип результата LMX:** `int`.
 
@@ -22414,8 +22346,8 @@ crypto\libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bin_len` | `const_size_t` | — |
-| `variant` | `const_int` | — |
+| `bin_len` | `const_size_t` | Число двоичных входных байтов, для которых рассчитывается вместимость закодированного текста. † |
+| `variant` | `const_int` | Вариант алфавита и дополнения Base64, используемый преобразованием. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -22435,8 +22367,6 @@ crypto\libsodium\base64_encoded_len(input_bin_len input_variant)
 
 Источник: [utils.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L91)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22447,11 +22377,11 @@ crypto\libsodium\base64_encoded_len(input_bin_len input_variant)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b64` | `char_ptr_const` | — |
-| `b64_maxlen` | `const_size_t` | — |
-| `bin` | `const_uchar_ptr_const` | — |
+| `b64` | `char_ptr_const` | Буфер для текста Base64 с завершающим нулём. † |
+| `b64_maxlen` | `const_size_t` | Вместимость текстового выходного буфера в байтах, включая завершающий ноль. † |
+| `bin` | `const_uchar_ptr_const` | Входные двоичные байты для кодирования в текст. † |
 | `bin_len` | `const_size_t` | Длина или размер данных, на которые ссылается `bin`. † |
-| `variant` | `const_int` | — |
+| `variant` | `const_int` | Вариант алфавита и дополнения Base64, используемый преобразованием. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -22481,9 +22411,9 @@ crypto\libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hex` | `char_ptr_const` | — |
-| `hex_maxlen` | `const_size_t` | — |
-| `bin` | `const_uchar_ptr_const` | — |
+| `hex` | `char_ptr_const` | Буфер для шестнадцатеричного текста с завершающим нулём. † |
+| `hex_maxlen` | `const_size_t` | Вместимость шестнадцатеричного выходного буфера в байтах, включая завершающий ноль. † |
+| `bin` | `const_uchar_ptr_const` | Входные двоичные байты для кодирования в текст. † |
 | `bin_len` | `const_size_t` | Длина или размер данных, на которые ссылается `bin`. † |
 
 **Тип результата LMX:** `@char`.
@@ -22517,8 +22447,8 @@ crypto\libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ip` | `@char` | Имя узла или сетевой адрес другой стороны соединения. † |
-| `ip_maxlen` | `size_t` | — |
-| `bin` | `const_uchar_array_16_parameter` | — |
+| `ip_maxlen` | `size_t` | Вместимость буфера текстового IP-адреса в байтах. † |
+| `bin` | `const_uchar_array_16_parameter` | 16-байтное двоичное представление IP-адреса для преобразования в текст. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -22548,9 +22478,9 @@ crypto\libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b1_` | `const_uchar_ptr` | — |
-| `b2_` | `const_uchar_ptr` | — |
-| `len` | `size_t` | — |
+| `b1_` | `const_uchar_ptr` | Одно из беззнаковых целых в виде массива с младшими байтами вперёд, порядок которых сравнивается. † |
+| `b2_` | `const_uchar_ptr` | Одно из беззнаковых целых в виде массива с младшими байтами вперёд, порядок которых сравнивается. † |
+| `len` | `size_t` | Число байтов, участвующих в сравнении. † |
 
 **Тип результата LMX:** `int`.
 
@@ -22582,7 +22512,7 @@ crypto\libsodium\compare(input_b1_ input_b2_ input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Защищённый блок памяти, который освобождается либо для которого меняется режим доступа. † |
 
 ```c
 SODIUM_EXPORT void sodium_free ( void * ptr )
@@ -22600,8 +22530,6 @@ crypto\libsodium\free(input_ptr)
 
 Источник: [utils.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L157)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22612,13 +22540,13 @@ crypto\libsodium\free(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bin` | `uchar_ptr_const` | — |
-| `bin_maxlen` | `const_size_t` | — |
-| `hex` | `const_char_ptr_const` | — |
+| `bin` | `uchar_ptr_const` | Буфер для декодированных двоичных байтов. † |
+| `bin_maxlen` | `const_size_t` | Вместимость двоичного выходного буфера в байтах. † |
+| `hex` | `const_char_ptr_const` | Шестнадцатеричный текст для декодирования в двоичные данные. † |
 | `hex_len` | `const_size_t` | Длина или размер данных, на которые ссылается `hex`. † |
-| `ignore` | `const_char_ptr_const` | — |
+| `ignore` | `const_char_ptr_const` | Символы, которые разрешается пропускать при декодировании текста. † |
 | `bin_len` | `size_t_ptr_const` | Длина или размер данных, на которые ссылается `bin`. † |
-| `hex_end` | `const_char_ptr_ptr_const` | — |
+| `hex_end` | `const_char_ptr_ptr_const` | Принимает указатель на первый входной символ, не обработанный декодированием. † |
 
 **Тип результата LMX:** `int`.
 
@@ -22648,7 +22576,7 @@ crypto\libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `@uchar` | — |
+| `n` | `@uchar` | Буфер беззнакового целого с младшими байтами вперёд, увеличиваемого на месте на единицу. † |
 | `nlen` | `const_size_t` | Длина или размер данных, на которые ссылается `n`. † |
 
 ```c
@@ -22707,7 +22635,7 @@ crypto\libsodium\init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bin` | `uchar_array_16_parameter` | — |
+| `bin` | `uchar_array_16_parameter` | Буфер для разобранного 16-байтного двоичного представления IP-адреса. † |
 | `ip` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
 | `ip_len_` | `size_t` | Длина или размер данных, на которые ссылается `ip`. † |
 
@@ -22739,7 +22667,7 @@ crypto\libsodium\ip2bin(input_bin input_ip input_ip_len_)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `const_uchar_ptr` | — |
+| `n` | `const_uchar_ptr` | Байтовая последовательность, проверяемая на полностью нулевое содержимое. † |
 | `nlen` | `const_size_t` | Длина или размер данных, на которые ссылается `n`. † |
 
 **Тип результата LMX:** `int`.
@@ -22770,7 +22698,7 @@ crypto\libsodium\is_zero(input_n input_nlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `const_size_t` | — |
+| `size` | `const_size_t` | Число байтов данных для выделения в защищённой памяти. † |
 
 **Тип результата LMX:** `@`.
 
@@ -22823,9 +22751,9 @@ crypto\libsodium\malloc(input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b1_` | `const_void_ptr_const` | — |
-| `b2_` | `const_void_ptr_const` | — |
-| `len` | `size_t` | — |
+| `b1_` | `const_void_ptr_const` | Одна из байтовых последовательностей, равенство которых проверяется за постоянное время. † |
+| `b2_` | `const_void_ptr_const` | Одна из байтовых последовательностей, равенство которых проверяется за постоянное время. † |
+| `len` | `size_t` | Число байтов, участвующих в сравнении. † |
 
 **Тип результата LMX:** `int`.
 
@@ -22857,8 +22785,8 @@ crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pnt` | `void_ptr_const` | — |
-| `len` | `const_size_t` | — |
+| `pnt` | `void_ptr_const` | Область памяти, содержимое которой надёжно перезаписывается нулями. † |
+| `len` | `const_size_t` | Число перезаписываемых байтов в целевой области. † |
 
 ```c
 SODIUM_EXPORT void sodium_memzero ( void * const pnt , const size_t len )
@@ -22947,7 +22875,7 @@ crypto\libsodium\mlock(input_addr input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Защищённый блок памяти, который освобождается либо для которого меняется режим доступа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -22967,8 +22895,6 @@ crypto\libsodium\mprotect_noaccess(input_ptr)
 
 Источник: [utils.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L160)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22979,7 +22905,7 @@ crypto\libsodium\mprotect_noaccess(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Защищённый блок памяти, который освобождается либо для которого меняется режим доступа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -22999,8 +22925,6 @@ crypto\libsodium\mprotect_readonly(input_ptr)
 
 Источник: [utils.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L163)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -23011,7 +22935,7 @@ crypto\libsodium\mprotect_readonly(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Защищённый блок памяти, который освобождается либо для которого меняется режим доступа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -23030,8 +22954,6 @@ crypto\libsodium\mprotect_readwrite(input_ptr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [utils.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L166)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -23074,11 +22996,11 @@ crypto\libsodium\munlock(input_addr input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `padded_buflen_p` | `@size_t` | — |
-| `buf` | `@uchar` | — |
-| `unpadded_buflen` | `size_t` | — |
-| `blocksize` | `size_t` | — |
-| `max_buflen` | `size_t` | — |
+| `padded_buflen_p` | `@size_t` | Принимает полную длину в байтах после добавления блочного дополнения. † |
+| `buf` | `@uchar` | Входной и выходной буфер сообщения, дополняемый до целого числа блоков. † |
+| `unpadded_buflen` | `size_t` | Исходная длина сообщения в байтах до дополнения. † |
+| `blocksize` | `size_t` | Размер блока дополнения в байтах. † |
+| `max_buflen` | `size_t` | Полная доступная для записи вместимость буфера сообщения в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -23097,8 +23019,6 @@ crypto\libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [utils.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L169)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -23470,7 +23390,7 @@ crypto\libsodium\runtime_has_ssse3()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handler` | `sodium_set_misuse_handler_handler_callback` | — |
+| `handler` | `sodium_set_misuse_handler_handler_callback` | Обработчик, вызываемый при обнаружении некорректного использования API, требующего завершения работы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -23502,7 +23422,7 @@ crypto\libsodium\set_misuse_handler(input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `const_size_t` | — |
+| `len` | `const_size_t` | Число байтов стековой памяти для перезаписи нулями. † |
 
 ```c
 SODIUM_EXPORT void sodium_stackzero ( const size_t len )
@@ -23520,8 +23440,6 @@ crypto\libsodium\stackzero(input_len)
 
 Источник: [utils.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -23532,9 +23450,9 @@ crypto\libsodium\stackzero(input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@uchar` | — |
-| `b` | `const_uchar_ptr` | — |
-| `len` | `const_size_t` | — |
+| `a` | `@uchar` | Буфер беззнакового целого с младшими байтами вперёд, изменяемый на месте сложением либо вычитанием. † |
+| `b` | `const_uchar_ptr` | Беззнаковое целое с младшими байтами вперёд для прибавления к a либо вычитания из a. † |
+| `len` | `const_size_t` | Разрядность обоих целочисленных операндов, выраженная числом байтов. † |
 
 ```c
 SODIUM_EXPORT void sodium_sub ( unsigned char * a , const unsigned char * b , const size_t len )
@@ -23552,8 +23470,6 @@ crypto\libsodium\sub(input_a input_b input_len)
 
 Источник: [utils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L59)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -23564,10 +23480,10 @@ crypto\libsodium\sub(input_a input_b input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `unpadded_buflen_p` | `@size_t` | — |
-| `buf` | `const_uchar_ptr` | — |
-| `padded_buflen` | `size_t` | — |
-| `blocksize` | `size_t` | — |
+| `unpadded_buflen_p` | `@size_t` | Принимает исходную длину сообщения после удаления корректного дополнения. † |
+| `buf` | `const_uchar_ptr` | Байты дополненного сообщения, для которых проверяется заключительное дополнение. † |
+| `padded_buflen` | `size_t` | Полная длина входа в байтах вместе с дополнением. † |
+| `blocksize` | `size_t` | Размер блока дополнения в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -23586,7 +23502,5 @@ crypto\libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen inp
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [utils.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L173)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)

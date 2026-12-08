@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `int` | — |
+| `value` | `int` | Знаковое целое либо значение с плавающей точкой, модуль которого запрашивается. † |
 
 **Тип результата LMX:** `int`.
 
@@ -43,8 +43,6 @@ math\ea_libc\lmx_ea_abs(input_value)
 
 Источник: [lmx_ea_libc.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L64)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -55,11 +53,11 @@ math\ea_libc\lmx_ea_abs(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `const_void_ptr` | — |
-| `base` | `const_void_ptr` | — |
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
-| `compare` | `comparator` | — |
+| `key` | `const_void_ptr` | Ключ, сравниваемый с элементами отсортированного массива. † |
+| `base` | `const_void_ptr` | Первый элемент массива для поиска либо сортировки. † |
+| `count` | `size_t` | Число элементов массива, участвующих в операции. † |
+| `size` | `size_t` | Размер одного элемента массива в байтах. † |
+| `compare` | `comparator` | Обработчик сравнения с отрицательным, нулевым либо положительным результатом согласно порядку элементов. † |
 
 **Тип результата LMX:** `@`.
 
@@ -79,8 +77,6 @@ seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_com
 
 Источник: [lmx_ea_libc.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L59)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -91,8 +87,8 @@ seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_com
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
+| `count` | `size_t` | Число выделяемых элементов с нулевым начальным содержимым. † |
+| `size` | `size_t` | Размер одного выделяемого элемента в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -112,8 +108,6 @@ os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
 
 Источник: [lmx_ea_libc.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L58)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: calloc (связанная операция C)](https://devdocs.io/c/memory/calloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -124,8 +118,8 @@ os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `int` | — |
-| `b` | `int` | — |
+| `a` | `int` | Целое делимое для вычисления частного и остатка. † |
+| `b` | `int` | Ненулевой целый делитель для вычисления частного и остатка. † |
 
 **Тип результата LMX:** `div_t`.
 
@@ -145,8 +139,6 @@ math\ea_libc\lmx_ea_div(input_a input_b)
 
 Источник: [lmx_ea_libc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L68)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -157,7 +149,7 @@ math\ea_libc\lmx_ea_div(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `double` | — |
+| `value` | `double` | Знаковое целое либо значение с плавающей точкой, модуль которого запрашивается. † |
 
 **Тип результата LMX:** `double`.
 
@@ -177,8 +169,6 @@ math\ea_libc\lmx_ea_fabs(input_value)
 
 Источник: [lmx_ea_libc.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L81)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -189,7 +179,7 @@ math\ea_libc\lmx_ea_fabs(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `float` | — |
+| `value` | `float` | Знаковое целое либо значение с плавающей точкой, модуль которого запрашивается. † |
 
 **Тип результата LMX:** `float`.
 
@@ -209,8 +199,6 @@ math\ea_libc\lmx_ea_fabsf(input_value)
 
 Источник: [lmx_ea_libc.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L80)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -221,7 +209,7 @@ math\ea_libc\lmx_ea_fabsf(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `int` | — |
+| `value` | `int` | Целое, позиция старшего единичного бита которого определяется. † |
 
 **Тип результата LMX:** `int`.
 
@@ -241,8 +229,6 @@ math\ea_libc\lmx_ea_fls(input_value)
 
 Источник: [lmx_ea_libc.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L77)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -253,7 +239,7 @@ math\ea_libc\lmx_ea_fls(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `long` | — |
+| `value` | `long` | Целое, позиция старшего единичного бита которого определяется. † |
 
 **Тип результата LMX:** `int`.
 
@@ -273,8 +259,6 @@ math\ea_libc\lmx_ea_flsl(input_value)
 
 Источник: [lmx_ea_libc.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L78)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -285,7 +269,7 @@ math\ea_libc\lmx_ea_flsl(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `longlong` | — |
+| `value` | `longlong` | Целое, позиция старшего единичного бита которого определяется. † |
 
 **Тип результата LMX:** `int`.
 
@@ -305,8 +289,6 @@ math\ea_libc\lmx_ea_flsll(input_value)
 
 Источник: [lmx_ea_libc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L79)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -317,10 +299,10 @@ math\ea_libc\lmx_ea_flsll(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `@` | — |
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
-| `compare` | `comparator` | — |
+| `base` | `@` | Первый элемент массива для поиска либо сортировки. † |
+| `count` | `size_t` | Число элементов массива, участвующих в операции. † |
+| `size` | `size_t` | Размер одного элемента массива в байтах. † |
+| `compare` | `comparator` | Обработчик сравнения с отрицательным, нулевым либо положительным результатом согласно порядку элементов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -340,8 +322,6 @@ seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
 
 Источник: [lmx_ea_libc.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L62)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -352,11 +332,11 @@ seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `@` | — |
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
-| `context` | `@` | — |
-| `compare` | `context_comparator` | — |
+| `base` | `@` | Первый элемент массива для поиска либо сортировки. † |
+| `count` | `size_t` | Число элементов массива, участвующих в операции. † |
+| `size` | `size_t` | Размер одного элемента массива в байтах. † |
+| `context` | `@` | Контекст приложения, передаваемый первым аргументом обработчика сравнения. † |
+| `compare` | `context_comparator` | Обработчик сравнения с отрицательным, нулевым либо положительным результатом согласно порядку элементов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -376,8 +356,6 @@ seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context in
 
 Источник: [lmx_ea_libc.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L63)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -388,7 +366,7 @@ seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `intmax_t` | — |
+| `value` | `intmax_t` | Знаковое целое либо значение с плавающей точкой, модуль которого запрашивается. † |
 
 **Тип результата LMX:** `intmax_t`.
 
@@ -408,8 +386,6 @@ math\ea_libc\lmx_ea_imaxabs(input_value)
 
 Источник: [lmx_ea_libc.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L67)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -420,8 +396,8 @@ math\ea_libc\lmx_ea_imaxabs(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `intmax_t` | — |
-| `b` | `intmax_t` | — |
+| `a` | `intmax_t` | Целое делимое для вычисления частного и остатка. † |
+| `b` | `intmax_t` | Ненулевой целый делитель для вычисления частного и остатка. † |
 
 **Тип результата LMX:** `imaxdiv_t`.
 
@@ -441,8 +417,6 @@ math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
 
 Источник: [lmx_ea_libc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L71)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -453,7 +427,7 @@ math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -473,8 +447,6 @@ text\ea_libc\lmx_ea_isalnum(input_ch)
 
 Источник: [lmx_ea_libc.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -485,7 +457,7 @@ text\ea_libc\lmx_ea_isalnum(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -505,8 +477,6 @@ text\ea_libc\lmx_ea_isalpha(input_ch)
 
 Источник: [lmx_ea_libc.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L19)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -517,7 +487,7 @@ text\ea_libc\lmx_ea_isalpha(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -537,8 +507,6 @@ text\ea_libc\lmx_ea_isascii(input_ch)
 
 Источник: [lmx_ea_libc.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -549,7 +517,7 @@ text\ea_libc\lmx_ea_isascii(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -569,8 +537,6 @@ text\ea_libc\lmx_ea_isblank(input_ch)
 
 Источник: [lmx_ea_libc.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L21)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -581,7 +547,7 @@ text\ea_libc\lmx_ea_isblank(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -601,8 +567,6 @@ text\ea_libc\lmx_ea_iscntrl(input_ch)
 
 Источник: [lmx_ea_libc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L22)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -613,7 +577,7 @@ text\ea_libc\lmx_ea_iscntrl(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -633,8 +597,6 @@ text\ea_libc\lmx_ea_isdigit(input_ch)
 
 Источник: [lmx_ea_libc.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -645,7 +607,7 @@ text\ea_libc\lmx_ea_isdigit(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -665,8 +627,6 @@ text\ea_libc\lmx_ea_isgraph(input_ch)
 
 Источник: [lmx_ea_libc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -677,7 +637,7 @@ text\ea_libc\lmx_ea_isgraph(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -697,8 +657,6 @@ text\ea_libc\lmx_ea_islower(input_ch)
 
 Источник: [lmx_ea_libc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L25)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -709,7 +667,7 @@ text\ea_libc\lmx_ea_islower(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -729,8 +687,6 @@ text\ea_libc\lmx_ea_isprint(input_ch)
 
 Источник: [lmx_ea_libc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -741,7 +697,7 @@ text\ea_libc\lmx_ea_isprint(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -761,8 +717,6 @@ text\ea_libc\lmx_ea_ispunct(input_ch)
 
 Источник: [lmx_ea_libc.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -773,7 +727,7 @@ text\ea_libc\lmx_ea_ispunct(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -793,8 +747,6 @@ text\ea_libc\lmx_ea_isspace(input_ch)
 
 Источник: [lmx_ea_libc.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L28)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -805,7 +757,7 @@ text\ea_libc\lmx_ea_isspace(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -825,8 +777,6 @@ text\ea_libc\lmx_ea_isupper(input_ch)
 
 Источник: [lmx_ea_libc.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -837,7 +787,7 @@ text\ea_libc\lmx_ea_isupper(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -857,8 +807,6 @@ text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
 
 Источник: [lmx_ea_libc.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L82)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -869,7 +817,7 @@ text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -889,8 +837,6 @@ text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
 
 Источник: [lmx_ea_libc.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L83)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -901,7 +847,7 @@ text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -921,8 +867,6 @@ text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
 
 Источник: [lmx_ea_libc.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L84)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -933,7 +877,7 @@ text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -953,8 +897,6 @@ text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
 
 Источник: [lmx_ea_libc.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L85)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -965,7 +907,7 @@ text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -985,8 +927,6 @@ text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
 
 Источник: [lmx_ea_libc.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L86)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -997,7 +937,7 @@ text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1017,8 +957,6 @@ text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
 
 Источник: [lmx_ea_libc.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L87)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1029,7 +967,7 @@ text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1049,8 +987,6 @@ text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
 
 Источник: [lmx_ea_libc.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L88)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1061,7 +997,7 @@ text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1081,8 +1017,6 @@ text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
 
 Источник: [lmx_ea_libc.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L89)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1093,7 +1027,7 @@ text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1113,8 +1047,6 @@ text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
 
 Источник: [lmx_ea_libc.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L90)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1125,7 +1057,7 @@ text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1145,8 +1077,6 @@ text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
 
 Источник: [lmx_ea_libc.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L91)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1157,7 +1087,7 @@ text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1177,8 +1107,6 @@ text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
 
 Источник: [lmx_ea_libc.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L92)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1189,7 +1117,7 @@ text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1209,8 +1137,6 @@ text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
 
 Источник: [lmx_ea_libc.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L93)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1221,7 +1147,7 @@ text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1241,8 +1167,6 @@ text\ea_libc\lmx_ea_isxdigit(input_ch)
 
 Источник: [lmx_ea_libc.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L30)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1253,7 +1177,7 @@ text\ea_libc\lmx_ea_isxdigit(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `long` | — |
+| `value` | `long` | Знаковое целое либо значение с плавающей точкой, модуль которого запрашивается. † |
 
 **Тип результата LMX:** `long`.
 
@@ -1273,8 +1197,6 @@ math\ea_libc\lmx_ea_labs(input_value)
 
 Источник: [lmx_ea_libc.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L65)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1285,8 +1207,8 @@ math\ea_libc\lmx_ea_labs(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `long` | — |
-| `b` | `long` | — |
+| `a` | `long` | Целое делимое для вычисления частного и остатка. † |
+| `b` | `long` | Ненулевой целый делитель для вычисления частного и остатка. † |
 
 **Тип результата LMX:** `ldiv_t`.
 
@@ -1306,8 +1228,6 @@ math\ea_libc\lmx_ea_ldiv(input_a input_b)
 
 Источник: [lmx_ea_libc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1318,7 +1238,7 @@ math\ea_libc\lmx_ea_ldiv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `longlong` | — |
+| `value` | `longlong` | Знаковое целое либо значение с плавающей точкой, модуль которого запрашивается. † |
 
 **Тип результата LMX:** `longlong`.
 
@@ -1338,8 +1258,6 @@ math\ea_libc\lmx_ea_llabs(input_value)
 
 Источник: [lmx_ea_libc.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1350,8 +1268,8 @@ math\ea_libc\lmx_ea_llabs(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `longlong` | — |
-| `b` | `longlong` | — |
+| `a` | `longlong` | Целое делимое для вычисления частного и остатка. † |
+| `b` | `longlong` | Ненулевой целый делитель для вычисления частного и остатка. † |
 
 **Тип результата LMX:** `lldiv_t`.
 
@@ -1371,8 +1289,6 @@ math\ea_libc\lmx_ea_lldiv(input_a input_b)
 
 Источник: [lmx_ea_libc.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1383,9 +1299,9 @@ math\ea_libc\lmx_ea_lldiv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | — |
-| `value` | `int` | — |
-| `n` | `size_t` | — |
+| `src` | `const_void_ptr` | Входная область памяти для поиска совпадающего байта. † |
+| `value` | `int` | Искомое значение байта, получаемое преобразованием к беззнаковому символу. † |
+| `n` | `size_t` | Число байтов для просмотра, копирования, перемещения либо заполнения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1405,8 +1321,6 @@ os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
 
 Источник: [lmx_ea_libc.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L38)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1417,9 +1331,9 @@ os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_void_ptr` | — |
-| `b` | `const_void_ptr` | — |
-| `n` | `size_t` | — |
+| `a` | `const_void_ptr` | Одна из двух областей памяти, лексикографически сравниваемых как беззнаковые байты. † |
+| `b` | `const_void_ptr` | Одна из двух областей памяти, лексикографически сравниваемых как беззнаковые байты. † |
+| `n` | `size_t` | Число байтов для просмотра, копирования, перемещения либо заполнения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1439,8 +1353,6 @@ os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
 
 Источник: [lmx_ea_libc.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L37)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1453,7 +1365,7 @@ os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
 |---|---|---|
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `src` | `const_void_ptr` | Исходные данные операции. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Число байтов для просмотра, копирования, перемещения либо заполнения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1483,10 +1395,10 @@ os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hay` | `const_void_ptr` | — |
-| `hay_n` | `size_t` | — |
-| `needle` | `const_void_ptr` | — |
-| `needle_n` | `size_t` | — |
+| `hay` | `const_void_ptr` | Ограниченная байтовая последовательность, в которой ищется образец. † |
+| `hay_n` | `size_t` | Длина просматриваемой области памяти в байтах. † |
+| `needle` | `const_void_ptr` | Байтовый образец для поиска в просматриваемой памяти. † |
+| `needle_n` | `size_t` | Длина искомого образца в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1506,8 +1418,6 @@ os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_
 
 Источник: [lmx_ea_libc.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L40)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1520,7 +1430,7 @@ os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_
 |---|---|---|
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `src` | `const_void_ptr` | Исходные данные операции. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Число байтов для просмотра, копирования, перемещения либо заполнения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1550,9 +1460,9 @@ os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | — |
-| `value` | `int` | — |
-| `n` | `size_t` | — |
+| `src` | `const_void_ptr` | Входная область памяти для поиска совпадающего байта. † |
+| `value` | `int` | Искомое значение байта, получаемое преобразованием к беззнаковому символу. † |
+| `n` | `size_t` | Число байтов для просмотра, копирования, перемещения либо заполнения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1572,8 +1482,6 @@ os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
 
 Источник: [lmx_ea_libc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1584,9 +1492,9 @@ os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `@` | — |
-| `value` | `int` | — |
-| `n` | `size_t` | — |
+| `dst` | `@` | Целевая область памяти для заполнения повторяющимся байтом. † |
+| `value` | `int` | Значение, преобразуемое к беззнаковому байту и записываемое в каждую позицию цели. † |
+| `n` | `size_t` | Число байтов для просмотра, копирования, перемещения либо заполнения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1606,8 +1514,6 @@ os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
 
 Источник: [lmx_ea_libc.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L36)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: memset (связанная операция C)](https://devdocs.io/c/string/byte/memset) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1618,10 +1524,10 @@ os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `@` | — |
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
-| `compare` | `comparator` | — |
+| `base` | `@` | Первый элемент массива для поиска либо сортировки. † |
+| `count` | `size_t` | Число элементов массива, участвующих в операции. † |
+| `size` | `size_t` | Размер одного элемента массива в байтах. † |
+| `compare` | `comparator` | Обработчик сравнения с отрицательным, нулевым либо положительным результатом согласно порядку элементов. † |
 
 ```c
 void lmx_ea_qsort ( void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )
@@ -1639,8 +1545,6 @@ seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
 
 Источник: [lmx_ea_libc.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L60)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1651,11 +1555,11 @@ seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `@` | — |
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
-| `context` | `@` | — |
-| `compare` | `context_comparator` | — |
+| `base` | `@` | Первый элемент массива для поиска либо сортировки. † |
+| `count` | `size_t` | Число элементов массива, участвующих в операции. † |
+| `size` | `size_t` | Размер одного элемента массива в байтах. † |
+| `context` | `@` | Контекст приложения, передаваемый первым аргументом обработчика сравнения. † |
+| `compare` | `context_comparator` | Обработчик сравнения с отрицательным, нулевым либо положительным результатом согласно порядку элементов. † |
 
 ```c
 void lmx_ea_qsort_r ( void * base , size_t count , size_t size , void * context , int ( * compare ) ( void * , const void * , const void * ) )
@@ -1672,8 +1576,6 @@ seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lmx_ea_libc.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L61)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1715,7 +1617,7 @@ random\ea_libc\lmx_ea_rand()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@uint` | — |
+| `state` | `@uint` | Входное и выходное состояние генератора псевдослучайных чисел, продвигаемое для следующего результата. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1734,8 +1636,6 @@ random\ea_libc\lmx_ea_rand_r(input_state)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lmx_ea_libc.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L75)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1775,8 +1675,8 @@ random\ea_libc\lmx_ea_srand(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `c` | `int` | — |
+| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `c` | `int` | Значение символа, первое либо последнее вхождение которого запрашивается. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1796,8 +1696,6 @@ text\ea_libc\lmx_ea_strchr(input_s input_c)
 
 Источник: [lmx_ea_libc.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L46)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1808,8 +1706,8 @@ text\ea_libc\lmx_ea_strchr(input_s input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `c` | `int` | — |
+| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `c` | `int` | Значение символа, первое либо последнее вхождение которого запрашивается. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1829,8 +1727,6 @@ text\ea_libc\lmx_ea_strchrnul(input_s input_c)
 
 Источник: [lmx_ea_libc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1841,8 +1737,8 @@ text\ea_libc\lmx_ea_strchrnul(input_s input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_char_ptr` | — |
-| `b` | `const_char_ptr` | — |
+| `a` | `const_char_ptr` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
+| `b` | `const_char_ptr` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1862,8 +1758,6 @@ text\ea_libc\lmx_ea_strcmp(input_a input_b)
 
 Источник: [lmx_ea_libc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L43)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: strcmp (связанная операция C)](https://devdocs.io/c/string/byte/strcmp) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1874,8 +1768,8 @@ text\ea_libc\lmx_ea_strcmp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_char_ptr` | — |
-| `b` | `const_char_ptr` | — |
+| `a` | `const_char_ptr` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
+| `b` | `const_char_ptr` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1895,8 +1789,6 @@ text\ea_libc\lmx_ea_strcoll(input_a input_b)
 
 Источник: [lmx_ea_libc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1907,8 +1799,8 @@ text\ea_libc\lmx_ea_strcoll(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `reject` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `reject` | `const_char_ptr` | Набор символов, определяющий отклоняемую либо принимаемую часть просмотра. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1928,8 +1820,6 @@ text\ea_libc\lmx_ea_strcspn(input_s input_reject)
 
 Источник: [lmx_ea_libc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L52)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1940,7 +1830,7 @@ text\ea_libc\lmx_ea_strcspn(input_s input_reject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1960,8 +1850,6 @@ text\ea_libc\lmx_ea_strdup(input_s)
 
 Источник: [lmx_ea_libc.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1972,7 +1860,7 @@ text\ea_libc\lmx_ea_strdup(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1992,8 +1880,6 @@ text\ea_libc\lmx_ea_strlen(input_s)
 
 Источник: [lmx_ea_libc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: strlen (связанная операция C)](https://devdocs.io/c/string/byte/strlen) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2004,9 +1890,9 @@ text\ea_libc\lmx_ea_strlen(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_char_ptr` | — |
-| `b` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `a` | `const_char_ptr` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
+| `b` | `const_char_ptr` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
+| `n` | `size_t` | Максимальное число сравниваемых байтов символов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2026,8 +1912,6 @@ text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
 
 Источник: [lmx_ea_libc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: strncmp (связанная операция C)](https://devdocs.io/c/string/byte/strncmp) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2038,8 +1922,8 @@ text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `n` | `size_t` | Максимальное число копируемых исходных байтов перед добавлением завершающего нуля. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2059,8 +1943,6 @@ text\ea_libc\lmx_ea_strndup(input_s input_n)
 
 Источник: [lmx_ea_libc.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2071,8 +1953,8 @@ text\ea_libc\lmx_ea_strndup(input_s input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `max_n` | `size_t` | — |
+| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `max_n` | `size_t` | Максимальное число просматриваемых байтов при измерении длины строки. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2092,8 +1974,6 @@ text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
 
 Источник: [lmx_ea_libc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2104,9 +1984,9 @@ text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `needle` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `needle` | `const_char_ptr` | Подстрока с завершающим нулём, искомая во входной строке. † |
+| `n` | `size_t` | Максимальное число входных байтов для поиска подстроки. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2126,8 +2006,6 @@ text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
 
 Источник: [lmx_ea_libc.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L50)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2138,8 +2016,8 @@ text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `accept` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `accept` | `const_char_ptr` | Набор символов, определяющий отклоняемую либо принимаемую часть просмотра. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2159,8 +2037,6 @@ text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
 
 Источник: [lmx_ea_libc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2171,8 +2047,8 @@ text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `c` | `int` | — |
+| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `c` | `int` | Значение символа, первое либо последнее вхождение которого запрашивается. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2192,8 +2068,6 @@ text\ea_libc\lmx_ea_strrchr(input_s input_c)
 
 Источник: [lmx_ea_libc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2204,8 +2078,8 @@ text\ea_libc\lmx_ea_strrchr(input_s input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `accept` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `accept` | `const_char_ptr` | Набор символов, определяющий отклоняемую либо принимаемую часть просмотра. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2225,8 +2099,6 @@ text\ea_libc\lmx_ea_strspn(input_s input_accept)
 
 Источник: [lmx_ea_libc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2237,8 +2109,8 @@ text\ea_libc\lmx_ea_strspn(input_s input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `needle` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `needle` | `const_char_ptr` | Подстрока с завершающим нулём, искомая во входной строке. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2258,8 +2130,6 @@ text\ea_libc\lmx_ea_strstr(input_s input_needle)
 
 Источник: [lmx_ea_libc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L49)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2270,8 +2140,8 @@ text\ea_libc\lmx_ea_strstr(input_s input_needle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@char` | — |
-| `delimiters` | `const_char_ptr` | — |
+| `s` | `@char` | Изменяемый текст для выделения токенов либо ноль для продолжения прежнего просмотра. † |
+| `delimiters` | `const_char_ptr` | Набор символов-разделителей токенов. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2291,8 +2161,6 @@ text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
 
 Источник: [lmx_ea_libc.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2303,9 +2171,9 @@ text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@char` | — |
-| `delimiters` | `const_char_ptr` | — |
-| `state` | `@@char` | — |
+| `s` | `@char` | Изменяемый текст для выделения токенов либо ноль для продолжения прежнего просмотра. † |
+| `delimiters` | `const_char_ptr` | Набор символов-разделителей токенов. † |
+| `state` | `@@char` | Входная и выходная позиция просмотра, сохраняемая между вызовами выделения токенов. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2325,8 +2193,6 @@ text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
 
 Источник: [lmx_ea_libc.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2337,9 +2203,9 @@ text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `end` | `@@char` | — |
-| `base` | `int` | — |
+| `s` | `const_char_ptr` | Текстовое представление целого для разбора. † |
+| `end` | `@@char` | Принимает указатель на первый символ, не использованный при разборе числа. † |
+| `base` | `int` | Основание системы счисления от 2 до 36 либо ноль для автоматического определения по префиксу. † |
 
 **Тип результата LMX:** `longlong`.
 
@@ -2359,8 +2225,6 @@ text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
 
 Источник: [lmx_ea_libc.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L72)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2371,9 +2235,9 @@ text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `end` | `@@char` | — |
-| `base` | `int` | — |
+| `s` | `const_char_ptr` | Текстовое представление целого для разбора. † |
+| `end` | `@@char` | Принимает указатель на первый символ, не использованный при разборе числа. † |
+| `base` | `int` | Основание системы счисления от 2 до 36 либо ноль для автоматического определения по префиксу. † |
 
 **Тип результата LMX:** `ulonglong`.
 
@@ -2393,8 +2257,6 @@ text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
 
 Источник: [lmx_ea_libc.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L73)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2405,7 +2267,7 @@ text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2425,8 +2287,6 @@ text\ea_libc\lmx_ea_toascii(input_ch)
 
 Источник: [lmx_ea_libc.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L31)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2437,7 +2297,7 @@ text\ea_libc\lmx_ea_toascii(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2457,8 +2317,6 @@ text\ea_libc\lmx_ea_tolower(input_ch)
 
 Источник: [lmx_ea_libc.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2469,7 +2327,7 @@ text\ea_libc\lmx_ea_tolower(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Входное значение символа, интерпретируемое правилами классификации и регистра ASCII этого интерфейса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2489,8 +2347,6 @@ text\ea_libc\lmx_ea_toupper(input_ch)
 
 Источник: [lmx_ea_libc.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2501,7 +2357,7 @@ text\ea_libc\lmx_ea_toupper(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `lmx_ea_wint_t`.
 
@@ -2521,8 +2377,6 @@ text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
 
 Источник: [lmx_ea_libc.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L94)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2533,7 +2387,7 @@ text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `lmx_ea_wint_t`.
 
@@ -2553,8 +2407,6 @@ text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
 
 Источник: [lmx_ea_libc.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L95)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2565,8 +2417,8 @@ text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `@const_lmx_ea_wchar_t` | — |
-| `count` | `size_t` | — |
+| `text` | `@const_lmx_ea_wchar_t` | Текст из широких символов, ширина отображения которого измеряется. † |
+| `count` | `size_t` | Максимальное число просматриваемых элементов широких символов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2586,8 +2438,6 @@ text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
 
 Источник: [lmx_ea_libc.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L97)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2598,7 +2448,7 @@ text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `lmx_ea_wchar_t` | — |
+| `codepoint` | `lmx_ea_wchar_t` | Значение широкого символа для классификации, преобразования регистра либо определения ширины в столбцах терминала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2617,7 +2467,5 @@ text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lmx_ea_libc.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L96)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)

@@ -16,7 +16,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `size` | `sljit_s32` | — |
+| `size` | `sljit_s32` | Number of auxiliary bytes to allocate with the compiler's lifetime. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -48,9 +48,9 @@ Source: [sljitLir.h:690](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start_size` | `sljit_uw` | — |
-| `max_size` | `sljit_uw` | — |
-| `allocator_data` | `@` | — |
+| `start_size` | `sljit_uw` | Initially committed stack size in bytes. † |
+| `max_size` | `sljit_uw` | Maximum reserved stack size in bytes. † |
+| `allocator_data` | `@` | Custom context forwarded to the configured compiler or stack memory allocator. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_stack_ptr_SLJIT_FUNC`.
 
@@ -82,7 +82,7 @@ Source: [sljitLir.h:2714](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `sljit_s32` | — |
+| `type` | `sljit_s32` | Comparison condition whose native support or emulation properties are queried. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -245,7 +245,7 @@ Source: [sljitLir.h:708](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator_data` | `@` | — |
+| `allocator_data` | `@` | Custom context forwarded to the configured compiler or stack memory allocator. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler`.
 
@@ -279,10 +279,10 @@ Source: [sljitLir.h:663](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@sljit_uw` | — |
-| `size` | `sljit_uw` | — |
-| `options` | `sljit_s32` | — |
-| `allocator_data` | `@` | — |
+| `buffer` | `@sljit_uw` | Serialized compiler-state bytes to reconstruct into a compiler instance. † |
+| `size` | `sljit_uw` | Serialized input buffer length in bytes. † |
+| `options` | `sljit_s32` | Deserialization option flags controlling restoration of compiler state. † |
+| `allocator_data` | `@` | Custom context forwarded to the configured compiler or stack memory allocator. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler`.
 
@@ -336,7 +336,7 @@ Source: [sljitLir.h:2637](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `alignment` | `sljit_s32` | Required alignment of the allocated or accessed memory. † |
-| `buffers` | `@struct_sljit_read_only_buffer` | — |
+| `buffers` | `@struct_sljit_read_only_buffer` | Linked descriptors of read-only data blocks placed at the aligned label. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label`.
 
@@ -393,9 +393,9 @@ Source: [sljitLir.h:1681](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst_reg` | `sljit_s32` | — |
-| `mem_reg` | `sljit_s32` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst_reg` | `sljit_s32` | General-purpose destination register receiving the operation result. † |
+| `mem_reg` | `sljit_s32` | General-purpose register containing the address of the atomically accessed memory. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -445,10 +445,10 @@ Source: [sljitLir.h:2378](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `src_reg` | `sljit_s32` | — |
-| `mem_reg` | `sljit_s32` | — |
-| `temp_reg` | `sljit_s32` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `src_reg` | `sljit_s32` | Register holding the new value to store atomically. † |
+| `mem_reg` | `sljit_s32` | General-purpose register containing the address of the atomically accessed memory. † |
+| `temp_reg` | `sljit_s32` | Scratch register initially holding the corresponding atomic-load value for compare-and-swap. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -495,8 +495,8 @@ Source: [sljitLir.h:2405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `arg_types` | `sljit_s32` | — |
+| `type` | `sljit_s32` | Call-convention and call-behaviour flags for the emitted function call. † |
+| `arg_types` | `sljit_s32` | Encoded return type and ordered argument types defining the generated function's calling convention. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump`.
 
@@ -531,11 +531,11 @@ Source: [sljitLir.h:1858](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `src1` | `sljit_s32` | — |
-| `src1w` | `sljit_sw` | — |
-| `src2` | `sljit_s32` | — |
-| `src2w` | `sljit_sw` | — |
+| `type` | `sljit_s32` | Branch or selection condition, together with the operation's supported condition flags. † |
+| `src1` | `sljit_s32` | First source operand encoding a register, immediate value or memory location. † |
+| `src1w` | `sljit_sw` | Immediate value or addressing extension associated with the first source operand. † |
+| `src2` | `sljit_s32` | Second source operand encoding a register, immediate value or memory location. † |
+| `src2w` | `sljit_sw` | Immediate value or addressing extension associated with the second source operand. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump`.
 
@@ -570,10 +570,10 @@ Source: [sljitLir.h:1866](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst` | `sljit_s32` | — |
-| `dstw` | `sljit_sw` | — |
-| `init_value` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst` | `sljit_s32` | Destination operand encoding a register or memory location. † |
+| `dstw` | `sljit_sw` | Address displacement or index shift associated with a memory destination. † |
+| `init_value` | `sljit_sw` | Initial value of the emitted constant that can later be patched. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_const`.
 
@@ -614,11 +614,11 @@ Source: [sljitLir.h:2440](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `options` | `sljit_s32` | — |
-| `arg_types` | `sljit_s32` | — |
-| `scratches` | `sljit_s32` | — |
-| `saveds` | `sljit_s32` | — |
-| `local_size` | `sljit_s32` | — |
+| `options` | `sljit_s32` | Function-context options controlling calling convention, prologue and register handling. † |
+| `arg_types` | `sljit_s32` | Encoded return type and ordered argument types defining the generated function's calling convention. † |
+| `scratches` | `sljit_s32` | Encoded counts of scratch registers available to the generated function. † |
+| `saveds` | `sljit_s32` | Encoded counts of callee-preserved registers used by the generated function. † |
+| `local_size` | `sljit_s32` | Number of bytes reserved for local data in the function's stack frame. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -651,11 +651,11 @@ Source: [sljitLir.h:934](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `src1` | `sljit_s32` | — |
-| `src1w` | `sljit_sw` | — |
-| `src2` | `sljit_s32` | — |
-| `src2w` | `sljit_sw` | — |
+| `type` | `sljit_s32` | Branch or selection condition, together with the operation's supported condition flags. † |
+| `src1` | `sljit_s32` | First source operand encoding a register, immediate value or memory location. † |
+| `src1w` | `sljit_sw` | Immediate value or addressing extension associated with the first source operand. † |
+| `src2` | `sljit_s32` | Second source operand encoding a register, immediate value or memory location. † |
+| `src2w` | `sljit_sw` | Immediate value or addressing extension associated with the second source operand. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump`.
 
@@ -691,9 +691,9 @@ Source: [sljitLir.h:1879](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `freg` | `sljit_s32` | — |
-| `reg` | `sljit_s32` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `freg` | `sljit_s32` | Floating-point register participating in the bit-preserving transfer. † |
+| `reg` | `sljit_s32` | Integer register or register pair participating in the bit-preserving transfer. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -730,10 +730,10 @@ Source: [sljitLir.h:1656](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `freg` | `sljit_s32` | — |
-| `mem` | `sljit_s32` | — |
-| `memw` | `sljit_sw` | — |
+| `type` | `sljit_s32` | Load/store kind, data width and supported memory-address update flags. † |
+| `freg` | `sljit_s32` | Register holding the value to store or receiving the value loaded from memory. † |
+| `mem` | `sljit_s32` | Memory operand encoding the base register and optional index register. † |
+| `memw` | `sljit_sw` | Address displacement or index shift associated with the memory operand. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -776,10 +776,10 @@ Source: [sljitLir.h:2104](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `freg` | `sljit_s32` | — |
-| `mem` | `sljit_s32` | — |
-| `memw` | `sljit_sw` | — |
+| `type` | `sljit_s32` | Load/store kind, data width and supported memory-address update flags. † |
+| `freg` | `sljit_s32` | Register holding the value to store or receiving the value loaded from memory. † |
+| `mem` | `sljit_s32` | Memory operand encoding the base register and optional index register. † |
+| `memw` | `sljit_sw` | Address displacement or index shift associated with the memory operand. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -820,11 +820,11 @@ Source: [sljitLir.h:2120](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst` | `sljit_s32` | — |
-| `dstw` | `sljit_sw` | — |
-| `src` | `sljit_s32` | — |
-| `srcw` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst` | `sljit_s32` | Destination operand encoding a register or memory location. † |
+| `dstw` | `sljit_sw` | Address displacement or index shift associated with a memory destination. † |
+| `src` | `sljit_s32` | Source operand encoding a register, immediate value or memory location. † |
+| `srcw` | `sljit_sw` | Immediate value, memory displacement or index shift associated with src. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -857,13 +857,13 @@ Source: [sljitLir.h:1578](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst` | `sljit_s32` | — |
-| `dstw` | `sljit_sw` | — |
-| `src1` | `sljit_s32` | — |
-| `src1w` | `sljit_sw` | — |
-| `src2` | `sljit_s32` | — |
-| `src2w` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst` | `sljit_s32` | Destination operand encoding a register or memory location. † |
+| `dstw` | `sljit_sw` | Address displacement or index shift associated with a memory destination. † |
+| `src1` | `sljit_s32` | First source operand encoding a register, immediate value or memory location. † |
+| `src1w` | `sljit_sw` | Immediate value or addressing extension associated with the first source operand. † |
+| `src2` | `sljit_s32` | Second source operand encoding a register, immediate value or memory location. † |
+| `src2w` | `sljit_sw` | Immediate value or addressing extension associated with the second source operand. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -896,12 +896,12 @@ Source: [sljitLir.h:1598](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst_freg` | `sljit_s32` | — |
-| `src1` | `sljit_s32` | — |
-| `src1w` | `sljit_sw` | — |
-| `src2` | `sljit_s32` | — |
-| `src2w` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst_freg` | `sljit_s32` | Floating-point destination register receiving the operation result. † |
+| `src1` | `sljit_s32` | First source operand encoding a register, immediate value or memory location. † |
+| `src1w` | `sljit_sw` | Immediate value or addressing extension associated with the first source operand. † |
+| `src2` | `sljit_s32` | Second source operand encoding a register, immediate value or memory location. † |
+| `src2w` | `sljit_sw` | Immediate value or addressing extension associated with the second source operand. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -934,11 +934,11 @@ Source: [sljitLir.h:1614](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `dst_freg` | `sljit_s32` | — |
-| `src1` | `sljit_s32` | — |
-| `src1w` | `sljit_sw` | — |
-| `src2_freg` | `sljit_s32` | — |
+| `type` | `sljit_s32` | Branch or selection condition, together with the operation's supported condition flags. † |
+| `dst_freg` | `sljit_s32` | Floating-point destination register receiving the operation result. † |
+| `src1` | `sljit_s32` | First source operand encoding a register, immediate value or memory location. † |
+| `src1w` | `sljit_sw` | Immediate value or addressing extension associated with the first source operand. † |
+| `src2_freg` | `sljit_s32` | Register holding the alternative value selected when the condition is false. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -982,8 +982,8 @@ Source: [sljitLir.h:2000](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `freg` | `sljit_s32` | — |
-| `value` | `sljit_f32` | — |
+| `freg` | `sljit_s32` | Floating-point destination register receiving the immediate value. † |
+| `value` | `sljit_f32` | Floating-point constant to load into the selected register. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1016,8 +1016,8 @@ Source: [sljitLir.h:1620](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `freg` | `sljit_s32` | — |
-| `value` | `sljit_f64` | — |
+| `freg` | `sljit_s32` | Floating-point destination register receiving the immediate value. † |
+| `value` | `sljit_f64` | Floating-point constant to load into the selected register. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1048,10 +1048,10 @@ Source: [sljitLir.h:1624](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `arg_types` | `sljit_s32` | — |
-| `src` | `sljit_s32` | — |
-| `srcw` | `sljit_sw` | — |
+| `type` | `sljit_s32` | Call-convention and call-behaviour flags for the emitted function call. † |
+| `arg_types` | `sljit_s32` | Encoded return type and ordered argument types defining the generated function's calling convention. † |
+| `src` | `sljit_s32` | Operand selecting the target function or continuation address. † |
+| `srcw` | `sljit_sw` | Immediate target address or addressing extension associated with src. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1086,9 +1086,9 @@ Source: [sljitLir.h:1929](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `src` | `sljit_s32` | — |
-| `srcw` | `sljit_sw` | — |
+| `type` | `sljit_s32` | Branch or selection condition, together with the operation's supported condition flags. † |
+| `src` | `sljit_s32` | Operand selecting the target function or continuation address. † |
+| `srcw` | `sljit_sw` | Immediate target address or addressing extension associated with src. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1123,7 +1123,7 @@ Source: [sljitLir.h:1921](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
+| `type` | `sljit_s32` | Branch or selection condition, together with the operation's supported condition flags. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump`.
 
@@ -1190,10 +1190,10 @@ Source: [sljitLir.h:1667](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `reg` | `sljit_s32` | — |
-| `mem` | `sljit_s32` | — |
-| `memw` | `sljit_sw` | — |
+| `type` | `sljit_s32` | Load/store kind, data width and supported memory-address update flags. † |
+| `reg` | `sljit_s32` | Register holding the value to store or receiving the value loaded from memory. † |
+| `mem` | `sljit_s32` | Memory operand encoding the base register and optional index register. † |
+| `memw` | `sljit_sw` | Address displacement or index shift associated with the memory operand. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1253,10 +1253,10 @@ Source: [sljitLir.h:2051](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `reg` | `sljit_s32` | — |
-| `mem` | `sljit_s32` | — |
-| `memw` | `sljit_sw` | — |
+| `type` | `sljit_s32` | Load/store kind, data width and supported memory-address update flags. † |
+| `reg` | `sljit_s32` | Register holding the value to store or receiving the value loaded from memory. † |
+| `mem` | `sljit_s32` | Memory operand encoding the base register and optional index register. † |
+| `memw` | `sljit_sw` | Address displacement or index shift associated with the memory operand. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1296,7 +1296,7 @@ Source: [sljitLir.h:2083](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1329,11 +1329,11 @@ Source: [sljitLir.h:1224](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst` | `sljit_s32` | — |
-| `dstw` | `sljit_sw` | — |
-| `src` | `sljit_s32` | — |
-| `srcw` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst` | `sljit_s32` | Destination operand encoding a register or memory location. † |
+| `dstw` | `sljit_sw` | Address displacement or index shift associated with a memory destination. † |
+| `src` | `sljit_s32` | Source operand encoding a register, immediate value or memory location. † |
+| `srcw` | `sljit_sw` | Immediate value, memory displacement or index shift associated with src. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1368,13 +1368,13 @@ Source: [sljitNativeS390X.c:2118](https://github.com/zherczeg/sljit/blob/23d64b7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst` | `sljit_s32` | — |
-| `dstw` | `sljit_sw` | — |
-| `src1` | `sljit_s32` | — |
-| `src1w` | `sljit_sw` | — |
-| `src2` | `sljit_s32` | — |
-| `src2w` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst` | `sljit_s32` | Destination operand encoding a register or memory location. † |
+| `dstw` | `sljit_sw` | Address displacement or index shift associated with a memory destination. † |
+| `src1` | `sljit_s32` | First source operand encoding a register, immediate value or memory location. † |
+| `src1w` | `sljit_sw` | Immediate value or addressing extension associated with the first source operand. † |
+| `src2` | `sljit_s32` | Second source operand encoding a register, immediate value or memory location. † |
+| `src2w` | `sljit_sw` | Immediate value or addressing extension associated with the second source operand. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1407,14 +1407,14 @@ Source: [sljitLir.h:1394](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst` | `sljit_s32` | — |
-| `dstw` | `sljit_sw` | — |
-| `src1` | `sljit_s32` | — |
-| `src1w` | `sljit_sw` | — |
-| `src2` | `sljit_s32` | — |
-| `src2w` | `sljit_sw` | — |
-| `shift_arg` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst` | `sljit_s32` | Destination operand encoding a register or memory location. † |
+| `dstw` | `sljit_sw` | Address displacement or index shift associated with a memory destination. † |
+| `src1` | `sljit_s32` | First source operand encoding a register, immediate value or memory location. † |
+| `src1w` | `sljit_sw` | Immediate value or addressing extension associated with the first source operand. † |
+| `src2` | `sljit_s32` | Second source operand encoding a register, immediate value or memory location. † |
+| `src2w` | `sljit_sw` | Immediate value or addressing extension associated with the second source operand. † |
+| `shift_arg` | `sljit_sw` | Immediate shift amount applied to the shifted-add operand. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1451,13 +1451,13 @@ Source: [sljitLir.h:1477](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst` | `sljit_s32` | — |
-| `dstw` | `sljit_sw` | — |
-| `src1` | `sljit_s32` | — |
-| `src1w` | `sljit_sw` | — |
-| `src2` | `sljit_s32` | — |
-| `src2w` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst` | `sljit_s32` | Destination operand encoding a register or memory location. † |
+| `dstw` | `sljit_sw` | Address displacement or index shift associated with a memory destination. † |
+| `src1` | `sljit_s32` | First source operand encoding a register, immediate value or memory location. † |
+| `src1w` | `sljit_sw` | Immediate value or addressing extension associated with the first source operand. † |
+| `src2` | `sljit_s32` | Second source operand encoding a register, immediate value or memory location. † |
+| `src2w` | `sljit_sw` | Immediate value or addressing extension associated with the second source operand. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump`.
 
@@ -1499,12 +1499,12 @@ Source: [sljitLir.h:1897](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst_reg` | `sljit_s32` | — |
-| `src1` | `sljit_s32` | — |
-| `src1w` | `sljit_sw` | — |
-| `src2` | `sljit_s32` | — |
-| `src2w` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst_reg` | `sljit_s32` | General-purpose destination register receiving the operation result. † |
+| `src1` | `sljit_s32` | First source operand encoding a register, immediate value or memory location. † |
+| `src1w` | `sljit_sw` | Immediate value or addressing extension associated with the first source operand. † |
+| `src2` | `sljit_s32` | Second source operand encoding a register, immediate value or memory location. † |
+| `src2w` | `sljit_sw` | Immediate value or addressing extension associated with the second source operand. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1537,11 +1537,11 @@ Source: [sljitLir.h:1419](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `src1` | `sljit_s32` | — |
-| `src1w` | `sljit_sw` | — |
-| `src2` | `sljit_s32` | — |
-| `src2w` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `src1` | `sljit_s32` | First source operand encoding a register, immediate value or memory location. † |
+| `src1w` | `sljit_sw` | Immediate value or addressing extension associated with the first source operand. † |
+| `src2` | `sljit_s32` | Second source operand encoding a register, immediate value or memory location. † |
+| `src2w` | `sljit_sw` | Immediate value or addressing extension associated with the second source operand. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1574,9 +1574,9 @@ Source: [sljitLir.h:1405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst` | `sljit_s32` | — |
-| `dstw` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst` | `sljit_s32` | Destination operand encoding a register or memory location. † |
+| `dstw` | `sljit_sw` | Address displacement or index shift associated with a memory destination. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump`.
 
@@ -1609,8 +1609,8 @@ Source: [sljitLir.h:2463](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `instruction` | `@` | — |
-| `size` | `sljit_u32` | — |
+| `instruction` | `@` | Native instruction bytes to insert into the generated code. † |
+| `size` | `sljit_u32` | Number of bytes in the supplied native instruction. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1649,9 +1649,9 @@ Source: [sljitLir.h:2529](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst` | `sljit_s32` | — |
-| `dstw` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst` | `sljit_s32` | Destination operand encoding a register or memory location. † |
+| `dstw` | `sljit_sw` | Address displacement or index shift associated with a memory destination. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1684,10 +1684,10 @@ Source: [sljitLir.h:1532](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst` | `sljit_s32` | — |
-| `dstw` | `sljit_sw` | — |
-| `type` | `sljit_s32` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst` | `sljit_s32` | Destination operand encoding a register or memory location. † |
+| `dstw` | `sljit_sw` | Address displacement or index shift associated with a memory destination. † |
+| `type` | `sljit_s32` | Branch or selection condition, together with the operation's supported condition flags. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1728,9 +1728,9 @@ Source: [sljitLir.h:1939](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `src` | `sljit_s32` | — |
-| `srcw` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `src` | `sljit_s32` | Source operand encoding a register, immediate value or memory location. † |
+| `srcw` | `sljit_sw` | Immediate value, memory displacement or index shift associated with src. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1763,9 +1763,9 @@ Source: [sljitLir.h:1518](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `src` | `sljit_s32` | — |
-| `srcw` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `src` | `sljit_s32` | Source operand encoding a register, immediate value or memory location. † |
+| `srcw` | `sljit_sw` | Immediate value, memory displacement or index shift associated with src. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1796,8 +1796,8 @@ Source: [sljitLir.h:967](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `src` | `sljit_s32` | — |
-| `srcw` | `sljit_sw` | — |
+| `src` | `sljit_s32` | Operand selecting the target function or continuation address. † |
+| `srcw` | `sljit_sw` | Immediate target address or addressing extension associated with src. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1862,11 +1862,11 @@ Source: [sljitLir.h:958](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `dst_reg` | `sljit_s32` | — |
-| `src1` | `sljit_s32` | — |
-| `src1w` | `sljit_sw` | — |
-| `src2_reg` | `sljit_s32` | — |
+| `type` | `sljit_s32` | Branch or selection condition, together with the operation's supported condition flags. † |
+| `dst_reg` | `sljit_s32` | General-purpose destination register receiving the operation result. † |
+| `src1` | `sljit_s32` | First source operand encoding a register, immediate value or memory location. † |
+| `src1w` | `sljit_sw` | Immediate value or addressing extension associated with the first source operand. † |
+| `src2_reg` | `sljit_s32` | Register holding the alternative value selected when the condition is false. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1929,12 +1929,12 @@ Source: [sljitLir.h:1961](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `op` | `sljit_s32` | — |
-| `dst_reg` | `sljit_s32` | — |
-| `src1_reg` | `sljit_s32` | — |
-| `src2_reg` | `sljit_s32` | — |
-| `src3` | `sljit_s32` | — |
-| `src3w` | `sljit_sw` | — |
+| `op` | `sljit_s32` | SLJIT opcode combined with supported operand-width and result-flag modifiers. † |
+| `dst_reg` | `sljit_s32` | General-purpose destination register receiving the operation result. † |
+| `src1_reg` | `sljit_s32` | Register holding the first word of the combined shift. † |
+| `src2_reg` | `sljit_s32` | Register supplying bits shifted into the first word. † |
+| `src3` | `sljit_s32` | Operand selecting the shift amount. † |
+| `src3w` | `sljit_sw` | Immediate shift amount or addressing extension associated with src3. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1967,10 +1967,10 @@ Source: [sljitLir.h:1459](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `vreg` | `sljit_s32` | — |
-| `src` | `sljit_s32` | — |
-| `srcw` | `sljit_sw` | — |
+| `type` | `sljit_s32` | SIMD operation flags selecting vector width, element width and operation-specific modes. † |
+| `vreg` | `sljit_s32` | Vector destination register receiving widened or replicated elements. † |
+| `src` | `sljit_s32` | Source operand encoding a register, immediate value or memory location. † |
+| `srcw` | `sljit_sw` | Immediate value, memory displacement or index shift associated with src. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -2016,11 +2016,11 @@ Source: [sljitLir.h:2295](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `vreg` | `sljit_s32` | — |
-| `lane_index` | `sljit_s32` | — |
-| `srcdst` | `sljit_s32` | — |
-| `srcdstw` | `sljit_sw` | — |
+| `type` | `sljit_s32` | SIMD operation flags selecting vector width, element width and operation-specific modes. † |
+| `vreg` | `sljit_s32` | Vector register loaded or stored according to the operation's direction flag. † |
+| `lane_index` | `sljit_s32` | Zero-based index of the vector lane being transferred. † |
+| `srcdst` | `sljit_s32` | Register or memory operand used as source or destination according to the load/store flag. † |
+| `srcdstw` | `sljit_sw` | Immediate value or addressing extension for the transfer operand. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -2075,10 +2075,10 @@ Source: [sljitLir.h:2234](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `vreg` | `sljit_s32` | — |
-| `src` | `sljit_s32` | — |
-| `src_lane_index` | `sljit_s32` | — |
+| `type` | `sljit_s32` | SIMD operation flags selecting vector width, element width and operation-specific modes. † |
+| `vreg` | `sljit_s32` | Vector destination register receiving widened or replicated elements. † |
+| `src` | `sljit_s32` | Source operand encoding a register, immediate value or memory location. † |
+| `src_lane_index` | `sljit_s32` | Zero-based source lane whose value is broadcast to all destination lanes. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -2123,10 +2123,10 @@ Source: [sljitLir.h:2265](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `vreg` | `sljit_s32` | — |
-| `srcdst` | `sljit_s32` | — |
-| `srcdstw` | `sljit_sw` | — |
+| `type` | `sljit_s32` | SIMD operation flags selecting vector width, element width and operation-specific modes. † |
+| `vreg` | `sljit_s32` | Vector register loaded or stored according to the operation's direction flag. † |
+| `srcdst` | `sljit_s32` | Register or memory operand used as source or destination according to the load/store flag. † |
+| `srcdstw` | `sljit_sw` | Immediate value or addressing extension for the transfer operand. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -2175,11 +2175,11 @@ Source: [sljitLir.h:2183](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `dst_vreg` | `sljit_s32` | — |
-| `src1_vreg` | `sljit_s32` | — |
-| `src2` | `sljit_s32` | — |
-| `src2w` | `sljit_sw` | — |
+| `type` | `sljit_s32` | SIMD operation flags selecting vector width, element width and operation-specific modes. † |
+| `dst_vreg` | `sljit_s32` | Vector destination register receiving the SIMD result. † |
+| `src1_vreg` | `sljit_s32` | First vector source register for the SIMD operation. † |
+| `src2` | `sljit_s32` | Second source operand encoding a register, immediate value or memory location. † |
+| `src2w` | `sljit_sw` | Immediate value or addressing extension associated with the second source operand. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -2225,10 +2225,10 @@ Source: [sljitLir.h:2346](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `vreg` | `sljit_s32` | — |
-| `src` | `sljit_s32` | — |
-| `srcw` | `sljit_sw` | — |
+| `type` | `sljit_s32` | SIMD operation flags selecting vector width, element width and operation-specific modes. † |
+| `vreg` | `sljit_s32` | Vector destination register receiving widened or replicated elements. † |
+| `src` | `sljit_s32` | Source operand encoding a register, immediate value or memory location. † |
+| `srcw` | `sljit_sw` | Immediate value, memory displacement or index shift associated with src. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -2276,10 +2276,10 @@ Source: [sljitLir.h:2205](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `type` | `sljit_s32` | — |
-| `vreg` | `sljit_s32` | — |
-| `dst` | `sljit_s32` | — |
-| `dstw` | `sljit_sw` | — |
+| `type` | `sljit_s32` | SIMD operation flags selecting vector width, element width and operation-specific modes. † |
+| `vreg` | `sljit_s32` | Source vector whose element sign bits are collected. † |
+| `dst` | `sljit_s32` | Destination operand encoding a register or memory location. † |
+| `dstw` | `sljit_sw` | Address displacement or index shift associated with a memory destination. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -2322,8 +2322,8 @@ Source: [sljitLir.h:2317](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `@` | — |
-| `exec_allocator_data` | `@` | — |
+| `code` | `@` | Generated executable code allocation to release. † |
+| `exec_allocator_data` | `@` | Custom context forwarded to the executable-memory allocator. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -2387,8 +2387,8 @@ Source: [sljitLir.h:672](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stack` | `@struct_sljit_stack` | — |
-| `allocator_data` | `@` | — |
+| `stack` | `@struct_sljit_stack` | Growable stack descriptor containing the current and reserved address ranges. † |
+| `allocator_data` | `@` | Custom context forwarded to the configured compiler or stack memory allocator. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void_SLJIT_FUNC`.
 
@@ -2407,8 +2407,6 @@ code\jit\sljit\sljit_free_stack(input_stack input_allocator_data)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:2717](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2717)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_free_stack](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2717)
 
@@ -2451,8 +2449,8 @@ Source: [sljitLir.h:2776](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `options` | `sljit_s32` | — |
-| `exec_allocator_data` | `@` | — |
+| `options` | `sljit_s32` | Code-generation flags controlling executable allocation and supported generation options. † |
+| `exec_allocator_data` | `@` | Custom context forwarded to the executable-memory allocator. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -2520,7 +2518,7 @@ Source: [sljitLir.h:675](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `const_` | `@struct_sljit_const` | — |
+| `const_` | `@struct_sljit_const` | Emitted patchable-constant descriptor whose code address or next list entry is requested. † |
 
 **LMX result type:** `sljit_uw`.
 
@@ -2539,8 +2537,6 @@ code\jit\sljit\sljit_get_const_addr(input_const_)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:2488](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2488)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_const_addr](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2488)
 
@@ -2847,9 +2843,9 @@ Source: [sljitLir.h:2585](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `dst` | `sljit_s32` | — |
-| `dstw` | `sljit_sw` | — |
-| `offset` | `sljit_sw` | — |
+| `dst` | `sljit_s32` | Destination operand encoding a register or memory location. † |
+| `dstw` | `sljit_sw` | Address displacement or index shift associated with a memory destination. † |
+| `offset` | `sljit_sw` | Byte offset relative to the generated function's local-stack base. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -2886,7 +2882,7 @@ Source: [sljitLir.h:2427](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `const_` | `@struct_sljit_const` | — |
+| `const_` | `@struct_sljit_const` | Emitted patchable-constant descriptor whose code address or next list entry is requested. † |
 
 **LMX result type:** `@struct_sljit_const`.
 
@@ -2905,8 +2901,6 @@ code\jit\sljit\sljit_get_next_const(input_const_)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:2583](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2583)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_next_const](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2583)
 
@@ -3008,8 +3002,8 @@ Source: [sljitLir.h:2668](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `sljit_s32` | — |
-| `reg` | `sljit_s32` | — |
+| `type` | `sljit_s32` | Register class: general-purpose, floating-point or a supported SIMD width. † |
+| `reg` | `sljit_s32` | Abstract SLJIT register identifier to translate to a native register number. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -3053,7 +3047,7 @@ Source: [sljitLir.h:2512](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `feature_type` | `sljit_s32` | — |
+| `feature_type` | `sljit_s32` | CPU capability identifier whose availability is queried. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -3072,8 +3066,6 @@ code\jit\sljit\sljit_has_cpu_feature(input_feature_type)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:816](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L816)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_has_cpu_feature](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L816)
 
@@ -3237,9 +3229,9 @@ Source: [sljitLir.h:2604](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `sljit_uw` | — |
-| `size` | `sljit_uw` | — |
-| `executable_offset` | `sljit_sw` | — |
+| `addr` | `sljit_uw` | Address of the generated read-only data region whose write access is changed. † |
+| `size` | `sljit_uw` | Length in bytes of the data region whose write access is changed. † |
+| `executable_offset` | `sljit_sw` | Address difference between the writable and executable mappings of generated code. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -3259,8 +3251,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2499](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2499)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_read_only_buffer_end_writing](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2499)
 
 
@@ -3271,9 +3261,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `sljit_uw` | — |
-| `size` | `sljit_uw` | — |
-| `executable_offset` | `sljit_sw` | — |
+| `addr` | `sljit_uw` | Address of the generated read-only data region whose write access is changed. † |
+| `size` | `sljit_uw` | Length in bytes of the data region whose write access is changed. † |
+| `executable_offset` | `sljit_sw` | Address difference between the writable and executable mappings of generated code. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -3306,8 +3296,8 @@ Source: [sljitLir.h:2496](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `options` | `sljit_s32` | — |
-| `size` | `@sljit_uw` | — |
+| `options` | `sljit_s32` | Serialization option flags selecting which compiler information to retain. † |
+| `size` | `@sljit_uw` | Receives the serialized output buffer size in bytes. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_sljit_uw`.
 
@@ -3386,10 +3376,10 @@ Source: [sljitLir.h:682](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `sljit_uw` | — |
-| `op` | `sljit_s32` | — |
-| `new_constant` | `sljit_sw` | — |
-| `executable_offset` | `sljit_sw` | — |
+| `addr` | `sljit_uw` | Address of the emitted constant patch site. † |
+| `op` | `sljit_s32` | Original move opcode used when the patchable constant was emitted. † |
+| `new_constant` | `sljit_sw` | Replacement value to write into the generated constant instruction. † |
+| `executable_offset` | `sljit_sw` | Address difference between the writable and executable mappings of generated code. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -3422,11 +3412,11 @@ Source: [sljitLir.h:2493](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `options` | `sljit_s32` | — |
-| `arg_types` | `sljit_s32` | — |
-| `scratches` | `sljit_s32` | — |
-| `saveds` | `sljit_s32` | — |
-| `local_size` | `sljit_s32` | — |
+| `options` | `sljit_s32` | Function-context options controlling calling convention, prologue and register handling. † |
+| `arg_types` | `sljit_s32` | Encoded return type and ordered argument types defining the generated function's calling convention. † |
+| `scratches` | `sljit_s32` | Encoded counts of scratch registers available to the generated function. † |
+| `saveds` | `sljit_s32` | Encoded counts of callee-preserved registers used by the generated function. † |
+| `local_size` | `sljit_s32` | Number of bytes reserved for local data in the function's stack frame. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -3465,7 +3455,7 @@ Source: [sljitLir.h:941](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
-| `current_flags` | `sljit_s32` | — |
+| `current_flags` | `sljit_s32` | Description of the current condition flags after custom or externally tracked instructions. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -3500,10 +3490,10 @@ Source: [sljitLir.h:2558](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func_ptr` | `@@` | — |
-| `context` | `@struct_sljit_function_context` | — |
-| `addr` | `sljit_uw` | — |
-| `func` | `sljit_set_function_context_func_callback` | — |
+| `func_ptr` | `@@` | Receives a callable function pointer backed by the supplied context descriptor. † |
+| `context` | `@struct_sljit_function_context` | Function-context descriptor receiving the entry address and architecture-specific context registers. † |
+| `addr` | `sljit_uw` | Generated code entry address to place in the function descriptor. † |
+| `func` | `sljit_set_function_context_func_callback` | Existing function supplying the architecture-specific execution context. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -3537,9 +3527,9 @@ Source: [sljitNativePPC_common.c:270](https://github.com/zherczeg/sljit/blob/23d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `sljit_uw` | — |
-| `new_target` | `sljit_uw` | — |
-| `executable_offset` | `sljit_sw` | — |
+| `addr` | `sljit_uw` | Address of the emitted jump or call patch site. † |
+| `new_target` | `sljit_uw` | Replacement jump or call destination address. † |
+| `executable_offset` | `sljit_sw` | Address difference between the writable and executable mappings of generated code. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -3605,7 +3595,7 @@ Source: [sljitLir.h:1916](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `jump` | `@struct_sljit_jump` | Generated jump or call whose target can be assigned. † |
-| `target` | `sljit_uw` | — |
+| `target` | `sljit_uw` | Absolute target address assigned to the emitted jump or address reference. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -3637,9 +3627,9 @@ Source: [sljitLir.h:1918](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stack` | `@struct_sljit_stack` | — |
-| `new_start` | `@sljit_u8` | — |
-| `extra_allocation` | `sljit_uw` | — |
+| `stack` | `@struct_sljit_stack` | Growable stack descriptor containing the current and reserved address ranges. † |
+| `new_start` | `@sljit_u8` | Requested new lower address of the committed stack region. † |
+| `extra_allocation` | `sljit_uw` | Additional bytes to commit beyond the requested minimum when extending the stack. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_ptr_SLJIT_FUNC`.
 

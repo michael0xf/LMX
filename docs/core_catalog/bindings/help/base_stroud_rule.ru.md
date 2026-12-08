@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_dd7e63da60204428"></a>
 ## `lmx_stroud_ball_f1_nd`
 
@@ -721,7 +723,7 @@ math\integrate\stroud_rule\lmx_stroud_circle_cum(input_func input_center input_r
 | `rw` | `double_array_parameter` | [out] Абсциссы и веса R. (Аргумент 2 исходной группы `ra, rw`.) |
 | `ta` | `double_array_parameter` | [out] Абсциссы и веса THETA. (Аргумент 1 исходной группы `ta, tw`.) |
 | `tw` | `double_array_parameter` | [out] Абсциссы и веса THETA. (Аргумент 2 исходной группы `ta, tw`.) |
-| `cw` | `@double` | — |
+| `cw` | `@double` | Получает квадратурный вес центральной точки круга. † |
 
 ```c
 void lmx_stroud_circle_rt_set ( int rule , int nr , int nt , int nc , double ra [ ] , double rw [ ] , double ta [ ] , double tw [ ] , double * cw )
@@ -4215,7 +4217,7 @@ math\integrate\stroud_rule\lmx_stroud_i4vec_zero(input_n input_a)
 |---|---|---|
 | `n` | `int` | [in] Размер set, из которого выбираются subsets. N должен быть положительным. |
 | `k` | `int` | [in] Размер нужного subset. K должен быть между 0 и N. |
-| `a` | `int_array_parameter` | — |
+| `a` | `int_array_parameter` | Упорядоченное подмножество из k индексов от 1 до n, заменяемое на месте следующим подмножеством. † |
 | `in` | `@int` | [out] Элемент выходного subset, отсутствовавший во входном set. Каждый новый subset отличается от предыдущего добавлением одного элемента и удалением другого. |
 | `iout` | `@int` | [out] Элемент входного subset, отсутствующий в выходном subset. |
 
@@ -5274,7 +5276,7 @@ math\integrate\stroud_rule\lmx_stroud_qmult_1d(input_func input_a input_b)
 | `a` | `double` | [in] Нижний и верхний пределы интегрирования по X. (Аргумент 1 исходной группы `a, b`.) |
 | `b` | `double` | [in] Нижний и верхний пределы интегрирования по X. (Аргумент 2 исходной группы `a, b`.) |
 | `fup` | `lmx_stroud_qmult_2d_fup_callback` | [in] double FLO ( double x ): имена пользовательских функций, вычисляющих верхнюю и нижнюю границы интегрирования по Y. |
-| `flo` | `lmx_stroud_qmult_2d_flo_callback` | — |
+| `flo` | `lmx_stroud_qmult_2d_flo_callback` | Функция нижнего предела интегрирования по y при текущем x. † |
 
 **Тип результата LMX:** `double`.
 
@@ -5308,8 +5310,8 @@ math\integrate\stroud_rule\lmx_stroud_qmult_2d(input_func input_a input_b input_
 | `a` | `double` | [in] Нижний и верхний пределы интегрирования по X. (Аргумент 1 исходной группы `a, b`.) |
 | `b` | `double` | [in] Нижний и верхний пределы интегрирования по X. (Аргумент 2 исходной группы `a, b`.) |
 | `fup1` | `lmx_stroud_qmult_3d_fup1_callback` | [in] double FLO1 ( double x ): имена пользовательских функций, вычисляющих верхнюю и нижнюю границы интегрирования по Y. |
-| `flo1` | `lmx_stroud_qmult_3d_flo1_callback` | — |
-| `fup2` | `lmx_stroud_qmult_3d_fup2_callback` | — |
+| `flo1` | `lmx_stroud_qmult_3d_flo1_callback` | Функция нижнего предела интегрирования по y при текущем x. † |
+| `fup2` | `lmx_stroud_qmult_3d_fup2_callback` | Функция верхнего предела интегрирования по z при текущих x и y. † |
 | `flo2` | `lmx_stroud_qmult_3d_flo2_callback` | [in] Имена пользовательских функций, вычисляющих верхнюю и нижнюю границы интегрирования по Z. |
 
 **Тип результата LMX:** `double`.
@@ -5525,7 +5527,7 @@ math\integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `x` | `@double` | [in] *Y: значения для перестановки. |
-| `y` | `@double` | — |
+| `y` | `@double` | Изменяемое скалярное значение для попарного обмена либо циклической перестановки трёх значений. † |
 
 ```c
 void lmx_stroud_r8_swap ( double * x , double * y )
@@ -5554,8 +5556,8 @@ math\integrate\stroud_rule\lmx_stroud_r8_swap(input_x input_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `x` | `@double` | [in] *Y, *Z: три значения для перестановки. |
-| `y` | `@double` | — |
-| `z` | `@double` | — |
+| `y` | `@double` | Изменяемое скалярное значение для попарного обмена либо циклической перестановки трёх значений. † |
+| `z` | `@double` | Изменяемое скалярное значение для попарного обмена либо циклической перестановки трёх значений. † |
 
 ```c
 void lmx_stroud_r8_swap3 ( double * x , double * y , double * z )
@@ -5967,7 +5969,7 @@ math\integrate\stroud_rule\lmx_stroud_s_len_trim(input_s)
 |---|---|---|
 | `func` | `double_to_int_n_and_double_x_array` | [in] Имя пользовательской функции, вычисляющей F(X). |
 | `n` | `int` | [in] Размерность пространства. |
-| `v` | `double_array_parameter` | — |
+| `v` | `double_array_parameter` | Координаты n+1 вершин симплекса в массиве n на (n+1); при вычислении интеграла и объёма массив перезаписывается. † |
 
 **Тип результата LMX:** `double`.
 
@@ -6497,7 +6499,7 @@ math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_3d(input_r input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dim_num` | `int` | — |
+| `dim_num` | `int` | Размерность пространства, содержащего сферический сегмент. † |
 | `r` | `double` | [in] Радиус сферы. |
 | `h` | `double` | [in] "thickness" сферического сегмента, обычно между 0 и 2 * R. |
 
@@ -7023,7 +7025,7 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_nd(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n_data` | `@int` | — |
+| `n_data` | `@int` | Курсор таблицы: начать с нуля и сохранять обновляемое значение; ноль после последней записи означает завершение. † |
 | `n` | `@int` | [out] Размерность пространства. |
 | `area` | `@double` | [out] Площадь единичной сферы в этой размерности. |
 
@@ -7114,7 +7116,7 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_nd(input_dim_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n_data` | `@int` | — |
+| `n_data` | `@int` | Курсор таблицы: начать с нуля и сохранять обновляемое значение; ноль после последней записи означает завершение. † |
 | `n` | `@int` | [out] Размерность пространства. |
 | `volume` | `@double` | [out] Объём единичной сферы в этой размерности. |
 
@@ -7368,8 +7370,8 @@ math\integrate\stroud_rule\lmx_stroud_square_unit_sum(input_func input_order inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Order полного set, из которого выбираются subsets. |
-| `a` | `int_array_parameter` | — |
-| `more` | `@int` | — |
+| `a` | `int_array_parameter` | Двоичный вектор принадлежности текущему подмножеству; переход по коду Грея меняет один элемент. † |
+| `more` | `@int` | Состояние перебора: установить ложь перед первым вызовом; выходной флаг показывает, остались ли следующие векторы или подмножества. † |
 | `ncard` | `@int` | [in] Число элементов текущего возвращаемого множества. |
 | `iadd` | `@int` | [out] Элемент, добавленный к предыдущему subset или удалённый из него для получения текущего. Исключение: первый call возвращает empty set и устанавливает IADD в -1. |
 
@@ -7508,7 +7510,7 @@ math\integrate\stroud_rule\lmx_stroud_tetra_tproduct(input_func input_order inpu
 | `order` | `int` | [in] Order rule. |
 | `xtab` | `double_array_parameter` | [out] ZTAB[ORDER], абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
 | `ytab` | `double_array_parameter` | [out] ZTAB[ORDER], абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `ztab` | `double_array_parameter` | — |
+| `ztab` | `double_array_parameter` | Выходные координаты z квадратурных узлов единичного тетраэдра. † |
 | `weight` | `double_array_parameter` | [out] Веса. |
 
 ```c
@@ -8532,7 +8534,7 @@ math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket3(input_nt input_theta1 i
 | `dim_num` | `int` | [in] Размер используемых vectors. |
 | `base` | `int` | [in] Используемое основание. Например, BASE = 2 даст vectors из 0 и 1. |
 | `a` | `int_array_parameter` | [out] Следующий vector. |
-| `more` | `@int` | — |
+| `more` | `@int` | Состояние перебора: установить ложь перед первым вызовом; выходной флаг показывает, остались ли следующие векторы или подмножества. † |
 
 ```c
 void lmx_stroud_vec_lex_next ( int dim_num , int base , int a [ ] , int * more )

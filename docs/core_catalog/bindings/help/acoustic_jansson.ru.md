@@ -15,9 +15,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `major` | `int` | — |
-| `minor` | `int` | — |
-| `micro` | `int` | — |
+| `major` | `int` | Старший компонент версии, сравниваемой с подключённой библиотекой Jansson. † |
+| `minor` | `int` | Средний компонент версии, сравниваемой с подключённой библиотекой Jansson. † |
+| `micro` | `int` | Исправляющий компонент версии, сравниваемой с подключённой библиотекой Jansson. † |
 
 **Тип результата LMX:** `int`.
 
@@ -44,8 +44,6 @@ document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [jansson.h:419](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L419)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: jansson_version_cmp](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L419)
 
@@ -241,7 +239,7 @@ document\json\jansson\array_extend(input_array input_other)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `array` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Позиция элемента массива, начиная с нуля, для доступа, замены, удаления или вставки перед ним. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -272,7 +270,7 @@ document\json\jansson\array_get(input_array input_index)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `ind` | `size_t` | — |
+| `ind` | `size_t` | Позиция элемента массива, начиная с нуля, для доступа, замены, удаления или вставки перед ним. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
@@ -304,7 +302,7 @@ document\json\jansson\array_insert(input_array input_ind input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Позиция элемента массива, начиная с нуля, для доступа, замены, удаления или вставки перед ним. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
@@ -336,7 +334,7 @@ document\json\jansson\array_insert_new(input_array input_index input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Позиция элемента массива, начиная с нуля, для доступа, замены, удаления или вставки перед ним. † |
 
 **Тип результата LMX:** `int`.
 
@@ -367,7 +365,7 @@ document\json\jansson\array_remove(input_array input_index)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `ind` | `size_t` | — |
+| `ind` | `size_t` | Позиция элемента массива, начиная с нуля, для доступа, замены, удаления или вставки перед ним. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
@@ -399,7 +397,7 @@ document\json\jansson\array_set(input_array input_ind input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Позиция элемента массива, начиная с нуля, для доступа, замены, удаления или вставки перед ним. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
@@ -613,9 +611,9 @@ document\json\jansson\delete(input_json)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `json` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `callback` | `json_dump_callback_t` | — |
-| `data` | `@` | — |
-| `flags` | `size_t` | — |
+| `callback` | `json_dump_callback_t` | Получает фрагменты сериализованного JSON и сообщает успех или ошибку записи. † |
+| `data` | `@` | Состояние приложения, передаваемое обработчику чтения или записи JSON без изменений. † |
+| `flags` | `size_t` | Параметры кодирования JSON: отступы, компактная форма, сортировка ключей и экранирование в ASCII. † |
 
 **Тип результата LMX:** `int`.
 
@@ -647,7 +645,7 @@ document\json\jansson\dump_callback(input_json input_callback input_data input_f
 |---|---|---|
 | `json` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `flags` | `size_t` | — |
+| `flags` | `size_t` | Параметры кодирования JSON: отступы, компактная форма, сортировка ключей и экранирование в ASCII. † |
 
 **Тип результата LMX:** `int`.
 
@@ -678,9 +676,9 @@ document\json\jansson\dump_file(input_json input_path input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `json` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `buffer` | `@char` | — |
-| `size` | `size_t` | — |
-| `flags` | `size_t` | — |
+| `buffer` | `@char` | Выходной байтовый буфер для сериализованного текста JSON. † |
+| `size` | `size_t` | Вместимость buffer в байтах; функция сообщает требуемый размер сериализованного текста. † |
+| `flags` | `size_t` | Параметры кодирования JSON: отступы, компактная форма, сортировка ключей и экранирование в ASCII. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -712,7 +710,7 @@ document\json\jansson\dumpb(input_json input_buffer input_size input_flags)
 |---|---|---|
 | `json` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `output` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `flags` | `size_t` | — |
+| `flags` | `size_t` | Параметры кодирования JSON: отступы, компактная форма, сортировка ключей и экранирование в ASCII. † |
 
 **Тип результата LMX:** `int`.
 
@@ -743,8 +741,8 @@ document\json\jansson\dumpf(input_json input_output input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `json` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `output` | `int` | — |
-| `flags` | `size_t` | — |
+| `output` | `int` | Открытый файловый дескриптор для сериализованного текста JSON. † |
+| `flags` | `size_t` | Параметры кодирования JSON: отступы, компактная форма, сортировка ключей и экранирование в ASCII. † |
 
 **Тип результата LMX:** `int`.
 
@@ -775,7 +773,7 @@ document\json\jansson\dumpfd(input_json input_output input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `json` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `flags` | `size_t` | — |
+| `flags` | `size_t` | Параметры кодирования JSON: отступы, компактная форма, сортировка ключей и экранирование в ASCII. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -840,7 +838,7 @@ document\json\jansson\equal(input_value1 input_value2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@const_json_error_t` | — |
+| `e` | `@const_json_error_t` | Существующая запись ошибки, из которой извлекается сохранённый код. † |
 
 **Тип результата LMX:** `enum_json_error_code`.
 
@@ -859,8 +857,6 @@ document\json\jansson\error_code(input_e)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [jansson.h:181](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L181)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_error_code](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L181)
 
@@ -902,8 +898,8 @@ document\json\jansson\false()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `malloc_fn` | `@json_malloc_t` | — |
-| `free_fn` | `@json_free_t` | — |
+| `malloc_fn` | `@json_malloc_t` | Принимает текущий обработчик выделения блоков памяти Jansson. † |
+| `free_fn` | `@json_free_t` | Принимает текущий обработчик освобождения блоков памяти Jansson. † |
 
 ```c
 void json_get_alloc_funcs ( json_malloc_t * malloc_fn , json_free_t * free_fn )
@@ -921,8 +917,6 @@ document\json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
 
 Источник: [jansson.h:409](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L409)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_get_alloc_funcs](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L409)
 
 
@@ -933,9 +927,9 @@ document\json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `malloc_fn` | `@json_malloc_t` | — |
-| `realloc_fn` | `@json_realloc_t` | — |
-| `free_fn` | `@json_free_t` | — |
+| `malloc_fn` | `@json_malloc_t` | Принимает текущий обработчик выделения блоков памяти Jansson. † |
+| `realloc_fn` | `@json_realloc_t` | Принимает текущий обработчик изменения размера блоков памяти Jansson. † |
+| `free_fn` | `@json_free_t` | Принимает текущий обработчик освобождения блоков памяти Jansson. † |
 
 ```c
 void json_get_alloc_funcs2 ( json_malloc_t * malloc_fn , json_realloc_t * realloc_fn , json_free_t * free_fn )
@@ -952,8 +946,6 @@ document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [jansson.h:413](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L413)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_get_alloc_funcs2](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L413)
 
@@ -995,7 +987,7 @@ document\json\jansson\incref(input_json)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `json_int_t` | — |
+| `value` | `json_int_t` | Целочисленное значение, сохраняемое в числе JSON. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -1028,7 +1020,7 @@ document\json\jansson\integer(input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `integer` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `value` | `json_int_t` | — |
+| `value` | `json_int_t` | Целочисленное значение, сохраняемое в числе JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1088,10 +1080,10 @@ document\json\jansson\integer_value(input_integer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callback` | `json_load_callback_t` | — |
-| `data` | `@` | — |
-| `flags` | `size_t` | — |
-| `error` | `@json_error_t` | — |
+| `callback` | `json_load_callback_t` | Предоставляет декодеру входные байты JSON и сообщает их прочитанное число. † |
+| `data` | `@` | Состояние приложения, передаваемое обработчику чтения или записи JSON без изменений. † |
+| `flags` | `size_t` | Параметры разбора JSON: запрет повторяющихся ключей, проверка конца входа и допустимые корневые значения. † |
+| `error` | `@json_error_t` | Необязательное место для кода ошибки, позиции в источнике и диагностического текста. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -1111,8 +1103,6 @@ document\json\jansson\load_callback(input_callback input_data input_flags input_
 
 Источник: [jansson.h:376](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L376)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_load_callback](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L376)
 
 
@@ -1124,8 +1114,8 @@ document\json\jansson\load_callback(input_callback input_data input_flags input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `flags` | `size_t` | — |
-| `error` | `@json_error_t` | — |
+| `flags` | `size_t` | Параметры разбора JSON: запрет повторяющихся ключей, проверка конца входа и допустимые корневые значения. † |
+| `error` | `@json_error_t` | Необязательное место для кода ошибки, позиции в источнике и диагностического текста. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -1155,10 +1145,10 @@ document\json\jansson\load_file(input_path input_flags input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_char_ptr` | — |
-| `buflen` | `size_t` | — |
-| `flags` | `size_t` | — |
-| `error` | `@json_error_t` | — |
+| `buffer` | `const_char_ptr` | Байты текста JSON для разбора; вход ограничивается указанной длиной. † |
+| `buflen` | `size_t` | Длина входного буфера JSON в байтах. † |
+| `flags` | `size_t` | Параметры разбора JSON: запрет повторяющихся ключей, проверка конца входа и допустимые корневые значения. † |
+| `error` | `@json_error_t` | Необязательное место для кода ошибки, позиции в источнике и диагностического текста. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -1178,8 +1168,6 @@ document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
 
 Источник: [jansson.h:368](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L368)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_loadb](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L368)
 
 
@@ -1191,8 +1179,8 @@ document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@FILE` | Входные данные, используемые операцией. † |
-| `flags` | `size_t` | — |
-| `error` | `@json_error_t` | — |
+| `flags` | `size_t` | Параметры разбора JSON: запрет повторяющихся ключей, проверка конца входа и допустимые корневые значения. † |
+| `error` | `@json_error_t` | Необязательное место для кода ошибки, позиции в источнике и диагностического текста. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -1222,9 +1210,9 @@ document\json\jansson\loadf(input_input input_flags input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `int` | — |
-| `flags` | `size_t` | — |
-| `error` | `@json_error_t` | — |
+| `input` | `int` | Открытый файловый дескриптор для чтения текста JSON. † |
+| `flags` | `size_t` | Параметры разбора JSON: запрет повторяющихся ключей, проверка конца входа и допустимые корневые значения. † |
+| `error` | `@json_error_t` | Необязательное место для кода ошибки, позиции в источнике и диагностического текста. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -1244,8 +1232,6 @@ document\json\jansson\loadfd(input_input input_flags input_error)
 
 Источник: [jansson.h:372](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L372)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_loadfd](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L372)
 
 
@@ -1257,8 +1243,8 @@ document\json\jansson\loadfd(input_input input_flags input_error)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_char_ptr` | Входные данные, используемые операцией. † |
-| `flags` | `size_t` | — |
-| `error` | `@json_error_t` | — |
+| `flags` | `size_t` | Параметры разбора JSON: запрет повторяющихся ключей, проверка конца входа и допустимые корневые значения. † |
+| `error` | `@json_error_t` | Необязательное место для кода ошибки, позиции в источнике и диагностического текста. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -1411,7 +1397,7 @@ document\json\jansson\object_clear(input_object)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ, выбирающий член объекта для чтения, изменения или удаления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1442,7 +1428,7 @@ document\json\jansson\object_del(input_object input_key)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ, выбирающий член объекта для чтения, изменения или удаления. † |
 | `key_len` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 
 **Тип результата LMX:** `int`.
@@ -1474,7 +1460,7 @@ document\json\jansson\object_deln(input_object input_key input_key_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ, выбирающий член объекта для чтения, изменения или удаления. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -1505,7 +1491,7 @@ document\json\jansson\object_get(input_object input_key)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ, выбирающий член объекта для чтения, изменения или удаления. † |
 | `key_len` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 
 **Тип результата LMX:** `@json_t`.
@@ -1567,7 +1553,7 @@ document\json\jansson\object_iter(input_object)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ, выбирающий член объекта для чтения, изменения или удаления. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1597,7 +1583,7 @@ document\json\jansson\object_iter_at(input_object input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@` | — |
+| `iter` | `@` | Существующий итератор членов объекта, указывающий текущую пару ключ–значение. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -1617,8 +1603,6 @@ document\json\jansson\object_iter_key(input_iter)
 
 Источник: [jansson.h:209](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L209)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_iter_key](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L209)
 
 
@@ -1629,7 +1613,7 @@ document\json\jansson\object_iter_key(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@` | — |
+| `iter` | `@` | Существующий итератор членов объекта, указывающий текущую пару ключ–значение. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1649,8 +1633,6 @@ document\json\jansson\object_iter_key_len(input_iter)
 
 Источник: [jansson.h:210](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L210)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_iter_key_len](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L210)
 
 
@@ -1662,7 +1644,7 @@ document\json\jansson\object_iter_key_len(input_iter)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `iter` | `@` | — |
+| `iter` | `@` | Существующий итератор членов объекта, указывающий текущую пару ключ–значение. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1693,7 +1675,7 @@ document\json\jansson\object_iter_next(input_object input_iter)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `iter` | `@` | — |
+| `iter` | `@` | Существующий итератор членов объекта, указывающий текущую пару ключ–значение. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
@@ -1725,7 +1707,7 @@ document\json\jansson\object_iter_set(input_object input_iter input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `iter` | `@` | — |
+| `iter` | `@` | Существующий итератор членов объекта, указывающий текущую пару ключ–значение. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
@@ -1756,7 +1738,7 @@ document\json\jansson\object_iter_set_new(input_object input_iter input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@` | — |
+| `iter` | `@` | Существующий итератор членов объекта, указывающий текущую пару ключ–значение. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -1776,8 +1758,6 @@ document\json\jansson\object_iter_value(input_iter)
 
 Источник: [jansson.h:211](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L211)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_iter_value](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L211)
 
 
@@ -1788,7 +1768,7 @@ document\json\jansson\object_iter_value(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Указатель ключа, ранее полученный из итератора объекта, для восстановления этого итератора. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1807,8 +1787,6 @@ document\json\jansson\object_key_to_iter(input_key)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [jansson.h:207](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L207)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_key_to_iter](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L207)
 
@@ -1853,7 +1831,7 @@ document\json\jansson\object_seed(input_seed)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ, выбирающий член объекта для чтения, изменения или удаления. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
@@ -1885,7 +1863,7 @@ document\json\jansson\object_set(input_object input_key input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ, выбирающий член объекта для чтения, изменения или удаления. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
@@ -1917,7 +1895,7 @@ document\json\jansson\object_set_new(input_object input_key input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ, выбирающий член объекта для чтения, изменения или удаления. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
@@ -1949,7 +1927,7 @@ document\json\jansson\object_set_new_nocheck(input_object input_key input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ, выбирающий член объекта для чтения, изменения или удаления. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
@@ -1981,7 +1959,7 @@ document\json\jansson\object_set_nocheck(input_object input_key input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ, выбирающий член объекта для чтения, изменения или удаления. † |
 | `key_len` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
@@ -2014,7 +1992,7 @@ document\json\jansson\object_setn(input_object input_key input_key_len input_val
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ, выбирающий член объекта для чтения, изменения или удаления. † |
 | `key_len` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
@@ -2047,7 +2025,7 @@ document\json\jansson\object_setn_new(input_object input_key input_key_len input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ, выбирающий член объекта для чтения, изменения или удаления. † |
 | `key_len` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
@@ -2080,7 +2058,7 @@ document\json\jansson\object_setn_new_nocheck(input_object input_key input_key_l
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ, выбирающий член объекта для чтения, изменения или удаления. † |
 | `key_len` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 | `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
@@ -2359,7 +2337,7 @@ document\json\jansson\object_update_recursive(input_object input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
+| `fmt` | `const_char_ptr` | Формат упаковки Jansson, задающий контейнеры и значения JSON для построения из аргументов. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -2388,9 +2366,9 @@ json_t * json_pack ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_resu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `@json_error_t` | — |
-| `flags` | `size_t` | — |
-| `fmt` | `const_char_ptr` | — |
+| `error` | `@json_error_t` | Необязательное место для кода ошибки, позиции в источнике и диагностического текста. † |
+| `flags` | `size_t` | Слово параметров упаковки, сохраняемое сканером формата; текущая реализация упаковки не задаёт действующих флагов. † |
+| `fmt` | `const_char_ptr` | Формат упаковки Jansson, задающий контейнеры и значения JSON для построения из аргументов. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -2417,7 +2395,7 @@ json_t * json_pack_ex ( json_error_t * error , size_t flags , const char * fmt ,
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `double` | — |
+| `value` | `double` | Значение с плавающей точкой, сохраняемое в числе JSON. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -2450,7 +2428,7 @@ document\json\jansson\real(input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `real` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `value` | `double` | — |
+| `value` | `double` | Значение с плавающей точкой, сохраняемое в числе JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2510,8 +2488,8 @@ document\json\jansson\real_value(input_real)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `malloc_fn` | `json_malloc_t` | — |
-| `free_fn` | `json_free_t` | — |
+| `malloc_fn` | `json_malloc_t` | Обработчик выделения блоков памяти Jansson. † |
+| `free_fn` | `json_free_t` | Обработчик освобождения блоков памяти Jansson. † |
 
 ```c
 void json_set_alloc_funcs ( json_malloc_t malloc_fn , json_free_t free_fn )
@@ -2529,8 +2507,6 @@ document\json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
 
 Источник: [jansson.h:408](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L408)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_set_alloc_funcs](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L408)
 
 
@@ -2541,9 +2517,9 @@ document\json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `malloc_fn` | `json_malloc_t` | — |
-| `realloc_fn` | `json_realloc_t` | — |
-| `free_fn` | `json_free_t` | — |
+| `malloc_fn` | `json_malloc_t` | Обработчик выделения блоков памяти Jansson. † |
+| `realloc_fn` | `json_realloc_t` | Обработчик изменения размера блоков памяти Jansson. † |
+| `free_fn` | `json_free_t` | Обработчик освобождения блоков памяти Jansson. † |
 
 ```c
 void json_set_alloc_funcs2 ( json_malloc_t malloc_fn , json_realloc_t realloc_fn , json_free_t free_fn )
@@ -2560,8 +2536,6 @@ document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [jansson.h:411](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L411)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_set_alloc_funcs2](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L411)
 
@@ -2602,7 +2576,7 @@ json_t * json_sprintf ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_r
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Байты для создания или замены строки JSON; варианты с проверкой проверяют UTF-8. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -2621,8 +2595,6 @@ document\json\jansson\string(input_value)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [jansson.h:97](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L97)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_string](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L97)
 
@@ -2664,7 +2636,7 @@ document\json\jansson\string_length(input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Байты для создания или замены строки JSON; варианты с проверкой проверяют UTF-8. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -2684,8 +2656,6 @@ document\json\jansson\string_nocheck(input_value)
 
 Источник: [jansson.h:99](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L99)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_string_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L99)
 
 
@@ -2697,7 +2667,7 @@ document\json\jansson\string_nocheck(input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `string` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Байты для создания или замены строки JSON; варианты с проверкой проверяют UTF-8. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2728,7 +2698,7 @@ document\json\jansson\string_set(input_string input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `string` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Байты для создания или замены строки JSON; варианты с проверкой проверяют UTF-8. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2759,8 +2729,8 @@ document\json\jansson\string_set_nocheck(input_string input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `string` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `value` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `value` | `const_char_ptr` | Байты для создания или замены строки JSON; варианты с проверкой проверяют UTF-8. † |
+| `len` | `size_t` | Число входных байтов строки; внутри могут находиться нулевые байты. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2791,8 +2761,8 @@ document\json\jansson\string_setn(input_string input_value input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `string` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `value` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `value` | `const_char_ptr` | Байты для создания или замены строки JSON; варианты с проверкой проверяют UTF-8. † |
+| `len` | `size_t` | Число входных байтов строки; внутри могут находиться нулевые байты. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2852,8 +2822,8 @@ document\json\jansson\string_value(input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `value` | `const_char_ptr` | Байты для создания или замены строки JSON; варианты с проверкой проверяют UTF-8. † |
+| `len` | `size_t` | Число входных байтов строки; внутри могут находиться нулевые байты. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -2873,8 +2843,6 @@ document\json\jansson\stringn(input_value input_len)
 
 Источник: [jansson.h:98](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L98)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_stringn](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L98)
 
 
@@ -2885,8 +2853,8 @@ document\json\jansson\stringn(input_value input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `value` | `const_char_ptr` | Байты для создания или замены строки JSON; варианты с проверкой проверяют UTF-8. † |
+| `len` | `size_t` | Число входных байтов строки; внутри могут находиться нулевые байты. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -2905,8 +2873,6 @@ document\json\jansson\stringn_nocheck(input_value input_len)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [jansson.h:100](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L100)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_stringn_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L100)
 
@@ -2949,7 +2915,7 @@ document\json\jansson\true()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `root` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `fmt` | `const_char_ptr` | — |
+| `fmt` | `const_char_ptr` | Формат распаковки Jansson, задающий ожидаемую структуру JSON и извлекаемые значения. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -2977,9 +2943,9 @@ int json_unpack ( json_t * root , const char * fmt , ... )
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `root` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `error` | `@json_error_t` | — |
-| `flags` | `size_t` | — |
-| `fmt` | `const_char_ptr` | — |
+| `error` | `@json_error_t` | Необязательное место для кода ошибки, позиции в источнике и диагностического текста. † |
+| `flags` | `size_t` | Флаги JSON_VALIDATE_ONLY и JSON_STRICT для проверки без извлечения и строгой распаковки. † |
+| `fmt` | `const_char_ptr` | Формат распаковки Jansson, задающий ожидаемую структуру JSON и извлекаемые значения. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -3006,9 +2972,9 @@ int json_unpack_ex ( json_t * root , json_error_t * error , size_t flags , const
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `@json_error_t` | — |
-| `flags` | `size_t` | — |
-| `fmt` | `const_char_ptr` | — |
+| `error` | `@json_error_t` | Необязательное место для кода ошибки, позиции в источнике и диагностического текста. † |
+| `flags` | `size_t` | Слово параметров упаковки, сохраняемое сканером формата; текущая реализация упаковки не задаёт действующих флагов. † |
+| `fmt` | `const_char_ptr` | Формат упаковки Jansson, задающий контейнеры и значения JSON для построения из аргументов. † |
 | `ap` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `@json_t`.
@@ -3071,9 +3037,9 @@ document\json\jansson\vsprintf(input_fmt input_ap)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `root` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
-| `error` | `@json_error_t` | — |
-| `flags` | `size_t` | — |
-| `fmt` | `const_char_ptr` | — |
+| `error` | `@json_error_t` | Необязательное место для кода ошибки, позиции в источнике и диагностического текста. † |
+| `flags` | `size_t` | Флаги JSON_VALIDATE_ONLY и JSON_STRICT для проверки без извлечения и строгой распаковки. † |
+| `fmt` | `const_char_ptr` | Формат распаковки Jansson, задающий ожидаемую структуру JSON и извлекаемые значения. † |
 | `ap` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `int`.

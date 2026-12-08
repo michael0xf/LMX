@@ -1932,8 +1932,8 @@ Source: [ampmodem.c:62](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ampmodem` | Amplitude-modulation modem state. † |
-| `_y` | `liquid_float_complex` | — |
-| `_x` | `@float` | — |
+| `_y` | `liquid_float_complex` | Input received complex sample to demodulate. † |
+| `_x` | `@float` | Receives the recovered real message sample. † |
 
 **LMX result type:** `int`.
 
@@ -1966,9 +1966,9 @@ Source: [liquid.h:9430](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ampmodem` | Amplitude-modulation modem state. † |
-| `_r` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_m` | `@float` | — |
+| `_r` | `@liquid_float_complex` | Input complex received samples to demodulate. † |
+| `_n` | `uint` | Number of message/complex sample pairs processed. † |
+| `_m` | `@float` | Output recovered real message samples. † |
 
 **LMX result type:** `int`.
 
@@ -2099,8 +2099,8 @@ Source: [ampmodem.c:163](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ampmodem` | Amplitude-modulation modem state. † |
-| `_x` | `float` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `float` | Input real-valued message sample for amplitude modulation. † |
+| `_y` | `@liquid_float_complex` | Receives the complex amplitude-modulated sample. † |
 
 **LMX result type:** `int`.
 
@@ -2133,9 +2133,9 @@ Source: [liquid.h:9421](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ampmodem` | Amplitude-modulation modem state. † |
-| `_m` | `@float` | — |
-| `_n` | `uint` | — |
-| `_s` | `@liquid_float_complex` | — |
+| `_m` | `@float` | Input real message samples to modulate. † |
+| `_n` | `uint` | Number of message/complex sample pairs processed. † |
+| `_s` | `@liquid_float_complex` | Output complex amplitude-modulated samples. † |
 
 **LMX result type:** `int`.
 
@@ -3611,8 +3611,8 @@ Source: [liquid.h:3248](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_nstd` | `float` | — |
+| `_x` | `@float` | Real sample updated in place by adding zero-mean Gaussian noise. † |
+| `_nstd` | `float` | Standard deviation of the added real Gaussian noise. † |
 
 ```c
 void awgn ( float * _x , float _nstd )
@@ -3630,8 +3630,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [liquid.h:10499](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10499)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: awgn](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10499)
 
 
@@ -3642,10 +3640,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_n` | `uint` | — |
-| `_z` | `@liquid_float_complex` | — |
-| `_p` | `@liquid_float_complex` | — |
-| `_k` | `@liquid_float_complex` | — |
+| `_n` | `uint` | Order of the analog low-pass filter prototype. † |
+| `_z` | `@liquid_float_complex` | Unused zero-array parameter: the analog Bessel prototype has no finite zeros, so this implementation writes no zero entries. † |
+| `_p` | `@liquid_float_complex` | Output complex poles of the analog filter prototype. † |
+| `_k` | `@liquid_float_complex` | Output gain multiplier of the analog zero-pole-gain representation. † |
 
 **LMX result type:** `int`.
 
@@ -3663,9 +3661,7 @@ audio\dsp\liquid_dsp\bessel_azpkf(input__n input__z input__p input__k)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [liquid.h:3025](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3025)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [liquid.h:3025](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3025) · [bessel.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/bessel.c#L66)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: bessel_azpkf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3025)
 
@@ -3729,7 +3725,7 @@ Source: [liquid.h:3054](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | `_nza` | `uint` | number of analog zeros |
 | `_pa` | `@liquid_float_complex` | analog poles [length: _npa] |
 | `_npa` | `uint` | number of analog poles |
-| `_ka` | `liquid_float_complex` | — |
+| `_ka` | `liquid_float_complex` | Input gain of the analog zero-pole-gain model transformed to the digital domain. † |
 | `_m` | `float` | frequency pre-warping factor |
 | `_zd` | `@liquid_float_complex` | output digital zeros [length: _npa] |
 | `_pd` | `@liquid_float_complex` | output digital poles [length: _npa] |
@@ -4131,7 +4127,7 @@ Source: [bpacketsync.c:212](https://github.com/jgaeddert/liquid-dsp/blob/10041f7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `bpacketsync` | Frame or packet synchronization state. † |
-| `_bit` | `uchar` | — |
+| `_bit` | `uchar` | Next received hard-decision bit fed to the packet synchronizer. † |
 
 **LMX result type:** `int`.
 
@@ -4623,7 +4619,7 @@ Source: [bsequence.c:185](https://github.com/jgaeddert/liquid-dsp/blob/10041f70c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `num_bits` | `uint` | — |
+| `num_bits` | `uint` | Number of bits retained by the binary sequence object. † |
 
 **LMX result type:** `bsequence`.
 
@@ -4763,7 +4759,7 @@ Source: [bsequence.c:268](https://github.com/jgaeddert/liquid-dsp/blob/10041f70c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_bs` | `bsequence` | Packed binary sequence state: stored bit blocks, logical bit count, final-block mask and allocated block count. |
-| `_i` | `uint` | — |
+| `_i` | `uint` | Bit index within the stored binary sequence. † |
 
 **LMX result type:** `uint`.
 
@@ -4798,7 +4794,7 @@ Source: [bsequence.c:274](https://github.com/jgaeddert/liquid-dsp/blob/10041f70c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_bs` | `bsequence` | Packed binary sequence state: stored bit blocks, logical bit count, final-block mask and allocated block count. |
-| `_v` | `@uchar` | — |
+| `_v` | `@uchar` | Packed input bytes used to initialize the binary sequence bits. † |
 
 **LMX result type:** `int`.
 
@@ -4932,7 +4928,7 @@ Source: [bsequence.c:116](https://github.com/jgaeddert/liquid-dsp/blob/10041f70c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_bs` | `bsequence` | Packed binary sequence state: stored bit blocks, logical bit count, final-block mask and allocated block count. |
-| `_bit` | `uint` | — |
+| `_bit` | `uint` | New binary value shifted into the sequence history. † |
 
 **LMX result type:** `int`.
 
@@ -5531,8 +5527,8 @@ Source: [butter.c:35](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_nstd` | `float` | — |
+| `_x` | `@liquid_float_complex` | Complex sample updated in place by adding circular Gaussian noise. † |
+| `_nstd` | `float` | Root mean squared complex noise magnitude; each real/imaginary component is scaled by nstd/sqrt(2). † |
 
 ```c
 void cawgn ( liquid_float_complex * _x , float _nstd )
@@ -5549,8 +5545,6 @@ audio\dsp\liquid_dsp\cawgn(input__x input__nstd)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [liquid.h:10501](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10501)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: cawgn](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10501)
 
@@ -7036,7 +7030,7 @@ Source: [cheby1.c:36](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_n` | `uint` | filter order |
-| `_es` | `float` | — |
+| `_es` | `float` | Epsilon parameter related to stop-band ripple, not a value in decibels. † |
 | `_z` | `@liquid_float_complex` | output analog zeros [length: 2*floor(_n/2)] |
 | `_p` | `@liquid_float_complex` | output analog poles [length: _n] |
 | `_k` | `@liquid_float_complex` | output analog gain |
@@ -7313,7 +7307,7 @@ Source: [liquid.h:10294](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_c` | `chromosome` | Candidate chromosome used by the genetic optimizer. † |
-| `_v` | `@uint` | — |
+| `_v` | `@uint` | Input integer value for each chromosome trait, bounded by that trait bit width. † |
 
 **LMX result type:** `int`.
 
@@ -7378,7 +7372,7 @@ Source: [liquid.h:10322](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_c` | `chromosome` | Candidate chromosome used by the genetic optimizer. † |
-| `_v` | `@float` | — |
+| `_v` | `@float` | Input trait values in [0, 1], quantized to the configured bits per trait. † |
 
 **LMX result type:** `int`.
 
@@ -7411,7 +7405,7 @@ Source: [gasearch.c:252](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_c` | `chromosome` | Candidate chromosome used by the genetic optimizer. † |
-| `_index` | `uint` | — |
+| `_index` | `uint` | Bit position in the concatenated chromosome representation to toggle, rather than a trait index. † |
 
 **LMX result type:** `int`.
 
@@ -7433,7 +7427,7 @@ audio\dsp\liquid_dsp\chromosome_mutate(input__c input__index)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [gasearch.c:270](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L270) · [liquid.h:10313](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10313) · [liquid.h:10314](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10314)
+Source: [gasearch.c:270](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L270) · [liquid.h:10313](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10313) · [liquid.h:10314](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10314) · [gasearch.c:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/optim/src/gasearch.c#L271)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: chromosome_mutate](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10314)
 
@@ -7542,7 +7536,7 @@ Source: [gasearch.c:228](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_c` | `chromosome` | Candidate chromosome used by the genetic optimizer. † |
-| `_index` | `uint` | — |
+| `_index` | `uint` | Index of the trait whose integer or normalized floating-point value is returned. † |
 
 **LMX result type:** `uint`.
 
@@ -7575,7 +7569,7 @@ Source: [liquid.h:10325](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_c` | `chromosome` | Candidate chromosome used by the genetic optimizer. † |
-| `_index` | `uint` | — |
+| `_index` | `uint` | Index of the trait whose integer or normalized floating-point value is returned. † |
 
 **LMX result type:** `float`.
 
@@ -7607,9 +7601,9 @@ Source: [liquid.h:10329](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `liquid_float_complex` | — |
-| `_mu` | `float` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `liquid_float_complex` | Input complex sample whose magnitude is compressed while preserving phase. † |
+| `_mu` | `float` | Positive mu-law companding parameter controlling the nonlinear amplitude curve. † |
+| `_y` | `@liquid_float_complex` | Receives the magnitude-compressed complex sample. † |
 
 **LMX result type:** `int`.
 
@@ -7629,8 +7623,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [liquid.h:10408](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10408)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: compress_cf_mulaw](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10408)
 
 
@@ -7641,8 +7633,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_mu` | `float` | — |
+| `_x` | `float` | Input sample compressed by the mu-law amplitude mapping. † |
+| `_mu` | `float` | Positive mu-law companding parameter controlling the nonlinear amplitude curve. † |
 
 **LMX result type:** `float`.
 
@@ -7674,8 +7666,8 @@ Source: [liquid.h:10401](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_s1` | `uint` | — |
-| `_s2` | `uint` | — |
+| `_s1` | `uint` | One of the two bit words whose differing positions are counted using XOR. † |
+| `_s2` | `uint` | One of the two bit words whose differing positions are counted using XOR. † |
 
 **LMX result type:** `uint`.
 
@@ -8660,7 +8652,7 @@ Source: [liquid.h:9094](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_y` | `@liquid_float_complex` | — |
+| `_y` | `@liquid_float_complex` | Receives a complex Gaussian sample with independent unit-variance real and imaginary components. † |
 
 ```c
 void crandnf ( liquid_float_complex * _y )
@@ -8677,8 +8669,6 @@ audio\dsp\liquid_dsp\crandnf(input__y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [liquid.h:10500](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10500)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: crandnf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10500)
 
@@ -8929,7 +8919,7 @@ Source: [cvsd.c:54](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `cvsd` | Continuously variable slope delta-modulation codec state. † |
-| `_bit` | `uchar` | — |
+| `_bit` | `uchar` | Received CVSD delta-modulation bit used to reconstruct the next audio sample. † |
 
 **LMX result type:** `float`.
 
@@ -9034,7 +9024,7 @@ Source: [cvsd.c:98](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `cvsd` | Continuously variable slope delta-modulation codec state. † |
-| `_audio_sample` | `float` | — |
+| `_audio_sample` | `float` | Input audio sample converted to a CVSD delta-modulation bit. † |
 
 **LMX result type:** `uchar`.
 
@@ -10260,8 +10250,8 @@ Source: [dotprod_crcf.av.c:176](https://github.com/jgaeddert/liquid-dsp/blob/100
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dotprod_crcf` | Dot-product computation object and its coefficient state. † |
-| `_v` | `@float` | — |
-| `_n` | `uint` | — |
+| `_v` | `@float` | Input coefficient vector; the rev variant stores coefficients in reverse order. † |
+| `_n` | `uint` | Number of dot-product coefficients and input elements. † |
 
 **LMX result type:** `dotprod_crcf`.
 
@@ -10296,8 +10286,8 @@ Source: [dotprod_crcf.av.c:143](https://github.com/jgaeddert/liquid-dsp/blob/100
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dotprod_crcf` | Dot-product computation object and its coefficient state. † |
-| `_v` | `@float` | — |
-| `_n` | `uint` | — |
+| `_v` | `@float` | Input coefficient vector; the rev variant stores coefficients in reverse order. † |
+| `_n` | `uint` | Number of dot-product coefficients and input elements. † |
 
 **LMX result type:** `dotprod_crcf`.
 
@@ -10567,8 +10557,8 @@ Source: [dotprod_rrrf.av.c:158](https://github.com/jgaeddert/liquid-dsp/blob/100
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dotprod_rrrf` | Dot-product computation object and its coefficient state. † |
-| `_x` | `@float` | — |
-| `_y` | `@float` | — |
+| `_x` | `@float` | Input real vector multiplied by the stored coefficient vector. † |
+| `_y` | `@float` | Receives the scalar sum of coefficient × input products. † |
 
 **LMX result type:** `int`.
 
@@ -10637,8 +10627,8 @@ Source: [dotprod_rrrf.av.c:171](https://github.com/jgaeddert/liquid-dsp/blob/100
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dotprod_rrrf` | Dot-product computation object and its coefficient state. † |
-| `_v` | `@float` | — |
-| `_n` | `uint` | — |
+| `_v` | `@float` | Input coefficient vector; the rev variant stores coefficients in reverse order. † |
+| `_n` | `uint` | Number of dot-product coefficients and input elements. † |
 
 **LMX result type:** `dotprod_rrrf`.
 
@@ -10673,8 +10663,8 @@ Source: [dotprod_rrrf.av.c:138](https://github.com/jgaeddert/liquid-dsp/blob/100
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dotprod_rrrf` | Dot-product computation object and its coefficient state. † |
-| `_v` | `@float` | — |
-| `_n` | `uint` | — |
+| `_v` | `@float` | Input coefficient vector; the rev variant stores coefficients in reverse order. † |
+| `_n` | `uint` | Number of dot-product coefficients and input elements. † |
 
 **LMX result type:** `dotprod_rrrf`.
 
@@ -10910,7 +10900,7 @@ Source: [dsssframe64gen.c:111](https://github.com/jgaeddert/liquid-dsp/blob/1004
 | `_q` | `dsssframe64gen` | frame generator object |
 | `_header` | `const_uchar_ptr` | 8-byte header data, NULL for random |
 | `_payload` | `const_uchar_ptr` | 64-byte payload data, NULL for random |
-| `_buf` | `@liquid_float_complex` | — |
+| `_buf` | `@liquid_float_complex` | Output buffer receiving the generated complex DSSS frame samples. † |
 
 **LMX result type:** `int`.
 
@@ -11397,7 +11387,7 @@ Source: [dsssframe64sync.c:210](https://github.com/jgaeddert/liquid-dsp/blob/100
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dsssframe64sync` | Communication-frame synchronization and decoding state. † |
-| `_context` | `@` | — |
+| `_context` | `@` | Caller context delivered to the synchronizer callback. † |
 
 **LMX result type:** `int`.
 
@@ -11430,7 +11420,7 @@ Source: [dsssframe64sync.c:218](https://github.com/jgaeddert/liquid-dsp/blob/100
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dsssframe64sync` | Communication-frame synchronization and decoding state. † |
-| `_dphi_max` | `float` | — |
+| `_dphi_max` | `float` | Maximum carrier-frequency offset searched, in radians per input sample. † |
 
 **LMX result type:** `int`.
 
@@ -11463,7 +11453,7 @@ Source: [dsssframe64sync.c:251](https://github.com/jgaeddert/liquid-dsp/blob/100
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dsssframe64sync` | Communication-frame synchronization and decoding state. † |
-| `_threshold` | `float` | — |
+| `_threshold` | `float` | Correlation-detection threshold for accepting the known synchronization sequence. † |
 
 **LMX result type:** `int`.
 
@@ -11712,7 +11702,7 @@ Source: [liquid.h:6594](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dsssframegen` | Communication-frame generator state. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Length in bytes of the user header included in or expected by the frame. † |
 
 **LMX result type:** `int`.
 
@@ -11805,7 +11795,7 @@ Source: [liquid.h:6597](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dsssframegen` | Communication-frame generator state. † |
-| `_buffer` | `@liquid_float_complex` | — |
+| `_buffer` | `@liquid_float_complex` | Output buffer receiving the generated complex DSSS frame samples. † |
 | `_buffer_len` | `uint` | Length or extent of the data referenced by `_buffer`. † |
 
 **LMX result type:** `int`.
@@ -11959,7 +11949,7 @@ Source: [liquid.h:6637](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dsssframesync` | Communication-frame synchronization and decoding state. † |
-| `_soft` | `int` | — |
+| `_soft` | `int` | Enables soft-decision decoding of the frame header instead of hard-bit decisions. † |
 
 **LMX result type:** `int`.
 
@@ -11990,7 +11980,7 @@ Source: [liquid.h:6630](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dsssframesync` | Communication-frame synchronization and decoding state. † |
-| `_soft` | `int` | — |
+| `_soft` | `int` | Enables soft-decision decoding of the payload instead of hard-bit decisions. † |
 
 **LMX result type:** `int`.
 
@@ -12051,8 +12041,8 @@ Source: [liquid.h:6625](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dsssframesync` | Communication-frame synchronization and decoding state. † |
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Input complex baseband samples processed by the frame synchronizer. † |
+| `_n` | `uint` | Number of received complex samples processed in this call. † |
 
 **LMX result type:** `int`.
 
@@ -12233,7 +12223,7 @@ Source: [liquid.h:6634](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `dsssframesync` | Communication-frame synchronization and decoding state. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Length in bytes of the user header included in or expected by the frame. † |
 
 **LMX result type:** `int`.
 
@@ -12294,12 +12284,12 @@ Source: [liquid.h:6632](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_n` | `uint` | — |
-| `_ep` | `float` | — |
-| `_es` | `float` | — |
-| `_z` | `@liquid_float_complex` | — |
-| `_p` | `@liquid_float_complex` | — |
-| `_k` | `@liquid_float_complex` | — |
+| `_n` | `uint` | Order of the analog low-pass filter prototype. † |
+| `_ep` | `float` | Epsilon parameter related to pass-band ripple, not a value in decibels. † |
+| `_es` | `float` | Epsilon parameter related to stop-band ripple, not a value in decibels. † |
+| `_z` | `@liquid_float_complex` | Output finite zeros of the analog elliptic filter prototype. † |
+| `_p` | `@liquid_float_complex` | Output complex poles of the analog filter prototype. † |
+| `_k` | `@liquid_float_complex` | Output gain multiplier of the analog zero-pole-gain representation. † |
 
 **LMX result type:** `int`.
 
@@ -12318,8 +12308,6 @@ audio\dsp\liquid_dsp\ellip_azpkf(input__n input__ep input__es input__z input__p 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [liquid.h:3019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3019)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: ellip_azpkf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3019)
 
@@ -12731,7 +12719,7 @@ Source: [liquid.h:1504](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `eqlms_cccf` | Adaptive equalizer state and coefficients. † |
-| `_w` | `@liquid_float_complex` | — |
+| `_w` | `@liquid_float_complex` | Output array receiving the adaptive equalizer coefficients. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -13027,10 +13015,10 @@ Source: [liquid.h:1576](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `eqlms_cccf` | Adaptive equalizer state and coefficients. † |
-| `_w` | `@liquid_float_complex` | — |
-| `_x` | `@liquid_float_complex` | — |
-| `_d` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_w` | `@liquid_float_complex` | Initial equalizer coefficients on entry, replaced by the trained coefficients on return. † |
+| `_x` | `@liquid_float_complex` | Received sample sequence used to train the equalizer. † |
+| `_d` | `@liquid_float_complex` | Desired output sequence paired with the received samples during training. † |
+| `_n` | `uint` | Number of paired received/desired training samples. † |
 
 **LMX result type:** `int`.
 
@@ -13460,7 +13448,7 @@ Source: [liquid.h:1504](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `eqlms_rrrf` | Adaptive equalizer state and coefficients. † |
-| `_w` | `@float` | — |
+| `_w` | `@float` | Output array receiving the adaptive equalizer coefficients. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -13756,10 +13744,10 @@ Source: [liquid.h:1576](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `eqlms_rrrf` | Adaptive equalizer state and coefficients. † |
-| `_w` | `@float` | — |
-| `_x` | `@float` | — |
-| `_d` | `@float` | — |
-| `_n` | `uint` | — |
+| `_w` | `@float` | Initial equalizer coefficients on entry, replaced by the trained coefficients on return. † |
+| `_x` | `@float` | Received sample sequence used to train the equalizer. † |
+| `_d` | `@float` | Desired output sequence paired with the received samples during training. † |
+| `_n` | `uint` | Number of paired received/desired training samples. † |
 
 **LMX result type:** `int`.
 
@@ -14749,9 +14737,9 @@ Source: [firdes.c:72](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_y` | `liquid_float_complex` | — |
-| `_mu` | `float` | — |
-| `_x` | `@liquid_float_complex` | — |
+| `_y` | `liquid_float_complex` | Input complex sample whose compressed magnitude is expanded. † |
+| `_mu` | `float` | Positive mu-law companding parameter controlling the nonlinear amplitude curve. † |
+| `_x` | `@liquid_float_complex` | Receives the expanded complex sample with preserved phase. † |
 
 **LMX result type:** `int`.
 
@@ -14771,8 +14759,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [liquid.h:10409](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10409)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: expand_cf_mulaw](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10409)
 
 
@@ -14783,8 +14769,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_mu` | `float` | — |
+| `_x` | `float` | Mu-law-compressed input sample expanded back to linear amplitude. † |
+| `_mu` | `float` | Positive mu-law companding parameter controlling the nonlinear amplitude curve. † |
 
 **LMX result type:** `float`.
 
@@ -14804,8 +14790,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [liquid.h:10406](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10406)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: expand_mulaw](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10406)
 
 
@@ -14817,7 +14801,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `fdelay_crcf` | Fractional-delay state: maximum/current delay, integer-delay history window, fractional-delay polyphase filterbank and selected history/filter indices. |
-| `_delta` | `float` | — |
+| `_delta` | `float` | Increment added to the current fractional delay, measured in input samples. † |
 
 **LMX result type:** `int`.
 
@@ -15340,7 +15324,7 @@ Source: [liquid.h:3545](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `fdelay_rrrf` | Fractional-delay state: maximum/current delay, integer-delay history window, fractional-delay polyphase filterbank and selected history/filter indices. |
-| `_delta` | `float` | — |
+| `_delta` | `float` | Increment added to the current fractional delay, measured in input samples. † |
 
 **LMX result type:** `int`.
 
@@ -16217,11 +16201,11 @@ Source: [fec.c:554](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_n` | `uint` | — |
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
-| `_dir` | `int` | — |
-| `_flags` | `int` | — |
+| `_n` | `uint` | Number of samples in the one-dimensional transform. † |
+| `_x` | `@liquid_float_complex` | Input array referenced by the transform plan. † |
+| `_y` | `@liquid_float_complex` | Output array receiving the transform result when the plan executes. † |
+| `_dir` | `int` | LIQUID_FFT_FORWARD or LIQUID_FFT_BACKWARD transform direction. † |
+| `_flags` | `int` | Planner/backend flags; the retained native complex planner chooses its algorithm automatically rather than using these as a forced method. † |
 
 **LMX result type:** `fftplan`.
 
@@ -16241,8 +16225,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: fft_create_plan](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
 
 
@@ -16253,11 +16235,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_n` | `uint` | — |
-| `_x` | `@float` | — |
-| `_y` | `@float` | — |
-| `_type` | `int` | — |
-| `_flags` | `int` | — |
+| `_n` | `uint` | Number of samples in the one-dimensional transform. † |
+| `_x` | `@float` | Input array referenced by the transform plan. † |
+| `_y` | `@float` | Output array receiving the transform result when the plan executes. † |
+| `_type` | `int` | Real-to-real transform kind, selecting the supported sine or cosine transform variant. † |
+| `_flags` | `int` | Planner/backend flags; the retained native complex planner chooses its algorithm automatically rather than using these as a forced method. † |
 
 **LMX result type:** `fftplan`.
 
@@ -16276,8 +16258,6 @@ audio\dsp\liquid_dsp\fft_create_plan_r2r_1d(input__n input__x input__y input__ty
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: fft_create_plan_r2r_1d](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
 
@@ -16447,7 +16427,7 @@ Source: [liquid.h:2115](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Number of samples in the one-dimensional transform. † |
 | `_x` | `@float` | input array, [size: _nfft x 1] |
 | `_y` | `@float` | output array, [size: _nfft x 1] |
 | `_type` | `int` | fft type, e.g. LIQUID_FFT_REDFT10 |
@@ -16483,7 +16463,7 @@ Source: [liquid.h:2136](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Number of samples in the one-dimensional transform. † |
 | `_x` | `@liquid_float_complex` | input array, [size: _nfft x 1] |
 | `_y` | `@liquid_float_complex` | output array, [size: _nfft x 1] |
 | `_dir` | `int` | fft direction: LIQUID_FFT_{FORWARD,BACKWARD} |
@@ -18913,7 +18893,7 @@ Source: [firdespm.c:444](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `firdespm` | Parks-McClellan FIR filter-design state. † |
-| `_h` | `@float` | — |
+| `_h` | `@float` | Output FIR coefficients from the Parks–McClellan design. † |
 
 **LMX result type:** `int`.
 
@@ -24705,7 +24685,7 @@ Source: [liquid.h:4229](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 |---|---|---|
 | `_q` | `firpfb_cccf` | filter object |
 | `_x` | `@liquid_float_complex` | single input sample |
-| `_n` | `uint` | — |
+| `_n` | `uint` | Number of samples pushed into the polyphase filter-bank input history. † |
 
 **LMX result type:** `int`.
 
@@ -25245,7 +25225,7 @@ Source: [liquid.h:4229](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 |---|---|---|
 | `_q` | `firpfb_crcf` | filter object |
 | `_x` | `@liquid_float_complex` | single input sample |
-| `_n` | `uint` | — |
+| `_n` | `uint` | Number of samples pushed into the polyphase filter-bank input history. † |
 
 **LMX result type:** `int`.
 
@@ -25785,7 +25765,7 @@ Source: [liquid.h:4229](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 |---|---|---|
 | `_q` | `firpfb_rrrf` | filter object |
 | `_x` | `@float` | single input sample |
-| `_n` | `uint` | — |
+| `_n` | `uint` | Number of samples pushed into the polyphase filter-bank input history. † |
 
 **LMX result type:** `int`.
 
@@ -27378,7 +27358,7 @@ Source: [flexframegen.c:202](https://github.com/jgaeddert/liquid-dsp/blob/10041f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `flexframegen` | Communication-frame generator state. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Length in bytes of the user header included in or expected by the frame. † |
 
 **LMX result type:** `int`.
 
@@ -27681,7 +27661,7 @@ Source: [flexframesync.c:866](https://github.com/jgaeddert/liquid-dsp/blob/10041
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `flexframesync` | Communication-frame synchronization and decoding state. † |
-| `_soft` | `int` | — |
+| `_soft` | `int` | Enables soft-decision decoding of the frame header instead of hard-bit decisions. † |
 
 **LMX result type:** `int`.
 
@@ -27714,7 +27694,7 @@ Source: [liquid.h:6275](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `flexframesync` | Communication-frame synchronization and decoding state. † |
-| `_soft` | `int` | — |
+| `_soft` | `int` | Enables soft-decision decoding of the payload instead of hard-bit decisions. † |
 
 **LMX result type:** `int`.
 
@@ -27983,7 +27963,7 @@ Source: [flexframesync.c:822](https://github.com/jgaeddert/liquid-dsp/blob/10041
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `flexframesync` | Communication-frame synchronization and decoding state. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Length in bytes of the user header included in or expected by the frame. † |
 
 **LMX result type:** `int`.
 
@@ -28048,7 +28028,7 @@ Source: [liquid.h:6283](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_stats` | `@framedatastats_s` | — |
+| `_stats` | `@framedatastats_s` | Counters of detected frames, valid headers, valid payloads and received bytes. † |
 
 **LMX result type:** `int`.
 
@@ -28080,7 +28060,7 @@ Source: [framedatastats.c:50](https://github.com/jgaeddert/liquid-dsp/blob/10041
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_stats` | `@framedatastats_s` | — |
+| `_stats` | `@framedatastats_s` | Counters of detected frames, valid headers, valid payloads and received bytes. † |
 
 **LMX result type:** `int`.
 
@@ -28948,7 +28928,7 @@ Source: [framesync64.c:217](https://github.com/jgaeddert/liquid-dsp/blob/10041f7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_stats` | `@framesyncstats_s` | — |
+| `_stats` | `@framesyncstats_s` | Frame-quality record containing EVM, received strength, frequency offset, recovered symbols and modulation/FEC metadata. † |
 
 **LMX result type:** `int`.
 
@@ -28980,7 +28960,7 @@ Source: [framesyncstats.c:55](https://github.com/jgaeddert/liquid-dsp/blob/10041
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_stats` | `@framesyncstats_s` | — |
+| `_stats` | `@framesyncstats_s` | Frame-quality record containing EVM, received strength, frequency offset, recovered symbols and modulation/FEC metadata. † |
 
 **LMX result type:** `int`.
 
@@ -29574,8 +29554,8 @@ Source: [fskdem.c:237](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `fskdem` | Frequency-shift-keying modem state. † |
-| `_s` | `uint` | — |
-| `_range` | `uint` | — |
+| `_s` | `uint` | FSK symbol index selecting the mapped FFT bin whose energy is measured. † |
+| `_range` | `uint` | Number of neighboring FFT-bin offsets included on each side when accumulating symbol energy. † |
 
 **LMX result type:** `float`.
 
@@ -30669,7 +30649,7 @@ Source: [gasearch.c:554](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `gasearch` | Genetic-algorithm search state. † |
-| `_mutation_rate` | `float` | — |
+| `_mutation_rate` | `float` | Probability of chromosome mutation in the genetic search. † |
 
 **LMX result type:** `int`.
 
@@ -30938,7 +30918,7 @@ Source: [liquid.h:9024](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `gmskdem` | Gaussian minimum-shift-keying modem state. † |
-| `_bw` | `float` | — |
+| `_bw` | `float` | Adaptation bandwidth (learning rate) of the GMSK demodulator equalizer. † |
 
 **LMX result type:** `int`.
 
@@ -31264,7 +31244,7 @@ Source: [gmskframegen.c:182](https://github.com/jgaeddert/liquid-dsp/blob/10041f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `gmskframegen` | Communication-frame generator state. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Length in bytes of the user header included in or expected by the frame. † |
 
 **LMX result type:** `int`.
 
@@ -31567,7 +31547,7 @@ Source: [gmskframesync.c:248](https://github.com/jgaeddert/liquid-dsp/blob/10041
 |---|---|---|
 | `_q` | `gmskframesync` | Communication-frame synchronization and decoding state. † |
 | `_x` | `@liquid_float_complex` | Input sample or input sample sequence processed by the signal operation. † |
-| `_n` | `uint` | — |
+| `_n` | `uint` | Number of received complex samples processed in this call. † |
 
 **LMX result type:** `int`.
 
@@ -31758,7 +31738,7 @@ Source: [gmskframesync.c:385](https://github.com/jgaeddert/liquid-dsp/blob/10041
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `gmskframesync` | Communication-frame synchronization and decoding state. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Length in bytes of the user header included in or expected by the frame. † |
 
 **LMX result type:** `int`.
 
@@ -31991,7 +31971,7 @@ Source: [liquid.h:8993](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | `_userdata` | `@` | user data object pointer |
 | `_v` | `@float` | array of parameters to optimize |
 | `_num_parameters` | `uint` | array length (number of parameters to optimize) |
-| `_utility` | `utility_function` | — |
+| `_utility` | `utility_function` | Objective callback receiving user data, the candidate parameter vector and its length, and returning a scalar utility. † |
 | `_direction` | `int` | search direction (e.g. LIQUID_OPTIM_MAXIMIZE) |
 
 **LMX result type:** `gradsearch`.
@@ -32158,7 +32138,7 @@ Source: [liquid.h:10195](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `symbol_in` | `uint` | — |
+| `symbol_in` | `uint` | Gray-coded symbol converted back to ordinary binary representation. † |
 
 **LMX result type:** `uint`.
 
@@ -32192,7 +32172,7 @@ Source: [modem_utilities.c:251](https://github.com/jgaeddert/liquid-dsp/blob/100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `symbol_in` | `uint` | — |
+| `symbol_in` | `uint` | Ordinary binary symbol converted to Gray-code representation. † |
 
 **LMX result type:** `uint`.
 
@@ -38433,7 +38413,7 @@ Source: [interleaver.c:123](https://github.com/jgaeddert/liquid-dsp/blob/10041f7
 | `_i` | `uint` | window index, _i in [0,_wlen-1] |
 | `_wlen` | `uint` | full window length |
 | `_beta` | `float` | Kaiser-Bessel window shape parameter |
-| `_dt` | `float` | — |
+| `_dt` | `float` | Legacy fractional-offset parameter ignored by this wrapper, which calls liquid_kaiser(i, wlen, beta). † |
 
 **LMX result type:** `float`.
 
@@ -38564,8 +38544,8 @@ Source: [liquid.h:7985](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_alpha` | `float` | — |
-| `_beta` | `float` | — |
+| `_alpha` | `float` | Noncentrality/amplitude parameter of the Marcum Q-function. † |
+| `_beta` | `float` | Lower radial threshold of the Marcum Q upper-tail integral. † |
 
 **LMX result type:** `float`.
 
@@ -38601,9 +38581,9 @@ Source: [math.c:83](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_M` | `int` | — |
-| `_alpha` | `float` | — |
-| `_beta` | `float` | — |
+| `_M` | `int` | Order of the generalized Marcum Q-function. † |
+| `_alpha` | `float` | Noncentrality/amplitude parameter of the Marcum Q-function. † |
+| `_beta` | `float` | Lower radial threshold of the Marcum Q upper-tail integral. † |
 
 **LMX result type:** `float`.
 
@@ -38639,7 +38619,7 @@ Source: [math.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_z` | `float` | — |
+| `_z` | `float` | Lower integration threshold of the standard-normal upper-tail probability. † |
 
 **LMX result type:** `float`.
 
@@ -38710,7 +38690,7 @@ Source: [memory.c:40](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_p` | `@` | — |
+| `_p` | `@` | Block allocated by the liquid aligned allocator to release. † |
 
 **LMX result type:** `int`.
 
@@ -38742,8 +38722,8 @@ Source: [memory.c:55](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint` | — |
-| `_y` | `uint` | — |
+| `_x` | `uint` | Packed binary vector; the dot product is the parity of the bitwise AND of the two words. † |
+| `_y` | `uint` | Packed binary vector; the dot product is the parity of the bitwise AND of the two words. † |
 
 **LMX result type:** `uint`.
 
@@ -38777,8 +38757,8 @@ Source: [byte_utilities.c:101](https://github.com/jgaeddert/liquid-dsp/blob/1004
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint16_t` | — |
-| `_y` | `uint16_t` | — |
+| `_x` | `uint16_t` | Packed binary vector; the dot product is the parity of the bitwise AND of the two words. † |
+| `_y` | `uint16_t` | Packed binary vector; the dot product is the parity of the bitwise AND of the two words. † |
 
 **LMX result type:** `uint`.
 
@@ -38810,8 +38790,8 @@ Source: [byte_utilities.c:114](https://github.com/jgaeddert/liquid-dsp/blob/1004
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint32_t` | — |
-| `_y` | `uint32_t` | — |
+| `_x` | `uint32_t` | Packed binary vector; the dot product is the parity of the bitwise AND of the two words. † |
+| `_y` | `uint32_t` | Packed binary vector; the dot product is the parity of the bitwise AND of the two words. † |
 
 **LMX result type:** `uint`.
 
@@ -38843,8 +38823,8 @@ Source: [byte_utilities.c:120](https://github.com/jgaeddert/liquid-dsp/blob/1004
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint8_t` | — |
-| `_y` | `uint8_t` | — |
+| `_x` | `uint8_t` | Packed binary vector; the dot product is the parity of the bitwise AND of the two words. † |
+| `_y` | `uint8_t` | Packed binary vector; the dot product is the parity of the bitwise AND of the two words. † |
 
 **LMX result type:** `uint`.
 
@@ -38876,7 +38856,7 @@ Source: [byte_utilities.c:108](https://github.com/jgaeddert/liquid-dsp/blob/1004
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_z` | `float` | — |
+| `_z` | `float` | Real argument at which the Bessel function is evaluated. † |
 
 **LMX result type:** `float`.
 
@@ -38910,8 +38890,8 @@ Source: [math.bessel.c:116](https://github.com/jgaeddert/liquid-dsp/blob/10041f7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_nu` | `float` | — |
-| `_z` | `float` | — |
+| `_nu` | `float` | Order of the Bessel function. † |
+| `_z` | `float` | Real argument at which the Bessel function is evaluated. † |
 
 **LMX result type:** `float`.
 
@@ -38943,7 +38923,7 @@ Source: [math.bessel.c:93](https://github.com/jgaeddert/liquid-dsp/blob/10041f70
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_z` | `float` | — |
+| `_z` | `float` | Real argument at which the Bessel function is evaluated. † |
 
 **LMX result type:** `float`.
 
@@ -38975,8 +38955,8 @@ Source: [math.bessel.c:168](https://github.com/jgaeddert/liquid-dsp/blob/10041f7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_nu` | `float` | — |
-| `_z` | `float` | — |
+| `_nu` | `float` | Order of the Bessel function. † |
+| `_z` | `float` | Real argument at which the Bessel function is evaluated. † |
 
 **LMX result type:** `float`.
 
@@ -39108,8 +39088,8 @@ Source: [liquid.h:181](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_a` | `const_void_ptr` | — |
-| `_b` | `const_void_ptr` | — |
+| `_a` | `const_void_ptr` | Pointer to one of the single-precision float values compared by the sorting callback. † |
+| `_b` | `const_void_ptr` | Pointer to one of the single-precision float values compared by the sorting callback. † |
 
 **LMX result type:** `int`.
 
@@ -39141,7 +39121,7 @@ Source: [utility.c:69](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_v` | `@float` | — |
+| `_v` | `@float` | Value rescaled in place to match the returned engineering-unit prefix. † |
 
 **LMX result type:** `char`.
 
@@ -39176,7 +39156,7 @@ Source: [utility.c:58](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Unsigned word whose leading zero bits are counted. † |
 
 **LMX result type:** `uint`.
 
@@ -39211,7 +39191,7 @@ Source: [msb_index.c:60](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Unsigned word whose set bits are counted, with mod2 variants returning their parity. † |
 
 **LMX result type:** `uint`.
 
@@ -39245,7 +39225,7 @@ Source: [byte_utilities.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Unsigned word whose set bits are counted, with mod2 variants returning their parity. † |
 
 **LMX result type:** `uint`.
 
@@ -39279,7 +39259,7 @@ Source: [byte_utilities.c:82](https://github.com/jgaeddert/liquid-dsp/blob/10041
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint16_t` | — |
+| `_x` | `uint16_t` | Unsigned word whose set bits are counted, with mod2 variants returning their parity. † |
 
 **LMX result type:** `uint`.
 
@@ -39311,7 +39291,7 @@ Source: [byte_utilities.c:70](https://github.com/jgaeddert/liquid-dsp/blob/10041
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint32_t` | — |
+| `_x` | `uint32_t` | Unsigned word whose set bits are counted, with mod2 variants returning their parity. † |
 
 **LMX result type:** `uint`.
 
@@ -39343,7 +39323,7 @@ Source: [byte_utilities.c:76](https://github.com/jgaeddert/liquid-dsp/blob/10041
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint16_t` | — |
+| `_x` | `uint16_t` | Unsigned word whose set bits are counted, with mod2 variants returning their parity. † |
 
 **LMX result type:** `uint`.
 
@@ -39375,7 +39355,7 @@ Source: [byte_utilities.c:34](https://github.com/jgaeddert/liquid-dsp/blob/10041
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint32_t` | — |
+| `_x` | `uint32_t` | Unsigned word whose set bits are counted, with mod2 variants returning their parity. † |
 
 **LMX result type:** `uint`.
 
@@ -39407,9 +39387,9 @@ Source: [liquid.h:10879](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_file` | `const_char_ptr` | — |
-| `_line` | `int` | — |
-| `_format` | `const_char_ptr` | — |
+| `_file` | `const_char_ptr` | Source-code filename attached to the diagnostic, not a data file to open. † |
+| `_line` | `int` | Source-code line number attached to the diagnostic. † |
+| `_format` | `const_char_ptr` | Printf-style format string for the diagnostic message and additional variadic arguments. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -39438,10 +39418,10 @@ Source: [liquid.h:229](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_code` | `int` | — |
-| `_file` | `const_char_ptr` | — |
-| `_line` | `int` | — |
-| `_format` | `const_char_ptr` | — |
+| `_code` | `int` | Liquid library error code to report or translate into explanatory text. † |
+| `_file` | `const_char_ptr` | Source-code filename attached to the diagnostic, not a data file to open. † |
+| `_line` | `int` | Source-code line number attached to the diagnostic. † |
+| `_format` | `const_char_ptr` | Printf-style format string for the diagnostic message and additional variadic arguments. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -39470,7 +39450,7 @@ Source: [liquid.h:226](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_code` | `liquid_error_code` | — |
+| `_code` | `liquid_error_code` | Liquid library error code to report or translate into explanatory text. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -39538,7 +39518,7 @@ Source: [modular_arithmetic.c:51](https://github.com/jgaeddert/liquid-dsp/blob/1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Nonnegative integer whose factorial is evaluated. † |
 
 **LMX result type:** `float`.
 
@@ -40615,7 +40595,7 @@ Source: [liquid.h:2932](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_z` | `float` | — |
+| `_z` | `float` | Argument of the complete gamma function or its natural logarithm. † |
 
 **LMX result type:** `float`.
 
@@ -40647,8 +40627,8 @@ Source: [liquid.h:7807](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_p` | `uint` | — |
-| `_q` | `uint` | — |
+| `_p` | `uint` | One of the two unsigned integers whose greatest common divisor is computed. † |
+| `_q` | `uint` | One of the two unsigned integers whose greatest common divisor is computed. † |
 
 **LMX result type:** `uint`.
 
@@ -40680,7 +40660,7 @@ Source: [modular_arithmetic.c:115](https://github.com/jgaeddert/liquid-dsp/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_cpu` | `liquid_cpuinfo` | — |
+| `_cpu` | `liquid_cpuinfo` | Output CPU feature flags such as SIMD/vector instruction-set support. † |
 
 **LMX result type:** `int`.
 
@@ -41055,7 +41035,7 @@ Source: [utilities.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Unsigned integer tested for primality. † |
 
 **LMX result type:** `int`.
 
@@ -41444,8 +41424,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_nu` | `float` | — |
-| `_z` | `float` | — |
+| `_nu` | `float` | Order of the Bessel function. † |
+| `_z` | `float` | Real argument at which the Bessel function is evaluated. † |
 
 **LMX result type:** `float`.
 
@@ -41479,7 +41459,7 @@ Source: [math.bessel.c:40](https://github.com/jgaeddert/liquid-dsp/blob/10041f70
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_z` | `float` | — |
+| `_z` | `float` | Argument of the complete gamma function or its natural logarithm. † |
 
 **LMX result type:** `float`.
 
@@ -41523,8 +41503,8 @@ Source: [math.gamma.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_z` | `float` | — |
-| `_alpha` | `float` | — |
+| `_z` | `float` | Shape/order parameter z of the incomplete gamma function gamma(z, alpha) or Gamma(z, alpha). † |
+| `_alpha` | `float` | Integration boundary of the incomplete gamma function: upper limit for the lower form, lower limit for the upper form. † |
 
 **LMX result type:** `float`.
 
@@ -41544,7 +41524,7 @@ audio\dsp\liquid_dsp\liquid_lnlowergammaf(input__z input__alpha)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [math.gamma.c:93](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L93) · [liquid.h:7810](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7810) · [liquid.h:7811](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7811)
+Source: [math.gamma.c:93](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L93) · [liquid.h:7810](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7810) · [liquid.h:7811](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7811) · [math.gamma.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/math.gamma.c#L96)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: liquid_lnlowergammaf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7811)
 
@@ -41556,8 +41536,8 @@ Source: [math.gamma.c:93](https://github.com/jgaeddert/liquid-dsp/blob/10041f70c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_z` | `float` | — |
-| `_alpha` | `float` | — |
+| `_z` | `float` | Shape/order parameter z of the incomplete gamma function gamma(z, alpha) or Gamma(z, alpha). † |
+| `_alpha` | `float` | Integration boundary of the incomplete gamma function: upper limit for the lower form, lower limit for the upper form. † |
 
 **LMX result type:** `float`.
 
@@ -41577,7 +41557,7 @@ audio\dsp\liquid_dsp\liquid_lnuppergammaf(input__z input__alpha)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [math.gamma.c:135](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L135) · [liquid.h:7813](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7813) · [liquid.h:7814](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7814)
+Source: [math.gamma.c:135](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L135) · [liquid.h:7813](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7813) · [liquid.h:7814](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7814) · [math.gamma.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/math.gamma.c#L96)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: liquid_lnuppergammaf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7814)
 
@@ -42210,7 +42190,7 @@ Source: [logging.c:709](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `q` | `liquid_logger` | Liquid-DSP logging object. † |
-| `_config` | `int` | — |
+| `_config` | `int` | Logging presentation bitmask selecting timestamps, level labels, source location and colour options. † |
 
 **LMX result type:** `int`.
 
@@ -42245,7 +42225,7 @@ Source: [logging.c:355](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `q` | `liquid_logger` | Liquid-DSP logging object. † |
-| `_config` | `const_char_ptr` | — |
+| `_config` | `const_char_ptr` | Comma-separated logging configuration tokens selecting presentation and level settings. † |
 
 **LMX result type:** `int`.
 
@@ -42280,7 +42260,7 @@ Source: [logging.c:371](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `q` | `liquid_logger` | Liquid-DSP logging object. † |
-| `_level` | `int` | — |
+| `_level` | `int` | Minimum severity of messages delivered to the logger output. † |
 
 **LMX result type:** `int`.
 
@@ -42346,8 +42326,8 @@ Source: [liquid.h:423](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_z` | `float` | — |
-| `_alpha` | `float` | — |
+| `_z` | `float` | Shape/order parameter z of the incomplete gamma function gamma(z, alpha) or Gamma(z, alpha). † |
+| `_alpha` | `float` | Integration boundary of the incomplete gamma function: upper limit for the lower form, lower limit for the upper form. † |
 
 **LMX result type:** `float`.
 
@@ -42367,7 +42347,7 @@ audio\dsp\liquid_dsp\liquid_lowergammaf(input__z input__alpha)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [math.gamma.c:142](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L142) · [liquid.h:7816](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7816) · [liquid.h:7817](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7817)
+Source: [math.gamma.c:142](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L142) · [liquid.h:7816](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7816) · [liquid.h:7817](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7817) · [math.gamma.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/math.gamma.c#L96)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: liquid_lowergammaf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7817)
 
@@ -42383,7 +42363,7 @@ Source: [math.gamma.c:142](https://github.com/jgaeddert/liquid-dsp/blob/10041f70
 | `_n` | `uint` | input signal length |
 | `_p` | `uint` | prediction filter order |
 | `_a` | `@float` | prediction filter, [size: _p+1 x 1] |
-| `_g` | `@float` | — |
+| `_g` | `@float` | Output prediction-error variances for orders zero through p, produced by the Levinson–Durbin recursion. † |
 
 ```c
 void liquid_lpc ( float * _x , unsigned int _n , unsigned int _p , float * _a , float * _g )
@@ -42407,7 +42387,7 @@ audio\dsp\liquid_dsp\liquid_lpc(input__x input__n input__p input__a input__g)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lpc.c:34](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/lpc.c#L34) · [liquid.h:3179](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3179) · [liquid.h:3189](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3189) · [liquid.h:3187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3187) · [liquid.h:3185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3185) · [liquid.h:3186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3186) · [liquid.h:3184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3184)
+Source: [lpc.c:34](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/lpc.c#L34) · [liquid.h:3179](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3179) · [liquid.h:3189](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3189) · [liquid.h:3187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3187) · [lpc.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/lpc.c#L39) · [liquid.h:3185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3185) · [liquid.h:3186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3186) · [liquid.h:3184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h#L3184)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: liquid_lpc](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3189)
 
@@ -42645,9 +42625,9 @@ Source: [liquid.h:8811](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_base` | `uint` | — |
-| `_exp` | `uint` | — |
-| `_n` | `uint` | — |
+| `_base` | `uint` | Base of the modular power base^exp mod n. † |
+| `_exp` | `uint` | Nonnegative exponent of the modular power. † |
+| `_n` | `uint` | Modulus of the power result. † |
 
 **LMX result type:** `uint`.
 
@@ -42679,7 +42659,7 @@ Source: [modular_arithmetic.c:146](https://github.com/jgaeddert/liquid-dsp/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Unsigned word in which the most significant set bit is located. † |
 
 **LMX result type:** `uint`.
 
@@ -42775,8 +42755,8 @@ Source: [utilities.c:77](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_n` | `uint` | — |
-| `_k` | `uint` | — |
+| `_n` | `uint` | Number of available elements in the binomial coefficient n choose k. † |
+| `_k` | `uint` | Number of elements selected without order in n choose k. † |
 
 **LMX result type:** `float`.
 
@@ -42808,7 +42788,7 @@ Source: [math.c:158](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Positive integer whose ceiling base-two logarithm determines the next power-of-two exponent. † |
 
 **LMX result type:** `uint`.
 
@@ -42952,7 +42932,7 @@ Source: [modem_utilities.c:272](https://github.com/jgaeddert/liquid-dsp/blob/100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Modulus for which a primitive root is sought; the prime variant expects a prime modulus. † |
 
 **LMX result type:** `uint`.
 
@@ -42984,7 +42964,7 @@ Source: [modular_arithmetic.c:159](https://github.com/jgaeddert/liquid-dsp/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Modulus for which a primitive root is sought; the prime variant expects a prime modulus. † |
 
 **LMX result type:** `uint`.
 
@@ -43018,8 +42998,8 @@ Source: [modular_arithmetic.c:166](https://github.com/jgaeddert/liquid-dsp/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint` | — |
-| `_n` | `uint` | — |
+| `_x` | `uint` | Unsigned word rendered as a binary string. † |
+| `_n` | `uint` | Number of bits written in the binary representation. † |
 
 **LMX result type:** `int`.
 
@@ -43365,7 +43345,7 @@ Source: [pack_bytes.c:256](https://github.com/jgaeddert/liquid-dsp/blob/10041f70
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uchar` | — |
+| `_x` | `uchar` | Bit word whose specified-width bit order is reversed. † |
 
 **LMX result type:** `uchar`.
 
@@ -43401,7 +43381,7 @@ Source: [byte_utilities.c:207](https://github.com/jgaeddert/liquid-dsp/blob/1004
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Bit word whose specified-width bit order is reversed. † |
 
 **LMX result type:** `uint`.
 
@@ -43433,7 +43413,7 @@ Source: [byte_utilities.c:224](https://github.com/jgaeddert/liquid-dsp/blob/1004
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Bit word whose specified-width bit order is reversed. † |
 
 **LMX result type:** `uint`.
 
@@ -43465,7 +43445,7 @@ Source: [byte_utilities.c:231](https://github.com/jgaeddert/liquid-dsp/blob/1004
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `uint` | — |
+| `_x` | `uint` | Bit word whose specified-width bit order is reversed. † |
 
 **LMX result type:** `uint`.
 
@@ -43603,7 +43583,7 @@ Source: [runtime.c:220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_q` | `liquid_sysinfo` | — |
+| `_q` | `liquid_sysinfo` | Output system-information record populated with detected CPU features and core count. † |
 
 **LMX result type:** `int`.
 
@@ -43623,7 +43603,7 @@ audio\dsp\liquid_dsp\liquid_runtime_supported(input__q)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [runtime.c:208](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/runtime.c#L208) · [liquid.h:141](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L141) · [liquid.h:142](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L142)
+Source: [runtime.c:208](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/runtime.c#L208) · [liquid.h:141](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L141) · [liquid.h:142](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L142) · [runtime.c:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/core/src/runtime.c#L209)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: liquid_runtime_supported](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L142)
 
@@ -43672,8 +43652,8 @@ Source: [utilities.c:104](https://github.com/jgaeddert/liquid-dsp/blob/10041f70c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_str` | `@char` | Character data processed by this text operation. † |
-| `_x` | `uint` | — |
-| `_n` | `uint` | — |
+| `_x` | `uint` | Unsigned word rendered as a binary string. † |
+| `_n` | `uint` | Number of bits written in the binary representation. † |
 
 **LMX result type:** `int`.
 
@@ -43705,8 +43685,8 @@ Source: [byte_utilities.c:160](https://github.com/jgaeddert/liquid-dsp/blob/1004
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_v` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_v` | `@liquid_float_complex` | Complex input vector whose squared magnitudes are summed. † |
+| `_n` | `uint` | Number of complex samples included in the sum. † |
 
 **LMX result type:** `float`.
 
@@ -43725,8 +43705,6 @@ audio\dsp\liquid_dsp\liquid_sumsqcf(input__v input__n)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [liquid.h:1426](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1426)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: liquid_sumsqcf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1426)
 
@@ -43801,7 +43779,7 @@ Source: [liquid.h:615](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_type` | `int` | — |
+| `_type` | `int` | Timing source: LIQUID_TIMER_CLOCK for clock timing or LIQUID_TIMER_RUSAGE for resource-usage timing. † |
 
 **LMX result type:** `liquid_timer`.
 
@@ -43969,7 +43947,7 @@ Source: [timer.c:123](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_n` | `uint` | — |
+| `_n` | `uint` | Integer whose Euler totient counts the positive residues relatively prime to it. † |
 
 **LMX result type:** `uint`.
 
@@ -44185,8 +44163,8 @@ Source: [modem_utilities.c:294](https://github.com/jgaeddert/liquid-dsp/blob/100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_theta` | `@float` | — |
-| `_n` | `uint` | — |
+| `_theta` | `@float` | Phase-angle array in radians, modified in place to remove jumps by multiples of 2pi. † |
+| `_n` | `uint` | Number of phase angles to unwrap. † |
 
 ```c
 void liquid_unwrap_phase ( float * _theta , unsigned int _n )
@@ -44220,8 +44198,8 @@ Source: [nco.utilities.c:37](https://github.com/jgaeddert/liquid-dsp/blob/10041f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_theta` | `@float` | — |
-| `_n` | `uint` | — |
+| `_theta` | `@float` | Phase-angle array in radians, modified in place to remove jumps by multiples of 2pi. † |
+| `_n` | `uint` | Number of phase angles to unwrap. † |
 
 ```c
 void liquid_unwrap_phase2 ( float * _theta , unsigned int _n )
@@ -44254,8 +44232,8 @@ Source: [nco.utilities.c:48](https://github.com/jgaeddert/liquid-dsp/blob/10041f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_z` | `float` | — |
-| `_alpha` | `float` | — |
+| `_z` | `float` | Shape/order parameter z of the incomplete gamma function gamma(z, alpha) or Gamma(z, alpha). † |
+| `_alpha` | `float` | Integration boundary of the incomplete gamma function: upper limit for the lower form, lower limit for the upper form. † |
 
 **LMX result type:** `float`.
 
@@ -44275,7 +44253,7 @@ audio\dsp\liquid_dsp\liquid_uppergammaf(input__z input__alpha)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [math.gamma.c:148](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L148) · [liquid.h:7819](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7819) · [liquid.h:7820](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7820)
+Source: [math.gamma.c:148](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.gamma.c#L148) · [liquid.h:7819](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7819) · [liquid.h:7820](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7820) · [math.gamma.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/math.gamma.c#L96)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: liquid_uppergammaf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7820)
 
@@ -44287,9 +44265,9 @@ Source: [math.gamma.c:148](https://github.com/jgaeddert/liquid-dsp/blob/10041f70
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_y` | `@float` | — |
+| `_x` | `@liquid_float_complex` | Input real or complex samples whose magnitudes are computed. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_y` | `@float` | Real output vector containing the absolute value or complex magnitude of each input. † |
 
 ```c
 void liquid_vectorcf_abs ( liquid_float_complex * _x , unsigned int _n , float * _y )
@@ -44319,10 +44297,10 @@ Source: [liquid.h:11069](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_z` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | One of the two input vectors combined element by element. † |
+| `_y` | `@liquid_float_complex` | One of the two input vectors combined element by element. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_z` | `@liquid_float_complex` | Output vector with z[i] = x[i] + y[i]. † |
 
 ```c
 void liquid_vectorcf_add ( liquid_float_complex * _x , liquid_float_complex * _y , unsigned int _n , liquid_float_complex * _z )
@@ -44352,10 +44330,10 @@ Source: [liquid.h:11035](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_c` | `liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Input vector to which a scalar is added or by which it is multiplied elementwise. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_c` | `liquid_float_complex` | Scalar added to every input element. † |
+| `_y` | `@liquid_float_complex` | Output vector after applying the scalar addition or multiplication. † |
 
 ```c
 void liquid_vectorcf_addscalar ( liquid_float_complex * _x , unsigned int _n , liquid_float_complex _c , liquid_float_complex * _y )
@@ -44385,9 +44363,9 @@ Source: [liquid.h:11041](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_theta` | `@float` | — |
+| `_x` | `@liquid_float_complex` | Input samples whose phase is extracted; for real samples the sign determines phase zero or pi. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_theta` | `@float` | Output phase angles in radians. † |
 
 ```c
 void liquid_vectorcf_carg ( liquid_float_complex * _x , unsigned int _n , float * _theta )
@@ -44417,9 +44395,9 @@ Source: [liquid.h:11064](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_theta` | `@float` | — |
-| `_n` | `uint` | — |
-| `_x` | `@liquid_float_complex` | — |
+| `_theta` | `@float` | Input phase angles in radians for exp(i × theta[i]). † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_x` | `@liquid_float_complex` | Output unit-magnitude complex values exp(i × theta[i]). † |
 
 ```c
 void liquid_vectorcf_cexpj ( float * _theta , unsigned int _n , liquid_float_complex * _x )
@@ -44449,9 +44427,9 @@ Source: [liquid.h:11059](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_c` | `liquid_float_complex` | — |
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_c` | `liquid_float_complex` | Constant value assigned to all vector elements. † |
+| `_x` | `@liquid_float_complex` | Output vector filled with the constant c. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
 
 ```c
 void liquid_vectorcf_init ( liquid_float_complex _c , liquid_float_complex * _x , unsigned int _n )
@@ -44475,10 +44453,10 @@ Source: [liquid.h:11030](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_z` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | One of the two input vectors combined element by element. † |
+| `_y` | `@liquid_float_complex` | One of the two input vectors combined element by element. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_z` | `@liquid_float_complex` | Output vector with z[i] = x[i] × y[i]. † |
 
 ```c
 void liquid_vectorcf_mul ( liquid_float_complex * _x , liquid_float_complex * _y , unsigned int _n , liquid_float_complex * _z )
@@ -44508,10 +44486,10 @@ Source: [liquid.h:11047](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_c` | `liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Input vector to which a scalar is added or by which it is multiplied elementwise. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_c` | `liquid_float_complex` | Scalar multiplied by every input element. † |
+| `_y` | `@liquid_float_complex` | Output vector after applying the scalar addition or multiplication. † |
 
 ```c
 void liquid_vectorcf_mulscalar ( liquid_float_complex * _x , unsigned int _n , liquid_float_complex _c , liquid_float_complex * _y )
@@ -44541,8 +44519,8 @@ Source: [liquid.h:11053](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Input vector whose magnitudes determine the norm, sum of squares or normalization. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
 
 **LMX result type:** `float`.
 
@@ -44574,9 +44552,9 @@ Source: [liquid.h:11078](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Input vector whose magnitudes determine the norm, sum of squares or normalization. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_y` | `@liquid_float_complex` | Output vector x divided by its Euclidean norm. † |
 
 ```c
 void liquid_vectorcf_normalize ( liquid_float_complex * _x , unsigned int _n , liquid_float_complex * _y )
@@ -44606,9 +44584,9 @@ Source: [liquid.h:11087](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
-| `_p` | `float` | — |
+| `_x` | `@liquid_float_complex` | Input vector whose magnitudes determine the norm, sum of squares or normalization. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_p` | `float` | Order of the p-norm, (sum \|x[i]\|^p)^(1/p). † |
 
 **LMX result type:** `float`.
 
@@ -44634,8 +44612,8 @@ Source: [liquid.h:11082](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Input vector whose magnitudes determine the norm, sum of squares or normalization. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
 
 **LMX result type:** `float`.
 
@@ -44661,9 +44639,9 @@ Source: [liquid.h:11074](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
-| `_y` | `@float` | — |
+| `_x` | `@float` | Input real or complex samples whose magnitudes are computed. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_y` | `@float` | Real output vector containing the absolute value or complex magnitude of each input. † |
 
 ```c
 void liquid_vectorf_abs ( float * _x , unsigned int _n , float * _y )
@@ -44693,10 +44671,10 @@ Source: [liquid.h:11069](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_y` | `@float` | — |
-| `_n` | `uint` | — |
-| `_z` | `@float` | — |
+| `_x` | `@float` | One of the two input vectors combined element by element. † |
+| `_y` | `@float` | One of the two input vectors combined element by element. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_z` | `@float` | Output vector with z[i] = x[i] + y[i]. † |
 
 ```c
 void liquid_vectorf_add ( float * _x , float * _y , unsigned int _n , float * _z )
@@ -44726,10 +44704,10 @@ Source: [liquid.h:11035](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
-| `_c` | `float` | — |
-| `_y` | `@float` | — |
+| `_x` | `@float` | Input vector to which a scalar is added or by which it is multiplied elementwise. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_c` | `float` | Scalar added to every input element. † |
+| `_y` | `@float` | Output vector after applying the scalar addition or multiplication. † |
 
 ```c
 void liquid_vectorf_addscalar ( float * _x , unsigned int _n , float _c , float * _y )
@@ -44759,9 +44737,9 @@ Source: [liquid.h:11041](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
-| `_theta` | `@float` | — |
+| `_x` | `@float` | Input samples whose phase is extracted; for real samples the sign determines phase zero or pi. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_theta` | `@float` | Output phase angles in radians. † |
 
 ```c
 void liquid_vectorf_carg ( float * _x , unsigned int _n , float * _theta )
@@ -44791,9 +44769,9 @@ Source: [liquid.h:11064](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_theta` | `@float` | — |
-| `_n` | `uint` | — |
-| `_x` | `@float` | — |
+| `_theta` | `@float` | Input real values whose sign selects +1 for positive values and -1 otherwise in this real-valued specialization. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_x` | `@float` | Output real sign values: +1 when theta[i] > 0, otherwise -1; this specialization does not compute a complex exponential. † |
 
 ```c
 void liquid_vectorf_cexpj ( float * _theta , unsigned int _n , float * _x )
@@ -44811,7 +44789,7 @@ audio\dsp\liquid_dsp\liquid_vectorf_cexpj(input__theta input__n input__x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [liquid.h:11059](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11059) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
+Source: [liquid.h:11059](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11059) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092) · [vector_trig.proto.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vector_trig.proto.c#L37)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: liquid_vectorf_cexpj](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
 
@@ -44823,9 +44801,9 @@ Source: [liquid.h:11059](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_c` | `float` | — |
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
+| `_c` | `float` | Constant value assigned to all vector elements. † |
+| `_x` | `@float` | Output vector filled with the constant c. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
 
 ```c
 void liquid_vectorf_init ( float _c , float * _x , unsigned int _n )
@@ -44849,10 +44827,10 @@ Source: [liquid.h:11030](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_y` | `@float` | — |
-| `_n` | `uint` | — |
-| `_z` | `@float` | — |
+| `_x` | `@float` | One of the two input vectors combined element by element. † |
+| `_y` | `@float` | One of the two input vectors combined element by element. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_z` | `@float` | Output vector with z[i] = x[i] × y[i]. † |
 
 ```c
 void liquid_vectorf_mul ( float * _x , float * _y , unsigned int _n , float * _z )
@@ -44884,10 +44862,10 @@ Source: [vectorf_mul.avx.c:23](https://github.com/jgaeddert/liquid-dsp/blob/1004
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
-| `_c` | `float` | — |
-| `_y` | `@float` | — |
+| `_x` | `@float` | Input vector to which a scalar is added or by which it is multiplied elementwise. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_c` | `float` | Scalar multiplied by every input element. † |
+| `_y` | `@float` | Output vector after applying the scalar addition or multiplication. † |
 
 ```c
 void liquid_vectorf_mulscalar ( float * _x , unsigned int _n , float _c , float * _y )
@@ -44919,8 +44897,8 @@ Source: [vectorf_mul.avx.c:62](https://github.com/jgaeddert/liquid-dsp/blob/1004
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
+| `_x` | `@float` | Input vector whose magnitudes determine the norm, sum of squares or normalization. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
 
 **LMX result type:** `float`.
 
@@ -44952,9 +44930,9 @@ Source: [liquid.h:11078](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
-| `_y` | `@float` | — |
+| `_x` | `@float` | Input vector whose magnitudes determine the norm, sum of squares or normalization. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_y` | `@float` | Output vector x divided by its Euclidean norm. † |
 
 ```c
 void liquid_vectorf_normalize ( float * _x , unsigned int _n , float * _y )
@@ -44984,9 +44962,9 @@ Source: [liquid.h:11087](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
-| `_p` | `float` | — |
+| `_x` | `@float` | Input vector whose magnitudes determine the norm, sum of squares or normalization. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
+| `_p` | `float` | Order of the p-norm, (sum \|x[i]\|^p)^(1/p). † |
 
 **LMX result type:** `float`.
 
@@ -45012,8 +44990,8 @@ Source: [liquid.h:11082](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@float` | — |
-| `_n` | `uint` | — |
+| `_x` | `@float` | Input vector whose magnitudes determine the norm, sum of squares or normalization. † |
+| `_n` | `uint` | Number of vector elements processed, not the buffer size in bytes. † |
 
 **LMX result type:** `float`.
 
@@ -49544,7 +49522,7 @@ Source: [liquid.h:8958](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `modem` | Digital modem state selecting the modulation constellation. † |
-| `_x_hat` | `@liquid_float_complex` | — |
+| `_x_hat` | `@liquid_float_complex` | Receives the ideal constellation sample corresponding to the latest demodulator decision. † |
 
 **LMX result type:** `int`.
 
@@ -50066,7 +50044,7 @@ Source: [liquid.h:8958](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `modemcf` | Digital modem state selecting the modulation constellation. † |
-| `_x_hat` | `@liquid_float_complex` | — |
+| `_x_hat` | `@liquid_float_complex` | Receives the ideal constellation sample corresponding to the latest demodulator decision. † |
 
 **LMX result type:** `int`.
 
@@ -50364,7 +50342,7 @@ Source: [msequence.c:46](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_m` | `uint` | — |
+| `_m` | `uint` | Feedback shift-register length/order used to choose a default m-sequence generator polynomial. † |
 
 **LMX result type:** `msequence`.
 
@@ -50398,7 +50376,7 @@ Source: [msequence.c:104](https://github.com/jgaeddert/liquid-dsp/blob/10041f70c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_g` | `uint` | — |
+| `_g` | `uint` | Bit-packed generator polynomial specifying the feedback taps. † |
 
 **LMX result type:** `msequence`.
 
@@ -50499,7 +50477,7 @@ Source: [msequence.c:176](https://github.com/jgaeddert/liquid-dsp/blob/10041f70c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_g` | `uint` | — |
+| `_g` | `uint` | Bit-packed generator polynomial specifying the feedback taps. † |
 
 **LMX result type:** `uint`.
 
@@ -50772,7 +50750,7 @@ Source: [msequence.c:191](https://github.com/jgaeddert/liquid-dsp/blob/10041f70c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_ms` | `msequence` | Maximum-length sequence generator state. † |
-| `_a` | `uint` | — |
+| `_a` | `uint` | New bit pattern of the feedback shift-register state. † |
 
 **LMX result type:** `int`.
 
@@ -50807,12 +50785,12 @@ Source: [msequence.c:237](https://github.com/jgaeddert/liquid-dsp/blob/10041f70c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `msourcecf` | multi-signal source object |
-| `_fc` | `float` | — |
-| `_bw` | `float` | — |
-| `_gain` | `float` | — |
+| `_fc` | `float` | Source centre frequency relative to the output sample rate, in cycles per sample. † |
+| `_bw` | `float` | Source bandwidth normalized by the output sample rate. † |
+| `_gain` | `float` | Source amplitude gain in decibels, converted internally by 10^(gain/20). † |
 | `_duration` | `float` | duration of chirp [samples] |
 | `_negate` | `int` | negate frequency direction |
-| `_repeat` | `int` | — |
+| `_repeat` | `int` | Despite the public name repeat, this implementation forwards the value as single: nonzero disables the source after one chirp, zero repeats it. † |
 
 **LMX result type:** `int`.
 
@@ -50832,7 +50810,7 @@ audio\dsp\liquid_dsp\msourcecf_add_chirp(input__q input__fc input__bw input__gai
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [liquid.h:7535](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7535) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Source: [liquid.h:7535](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7535) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106) · [msource.proto.c:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/msource.proto.c#L213) · [qsource.proto.c:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L255) · [qsource.proto.c:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L459)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: msourcecf_add_chirp](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -50845,9 +50823,9 @@ Source: [liquid.h:7535](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `msourcecf` | multi-signal source object |
-| `_fc` | `float` | — |
-| `_bw` | `float` | — |
-| `_gain` | `float` | — |
+| `_fc` | `float` | Source centre frequency relative to the output sample rate, in cycles per sample. † |
+| `_bw` | `float` | Normalized source bandwidth/rate parameter; this modem family creates its internal resampling path with bandwidth 2 × bw. † |
+| `_gain` | `float` | Source amplitude gain in decibels, converted internally by 10^(gain/20). † |
 | `_m` | `uint` | bits per symbol, _bps > 0 |
 | `_k` | `uint` | samples/symbol, _k >= 2^_m |
 
@@ -50869,7 +50847,7 @@ audio\dsp\liquid_dsp\msourcecf_add_fsk(input__q input__fc input__bw input__gain 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [liquid.h:7571](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7571) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Source: [liquid.h:7571](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7571) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Signal modulation](https://en.wikipedia.org/wiki/Signal_modulation) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: msourcecf_add_fsk](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -50882,9 +50860,9 @@ Source: [liquid.h:7571](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `msourcecf` | multi-signal source object |
-| `_fc` | `float` | — |
-| `_bw` | `float` | — |
-| `_gain` | `float` | — |
+| `_fc` | `float` | Source centre frequency relative to the output sample rate, in cycles per sample. † |
+| `_bw` | `float` | Normalized source bandwidth/rate parameter; this modem family creates its internal resampling path with bandwidth 2 × bw. † |
+| `_gain` | `float` | Source amplitude gain in decibels, converted internally by 10^(gain/20). † |
 | `_m` | `uint` | filter delay (symbols), _m > 0 |
 | `_bt` | `float` | filter bandwidth-time factor, 0 < _bt <= 1 |
 
@@ -50906,7 +50884,7 @@ audio\dsp\liquid_dsp\msourcecf_add_gmsk(input__q input__fc input__bw input__gain
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [liquid.h:7583](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7583) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Source: [liquid.h:7583](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7583) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: msourcecf_add_gmsk](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -50919,9 +50897,9 @@ Source: [liquid.h:7583](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `msourcecf` | multi-signal source object |
-| `_fc` | `float` | — |
-| `_bw` | `float` | — |
-| `_gain` | `float` | — |
+| `_fc` | `float` | Source centre frequency relative to the output sample rate, in cycles per sample. † |
+| `_bw` | `float` | Normalized source bandwidth/rate parameter; this modem family creates its internal resampling path with bandwidth 2 × bw. † |
+| `_gain` | `float` | Source amplitude gain in decibels, converted internally by 10^(gain/20). † |
 | `_ms` | `int` | modulation scheme, e.g. LIQUID_MODEM_QPSK |
 | `_m` | `uint` | filter delay (symbols), _m > 0 |
 | `_beta` | `float` | filter excess bandwidth, 0 < _beta <= 1 |
@@ -50944,7 +50922,7 @@ audio\dsp\liquid_dsp\msourcecf_add_modem(input__q input__fc input__bw input__gai
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [liquid.h:7558](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7558) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Source: [liquid.h:7558](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7558) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Signal modulation](https://en.wikipedia.org/wiki/Signal_modulation) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: msourcecf_add_modem](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -50959,7 +50937,7 @@ Source: [liquid.h:7558](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | `_q` | `msourcecf` | multi-signal source object |
 | `_fc` | `float` | ... |
 | `_bw` | `float` | ... |
-| `_gain` | `float` | — |
+| `_gain` | `float` | Source amplitude gain in decibels, converted internally by 10^(gain/20). † |
 
 **LMX result type:** `int`.
 
@@ -50979,7 +50957,7 @@ audio\dsp\liquid_dsp\msourcecf_add_noise(input__q input__fc input__bw input__gai
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [liquid.h:7548](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7548) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Source: [liquid.h:7548](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7548) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: msourcecf_add_noise](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -50992,9 +50970,9 @@ Source: [liquid.h:7548](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `msourcecf` | Composite signal-source generator state. † |
-| `_fc` | `float` | — |
-| `_bw` | `float` | — |
-| `_gain` | `float` | — |
+| `_fc` | `float` | Source centre frequency relative to the output sample rate, in cycles per sample. † |
+| `_bw` | `float` | Source bandwidth normalized by the output sample rate. † |
+| `_gain` | `float` | Source amplitude gain in decibels, converted internally by 10^(gain/20). † |
 
 **LMX result type:** `int`.
 
@@ -51014,7 +50992,7 @@ audio\dsp\liquid_dsp\msourcecf_add_tone(input__q input__fc input__bw input__gain
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [liquid.h:7529](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7529) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Source: [liquid.h:7529](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7529) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: msourcecf_add_tone](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -51027,11 +51005,11 @@ Source: [liquid.h:7529](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `msourcecf` | Composite signal-source generator state. † |
-| `_fc` | `float` | — |
-| `_bw` | `float` | — |
-| `_gain` | `float` | — |
+| `_fc` | `float` | Source centre frequency relative to the output sample rate, in cycles per sample. † |
+| `_bw` | `float` | Source bandwidth normalized by the output sample rate. † |
+| `_gain` | `float` | Source amplitude gain in decibels, converted internally by 10^(gain/20). † |
 | `_userdata` | `@` | Application-defined context associated with this operation or object. † |
-| `_callback` | `msourcecf_callback` | — |
+| `_callback` | `msourcecf_callback` | User source callback that fills requested complex sample output and receives its user-data context. † |
 
 **LMX result type:** `int`.
 
@@ -51051,7 +51029,7 @@ audio\dsp\liquid_dsp\msourcecf_add_user(input__q input__fc input__bw input__gain
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [liquid.h:7521](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7521) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
+Source: [liquid.h:7521](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7521) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661) · [qsource.proto.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qsource.proto.c#L106)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: msourcecf_add_user](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
 
@@ -51192,7 +51170,7 @@ Source: [liquid.h:7507](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `msourcecf` | Composite signal-source generator state. † |
-| `_id` | `int` | — |
+| `_id` | `int` | Identifier returned when the source was added, selecting which signal to enable or disable. † |
 
 **LMX result type:** `int`.
 
@@ -51225,7 +51203,7 @@ Source: [liquid.h:7604](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `msourcecf` | Composite signal-source generator state. † |
-| `_id` | `int` | — |
+| `_id` | `int` | Identifier returned when the source was added, selecting which signal to enable or disable. † |
 
 **LMX result type:** `int`.
 
@@ -51259,7 +51237,7 @@ Source: [liquid.h:7600](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 |---|---|---|
 | `_q` | `msourcecf` | msource object |
 | `_id` | `int` | source id |
-| `_dphi` | `@float` | — |
+| `_dphi` | `@float` | Receives the source centre frequency in cycles per output sample. † |
 
 **LMX result type:** `int`.
 
@@ -51490,7 +51468,7 @@ Source: [liquid.h:7513](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 |---|---|---|
 | `_q` | `msourcecf` | msource object |
 | `_id` | `int` | source id |
-| `_dphi` | `float` | — |
+| `_dphi` | `float` | New source centre frequency normalized to the output sample rate, in cycles per sample. † |
 
 **LMX result type:** `int`.
 
@@ -54512,7 +54490,7 @@ Source: [liquid.h:6750](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ofdmflexframegen` | Communication-frame generator state. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Length in bytes of the user header included in or expected by the frame. † |
 
 **LMX result type:** `int`.
 
@@ -54819,7 +54797,7 @@ Source: [ofdmflexframesync.c:427](https://github.com/jgaeddert/liquid-dsp/blob/1
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ofdmflexframesync` | Communication-frame synchronization and decoding state. † |
-| `_soft` | `int` | — |
+| `_soft` | `int` | Enables soft-decision decoding of the frame header instead of hard-bit decisions. † |
 
 **LMX result type:** `int`.
 
@@ -54852,7 +54830,7 @@ Source: [liquid.h:6821](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ofdmflexframesync` | Communication-frame synchronization and decoding state. † |
-| `_soft` | `int` | — |
+| `_soft` | `int` | Enables soft-decision decoding of the payload instead of hard-bit decisions. † |
 
 **LMX result type:** `int`.
 
@@ -54917,8 +54895,8 @@ Source: [liquid.h:6811](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ofdmflexframesync` | Communication-frame synchronization and decoding state. † |
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Input complex baseband samples processed by the frame synchronizer. † |
+| `_n` | `uint` | Number of received complex samples processed in this call. † |
 
 **LMX result type:** `int`.
 
@@ -55220,7 +55198,7 @@ Source: [ofdmflexframesync.c:343](https://github.com/jgaeddert/liquid-dsp/blob/1
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ofdmflexframesync` | Communication-frame synchronization and decoding state. † |
-| `_cfo` | `float` | — |
+| `_cfo` | `float` | Carrier-frequency offset correction in radians per input sample. † |
 
 **LMX result type:** `int`.
 
@@ -55257,7 +55235,7 @@ Source: [ofdmflexframesync.c:401](https://github.com/jgaeddert/liquid-dsp/blob/1
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ofdmflexframesync` | Communication-frame synchronization and decoding state. † |
-| `_len` | `uint` | — |
+| `_len` | `uint` | Length in bytes of the user header included in or expected by the frame. † |
 
 **LMX result type:** `int`.
 
@@ -55640,7 +55618,7 @@ Source: [liquid.h:9761](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ofdmframegen` | Communication-frame generator state. † |
-| `_y` | `@liquid_float_complex` | — |
+| `_y` | `@liquid_float_complex` | Output time-domain samples of the selected OFDM synchronization/training symbol. † |
 
 **LMX result type:** `int`.
 
@@ -55673,7 +55651,7 @@ Source: [liquid.h:9764](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ofdmframegen` | Communication-frame generator state. † |
-| `_y` | `@liquid_float_complex` | — |
+| `_y` | `@liquid_float_complex` | Output time-domain samples of the selected OFDM synchronization/training symbol. † |
 
 **LMX result type:** `int`.
 
@@ -55706,7 +55684,7 @@ Source: [liquid.h:9768](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ofdmframegen` | Communication-frame generator state. † |
-| `_y` | `@liquid_float_complex` | — |
+| `_y` | `@liquid_float_complex` | Output time-domain samples of the selected OFDM synchronization/training symbol. † |
 
 **LMX result type:** `int`.
 
@@ -55739,8 +55717,8 @@ Source: [liquid.h:9772](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ofdmframegen` | Communication-frame generator state. † |
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Input frequency-domain subcarrier symbols mapped into the generated OFDM symbol. † |
+| `_y` | `@liquid_float_complex` | Output time-domain OFDM samples, including cyclic-prefix and taper processing. † |
 
 **LMX result type:** `int`.
 
@@ -55773,7 +55751,7 @@ Source: [liquid.h:9776](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ofdmframegen` | Communication-frame generator state. † |
-| `_x` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Output tail samples completing the frame taper/overlap. † |
 
 **LMX result type:** `int`.
 
@@ -55976,8 +55954,8 @@ Source: [liquid.h:9809](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ofdmframesync` | Communication-frame synchronization and decoding state. † |
-| `_x` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Input complex baseband samples processed by the frame synchronizer. † |
+| `_n` | `uint` | Number of received complex samples processed in this call. † |
 
 **LMX result type:** `int`.
 
@@ -56172,7 +56150,7 @@ Source: [liquid.h:9815](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `ofdmframesync` | Communication-frame synchronization and decoding state. † |
-| `_cfo` | `float` | — |
+| `_cfo` | `float` | Carrier-frequency offset correction in radians per input sample. † |
 
 **LMX result type:** `int`.
 
@@ -57299,8 +57277,8 @@ Source: [liquid.h:8100](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_poly` | `@double` | — |
-| `_n` | `uint` | — |
+| `_poly` | `@double` | Input polynomial coefficients for the root search. † |
+| `_n` | `uint` | Number of polynomial coefficients; a degree n−1 polynomial has n−1 roots. † |
 | `_roots` | `@liquid_double_complex` | resulting complex roots, [size: _k-1 x 1] |
 
 **LMX result type:** `int`.
@@ -57771,8 +57749,8 @@ Source: [liquid.h:8100](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_poly` | `@liquid_double_complex` | — |
-| `_n` | `uint` | — |
+| `_poly` | `@liquid_double_complex` | Input polynomial coefficients for the root search. † |
+| `_n` | `uint` | Number of polynomial coefficients; a degree n−1 polynomial has n−1 roots. † |
 | `_roots` | `@liquid_double_complex` | resulting complex roots, [size: _k-1 x 1] |
 
 **LMX result type:** `int`.
@@ -58243,8 +58221,8 @@ Source: [liquid.h:8100](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_poly` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_poly` | `@liquid_float_complex` | Input polynomial coefficients for the root search. † |
+| `_n` | `uint` | Number of polynomial coefficients; a degree n−1 polynomial has n−1 roots. † |
 | `_roots` | `@liquid_float_complex` | resulting complex roots, [size: _k-1 x 1] |
 
 **LMX result type:** `int`.
@@ -58715,8 +58693,8 @@ Source: [liquid.h:8100](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_poly` | `@float` | — |
-| `_n` | `uint` | — |
+| `_poly` | `@float` | Input polynomial coefficients for the root search. † |
+| `_n` | `uint` | Number of polynomial coefficients; a degree n−1 polynomial has n−1 roots. † |
 | `_roots` | `@liquid_float_complex` | resulting complex roots, [size: _k-1 x 1] |
 
 **LMX result type:** `int`.
@@ -59459,7 +59437,7 @@ Source: [liquid.h:7068](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `qdetector_cccf` | Known-sequence detector state: time/frequency-domain template and FFT buffers, detection threshold and carrier search range, peak correlation and estimated timing, gain, frequency and phase offsets. |
-| `_x` | `liquid_float_complex` | — |
+| `_x` | `liquid_float_complex` | Next received complex sample checked against the known detection sequence. † |
 
 **LMX result type:** `@`.
 
@@ -59942,7 +59920,7 @@ Source: [liquid.h:7101](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `qdetector_cccf` | Known-sequence detector state: time/frequency-domain template and FFT buffers, detection threshold and carrier search range, peak correlation and estimated timing, gain, frequency and phase offsets. |
-| `_threshold` | `float` | — |
+| `_threshold` | `float` | Correlation-detection threshold for accepting the known synchronization sequence. † |
 
 **LMX result type:** `int`.
 
@@ -60120,7 +60098,7 @@ Source: [liquid.h:7204](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `qdsync_cccf` | Sequence-based frame synchronization state: preamble detector, carrier mixer, matched filter/decimator and timing index, output-symbol buffer/counters and application callback/context. |
-| `_buf` | `@liquid_float_complex` | — |
+| `_buf` | `@liquid_float_complex` | Input complex sample block for sequence detection and synchronization. † |
 | `_buf_len` | `uint` | Length or extent of the data referenced by `_buf`. † |
 
 **LMX result type:** `int`.
@@ -60570,7 +60548,7 @@ Source: [liquid.h:7207](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `qdsync_cccf` | Sequence-based frame synchronization state: preamble detector, carrier mixer, matched filter/decimator and timing index, output-symbol buffer/counters and application callback/context. |
-| `_buf_len` | `uint` | — |
+| `_buf_len` | `uint` | Number of recovered symbols accumulated before invoking the callback. † |
 
 **LMX result type:** `int`.
 
@@ -60603,7 +60581,7 @@ Source: [liquid.h:7237](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `qdsync_cccf` | Sequence-based frame synchronization state: preamble detector, carrier mixer, matched filter/decimator and timing index, output-symbol buffer/counters and application callback/context. |
-| `_callback` | `qdsync_cccf_callback` | — |
+| `_callback` | `qdsync_cccf_callback` | Callback receiving synchronized symbol blocks and the caller context. † |
 
 **LMX result type:** `int`.
 
@@ -60636,7 +60614,7 @@ Source: [liquid.h:7230](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `qdsync_cccf` | Sequence-based frame synchronization state: preamble detector, carrier mixer, matched filter/decimator and timing index, output-symbol buffer/counters and application callback/context. |
-| `_context` | `@` | — |
+| `_context` | `@` | Caller context delivered to the synchronizer callback. † |
 
 **LMX result type:** `int`.
 
@@ -60669,7 +60647,7 @@ Source: [liquid.h:7234](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `qdsync_cccf` | Sequence-based frame synchronization state: preamble detector, carrier mixer, matched filter/decimator and timing index, output-symbol buffer/counters and application callback/context. |
-| `_dphi_max` | `float` | — |
+| `_dphi_max` | `float` | Maximum carrier-frequency offset searched, in radians per input sample. † |
 
 **LMX result type:** `int`.
 
@@ -60702,7 +60680,7 @@ Source: [liquid.h:7226](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `qdsync_cccf` | Sequence-based frame synchronization state: preamble detector, carrier mixer, matched filter/decimator and timing index, output-symbol buffer/counters and application callback/context. |
-| `_threshold` | `float` | — |
+| `_threshold` | `float` | Correlation-detection threshold for accepting the known synchronization sequence. † |
 
 **LMX result type:** `int`.
 
@@ -60737,7 +60715,7 @@ Source: [liquid.h:7219](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | `_userdata` | `@` | userdata |
 | `_v` | `@float` | array of parameters to optimize |
 | `_num_parameters` | `uint` | array length |
-| `_u` | `utility_function` | — |
+| `_u` | `utility_function` | Objective callback receiving user data, the candidate parameter vector and its length, and returning a scalar utility. † |
 | `_direction` | `int` | search direction (e.g. LIQUID_OPTIM_MAXIMIZE) |
 
 **LMX result type:** `qnsearch`.
@@ -61650,7 +61628,7 @@ Source: [liquid.h:5841](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_payload_len` | `uint` | Length of the communication-frame payload. † |
-| `_pilot_spacing` | `uint` | — |
+| `_pilot_spacing` | `uint` | Pilot-to-pilot spacing in frame symbols; each interval contains one pilot and up to spacing−1 payload symbols. † |
 
 **LMX result type:** `uint`.
 
@@ -61670,7 +61648,7 @@ audio\dsp\liquid_dsp\qpilot_frame_len(input__payload_len input__pilot_spacing)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qpilotgen.c:43](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L43) · [liquid.h:5963](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5963) · [liquid.h:5964](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5964)
+Source: [qpilotgen.c:43](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L43) · [liquid.h:5963](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5963) · [liquid.h:5964](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5964) · [qpilotgen.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qpilotgen.c#L34)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: qpilot_frame_len](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5964)
 
@@ -61682,8 +61660,8 @@ Source: [qpilotgen.c:43](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_payload_len` | `uint` | — |
-| `_pilot_spacing` | `uint` | — |
+| `_payload_len` | `uint` | Number of payload symbols before pilot insertion. † |
+| `_pilot_spacing` | `uint` | Pilot-to-pilot spacing in frame symbols; each interval contains one pilot and up to spacing−1 payload symbols. † |
 
 **LMX result type:** `uint`.
 
@@ -61707,7 +61685,7 @@ audio\dsp\liquid_dsp\qpilot_num_pilots(input__payload_len input__pilot_spacing)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qpilotgen.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L33) · [liquid.h:5955](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5955) · [liquid.h:5960](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5960)
+Source: [qpilotgen.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L33) · [liquid.h:5955](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5955) · [liquid.h:5960](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5960) · [qpilotgen.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qpilotgen.c#L34)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: qpilot_num_pilots](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5960)
 
@@ -61751,8 +61729,8 @@ Source: [qpilotgen.c:120](https://github.com/jgaeddert/liquid-dsp/blob/10041f70c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_payload_len` | `uint` | — |
-| `_pilot_spacing` | `uint` | — |
+| `_payload_len` | `uint` | Number of payload symbols before pilot insertion. † |
+| `_pilot_spacing` | `uint` | Pilot-to-pilot spacing in frame symbols; each interval contains one pilot and up to spacing−1 payload symbols. † |
 
 **LMX result type:** `qpilotgen`.
 
@@ -61774,7 +61752,7 @@ audio\dsp\liquid_dsp\qpilotgen_create(input__payload_len input__pilot_spacing)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qpilotgen.c:59](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L59) · [liquid.h:5972](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5972) · [liquid.h:5973](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5973)
+Source: [qpilotgen.c:59](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L59) · [liquid.h:5972](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5972) · [liquid.h:5973](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5973) · [qpilotgen.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qpilotgen.c#L34)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: qpilotgen_create](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5973)
 
@@ -61919,8 +61897,8 @@ Source: [liquid.h:5990](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `qpilotgen` | Pilot-symbol generation state. † |
-| `_payload_len` | `uint` | — |
-| `_pilot_spacing` | `uint` | — |
+| `_payload_len` | `uint` | Number of payload symbols before pilot insertion. † |
+| `_pilot_spacing` | `uint` | Pilot-to-pilot spacing in frame symbols; each interval contains one pilot and up to spacing−1 payload symbols. † |
 
 **LMX result type:** `qpilotgen`.
 
@@ -61942,7 +61920,7 @@ audio\dsp\liquid_dsp\qpilotgen_recreate(input__q input__payload_len input__pilot
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qpilotgen.c:105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L105) · [liquid.h:5976](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5976) · [liquid.h:5977](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5977)
+Source: [qpilotgen.c:105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L105) · [liquid.h:5976](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5976) · [liquid.h:5977](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5977) · [qpilotgen.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qpilotgen.c#L34)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: qpilotgen_recreate](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5977)
 
@@ -62018,8 +61996,8 @@ Source: [qpilotsync.c:120](https://github.com/jgaeddert/liquid-dsp/blob/10041f70
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_payload_len` | `uint` | — |
-| `_pilot_spacing` | `uint` | — |
+| `_payload_len` | `uint` | Number of payload symbols before pilot insertion. † |
+| `_pilot_spacing` | `uint` | Pilot-to-pilot spacing in frame symbols; each interval contains one pilot and up to spacing−1 payload symbols. † |
 
 **LMX result type:** `qpilotsync`.
 
@@ -62041,7 +62019,7 @@ audio\dsp\liquid_dsp\qpilotsync_create(input__payload_len input__pilot_spacing)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qpilotsync.c:54](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotsync.c#L54) · [liquid.h:6008](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6008) · [liquid.h:6009](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6009)
+Source: [qpilotsync.c:54](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotsync.c#L54) · [liquid.h:6008](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6008) · [liquid.h:6009](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6009) · [qpilotgen.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qpilotgen.c#L34)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: qpilotsync_create](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6009)
 
@@ -62316,8 +62294,8 @@ Source: [liquid.h:6026](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `qpilotsync` | Pilot-symbol synchronization state. † |
-| `_payload_len` | `uint` | — |
-| `_pilot_spacing` | `uint` | — |
+| `_payload_len` | `uint` | Number of payload symbols before pilot insertion. † |
+| `_pilot_spacing` | `uint` | Pilot-to-pilot spacing in frame symbols; each interval contains one pilot and up to spacing−1 payload symbols. † |
 
 **LMX result type:** `qpilotsync`.
 
@@ -62339,7 +62317,7 @@ audio\dsp\liquid_dsp\qpilotsync_recreate(input__q input__payload_len input__pilo
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [qpilotsync.c:105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotsync.c#L105) · [liquid.h:6012](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6012) · [liquid.h:6013](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6013)
+Source: [qpilotsync.c:105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotsync.c#L105) · [liquid.h:6012](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6012) · [liquid.h:6013](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6013) · [qpilotgen.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/qpilotgen.c#L34)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: qpilotsync_recreate](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6013)
 
@@ -62413,9 +62391,9 @@ Source: [liquid.h:10223](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_u` | `liquid_utility_1d` | — |
+| `_u` | `liquid_utility_1d` | Objective callback receiving a candidate scalar and user data, and returning its utility. † |
 | `_userdata` | `@` | Application-defined context associated with this operation or object. † |
-| `_direction` | `int` | — |
+| `_direction` | `int` | Optimization objective: LIQUID_OPTIM_MINIMIZE or LIQUID_OPTIM_MAXIMIZE. † |
 
 **LMX result type:** `qs1dsearch`.
 
@@ -62598,7 +62576,7 @@ Source: [liquid.h:10232](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `qs1dsearch` | One-dimensional numerical-search state. † |
-| `_v0` | `float` | — |
+| `_v0` | `float` | Initial scalar location from which the search interval is established. † |
 
 **LMX result type:** `int`.
 
@@ -62631,8 +62609,8 @@ Source: [qs1dsearch.c:96](https://github.com/jgaeddert/liquid-dsp/blob/10041f70c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `qs1dsearch` | One-dimensional numerical-search state. † |
-| `_vn` | `float` | — |
-| `_vp` | `float` | — |
+| `_vn` | `float` | Lower endpoint of the initial scalar search interval. † |
+| `_vp` | `float` | Upper endpoint of the initial scalar search interval. † |
 
 **LMX result type:** `int`.
 
@@ -62663,8 +62641,8 @@ Source: [liquid.h:10228](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `qs1dsearch` | One-dimensional numerical-search state. † |
-| `_v_init` | `float` | — |
-| `_step` | `float` | — |
+| `_v_init` | `float` | Initial scalar location from which the search interval is established. † |
+| `_step` | `float` | Signed initial step used to explore from the starting scalar value. † |
 
 **LMX result type:** `int`.
 
@@ -62786,8 +62764,8 @@ Source: [liquid.h:10229](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_num_bits` | `uint` | — |
+| `_x` | `float` | Input amplitude in the nominal interval [-1, 1] to quantize. † |
+| `_num_bits` | `uint` | Bit depth of the unsigned quantized sample representation. † |
 
 **LMX result type:** `uint`.
 
@@ -62823,8 +62801,8 @@ Source: [quantizer.inline.c:36](https://github.com/jgaeddert/liquid-dsp/blob/100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_s` | `uint` | — |
-| `_num_bits` | `uint` | — |
+| `_s` | `uint` | Unsigned quantized sample code reconstructed as a real amplitude. † |
+| `_num_bits` | `uint` | Bit depth of the unsigned quantized sample representation. † |
 
 **LMX result type:** `float`.
 
@@ -62843,8 +62821,6 @@ audio\dsp\liquid_dsp\quantize_dac(input__s input__num_bits)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [liquid.h:10416](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10416)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: quantize_dac](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10416)
 
@@ -63188,7 +63164,7 @@ Source: [liquid.h:10450](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_lambda` | `float` | — |
+| `_lambda` | `float` | Positive exponential rate lambda, with mean 1/lambda. † |
 
 **LMX result type:** `float`.
 
@@ -63222,8 +63198,8 @@ Source: [randexp.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_lambda` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_lambda` | `float` | Positive exponential rate lambda, with mean 1/lambda. † |
 
 **LMX result type:** `float`.
 
@@ -63255,8 +63231,8 @@ Source: [randexp.c:68](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_lambda` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_lambda` | `float` | Positive exponential rate lambda, with mean 1/lambda. † |
 
 **LMX result type:** `float`.
 
@@ -63314,7 +63290,7 @@ Source: [liquid.h:10476](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
 
 **LMX result type:** `float`.
 
@@ -63346,7 +63322,7 @@ Source: [rand.c:44](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
 
 **LMX result type:** `float`.
 
@@ -63378,8 +63354,8 @@ Source: [rand.c:38](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_alpha` | `float` | — |
-| `_beta` | `float` | — |
+| `_alpha` | `float` | Positive shape parameter of the gamma distribution. † |
+| `_beta` | `float` | Positive gamma scale parameter; the mean is alpha × beta, so beta is not a rate. † |
 
 **LMX result type:** `float`.
 
@@ -63401,7 +63377,7 @@ audio\dsp\liquid_dsp\randgammaf(input__alpha input__beta)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [randgamma.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L23) · [liquid.h:10525](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10525) · [liquid.h:10534](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10534)
+Source: [randgamma.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L23) · [liquid.h:10525](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10525) · [liquid.h:10534](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10534) · [randgamma.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/random/src/randgamma.c#L33)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: randgammaf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10534)
 
@@ -63413,9 +63389,9 @@ Source: [randgamma.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_alpha` | `float` | — |
-| `_beta` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_alpha` | `float` | Positive shape parameter of the gamma distribution. † |
+| `_beta` | `float` | Positive gamma scale parameter; the mean is alpha × beta, so beta is not a rate. † |
 
 **LMX result type:** `float`.
 
@@ -63435,7 +63411,7 @@ audio\dsp\liquid_dsp\randgammaf_cdf(input__x input__alpha input__beta)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [randgamma.c:98](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L98) · [liquid.h:10536](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10536)
+Source: [randgamma.c:98](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L98) · [liquid.h:10536](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10536) · [randgamma.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/random/src/randgamma.c#L33)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: randgammaf_cdf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10536)
 
@@ -63447,9 +63423,9 @@ Source: [randgamma.c:98](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_alpha` | `float` | — |
-| `_beta` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_alpha` | `float` | Positive shape parameter of the gamma distribution. † |
+| `_beta` | `float` | Positive gamma scale parameter; the mean is alpha × beta, so beta is not a rate. † |
 
 **LMX result type:** `float`.
 
@@ -63469,7 +63445,7 @@ audio\dsp\liquid_dsp\randgammaf_pdf(input__x input__alpha input__beta)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [randgamma.c:65](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L65) · [liquid.h:10535](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10535)
+Source: [randgamma.c:65](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L65) · [liquid.h:10535](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10535) · [randgamma.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/random/src/randgamma.c#L33)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: randgammaf_pdf](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10535)
 
@@ -63481,8 +63457,8 @@ Source: [randgamma.c:65](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_m` | `float` | — |
-| `_omega` | `float` | — |
+| `_m` | `float` | Nakagami shape parameter, at least 0.5. † |
+| `_omega` | `float` | Positive mean squared amplitude (spread) of the Nakagami distribution. † |
 
 **LMX result type:** `float`.
 
@@ -63516,9 +63492,9 @@ Source: [randnakm.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_m` | `float` | — |
-| `_omega` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_m` | `float` | Nakagami shape parameter, at least 0.5. † |
+| `_omega` | `float` | Positive mean squared amplitude (spread) of the Nakagami distribution. † |
 
 **LMX result type:** `float`.
 
@@ -63550,9 +63526,9 @@ Source: [randnakm.c:86](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_m` | `float` | — |
-| `_omega` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_m` | `float` | Nakagami shape parameter, at least 0.5. † |
+| `_omega` | `float` | Positive mean squared amplitude (spread) of the Nakagami distribution. † |
 
 **LMX result type:** `float`.
 
@@ -63612,9 +63588,9 @@ Source: [liquid.h:10491](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_eta` | `float` | — |
-| `_sig` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_eta` | `float` | Mean of the Gaussian distribution. † |
+| `_sig` | `float` | Positive standard deviation of the Gaussian distribution. † |
 
 **LMX result type:** `float`.
 
@@ -63646,9 +63622,9 @@ Source: [randn.c:100](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_eta` | `float` | — |
-| `_sig` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_eta` | `float` | Mean of the Gaussian distribution. † |
+| `_sig` | `float` | Positive standard deviation of the Gaussian distribution. † |
 
 **LMX result type:** `float`.
 
@@ -63680,8 +63656,8 @@ Source: [randn.c:84](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_K` | `float` | — |
-| `_omega` | `float` | — |
+| `_K` | `float` | Rice K-factor: ratio of deterministic-component power to scattered-component power. † |
+| `_omega` | `float` | Total mean squared amplitude of the Rice distribution. † |
 
 **LMX result type:** `float`.
 
@@ -63715,9 +63691,9 @@ Source: [randricek.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_K` | `float` | — |
-| `_omega` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_K` | `float` | Rice K-factor: ratio of deterministic-component power to scattered-component power. † |
+| `_omega` | `float` | Total mean squared amplitude of the Rice distribution. † |
 
 **LMX result type:** `float`.
 
@@ -63749,9 +63725,9 @@ Source: [randricek.c:82](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_K` | `float` | — |
-| `_omega` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_K` | `float` | Rice K-factor: ratio of deterministic-component power to scattered-component power. † |
+| `_omega` | `float` | Total mean squared amplitude of the Rice distribution. † |
 
 **LMX result type:** `float`.
 
@@ -63783,8 +63759,8 @@ Source: [randricek.c:46](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_a` | `float` | — |
-| `_b` | `float` | — |
+| `_a` | `float` | Lower endpoint of the uniform distribution interval. † |
+| `_b` | `float` | Upper endpoint of the uniform distribution interval. † |
 
 **LMX result type:** `float`.
 
@@ -63818,9 +63794,9 @@ Source: [rand.c:56](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_a` | `float` | — |
-| `_b` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_a` | `float` | Lower endpoint of the uniform distribution interval. † |
+| `_b` | `float` | Upper endpoint of the uniform distribution interval. † |
 
 **LMX result type:** `float`.
 
@@ -63852,9 +63828,9 @@ Source: [rand.c:82](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_a` | `float` | — |
-| `_b` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_a` | `float` | Lower endpoint of the uniform distribution interval. † |
+| `_b` | `float` | Upper endpoint of the uniform distribution interval. † |
 
 **LMX result type:** `float`.
 
@@ -63886,9 +63862,9 @@ Source: [rand.c:68](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_alpha` | `float` | — |
-| `_beta` | `float` | — |
-| `_gamma` | `float` | — |
+| `_alpha` | `float` | Positive Weibull shape exponent. † |
+| `_beta` | `float` | Positive Weibull scale, multiplying the unit-scale random variable. † |
+| `_gamma` | `float` | Weibull location shift added to the nonnegative scaled variable. † |
 
 **LMX result type:** `float`.
 
@@ -63922,10 +63898,10 @@ Source: [randweib.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_a` | `float` | — |
-| `_b` | `float` | — |
-| `_g` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_a` | `float` | Positive Weibull shape exponent. † |
+| `_b` | `float` | Positive Weibull scale, multiplying the unit-scale random variable. † |
+| `_g` | `float` | Weibull location shift added to the nonnegative scaled variable. † |
 
 **LMX result type:** `float`.
 
@@ -63957,10 +63933,10 @@ Source: [randweib.c:79](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
-| `_a` | `float` | — |
-| `_b` | `float` | — |
-| `_g` | `float` | — |
+| `_x` | `float` | Point at which the probability density or cumulative distribution is evaluated. † |
+| `_a` | `float` | Positive Weibull shape exponent. † |
+| `_b` | `float` | Positive Weibull scale, multiplying the unit-scale random variable. † |
+| `_g` | `float` | Weibull location shift added to the nonnegative scaled variable. † |
 
 **LMX result type:** `float`.
 
@@ -69056,8 +69032,8 @@ Source: [liquid.h:5011](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@uchar` | — |
-| `_len` | `uint` | — |
+| `_x` | `@uchar` | Byte array scrambled or unscrambled in place by the fixed whitening sequence. † |
+| `_len` | `uint` | Number of bytes scrambled or unscrambled. † |
 
 ```c
 void scramble_data ( unsigned char * _x , unsigned int _len )
@@ -69089,7 +69065,7 @@ Source: [scramble.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `float` | — |
+| `_x` | `float` | Argument of normalized sinc, sin(pi × x)/(pi × x), with its continuous value at zero. † |
 
 **LMX result type:** `float`.
 
@@ -69459,11 +69435,11 @@ Source: [liquid.h:8683](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 |---|---|---|
 | `_A` | `smatrixb` | Sparse matrix object. † |
 | `_x` | `@float` | input vector [size: mx x nx ] |
-| `_mx` | `uint` | — |
-| `_nx` | `uint` | — |
+| `_mx` | `uint` | Number of rows in the dense input matrix X; must match the sparse matrix column count. † |
+| `_nx` | `uint` | Number of columns in the dense input matrix X. † |
 | `_y` | `@float` | output vector [size: my x ny ] |
-| `_my` | `uint` | — |
-| `_ny` | `uint` | — |
+| `_my` | `uint` | Number of rows in the dense output Y = A × X; must match the sparse matrix row count. † |
+| `_ny` | `uint` | Number of dense output columns, equal to nx. † |
 
 **LMX result type:** `int`.
 
@@ -74290,7 +74266,7 @@ Source: [liquid.h:7374](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `symstreamcf` | Modulated symbol-stream generator state. † |
-| `_ms` | `int` | — |
+| `_ms` | `int` | Modulation-scheme identifier, such as QPSK or a QAM constellation. † |
 
 **LMX result type:** `int`.
 
@@ -74808,7 +74784,7 @@ Source: [liquid.h:7459](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `symstreamrcf` | Modulated symbol-stream generator state. † |
-| `_ms` | `int` | — |
+| `_ms` | `int` | Modulation-scheme identifier, such as QPSK or a QAM constellation. † |
 
 **LMX result type:** `int`.
 
@@ -75305,7 +75281,7 @@ Source: [liquid.h:5496](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `symsync_crcf` | Symbol-timing recovery state: input/output samples per symbol, accumulated phase and rate, timing-error loop filter, lock state and matched/derivative polyphase filters. |
-| `_del` | `float` | — |
+| `_del` | `float` | Positive internal timing-step increment used by the symbol synchronizer. † |
 
 **LMX result type:** `int`.
 
@@ -75404,7 +75380,7 @@ Source: [liquid.h:5509](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `symsync_crcf` | Symbol-timing recovery state: input/output samples per symbol, accumulated phase and rate, timing-error loop filter, lock state and matched/derivative polyphase filters. |
-| `_rate` | `float` | — |
+| `_rate` | `float` | Positive internal resampling-rate setting of the symbol synchronizer. † |
 
 **LMX result type:** `int`.
 
@@ -75899,7 +75875,7 @@ Source: [liquid.h:5496](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `symsync_rrrf` | Symbol-timing recovery state: input/output samples per symbol, accumulated phase and rate, timing-error loop filter, lock state and matched/derivative polyphase filters. |
-| `_del` | `float` | — |
+| `_del` | `float` | Positive internal timing-step increment used by the symbol synchronizer. † |
 
 **LMX result type:** `int`.
 
@@ -75998,7 +75974,7 @@ Source: [liquid.h:5509](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `symsync_rrrf` | Symbol-timing recovery state: input/output samples per symbol, accumulated phase and rate, timing-error loop filter, lock state and matched/derivative polyphase filters. |
-| `_rate` | `float` | — |
+| `_rate` | `float` | Positive internal resampling-rate setting of the symbol synchronizer. † |
 
 **LMX result type:** `int`.
 
@@ -77243,7 +77219,7 @@ Source: [liquid.h:7728](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `synth_crcf` | Waveform-synthesis oscillator state: phase and frequency, synthesis lookup table/index, interpolation samples and phase/frequency tracking gains. |
-| `_df` | `float` | — |
+| `_df` | `float` | Increment added to the current phase-step frequency, in radians per sample. † |
 
 ```c
 void synth_crcf_adjust_frequency ( synth_crcf _q , float _df )
@@ -77272,7 +77248,7 @@ Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `synth_crcf` | Waveform-synthesis oscillator state: phase and frequency, synthesis lookup table/index, interpolation samples and phase/frequency tracking gains. |
-| `_dphi` | `float` | — |
+| `_dphi` | `float` | Phase adjustment added in radians. † |
 
 ```c
 void synth_crcf_adjust_phase ( synth_crcf _q , float _dphi )
@@ -77300,8 +77276,8 @@ Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_table` | `@const_liquid_float_complex` | — |
-| `_length` | `uint` | — |
+| `_table` | `@const_liquid_float_complex` | Input complex waveform/spreading-code table copied into the synthesizer. † |
+| `_length` | `uint` | Number of complex samples in one synthesizer table cycle. † |
 
 **LMX result type:** `synth_crcf`.
 
@@ -77321,8 +77297,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: synth_crcf_create](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
 
 
@@ -77334,8 +77308,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `synth_crcf` | Waveform-synthesis oscillator state: phase and frequency, synthesis lookup table/index, interpolation samples and phase/frequency tracking gains. |
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Received complex block of one table length to correlate with the spreading waveform. † |
+| `_y` | `@liquid_float_complex` | Receives the waveform-energy-normalized correlation of the input block with the current spreading alignment. † |
 
 ```c
 void synth_crcf_despread ( synth_crcf _q , liquid_float_complex * _x , liquid_float_complex * _y )
@@ -77364,10 +77338,10 @@ Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `synth_crcf` | Waveform-synthesis oscillator state: phase and frequency, synthesis lookup table/index, interpolation samples and phase/frequency tracking gains. |
-| `_x` | `@liquid_float_complex` | — |
-| `_early` | `@liquid_float_complex` | — |
-| `_punctual` | `@liquid_float_complex` | — |
-| `_late` | `@liquid_float_complex` | — |
+| `_x` | `@liquid_float_complex` | Received complex block of one table length to correlate with the spreading waveform. † |
+| `_early` | `@liquid_float_complex` | Output normalized correlation at the early spreading-code alignment. † |
+| `_punctual` | `@liquid_float_complex` | Output normalized correlation at the current spreading-code alignment. † |
+| `_late` | `@liquid_float_complex` | Output normalized correlation at the late spreading-code alignment. † |
 
 ```c
 void synth_crcf_despread_triple ( synth_crcf _q , liquid_float_complex * _x , liquid_float_complex * _early , liquid_float_complex * _punctual , liquid_float_complex * _late )
@@ -77606,9 +77580,9 @@ Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `synth_crcf` | Waveform-synthesis oscillator state: phase and frequency, synthesis lookup table/index, interpolation samples and phase/frequency tracking gains. |
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Input complex sample or sample vector to multiply by the synthesizer waveform or its conjugate. † |
+| `_y` | `@liquid_float_complex` | Output mixed complex sample or sample vector. † |
+| `_n` | `uint` | Number of samples mixed, advancing the synthesizer once per sample. † |
 
 ```c
 void synth_crcf_mix_block_down ( synth_crcf _q , liquid_float_complex * _x , liquid_float_complex * _y , unsigned int _n )
@@ -77639,9 +77613,9 @@ Source: [liquid.h:10078](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `synth_crcf` | Waveform-synthesis oscillator state: phase and frequency, synthesis lookup table/index, interpolation samples and phase/frequency tracking gains. |
-| `_x` | `@liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
-| `_n` | `uint` | — |
+| `_x` | `@liquid_float_complex` | Input complex sample or sample vector to multiply by the synthesizer waveform or its conjugate. † |
+| `_y` | `@liquid_float_complex` | Output mixed complex sample or sample vector. † |
+| `_n` | `uint` | Number of samples mixed, advancing the synthesizer once per sample. † |
 
 ```c
 void synth_crcf_mix_block_up ( synth_crcf _q , liquid_float_complex * _x , liquid_float_complex * _y , unsigned int _n )
@@ -77672,8 +77646,8 @@ Source: [liquid.h:10072](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `synth_crcf` | Waveform-synthesis oscillator state: phase and frequency, synthesis lookup table/index, interpolation samples and phase/frequency tracking gains. |
-| `_x` | `liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `liquid_float_complex` | Input complex sample or sample vector to multiply by the synthesizer waveform or its conjugate. † |
+| `_y` | `@liquid_float_complex` | Output mixed complex sample or sample vector. † |
 
 ```c
 void synth_crcf_mix_down ( synth_crcf _q , liquid_float_complex _x , liquid_float_complex * _y )
@@ -77704,8 +77678,8 @@ Source: [liquid.h:10069](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `synth_crcf` | Waveform-synthesis oscillator state: phase and frequency, synthesis lookup table/index, interpolation samples and phase/frequency tracking gains. |
-| `_x` | `liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `liquid_float_complex` | Input complex sample or sample vector to multiply by the synthesizer waveform or its conjugate. † |
+| `_y` | `@liquid_float_complex` | Output mixed complex sample or sample vector. † |
 
 ```c
 void synth_crcf_mix_up ( synth_crcf _q , liquid_float_complex _x , liquid_float_complex * _y )
@@ -77736,7 +77710,7 @@ Source: [liquid.h:10066](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `synth_crcf` | Waveform-synthesis oscillator state: phase and frequency, synthesis lookup table/index, interpolation samples and phase/frequency tracking gains. |
-| `_bandwidth` | `float` | — |
+| `_bandwidth` | `float` | Positive loop gain: the frequency correction uses this value and the phase correction uses its square root. † |
 
 ```c
 void synth_crcf_pll_set_bandwidth ( synth_crcf _q , float _bandwidth )
@@ -77767,7 +77741,7 @@ Source: [liquid.h:10062](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `synth_crcf` | Waveform-synthesis oscillator state: phase and frequency, synthesis lookup table/index, interpolation samples and phase/frequency tracking gains. |
-| `_dphi` | `float` | — |
+| `_dphi` | `float` | Measured phase error in radians used to correct synthesizer frequency and phase. † |
 
 ```c
 void synth_crcf_pll_step ( synth_crcf _q , float _dphi )
@@ -77824,7 +77798,7 @@ Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `synth_crcf` | Waveform-synthesis oscillator state: phase and frequency, synthesis lookup table/index, interpolation samples and phase/frequency tracking gains. |
-| `_f` | `float` | — |
+| `_f` | `float` | Phase increment per synthesizer step, in radians per sample. † |
 
 ```c
 void synth_crcf_set_frequency ( synth_crcf _q , float _f )
@@ -77853,7 +77827,7 @@ Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `synth_crcf` | Waveform-synthesis oscillator state: phase and frequency, synthesis lookup table/index, interpolation samples and phase/frequency tracking gains. |
-| `_phi` | `float` | — |
+| `_phi` | `float` | Synthesizer phase angle in radians. † |
 
 ```c
 void synth_crcf_set_phase ( synth_crcf _q , float _phi )
@@ -77882,8 +77856,8 @@ Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ce
 | Name | LMX type | Meaning |
 |---|---|---|
 | `_q` | `synth_crcf` | Waveform-synthesis oscillator state: phase and frequency, synthesis lookup table/index, interpolation samples and phase/frequency tracking gains. |
-| `_x` | `liquid_float_complex` | — |
-| `_y` | `@liquid_float_complex` | — |
+| `_x` | `liquid_float_complex` | Single complex symbol multiplied by a full cycle of the spreading waveform. † |
+| `_y` | `@liquid_float_complex` | Output spreading sequence containing one table-length block of complex samples. † |
 
 ```c
 void synth_crcf_spread ( synth_crcf _q , liquid_float_complex _x , liquid_float_complex * _y )
@@ -78268,8 +78242,8 @@ Source: [liquid.h:1258](https://github.com/jgaeddert/liquid-dsp/blob/10041f70ceb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_x` | `@uchar` | — |
-| `_len` | `uint` | — |
+| `_x` | `@uchar` | Byte array scrambled or unscrambled in place by the fixed whitening sequence. † |
+| `_len` | `uint` | Number of bytes scrambled or unscrambled. † |
 
 ```c
 void unscramble_data ( unsigned char * _x , unsigned int _len )
@@ -78286,8 +78260,6 @@ audio\dsp\liquid_dsp\unscramble_data(input__x input__len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [liquid.h:10566](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10566)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: unscramble_data](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10566)
 

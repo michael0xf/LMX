@@ -15,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `yuv_color_space` | `@const_SharpYuvColorSpace` | — |
-| `matrix` | `@SharpYuvConversionMatrix` | — |
+| `yuv_color_space` | `@const_SharpYuvColorSpace` | Определение цветового пространства YUV с коэффициентами яркости, разрядностью отсчётов и диапазоном. † |
+| `matrix` | `@SharpYuvConversionMatrix` | Буфер для вычисленных коэффициентов преобразования RGB в YUV. † |
 
 ```c
 SHARPYUV_EXTERN void SharpYuvComputeConversionMatrix ( const SharpYuvColorSpace * yuv_color_space , SharpYuvConversionMatrix * matrix )
@@ -93,22 +93,22 @@ image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r_ptr` | `const_void_ptr` | — |
-| `g_ptr` | `const_void_ptr` | — |
-| `b_ptr` | `const_void_ptr` | — |
-| `rgb_step` | `int` | — |
-| `rgb_stride` | `int` | — |
-| `rgb_bit_depth` | `int` | — |
-| `y_ptr` | `@` | — |
-| `y_stride` | `int` | — |
-| `u_ptr` | `@` | — |
-| `u_stride` | `int` | — |
-| `v_ptr` | `@` | — |
-| `v_stride` | `int` | — |
-| `yuv_bit_depth` | `int` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
-| `options` | `@const_SharpYuvOptions` | — |
+| `r_ptr` | `const_void_ptr` | Входные отсчёты красного канала в 8- либо 16-битных элементах согласно rgb_bit_depth. † |
+| `g_ptr` | `const_void_ptr` | Входные отсчёты зелёного канала в 8- либо 16-битных элементах согласно rgb_bit_depth. † |
+| `b_ptr` | `const_void_ptr` | Входные отсчёты синего канала в 8- либо 16-битных элементах согласно rgb_bit_depth. † |
+| `rgb_step` | `int` | Расстояние в байтах между соседними по горизонтали входными пикселями каждого RGB-канала. † |
+| `rgb_stride` | `int` | Расстояние в байтах между последовательными входными строками каждого RGB-канала. † |
+| `rgb_bit_depth` | `int` | Разрядность входной RGB-компоненты: 8, 10, 12 либо 16 бит. † |
+| `y_ptr` | `@` | Выходные отсчёты яркости, хранимые согласно yuv_bit_depth. † |
+| `y_stride` | `int` | Расстояние в байтах между строками выходной плоскости яркости. † |
+| `u_ptr` | `@` | Выходные отсчёты цветности U, хранимые согласно yuv_bit_depth. † |
+| `u_stride` | `int` | Расстояние в байтах между строками выходной плоскости цветности U. † |
+| `v_ptr` | `@` | Выходные отсчёты цветности V, хранимые согласно yuv_bit_depth. † |
+| `v_stride` | `int` | Расстояние в байтах между строками выходной плоскости цветности V. † |
+| `yuv_bit_depth` | `int` | Разрядность выходной YUV-компоненты: 8, 10 либо 12 бит. † |
+| `width` | `int` | Ширина изображения в пикселях до прореживания цветности. † |
+| `height` | `int` | Высота изображения в пикселях до прореживания цветности. † |
+| `options` | `@const_SharpYuvOptions` | Настройки преобразования, выбирающие матрицу RGB в YUV и передаточную функцию. † |
 
 **Тип результата LMX:** `int`.
 
@@ -128,8 +128,6 @@ image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr inp
 
 Источник: [sharpyuv.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L168)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
@@ -140,7 +138,7 @@ image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matrix_type` | `SharpYuvMatrixType` | — |
+| `matrix_type` | `SharpYuvMatrixType` | Идентификатор выбираемой предопределённой матрицы цветового пространства YUV. † |
 
 **Тип результата LMX:** `@const_SharpYuvConversionMatrix`.
 
@@ -202,8 +200,8 @@ image\libwebp\SharpYuvGetVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `yuv_matrix` | `@const_SharpYuvConversionMatrix` | — |
-| `options` | `@SharpYuvOptions` | — |
+| `yuv_matrix` | `@const_SharpYuvConversionMatrix` | Матрица коэффициентов RGB в YUV, сохраняемая в настройках преобразования. † |
+| `options` | `@SharpYuvOptions` | Объект настроек, инициализируемый матрицей и передаточной функцией по умолчанию. † |
 
 **Тип результата LMX:** `int`.
 
@@ -235,9 +233,9 @@ image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_SharpYuvConversionMatrix` | — |
-| `arg2` | `@SharpYuvOptions` | — |
-| `arg3` | `int` | — |
+| `arg1` | `@const_SharpYuvConversionMatrix` | Матрица коэффициентов RGB в YUV, сохраняемая в настройках преобразования. † |
+| `arg2` | `@SharpYuvOptions` | Объект настроек, инициализируемый матрицей и передаточной функцией по умолчанию. † |
+| `arg3` | `int` | Версия ABI вызывающего кода для проверки совместимости с подключённой библиотекой SharpYuv. † |
 
 **Тип результата LMX:** `int`.
 
@@ -257,7 +255,7 @@ image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sharpyuv.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L156) · [sharpyuv.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L157)
+Источник: [sharpyuv.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L156) · [sharpyuv.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L157) · [sharpyuv.c:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.c#L495)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
@@ -468,8 +466,8 @@ image\libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_WebPData` | Описание байтового буфера WebP с данными и длиной. † |
-| `arg2` | `@const_WebPAnimDecoderOptions` | — |
-| `arg3` | `int` | — |
+| `arg2` | `@const_WebPAnimDecoderOptions` | Настройки декодера анимации, включая выходной цветовой режим и использование потоков. † |
+| `arg3` | `int` | Версия ABI вызывающего кода, сверяемая с подключённой библиотекой WebP. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WebPAnimDecoder`.
 
@@ -501,7 +499,7 @@ image\libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_options` | `@WebPAnimDecoderOptions` | — |
+| `dec_options` | `@WebPAnimDecoderOptions` | Настройки декодера анимации, включая выходной цветовой режим и использование потоков. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -533,8 +531,8 @@ image\libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@WebPAnimDecoderOptions` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@WebPAnimDecoderOptions` | Настройки декодера анимации, включая выходной цветовой режим и использование потоков. † |
+| `arg2` | `int` | Версия ABI вызывающего кода, сверяемая с подключённой библиотекой WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -554,7 +552,7 @@ image\libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [demux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L263) · [demux.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L264)
+Источник: [demux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L263) · [demux.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L264) · [anim_decode.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/demux/anim_decode.c#L64)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
@@ -835,8 +833,8 @@ image\libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
 |---|---|---|
 | `arg1` | `int` | Ширина изображения WebP. † |
 | `arg2` | `int` | Высота изображения WebP. † |
-| `arg3` | `@const_WebPAnimEncoderOptions` | — |
-| `arg4` | `int` | — |
+| `arg3` | `@const_WebPAnimEncoderOptions` | Настройки кодера анимации, управляющие повтором, ключевыми кадрами, сжатием и сообщениями. † |
+| `arg4` | `int` | Версия ABI вызывающего кода, сверяемая с подключённой библиотекой WebP. † |
 
 **Тип результата LMX:** `@WebPAnimEncoder`.
 
@@ -868,7 +866,7 @@ image\libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc_options` | `@WebPAnimEncoderOptions` | — |
+| `enc_options` | `@WebPAnimEncoderOptions` | Настройки кодера анимации, управляющие повтором, ключевыми кадрами, сжатием и сообщениями. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -900,8 +898,8 @@ image\libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@WebPAnimEncoderOptions` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@WebPAnimEncoderOptions` | Настройки кодера анимации, управляющие повтором, ключевыми кадрами, сжатием и сообщениями. † |
+| `arg2` | `int` | Версия ABI вызывающего кода, сверяемая с подключённой библиотекой WebP. † |
 
 **Тип результата LMX:** `int`.
 
@@ -921,7 +919,7 @@ image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L454) · [mux.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L455)
+Источник: [mux.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L454) · [mux.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L455) · [anim_encode.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/anim_encode.c#L186)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
@@ -981,7 +979,7 @@ image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
-| `background_rgb` | `uint32_t` | — |
+| `background_rgb` | `uint32_t` | Цвет фона, упакованный в 24-битную тройку RGB, для смешивания прозрачных пикселей. † |
 
 ```c
 WEBP_EXTERN void WebPBlendAlpha ( WebPPicture * picture , uint32_t background_rgb )
@@ -1074,9 +1072,9 @@ image\libwebp\WebPConfigInit(input_config)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@WebPConfig` | Параметры кодирования WebP и настройки качества. † |
-| `arg2` | `WebPPreset` | — |
-| `arg3` | `float` | — |
-| `arg4` | `int` | — |
+| `arg2` | `WebPPreset` | Пресет содержимого изображения для начальной настройки кодера. † |
+| `arg3` | `float` | Начальный коэффициент качества кодирования для выбранного пресета. † |
+| `arg4` | `int` | Версия ABI вызывающего кода, сверяемая с подключённой библиотекой WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -1112,7 +1110,7 @@ image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `config` | `@WebPConfig` | Параметры кодирования WebP и настройки качества. † |
-| `level` | `int` | — |
+| `level` | `int` | Уровень затрат сжатия без потерь: от 0 для самого быстрого кодирования до 9 для наибольшего сжатия. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -1145,8 +1143,8 @@ image\libwebp\WebPConfigLosslessPreset(input_config input_level)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `config` | `@WebPConfig` | Параметры кодирования WebP и настройки качества. † |
-| `preset` | `WebPPreset` | — |
-| `quality` | `float` | — |
+| `preset` | `WebPPreset` | Пресет содержимого изображения для начальной настройки кодера. † |
+| `quality` | `float` | Начальный коэффициент качества кодирования для выбранного пресета. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -1382,9 +1380,9 @@ image\libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
 | `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `output_buffer` | `@uint8_t` | — |
+| `output_buffer` | `@uint8_t` | Выделенный вызывающим кодом буфер для декодированных пикселей в порядке каналов выбранной функции. † |
 | `output_buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `output_buffer`. † |
-| `output_stride` | `int` | — |
+| `output_stride` | `int` | Расстояние в байтах между последовательными строками выходного буфера пикселей. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1486,9 +1484,9 @@ image\libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
 | `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `output_buffer` | `@uint8_t` | — |
+| `output_buffer` | `@uint8_t` | Выделенный вызывающим кодом буфер для декодированных пикселей в порядке каналов выбранной функции. † |
 | `output_buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `output_buffer`. † |
-| `output_stride` | `int` | — |
+| `output_stride` | `int` | Расстояние в байтах между последовательными строками выходного буфера пикселей. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1520,9 +1518,9 @@ image\libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer 
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
 | `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `output_buffer` | `@uint8_t` | — |
+| `output_buffer` | `@uint8_t` | Выделенный вызывающим кодом буфер для декодированных пикселей в порядке каналов выбранной функции. † |
 | `output_buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `output_buffer`. † |
-| `output_stride` | `int` | — |
+| `output_stride` | `int` | Расстояние в байтах между последовательными строками выходного буфера пикселей. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1624,9 +1622,9 @@ image\libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
 | `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `output_buffer` | `@uint8_t` | — |
+| `output_buffer` | `@uint8_t` | Выделенный вызывающим кодом буфер для декодированных пикселей в порядке каналов выбранной функции. † |
 | `output_buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `output_buffer`. † |
-| `output_stride` | `int` | — |
+| `output_stride` | `int` | Расстояние в байтах между последовательными строками выходного буфера пикселей. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1660,9 +1658,9 @@ image\libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer 
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
 | `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `output_buffer` | `@uint8_t` | — |
+| `output_buffer` | `@uint8_t` | Выделенный вызывающим кодом буфер для декодированных пикселей в порядке каналов выбранной функции. † |
 | `output_buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `output_buffer`. † |
-| `output_stride` | `int` | — |
+| `output_stride` | `int` | Расстояние в байтах между последовательными строками выходного буфера пикселей. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1700,8 +1698,8 @@ image\libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer i
 | `height` | `@int` | Высота изображения WebP. † |
 | `u` | `@@uint8_t` | Плоскость цветности U декодированного изображения. † |
 | `v` | `@@uint8_t` | Плоскость цветности V декодированного изображения. † |
-| `stride` | `@int` | — |
-| `uv_stride` | `@int` | — |
+| `stride` | `@int` | Принимает расстояние в байтах между последовательными строками декодированной плоскости яркости. † |
+| `uv_stride` | `@int` | Принимает общее расстояние в байтах между последовательными строками плоскостей цветности U и V. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1737,13 +1735,13 @@ image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height 
 | `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `luma` | `@uint8_t` | Плоскость яркости декодированного изображения. † |
 | `luma_size` | `size_t` | Длина или размер данных, на которые ссылается `luma`. † |
-| `luma_stride` | `int` | — |
+| `luma_stride` | `int` | Расстояние в байтах между строками целевой плоскости яркости. † |
 | `u` | `@uint8_t` | Плоскость цветности U декодированного изображения. † |
 | `u_size` | `size_t` | Длина или размер данных, на которые ссылается `u`. † |
-| `u_stride` | `int` | — |
+| `u_stride` | `int` | Расстояние в байтах между строками целевой плоскости цветности U. † |
 | `v` | `@uint8_t` | Плоскость цветности V декодированного изображения. † |
 | `v_size` | `size_t` | Длина или размер данных, на которые ссылается `v`. † |
-| `v_stride` | `int` | — |
+| `v_stride` | `int` | Расстояние в байтах между строками целевой плоскости цветности V. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1838,8 +1836,8 @@ image\libwebp\WebPDemuxDelete(input_dmux)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dmux` | `@const_WebPDemuxer` | Состояние демультиплексора контейнера WebP. † |
-| `fourcc` | `const_char_array_4_parameter` | — |
-| `chunk_number` | `int` | — |
+| `fourcc` | `const_char_array_4_parameter` | Четырёхбайтный идентификатор блока, например ICCP, EXIF либо XMP с пробелом в конце. † |
+| `chunk_number` | `int` | Номер вхождения требуемого блока, начиная с единицы, либо ноль для последнего вхождения. † |
 | `iter` | `@WebPChunkIterator` | Итератор по блокам контейнера WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
@@ -1873,7 +1871,7 @@ image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dmux` | `@const_WebPDemuxer` | Состояние демультиплексора контейнера WebP. † |
-| `frame_number` | `int` | — |
+| `frame_number` | `int` | Номер кадра анимации, начиная с единицы, либо ноль для последнего кадра. † |
 | `iter` | `@WebPIterator` | Итератор по кадрам контейнера изображений WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
@@ -1907,7 +1905,7 @@ image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dmux` | `@const_WebPDemuxer` | Состояние демультиплексора контейнера WebP. † |
-| `feature` | `WebPFormatFeature` | — |
+| `feature` | `WebPFormatFeature` | Запрашиваемое свойство контейнера, например размеры холста, число повторов либо флаги формата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1940,9 +1938,9 @@ image\libwebp\WebPDemuxGetI(input_dmux input_feature)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_WebPData` | Описание байтового буфера WebP с данными и длиной. † |
-| `arg2` | `int` | — |
-| `arg3` | `@WebPDemuxState` | — |
-| `arg4` | `int` | — |
+| `arg2` | `int` | Ненулевое значение разрешает создавать демультиплексор по неполным данным контейнера. † |
+| `arg3` | `@WebPDemuxState` | Принимает состояние разбора контейнера: ход чтения заголовка, завершение либо ошибку. † |
+| `arg4` | `int` | Версия ABI вызывающего кода, сверяемая с подключённой библиотекой WebP. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WebPDemuxer`.
 
@@ -2039,7 +2037,7 @@ image\libwebp\WebPDemuxNextFrame(input_iter)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `@const_WebPData` | Описание байтового буфера WebP с данными и длиной. † |
-| `state` | `@WebPDemuxState` | — |
+| `state` | `@WebPDemuxState` | Принимает состояние разбора контейнера: ход чтения заголовка, завершение либо ошибку. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WEBP_INLINE_WebPDemuxer`.
 
@@ -2230,11 +2228,11 @@ image\libwebp\WebPEncode(input_config input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bgr` | `const_uint8_t_ptr` | — |
+| `bgr` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов BGR. † |
 | `width` | `int` | Ширина изображения WebP. † |
 | `height` | `int` | Высота изображения WebP. † |
-| `stride` | `int` | — |
-| `quality_factor` | `float` | — |
+| `stride` | `int` | Расстояние в байтах между последовательными строками входных пикселей. † |
+| `quality_factor` | `float` | Качество сжатия с потерями от 0 до 100: большие значения сохраняют больше деталей. † |
 | `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
@@ -2265,11 +2263,11 @@ image\libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bgra` | `const_uint8_t_ptr` | — |
+| `bgra` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов BGRA. † |
 | `width` | `int` | Ширина изображения WebP. † |
 | `height` | `int` | Высота изображения WebP. † |
-| `stride` | `int` | — |
-| `quality_factor` | `float` | — |
+| `stride` | `int` | Расстояние в байтах между последовательными строками входных пикселей. † |
+| `quality_factor` | `float` | Качество сжатия с потерями от 0 до 100: большие значения сохраняют больше деталей. † |
 | `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
@@ -2300,10 +2298,10 @@ image\libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bgr` | `const_uint8_t_ptr` | — |
+| `bgr` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов BGR. † |
 | `width` | `int` | Ширина изображения WebP. † |
 | `height` | `int` | Высота изображения WebP. † |
-| `stride` | `int` | — |
+| `stride` | `int` | Расстояние в байтах между последовательными строками входных пикселей. † |
 | `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
@@ -2334,10 +2332,10 @@ image\libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_str
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bgra` | `const_uint8_t_ptr` | — |
+| `bgra` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов BGRA. † |
 | `width` | `int` | Ширина изображения WebP. † |
 | `height` | `int` | Высота изображения WebP. † |
-| `stride` | `int` | — |
+| `stride` | `int` | Расстояние в байтах между последовательными строками входных пикселей. † |
 | `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
@@ -2368,10 +2366,10 @@ image\libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgb` | `const_uint8_t_ptr` | — |
+| `rgb` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов RGB. † |
 | `width` | `int` | Ширина изображения WebP. † |
 | `height` | `int` | Высота изображения WebP. † |
-| `stride` | `int` | — |
+| `stride` | `int` | Расстояние в байтах между последовательными строками входных пикселей. † |
 | `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
@@ -2404,10 +2402,10 @@ image\libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_str
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba` | `const_uint8_t_ptr` | — |
+| `rgba` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов RGBA. † |
 | `width` | `int` | Ширина изображения WebP. † |
 | `height` | `int` | Высота изображения WebP. † |
-| `stride` | `int` | — |
+| `stride` | `int` | Расстояние в байтах между последовательными строками входных пикселей. † |
 | `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
@@ -2438,11 +2436,11 @@ image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgb` | `const_uint8_t_ptr` | — |
+| `rgb` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов RGB. † |
 | `width` | `int` | Ширина изображения WebP. † |
 | `height` | `int` | Высота изображения WebP. † |
-| `stride` | `int` | — |
-| `quality_factor` | `float` | — |
+| `stride` | `int` | Расстояние в байтах между последовательными строками входных пикселей. † |
+| `quality_factor` | `float` | Качество сжатия с потерями от 0 до 100: большие значения сохраняют больше деталей. † |
 | `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
@@ -2478,11 +2476,11 @@ image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba` | `const_uint8_t_ptr` | — |
+| `rgba` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов RGBA. † |
 | `width` | `int` | Ширина изображения WebP. † |
 | `height` | `int` | Высота изображения WebP. † |
-| `stride` | `int` | — |
-| `quality_factor` | `float` | — |
+| `stride` | `int` | Расстояние в байтах между последовательными строками входных пикселей. † |
+| `quality_factor` | `float` | Качество сжатия с потерями от 0 до 100: большие значения сохраняют больше деталей. † |
 | `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
@@ -2513,7 +2511,7 @@ image\libwebp\WebPEncodeRGBA(input_rgba input_width input_height input_stride in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Буфер, выделенный функцией памяти либо декодирования WebP, для освобождения. † |
 
 ```c
 WEBP_EXTERN void WebPFree ( void * ptr )
@@ -2715,7 +2713,7 @@ image\libwebp\WebPGetEncoderVersion()
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
 | `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `features` | `@WebPBitstreamFeatures` | — |
+| `features` | `@WebPBitstreamFeatures` | Принимает свойства потока: размеры изображения, наличие прозрачности и анимации, формат. † |
 
 **Тип результата LMX:** `VP8StatusCode`.
 
@@ -2769,8 +2767,8 @@ image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
 |---|---|---|
 | `arg1` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
 | `arg2` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `arg3` | `@WebPBitstreamFeatures` | — |
-| `arg4` | `int` | — |
+| `arg3` | `@WebPBitstreamFeatures` | Принимает свойства потока: размеры изображения, наличие прозрачности и анимации, формат. † |
+| `arg4` | `int` | Версия ABI вызывающего кода, сверяемая с подключённой библиотекой WebP. † |
 
 **Тип результата LMX:** `VP8StatusCode`.
 
@@ -2926,10 +2924,10 @@ image\libwebp\WebPIAppend(input_idec input_data input_data_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `idec` | `@const_WebPIDecoder` | Состояние поэтапного декодера WebP. † |
-| `last_y` | `@int` | — |
+| `last_y` | `@int` | Принимает последнюю строку, достигнутую пошаговым декодером. † |
 | `width` | `@int` | Ширина изображения WebP. † |
 | `height` | `@int` | Высота изображения WebP. † |
-| `stride` | `@int` | — |
+| `stride` | `@int` | Принимает расстояние в байтах между строками декодированного RGB-буфера. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -2962,13 +2960,13 @@ image\libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `idec` | `@const_WebPIDecoder` | Состояние поэтапного декодера WebP. † |
-| `last_y` | `@int` | — |
+| `last_y` | `@int` | Принимает последнюю строку, достигнутую пошаговым декодером. † |
 | `u` | `@@uint8_t` | Плоскость цветности U декодированного изображения. † |
 | `v` | `@@uint8_t` | Плоскость цветности V декодированного изображения. † |
 | `width` | `@int` | Ширина изображения WebP. † |
 | `height` | `@int` | Высота изображения WebP. † |
-| `stride` | `@int` | — |
-| `uv_stride` | `@int` | — |
+| `stride` | `@int` | Принимает расстояние в байтах между последовательными строками декодированной плоскости яркости. † |
+| `uv_stride` | `@int` | Принимает общее расстояние в байтах между последовательными строками плоскостей цветности U и V. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WEBP_INLINE_uint8_t`.
 
@@ -3001,15 +2999,15 @@ image\libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `idec` | `@const_WebPIDecoder` | Состояние поэтапного декодера WebP. † |
-| `last_y` | `@int` | — |
+| `last_y` | `@int` | Принимает последнюю строку, достигнутую пошаговым декодером. † |
 | `u` | `@@uint8_t` | Плоскость цветности U декодированного изображения. † |
 | `v` | `@@uint8_t` | Плоскость цветности V декодированного изображения. † |
-| `a` | `@@uint8_t` | — |
+| `a` | `@@uint8_t` | Принимает указатель на плоскость прозрачности либо нулевой указатель при её отсутствии. † |
 | `width` | `@int` | Ширина изображения WebP. † |
 | `height` | `@int` | Высота изображения WebP. † |
-| `stride` | `@int` | — |
-| `uv_stride` | `@int` | — |
-| `a_stride` | `@int` | — |
+| `stride` | `@int` | Принимает расстояние в байтах между последовательными строками декодированной плоскости яркости. † |
+| `uv_stride` | `@int` | Принимает общее расстояние в байтах между последовательными строками плоскостей цветности U и V. † |
+| `a_stride` | `@int` | Принимает расстояние в байтах между строками плоскости прозрачности. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -3076,8 +3074,8 @@ image\libwebp\WebPIDecode(input_data input_data_size input_config)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `idec` | `@const_WebPIDecoder` | Состояние поэтапного декодера WebP. † |
-| `left` | `@int` | — |
-| `top` | `@int` | — |
+| `left` | `@int` | Принимает левую координату в пикселях области, которую уже можно отображать. † |
+| `top` | `@int` | Принимает верхнюю координату в пикселях области, которую уже можно отображать. † |
 | `width` | `@int` | Ширина изображения WebP. † |
 | `height` | `@int` | Высота изображения WebP. † |
 
@@ -3175,10 +3173,10 @@ image\libwebp\WebPINewDecoder(input_output_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `csp` | `WEBP_CSP_MODE` | — |
-| `output_buffer` | `@uint8_t` | — |
+| `csp` | `WEBP_CSP_MODE` | Выходной цветовой режим, выбирающий порядок каналов, обработку прозрачности и упаковку отсчётов. † |
+| `output_buffer` | `@uint8_t` | Необязательный заранее выделенный буфер пикселей либо ноль для внутреннего выделения при начале декодирования. † |
 | `output_buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `output_buffer`. † |
-| `output_stride` | `int` | — |
+| `output_stride` | `int` | Расстояние в байтах между последовательными строками выходного буфера пикселей. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WebPIDecoder`.
 
@@ -3214,13 +3212,13 @@ image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size
 |---|---|---|
 | `luma` | `@uint8_t` | Плоскость яркости декодированного изображения. † |
 | `luma_size` | `size_t` | Длина или размер данных, на которые ссылается `luma`. † |
-| `luma_stride` | `int` | — |
+| `luma_stride` | `int` | Расстояние в байтах между строками целевой плоскости яркости. † |
 | `u` | `@uint8_t` | Плоскость цветности U декодированного изображения. † |
 | `u_size` | `size_t` | Длина или размер данных, на которые ссылается `u`. † |
-| `u_stride` | `int` | — |
+| `u_stride` | `int` | Расстояние в байтах между строками целевой плоскости цветности U. † |
 | `v` | `@uint8_t` | Плоскость цветности V декодированного изображения. † |
 | `v_size` | `size_t` | Длина или размер данных, на которые ссылается `v`. † |
-| `v_stride` | `int` | — |
+| `v_stride` | `int` | Расстояние в байтах между строками целевой плоскости цветности V. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WebPIDecoder`.
 
@@ -3254,16 +3252,16 @@ image\libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u i
 |---|---|---|
 | `luma` | `@uint8_t` | Плоскость яркости декодированного изображения. † |
 | `luma_size` | `size_t` | Длина или размер данных, на которые ссылается `luma`. † |
-| `luma_stride` | `int` | — |
+| `luma_stride` | `int` | Расстояние в байтах между строками целевой плоскости яркости. † |
 | `u` | `@uint8_t` | Плоскость цветности U декодированного изображения. † |
 | `u_size` | `size_t` | Длина или размер данных, на которые ссылается `u`. † |
-| `u_stride` | `int` | — |
+| `u_stride` | `int` | Расстояние в байтах между строками целевой плоскости цветности U. † |
 | `v` | `@uint8_t` | Плоскость цветности V декодированного изображения. † |
 | `v_size` | `size_t` | Длина или размер данных, на которые ссылается `v`. † |
-| `v_stride` | `int` | — |
-| `a` | `@uint8_t` | — |
+| `v_stride` | `int` | Расстояние в байтах между строками целевой плоскости цветности V. † |
+| `a` | `@uint8_t` | Необязательная выходная плоскость прозрачности либо ноль при отсутствии предоставленного буфера прозрачности. † |
 | `a_size` | `size_t` | Длина или размер данных, на которые ссылается `a`. † |
-| `a_stride` | `int` | — |
+| `a_stride` | `int` | Расстояние в байтах между строками предоставленной плоскости прозрачности. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WebPIDecoder`.
 
@@ -3362,7 +3360,7 @@ image\libwebp\WebPInitDecBuffer(input_buffer)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@WebPDecBuffer` | Описание буфера декодированных пикселей WebP. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Версия ABI вызывающего кода, сверяемая с подключённой библиотекой WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -3429,7 +3427,7 @@ image\libwebp\WebPInitDecoderConfig(input_config)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@WebPDecoderConfig` | Настройки декодера WebP и описание выходных данных. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Версия ABI вызывающего кода, сверяемая с подключённой библиотекой WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -3463,7 +3461,7 @@ image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mode` | `WEBP_CSP_MODE` | — |
+| `mode` | `WEBP_CSP_MODE` | Цветовой режим, проверяемый на наличие прозрачности, предварительного умножения компонентов либо представления RGB. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3483,8 +3481,6 @@ image\libwebp\WebPIsAlphaMode(input_mode)
 
 Источник: [decode.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L171)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
@@ -3495,7 +3491,7 @@ image\libwebp\WebPIsAlphaMode(input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mode` | `WEBP_CSP_MODE` | — |
+| `mode` | `WEBP_CSP_MODE` | Цветовой режим, проверяемый на наличие прозрачности, предварительного умножения компонентов либо представления RGB. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3527,7 +3523,7 @@ image\libwebp\WebPIsPremultipliedMode(input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mode` | `WEBP_CSP_MODE` | — |
+| `mode` | `WEBP_CSP_MODE` | Цветовой режим, проверяемый на наличие прозрачности, предварительного умножения компонентов либо представления RGB. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3547,8 +3543,6 @@ image\libwebp\WebPIsRGBMode(input_mode)
 
 Источник: [decode.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L177)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
@@ -3559,7 +3553,7 @@ image\libwebp\WebPIsRGBMode(input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Число байтов выделяемого буфера, впоследствии освобождаемого через WebPFree. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_void`.
 
@@ -3613,7 +3607,7 @@ image\libwebp\WebPMalloc(input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
+| `data` | `const_uint8_t_ptr` | Очередной блок закодированных байтов WebP для добавления в записываемый буфер памяти. † |
 | `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `picture` | `@const_WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
@@ -3647,7 +3641,7 @@ image\libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@WebPMemoryWriter` | — |
+| `writer` | `@WebPMemoryWriter` | Состояние записи в память с накопленным закодированным буфером, его размером и вместимостью. † |
 
 ```c
 WEBP_EXTERN void WebPMemoryWriterClear ( WebPMemoryWriter * writer )
@@ -3677,7 +3671,7 @@ image\libwebp\WebPMemoryWriterClear(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@WebPMemoryWriter` | — |
+| `writer` | `@WebPMemoryWriter` | Состояние записи в память с накопленным закодированным буфером, его размером и вместимостью. † |
 
 ```c
 WEBP_EXTERN void WebPMemoryWriterInit ( WebPMemoryWriter * writer )
@@ -3821,8 +3815,8 @@ image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@const_WebPData` | Описание байтового буфера WebP с данными и длиной. † |
-| `arg2` | `int` | — |
-| `arg3` | `int` | — |
+| `arg2` | `int` | Ненулевое значение копирует переданные данные WebP, ноль разрешает объекту контейнера ссылаться на них. † |
+| `arg3` | `int` | Версия ABI вызывающего кода, сверяемая с подключённой библиотекой WebP. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WebPMux`.
 
@@ -4659,7 +4653,7 @@ image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Версия ABI вызывающего кода, сверяемая с подключённой библиотекой WebP. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WebPMux`.
 
@@ -4677,9 +4671,7 @@ image\libwebp\WebPNewInternal(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L108)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [mux.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L108) · [muxedit.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L37)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
@@ -4725,8 +4717,8 @@ image\libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
-| `colorspace` | `WebPEncCSP` | — |
-| `dithering` | `float` | — |
+| `colorspace` | `WebPEncCSP` | Выбор целевого цветового пространства YUV и режима прозрачности. † |
+| `dithering` | `float` | Сила дизеринга от 0 при его отсутствии до 1 при максимальной силе. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -4829,8 +4821,8 @@ image\libwebp\WebPPictureCopy(input_src input_dst)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
-| `left` | `int` | — |
-| `top` | `int` | — |
+| `left` | `int` | Левая координата требуемого прямоугольника в пикселях исходного изображения. † |
+| `top` | `int` | Верхняя координата требуемого прямоугольника в пикселях исходного изображения. † |
 | `width` | `int` | Ширина изображения WebP. † |
 | `height` | `int` | Высота изображения WebP. † |
 
@@ -4869,7 +4861,7 @@ image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width inp
 | `src` | `@const_WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `ref` | `@const_WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `metric_type` | `int` | Метрика сравнения: 0 — PSNR, 1 — SSIM, 2 — LSIM. |
-| `result` | `float_array_5_parameter` | — |
+| `result` | `float_array_5_parameter` | Пять выходных значений искажения в децибелах в порядке B, G, R, прозрачность и все каналы. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -4966,8 +4958,8 @@ image\libwebp\WebPPictureHasTransparency(input_picture)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
-| `bgr` | `const_uint8_t_ptr` | — |
-| `bgr_stride` | `int` | — |
+| `bgr` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов BGR. † |
+| `bgr_stride` | `int` | Расстояние в байтах между строками входных пикселей BGR. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5002,8 +4994,8 @@ image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
-| `bgra` | `const_uint8_t_ptr` | — |
-| `bgra_stride` | `int` | — |
+| `bgra` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов BGRA. † |
+| `bgra_stride` | `int` | Расстояние в байтах между строками входных пикселей BGRA. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5034,8 +5026,8 @@ image\libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
-| `bgrx` | `const_uint8_t_ptr` | — |
-| `bgrx_stride` | `int` | — |
+| `bgrx` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов BGRX; компонент X игнорируется. † |
+| `bgrx_stride` | `int` | Расстояние в байтах между строками входных пикселей BGRX. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5066,8 +5058,8 @@ image\libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
-| `rgb` | `const_uint8_t_ptr` | — |
-| `rgb_stride` | `int` | — |
+| `rgb` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов RGB. † |
+| `rgb_stride` | `int` | Расстояние в байтах между строками входных пикселей RGB. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5100,8 +5092,8 @@ image\libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
-| `rgba` | `const_uint8_t_ptr` | — |
-| `rgba_stride` | `int` | — |
+| `rgba` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов RGBA. † |
+| `rgba_stride` | `int` | Расстояние в байтах между строками входных пикселей RGBA. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5134,8 +5126,8 @@ image\libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
-| `rgbx` | `const_uint8_t_ptr` | — |
-| `rgbx_stride` | `int` | — |
+| `rgbx` | `const_uint8_t_ptr` | Входные пиксели с порядком компонентов RGBX; компонент X игнорируется. † |
+| `rgbx_stride` | `int` | Расстояние в байтах между строками входных пикселей RGBX. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5200,7 +5192,7 @@ image\libwebp\WebPPictureInit(input_picture)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Версия ABI вызывающего кода, сверяемая с подключённой библиотекой WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5365,8 +5357,8 @@ image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `src` | `@const_WebPPicture` | Описание изображения WebP, используемое кодером. † |
-| `left` | `int` | — |
-| `top` | `int` | — |
+| `left` | `int` | Левая координата требуемого прямоугольника в пикселях исходного изображения. † |
+| `top` | `int` | Верхняя координата требуемого прямоугольника в пикселях исходного изображения. † |
 | `width` | `int` | Ширина изображения WebP. † |
 | `height` | `int` | Высота изображения WebP. † |
 | `dst` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
@@ -5435,16 +5427,16 @@ image\libwebp\WebPPictureYUVAToARGB(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_uint8_t_ptr` | — |
-| `src_stride` | `size_t` | — |
-| `ref` | `const_uint8_t_ptr` | — |
-| `ref_stride` | `size_t` | — |
+| `src` | `const_uint8_t_ptr` | Отсчёты исходной плоскости изображения для сравнения с эталоном. † |
+| `src_stride` | `size_t` | Расстояние в байтах между строками соответствующей исходной либо эталонной плоскости. † |
+| `ref` | `const_uint8_t_ptr` | Отсчёты эталонной плоскости изображения для расчёта искажения. † |
+| `ref_stride` | `size_t` | Расстояние в байтах между строками соответствующей исходной либо эталонной плоскости. † |
 | `width` | `int` | Ширина изображения WebP. † |
 | `height` | `int` | Высота изображения WebP. † |
-| `x_step` | `size_t` | — |
+| `x_step` | `size_t` | Расстояние в байтах между соседними по горизонтали отсчётами сравниваемых плоскостей. † |
 | `type` | `int` | Метрика сравнения: 0 — PSNR, 1 — SSIM, 2 — LSIM. |
-| `distortion` | `@float` | — |
-| `result` | `@float` | — |
+| `distortion` | `@float` | Принимает исходное накопленное искажение до преобразования в итоговую метрику. † |
+| `result` | `@float` | Принимает итоговую логарифмическую метрику искажения. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 

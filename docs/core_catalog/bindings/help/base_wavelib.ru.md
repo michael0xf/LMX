@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_211e472aa0d2e50a"></a>
 ## `conv_init`
 
@@ -13,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
-| `L` | `int` | — |
+| `N` | `int` | Длина первой входной последовательности свёртки. † |
+| `L` | `int` | Длина второй входной последовательности свёртки. † |
 
 **Тип результата LMX:** `conv_object`.
 
@@ -34,8 +36,6 @@ math\transform\wavelib\conv_init(input_N input_L)
 
 Источник: [wavelib.h:74](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L74)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: conv_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L74)
 
 
@@ -46,8 +46,8 @@ math\transform\wavelib\conv_init(input_N input_L)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `cwt_object` | — |
-| `inp` | `const_double_ptr` | — |
+| `wt` | `cwt_object` | Состояние непрерывного вейвлет-преобразования с материнским вейвлетом, интервалом отсчётов, масштабами, периодами и комплексными коэффициентами. † |
+| `inp` | `const_double_ptr` | Входные отсчёты сигнала для разложения. † |
 
 ```c
 void cwt ( cwt_object wt , const double * inp )
@@ -65,8 +65,6 @@ math\transform\wavelib\cwt(input_wt input_inp)
 
 Источник: [wavelib.h:265](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L265)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: cwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L265)
 
 
@@ -77,7 +75,7 @@ math\transform\wavelib\cwt(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cwt_object` | — |
+| `object` | `cwt_object` | Состояние непрерывного вейвлет-преобразования с материнским вейвлетом, интервалом отсчётов, масштабами, периодами и комплексными коэффициентами. † |
 
 ```c
 void cwt_free ( cwt_object object )
@@ -95,8 +93,6 @@ math\transform\wavelib\cwt_free(input_object)
 
 Источник: [wavelib.h:307](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L307)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: cwt_free](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L307)
 
 
@@ -107,11 +103,11 @@ math\transform\wavelib\cwt_free(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `const_char_ptr` | — |
-| `param` | `double` | — |
-| `siglength` | `int` | — |
-| `dt` | `double` | — |
-| `J` | `int` | — |
+| `wave` | `const_char_ptr` | Имя материнского непрерывного вейвлета, например Morlet, Paul или производной Гаусса. † |
+| `param` | `double` | Параметр формы/порядка материнского вейвлета; ноль выбирает значение по умолчанию для семейства. † |
+| `siglength` | `int` | Число отсчётов исходного сигнала. † |
+| `dt` | `double` | Временной интервал между соседними входными отсчётами, задающий единицы масштабов. † |
+| `J` | `int` | Число масштабов непрерывного вейвлета; предоставленный вектор должен соответствовать созданному преобразованию. † |
 
 **Тип результата LMX:** `cwt_object`.
 
@@ -131,8 +127,6 @@ math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt 
 
 Источник: [wavelib.h:169](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L169)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: cwt_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L169)
 
 
@@ -143,7 +137,7 @@ math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `cwt_object` | — |
+| `wt` | `cwt_object` | Состояние непрерывного вейвлет-преобразования с материнским вейвлетом, интервалом отсчётов, масштабами, периодами и комплексными коэффициентами. † |
 
 ```c
 void cwt_summary ( cwt_object wt )
@@ -161,8 +155,6 @@ math\transform\wavelib\cwt_summary(input_wt)
 
 Источник: [wavelib.h:295](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L295)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: cwt_summary](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L295)
 
 
@@ -173,9 +165,9 @@ math\transform\wavelib\cwt_summary(input_wt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `denoise_object` | — |
-| `signal` | `@double` | — |
-| `denoised` | `@double` | — |
+| `obj` | `denoise_object` | Настройки подавления шума: длина сигнала, вейвлет/метод преобразования, пороговое правило и оценка шума. † |
+| `signal` | `@double` | Входные отсчёты зашумлённого сигнала. † |
+| `denoised` | `@double` | Буфер сигнала, восстановленного после пороговой обработки коэффициентов. † |
 
 ```c
 void denoise ( denoise_object obj , double * signal , double * denoised )
@@ -187,8 +179,6 @@ void denoise ( denoise_object obj , double * signal , double * denoised )
 
 Источник: [wauxlib.h:37](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L37)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -199,7 +189,7 @@ void denoise ( denoise_object obj , double * signal , double * denoised )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `denoise_object` | — |
+| `object` | `denoise_object` | Настройки подавления шума: длина сигнала, вейвлет/метод преобразования, пороговое правило и оценка шума. † |
 
 ```c
 void denoise_free ( denoise_object object )
@@ -211,8 +201,6 @@ void denoise_free ( denoise_object object )
 
 Источник: [wauxlib.h:47](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -223,9 +211,9 @@ void denoise_free ( denoise_object object )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `int` | — |
-| `J` | `int` | — |
-| `wname` | `const_char_ptr` | — |
+| `length` | `int` | Число отсчётов сигналов, обрабатываемых этим подавителем шума. † |
+| `J` | `int` | Число уровней вейвлет-разложения. † |
+| `wname` | `const_char_ptr` | Имя семейства вейвлета для выбора фильтров анализа и восстановления. † |
 
 **Тип результата LMX:** `denoise_object`.
 
@@ -239,8 +227,6 @@ denoise_object denoise_init ( int length , int J , const char * wname )
 
 Источник: [wauxlib.h:15](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L15)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -251,9 +237,9 @@ denoise_object denoise_init ( int length , int J , const char * wname )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `@double` | — |
-| `row` | `int` | — |
-| `col` | `int` | — |
+| `A` | `@double` | Матрица коэффициентов в построчном порядке для вывода. † |
+| `row` | `int` | Число строк матрицы. † |
+| `col` | `int` | Число столбцов матрицы. † |
 
 ```c
 void dispWT2Coeffs ( double * A , int row , int col )
@@ -271,8 +257,6 @@ math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
 
 Источник: [wavelib.h:285](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L285)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: dispWT2Coeffs](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L285)
 
 
@@ -283,8 +267,8 @@ math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | — |
-| `inp` | `const_double_ptr` | — |
+| `wt` | `wpt_object` | Состояние вейвлет-пакетов с выбором энтропии, оценками лучшего базиса, индексами узлов и коэффициентами пакетов. † |
+| `inp` | `const_double_ptr` | Входные отсчёты сигнала для разложения. † |
 
 ```c
 void dwpt ( wpt_object wt , const double * inp )
@@ -302,8 +286,6 @@ math\transform\wavelib\dwpt(input_wt input_inp)
 
 Источник: [wavelib.h:223](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L223)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: dwpt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L223)
 
 
@@ -314,8 +296,8 @@ math\transform\wavelib\dwpt(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `inp` | `const_double_ptr` | — |
+| `wt` | `wt_object` | Состояние одномерного вейвлет-преобразования: фильтры, длина сигнала, уровни, граничный режим, длины и хранилище коэффициентов. † |
+| `inp` | `const_double_ptr` | Входные отсчёты сигнала для разложения. † |
 
 ```c
 void dwt ( wt_object wt , const double * inp )
@@ -333,8 +315,6 @@ math\transform\wavelib\dwt(input_wt input_inp)
 
 Источник: [wavelib.h:215](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L215)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: dwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L215)
 
 
@@ -345,8 +325,8 @@ math\transform\wavelib\dwt(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `inp` | `@double` | — |
+| `wt` | `wt2_object` | Настройки двумерного преобразования: строки/столбцы входа, уровни, фильтры и смещения/размеры поддиапазонов. † |
+| `inp` | `@double` | Входная матрица отсчётов сигнала или изображения в построчном порядке. † |
 
 **Тип результата LMX:** `@double`.
 
@@ -366,8 +346,6 @@ math\transform\wavelib\dwt2(input_wt input_inp)
 
 Источник: [wavelib.h:271](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L271)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: dwt2](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L271)
 
 
@@ -378,8 +356,8 @@ math\transform\wavelib\dwt2(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
-| `sgn` | `int` | — |
+| `N` | `int` | Число отсчётов планируемого преобразования Фурье. † |
+| `sgn` | `int` | Выбор знака фазы прямого либо обратного преобразования Фурье. † |
 
 **Тип результата LMX:** `fft_object`.
 
@@ -414,8 +392,8 @@ math\transform\wavelib\fft_init(input_N input_sgn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
-| `sgn` | `int` | — |
+| `N` | `int` | Число отсчётов планируемого преобразования Фурье. † |
+| `sgn` | `int` | Выбор знака фазы прямого либо обратного преобразования Фурье. † |
 
 **Тип результата LMX:** `fft_real_object`.
 
@@ -450,7 +428,7 @@ math\transform\wavelib\fft_real_init(input_N input_sgn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Число входных отсчётов сигнала. † |
 
 **Тип результата LMX:** `int`.
 
@@ -478,8 +456,6 @@ math\transform\wavelib\getCWTScaleLength(input_N)
 
 Источник: [wavelib.h:269](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L269)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: getCWTScaleLength](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L269)
 
 
@@ -490,11 +466,11 @@ math\transform\wavelib\getCWTScaleLength(input_N)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | — |
-| `X` | `int` | — |
-| `Y` | `int` | — |
-| `coeffs` | `@double` | — |
-| `N` | `int` | — |
+| `wt` | `wpt_object` | Состояние вейвлет-пакетов с выбором энтропии, оценками лучшего базиса, индексами узлов и коэффициентами пакетов. † |
+| `X` | `int` | Уровень разложения, выбирающий ряд иерархии пакетов или дерева. † |
+| `Y` | `int` | Индекс узла на уровне разложения X, начиная с нуля. † |
+| `coeffs` | `@double` | Буфер коэффициентов выбранного узла дерева. † |
+| `N` | `int` | Число коэффициентов, копируемых из выбранного узла. † |
 
 ```c
 void getDWPTCoeffs ( wpt_object wt , int X , int Y , double * coeffs , int N )
@@ -512,8 +488,6 @@ math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input
 
 Источник: [wavelib.h:257](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L257)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: getDWPTCoeffs](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L257)
 
 
@@ -524,8 +498,8 @@ math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | — |
-| `X` | `int` | — |
+| `wt` | `wpt_object` | Состояние вейвлет-пакетов с выбором энтропии, оценками лучшего базиса, индексами узлов и коэффициентами пакетов. † |
+| `X` | `int` | Уровень разложения, выбирающий ряд иерархии пакетов или дерева. † |
 
 **Тип результата LMX:** `int`.
 
@@ -545,8 +519,6 @@ math\transform\wavelib\getDWPTNodelength(input_wt input_X)
 
 Источник: [wavelib.h:255](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L255)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: getDWPTNodelength](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L255)
 
 
@@ -557,17 +529,17 @@ math\transform\wavelib\getDWPTNodelength(input_wt input_X)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `coeff` | `@double` | — |
-| `length` | `@int` | — |
-| `ctype` | `const_char_ptr` | — |
-| `ext` | `const_char_ptr` | — |
-| `level` | `int` | — |
-| `J` | `int` | — |
-| `lpr` | `@double` | — |
-| `hpr` | `@double` | — |
-| `lf` | `int` | — |
-| `siglength` | `int` | — |
-| `reccoeff` | `@double` | — |
+| `coeff` | `@double` | Коэффициенты аппроксимации или деталей выбранного уровня восстановления. † |
+| `length` | `@int` | Вектор длин коэффициентов по уровням вейвлет-разложения. † |
+| `ctype` | `const_char_ptr` | Вид коэффициентов: appx для аппроксимации либо det для восстановления деталей. † |
+| `ext` | `const_char_ptr` | Режим продолжения границ: периодический (per) или симметричный (sym). † |
+| `level` | `int` | Уровень разложения для восстановления или доступа к коэффициентам. † |
+| `J` | `int` | Число уровней вейвлет-разложения. † |
+| `lpr` | `@double` | Коэффициенты низкочастотного фильтра восстановления. † |
+| `hpr` | `@double` | Коэффициенты высокочастотного фильтра восстановления. † |
+| `lf` | `int` | Число коэффициентов фильтров восстановления. † |
+| `siglength` | `int` | Число отсчётов исходного сигнала. † |
+| `reccoeff` | `@double` | Буфер восстановленной компоненты сигнала. † |
 
 ```c
 void getDWTRecCoeff ( double * coeff , int * length , const char * ctype , const char * ext , int level , int J , double * lpr , double * hpr , int lf , int siglength , double * reccoeff )
@@ -579,8 +551,6 @@ void getDWTRecCoeff ( double * coeff , int * length , const char * ctype , const
 
 Источник: [wauxlib.h:49](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L49)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -591,8 +561,8 @@ void getDWTRecCoeff ( double * coeff , int * length , const char * ctype , const
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `wavecoeffs` | `@double` | — |
+| `wt` | `wt_object` | Состояние одномерного вейвлет-преобразования: фильтры, длина сигнала, уровни, граничный режим, длины и хранилище коэффициентов. † |
+| `wavecoeffs` | `@double` | Аргумент совместимости, не используемый сохранённой реализацией; восстановление читает коэффициенты из wt->output. † |
 
 **Тип результата LMX:** `@double`.
 
@@ -610,9 +580,7 @@ math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [wavelib.h:219](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L219)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [wavelib.h:219](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L219) · [wavelib.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L986) · [wavelib.c:2468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L2468) · [wavelib.c:2943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L2943)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: getDWTmra](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L219)
 
@@ -624,8 +592,8 @@ math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `wavecoeffs` | `@double` | — |
+| `wt` | `wt_object` | Состояние одномерного вейвлет-преобразования: фильтры, длина сигнала, уровни, граничный режим, длины и хранилище коэффициентов. † |
+| `wavecoeffs` | `@double` | Аргумент совместимости, не используемый сохранённой реализацией; восстановление читает коэффициенты из wt->output. † |
 
 **Тип результата LMX:** `@double`.
 
@@ -643,9 +611,7 @@ math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [wavelib.h:237](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L237)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [wavelib.h:237](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L237) · [wavelib.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L986) · [wavelib.c:2468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L2468) · [wavelib.c:2943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L2943)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: getMODWTmra](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L237)
 
@@ -657,8 +623,8 @@ math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `wavecoeffs` | `@double` | — |
+| `wt` | `wt_object` | Состояние одномерного вейвлет-преобразования: фильтры, длина сигнала, уровни, граничный режим, длины и хранилище коэффициентов. † |
+| `wavecoeffs` | `@double` | Аргумент совместимости, не используемый сохранённой реализацией; восстановление читает коэффициенты из wt->output. † |
 
 **Тип результата LMX:** `@double`.
 
@@ -676,9 +642,7 @@ math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [wavelib.h:231](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L231)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [wavelib.h:231](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L231) · [wavelib.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L986) · [wavelib.c:2468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L2468) · [wavelib.c:2943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c#L2943)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: getSWTmra](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L231)
 
@@ -690,12 +654,12 @@ math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `wcoeffs` | `@double` | — |
-| `level` | `int` | — |
-| `type` | `@char` | — |
-| `rows` | `@int` | — |
-| `cols` | `@int` | — |
+| `wt` | `wt2_object` | Настройки двумерного преобразования: строки/столбцы входа, уровни, фильтры и смещения/размеры поддиапазонов. † |
+| `wcoeffs` | `@double` | Полное хранилище коэффициентов двумерного преобразования. † |
+| `level` | `int` | Уровень разложения для восстановления или доступа к коэффициентам. † |
+| `type` | `@char` | Выбор поддиапазона A, H, V или D для аппроксимации либо направленных деталей. † |
+| `rows` | `@int` | Принимает число строк выбранного поддиапазона. † |
+| `cols` | `@int` | Принимает число столбцов выбранного поддиапазона. † |
 
 **Тип результата LMX:** `@double`.
 
@@ -715,8 +679,6 @@ math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_typ
 
 Источник: [wavelib.h:283](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L283)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: getWT2Coeffs](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L283)
 
 
@@ -727,11 +689,11 @@ math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_typ
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wtree_object` | — |
-| `X` | `int` | — |
-| `Y` | `int` | — |
-| `coeffs` | `@double` | — |
-| `N` | `int` | — |
+| `wt` | `wtree_object` | Состояние вейвлет-дерева с длинами узлов по уровням и полным деревом коэффициентов разложения. † |
+| `X` | `int` | Уровень разложения, выбирающий ряд иерархии пакетов или дерева. † |
+| `Y` | `int` | Индекс узла на уровне разложения X, начиная с нуля. † |
+| `coeffs` | `@double` | Буфер коэффициентов выбранного узла дерева. † |
+| `N` | `int` | Число коэффициентов, копируемых из выбранного узла. † |
 
 ```c
 void getWTREECoeffs ( wtree_object wt , int X , int Y , double * coeffs , int N )
@@ -749,8 +711,6 @@ math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs inpu
 
 Источник: [wavelib.h:253](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L253)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: getWTREECoeffs](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L253)
 
 
@@ -761,8 +721,8 @@ math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wtree_object` | — |
-| `X` | `int` | — |
+| `wt` | `wtree_object` | Состояние вейвлет-дерева с длинами узлов по уровням и полным деревом коэффициентов разложения. † |
+| `X` | `int` | Уровень разложения, выбирающий ряд иерархии пакетов или дерева. † |
 
 **Тип результата LMX:** `int`.
 
@@ -782,8 +742,6 @@ math\transform\wavelib\getWTREENodelength(input_wt input_X)
 
 Источник: [wavelib.h:251](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L251)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: getWTREENodelength](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L251)
 
 
@@ -794,8 +752,8 @@ math\transform\wavelib\getWTREENodelength(input_wt input_X)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `cwt_object` | — |
-| `cwtop` | `@double` | — |
+| `wt` | `cwt_object` | Состояние непрерывного вейвлет-преобразования с материнским вейвлетом, интервалом отсчётов, масштабами, периодами и комплексными коэффициентами. † |
+| `cwtop` | `@double` | Буфер восстановленного сигнала во временной области. † |
 
 ```c
 void icwt ( cwt_object wt , double * cwtop )
@@ -813,8 +771,6 @@ math\transform\wavelib\icwt(input_wt input_cwtop)
 
 Источник: [wavelib.h:267](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L267)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: icwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L267)
 
 
@@ -825,8 +781,8 @@ math\transform\wavelib\icwt(input_wt input_cwtop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | — |
-| `dwtop` | `@double` | — |
+| `wt` | `wpt_object` | Состояние вейвлет-пакетов с выбором энтропии, оценками лучшего базиса, индексами узлов и коэффициентами пакетов. † |
+| `dwtop` | `@double` | Буфер восстановленного сигнала во временной области. † |
 
 ```c
 void idwpt ( wpt_object wt , double * dwtop )
@@ -844,8 +800,6 @@ math\transform\wavelib\idwpt(input_wt input_dwtop)
 
 Источник: [wavelib.h:225](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L225)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: idwpt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L225)
 
 
@@ -856,8 +810,8 @@ math\transform\wavelib\idwpt(input_wt input_dwtop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `dwtop` | `@double` | — |
+| `wt` | `wt_object` | Состояние одномерного вейвлет-преобразования: фильтры, длина сигнала, уровни, граничный режим, длины и хранилище коэффициентов. † |
+| `dwtop` | `@double` | Буфер восстановленного сигнала во временной области. † |
 
 ```c
 void idwt ( wt_object wt , double * dwtop )
@@ -875,8 +829,6 @@ math\transform\wavelib\idwt(input_wt input_dwtop)
 
 Источник: [wavelib.h:217](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L217)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: idwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L217)
 
 
@@ -887,9 +839,9 @@ math\transform\wavelib\idwt(input_wt input_dwtop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `wavecoeff` | `@double` | — |
-| `oup` | `@double` | — |
+| `wt` | `wt2_object` | Настройки двумерного преобразования: строки/столбцы входа, уровни, фильтры и смещения/размеры поддиапазонов. † |
+| `wavecoeff` | `@double` | Коэффициенты вейвлет-поддиапазонов для восстановления согласно размещению преобразования. † |
+| `oup` | `@double` | Буфер восстановленной матрицы в построчном порядке. † |
 
 ```c
 void idwt2 ( wt2_object wt , double * wavecoeff , double * oup )
@@ -907,8 +859,6 @@ math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
 
 Источник: [wavelib.h:273](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L273)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: idwt2](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L273)
 
 
@@ -919,8 +869,8 @@ math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `dwtop` | `@double` | — |
+| `wt` | `wt_object` | Состояние одномерного вейвлет-преобразования: фильтры, длина сигнала, уровни, граничный режим, длины и хранилище коэффициентов. † |
+| `dwtop` | `@double` | Буфер восстановленного сигнала во временной области. † |
 
 ```c
 void imodwt ( wt_object wt , double * dwtop )
@@ -938,8 +888,6 @@ math\transform\wavelib\imodwt(input_wt input_dwtop)
 
 Источник: [wavelib.h:235](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L235)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: imodwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L235)
 
 
@@ -950,9 +898,9 @@ math\transform\wavelib\imodwt(input_wt input_dwtop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `wavecoeff` | `@double` | — |
-| `oup` | `@double` | — |
+| `wt` | `wt2_object` | Настройки двумерного преобразования: строки/столбцы входа, уровни, фильтры и смещения/размеры поддиапазонов. † |
+| `wavecoeff` | `@double` | Коэффициенты вейвлет-поддиапазонов для восстановления согласно размещению преобразования. † |
+| `oup` | `@double` | Буфер восстановленной матрицы в построчном порядке. † |
 
 ```c
 void imodwt2 ( wt2_object wt , double * wavecoeff , double * oup )
@@ -970,8 +918,6 @@ math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
 
 Источник: [wavelib.h:281](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L281)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: imodwt2](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L281)
 
 
@@ -982,8 +928,8 @@ math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `swtop` | `@double` | — |
+| `wt` | `wt_object` | Состояние одномерного вейвлет-преобразования: фильтры, длина сигнала, уровни, граничный режим, длины и хранилище коэффициентов. † |
+| `swtop` | `@double` | Буфер восстановленного сигнала во временной области. † |
 
 ```c
 void iswt ( wt_object wt , double * swtop )
@@ -1001,8 +947,6 @@ math\transform\wavelib\iswt(input_wt input_swtop)
 
 Источник: [wavelib.h:229](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L229)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: iswt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L229)
 
 
@@ -1013,9 +957,9 @@ math\transform\wavelib\iswt(input_wt input_swtop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `wavecoeffs` | `@double` | — |
-| `oup` | `@double` | — |
+| `wt` | `wt2_object` | Настройки двумерного преобразования: строки/столбцы входа, уровни, фильтры и смещения/размеры поддиапазонов. † |
+| `wavecoeffs` | `@double` | Коэффициенты вейвлет-поддиапазонов для восстановления согласно размещению преобразования. † |
+| `oup` | `@double` | Буфер восстановленной матрицы в построчном порядке. † |
 
 ```c
 void iswt2 ( wt2_object wt , double * wavecoeffs , double * oup )
@@ -1033,8 +977,6 @@ math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
 
 Источник: [wavelib.h:277](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L277)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: iswt2](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L277)
 
 
@@ -1045,8 +987,8 @@ math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@double` | — |
-| `N` | `int` | — |
+| `x` | `@double` | Значения выборки для оценки медианного абсолютного отклонения. † |
+| `N` | `int` | Число входных отсчётов сигнала. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1060,8 +1002,6 @@ double mad ( double * x , int N )
 
 Источник: [wauxlib.h:52](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L52)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1072,8 +1012,8 @@ double mad ( double * x , int N )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `inp` | `const_double_ptr` | — |
+| `wt` | `wt_object` | Состояние одномерного вейвлет-преобразования: фильтры, длина сигнала, уровни, граничный режим, длины и хранилище коэффициентов. † |
+| `inp` | `const_double_ptr` | Входные отсчёты сигнала для разложения. † |
 
 ```c
 void modwt ( wt_object wt , const double * inp )
@@ -1091,8 +1031,6 @@ math\transform\wavelib\modwt(input_wt input_inp)
 
 Источник: [wavelib.h:233](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L233)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: modwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L233)
 
 
@@ -1103,8 +1041,8 @@ math\transform\wavelib\modwt(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `inp` | `@double` | — |
+| `wt` | `wt2_object` | Настройки двумерного преобразования: строки/столбцы входа, уровни, фильтры и смещения/размеры поддиапазонов. † |
+| `inp` | `@double` | Входная матрица отсчётов сигнала или изображения в построчном порядке. † |
 
 **Тип результата LMX:** `@double`.
 
@@ -1124,8 +1062,6 @@ math\transform\wavelib\modwt2(input_wt input_inp)
 
 Источник: [wavelib.h:279](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L279)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: modwt2](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L279)
 
 
@@ -1136,14 +1072,14 @@ math\transform\wavelib\modwt2(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signal` | `@double` | — |
-| `N` | `int` | — |
-| `J` | `int` | — |
-| `wname` | `const_char_ptr` | — |
-| `cmethod` | `const_char_ptr` | — |
-| `ext` | `const_char_ptr` | — |
-| `thresh` | `const_char_ptr` | — |
-| `denoised` | `@double` | — |
+| `signal` | `@double` | Входные отсчёты зашумлённого сигнала. † |
+| `N` | `int` | Число входных отсчётов сигнала. † |
+| `J` | `int` | Число уровней вейвлет-разложения. † |
+| `wname` | `const_char_ptr` | Имя семейства вейвлета для выбора фильтров анализа и восстановления. † |
+| `cmethod` | `const_char_ptr` | Выбор реализации свёртки: прямая либо FFT. † |
+| `ext` | `const_char_ptr` | Режим продолжения границ: периодический (per) или симметричный (sym). † |
+| `thresh` | `const_char_ptr` | Мягкое либо жёсткое пороговое правило для коэффициентов вейвлета. † |
+| `denoised` | `@double` | Буфер сигнала, восстановленного после пороговой обработки коэффициентов. † |
 
 ```c
 void modwtshrink ( double * signal , int N , int J , const char * wname , const char * cmethod , const char * ext , const char * thresh , double * denoised )
@@ -1155,8 +1091,6 @@ void modwtshrink ( double * signal , int N , int J , const char * wname , const 
 
 Источник: [wauxlib.h:35](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1167,8 +1101,8 @@ void modwtshrink ( double * signal , int N , int J , const char * wname , const 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `cwt_object` | — |
-| `pad` | `int` | — |
+| `wt` | `cwt_object` | Состояние непрерывного вейвлет-преобразования с материнским вейвлетом, интервалом отсчётов, масштабами, периодами и комплексными коэффициентами. † |
+| `pad` | `int` | Включает или отключает дополнение сигнала при непрерывном вейвлет-преобразовании. † |
 
 ```c
 void setCWTPadding ( cwt_object wt , int pad )
@@ -1186,8 +1120,6 @@ math\transform\wavelib\setCWTPadding(input_wt input_pad)
 
 Источник: [wavelib.h:263](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L263)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: setCWTPadding](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L263)
 
 
@@ -1198,11 +1130,11 @@ math\transform\wavelib\setCWTPadding(input_wt input_pad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `cwt_object` | — |
-| `scale` | `const_double_ptr` | — |
-| `J` | `int` | — |
-| `s0` | `double` | — |
-| `dj` | `double` | — |
+| `wt` | `cwt_object` | Состояние непрерывного вейвлет-преобразования с материнским вейвлетом, интервалом отсчётов, масштабами, периодами и комплексными коэффициентами. † |
+| `scale` | `const_double_ptr` | Явный список масштабов непрерывного вейвлета. † |
+| `J` | `int` | Число масштабов непрерывного вейвлета; предоставленный вектор должен соответствовать созданному преобразованию. † |
+| `s0` | `double` | Начальный/наименьший масштаб сетки масштабов. † |
+| `dj` | `double` | Параметр шага линейной или степенной сетки масштабов. † |
 
 ```c
 void setCWTScaleVector ( cwt_object wt , const double * scale , int J , double s0 , double dj )
@@ -1220,8 +1152,6 @@ math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 i
 
 Источник: [wavelib.h:261](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L261)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: setCWTScaleVector](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L261)
 
 
@@ -1232,11 +1162,11 @@ math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `cwt_object` | — |
-| `s0` | `double` | — |
-| `dj` | `double` | — |
-| `type` | `const_char_ptr` | — |
-| `power` | `int` | — |
+| `wt` | `cwt_object` | Состояние непрерывного вейвлет-преобразования с материнским вейвлетом, интервалом отсчётов, масштабами, периодами и комплексными коэффициентами. † |
+| `s0` | `double` | Начальный/наименьший масштаб сетки масштабов. † |
+| `dj` | `double` | Параметр шага линейной или степенной сетки масштабов. † |
+| `type` | `const_char_ptr` | Выбор линейной либо степенной сетки масштабов. † |
+| `power` | `int` | Основание степени для степенной сетки масштабов. † |
 
 ```c
 void setCWTScales ( cwt_object wt , double s0 , double dj , const char * type , int power )
@@ -1254,8 +1184,6 @@ math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_
 
 Источник: [wavelib.h:259](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L259)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: setCWTScales](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L259)
 
 
@@ -1266,9 +1194,9 @@ math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | — |
-| `entropy` | `const_char_ptr` | — |
-| `eparam` | `double` | — |
+| `wt` | `wpt_object` | Состояние вейвлет-пакетов с выбором энтропии, оценками лучшего базиса, индексами узлов и коэффициентами пакетов. † |
+| `entropy` | `const_char_ptr` | Выбор критерия лучшего базиса: энтропия Shannon, порог, норма или логарифмическая энергия. † |
+| `eparam` | `double` | Порог либо параметр нормы выбранного критерия пакетов; не используется у критериев без параметра. † |
 
 ```c
 void setDWPTEntropy ( wpt_object wt , const char * entropy , double eparam )
@@ -1286,8 +1214,6 @@ math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
 
 Источник: [wavelib.h:247](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L247)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: setDWPTEntropy](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L247)
 
 
@@ -1298,8 +1224,8 @@ math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | — |
-| `extension` | `const_char_ptr` | — |
+| `wt` | `wpt_object` | Состояние вейвлет-пакетов с выбором энтропии, оценками лучшего базиса, индексами узлов и коэффициентами пакетов. † |
+| `extension` | `const_char_ptr` | Режим продолжения границ: периодический (per) или симметричный (sym). † |
 
 ```c
 void setDWPTExtension ( wpt_object wt , const char * extension )
@@ -1317,8 +1243,6 @@ math\transform\wavelib\setDWPTExtension(input_wt input_extension)
 
 Источник: [wavelib.h:243](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L243)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: setDWPTExtension](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L243)
 
 
@@ -1329,8 +1253,8 @@ math\transform\wavelib\setDWPTExtension(input_wt input_extension)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `extension` | `const_char_ptr` | — |
+| `wt` | `wt2_object` | Настройки двумерного преобразования: строки/столбцы входа, уровни, фильтры и смещения/размеры поддиапазонов. † |
+| `extension` | `const_char_ptr` | Режим продолжения границ: периодический (per) или симметричный (sym). † |
 
 ```c
 void setDWT2Extension ( wt2_object wt , const char * extension )
@@ -1348,8 +1272,6 @@ math\transform\wavelib\setDWT2Extension(input_wt input_extension)
 
 Источник: [wavelib.h:245](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L245)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: setDWT2Extension](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L245)
 
 
@@ -1360,8 +1282,8 @@ math\transform\wavelib\setDWT2Extension(input_wt input_extension)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `extension` | `const_char_ptr` | — |
+| `wt` | `wt_object` | Состояние одномерного вейвлет-преобразования: фильтры, длина сигнала, уровни, граничный режим, длины и хранилище коэффициентов. † |
+| `extension` | `const_char_ptr` | Режим продолжения границ: периодический (per) или симметричный (sym). † |
 
 ```c
 void setDWTExtension ( wt_object wt , const char * extension )
@@ -1379,8 +1301,6 @@ math\transform\wavelib\setDWTExtension(input_wt input_extension)
 
 Источник: [wavelib.h:239](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L239)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: setDWTExtension](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L239)
 
 
@@ -1391,8 +1311,8 @@ math\transform\wavelib\setDWTExtension(input_wt input_extension)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `denoise_object` | — |
-| `dmethod` | `const_char_ptr` | — |
+| `obj` | `denoise_object` | Настройки подавления шума: длина сигнала, вейвлет/метод преобразования, пороговое правило и оценка шума. † |
+| `dmethod` | `const_char_ptr` | Алгоритм вейвлет-подавления шума, например sureshrink или visushrink. † |
 
 ```c
 void setDenoiseMethod ( denoise_object obj , const char * dmethod )
@@ -1404,8 +1324,6 @@ void setDenoiseMethod ( denoise_object obj , const char * dmethod )
 
 Источник: [wauxlib.h:39](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1416,9 +1334,9 @@ void setDenoiseMethod ( denoise_object obj , const char * dmethod )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `denoise_object` | — |
-| `thresh` | `const_char_ptr` | — |
-| `level` | `const_char_ptr` | — |
+| `obj` | `denoise_object` | Настройки подавления шума: длина сигнала, вейвлет/метод преобразования, пороговое правило и оценка шума. † |
+| `thresh` | `const_char_ptr` | Мягкое либо жёсткое пороговое правило для коэффициентов вейвлета. † |
+| `level` | `const_char_ptr` | Политика оценки шума по первому либо всем уровням разложения. † |
 
 ```c
 void setDenoiseParameters ( denoise_object obj , const char * thresh , const char * level )
@@ -1430,8 +1348,6 @@ void setDenoiseParameters ( denoise_object obj , const char * thresh , const cha
 
 Источник: [wauxlib.h:45](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1442,8 +1358,8 @@ void setDenoiseParameters ( denoise_object obj , const char * thresh , const cha
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `denoise_object` | — |
-| `extension` | `const_char_ptr` | — |
+| `obj` | `denoise_object` | Настройки подавления шума: длина сигнала, вейвлет/метод преобразования, пороговое правило и оценка шума. † |
+| `extension` | `const_char_ptr` | Режим продолжения границ: периодический (per) или симметричный (sym). † |
 
 ```c
 void setDenoiseWTExtension ( denoise_object obj , const char * extension )
@@ -1455,8 +1371,6 @@ void setDenoiseWTExtension ( denoise_object obj , const char * extension )
 
 Источник: [wauxlib.h:43](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L43)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1467,8 +1381,8 @@ void setDenoiseWTExtension ( denoise_object obj , const char * extension )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `denoise_object` | — |
-| `wmethod` | `const_char_ptr` | — |
+| `obj` | `denoise_object` | Настройки подавления шума: длина сигнала, вейвлет/метод преобразования, пороговое правило и оценка шума. † |
+| `wmethod` | `const_char_ptr` | Вариант вейвлет-преобразования, например DWT, SWT или MODWT, поддерживаемый данной операцией. † |
 
 ```c
 void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )
@@ -1480,8 +1394,6 @@ void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )
 
 Источник: [wauxlib.h:41](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1492,8 +1404,8 @@ void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `cmethod` | `const_char_ptr` | — |
+| `wt` | `wt_object` | Состояние одномерного вейвлет-преобразования: фильтры, длина сигнала, уровни, граничный режим, длины и хранилище коэффициентов. † |
+| `cmethod` | `const_char_ptr` | Выбор реализации свёртки: прямая либо FFT. † |
 
 ```c
 void setWTConv ( wt_object wt , const char * cmethod )
@@ -1511,8 +1423,6 @@ math\transform\wavelib\setWTConv(input_wt input_cmethod)
 
 Источник: [wavelib.h:249](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L249)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: setWTConv](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L249)
 
 
@@ -1523,8 +1433,8 @@ math\transform\wavelib\setWTConv(input_wt input_cmethod)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wtree_object` | — |
-| `extension` | `const_char_ptr` | — |
+| `wt` | `wtree_object` | Состояние вейвлет-дерева с длинами узлов по уровням и полным деревом коэффициентов разложения. † |
+| `extension` | `const_char_ptr` | Режим продолжения границ: периодический (per) или симметричный (sym). † |
 
 ```c
 void setWTREEExtension ( wtree_object wt , const char * extension )
@@ -1542,8 +1452,6 @@ math\transform\wavelib\setWTREEExtension(input_wt input_extension)
 
 Источник: [wavelib.h:241](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L241)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: setWTREEExtension](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L241)
 
 
@@ -1554,15 +1462,15 @@ math\transform\wavelib\setWTREEExtension(input_wt input_extension)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signal` | `@double` | — |
-| `N` | `int` | — |
-| `J` | `int` | — |
-| `wname` | `const_char_ptr` | — |
-| `method` | `const_char_ptr` | — |
-| `ext` | `const_char_ptr` | — |
-| `thresh` | `const_char_ptr` | — |
-| `level` | `const_char_ptr` | — |
-| `denoised` | `@double` | — |
+| `signal` | `@double` | Входные отсчёты зашумлённого сигнала. † |
+| `N` | `int` | Число входных отсчётов сигнала. † |
+| `J` | `int` | Число уровней вейвлет-разложения. † |
+| `wname` | `const_char_ptr` | Имя семейства вейвлета для выбора фильтров анализа и восстановления. † |
+| `method` | `const_char_ptr` | Вариант вейвлет-преобразования, например DWT, SWT или MODWT, поддерживаемый данной операцией. † |
+| `ext` | `const_char_ptr` | Режим продолжения границ: периодический (per) или симметричный (sym). † |
+| `thresh` | `const_char_ptr` | Мягкое либо жёсткое пороговое правило для коэффициентов вейвлета. † |
+| `level` | `const_char_ptr` | Политика оценки шума по первому либо всем уровням разложения. † |
+| `denoised` | `@double` | Буфер сигнала, восстановленного после пороговой обработки коэффициентов. † |
 
 ```c
 void sureshrink ( double * signal , int N , int J , const char * wname , const char * method , const char * ext , const char * thresh , const char * level , double * denoised )
@@ -1574,8 +1482,6 @@ void sureshrink ( double * signal , int N , int J , const char * wname , const c
 
 Источник: [wauxlib.h:33](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1586,8 +1492,8 @@ void sureshrink ( double * signal , int N , int J , const char * wname , const c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | — |
-| `inp` | `const_double_ptr` | — |
+| `wt` | `wt_object` | Состояние одномерного вейвлет-преобразования: фильтры, длина сигнала, уровни, граничный режим, длины и хранилище коэффициентов. † |
+| `inp` | `const_double_ptr` | Входные отсчёты сигнала для разложения. † |
 
 ```c
 void swt ( wt_object wt , const double * inp )
@@ -1605,8 +1511,6 @@ math\transform\wavelib\swt(input_wt input_inp)
 
 Источник: [wavelib.h:227](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L227)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: swt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L227)
 
 
@@ -1617,8 +1521,8 @@ math\transform\wavelib\swt(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | — |
-| `inp` | `@double` | — |
+| `wt` | `wt2_object` | Настройки двумерного преобразования: строки/столбцы входа, уровни, фильтры и смещения/размеры поддиапазонов. † |
+| `inp` | `@double` | Входная матрица отсчётов сигнала или изображения в построчном порядке. † |
 
 **Тип результата LMX:** `@double`.
 
@@ -1638,8 +1542,6 @@ math\transform\wavelib\swt2(input_wt input_inp)
 
 Источник: [wavelib.h:275](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L275)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: swt2](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L275)
 
 
@@ -1650,15 +1552,15 @@ math\transform\wavelib\swt2(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signal` | `@double` | — |
-| `N` | `int` | — |
-| `J` | `int` | — |
-| `wname` | `const_char_ptr` | — |
-| `method` | `const_char_ptr` | — |
-| `ext` | `const_char_ptr` | — |
-| `thresh` | `const_char_ptr` | — |
-| `level` | `const_char_ptr` | — |
-| `denoised` | `@double` | — |
+| `signal` | `@double` | Входные отсчёты зашумлённого сигнала. † |
+| `N` | `int` | Число входных отсчётов сигнала. † |
+| `J` | `int` | Число уровней вейвлет-разложения. † |
+| `wname` | `const_char_ptr` | Имя семейства вейвлета для выбора фильтров анализа и восстановления. † |
+| `method` | `const_char_ptr` | Вариант вейвлет-преобразования, например DWT, SWT или MODWT, поддерживаемый данной операцией. † |
+| `ext` | `const_char_ptr` | Режим продолжения границ: периодический (per) или симметричный (sym). † |
+| `thresh` | `const_char_ptr` | Мягкое либо жёсткое пороговое правило для коэффициентов вейвлета. † |
+| `level` | `const_char_ptr` | Политика оценки шума по первому либо всем уровням разложения. † |
+| `denoised` | `@double` | Буфер сигнала, восстановленного после пороговой обработки коэффициентов. † |
 
 ```c
 void visushrink ( double * signal , int N , int J , const char * wname , const char * method , const char * ext , const char * thresh , const char * level , double * denoised )
@@ -1670,8 +1572,6 @@ void visushrink ( double * signal , int N , int J , const char * wname , const c
 
 Источник: [wauxlib.h:31](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L31)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
 
@@ -1682,7 +1582,7 @@ void visushrink ( double * signal , int N , int J , const char * wname , const c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `wave_object` | — |
+| `object` | `wave_object` | Банк вейвлет-фильтров с низко- и высокочастотными коэффициентами разложения/восстановления и их длинами. † |
 
 ```c
 void wave_free ( wave_object object )
@@ -1700,8 +1600,6 @@ math\transform\wavelib\wave_free(input_object)
 
 Источник: [wavelib.h:299](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L299)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wave_free](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L299)
 
 
@@ -1712,7 +1610,7 @@ math\transform\wavelib\wave_free(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wname` | `const_char_ptr` | — |
+| `wname` | `const_char_ptr` | Имя семейства вейвлета для выбора фильтров анализа и восстановления. † |
 
 **Тип результата LMX:** `wave_object`.
 
@@ -1732,8 +1630,6 @@ math\transform\wavelib\wave_init(input_wname)
 
 Источник: [wavelib.h:29](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wave_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L29)
 
 
@@ -1744,7 +1640,7 @@ math\transform\wavelib\wave_init(input_wname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `wave_object` | — |
+| `obj` | `wave_object` | Банк вейвлет-фильтров с низко- и высокочастотными коэффициентами разложения/восстановления и их длинами. † |
 
 ```c
 void wave_summary ( wave_object obj )
@@ -1762,8 +1658,6 @@ math\transform\wavelib\wave_summary(input_obj)
 
 Источник: [wavelib.h:287](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L287)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wave_summary](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L287)
 
 
@@ -1774,7 +1668,7 @@ math\transform\wavelib\wave_summary(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `wpt_object` | — |
+| `object` | `wpt_object` | Состояние вейвлет-пакетов с выбором энтропии, оценками лучшего базиса, индексами узлов и коэффициентами пакетов. † |
 
 ```c
 void wpt_free ( wpt_object object )
@@ -1792,8 +1686,6 @@ math\transform\wavelib\wpt_free(input_object)
 
 Источник: [wavelib.h:305](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L305)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wpt_free](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L305)
 
 
@@ -1804,9 +1696,9 @@ math\transform\wavelib\wpt_free(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `wave_object` | — |
-| `siglength` | `int` | — |
-| `J` | `int` | — |
+| `wave` | `wave_object` | Банк вейвлет-фильтров с низко- и высокочастотными коэффициентами разложения/восстановления и их длинами. † |
+| `siglength` | `int` | Число отсчётов исходного сигнала. † |
+| `J` | `int` | Число уровней вейвлет-разложения. † |
 
 **Тип результата LMX:** `wpt_object`.
 
@@ -1826,8 +1718,6 @@ math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
 
 Источник: [wavelib.h:139](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L139)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wpt_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L139)
 
 
@@ -1838,7 +1728,7 @@ math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | — |
+| `wt` | `wpt_object` | Состояние вейвлет-пакетов с выбором энтропии, оценками лучшего базиса, индексами узлов и коэффициентами пакетов. † |
 
 ```c
 void wpt_summary ( wpt_object wt )
@@ -1856,8 +1746,6 @@ math\transform\wavelib\wpt_summary(input_wt)
 
 Источник: [wavelib.h:293](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L293)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wpt_summary](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L293)
 
 
@@ -1868,7 +1756,7 @@ math\transform\wavelib\wpt_summary(input_wt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | — |
+| `wt` | `wt2_object` | Настройки двумерного преобразования: строки/столбцы входа, уровни, фильтры и смещения/размеры поддиапазонов. † |
 
 ```c
 void wt2_free ( wt2_object wt )
@@ -1886,8 +1774,6 @@ math\transform\wavelib\wt2_free(input_wt)
 
 Источник: [wavelib.h:309](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L309)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wt2_free](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L309)
 
 
@@ -1898,11 +1784,11 @@ math\transform\wavelib\wt2_free(input_wt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `wave_object` | — |
-| `method` | `const_char_ptr` | — |
-| `rows` | `int` | — |
-| `cols` | `int` | — |
-| `J` | `int` | — |
+| `wave` | `wave_object` | Банк вейвлет-фильтров с низко- и высокочастотными коэффициентами разложения/восстановления и их длинами. † |
+| `method` | `const_char_ptr` | Вариант вейвлет-преобразования, например DWT, SWT или MODWT, поддерживаемый данной операцией. † |
+| `rows` | `int` | Число строк матрицы. † |
+| `cols` | `int` | Число столбцов матрицы. † |
+| `J` | `int` | Число уровней вейвлет-разложения. † |
 
 **Тип результата LMX:** `wt2_object`.
 
@@ -1922,8 +1808,6 @@ math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols in
 
 Источник: [wavelib.h:196](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L196)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wt2_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L196)
 
 
@@ -1934,7 +1818,7 @@ math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | — |
+| `wt` | `wt2_object` | Настройки двумерного преобразования: строки/столбцы входа, уровни, фильтры и смещения/размеры поддиапазонов. † |
 
 ```c
 void wt2_summary ( wt2_object wt )
@@ -1952,8 +1836,6 @@ math\transform\wavelib\wt2_summary(input_wt)
 
 Источник: [wavelib.h:297](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L297)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wt2_summary](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L297)
 
 
@@ -1964,7 +1846,7 @@ math\transform\wavelib\wt2_summary(input_wt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `wt_object` | — |
+| `object` | `wt_object` | Состояние одномерного вейвлет-преобразования: фильтры, длина сигнала, уровни, граничный режим, длины и хранилище коэффициентов. † |
 
 ```c
 void wt_free ( wt_object object )
@@ -1982,8 +1864,6 @@ math\transform\wavelib\wt_free(input_object)
 
 Источник: [wavelib.h:301](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L301)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wt_free](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L301)
 
 
@@ -1994,10 +1874,10 @@ math\transform\wavelib\wt_free(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `wave_object` | — |
-| `method` | `const_char_ptr` | — |
-| `siglength` | `int` | — |
-| `J` | `int` | — |
+| `wave` | `wave_object` | Банк вейвлет-фильтров с низко- и высокочастотными коэффициентами разложения/восстановления и их длинами. † |
+| `method` | `const_char_ptr` | Вариант вейвлет-преобразования, например DWT, SWT или MODWT, поддерживаемый данной операцией. † |
+| `siglength` | `int` | Число отсчётов исходного сигнала. † |
+| `J` | `int` | Число уровней вейвлет-разложения. † |
 
 **Тип результата LMX:** `wt_object`.
 
@@ -2017,8 +1897,6 @@ math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
 
 Источник: [wavelib.h:86](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L86)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wt_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L86)
 
 
@@ -2029,7 +1907,7 @@ math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | — |
+| `wt` | `wt_object` | Состояние одномерного вейвлет-преобразования: фильтры, длина сигнала, уровни, граничный режим, длины и хранилище коэффициентов. † |
 
 ```c
 void wt_summary ( wt_object wt )
@@ -2047,8 +1925,6 @@ math\transform\wavelib\wt_summary(input_wt)
 
 Источник: [wavelib.h:289](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L289)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wt_summary](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L289)
 
 
@@ -2059,8 +1935,8 @@ math\transform\wavelib\wt_summary(input_wt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wtree_object` | — |
-| `inp` | `const_double_ptr` | — |
+| `wt` | `wtree_object` | Состояние вейвлет-дерева с длинами узлов по уровням и полным деревом коэффициентов разложения. † |
+| `inp` | `const_double_ptr` | Входные отсчёты сигнала для разложения. † |
 
 ```c
 void wtree ( wtree_object wt , const double * inp )
@@ -2078,8 +1954,6 @@ math\transform\wavelib\wtree(input_wt input_inp)
 
 Источник: [wavelib.h:221](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L221)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wtree](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L221)
 
 
@@ -2090,7 +1964,7 @@ math\transform\wavelib\wtree(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `wtree_object` | — |
+| `object` | `wtree_object` | Состояние вейвлет-дерева с длинами узлов по уровням и полным деревом коэффициентов разложения. † |
 
 ```c
 void wtree_free ( wtree_object object )
@@ -2108,8 +1982,6 @@ math\transform\wavelib\wtree_free(input_object)
 
 Источник: [wavelib.h:303](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L303)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wtree_free](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L303)
 
 
@@ -2120,9 +1992,9 @@ math\transform\wavelib\wtree_free(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `wave_object` | — |
-| `siglength` | `int` | — |
-| `J` | `int` | — |
+| `wave` | `wave_object` | Банк вейвлет-фильтров с низко- и высокочастотными коэффициентами разложения/восстановления и их длинами. † |
+| `siglength` | `int` | Число отсчётов исходного сигнала. † |
+| `J` | `int` | Число уровней вейвлет-разложения. † |
 
 **Тип результата LMX:** `wtree_object`.
 
@@ -2142,8 +2014,6 @@ math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
 
 Источник: [wavelib.h:112](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L112)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wtree_init](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L112)
 
 
@@ -2154,7 +2024,7 @@ math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wtree_object` | — |
+| `wt` | `wtree_object` | Состояние вейвлет-дерева с длинами узлов по уровням и полным деревом коэффициентов разложения. † |
 
 ```c
 void wtree_summary ( wtree_object wt )
@@ -2171,7 +2041,5 @@ math\transform\wavelib\wtree_summary(input_wt)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [wavelib.h:291](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L291)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: wtree_summary](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L291)

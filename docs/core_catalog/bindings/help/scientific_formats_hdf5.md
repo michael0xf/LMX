@@ -277,7 +277,7 @@ Source: [H5A.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, or named datatype. |
-| `attr_name` | `const_char_ptr` | — |
+| `attr_name` | `const_char_ptr` | Name of the HDF5 attribute on the selected object. † |
 | `type_id` | `hid_t` | Identifier of the HDF5 datatype used by the operation. † |
 | `space_id` | `hid_t` | [in] Dataspace identifier |
 | `acpl_id` | `hid_t` | [in] Attribute creation property list identifier |
@@ -409,8 +409,8 @@ Source: [H5A.c:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, or named datatype. |
-| `obj_name` | `const_char_ptr` | — |
-| `attr_name` | `const_char_ptr` | — |
+| `obj_name` | `const_char_ptr` | Object/group path within the HDF5 file, resolved from the supplied location. † |
+| `attr_name` | `const_char_ptr` | Name of the HDF5 attribute on the selected object. † |
 | `type_id` | `hid_t` | Identifier of the HDF5 datatype used by the operation. † |
 | `space_id` | `hid_t` | [in] Dataspace identifier |
 | `acpl_id` | `hid_t` | [in] Attribute creation property list identifier |
@@ -698,9 +698,9 @@ Source: [H5A.c:2403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `app_file` | `const_char_ptr` | Application source-file name associated with the asynchronous call. † |
 | `app_func` | `const_char_ptr` | Application function name associated with the asynchronous call. † |
 | `app_line` | `uint` | Application source-line number associated with the asynchronous call. † |
-| `obj_id` | `hid_t` | — |
-| `attr_name` | `const_char_ptr` | — |
-| `exists` | `@native_bool` | — |
+| `obj_id` | `hid_t` | Identifier of the HDF5 object whose attributes or links are examined. † |
+| `attr_name` | `const_char_ptr` | Name of the HDF5 attribute on the selected object. † |
+| `exists` | `@native_bool` | Receives whether the requested HDF5 link or attribute exists. † |
 | `es_id` | `hid_t` | Identifier of the HDF5 event set used to track asynchronous operations. † |
 
 **LMX result type:** `herr_t`.
@@ -793,9 +793,9 @@ Source: [H5A.c:2517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `app_func` | `const_char_ptr` | Application function name associated with the asynchronous call. † |
 | `app_line` | `uint` | Application source-line number associated with the asynchronous call. † |
 | `loc_id` | `hid_t` | HDF5 object/location identifier providing the context for this operation. † |
-| `obj_name` | `const_char_ptr` | — |
-| `attr_name` | `const_char_ptr` | — |
-| `exists` | `@native_bool` | — |
+| `obj_name` | `const_char_ptr` | Object/group path within the HDF5 file, resolved from the supplied location. † |
+| `attr_name` | `const_char_ptr` | Name of the HDF5 attribute on the selected object. † |
+| `exists` | `@native_bool` | Receives whether the requested HDF5 link or attribute exists. † |
 | `lapl_id` | `hid_t` | Identifier of the HDF5 link-access property list. † |
 | `es_id` | `hid_t` | Identifier of the HDF5 event set used to track asynchronous operations. † |
 
@@ -1498,7 +1498,7 @@ Source: [H5A.c:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `obj_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, or named datatype. |
-| `attr_name` | `const_char_ptr` | — |
+| `attr_name` | `const_char_ptr` | Name of the HDF5 attribute on the selected object. † |
 | `aapl_id` | `hid_t` | [in] Attribute access property list identifier. This parameter is currently unused; pass H5P_DEFAULT. |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -1623,10 +1623,10 @@ Source: [H5A.c:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier |
-| `obj_name` | `const_char_ptr` | — |
-| `idx_type` | `H5_index_t` | — |
-| `order` | `H5_iter_order_t` | — |
-| `n` | `hsize_t` | — |
+| `obj_name` | `const_char_ptr` | Object/group path within the HDF5 file, resolved from the supplied location. † |
+| `idx_type` | `H5_index_t` | HDF5 index used for selection, such as name order or creation order. † |
+| `order` | `H5_iter_order_t` | Traversal order for the selected HDF5 index or event request list. † |
+| `n` | `hsize_t` | Position of the requested entry within the selected HDF5 index and traversal order. † |
 | `aapl_id` | `hid_t` | [in] Attribute access property list identifier. This parameter is currently unused; pass H5P_DEFAULT. |
 | `lapl_id` | `hid_t` | [in] Link access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
@@ -1747,8 +1747,8 @@ Source: [H5A.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, or named datatype. |
-| `obj_name` | `const_char_ptr` | — |
-| `attr_name` | `const_char_ptr` | — |
+| `obj_name` | `const_char_ptr` | Object/group path within the HDF5 file, resolved from the supplied location. † |
+| `attr_name` | `const_char_ptr` | Name of the HDF5 attribute on the selected object. † |
 | `aapl_id` | `hid_t` | [in] Attribute access property list identifier. This parameter is currently unused; pass H5P_DEFAULT. |
 | `lapl_id` | `hid_t` | [in] Link access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
@@ -1961,7 +1961,7 @@ Source: [H5Apublic.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `app_line` | `uint` | Application source-line number associated with the asynchronous call. † |
 | `attr_id` | `hid_t` | Identifier of the HDF5 attribute being accessed. † |
 | `dtype_id` | `hid_t` | Identifier of the HDF5 datatype used by the operation. † |
-| `buf` | `@` | — |
+| `buf` | `@` | Destination memory receiving the selected HDF5 data; multi-transfer forms provide one destination per entry. † |
 | `es_id` | `hid_t` | Identifier of the HDF5 event set used to track asynchronous operations. † |
 
 **LMX result type:** `herr_t`.
@@ -2045,8 +2045,8 @@ Source: [H5A.c:1662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, or named datatype. |
-| `old_name` | `const_char_ptr` | — |
-| `new_name` | `const_char_ptr` | — |
+| `old_name` | `const_char_ptr` | Current name of the HDF5 attribute being renamed. † |
+| `new_name` | `const_char_ptr` | Replacement name for the HDF5 attribute. † |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
 **LMX result type:** `herr_t`.
@@ -2133,9 +2133,9 @@ Source: [H5A.c:1774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, or named datatype. |
-| `obj_name` | `const_char_ptr` | — |
-| `old_attr_name` | `const_char_ptr` | — |
-| `new_attr_name` | `const_char_ptr` | — |
+| `obj_name` | `const_char_ptr` | Object/group path within the HDF5 file, resolved from the supplied location. † |
+| `old_attr_name` | `const_char_ptr` | Name of the HDF5 attribute on the selected object. † |
+| `new_attr_name` | `const_char_ptr` | New name to assign to the HDF5 attribute. † |
 | `lapl_id` | `hid_t` | [in] Link access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -2237,7 +2237,7 @@ Source: [H5A.c:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `attr_id` | `hid_t` | [in] Attribute identifier |
 | `type_id` | `hid_t` | [in] Datatype (in-memory) identifier |
-| `buf` | `const_void_ptr` | — |
+| `buf` | `const_void_ptr` | Source memory containing the HDF5 data to store; multi-transfer forms provide one source per entry. † |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
 **LMX result type:** `herr_t`.
@@ -3587,7 +3587,7 @@ Source: [H5D.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `type_id` | `hid_t` | [in] Datatype identifier |
 | `space_id` | `hid_t` | [in] Dataspace identifier |
 | `lcpl_id` | `hid_t` | [in] Link creation property list identifier |
@@ -4026,8 +4026,8 @@ Source: [H5D.c:774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `did` | `hid_t` | — |
-| `idx_type` | `@H5D_chunk_index_t` | — |
+| `did` | `hid_t` | Dataset identifier whose chunk indexing strategy is queried. † |
+| `idx_type` | `@H5D_chunk_index_t` | Receives the chunk-index representation used by the dataset. † |
 
 **LMX result type:** `herr_t`.
 
@@ -4046,8 +4046,6 @@ document\hdf5\hdf5\H5Dget_chunk_index_type(input_did input_idx_type)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [H5Dpublic.h:1759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1759)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
@@ -4788,7 +4786,7 @@ Source: [H5D.c:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `dapl_id` | `hid_t` | [in] Dataset access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -4962,10 +4960,10 @@ Source: [H5Dpublic.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `dset_id` | `hid_t` | [in] Identifier of the dataset to read from. |
 | `mem_type_id` | `hid_t` | Identifier of the HDF5 datatype used by the operation. † |
-| `mem_space_id` | `hid_t` | — |
-| `file_space_id` | `hid_t` | — |
+| `mem_space_id` | `hid_t` | Memory dataspace selection, or one selection per transferred dataset/region, describing how elements are laid out in application memory. † |
+| `file_space_id` | `hid_t` | File dataspace selection, or one selection per transferred dataset/region, identifying the stored elements involved. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `buf` | `@` | — |
+| `buf` | `@` | Destination memory receiving the selected HDF5 data; multi-transfer forms provide one destination per entry. † |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
 **LMX result type:** `herr_t`.
@@ -5207,13 +5205,13 @@ Source: [H5Dpublic.h:951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `app_file` | `const_char_ptr` | [in] Application source-file name recorded for this asynchronous call. The ordinary C macro supplies __FILE__. |
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Number of datasets, regions or vector entries described by the parallel transfer arrays. † |
 | `dset_id` | `hid_t_array` | Identifier of the HDF5 dataset being accessed. † |
 | `mem_type_id` | `hid_t_array` | Identifier of the HDF5 datatype used by the operation. † |
-| `mem_space_id` | `hid_t_array` | — |
-| `file_space_id` | `hid_t_array` | — |
+| `mem_space_id` | `hid_t_array` | Memory dataspace selection, or one selection per transferred dataset/region, describing how elements are laid out in application memory. † |
+| `file_space_id` | `hid_t_array` | File dataspace selection, or one selection per transferred dataset/region, identifying the stored elements involved. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `buf` | `void_ptr_array_parameter` | — |
+| `buf` | `void_ptr_array_parameter` | Destination memory receiving the selected HDF5 data; multi-transfer forms provide one destination per entry. † |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
 **LMX result type:** `herr_t`.
@@ -5424,7 +5422,7 @@ Source: [H5D.c:1980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `dset_id` | `hid_t` | [in] Dataset identifier |
-| `size` | `const_hsize_t_array` | — |
+| `size` | `const_hsize_t_array` | New extent of every dataset dimension, expressed as element counts. † |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
 **LMX result type:** `herr_t`.
@@ -5762,10 +5760,10 @@ Source: [H5D.c:1317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `dset_id` | `hid_t` | Identifier of the HDF5 dataset being accessed. † |
 | `mem_type_id` | `hid_t` | Identifier of the HDF5 datatype used by the operation. † |
-| `mem_space_id` | `hid_t` | — |
-| `file_space_id` | `hid_t` | — |
+| `mem_space_id` | `hid_t` | Memory dataspace selection, or one selection per transferred dataset/region, describing how elements are laid out in application memory. † |
+| `file_space_id` | `hid_t` | File dataspace selection, or one selection per transferred dataset/region, identifying the stored elements involved. † |
 | `dxpl_id` | `hid_t` | [in] Dataset transfer property list identifier |
-| `buf` | `const_void_ptr` | — |
+| `buf` | `const_void_ptr` | Source memory containing the HDF5 data to store; multi-transfer forms provide one source per entry. † |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
 **LMX result type:** `herr_t`.
@@ -5964,13 +5962,13 @@ Source: [H5D.c:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `app_file` | `const_char_ptr` | [in] Application source-file name recorded for this asynchronous call. The ordinary C macro supplies __FILE__. |
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Number of datasets, regions or vector entries described by the parallel transfer arrays. † |
 | `dset_id` | `hid_t_array` | Identifier of the HDF5 dataset being accessed. † |
 | `mem_type_id` | `hid_t_array` | Identifier of the HDF5 datatype used by the operation. † |
-| `mem_space_id` | `hid_t_array` | — |
-| `file_space_id` | `hid_t_array` | — |
+| `mem_space_id` | `hid_t_array` | Memory dataspace selection, or one selection per transferred dataset/region, describing how elements are laid out in application memory. † |
+| `file_space_id` | `hid_t_array` | File dataspace selection, or one selection per transferred dataset/region, identifying the stored elements involved. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `buf` | `const_void_ptr_array_parameter` | — |
+| `buf` | `const_void_ptr_array_parameter` | Source memory containing the HDF5 data to store; multi-transfer forms provide one source per entry. † |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
 **LMX result type:** `herr_t`.
@@ -6349,11 +6347,11 @@ Source: [H5ESpublic.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `es_id` | `hid_t` | Identifier of the HDF5 event set used to track asynchronous operations. † |
-| `order` | `H5_iter_order_t` | — |
-| `connector_ids` | `@hid_t` | — |
-| `requests` | `@@` | — |
-| `array_len` | `size_t` | — |
-| `count` | `@size_t` | — |
+| `order` | `H5_iter_order_t` | Traversal order for the selected HDF5 index or event request list. † |
+| `connector_ids` | `@hid_t` | Receives the VOL connector identifier corresponding to each returned request. † |
+| `requests` | `@@` | Receives the asynchronous request tokens stored in the event set. † |
+| `array_len` | `size_t` | Capacity of the caller-provided request and connector-ID arrays. † |
+| `count` | `@size_t` | Receives the number of request entries returned. † |
 
 **LMX result type:** `herr_t`.
 
@@ -6385,7 +6383,7 @@ Source: [H5ESdevelop.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `es_id` | `hid_t` | Identifier of the HDF5 event set used to track asynchronous operations. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `request` | `@` | — |
+| `request` | `@` | Asynchronous connector request token to insert into the event set. † |
 
 **LMX result type:** `herr_t`.
 
@@ -7606,7 +7604,7 @@ Source: [H5Edeprec.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err_stack` | `hid_t` | — |
+| `err_stack` | `hid_t` | Error-stack identifier to which the new HDF5 error record is added. † |
 | `file` | `const_char_ptr` | [in] Name of the file in which the error was detected |
 | `func` | `const_char_ptr` | [in] Name of the function in which the error was detected |
 | `line` | `uint` | [in] Line number in the file where the error was detected |
@@ -8077,9 +8075,9 @@ Source: [H5E.c:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `type` | `H5FD_mem_t` | — |
+| `type` | `H5FD_mem_t` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `size` | `hsize_t` | — |
+| `size` | `hsize_t` | Length of the file region or transfer in bytes. † |
 
 **LMX result type:** `haddr_t`.
 
@@ -8230,10 +8228,10 @@ Source: [H5FD.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `op_code` | `uint64_t` | — |
-| `flags` | `uint64_t` | — |
-| `input` | `const_void_ptr` | — |
-| `output` | `@@` | — |
+| `op_code` | `uint64_t` | Driver control-operation code determining the input and output contract. † |
+| `flags` | `uint64_t` | Control-operation dispatch flags for the virtual file driver. † |
+| `input` | `const_void_ptr` | Control-operation input data interpreted by the driver according to op_code. † |
+| `output` | `@@` | Receives control-operation output according to the selected driver and op_code. † |
 
 **LMX result type:** `herr_t`.
 
@@ -8278,7 +8276,7 @@ Source: [H5FD.c:2703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Name of the HDF5 file passed to the selected file driver or connector. † |
 | `fapl_id` | `hid_t` | Identifier of the HDF5 file-access property list. † |
 
 **LMX result type:** `herr_t`.
@@ -8356,7 +8354,7 @@ Source: [H5FDpublic.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `closing` | `native_bool` | — |
+| `closing` | `native_bool` | Whether the flush/truncation is performed as part of closing the file. † |
 
 **LMX result type:** `herr_t`.
 
@@ -8394,10 +8392,10 @@ Source: [H5FD.c:2423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `type` | `H5FD_mem_t` | — |
+| `type` | `H5FD_mem_t` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `addr` | `haddr_t` | — |
-| `size` | `hsize_t` | — |
+| `addr` | `haddr_t` | Byte address in the driver file address space. † |
+| `size` | `hsize_t` | Length of the file region or transfer in bytes. † |
 
 **LMX result type:** `herr_t`.
 
@@ -8439,7 +8437,7 @@ Source: [H5FD.c:1311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `type` | `H5FD_mem_t` | — |
+| `type` | `H5FD_mem_t` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
 
 **LMX result type:** `haddr_t`.
 
@@ -8478,7 +8476,7 @@ Source: [H5FD.c:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `type` | `H5FD_mem_t` | — |
+| `type` | `H5FD_mem_t` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
 
 **LMX result type:** `haddr_t`.
 
@@ -8527,8 +8525,8 @@ Source: [H5FD.c:1440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `fapl` | `hid_t` | — |
-| `file_handle` | `@@` | — |
+| `fapl` | `hid_t` | File-access property list selecting the driver and file-opening behaviour. † |
+| `file_handle` | `@@` | Receives the underlying driver-specific file handle. † |
 
 **LMX result type:** `herr_t`.
 
@@ -8558,7 +8556,7 @@ Source: [H5FDdevelop.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `driver_name` | `const_char_ptr` | — |
+| `driver_name` | `const_char_ptr` | Registered virtual-file-driver name to look up. † |
 
 **LMX result type:** `htri_t`.
 
@@ -8597,7 +8595,7 @@ Source: [H5FD.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `driver_value` | `H5FD_class_value_t` | — |
+| `driver_value` | `H5FD_class_value_t` | Registered numeric virtual-file-driver class identifier to look up. † |
 
 **LMX result type:** `htri_t`.
 
@@ -8637,7 +8635,7 @@ Source: [H5FD.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `rw` | `native_bool` | — |
+| `rw` | `native_bool` | Whether to request an exclusive write lock rather than a shared read lock. † |
 
 **LMX result type:** `herr_t`.
 
@@ -8709,10 +8707,10 @@ Source: [H5FDonion.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `flags` | `uint` | — |
+| `name` | `const_char_ptr` | Name of the HDF5 file passed to the selected file driver or connector. † |
+| `flags` | `uint` | HDF5 file-opening/creation flags, such as access mode, truncation or exclusive creation. † |
 | `fapl_id` | `hid_t` | Identifier of the HDF5 file-access property list. † |
-| `maxaddr` | `haddr_t` | — |
+| `maxaddr` | `haddr_t` | Largest file address the driver may use. † |
 
 **LMX result type:** `@H5FD_t`.
 
@@ -8790,7 +8788,7 @@ Source: [H5FD.c:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@const_H5FD_t` | HDF5 virtual file-driver instance. † |
-| `flags` | `@ulong` | — |
+| `flags` | `@ulong` | Receives the capability flags supported by the virtual file driver. † |
 
 **LMX result type:** `herr_t`.
 
@@ -8821,11 +8819,11 @@ Source: [H5FDdevelop.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `type` | `H5FD_mem_t` | — |
+| `type` | `H5FD_mem_t` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `addr` | `haddr_t` | — |
-| `size` | `size_t` | — |
-| `buf` | `@` | — |
+| `addr` | `haddr_t` | Byte address in the driver file address space. † |
+| `size` | `size_t` | Length of the file region or transfer in bytes. † |
+| `buf` | `@` | Destination memory receiving the selected HDF5 data; multi-transfer forms provide one destination per entry. † |
 
 **LMX result type:** `herr_t`.
 
@@ -8856,14 +8854,14 @@ Source: [H5FDdevelop.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `type` | `H5FD_mem_t` | — |
+| `type` | `H5FD_mem_t` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `count` | `uint32_t` | — |
-| `mem_space_ids` | `hid_t_array` | — |
-| `file_space_ids` | `hid_t_array` | — |
-| `offsets` | `haddr_t_array` | — |
-| `element_sizes` | `size_t_array_parameter` | — |
-| `bufs` | `void_ptr_array_parameter` | — |
+| `count` | `uint32_t` | Number of datasets, regions or vector entries described by the parallel transfer arrays. † |
+| `mem_space_ids` | `hid_t_array` | Memory dataspace selection, or one selection per transferred dataset/region, describing how elements are laid out in application memory. † |
+| `file_space_ids` | `hid_t_array` | File dataspace selection, or one selection per transferred dataset/region, identifying the stored elements involved. † |
+| `offsets` | `haddr_t_array` | Per-selection base byte addresses in the file. † |
+| `element_sizes` | `size_t_array_parameter` | Per-selection element sizes in bytes, used to translate dataspace selections into byte transfers. † |
+| `bufs` | `void_ptr_array_parameter` | Destination memory receiving the selected HDF5 data; multi-transfer forms provide one destination per entry. † |
 
 **LMX result type:** `herr_t`.
 
@@ -8930,14 +8928,14 @@ Source: [H5FD.c:2232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `type` | `H5FD_mem_t` | — |
+| `type` | `H5FD_mem_t` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `count` | `uint32_t` | — |
-| `mem_spaces` | `hid_t_array` | — |
-| `file_spaces` | `hid_t_array` | — |
-| `offsets` | `haddr_t_array` | — |
-| `element_sizes` | `size_t_array_parameter` | — |
-| `bufs` | `void_ptr_array_parameter` | — |
+| `count` | `uint32_t` | Number of datasets, regions or vector entries described by the parallel transfer arrays. † |
+| `mem_spaces` | `hid_t_array` | Memory dataspace selection, or one selection per transferred dataset/region, describing how elements are laid out in application memory. † |
+| `file_spaces` | `hid_t_array` | File dataspace selection, or one selection per transferred dataset/region, identifying the stored elements involved. † |
+| `offsets` | `haddr_t_array` | Per-selection base byte addresses in the file. † |
+| `element_sizes` | `size_t_array_parameter` | Per-selection element sizes in bytes, used to translate dataspace selections into byte transfers. † |
+| `bufs` | `void_ptr_array_parameter` | Destination memory receiving the selected HDF5 data; multi-transfer forms provide one destination per entry. † |
 
 **LMX result type:** `herr_t`.
 
@@ -8969,11 +8967,11 @@ Source: [H5FDdevelop.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `count` | `uint32_t` | — |
-| `types` | `H5FD_mem_t_array` | — |
-| `addrs` | `haddr_t_array` | — |
-| `sizes` | `size_t_array_parameter` | — |
-| `bufs` | `void_ptr_array_parameter` | — |
+| `count` | `uint32_t` | Number of datasets, regions or vector entries described by the parallel transfer arrays. † |
+| `types` | `H5FD_mem_t_array` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
+| `addrs` | `haddr_t_array` | File byte address for each vector transfer entry. † |
+| `sizes` | `size_t_array_parameter` | Byte length of each vector transfer entry. † |
+| `bufs` | `void_ptr_array_parameter` | Destination memory receiving the selected HDF5 data; multi-transfer forms provide one destination per entry. † |
 
 **LMX result type:** `herr_t`.
 
@@ -9004,14 +9002,14 @@ Source: [H5FDdevelop.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `type` | `H5FD_mem_t` | — |
+| `type` | `H5FD_mem_t` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `count` | `uint32_t` | — |
-| `mem_spaces` | `hid_t_array` | — |
-| `file_spaces` | `hid_t_array` | — |
-| `offsets` | `haddr_t_array` | — |
-| `element_sizes` | `size_t_array_parameter` | — |
-| `bufs` | `void_ptr_array_parameter` | — |
+| `count` | `uint32_t` | Number of datasets, regions or vector entries described by the parallel transfer arrays. † |
+| `mem_spaces` | `hid_t_array` | Memory dataspace selection, or one selection per transferred dataset/region, describing how elements are laid out in application memory. † |
+| `file_spaces` | `hid_t_array` | File dataspace selection, or one selection per transferred dataset/region, identifying the stored elements involved. † |
+| `offsets` | `haddr_t_array` | Per-selection base byte addresses in the file. † |
+| `element_sizes` | `size_t_array_parameter` | Per-selection element sizes in bytes, used to translate dataspace selections into byte transfers. † |
+| `bufs` | `void_ptr_array_parameter` | Destination memory receiving the selected HDF5 data; multi-transfer forms provide one destination per entry. † |
 
 **LMX result type:** `herr_t`.
 
@@ -9041,7 +9039,7 @@ Source: [H5FDdevelop.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cls` | `@const_H5FD_class_t` | — |
+| `cls` | `@const_H5FD_class_t` | Virtual-file-driver class descriptor with its capability flags and file-operation callbacks. † |
 
 **LMX result type:** `hid_t`.
 
@@ -9085,8 +9083,8 @@ Source: [H5FD.c:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `type` | `H5FD_mem_t` | — |
-| `eoa` | `haddr_t` | — |
+| `type` | `H5FD_mem_t` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
+| `eoa` | `haddr_t` | New end-of-address allocation marker for the selected file memory category. † |
 
 **LMX result type:** `herr_t`.
 
@@ -9134,7 +9132,7 @@ Source: [H5FD.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_id` | `hid_t` | — |
+| `file_id` | `hid_t` | Identifier of the open HDF5 file whose format or driver state is accessed. † |
 | `filenames` | `@@@char` | [out] Pointer to an array of C strings containing the subfile names. Memory is allocated by the function and must be freed by the caller. |
 | `len` | `@size_t` | [out] Pointer to the number of subfiles in the `filenames` array. |
 
@@ -9246,7 +9244,7 @@ Source: [H5FDsubfiling.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `closing` | `native_bool` | — |
+| `closing` | `native_bool` | Whether the flush/truncation is performed as part of closing the file. † |
 
 **LMX result type:** `herr_t`.
 
@@ -9318,7 +9316,7 @@ Source: [H5FD.c:2637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `driver_id` | `hid_t` | — |
+| `driver_id` | `hid_t` | HDF5 identifier of the virtual file driver being unregistered. † |
 
 **LMX result type:** `herr_t`.
 
@@ -9358,11 +9356,11 @@ Source: [H5FD.c:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `type` | `H5FD_mem_t` | — |
+| `type` | `H5FD_mem_t` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `addr` | `haddr_t` | — |
-| `size` | `size_t` | — |
-| `buf` | `const_void_ptr` | — |
+| `addr` | `haddr_t` | Byte address in the driver file address space. † |
+| `size` | `size_t` | Length of the file region or transfer in bytes. † |
+| `buf` | `const_void_ptr` | Source memory containing the HDF5 data to store; multi-transfer forms provide one source per entry. † |
 
 **LMX result type:** `herr_t`.
 
@@ -9402,14 +9400,14 @@ Source: [H5FD.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `type` | `H5FD_mem_t` | — |
+| `type` | `H5FD_mem_t` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `count` | `uint32_t` | — |
-| `mem_space_ids` | `hid_t_array` | — |
-| `file_space_ids` | `hid_t_array` | — |
-| `offsets` | `haddr_t_array` | — |
-| `element_sizes` | `size_t_array_parameter` | — |
-| `bufs` | `const_void_ptr_array_parameter` | — |
+| `count` | `uint32_t` | Number of datasets, regions or vector entries described by the parallel transfer arrays. † |
+| `mem_space_ids` | `hid_t_array` | Memory dataspace selection, or one selection per transferred dataset/region, describing how elements are laid out in application memory. † |
+| `file_space_ids` | `hid_t_array` | File dataspace selection, or one selection per transferred dataset/region, identifying the stored elements involved. † |
+| `offsets` | `haddr_t_array` | Per-selection base byte addresses in the file. † |
+| `element_sizes` | `size_t_array_parameter` | Per-selection element sizes in bytes, used to translate dataspace selections into byte transfers. † |
+| `bufs` | `const_void_ptr_array_parameter` | Source memory containing the HDF5 data to store; multi-transfer forms provide one source per entry. † |
 
 **LMX result type:** `herr_t`.
 
@@ -9474,14 +9472,14 @@ Source: [H5FD.c:2328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `type` | `H5FD_mem_t` | — |
+| `type` | `H5FD_mem_t` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `count` | `uint32_t` | — |
-| `mem_spaces` | `hid_t_array` | — |
-| `file_spaces` | `hid_t_array` | — |
-| `offsets` | `haddr_t_array` | — |
-| `element_sizes` | `size_t_array_parameter` | — |
-| `bufs` | `const_void_ptr_array_parameter` | — |
+| `count` | `uint32_t` | Number of datasets, regions or vector entries described by the parallel transfer arrays. † |
+| `mem_spaces` | `hid_t_array` | Memory dataspace selection, or one selection per transferred dataset/region, describing how elements are laid out in application memory. † |
+| `file_spaces` | `hid_t_array` | File dataspace selection, or one selection per transferred dataset/region, identifying the stored elements involved. † |
+| `offsets` | `haddr_t_array` | Per-selection base byte addresses in the file. † |
+| `element_sizes` | `size_t_array_parameter` | Per-selection element sizes in bytes, used to translate dataspace selections into byte transfers. † |
+| `bufs` | `const_void_ptr_array_parameter` | Source memory containing the HDF5 data to store; multi-transfer forms provide one source per entry. † |
 
 **LMX result type:** `herr_t`.
 
@@ -9546,11 +9544,11 @@ Source: [H5FD.c:1942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `count` | `uint32_t` | — |
-| `types` | `H5FD_mem_t_array` | — |
-| `addrs` | `haddr_t_array` | — |
-| `sizes` | `size_t_array_parameter` | — |
-| `bufs` | `const_void_ptr_array_parameter` | — |
+| `count` | `uint32_t` | Number of datasets, regions or vector entries described by the parallel transfer arrays. † |
+| `types` | `H5FD_mem_t_array` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
+| `addrs` | `haddr_t_array` | File byte address for each vector transfer entry. † |
+| `sizes` | `size_t_array_parameter` | Byte length of each vector transfer entry. † |
+| `bufs` | `const_void_ptr_array_parameter` | Source memory containing the HDF5 data to store; multi-transfer forms provide one source per entry. † |
 
 **LMX result type:** `herr_t`.
 
@@ -9581,14 +9579,14 @@ Source: [H5FDdevelop.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@H5FD_t` | HDF5 virtual file-driver instance. † |
-| `type` | `H5FD_mem_t` | — |
+| `type` | `H5FD_mem_t` | HDF5 memory-allocation category, or one category per vector entry, selecting the file address space used by the driver. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
-| `count` | `uint32_t` | — |
-| `mem_spaces` | `hid_t_array` | — |
-| `file_spaces` | `hid_t_array` | — |
-| `offsets` | `haddr_t_array` | — |
-| `element_sizes` | `size_t_array_parameter` | — |
-| `bufs` | `const_void_ptr_array_parameter` | — |
+| `count` | `uint32_t` | Number of datasets, regions or vector entries described by the parallel transfer arrays. † |
+| `mem_spaces` | `hid_t_array` | Memory dataspace selection, or one selection per transferred dataset/region, describing how elements are laid out in application memory. † |
+| `file_spaces` | `hid_t_array` | File dataspace selection, or one selection per transferred dataset/region, identifying the stored elements involved. † |
+| `offsets` | `haddr_t_array` | Per-selection base byte addresses in the file. † |
+| `element_sizes` | `size_t_array_parameter` | Per-selection element sizes in bytes, used to translate dataspace selections into byte transfers. † |
+| `bufs` | `const_void_ptr_array_parameter` | Source memory containing the HDF5 data to store; multi-transfer forms provide one source per entry. † |
 
 **LMX result type:** `herr_t`.
 
@@ -9933,7 +9931,7 @@ Source: [H5F.c:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `flags` | `uint` | — |
+| `flags` | `uint` | HDF5 file-opening/creation flags, such as access mode, truncation or exclusive creation. † |
 | `fcpl_id` | `hid_t` | [in] File creation property list identifier |
 | `fapl_id` | `hid_t` | [in] File access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
@@ -10107,7 +10105,7 @@ Source: [H5F.c:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `object_id` | `hid_t` | [in] Location identifier |
-| `scope` | `H5F_scope_t` | — |
+| `scope` | `H5F_scope_t` | Whether to flush the selected file only or the associated global file hierarchy. † |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
 **LMX result type:** `herr_t`.
@@ -10145,7 +10143,7 @@ Source: [H5F.c:971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fid` | `hid_t` | — |
+| `fid` | `hid_t` | Identifier of the open HDF5 file whose format or driver state is accessed. † |
 
 **LMX result type:** `herr_t`.
 
@@ -11693,8 +11691,8 @@ Source: [H5F.c:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | Application function name associated with the asynchronous call. † |
 | `app_line` | `uint` | Application source-line number associated with the asynchronous call. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `flags` | `uint` | — |
-| `access_plist` | `hid_t` | — |
+| `flags` | `uint` | HDF5 file-opening/creation flags, such as access mode, truncation or exclusive creation. † |
+| `access_plist` | `hid_t` | File-access property list selecting the driver and file-opening behaviour. † |
 | `es_id` | `hid_t` | Identifier of the HDF5 event set used to track asynchronous operations. † |
 
 **LMX result type:** `hid_t`.
@@ -11794,7 +11792,7 @@ Source: [H5F.c:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `app_file` | `const_char_ptr` | [in] Application source-file name recorded for this asynchronous call. The ordinary C macro supplies __FILE__. |
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
-| `file_id` | `hid_t` | — |
+| `file_id` | `hid_t` | Identifier of the open HDF5 file whose format or driver state is accessed. † |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
 **LMX result type:** `hid_t`.
@@ -12765,7 +12763,7 @@ Source: [H5G.c:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `lcpl_id` | `hid_t` | [in] Link creation property list identifier |
 | `gcpl_id` | `hid_t` | [in] Group creation property list identifier |
 | `gapl_id` | `hid_t` | [in] Group access property list identifier |
@@ -12987,7 +12985,7 @@ Source: [H5Gpublic.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `ginfo` | `@H5G_info_t` | — |
+| `ginfo` | `@H5G_info_t` | Receives HDF5 group information, including link count and storage/index details. † |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
 **LMX result type:** `herr_t`.
@@ -13081,11 +13079,11 @@ Source: [H5Gpublic.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `group_name` | `const_char_ptr` | — |
-| `idx_type` | `H5_index_t` | — |
-| `order` | `H5_iter_order_t` | — |
-| `n` | `hsize_t` | — |
-| `ginfo` | `@H5G_info_t` | — |
+| `group_name` | `const_char_ptr` | Object/group path within the HDF5 file, resolved from the supplied location. † |
+| `idx_type` | `H5_index_t` | HDF5 index used for selection, such as name order or creation order. † |
+| `order` | `H5_iter_order_t` | Traversal order for the selected HDF5 index or event request list. † |
+| `n` | `hsize_t` | Position of the requested entry within the selected HDF5 index and traversal order. † |
+| `ginfo` | `@H5G_info_t` | Receives HDF5 group information, including link count and storage/index details. † |
 | `lapl_id` | `hid_t` | [in] Link access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -13168,8 +13166,8 @@ Source: [H5Gpublic.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `name` | `const_char_ptr` | — |
-| `ginfo` | `@H5G_info_t` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
+| `ginfo` | `@H5G_info_t` | Receives HDF5 group information, including link count and storage/index details. † |
 | `lapl_id` | `hid_t` | [in] Link access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -13964,7 +13962,7 @@ Source: [H5G.c:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `gapl_id` | `hid_t` | [in] Group access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -19111,10 +19109,10 @@ Source: [H5L.c:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_file` | `const_char_ptr` | Application source-file name associated with the asynchronous call. † |
 | `app_func` | `const_char_ptr` | Application function name associated with the asynchronous call. † |
 | `app_line` | `uint` | Application source-line number associated with the asynchronous call. † |
-| `cur_loc_id` | `hid_t` | — |
-| `cur_name` | `const_char_ptr` | — |
-| `new_loc_id` | `hid_t` | — |
-| `new_name` | `const_char_ptr` | — |
+| `cur_loc_id` | `hid_t` | HDF5 location from which the source object/link name is resolved. † |
+| `cur_name` | `const_char_ptr` | Source object/link path relative to its HDF5 location. † |
+| `new_loc_id` | `hid_t` | HDF5 location under which the destination object/link name is resolved. † |
+| `new_name` | `const_char_ptr` | Name/path of the new hard link at the destination HDF5 location. † |
 | `lcpl_id` | `hid_t` | Identifier of the HDF5 link-creation property list. † |
 | `lapl_id` | `hid_t` | Identifier of the HDF5 link-access property list. † |
 | `es_id` | `hid_t` | Identifier of the HDF5 event set used to track asynchronous operations. † |
@@ -19258,9 +19256,9 @@ Source: [H5L.c:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_file` | `const_char_ptr` | [in] Application source-file name recorded for this asynchronous call. The ordinary C macro supplies __FILE__. |
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
-| `link_target` | `const_char_ptr` | — |
+| `link_target` | `const_char_ptr` | HDF5 path stored as the target of the new soft link. † |
 | `link_loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `link_name` | `const_char_ptr` | — |
+| `link_name` | `const_char_ptr` | Name/path under which the new HDF5 link is created. † |
 | `lcpl_id` | `hid_t` | [in] Link creation property list identifier |
 | `lapl_id` | `hid_t` | [in] Link access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
@@ -19456,7 +19454,7 @@ Source: [H5L.c:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `lapl_id` | `hid_t` | [in] Link access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -19558,10 +19556,10 @@ Source: [H5L.c:923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `group_name` | `const_char_ptr` | — |
-| `idx_type` | `H5_index_t` | — |
-| `order` | `H5_iter_order_t` | — |
-| `n` | `hsize_t` | — |
+| `group_name` | `const_char_ptr` | Object/group path within the HDF5 file, resolved from the supplied location. † |
+| `idx_type` | `H5_index_t` | HDF5 index used for selection, such as name order or creation order. † |
+| `order` | `H5_iter_order_t` | Traversal order for the selected HDF5 index or event request list. † |
+| `n` | `hsize_t` | Position of the requested entry within the selected HDF5 index and traversal order. † |
 | `lapl_id` | `hid_t` | [in] Link access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -19716,8 +19714,8 @@ Source: [H5L.c:1163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `app_func` | `const_char_ptr` | Application function name associated with the asynchronous call. † |
 | `app_line` | `uint` | Application source-line number associated with the asynchronous call. † |
 | `loc_id` | `hid_t` | HDF5 object/location identifier providing the context for this operation. † |
-| `name` | `const_char_ptr` | — |
-| `exists` | `@native_bool` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
+| `exists` | `@native_bool` | Receives whether the requested HDF5 link or attribute exists. † |
 | `lapl_id` | `hid_t` | Identifier of the HDF5 link-access property list. † |
 | `es_id` | `hid_t` | Identifier of the HDF5 event set used to track asynchronous operations. † |
 
@@ -20545,12 +20543,12 @@ Source: [H5L.c:1595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `app_file` | `const_char_ptr` | Application source-file name associated with the asynchronous call. † |
 | `app_func` | `const_char_ptr` | Application function name associated with the asynchronous call. † |
 | `app_line` | `uint` | Application source-line number associated with the asynchronous call. † |
-| `group_id` | `hid_t` | — |
-| `idx_type` | `H5_index_t` | — |
-| `order` | `H5_iter_order_t` | — |
-| `idx_p` | `@hsize_t` | — |
-| `op` | `H5L_iterate2_t` | — |
-| `op_data` | `@` | — |
+| `group_id` | `hid_t` | Group identifier whose links are traversed. † |
+| `idx_type` | `H5_index_t` | HDF5 index used for selection, such as name order or creation order. † |
+| `order` | `H5_iter_order_t` | Traversal order for the selected HDF5 index or event request list. † |
+| `idx_p` | `@hsize_t` | Starting link-index position, updated with the continuation position after iteration. † |
+| `op` | `H5L_iterate2_t` | Callback invoked for each visited HDF5 link. † |
+| `op_data` | `@` | Application context passed to the link-iteration callback. † |
 | `es_id` | `hid_t` | Identifier of the HDF5 event set used to track asynchronous operations. † |
 
 **LMX result type:** `herr_t`.
@@ -21085,7 +21083,7 @@ Source: [H5L.c:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `link_size` | `size_t` | [in] Size, in bytes, of the `ext_linkval` buffer |
 | `flags` | `@uint` | [out] External link flags, packed as a bitmap (\Emph{Reserved as a bitmap for flags; no flags are currently defined, so the only valid value * is 0.}) |
 | `filename` | `const_char_ptr_ptr` | [out] Returned filename \param[out] obj_path Returned object path, relative to `filename` |
-| `obj_path` | `const_char_ptr_ptr` | — |
+| `obj_path` | `const_char_ptr_ptr` | Receives the object path stored inside the external HDF5 link. † |
 
 **LMX result type:** `herr_t`.
 
@@ -21928,7 +21926,7 @@ Source: [H5M.c:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `key_type_id` | `hid_t` | [in] Datatype identifier |
 | `val_type_id` | `hid_t` | [in] Datatype identifier |
 | `lcpl_id` | `hid_t` | [in] Link creation property list identifier |
@@ -22189,9 +22187,9 @@ Source: [H5M.c:850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `map_id` | `hid_t` | [in] Map identifier |
 | `key_mem_type_id` | `hid_t` | [in] Datatype identifier |
-| `key` | `const_void_ptr` | — |
+| `key` | `const_void_ptr` | Map key encoded according to the supplied HDF5 key datatype. † |
 | `val_mem_type_id` | `hid_t` | [in] Datatype identifier |
-| `value` | `@` | — |
+| `value` | `@` | Destination for the map value found for the supplied key. † |
 | `dxpl_id` | `hid_t` | [in] Dataset transfer property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -22596,7 +22594,7 @@ Source: [H5M.c:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `mapl_id` | `hid_t` | [in] Map access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -22704,9 +22702,9 @@ Source: [H5M.c:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `map_id` | `hid_t` | [in] Map identifier |
 | `key_mem_type_id` | `hid_t` | [in] Datatype identifier |
-| `key` | `const_void_ptr` | — |
+| `key` | `const_void_ptr` | Map key encoded according to the supplied HDF5 key datatype. † |
 | `val_mem_type_id` | `hid_t` | [in] Datatype identifier |
-| `value` | `const_void_ptr` | — |
+| `value` | `const_void_ptr` | Map value to associate with the supplied key. † |
 | `dxpl_id` | `hid_t` | [in] Dataset transfer property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -23070,11 +23068,11 @@ Source: [H5O.c:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_file` | `const_char_ptr` | [in] Application source-file name recorded for this asynchronous call. The ordinary C macro supplies __FILE__. |
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
-| `src_loc_id` | `hid_t` | — |
-| `src_name` | `const_char_ptr` | — |
-| `dst_loc_id` | `hid_t` | — |
-| `dst_name` | `const_char_ptr` | — |
-| `ocpypl_id` | `hid_t` | — |
+| `src_loc_id` | `hid_t` | HDF5 location from which the source object/link name is resolved. † |
+| `src_name` | `const_char_ptr` | Source object/link path relative to its HDF5 location. † |
+| `dst_loc_id` | `hid_t` | HDF5 location under which the destination object/link name is resolved. † |
+| `dst_name` | `const_char_ptr` | Destination object path relative to the destination HDF5 location. † |
+| `ocpypl_id` | `hid_t` | Object-copy property list selecting how HDF5 metadata and references are copied. † |
 | `lcpl_id` | `hid_t` | [in] Link creation property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -24131,9 +24129,9 @@ Source: [H5Opublic.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier of object. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `name` | `const_char_ptr` | — |
-| `oinfo` | `@H5O_info2_t` | — |
-| `fields` | `uint` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
+| `oinfo` | `@H5O_info2_t` | Receives the requested HDF5 object metadata fields. † |
+| `fields` | `uint` | Bit mask selecting which HDF5 object metadata fields to retrieve. † |
 | `lapl_id` | `hid_t` | [in] Link access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -24543,7 +24541,7 @@ Source: [H5O.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier of object. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `lapl_id` | `hid_t` | [in] Link access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -24775,10 +24773,10 @@ Source: [H5O.c:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
 | `loc_id` | `hid_t` | [in] Location identifier of object. The identifier may be that of a file, group, dataset, named datatype, or attribute. |
-| `group_name` | `const_char_ptr` | — |
+| `group_name` | `const_char_ptr` | Object/group path within the HDF5 file, resolved from the supplied location. † |
 | `idx_type` | `H5_index_t` | [in] Index type |
 | `order` | `H5_iter_order_t` | [in] Iteration order |
-| `n` | `hsize_t` | — |
+| `n` | `hsize_t` | Position of the requested entry within the selected HDF5 index and traversal order. † |
 | `lapl_id` | `hid_t` | [in] Link access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
 
@@ -33897,8 +33895,8 @@ Source: [H5Pdcpl.c:2349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | `plist_id` | `hid_t` | [in] Identifier for the dataset transfer property list |
 | `alloc_func` | `@H5MM_allocate_t` | [out] User's allocate routine, or NULL for system malloc |
 | `alloc_info` | `@@` | [out] Extra parameter for user's allocation routine. Contents are ignored if preceding parameter is NULL \param[out] free_func  User's free routine, or NULL for system free \param[out] free_info Extra parameter for user's free routine. Contents are ignored if preceding parameter is NULL |
-| `free_func` | `@H5MM_free_t` | — |
-| `free_info` | `@@` | — |
+| `free_func` | `@H5MM_free_t` | Receives the callback configured to release variable-length data storage. † |
+| `free_info` | `@@` | Receives the application context associated with the variable-length-data free callback. † |
 
 **LMX result type:** `herr_t`.
 
@@ -40130,7 +40128,7 @@ Source: [H5FDsec2.c:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fapl` | `hid_t` | — |
+| `fapl` | `hid_t` | File-access property list selecting the driver and file-opening behaviour. † |
 | `meta_ext` | `const_char_ptr` | [in] Metadata filename extension |
 | `meta_plist_id` | `hid_t` | [in] File access property list identifier for the metadata file |
 | `raw_ext` | `const_char_ptr` | [in] Raw data filename extension |
@@ -46194,7 +46192,7 @@ Source: [H5R.c:880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_file` | `const_char_ptr` | [in] Application source-file name recorded for this asynchronous call. The ordinary C macro supplies __FILE__. |
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
-| `ref_ptr` | `@H5R_ref_t` | — |
+| `ref_ptr` | `@H5R_ref_t` | HDF5 object, region or attribute reference identifying the target to open. † |
 | `rapl_id` | `hid_t` | [in] Reference access property list identifier |
 | `aapl_id` | `hid_t` | [in] Attribute access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
@@ -46295,7 +46293,7 @@ Source: [H5R.c:545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_file` | `const_char_ptr` | [in] Application source-file name recorded for this asynchronous call. The ordinary C macro supplies __FILE__. |
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
-| `ref_ptr` | `@H5R_ref_t` | — |
+| `ref_ptr` | `@H5R_ref_t` | HDF5 object, region or attribute reference identifying the target to open. † |
 | `rapl_id` | `hid_t` | [in] Reference access property list identifier |
 | `oapl_id` | `hid_t` | [in] Object access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
@@ -46397,7 +46395,7 @@ Source: [H5R.c:710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `app_file` | `const_char_ptr` | [in] Application source-file name recorded for this asynchronous call. The ordinary C macro supplies __FILE__. |
 | `app_func` | `const_char_ptr` | [in] Application function name recorded for this asynchronous call. The ordinary C macro supplies __func__. |
 | `app_line` | `uint` | [in] Application source-line number recorded for this asynchronous call. The ordinary C macro supplies __LINE__. |
-| `ref_ptr` | `@H5R_ref_t` | — |
+| `ref_ptr` | `@H5R_ref_t` | HDF5 object, region or attribute reference identifying the target to open. † |
 | `rapl_id` | `hid_t` | [in] Reference access property list identifier |
 | `oapl_id` | `hid_t` | [in] Object access property list identifier |
 | `es_id` | `hid_t` | [in] Event-set identifier used to track completion and errors of the asynchronous operation. |
@@ -49841,8 +49839,8 @@ Source: [H5TB.c:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lock_count` | `uint` | — |
-| `acquired` | `@native_bool` | — |
+| `lock_count` | `uint` | Recursive lock count to restore while acquiring the global HDF5 mutex. † |
+| `acquired` | `@native_bool` | Receives whether the HDF5 global mutex was acquired. † |
 
 **LMX result type:** `herr_t`.
 
@@ -49886,7 +49884,7 @@ Source: [H5TS.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `@uint` | — |
+| `count` | `@uint` | Receives the number of mutex-acquisition attempts. † |
 
 **LMX result type:** `herr_t`.
 
@@ -49925,7 +49923,7 @@ Source: [H5TS.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lock_count` | `@uint` | — |
+| `lock_count` | `@uint` | Receives the recursive lock count released from the global HDF5 mutex. † |
 
 **LMX result type:** `herr_t`.
 
@@ -50453,7 +50451,7 @@ Source: [H5Tcommit.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `app_func` | `const_char_ptr` | Application function name associated with the asynchronous call. † |
 | `app_line` | `uint` | Application source-line number associated with the asynchronous call. † |
 | `loc_id` | `hid_t` | HDF5 object/location identifier providing the context for this operation. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `type_id` | `hid_t` | Identifier of the HDF5 datatype used by the operation. † |
 | `lcpl_id` | `hid_t` | Identifier of the HDF5 link-creation property list. † |
 | `tcpl_id` | `hid_t` | Identifier of the HDF5 datatype-creation property list. † |
@@ -50535,8 +50533,8 @@ Source: [H5Tcommit.c:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src_id` | `hid_t` | — |
-| `dst_id` | `hid_t` | — |
+| `src_id` | `hid_t` | Source HDF5 datatype identifier for the conversion. † |
+| `dst_id` | `hid_t` | Destination HDF5 datatype identifier for the conversion. † |
 
 **LMX result type:** `htri_t`.
 
@@ -51273,8 +51271,8 @@ Source: [H5T.c:2751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src_id` | `hid_t` | — |
-| `dst_id` | `hid_t` | — |
+| `src_id` | `hid_t` | Source HDF5 datatype identifier for the conversion. † |
+| `dst_id` | `hid_t` | Destination HDF5 datatype identifier for the conversion. † |
 | `pcdata` | `@@H5T_cdata_t` | [out] Pointer to type conversion data |
 
 **LMX result type:** `H5T_conv_t`.
@@ -52958,7 +52956,7 @@ Source: [H5Tcommit.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `app_func` | `const_char_ptr` | Application function name associated with the asynchronous call. † |
 | `app_line` | `uint` | Application source-line number associated with the asynchronous call. † |
 | `loc_id` | `hid_t` | HDF5 object/location identifier providing the context for this operation. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `tapl_id` | `hid_t` | Identifier of the HDF5 datatype-access property list. † |
 | `es_id` | `hid_t` | Identifier of the HDF5 event set used to track asynchronous operations. † |
 
@@ -53122,8 +53120,8 @@ Source: [H5Tcommit.c:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `pers` | `H5T_pers_t` | [in] Conversion function type |
 | `name` | `const_char_ptr` | [in] Name displayed in diagnostic output \type_id{src_id} of source datatype \type_id{dst_id} of destination datatype |
-| `src_id` | `hid_t` | — |
-| `dst_id` | `hid_t` | — |
+| `src_id` | `hid_t` | Source HDF5 datatype identifier for the conversion. † |
+| `dst_id` | `hid_t` | Destination HDF5 datatype identifier for the conversion. † |
 | `func` | `H5T_conv_t` | [in] Function to convert between source and destination datatypes |
 
 **LMX result type:** `herr_t`.
@@ -53988,8 +53986,8 @@ Source: [H5Topaque.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `pers` | `H5T_pers_t` | [in] Conversion function type |
 | `name` | `const_char_ptr` | [in] Name displayed in diagnostic output \type_id{src_id} of source datatype \type_id{dst_id} of destination datatype |
-| `src_id` | `hid_t` | — |
-| `dst_id` | `hid_t` | — |
+| `src_id` | `hid_t` | Source HDF5 datatype identifier for the conversion. † |
+| `dst_id` | `hid_t` | Destination HDF5 datatype identifier for the conversion. † |
 | `func` | `H5T_conv_t` | [in] Function to convert between source and destination datatypes |
 
 **LMX result type:** `herr_t`.
@@ -54089,7 +54087,7 @@ Source: [H5Tvlen.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@` | — |
+| `attr` | `@` | Connector-specific attribute object used for reading, writing or closing that HDF5 attribute. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
@@ -54125,7 +54123,7 @@ Source: [H5VLconnector_passthru.h:167](https://github.com/michael0xf/LMX/blob/43
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `loc_params` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `attr_name` | `const_char_ptr` | — |
+| `attr_name` | `const_char_ptr` | Name of the HDF5 attribute on the selected object. † |
 | `type_id` | `hid_t` | Identifier of the HDF5 datatype used by the operation. † |
 | `space_id` | `hid_t` | Identifier of the HDF5 dataspace describing dimensions and selections. † |
 | `acpl_id` | `hid_t` | Identifier of the HDF5 attribute-creation property list. † |
@@ -54200,7 +54198,7 @@ Source: [H5VLconnector_passthru.h:161](https://github.com/michael0xf/LMX/blob/43
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `loc_params` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `aapl_id` | `hid_t` | Identifier of the HDF5 attribute-access property list. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
@@ -54310,10 +54308,10 @@ Source: [H5VLcallback.c:1768](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@` | — |
+| `attr` | `@` | Connector-specific attribute object used for reading, writing or closing that HDF5 attribute. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `dtype_id` | `hid_t` | Identifier of the HDF5 datatype used by the operation. † |
-| `buf` | `@` | — |
+| `buf` | `@` | Destination memory receiving the selected HDF5 data; multi-transfer forms provide one destination per entry. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
 
@@ -54380,10 +54378,10 @@ Source: [H5VLconnector_passthru.h:163](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@` | — |
+| `attr` | `@` | Connector-specific attribute object used for reading, writing or closing that HDF5 attribute. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `dtype_id` | `hid_t` | Identifier of the HDF5 datatype used by the operation. † |
-| `buf` | `const_void_ptr` | — |
+| `buf` | `const_void_ptr` | Source memory containing the HDF5 data to store; multi-transfer forms provide one source per entry. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
 
@@ -54417,10 +54415,10 @@ Source: [H5VLconnector_passthru.h:159](https://github.com/michael0xf/LMX/blob/43
 |---|---|---|
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `blob_id` | `const_void_ptr` | — |
-| `buf` | `@` | — |
-| `size` | `size_t` | — |
-| `ctx` | `@` | — |
+| `blob_id` | `const_void_ptr` | Connector-specific identifier of the stored binary blob. † |
+| `buf` | `@` | Destination memory receiving the selected HDF5 data; multi-transfer forms provide one destination per entry. † |
+| `size` | `size_t` | Size of the binary-blob transfer in bytes. † |
+| `ctx` | `@` | Connector-defined context for the binary-blob storage operation. † |
 
 **LMX result type:** `herr_t`.
 
@@ -54452,7 +54450,7 @@ Source: [H5VLconnector_passthru.h:277](https://github.com/michael0xf/LMX/blob/43
 |---|---|---|
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `blob_id` | `@` | — |
+| `blob_id` | `@` | Connector-specific identifier of the stored binary blob. † |
 | `args` | `@H5VL_optional_args_t` | Operation selector and arguments for a connector-specific optional VOL operation. † |
 
 **LMX result type:** `herr_t`.
@@ -54491,10 +54489,10 @@ Source: [H5VLcallback.c:7758](https://github.com/michael0xf/LMX/blob/43981fc237f
 |---|---|---|
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `buf` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `blob_id` | `@` | — |
-| `ctx` | `@` | — |
+| `buf` | `const_void_ptr` | Source memory containing the HDF5 data to store; multi-transfer forms provide one source per entry. † |
+| `size` | `size_t` | Size of the binary-blob transfer in bytes. † |
+| `blob_id` | `@` | Receives the connector-specific identifier assigned to the stored binary blob. † |
+| `ctx` | `@` | Connector-defined context for the binary-blob storage operation. † |
 
 **LMX result type:** `herr_t`.
 
@@ -54535,7 +54533,7 @@ Source: [H5VLcallback.c:7460](https://github.com/michael0xf/LMX/blob/43981fc237f
 |---|---|---|
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `blob_id` | `@` | — |
+| `blob_id` | `@` | Connector-specific identifier of the stored binary blob. † |
 | `args` | `@H5VL_blob_specific_args_t` | Argument record for the selected HDF5 VOL operation. † |
 
 **LMX result type:** `herr_t`.
@@ -54655,9 +54653,9 @@ Source: [H5VLconnector_passthru.h:109](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cmp` | `@int` | — |
-| `connector_id1` | `hid_t` | — |
-| `connector_id2` | `hid_t` | — |
+| `cmp` | `@int` | Receives the signed comparison result: less than, equal to or greater than the second item. † |
+| `connector_id1` | `hid_t` | One of the two VOL connector class identifiers to compare. † |
+| `connector_id2` | `hid_t` | One of the two VOL connector class identifiers to compare. † |
 
 **LMX result type:** `herr_t`.
 
@@ -54701,10 +54699,10 @@ Source: [H5VL.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cmp` | `@int` | — |
+| `cmp` | `@int` | Receives the signed comparison result: less than, equal to or greater than the second item. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `info1` | `const_void_ptr` | — |
-| `info2` | `const_void_ptr` | — |
+| `info1` | `const_void_ptr` | One of the connector-specific configuration-information objects to compare. † |
+| `info2` | `const_void_ptr` | One of the connector-specific configuration-information objects to compare. † |
 
 **LMX result type:** `herr_t`.
 
@@ -54746,9 +54744,9 @@ Source: [H5VLcallback.c:535](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const_void_ptr` | — |
+| `info` | `const_void_ptr` | Connector-configuration object to serialize. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `str` | `@@char` | — |
+| `str` | `@@char` | Receives the serialized connector-configuration string. † |
 
 **LMX result type:** `herr_t`.
 
@@ -54787,7 +54785,7 @@ Source: [H5VLcallback.c:642](https://github.com/michael0xf/LMX/blob/43981fc237f5
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `info` | `@@` | — |
+| `info` | `@@` | Receives the connector-configuration object parsed from the string. † |
 
 **LMX result type:** `herr_t`.
 
@@ -54818,8 +54816,8 @@ Source: [H5VLconnector_passthru.h:149](https://github.com/michael0xf/LMX/blob/43
 | Name | LMX type | Meaning |
 |---|---|---|
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `dst_vol_info` | `@@` | — |
-| `src_vol_info` | `@` | — |
+| `dst_vol_info` | `@@` | Receives the copied connector-configuration object. † |
+| `src_vol_info` | `@` | Source connector-configuration object to copy. † |
 
 **LMX result type:** `herr_t`.
 
@@ -54859,7 +54857,7 @@ Source: [H5VLcallback.c:443](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dset` | `@` | — |
+| `dset` | `@` | Connector-specific dataset object identifying the dataset and its storage state. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
@@ -54895,7 +54893,7 @@ Source: [H5VLconnector_passthru.h:187](https://github.com/michael0xf/LMX/blob/43
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `loc_params` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `lcpl_id` | `hid_t` | Identifier of the HDF5 link-creation property list. † |
 | `type_id` | `hid_t` | Identifier of the HDF5 datatype used by the operation. † |
 | `space_id` | `hid_t` | Identifier of the HDF5 dataspace describing dimensions and selections. † |
@@ -54934,7 +54932,7 @@ Source: [H5VLconnector_passthru.h:169](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dset` | `@` | — |
+| `dset` | `@` | Connector-specific dataset object identifying the dataset and its storage state. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `args` | `@H5VL_dataset_get_args_t` | Argument record for the selected HDF5 VOL operation. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
@@ -54971,7 +54969,7 @@ Source: [H5VLconnector_passthru.h:181](https://github.com/michael0xf/LMX/blob/43
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `loc_params` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `dapl_id` | `hid_t` | Identifier of the HDF5 dataset-access property list. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
@@ -55081,14 +55079,14 @@ Source: [H5VLcallback.c:2709](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `size_t` | — |
-| `dset` | `void_ptr_array_parameter` | — |
+| `count` | `size_t` | Number of datasets, regions or vector entries described by the parallel transfer arrays. † |
+| `dset` | `void_ptr_array_parameter` | Array of connector-specific dataset objects participating in the multi-dataset transfer. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `mem_type_id` | `hid_t_array` | Identifier of the HDF5 datatype used by the operation. † |
-| `mem_space_id` | `hid_t_array` | — |
-| `file_space_id` | `hid_t_array` | — |
-| `plist_id` | `hid_t` | — |
-| `buf` | `void_ptr_array_parameter` | — |
+| `mem_space_id` | `hid_t_array` | Memory dataspace selection, or one selection per transferred dataset/region, describing how elements are laid out in application memory. † |
+| `file_space_id` | `hid_t_array` | File dataspace selection, or one selection per transferred dataset/region, identifying the stored elements involved. † |
+| `plist_id` | `hid_t` | Dataset-transfer property-list identifier controlling this read or write. † |
+| `buf` | `void_ptr_array_parameter` | Destination memory receiving the selected HDF5 data; multi-transfer forms provide one destination per entry. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
 
 **LMX result type:** `herr_t`.
@@ -55153,14 +55151,14 @@ Source: [H5VLconnector_passthru.h:183](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `size_t` | — |
-| `dset` | `void_ptr_array_parameter` | — |
+| `count` | `size_t` | Number of datasets, regions or vector entries described by the parallel transfer arrays. † |
+| `dset` | `void_ptr_array_parameter` | Array of connector-specific dataset objects participating in the multi-dataset transfer. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `mem_type_id` | `hid_t_array` | Identifier of the HDF5 datatype used by the operation. † |
-| `mem_space_id` | `hid_t_array` | — |
-| `file_space_id` | `hid_t_array` | — |
-| `plist_id` | `hid_t` | — |
-| `buf` | `const_void_ptr_array_parameter` | — |
+| `mem_space_id` | `hid_t_array` | Memory dataspace selection, or one selection per transferred dataset/region, describing how elements are laid out in application memory. † |
+| `file_space_id` | `hid_t_array` | File dataspace selection, or one selection per transferred dataset/region, identifying the stored elements involved. † |
+| `plist_id` | `hid_t` | Dataset-transfer property-list identifier controlling this read or write. † |
+| `buf` | `const_void_ptr_array_parameter` | Source memory containing the HDF5 data to store; multi-transfer forms provide one source per entry. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
 
 **LMX result type:** `herr_t`.
@@ -55191,7 +55189,7 @@ Source: [H5VLconnector_passthru.h:178](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dt` | `@` | — |
+| `dt` | `@` | Connector-specific committed datatype object. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
@@ -55227,7 +55225,7 @@ Source: [H5VLconnector_passthru.h:201](https://github.com/michael0xf/LMX/blob/43
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `loc_params` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `type_id` | `hid_t` | Identifier of the HDF5 datatype used by the operation. † |
 | `lcpl_id` | `hid_t` | Identifier of the HDF5 link-creation property list. † |
 | `tcpl_id` | `hid_t` | Identifier of the HDF5 datatype-creation property list. † |
@@ -55265,7 +55263,7 @@ Source: [H5VLconnector_passthru.h:189](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dt` | `@` | — |
+| `dt` | `@` | Connector-specific committed datatype object. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `args` | `@H5VL_datatype_get_args_t` | Argument record for the selected HDF5 VOL operation. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
@@ -55302,7 +55300,7 @@ Source: [H5VLconnector_passthru.h:195](https://github.com/michael0xf/LMX/blob/43
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `loc_params` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `tapl_id` | `hid_t` | Identifier of the HDF5 datatype-access property list. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
@@ -55446,7 +55444,7 @@ Source: [H5VLconnector_passthru.h:197](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@` | — |
+| `file` | `@` | Connector-specific open-file object holding the file access state. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
@@ -55479,9 +55477,9 @@ Source: [H5VLconnector_passthru.h:213](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `flags` | `uint` | — |
-| `fcpl_id` | `hid_t` | — |
+| `name` | `const_char_ptr` | Name of the HDF5 file passed to the selected file driver or connector. † |
+| `flags` | `uint` | HDF5 file-opening/creation flags, such as access mode, truncation or exclusive creation. † |
+| `fcpl_id` | `hid_t` | File-creation property list defining the new HDF5 file layout and creation settings. † |
 | `fapl_id` | `hid_t` | Identifier of the HDF5 file-access property list. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
@@ -55516,7 +55514,7 @@ Source: [H5VLconnector_passthru.h:203](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@` | — |
+| `file` | `@` | Connector-specific open-file object holding the file access state. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `args` | `@H5VL_file_get_args_t` | Argument record for the selected HDF5 VOL operation. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
@@ -55550,8 +55548,8 @@ Source: [H5VLconnector_passthru.h:207](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `flags` | `uint` | — |
+| `name` | `const_char_ptr` | Name of the HDF5 file passed to the selected file driver or connector. † |
+| `flags` | `uint` | HDF5 file-opening/creation flags, such as access mode, truncation or exclusive creation. † |
 | `fapl_id` | `hid_t` | Identifier of the HDF5 file-access property list. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
@@ -55621,7 +55619,7 @@ Source: [H5VLconnector_passthru.h:211](https://github.com/michael0xf/LMX/blob/43
 | `app_file` | `const_char_ptr` | Application source-file name associated with the asynchronous call. † |
 | `app_func` | `const_char_ptr` | Application function name associated with the asynchronous call. † |
 | `app_line` | `uint` | Application source-line number associated with the asynchronous call. † |
-| `file_id` | `hid_t` | — |
+| `file_id` | `hid_t` | Identifier of the open HDF5 file whose format or driver state is accessed. † |
 | `args` | `@H5VL_optional_args_t` | Operation selector and arguments for a connector-specific optional VOL operation. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `es_id` | `hid_t` | Identifier of the HDF5 event set used to track asynchronous operations. † |
@@ -55695,9 +55693,9 @@ Source: [H5VLconnector_passthru.h:209](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `subcls` | `H5VL_subclass_t` | — |
-| `op_name` | `const_char_ptr` | — |
-| `op_val` | `@int` | — |
+| `subcls` | `H5VL_subclass_t` | VOL operation subclass, such as attribute, dataset, file, link, object or request. † |
+| `op_name` | `const_char_ptr` | Registered name of the optional VOL operation. † |
+| `op_val` | `@int` | Receives the numeric identifier assigned to the optional VOL operation. † |
 
 **LMX result type:** `herr_t`.
 
@@ -55717,8 +55715,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [H5VLconnector.h:1111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1111)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 
@@ -55730,7 +55726,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `vol_info` | `@` | — |
+| `vol_info` | `@` | Connector-specific configuration object whose resources are being released. † |
 
 **LMX result type:** `herr_t`.
 
@@ -55767,7 +55763,7 @@ Source: [H5VLcallback.c:612](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@` | — |
+| `state` | `@` | Previously captured HDF5 library-state snapshot to release. † |
 
 **LMX result type:** `herr_t`.
 
@@ -55810,7 +55806,7 @@ Source: [H5VL.c:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wrap_ctx` | `@` | — |
+| `wrap_ctx` | `@` | Connector wrapping context whose resources are being released. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 
 **LMX result type:** `herr_t`.
@@ -55849,7 +55845,7 @@ Source: [H5VLcallback.c:989](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `cap_flags` | `@uint64_t` | — |
+| `cap_flags` | `@uint64_t` | Receives the capability bit mask supported by the VOL connector. † |
 
 **LMX result type:** `herr_t`.
 
@@ -56063,7 +56059,7 @@ Source: [H5VLpublic.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_obj` | `@` | — |
+| `file_obj` | `@` | Connector-specific file object providing the file datatype context. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `dtype_id` | `hid_t` | Identifier of the HDF5 datatype used by the operation. † |
 
@@ -56144,7 +56140,7 @@ Source: [H5VLcallback.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `conn_value` | `@H5VL_class_value_t` | — |
+| `conn_value` | `@H5VL_class_value_t` | Receives the registered numeric value identifying the VOL connector class. † |
 
 **LMX result type:** `herr_t`.
 
@@ -56176,7 +56172,7 @@ Source: [H5VLconnector_passthru.h:142](https://github.com/michael0xf/LMX/blob/43
 |---|---|---|
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `wrap_ctx` | `@@` | — |
+| `wrap_ctx` | `@@` | Receives the connector wrapping context used to wrap related objects. † |
 
 **LMX result type:** `herr_t`.
 
@@ -56206,7 +56202,7 @@ Source: [H5VLconnector_passthru.h:133](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `grp` | `@` | — |
+| `grp` | `@` | Connector-specific group object whose resources are closed. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
@@ -56242,7 +56238,7 @@ Source: [H5VLconnector_passthru.h:227](https://github.com/michael0xf/LMX/blob/43
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `loc_params` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `lcpl_id` | `hid_t` | Identifier of the HDF5 link-creation property list. † |
 | `gcpl_id` | `hid_t` | Identifier of the HDF5 group-creation property list. † |
 | `gapl_id` | `hid_t` | Identifier of the HDF5 group-access property list. † |
@@ -56316,7 +56312,7 @@ Source: [H5VLconnector_passthru.h:221](https://github.com/michael0xf/LMX/blob/43
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `loc_params` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `gapl_id` | `hid_t` | Identifier of the HDF5 group-access property list. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
@@ -56386,7 +56382,7 @@ Source: [H5VLconnector_passthru.h:225](https://github.com/michael0xf/LMX/blob/43
 | `app_file` | `const_char_ptr` | Application source-file name associated with the asynchronous call. † |
 | `app_func` | `const_char_ptr` | Application function name associated with the asynchronous call. † |
 | `app_line` | `uint` | Application source-line number associated with the asynchronous call. † |
-| `group_id` | `hid_t` | — |
+| `group_id` | `hid_t` | HDF5 group identifier on which the optional connector operation runs. † |
 | `args` | `@H5VL_optional_args_t` | Operation selector and arguments for a connector-specific optional VOL operation. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `es_id` | `hid_t` | Identifier of the HDF5 event set used to track asynchronous operations. † |
@@ -56461,7 +56457,7 @@ Source: [H5VLconnector_passthru.h:223](https://github.com/michael0xf/LMX/blob/43
 | Name | LMX type | Meaning |
 |---|---|---|
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `vipl_id` | `hid_t` | — |
+| `vipl_id` | `hid_t` | VOL connector initialization property-list identifier. † |
 
 **LMX result type:** `herr_t`.
 
@@ -56501,9 +56497,9 @@ Source: [H5VLcallback.c:213](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const_void_ptr` | — |
+| `info` | `const_void_ptr` | Connector-configuration information used when determining connector capabilities. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `cap_flags` | `@uint64_t` | — |
+| `cap_flags` | `@uint64_t` | Receives the capability bit mask supported by the VOL connector. † |
 
 **LMX result type:** `herr_t`.
 
@@ -56535,8 +56531,8 @@ Source: [H5VLconnector_passthru.h:261](https://github.com/michael0xf/LMX/blob/43
 |---|---|---|
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `lvl` | `H5VL_get_conn_lvl_t` | — |
-| `conn_cls` | `@@const_H5VL_class_t` | — |
+| `lvl` | `H5VL_get_conn_lvl_t` | Connector-stack level whose connector class is requested. † |
+| `conn_cls` | `@@const_H5VL_class_t` | Receives the connector class and its operation callbacks at the selected stack level. † |
 
 **LMX result type:** `herr_t`.
 
@@ -56570,9 +56566,9 @@ Source: [H5VLconnector_passthru.h:258](https://github.com/michael0xf/LMX/blob/43
 |---|---|---|
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `subcls` | `H5VL_subclass_t` | — |
-| `opt_type` | `int` | — |
-| `flags` | `@uint64_t` | — |
+| `subcls` | `H5VL_subclass_t` | VOL operation subclass, such as attribute, dataset, file, link, object or request. † |
+| `opt_type` | `int` | Numeric identifier of the optional operation whose support is queried. † |
+| `flags` | `@uint64_t` | Receives flags describing support and behaviour of the selected optional operation. † |
 
 **LMX result type:** `herr_t`.
 
@@ -56703,9 +56699,9 @@ Source: [H5VL.c:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src_obj` | `@` | — |
+| `src_obj` | `@` | Connector-specific source object for the copy or move. † |
 | `loc_params1` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
-| `dst_obj` | `@` | — |
+| `dst_obj` | `@` | Connector-specific destination object for the copy or move. † |
 | `loc_params2` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `lcpl_id` | `hid_t` | Identifier of the HDF5 link-creation property list. † |
@@ -56815,9 +56811,9 @@ Source: [H5VLconnector_passthru.h:238](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src_obj` | `@` | — |
+| `src_obj` | `@` | Connector-specific source object for the copy or move. † |
 | `loc_params1` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
-| `dst_obj` | `@` | — |
+| `dst_obj` | `@` | Connector-specific destination object for the copy or move. † |
 | `loc_params2` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
 | `lcpl_id` | `hid_t` | Identifier of the HDF5 link-creation property list. † |
@@ -56892,7 +56888,7 @@ Source: [H5VLconnector_passthru.h:242](https://github.com/michael0xf/LMX/blob/43
 | `app_func` | `const_char_ptr` | Application function name associated with the asynchronous call. † |
 | `app_line` | `uint` | Application source-line number associated with the asynchronous call. † |
 | `loc_id` | `hid_t` | HDF5 object/location identifier providing the context for this operation. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `lapl_id` | `hid_t` | Identifier of the HDF5 link-access property list. † |
 | `args` | `@H5VL_optional_args_t` | Operation selector and arguments for a connector-specific optional VOL operation. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
@@ -57058,7 +57054,7 @@ Source: [H5VLnative.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj_id` | `hid_t` | — |
+| `obj_id` | `hid_t` | Identifier of the HDF5 object whose attributes or links are examined. † |
 
 **LMX result type:** `@`.
 
@@ -57099,14 +57095,14 @@ Source: [H5VL.c:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src_obj` | `@` | — |
+| `src_obj` | `@` | Connector-specific source object for the copy or move. † |
 | `loc_params1` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
-| `src_name` | `const_char_ptr` | — |
-| `dst_obj` | `@` | — |
+| `src_name` | `const_char_ptr` | Source object/link path relative to its HDF5 location. † |
+| `dst_obj` | `@` | Connector-specific destination object for the copy or move. † |
 | `loc_params2` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
-| `dst_name` | `const_char_ptr` | — |
+| `dst_name` | `const_char_ptr` | Destination object path relative to the destination HDF5 location. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `ocpypl_id` | `hid_t` | — |
+| `ocpypl_id` | `hid_t` | Object-copy property list selecting how HDF5 metadata and references are copied. † |
 | `lcpl_id` | `hid_t` | Identifier of the HDF5 link-creation property list. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
@@ -57219,7 +57215,7 @@ Source: [H5VL.c:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `loc_params` | `@const_H5VL_loc_params_t` | VOL location descriptor specifying how an HDF5 object is addressed. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `opened_type` | `@H5I_type_t` | — |
+| `opened_type` | `@H5I_type_t` | Receives the HDF5 object kind of the opened object. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
 | `req` | `@@` | Request token used by the VOL connector for asynchronous completion. † |
 
@@ -57292,7 +57288,7 @@ Source: [H5VLconnector_passthru.h:255](https://github.com/michael0xf/LMX/blob/43
 | `app_func` | `const_char_ptr` | Application function name associated with the asynchronous call. † |
 | `app_line` | `uint` | Application source-line number associated with the asynchronous call. † |
 | `loc_id` | `hid_t` | HDF5 object/location identifier providing the context for this operation. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | HDF5 object, attribute or link name/path selected within the supplied HDF5 location. † |
 | `lapl_id` | `hid_t` | Identifier of the HDF5 link-access property list. † |
 | `args` | `@H5VL_optional_args_t` | Operation selector and arguments for a connector-specific optional VOL operation. † |
 | `dxpl_id` | `hid_t` | Identifier of the HDF5 dataset-transfer property list. † |
@@ -57477,7 +57473,7 @@ Source: [H5VLpublic.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cls` | `@const_H5VL_class_t` | [in] A pointer to the plugin structure to register \vipl_id |
-| `vipl_id` | `hid_t` | — |
+| `vipl_id` | `hid_t` | VOL connector initialization property-list identifier. † |
 
 **LMX result type:** `hid_t`.
 
@@ -57681,9 +57677,9 @@ Source: [H5VL.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `subcls` | `H5VL_subclass_t` | — |
-| `op_name` | `const_char_ptr` | — |
-| `op_val` | `@int` | — |
+| `subcls` | `H5VL_subclass_t` | VOL operation subclass, such as attribute, dataset, file, link, object or request. † |
+| `op_name` | `const_char_ptr` | Registered name of the optional VOL operation. † |
+| `op_val` | `@int` | Receives the numeric identifier assigned to the optional VOL operation. † |
 
 **LMX result type:** `herr_t`.
 
@@ -57717,7 +57713,7 @@ Source: [H5VLconnector.h:1109](https://github.com/michael0xf/LMX/blob/43981fc237
 |---|---|---|
 | `req` | `@` | Request token used by the VOL connector for asynchronous completion. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `status` | `@H5VL_request_status_t` | — |
+| `status` | `@H5VL_request_status_t` | Receives the asynchronous request completion/cancellation state. † |
 
 **LMX result type:** `herr_t`.
 
@@ -57787,8 +57783,8 @@ Source: [H5VLcallback.c:7361](https://github.com/michael0xf/LMX/blob/43981fc237f
 |---|---|---|
 | `req` | `@` | Request token used by the VOL connector for asynchronous completion. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `cb` | `H5VL_request_notify_t` | — |
-| `ctx` | `@` | — |
+| `cb` | `H5VL_request_notify_t` | Callback invoked when the asynchronous VOL request completes. † |
+| `ctx` | `@` | Application context passed to the request-completion callback. † |
 
 **LMX result type:** `herr_t`.
 
@@ -57945,8 +57941,8 @@ Source: [H5VLcallback.c:7107](https://github.com/michael0xf/LMX/blob/43981fc237f
 |---|---|---|
 | `req` | `@` | Request token used by the VOL connector for asynchronous completion. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `timeout` | `uint64_t` | — |
-| `status` | `@H5VL_request_status_t` | — |
+| `timeout` | `uint64_t` | Maximum wait duration passed to the VOL request wait callback. † |
+| `status` | `@H5VL_request_status_t` | Receives the asynchronous request completion/cancellation state. † |
 
 **LMX result type:** `herr_t`.
 
@@ -57978,7 +57974,7 @@ Source: [H5VLconnector_passthru.h:265](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const_void_ptr` | — |
+| `state` | `const_void_ptr` | Captured HDF5 library-state snapshot to restore for the current execution context. † |
 
 **LMX result type:** `herr_t`.
 
@@ -58018,7 +58014,7 @@ Source: [H5VL.c:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@@` | — |
+| `state` | `@@` | Receives a snapshot of HDF5 library state for later restoration. † |
 
 **LMX result type:** `herr_t`.
 
@@ -58089,9 +58085,9 @@ Source: [H5VLcallback.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f5
 |---|---|---|
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `token1` | `@const_H5O_token_t` | — |
-| `token2` | `@const_H5O_token_t` | — |
-| `cmp_value` | `@int` | — |
+| `token1` | `@const_H5O_token_t` | One of the opaque connector object tokens to compare. † |
+| `token2` | `@const_H5O_token_t` | One of the opaque connector object tokens to compare. † |
+| `cmp_value` | `@int` | Receives the signed comparison result: less than, equal to or greater than the second item. † |
 
 **LMX result type:** `herr_t`.
 
@@ -58137,10 +58133,10 @@ Source: [H5VLcallback.c:7878](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
-| `obj_type` | `H5I_type_t` | — |
+| `obj_type` | `H5I_type_t` | HDF5 object kind associated with the connector object or token. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `token_str` | `const_char_ptr` | — |
-| `token` | `@H5O_token_t` | — |
+| `token_str` | `const_char_ptr` | Serialized textual object token to decode. † |
+| `token` | `@H5O_token_t` | Receives the decoded opaque object token. † |
 
 **LMX result type:** `herr_t`.
 
@@ -58178,10 +58174,10 @@ Source: [H5VLcallback.c:8105](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
-| `obj_type` | `H5I_type_t` | — |
+| `obj_type` | `H5I_type_t` | HDF5 object kind associated with the connector object or token. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `token` | `@const_H5O_token_t` | — |
-| `token_str` | `@@char` | — |
+| `token` | `@const_H5O_token_t` | Opaque object token to serialize as text. † |
+| `token_str` | `@@char` | Receives the textual serialization of the object token. † |
 
 **LMX result type:** `herr_t`.
 
@@ -58271,8 +58267,8 @@ Source: [H5VL.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `subcls` | `H5VL_subclass_t` | — |
-| `op_name` | `const_char_ptr` | — |
+| `subcls` | `H5VL_subclass_t` | VOL operation subclass, such as attribute, dataset, file, link, object or request. † |
+| `op_name` | `const_char_ptr` | Registered name of the optional VOL operation. † |
 
 **LMX result type:** `herr_t`.
 
@@ -58348,9 +58344,9 @@ Source: [H5VLcallback.c:957](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `obj` | `@` | Object handle interpreted by the selected HDF5 VOL connector. † |
-| `obj_type` | `H5I_type_t` | — |
+| `obj_type` | `H5I_type_t` | HDF5 object kind associated with the connector object or token. † |
 | `connector_id` | `hid_t` | Identifier of the HDF5 VOL connector used for the operation. † |
-| `wrap_ctx` | `@` | — |
+| `wrap_ctx` | `@` | Connector wrapping context used to wrap the supplied object. † |
 
 **LMX result type:** `@`.
 

@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_f5f553635dd4a66a"></a>
 ## `llhttp__internal_execute`
 
@@ -13,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@llhttp__internal_t` | — |
-| `p` | `const_char_ptr` | — |
-| `endp` | `const_char_ptr` | — |
+| `s` | `@llhttp__internal_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `p` | `const_char_ptr` | Beginning/current position of the input byte span consumed by the generated HTTP parser. † |
+| `endp` | `const_char_ptr` | One-past-the-end pointer delimiting the available HTTP input span. † |
 
 **LMX result type:** `int`.
 
@@ -35,8 +37,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [llhttp.h:43](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp__internal_execute](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L43)
 
 
@@ -47,7 +47,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@llhttp__internal_t` | — |
+| `s` | `@llhttp__internal_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `int`.
 
@@ -67,8 +67,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [llhttp.h:42](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp__internal_init](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L42)
 
 
@@ -79,7 +77,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `llhttp_type_t` | — |
+| `type` | `llhttp_type_t` | Whether the parser processes HTTP requests, responses, or detects either message kind. † |
 
 **LMX result type:** `@llhttp_t`.
 
@@ -99,8 +97,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [llhttp.h:629](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L629)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_alloc](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L629)
 
 
@@ -111,7 +107,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `llhttp_errno_t` | — |
+| `err` | `llhttp_errno_t` | Parser error enumeration whose diagnostic name is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -131,7 +127,7 @@ net\http\llhttp\llhttp_errno_name(input_err)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:757](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L757) · [llhttp.h:759](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L759)
+Source: [llhttp.h:757](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L757) · [llhttp.h:759](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L759) · [llhttp.h:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L757)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_errno_name](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L759)
 
@@ -143,9 +139,9 @@ Source: [llhttp.h:757](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `data` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `data` | `const_char_ptr` | Next chunk of raw HTTP message bytes to parse. † |
+| `len` | `size_t` | Length of the supplied HTTP input chunk in bytes. † |
 
 **LMX result type:** `llhttp_errno_t`.
 
@@ -178,7 +174,7 @@ net\http\llhttp\llhttp_execute(input_parser input_data input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L662) · [llhttp.h:679](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L679)
+Source: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L662) · [llhttp.h:679](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L679) · [llhttp.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L662)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_execute](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L679)
 
@@ -190,7 +186,7 @@ Source: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `llhttp_errno_t`.
 
@@ -215,7 +211,7 @@ net\http\llhttp\llhttp_finish(input_parser)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:681](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L681) · [llhttp.h:690](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L690)
+Source: [llhttp.h:681](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L681) · [llhttp.h:690](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L690) · [llhttp.h:681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L681)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_finish](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L690)
 
@@ -227,7 +223,7 @@ Source: [llhttp.h:681](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_free ( llhttp_t * parser )
@@ -245,8 +241,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [llhttp.h:632](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L632)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_free](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L632)
 
 
@@ -257,7 +251,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | — |
+| `parser` | `@const_llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `llhttp_errno_t`.
 
@@ -277,7 +271,7 @@ net\http\llhttp\llhttp_get_errno(input_parser)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:729](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L729) · [llhttp.h:731](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L731)
+Source: [llhttp.h:729](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L729) · [llhttp.h:731](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L731) · [llhttp.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L729)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_errno](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L731)
 
@@ -289,7 +283,7 @@ Source: [llhttp.h:729](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | — |
+| `parser` | `@const_llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -311,7 +305,7 @@ net\http\llhttp\llhttp_get_error_pos(input_parser)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:749](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L749) · [llhttp.h:755](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L755)
+Source: [llhttp.h:749](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L749) · [llhttp.h:755](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L755) · [llhttp.h:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L749)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_error_pos](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L755)
 
@@ -323,7 +317,7 @@ Source: [llhttp.h:749](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | — |
+| `parser` | `@const_llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -346,7 +340,7 @@ net\http\llhttp\llhttp_get_error_reason(input_parser)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:733](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L733) · [llhttp.h:739](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L739)
+Source: [llhttp.h:733](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L733) · [llhttp.h:739](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L739) · [llhttp.h:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L733)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_error_reason](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L739)
 
@@ -358,7 +352,7 @@ Source: [llhttp.h:733](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -378,8 +372,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [llhttp.h:638](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L638)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_http_major](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L638)
 
 
@@ -390,7 +382,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -410,8 +402,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [llhttp.h:641](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L641)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_http_minor](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L641)
 
 
@@ -422,7 +412,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -442,8 +432,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [llhttp.h:644](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L644)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_method](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L644)
 
 
@@ -454,7 +442,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `int`.
 
@@ -474,8 +462,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [llhttp.h:647](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L647)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_status_code](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L647)
 
 
@@ -486,7 +472,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -506,7 +492,7 @@ net\http\llhttp\llhttp_get_type(input_parser)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [api.c:83](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/src/api.c#L83) · [llhttp.h:635](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L635)
+Source: [api.c:83](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/src/api.c#L83) · [llhttp.h:635](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L635) · [api.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/src/api.c#L83)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_type](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L635)
 
@@ -518,7 +504,7 @@ Source: [api.c:83](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e64
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -538,8 +524,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [llhttp.h:650](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L650)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_upgrade](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L650)
 
 
@@ -550,9 +534,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `type` | `llhttp_type_t` | — |
-| `settings` | `@const_llhttp_settings_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `type` | `llhttp_type_t` | Whether the parser processes HTTP requests, responses, or detects either message kind. † |
+| `settings` | `@const_llhttp_settings_t` | Callback table for HTTP message boundaries, URLs, headers, body chunks and completion. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_init ( llhttp_t * parser , llhttp_type_t type , const llhttp_settings_t * settings )
@@ -574,7 +558,7 @@ net\http\llhttp\llhttp_init(input_parser input_type input_settings)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:618](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L618) · [llhttp.h:625](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L625)
+Source: [llhttp.h:618](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L618) · [llhttp.h:625](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L625) · [llhttp.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L618)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_init](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L625)
 
@@ -586,7 +570,7 @@ Source: [llhttp.h:618](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | — |
+| `parser` | `@const_llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `int`.
 
@@ -606,7 +590,7 @@ net\http\llhttp\llhttp_message_needs_eof(input_parser)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:692](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L692) · [llhttp.h:696](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L696)
+Source: [llhttp.h:692](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L692) · [llhttp.h:696](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L696) · [llhttp.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L692)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_message_needs_eof](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L696)
 
@@ -618,7 +602,7 @@ Source: [llhttp.h:692](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `method` | `llhttp_method_t` | — |
+| `method` | `llhttp_method_t` | HTTP method enumeration whose textual name is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -638,7 +622,7 @@ net\http\llhttp\llhttp_method_name(input_method)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:761](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L761) · [llhttp.h:763](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L763)
+Source: [llhttp.h:761](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L761) · [llhttp.h:763](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L763) · [llhttp.h:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L761)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_method_name](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L763)
 
@@ -650,7 +634,7 @@ Source: [llhttp.h:761](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_pause ( llhttp_t * parser )
@@ -671,7 +655,7 @@ net\http\llhttp\llhttp_pause(input_parser)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:704](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L704) · [llhttp.h:711](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L711)
+Source: [llhttp.h:704](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L704) · [llhttp.h:711](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L711) · [llhttp.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L704)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_pause](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L711)
 
@@ -683,7 +667,7 @@ Source: [llhttp.h:704](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_reset ( llhttp_t * parser )
@@ -701,7 +685,7 @@ net\http\llhttp\llhttp_reset(input_parser)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:652](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L652) · [llhttp.h:656](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L656)
+Source: [llhttp.h:652](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L652) · [llhttp.h:656](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L656) · [llhttp.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L652)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_reset](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L656)
 
@@ -713,7 +697,7 @@ Source: [llhttp.h:652](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_resume ( llhttp_t * parser )
@@ -733,7 +717,7 @@ net\http\llhttp\llhttp_resume(input_parser)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:713](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L713) · [llhttp.h:719](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L719)
+Source: [llhttp.h:713](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L713) · [llhttp.h:719](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L719) · [llhttp.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L713)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_resume](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L719)
 
@@ -745,7 +729,7 @@ Source: [llhttp.h:713](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_resume_after_upgrade ( llhttp_t * parser )
@@ -765,7 +749,7 @@ net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:721](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L721) · [llhttp.h:727](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L727)
+Source: [llhttp.h:721](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L721) · [llhttp.h:727](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L727) · [llhttp.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L721)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_resume_after_upgrade](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L727)
 
@@ -777,8 +761,8 @@ Source: [llhttp.h:721](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `reason` | `const_char_ptr` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `reason` | `const_char_ptr` | Diagnostic text associated with the parser error or user-requested pause. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_error_reason ( llhttp_t * parser , const char * reason )
@@ -798,7 +782,7 @@ net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:741](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L741) · [llhttp.h:747](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L747)
+Source: [llhttp.h:741](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L741) · [llhttp.h:747](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L747) · [llhttp.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L741)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_error_reason](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L747)
 
@@ -810,8 +794,8 @@ Source: [llhttp.h:741](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `enabled` | `int` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `enabled` | `int` | Enables the parser leniency option for chunked length; zero keeps that strict parsing check. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_chunked_length ( llhttp_t * parser , int enabled )
@@ -837,7 +821,7 @@ net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:783](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L783) · [llhttp.h:795](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L795)
+Source: [llhttp.h:783](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L783) · [llhttp.h:795](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L795) · [llhttp.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L783)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_chunked_length](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L795)
 
@@ -849,8 +833,8 @@ Source: [llhttp.h:783](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `enabled` | `int` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `enabled` | `int` | Enables the parser leniency option for data after close; zero keeps that strict parsing check. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_data_after_close ( llhttp_t * parser , int enabled )
@@ -875,7 +859,7 @@ net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:840](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L840) · [llhttp.h:851](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L851)
+Source: [llhttp.h:840](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L840) · [llhttp.h:851](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L851) · [llhttp.h:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L840)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_data_after_close](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L851)
 
@@ -887,8 +871,8 @@ Source: [llhttp.h:840](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `enabled` | `int` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `enabled` | `int` | Enables the parser leniency option for header value relaxed; zero keeps that strict parsing check. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_header_value_relaxed ( llhttp_t * parser , int enabled )
@@ -918,7 +902,7 @@ net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabl
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:902](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L902) · [llhttp.h:917](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L917)
+Source: [llhttp.h:902](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L902) · [llhttp.h:917](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L917) · [llhttp.h:902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L902)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_header_value_relaxed](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L917)
 
@@ -930,8 +914,8 @@ Source: [llhttp.h:902](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `enabled` | `int` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `enabled` | `int` | Enables the parser leniency option for headers; zero keeps that strict parsing check. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_headers ( llhttp_t * parser , int enabled )
@@ -957,7 +941,7 @@ net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:769](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L769) · [llhttp.h:780](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L780)
+Source: [llhttp.h:769](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L769) · [llhttp.h:780](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L780) · [llhttp.h:769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L769)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_headers](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L780)
 
@@ -969,8 +953,8 @@ Source: [llhttp.h:769](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `enabled` | `int` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `enabled` | `int` | Enables the parser leniency option for keep alive; zero keeps that strict parsing check. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_keep_alive ( llhttp_t * parser , int enabled )
@@ -997,7 +981,7 @@ net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:798](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L798) · [llhttp.h:811](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L811)
+Source: [llhttp.h:798](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L798) · [llhttp.h:811](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L811) · [llhttp.h:798](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L798)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_keep_alive](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L811)
 
@@ -1009,8 +993,8 @@ Source: [llhttp.h:798](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `enabled` | `int` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `enabled` | `int` | Enables the parser leniency option for optional cr before lf; zero keeps that strict parsing check. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_optional_cr_before_lf ( llhttp_t * parser , int enabled )
@@ -1035,7 +1019,7 @@ net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enab
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:865](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L865) · [llhttp.h:876](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L876)
+Source: [llhttp.h:865](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L865) · [llhttp.h:876](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L876) · [llhttp.h:865](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L865)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_optional_cr_before_lf](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L876)
 
@@ -1047,8 +1031,8 @@ Source: [llhttp.h:865](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `enabled` | `int` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `enabled` | `int` | Enables the parser leniency option for optional crlf after chunk; zero keeps that strict parsing check. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_optional_crlf_after_chunk ( llhttp_t * parser , int enabled )
@@ -1073,7 +1057,7 @@ net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:878](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L878) · [llhttp.h:888](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L888)
+Source: [llhttp.h:878](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L878) · [llhttp.h:888](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L888) · [llhttp.h:878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L878)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_optional_crlf_after_chunk](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L888)
 
@@ -1085,8 +1069,8 @@ Source: [llhttp.h:878](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `enabled` | `int` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `enabled` | `int` | Enables the parser leniency option for optional lf after cr; zero keeps that strict parsing check. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_optional_lf_after_cr ( llhttp_t * parser , int enabled )
@@ -1111,7 +1095,7 @@ net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabl
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:853](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L853) · [llhttp.h:863](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L863)
+Source: [llhttp.h:853](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L853) · [llhttp.h:863](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L863) · [llhttp.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L853)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_optional_lf_after_cr](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L863)
 
@@ -1123,8 +1107,8 @@ Source: [llhttp.h:853](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `enabled` | `int` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `enabled` | `int` | Enables the parser leniency option for spaces after chunk size; zero keeps that strict parsing check. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_spaces_after_chunk_size ( llhttp_t * parser , int enabled )
@@ -1149,7 +1133,7 @@ net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_en
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:890](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L890) · [llhttp.h:900](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L900)
+Source: [llhttp.h:890](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L890) · [llhttp.h:900](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L900) · [llhttp.h:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L890)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_spaces_after_chunk_size](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L900)
 
@@ -1161,8 +1145,8 @@ Source: [llhttp.h:890](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `enabled` | `int` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `enabled` | `int` | Enables the parser leniency option for transfer encoding; zero keeps that strict parsing check. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_transfer_encoding ( llhttp_t * parser , int enabled )
@@ -1190,7 +1174,7 @@ net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:813](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L813) · [llhttp.h:826](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L826)
+Source: [llhttp.h:813](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L813) · [llhttp.h:826](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L826) · [llhttp.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L813)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_transfer_encoding](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L826)
 
@@ -1202,8 +1186,8 @@ Source: [llhttp.h:813](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@llhttp_t` | — |
-| `enabled` | `int` | — |
+| `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `enabled` | `int` | Enables the parser leniency option for version; zero keeps that strict parsing check. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_version ( llhttp_t * parser , int enabled )
@@ -1228,7 +1212,7 @@ net\http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:828](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L828) · [llhttp.h:838](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L838)
+Source: [llhttp.h:828](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L828) · [llhttp.h:838](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L838) · [llhttp.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L828)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_version](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L838)
 
@@ -1240,7 +1224,7 @@ Source: [llhttp.h:828](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `settings` | `@llhttp_settings_t` | — |
+| `settings` | `@llhttp_settings_t` | Callback table for HTTP message boundaries, URLs, headers, body chunks and completion. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_settings_init ( llhttp_settings_t * settings )
@@ -1258,7 +1242,7 @@ net\http\llhttp\llhttp_settings_init(input_settings)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:658](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L658) · [llhttp.h:660](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L660)
+Source: [llhttp.h:658](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L658) · [llhttp.h:660](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L660) · [llhttp.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L658)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_settings_init](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L660)
 
@@ -1270,7 +1254,7 @@ Source: [llhttp.h:658](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | — |
+| `parser` | `@const_llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `int`.
 
@@ -1290,7 +1274,7 @@ net\http\llhttp\llhttp_should_keep_alive(input_parser)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:698](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L698) · [llhttp.h:702](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L702)
+Source: [llhttp.h:698](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L698) · [llhttp.h:702](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L702) · [llhttp.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L698)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_should_keep_alive](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L702)
 
@@ -1302,7 +1286,7 @@ Source: [llhttp.h:698](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `status` | `llhttp_status_t` | — |
+| `status` | `llhttp_status_t` | HTTP status-code enumeration whose textual name is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -1322,6 +1306,6 @@ net\http\llhttp\llhttp_status_name(input_status)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [llhttp.h:765](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L765) · [llhttp.h:767](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L767)
+Source: [llhttp.h:765](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L765) · [llhttp.h:767](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L767) · [llhttp.h:765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L765)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_status_name](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L767)

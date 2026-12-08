@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
+| `rng` | `@lmx_rng` | Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or jumping advances it. † |
 
 **LMX result type:** `double`.
 
@@ -47,7 +47,7 @@ Source: [c99_gsl.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
+| `rng` | `@lmx_rng` | Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or jumping advances it. † |
 
 ```c
 void lmx_rng_jump ( lmx_rng * rng )
@@ -65,8 +65,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_rng.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L12)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
 
 
@@ -77,9 +75,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
-| `c` | `uint64_t` | — |
-| `e` | `uint32_t` | — |
+| `rng` | `@lmx_rng` | Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or jumping advances it. † |
+| `c` | `uint64_t` | Multiplier of the jump distance: advance by c × 2^e generator steps. † |
+| `e` | `uint32_t` | Base-two exponent in the jump distance c × 2^e. † |
 
 ```c
 void lmx_rng_jump_ce ( lmx_rng * rng , uint64_t c , uint32_t e )
@@ -97,8 +95,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_rng.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L14)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
 
 
@@ -109,8 +105,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
-| `jump` | `const_uint64_t_array_4_parameter` | — |
+| `rng` | `@lmx_rng` | Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or jumping advances it. † |
+| `jump` | `const_uint64_t_array_4_parameter` | Jump distance as a little-endian 256-bit integer in four 64-bit words, rather than a jump polynomial. † |
 
 ```c
 void lmx_rng_jump_n ( lmx_rng * rng , const uint64_t jump [ 4 ] )
@@ -126,9 +122,7 @@ random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lmx_rng.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L15)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lmx_rng.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L15) · [scientific_rng.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/scientific_rng.c#L176)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
 
@@ -140,7 +134,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
+| `rng` | `@lmx_rng` | Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or jumping advances it. † |
 
 ```c
 void lmx_rng_long_jump ( lmx_rng * rng )
@@ -158,8 +152,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_rng.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L13)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
 
 
@@ -170,7 +162,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
+| `rng` | `@lmx_rng` | Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or jumping advances it. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -190,8 +182,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_rng.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L11)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
 
 
@@ -202,7 +192,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
+| `rng` | `@lmx_rng` | Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or jumping advances it. † |
 | `seed` | `uint64_t` | Seed used to initialize the pseudorandom-number state. † |
 
 ```c
@@ -233,7 +223,7 @@ Source: [lmx_rng.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
+| `rng` | `@lmx_rng` | Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or jumping advances it. † |
 
 **LMX result type:** `double`.
 

@@ -15,11 +15,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@PFFASTCONV_Setup` | — |
-| `input` | `const_float_ptr` | — |
+| `s` | `@PFFASTCONV_Setup` | Convolution setup containing the transformed filter, FFT plan, and internal work buffers. † |
+| `input` | `const_float_ptr` | Input samples to filter; unprocessed tail samples must be retained for the next call. † |
 | `inputLen` | `int` | Length or extent of the data referenced by `input`. † |
-| `output` | `@float` | — |
-| `applyFlush` | `int` | — |
+| `output` | `@float` | Destination for samples produced by the convolution. † |
+| `applyFlush` | `int` | Process the remaining tail input even when it does not fill a normal processing block. † |
 
 **LMX result type:** `int`.
 
@@ -72,7 +72,7 @@ Source: [pffastconv.h:149](https://github.com/marton78/pffft/blob/bffd965c3b07ac
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@PFFASTCONV_Setup` | — |
+| `arg1` | `@PFFASTCONV_Setup` | Convolution setup containing the transformed filter, FFT plan, and internal work buffers. † |
 
 ```c
 PFFASTCONV_EXPORT void pffastconv_destroy_setup ( PFFASTCONV_Setup * )
@@ -88,9 +88,7 @@ math\transform\pffft\pffastconv_destroy_setup(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pffastconv.h:147](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L147)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pffastconv.h:147](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L147) · [pffastconv.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pffft/src/pffastconv.c#L128)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: pffft: pffastconv_destroy_setup](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L147)
 
@@ -102,7 +100,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Allocation returned by the corresponding aligned allocator. † |
 
 ```c
 PFFASTCONV_EXPORT void pffastconv_free ( void * )
@@ -118,9 +116,7 @@ math\transform\pffft\pffastconv_free(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pffastconv.h:177](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L177)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pffastconv.h:177](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L177) · [pffastconv.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pffft/src/pffastconv.c#L32)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: pffft: pffastconv_free](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L177)
 
@@ -132,7 +128,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nb_bytes` | `size_t` | — |
+| `nb_bytes` | `size_t` | Requested aligned allocation size in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -164,10 +160,10 @@ Source: [pffastconv.c:18](https://github.com/marton78/pffft/blob/bffd965c3b07acf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filterCoeffs` | `const_float_ptr` | — |
-| `filterLen` | `int` | — |
-| `blockLen` | `@int` | — |
-| `flags` | `int` | — |
+| `filterCoeffs` | `const_float_ptr` | Time-domain coefficients of the convolution filter, or correlation filter when that flag is set. † |
+| `filterLen` | `int` | Number of filter coefficients. † |
+| `blockLen` | `@int` | Requested processing block length on entry; receives the adjusted block length chosen for FFT convolution. † |
+| `flags` | `int` | PFFASTCONV_* bitmask controlling data layout, direct buffers, filter symmetry, and correlation mode. † |
 
 **LMX result type:** `@PFFASTCONV_Setup`.
 
@@ -228,7 +224,7 @@ Source: [pffastconv.h:179](https://github.com/marton78/pffft/blob/bffd965c3b07ac
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Allocation returned by the corresponding aligned allocator. † |
 
 ```c
 PFFFT_EXPORT void pffft_aligned_free ( void * )
@@ -244,9 +240,7 @@ math\transform\pffft\pffft_aligned_free(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pffft.h:320](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L320)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pffft.h:320](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L320) · [pffft_common.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pffft/src/pffft_common.c#L48)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: pffft: pffft_aligned_free](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L320)
 
@@ -258,7 +252,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nb_bytes` | `size_t` | — |
+| `nb_bytes` | `size_t` | Requested aligned allocation size in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -290,7 +284,7 @@ Source: [pffft.h:314](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@PFFFT_Setup` | — |
+| `arg1` | `@PFFFT_Setup` | FFT plan returned by the corresponding new_setup function. † |
 
 ```c
 PFFFT_EXPORT void pffft_destroy_setup ( PFFFT_Setup * )
@@ -308,8 +302,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pffft.h:135](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L135)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: pffft: pffft_destroy_setup](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L135)
 
 
@@ -320,7 +312,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Transform length in samples, or the candidate length tested or rounded by the size helper. † |
 
 **LMX result type:** `int`.
 
@@ -352,8 +344,8 @@ Source: [pffft.h:299](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
-| `cplx` | `pffft_transform_t` | — |
+| `N` | `int` | Transform length in samples, or the candidate length tested or rounded by the size helper. † |
+| `cplx` | `pffft_transform_t` | PFFFT_REAL or PFFFT_COMPLEX transform mode. † |
 
 **LMX result type:** `int`.
 
@@ -385,7 +377,7 @@ Source: [pffft.h:302](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `transform` | `pffft_transform_t` | — |
+| `transform` | `pffft_transform_t` | PFFFT_REAL or PFFFT_COMPLEX transform mode. † |
 
 **LMX result type:** `int`.
 
@@ -417,8 +409,8 @@ Source: [pffft.h:291](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
-| `cplx` | `pffft_transform_t` | — |
+| `N` | `int` | Transform length in samples, or the candidate length tested or rounded by the size helper. † |
+| `cplx` | `pffft_transform_t` | PFFFT_REAL or PFFFT_COMPLEX transform mode. † |
 | `higher` | `int` | bool-flag to find nearest higher value; else lower. |
 
 **LMX result type:** `int`.
@@ -451,8 +443,8 @@ Source: [pffft.h:308](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
-| `transform` | `pffft_transform_t` | — |
+| `N` | `int` | Transform length in samples, or the candidate length tested or rounded by the size helper. † |
+| `transform` | `pffft_transform_t` | PFFFT_REAL or PFFFT_COMPLEX transform mode. † |
 
 **LMX result type:** `@PFFFT_Setup`.
 
@@ -484,7 +476,7 @@ Source: [pffft.h:129](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Transform length in samples, or the candidate length tested or rounded by the size helper. † |
 
 **LMX result type:** `int`.
 
@@ -576,11 +568,11 @@ Source: [pffft.h:282](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
+| `setup` | `@const_PFFFT_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
 | `input` | `const_float_ptr` | Input data consumed by the operation. † |
-| `output` | `@float` | — |
-| `work` | `@float` | — |
-| `direction` | `pffft_direction_t` | — |
+| `output` | `@float` | Destination for forward spectral coefficients or backward time-domain samples. † |
+| `work` | `@float` | Optional aligned scratch array of N real elements, or 2*N elements for a complex transform; null uses stack workspace. † |
+| `direction` | `pffft_direction_t` | PFFFT_FORWARD or PFFFT_BACKWARD Fourier-transform direction. † |
 
 ```c
 PFFFT_EXPORT void pffft_transform ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
@@ -635,11 +627,11 @@ Source: [pffft.h:136](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
+| `setup` | `@const_PFFFT_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
 | `input` | `const_float_ptr` | Input data consumed by the operation. † |
-| `output` | `@float` | — |
-| `work` | `@float` | — |
-| `direction` | `pffft_direction_t` | — |
+| `output` | `@float` | Destination for forward spectral coefficients or backward time-domain samples. † |
+| `work` | `@float` | Optional aligned scratch array of N real elements, or 2*N elements for a complex transform; null uses stack workspace. † |
+| `direction` | `pffft_direction_t` | PFFFT_FORWARD or PFFFT_BACKWARD Fourier-transform direction. † |
 
 ```c
 PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
@@ -671,10 +663,10 @@ Source: [pffft.h:171](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `in` | `const_float_ptr` | — |
+| `setup` | `@const_PFFFT_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `in` | `const_float_ptr` | Real-transform filter spectrum in internal order to convert to the special zero-phase representation. † |
 | `out` | `@float` | Storage for the result produced by the operation. † |
-| `scaling` | `float` | — |
+| `scaling` | `float` | Additional filter gain applied on top of the built-in inverse-transform normalization. † |
 
 **LMX result type:** `int`.
 
@@ -722,10 +714,10 @@ Source: [pffft.h:236](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `dft_a` | `const_float_ptr` | — |
-| `dft_b` | `const_float_ptr` | — |
-| `dft_ab` | `@float` | — |
+| `setup` | `@const_PFFFT_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `dft_a` | `const_float_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_b` | `const_float_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_ab` | `@float` | Destination spectrum replaced by the frequency-domain product. † |
 
 ```c
 PFFFT_EXPORT void pffft_zconvolve ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab )
@@ -759,11 +751,11 @@ Source: [pffft.h:222](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `dft_a` | `const_float_ptr` | — |
-| `dft_b` | `const_float_ptr` | — |
-| `dft_ab` | `@float` | — |
-| `scaling` | `float` | — |
+| `setup` | `@const_PFFFT_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `dft_a` | `const_float_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_b` | `const_float_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_ab` | `@float` | Spectrum updated by adding dft_a*dft_b*scaling. † |
+| `scaling` | `float` | Gain multiplying the spectral product. † |
 
 ```c
 PFFFT_EXPORT void pffft_zconvolve_accumulate ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
@@ -797,11 +789,11 @@ Source: [pffft.h:194](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `dft_a` | `const_float_ptr` | — |
-| `dft_b` | `const_float_ptr` | — |
-| `dft_ab` | `@float` | — |
-| `scaling` | `float` | — |
+| `setup` | `@const_PFFFT_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `dft_a` | `const_float_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_b` | `const_float_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_ab` | `@float` | Destination spectrum replaced by the frequency-domain product. † |
+| `scaling` | `float` | Gain multiplying the spectral product. † |
 
 **LMX result type:** `void_PFFFT_DEPRECATED`.
 
@@ -835,11 +827,11 @@ Source: [pffft.c:139](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `dft_a` | `const_float_ptr` | — |
-| `dft_b` | `const_float_ptr` | — |
-| `dft_ab` | `@float` | — |
-| `scaling` | `float` | — |
+| `setup` | `@const_PFFFT_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `dft_a` | `const_float_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_b` | `const_float_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_ab` | `@float` | Destination spectrum replaced by the frequency-domain product. † |
+| `scaling` | `float` | Gain multiplying the spectral product. † |
 
 ```c
 PFFFT_EXPORT void pffft_zconvolve_scale ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
@@ -873,10 +865,10 @@ Source: [pffft.h:208](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `dft_x` | `const_float_ptr` | — |
-| `dft_hzp` | `const_float_ptr` | — |
-| `dft_ab` | `@float` | — |
+| `setup` | `@const_PFFFT_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `dft_x` | `const_float_ptr` | Unordered PFFFT_REAL forward spectrum of the input signal. † |
+| `dft_hzp` | `const_float_ptr` | Special zero-phase filter spectrum produced by zconvert_zp, including its DC/Nyquist handling. † |
+| `dft_ab` | `@float` | Destination spectrum replaced by the frequency-domain product. † |
 
 **LMX result type:** `int`.
 
@@ -911,10 +903,10 @@ Source: [pffft.h:263](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFT_Setup` | — |
-| `input` | `const_float_ptr` | — |
-| `output` | `@float` | — |
-| `direction` | `pffft_direction_t` | — |
+| `setup` | `@const_PFFFT_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `input` | `const_float_ptr` | Spectral array to convert between PFFFT internal and canonical interleaved ordering. † |
+| `output` | `@float` | Destination spectral array in the order selected by direction. † |
+| `direction` | `pffft_direction_t` | FORWARD converts internal order to canonical order; BACKWARD performs the reverse reorder. † |
 
 ```c
 PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * input , float * output , pffft_direction_t direction )
@@ -951,7 +943,7 @@ Source: [pffft.h:180](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Allocation returned by the corresponding aligned allocator. † |
 
 ```c
 PFFFT_EXPORT void pffftd_aligned_free ( void * )
@@ -967,9 +959,7 @@ math\transform\pffft\pffftd_aligned_free(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pffft_double.h:314](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L314)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pffft_double.h:314](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L314) · [pffft_common.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pffft/src/pffft_common.c#L53)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: pffft: pffftd_aligned_free](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L314)
 
@@ -981,7 +971,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nb_bytes` | `size_t` | — |
+| `nb_bytes` | `size_t` | Requested aligned allocation size in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -1013,7 +1003,7 @@ Source: [pffft_double.h:307](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@PFFFTD_Setup` | — |
+| `arg1` | `@PFFFTD_Setup` | FFT plan returned by the corresponding new_setup function. † |
 
 ```c
 PFFFT_EXPORT void pffftd_destroy_setup ( PFFFTD_Setup * )
@@ -1031,8 +1021,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pffft_double.h:140](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L140)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: pffft: pffftd_destroy_setup](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L140)
 
 
@@ -1043,7 +1031,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Transform length in samples, or the candidate length tested or rounded by the size helper. † |
 
 **LMX result type:** `int`.
 
@@ -1075,8 +1063,8 @@ Source: [pffft_double.h:303](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
-| `cplx` | `pffft_transform_t` | — |
+| `N` | `int` | Transform length in samples, or the candidate length tested or rounded by the size helper. † |
+| `cplx` | `pffft_transform_t` | PFFFT_REAL or PFFFT_COMPLEX transform mode. † |
 
 **LMX result type:** `int`.
 
@@ -1108,7 +1096,7 @@ Source: [pffft_double.h:283](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `transform` | `pffft_transform_t` | — |
+| `transform` | `pffft_transform_t` | PFFFT_REAL or PFFFT_COMPLEX transform mode. † |
 
 **LMX result type:** `int`.
 
@@ -1140,8 +1128,8 @@ Source: [pffft_double.h:280](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
-| `cplx` | `pffft_transform_t` | — |
+| `N` | `int` | Transform length in samples, or the candidate length tested or rounded by the size helper. † |
+| `cplx` | `pffft_transform_t` | PFFFT_REAL or PFFFT_COMPLEX transform mode. † |
 | `higher` | `int` | bool-flag to find nearest higher value; else lower. |
 
 **LMX result type:** `int`.
@@ -1174,8 +1162,8 @@ Source: [pffft_double.h:288](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
-| `transform` | `pffft_transform_t` | — |
+| `N` | `int` | Transform length in samples, or the candidate length tested or rounded by the size helper. † |
+| `transform` | `pffft_transform_t` | PFFFT_REAL or PFFFT_COMPLEX transform mode. † |
 
 **LMX result type:** `@PFFFTD_Setup`.
 
@@ -1207,7 +1195,7 @@ Source: [pffft_double.h:134](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Transform length in samples, or the candidate length tested or rounded by the size helper. † |
 
 **LMX result type:** `int`.
 
@@ -1287,11 +1275,11 @@ Source: [pffft_double.h:274](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
+| `setup` | `@const_PFFFTD_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
 | `input` | `const_double_ptr` | Input data consumed by the operation. † |
-| `output` | `@double` | — |
-| `work` | `@double` | — |
-| `direction` | `pffft_direction_t` | — |
+| `output` | `@double` | Destination for forward spectral coefficients or backward time-domain samples. † |
+| `work` | `@double` | Optional aligned scratch array of N real elements, or 2*N elements for a complex transform; null uses stack workspace. † |
+| `direction` | `pffft_direction_t` | PFFFT_FORWARD or PFFFT_BACKWARD Fourier-transform direction. † |
 
 ```c
 PFFFT_EXPORT void pffftd_transform ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
@@ -1333,11 +1321,11 @@ Source: [pffft_double.h:141](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
+| `setup` | `@const_PFFFTD_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
 | `input` | `const_double_ptr` | Input data consumed by the operation. † |
-| `output` | `@double` | — |
-| `work` | `@double` | — |
-| `direction` | `pffft_direction_t` | — |
+| `output` | `@double` | Destination for forward spectral coefficients or backward time-domain samples. † |
+| `work` | `@double` | Optional aligned scratch array of N real elements, or 2*N elements for a complex transform; null uses stack workspace. † |
+| `direction` | `pffft_direction_t` | PFFFT_FORWARD or PFFFT_BACKWARD Fourier-transform direction. † |
 
 ```c
 PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
@@ -1369,10 +1357,10 @@ Source: [pffft_double.h:163](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `in` | `const_double_ptr` | — |
+| `setup` | `@const_PFFFTD_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `in` | `const_double_ptr` | Real-transform filter spectrum in internal order to convert to the special zero-phase representation. † |
 | `out` | `@double` | Storage for the result produced by the operation. † |
-| `scaling` | `double` | — |
+| `scaling` | `double` | Additional filter gain applied on top of the built-in inverse-transform normalization. † |
 
 **LMX result type:** `int`.
 
@@ -1420,10 +1408,10 @@ Source: [pffft_double.h:228](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `dft_a` | `const_double_ptr` | — |
-| `dft_b` | `const_double_ptr` | — |
-| `dft_ab` | `@double` | — |
+| `setup` | `@const_PFFFTD_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `dft_a` | `const_double_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_b` | `const_double_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_ab` | `@double` | Destination spectrum replaced by the frequency-domain product. † |
 
 ```c
 PFFFT_EXPORT void pffftd_zconvolve ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab )
@@ -1457,11 +1445,11 @@ Source: [pffft_double.h:214](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `dft_a` | `const_double_ptr` | — |
-| `dft_b` | `const_double_ptr` | — |
-| `dft_ab` | `@double` | — |
-| `scaling` | `double` | — |
+| `setup` | `@const_PFFFTD_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `dft_a` | `const_double_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_b` | `const_double_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_ab` | `@double` | Spectrum updated by adding dft_a*dft_b*scaling. † |
+| `scaling` | `double` | Gain multiplying the spectral product. † |
 
 ```c
 PFFFT_EXPORT void pffftd_zconvolve_accumulate ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
@@ -1495,11 +1483,11 @@ Source: [pffft_double.h:186](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `dft_a` | `const_double_ptr` | — |
-| `dft_b` | `const_double_ptr` | — |
-| `dft_ab` | `@double` | — |
-| `scaling` | `double` | — |
+| `setup` | `@const_PFFFTD_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `dft_a` | `const_double_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_b` | `const_double_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_ab` | `@double` | Destination spectrum replaced by the frequency-domain product. † |
+| `scaling` | `double` | Gain multiplying the spectral product. † |
 
 **LMX result type:** `void_PFFFT_DEPRECATED`.
 
@@ -1533,11 +1521,11 @@ Source: [pffft_double.c:150](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `dft_a` | `const_double_ptr` | — |
-| `dft_b` | `const_double_ptr` | — |
-| `dft_ab` | `@double` | — |
-| `scaling` | `double` | — |
+| `setup` | `@const_PFFFTD_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `dft_a` | `const_double_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_b` | `const_double_ptr` | Forward FFT spectrum in PFFFT internal, unreordered layout. † |
+| `dft_ab` | `@double` | Destination spectrum replaced by the frequency-domain product. † |
+| `scaling` | `double` | Gain multiplying the spectral product. † |
 
 ```c
 PFFFT_EXPORT void pffftd_zconvolve_scale ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
@@ -1571,10 +1559,10 @@ Source: [pffft_double.h:200](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `dft_x` | `const_double_ptr` | — |
-| `dft_hzp` | `const_double_ptr` | — |
-| `dft_ab` | `@double` | — |
+| `setup` | `@const_PFFFTD_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `dft_x` | `const_double_ptr` | Unordered PFFFT_REAL forward spectrum of the input signal. † |
+| `dft_hzp` | `const_double_ptr` | Special zero-phase filter spectrum produced by zconvert_zp, including its DC/Nyquist handling. † |
+| `dft_ab` | `@double` | Destination spectrum replaced by the frequency-domain product. † |
 
 **LMX result type:** `int`.
 
@@ -1609,10 +1597,10 @@ Source: [pffft_double.h:255](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `@const_PFFFTD_Setup` | — |
-| `input` | `const_double_ptr` | — |
-| `output` | `@double` | — |
-| `direction` | `pffft_direction_t` | — |
+| `setup` | `@const_PFFFTD_Setup` | Transform plan containing the FFT length, real/complex mode, and precomputed twiddle factors. † |
+| `input` | `const_double_ptr` | Spectral array to convert between PFFFT internal and canonical interleaved ordering. † |
+| `output` | `@double` | Destination spectral array in the order selected by direction. † |
+| `direction` | `pffft_direction_t` | FORWARD converts internal order to canonical order; BACKWARD performs the reverse reorder. † |
 
 ```c
 PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * input , double * output , pffft_direction_t direction )

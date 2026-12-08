@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_11025e2f6345f24a"></a>
 ## `d2exp`
 
@@ -13,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `double` | — |
-| `precision` | `uint32_t` | — |
+| `d` | `double` | Двоичное число с плавающей точкой для представления десятичным текстом. † |
+| `precision` | `uint32_t` | Число цифр после десятичной точки в запрошенном десятичном представлении. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -34,8 +36,6 @@ text\ryu\d2exp(input_d input_precision)
 
 Источник: [ryu.h:40](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L40)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: d2exp](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L40)
 
 
@@ -46,9 +46,9 @@ text\ryu\d2exp(input_d input_precision)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `double` | — |
-| `precision` | `uint32_t` | — |
-| `result` | `@char` | — |
+| `d` | `double` | Двоичное число с плавающей точкой для представления десятичным текстом. † |
+| `precision` | `uint32_t` | Число цифр после десятичной точки в запрошенном десятичном представлении. † |
+| `result` | `@char` | Целевой буфер десятичного текста вместе с завершающим нулём. † |
 
 ```c
 void d2exp_buffered ( double d , uint32_t precision , char * result )
@@ -66,8 +66,6 @@ text\ryu\d2exp_buffered(input_d input_precision input_result)
 
 Источник: [ryu.h:39](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: d2exp_buffered](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L39)
 
 
@@ -78,9 +76,9 @@ text\ryu\d2exp_buffered(input_d input_precision input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `double` | — |
-| `precision` | `uint32_t` | — |
-| `result` | `@char` | — |
+| `d` | `double` | Двоичное число с плавающей точкой для представления десятичным текстом. † |
+| `precision` | `uint32_t` | Число цифр после десятичной точки в запрошенном десятичном представлении. † |
+| `result` | `@char` | Целевой буфер десятичных символов; этот вариант возвращает их число и не добавляет завершающий ноль. † |
 
 **Тип результата LMX:** `int`.
 
@@ -100,8 +98,6 @@ text\ryu\d2exp_buffered_n(input_d input_precision input_result)
 
 Источник: [ryu.h:38](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L38)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: d2exp_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L38)
 
 
@@ -112,8 +108,8 @@ text\ryu\d2exp_buffered_n(input_d input_precision input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `double` | — |
-| `precision` | `uint32_t` | — |
+| `d` | `double` | Двоичное число с плавающей точкой для представления десятичным текстом. † |
+| `precision` | `uint32_t` | Число цифр после десятичной точки в запрошенном десятичном представлении. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -133,8 +129,6 @@ text\ryu\d2fixed(input_d input_precision)
 
 Источник: [ryu.h:36](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L36)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: d2fixed](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L36)
 
 
@@ -145,9 +139,9 @@ text\ryu\d2fixed(input_d input_precision)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `double` | — |
-| `precision` | `uint32_t` | — |
-| `result` | `@char` | — |
+| `d` | `double` | Двоичное число с плавающей точкой для представления десятичным текстом. † |
+| `precision` | `uint32_t` | Число цифр после десятичной точки в запрошенном десятичном представлении. † |
+| `result` | `@char` | Целевой буфер десятичного текста вместе с завершающим нулём. † |
 
 ```c
 void d2fixed_buffered ( double d , uint32_t precision , char * result )
@@ -165,8 +159,6 @@ text\ryu\d2fixed_buffered(input_d input_precision input_result)
 
 Источник: [ryu.h:35](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: d2fixed_buffered](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L35)
 
 
@@ -177,9 +169,9 @@ text\ryu\d2fixed_buffered(input_d input_precision input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `double` | — |
-| `precision` | `uint32_t` | — |
-| `result` | `@char` | — |
+| `d` | `double` | Двоичное число с плавающей точкой для представления десятичным текстом. † |
+| `precision` | `uint32_t` | Число цифр после десятичной точки в запрошенном десятичном представлении. † |
+| `result` | `@char` | Целевой буфер десятичных символов; этот вариант возвращает их число и не добавляет завершающий ноль. † |
 
 **Тип результата LMX:** `int`.
 
@@ -199,8 +191,6 @@ text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
 
 Источник: [ryu.h:34](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L34)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: d2fixed_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L34)
 
 
@@ -211,7 +201,7 @@ text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `double` | — |
+| `f` | `double` | Двоичное число с плавающей точкой для представления десятичным текстом. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -231,8 +221,6 @@ text\ryu\d2s(input_f)
 
 Источник: [ryu.h:28](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L28)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: d2s](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L28)
 
 
@@ -243,8 +231,8 @@ text\ryu\d2s(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `double` | — |
-| `result` | `@char` | — |
+| `f` | `double` | Двоичное число с плавающей точкой для представления десятичным текстом. † |
+| `result` | `@char` | Целевой буфер десятичного текста вместе с завершающим нулём. † |
 
 ```c
 void d2s_buffered ( double f , char * result )
@@ -262,8 +250,6 @@ text\ryu\d2s_buffered(input_f input_result)
 
 Источник: [ryu.h:27](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: d2s_buffered](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L27)
 
 
@@ -274,8 +260,8 @@ text\ryu\d2s_buffered(input_f input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `double` | — |
-| `result` | `@char` | — |
+| `f` | `double` | Двоичное число с плавающей точкой для представления десятичным текстом. † |
+| `result` | `@char` | Целевой буфер десятичных символов; этот вариант возвращает их число и не добавляет завершающий ноль. † |
 
 **Тип результата LMX:** `int`.
 
@@ -295,8 +281,6 @@ text\ryu\d2s_buffered_n(input_f input_result)
 
 Источник: [ryu.h:26](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: d2s_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L26)
 
 
@@ -307,7 +291,7 @@ text\ryu\d2s_buffered_n(input_f input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `float` | — |
+| `f` | `float` | Двоичное число с плавающей точкой для представления десятичным текстом. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -327,8 +311,6 @@ text\ryu\f2s(input_f)
 
 Источник: [ryu.h:32](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: f2s](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L32)
 
 
@@ -339,8 +321,8 @@ text\ryu\f2s(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `float` | — |
-| `result` | `@char` | — |
+| `f` | `float` | Двоичное число с плавающей точкой для представления десятичным текстом. † |
+| `result` | `@char` | Целевой буфер десятичного текста вместе с завершающим нулём. † |
 
 ```c
 void f2s_buffered ( float f , char * result )
@@ -358,8 +340,6 @@ text\ryu\f2s_buffered(input_f input_result)
 
 Источник: [ryu.h:31](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L31)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: f2s_buffered](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L31)
 
 
@@ -370,8 +350,8 @@ text\ryu\f2s_buffered(input_f input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `float` | — |
-| `result` | `@char` | — |
+| `f` | `float` | Двоичное число с плавающей точкой для представления десятичным текстом. † |
+| `result` | `@char` | Целевой буфер десятичных символов; этот вариант возвращает их число и не добавляет завершающий ноль. † |
 
 **Тип результата LMX:** `int`.
 
@@ -390,7 +370,5 @@ text\ryu\f2s_buffered_n(input_f input_result)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ryu.h:30](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L30)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: f2s_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L30)

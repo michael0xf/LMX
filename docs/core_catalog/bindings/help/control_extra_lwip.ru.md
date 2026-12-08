@@ -284,7 +284,7 @@ net\lwip\altcp_abort(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `accept` | `altcp_accept_fn` | — |
+| `accept` | `altcp_accept_fn` | Обработчик вновь принятых входящих соединений. † |
 
 ```c
 void altcp_accept ( struct altcp_pcb * conn , altcp_accept_fn accept )
@@ -313,7 +313,7 @@ net\lwip\altcp_accept(input_conn input_accept)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `arg` | `@` | — |
+| `arg` | `@` | Контекст соединения приложения для зарегистрированных обработчиков altcp. † |
 
 ```c
 void altcp_arg ( struct altcp_pcb * conn , void * arg )
@@ -406,7 +406,7 @@ net\lwip\altcp_close(input_conn)
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
 | `ipaddr` | `@const_ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
 | `port` | `u16_t` | Номер сетевого порта конечной точки. † |
-| `connected` | `altcp_connected_fn` | — |
+| `connected` | `altcp_connected_fn` | Обработчик уведомления о завершении исходящего подключения. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -467,7 +467,7 @@ net\lwip\altcp_dbg_get_tcp_state(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `err` | `altcp_err_fn` | — |
+| `err` | `altcp_err_fn` | Обработчик уведомления об ошибке или прерывании соединения. † |
 
 ```c
 void altcp_err ( struct altcp_pcb * conn , altcp_err_fn err )
@@ -496,7 +496,7 @@ net\lwip\altcp_err(input_conn input_err)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `local` | `int` | — |
+| `local` | `int` | Признак запроса локального конца соединения вместо удалённого. † |
 
 **Тип результата LMX:** `@ip_addr_t`.
 
@@ -527,7 +527,7 @@ net\lwip\altcp_get_ip(input_conn input_local)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `local` | `int` | — |
+| `local` | `int` | Признак запроса локального конца соединения вместо удалённого. † |
 
 **Тип результата LMX:** `u16_t`.
 
@@ -558,9 +558,9 @@ net\lwip\altcp_get_port(input_conn input_local)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `local` | `int` | — |
+| `local` | `int` | Признак запроса локального конца соединения вместо удалённого. † |
 | `addr` | `@ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `port` | `@u16_t` | — |
+| `port` | `@u16_t` | Принимает запрошенный локальный или удалённый транспортный порт. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -619,9 +619,9 @@ net\lwip\altcp_keepalive_disable(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `idle` | `u32_t` | — |
-| `intvl` | `u32_t` | — |
-| `count` | `u32_t` | — |
+| `idle` | `u32_t` | Период бездействия в миллисекундах перед началом проверок TCP keepalive. † |
+| `intvl` | `u32_t` | Интервал между проверками TCP keepalive в миллисекундах. † |
+| `count` | `u32_t` | Допустимое число проверок keepalive без ответа до признания соединения неисправным. † |
 
 ```c
 void altcp_keepalive_enable ( struct altcp_pcb * conn , u32_t idle , u32_t intvl , u32_t count )
@@ -650,8 +650,8 @@ net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `backlog` | `u8_t` | — |
-| `err` | `@err_t` | — |
+| `backlog` | `u8_t` | Максимальное число ожидающих входящих TCP-соединений. † |
+| `err` | `@err_t` | Принимает причину ошибки перевода соединения в слушающее состояние. † |
 
 **Тип результата LMX:** `@struct_altcp_pcb`.
 
@@ -671,7 +671,7 @@ net\lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp.h:107](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L107) · [altcp.h:108](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L108)
+Источник: [altcp.h:107](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L107) · [altcp.h:108](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L108) · [altcp.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp.h#L107)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip: altcp_listen_with_backlog_and_err](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L108)
 
@@ -799,7 +799,7 @@ net\lwip\altcp_nagle_enable(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `allocator` | `@altcp_allocator_t` | — |
+| `allocator` | `@altcp_allocator_t` | Обработчик создания соединения altcp и связанный контекст аллокатора. † |
 
 **Тип результата LMX:** `@struct_altcp_pcb`.
 
@@ -819,8 +819,6 @@ net\lwip\altcp_new(input_allocator)
 
 Источник: [altcp.h:92](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L92)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip: altcp_new](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L92)
 
 
@@ -831,7 +829,7 @@ net\lwip\altcp_new(input_allocator)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `allocator` | `@altcp_allocator_t` | — |
+| `allocator` | `@altcp_allocator_t` | Обработчик создания соединения altcp и связанный контекст аллокатора. † |
 
 **Тип результата LMX:** `@struct_altcp_pcb`.
 
@@ -850,8 +848,6 @@ net\lwip\altcp_new_ip6(input_allocator)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [altcp.h:93](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L93)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip: altcp_new_ip6](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L93)
 
@@ -925,8 +921,8 @@ net\lwip\altcp_output(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `poll` | `altcp_poll_fn` | — |
-| `interval` | `u8_t` | — |
+| `poll` | `altcp_poll_fn` | Обработчик, периодически вызываемый при бездействии TCP-соединения. † |
+| `interval` | `u8_t` | Интервал опроса в тактах медленного таймера TCP. † |
 
 ```c
 void altcp_poll ( struct altcp_pcb * conn , altcp_poll_fn poll , u8_t interval )
@@ -955,7 +951,7 @@ net\lwip\altcp_poll(input_conn input_poll input_interval)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `recv` | `altcp_recv_fn` | — |
+| `recv` | `altcp_recv_fn` | Обработчик входящих данных в буфере пакета или признака конца потока. † |
 
 ```c
 void altcp_recv ( struct altcp_pcb * conn , altcp_recv_fn recv )
@@ -984,7 +980,7 @@ net\lwip\altcp_recv(input_conn input_recv)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `len` | `u16_t` | — |
+| `len` | `u16_t` | Число принятых байтов, потреблённых приложением и возвращаемых в окно приёма TCP. † |
 
 ```c
 void altcp_recved ( struct altcp_pcb * conn , u16_t len )
@@ -1013,7 +1009,7 @@ net\lwip\altcp_recved(input_conn input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `sent` | `altcp_sent_fn` | — |
+| `sent` | `altcp_sent_fn` | Обработчик уведомления о подтверждении переданных байтов TCP. † |
 
 ```c
 void altcp_sent ( struct altcp_pcb * conn , altcp_sent_fn sent )
@@ -1042,7 +1038,7 @@ net\lwip\altcp_sent(input_conn input_sent)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `prio` | `u8_t` | — |
+| `prio` | `u8_t` | Приоритет TCP-соединения, используемый при освобождении ресурсов соединений. † |
 
 ```c
 void altcp_setprio ( struct altcp_pcb * conn , u8_t prio )
@@ -1071,8 +1067,8 @@ net\lwip\altcp_setprio(input_conn input_prio)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `shut_rx` | `int` | — |
-| `shut_tx` | `int` | — |
+| `shut_rx` | `int` | Признак прекращения приёма данных этим соединением. † |
+| `shut_tx` | `int` | Признак прекращения передачи данных этим соединением. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -1162,8 +1158,8 @@ net\lwip\altcp_sndqueuelen(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `@` | — |
-| `ip_type` | `u8_t` | — |
+| `arg` | `@` | Неиспользуемое поле контекста аллокатора в обычном TCP-аллокаторе altcp. † |
+| `ip_type` | `u8_t` | Режим семейства IP-адресов для создаваемого соединения. † |
 
 **Тип результата LMX:** `@struct_altcp_pcb`.
 
@@ -1185,7 +1181,7 @@ net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_tcp.c:213](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_tcp.c#L213) · [altcp_tcp.h:61](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tcp.h#L61)
+Источник: [altcp_tcp.c:213](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_tcp.c#L213) · [altcp_tcp.h:61](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tcp.h#L61) · [altcp_tcp.c:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/altcp_tcp.c#L213)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1197,7 +1193,7 @@ net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip_type` | `u8_t` | — |
+| `ip_type` | `u8_t` | Режим семейства IP-адресов для создаваемого соединения. † |
 
 **Тип результата LMX:** `@struct_altcp_pcb`.
 
@@ -1216,8 +1212,6 @@ net\lwip\altcp_tcp_new_ip_type(input_ip_type)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [altcp_tcp.h:56](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tcp.h#L56)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1259,8 +1253,8 @@ net\lwip\altcp_tcp_wrap(input_tpcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `@` | — |
-| `ip_type` | `u8_t` | — |
+| `arg` | `@` | Настройки TLS, переданные через общий контекст аллокатора altcp. † |
+| `ip_type` | `u8_t` | Режим семейства IP-адресов для создаваемого соединения. † |
 
 **Тип результата LMX:** `@struct_altcp_pcb`.
 
@@ -1282,7 +1276,7 @@ net\lwip\altcp_tls_alloc(input_arg input_ip_type)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_alloc.c:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_alloc.c#L77) · [altcp_tls.h:139](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L139) · [altcp_tls.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L145)
+Источник: [altcp_alloc.c:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_alloc.c#L77) · [altcp_tls.h:139](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L139) · [altcp_tls.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L145) · [altcp_alloc.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/altcp_alloc.c#L77) · [altcp_tls.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L139)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1294,12 +1288,12 @@ net\lwip\altcp_tls_alloc(input_arg input_ip_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@struct_altcp_tls_config` | — |
-| `privkey` | `@const_u8_t` | — |
+| `config` | `@struct_altcp_tls_config` | Настройки TLS с учётными данными конца соединения, доверенными сертификатами и настройками согласования протоколов. † |
+| `privkey` | `@const_u8_t` | Байты закодированного закрытого ключа идентификации конца TLS-соединения. † |
 | `privkey_len` | `size_t` | Длина или размер данных, на которые ссылается `privkey`. † |
-| `privkey_pass` | `@const_u8_t` | — |
+| `privkey_pass` | `@const_u8_t` | Байты пароля для расшифровки закодированного закрытого ключа TLS. † |
 | `privkey_pass_len` | `size_t` | Длина или размер данных, на которые ссылается `privkey_pass`. † |
-| `cert` | `@const_u8_t` | — |
+| `cert` | `@const_u8_t` | Байты закодированного сертификата либо доверенного CA для этой операции настройки TLS. † |
 | `cert_len` | `size_t` | Длина или размер данных, на которые ссылается `cert`. † |
 
 **Тип результата LMX:** `err_t`.
@@ -1318,7 +1312,7 @@ net\lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_tls.h:75](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L75) · [altcp_tls.h:78](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L78)
+Источник: [altcp_tls.h:75](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L75) · [altcp_tls.h:78](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L78) · [altcp_tls.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L75)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1330,8 +1324,8 @@ net\lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conf` | `@struct_altcp_tls_config` | — |
-| `protos` | `const_char_ptr_ptr` | — |
+| `conf` | `@struct_altcp_tls_config` | Настройки TLS с учётными данными конца соединения, доверенными сертификатами и настройками согласования протоколов. † |
+| `protos` | `const_char_ptr_ptr` | Список имён протоколов ALPN, предлагаемых или принимаемых при согласовании TLS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1349,9 +1343,7 @@ net\lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_tls.h:104](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L104) · [altcp_tls.h:111](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L111)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [altcp_tls.h:104](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L104) · [altcp_tls.h:111](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L111) · [altcp_tls.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L104)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1393,7 +1385,7 @@ net\lwip\altcp_tls_context(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cert` | `@const_u8_t` | — |
+| `cert` | `@const_u8_t` | Байты закодированного сертификата либо доверенного CA для этой операции настройки TLS. † |
 | `cert_len` | `size_t` | Длина или размер данных, на которые ссылается `cert`. † |
 
 **Тип результата LMX:** `@struct_altcp_tls_config`.
@@ -1412,7 +1404,7 @@ net\lwip\altcp_tls_create_config_client(input_cert input_cert_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_tls.h:92](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L92) · [altcp_tls.h:95](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L95)
+Источник: [altcp_tls.h:92](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L92) · [altcp_tls.h:95](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L95) · [altcp_tls.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L92)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1424,13 +1416,13 @@ net\lwip\altcp_tls_create_config_client(input_cert input_cert_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ca` | `@const_u8_t` | — |
+| `ca` | `@const_u8_t` | Байты закодированного сертификата либо доверенного CA для этой операции настройки TLS. † |
 | `ca_len` | `size_t` | Длина или размер данных, на которые ссылается `ca`. † |
-| `privkey` | `@const_u8_t` | — |
+| `privkey` | `@const_u8_t` | Байты закодированного закрытого ключа идентификации конца TLS-соединения. † |
 | `privkey_len` | `size_t` | Длина или размер данных, на которые ссылается `privkey`. † |
-| `privkey_pass` | `@const_u8_t` | — |
+| `privkey_pass` | `@const_u8_t` | Байты пароля для расшифровки закодированного закрытого ключа TLS. † |
 | `privkey_pass_len` | `size_t` | Длина или размер данных, на которые ссылается `privkey_pass`. † |
-| `cert` | `@const_u8_t` | — |
+| `cert` | `@const_u8_t` | Байты закодированного сертификата либо доверенного CA для этой операции настройки TLS. † |
 | `cert_len` | `size_t` | Длина или размер данных, на которые ссылается `cert`. † |
 
 **Тип результата LMX:** `@struct_altcp_tls_config`.
@@ -1449,7 +1441,7 @@ net\lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_pri
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_tls.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L97) · [altcp_tls.h:100](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L100)
+Источник: [altcp_tls.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L97) · [altcp_tls.h:100](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L100) · [altcp_tls.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L97)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1461,7 +1453,7 @@ net\lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_pri
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cert_count` | `u8_t` | — |
+| `cert_count` | `u8_t` | Число пар сертификат/ключ сервера, для которых резервируются настройки. † |
 
 **Тип результата LMX:** `@struct_altcp_tls_config`.
 
@@ -1479,9 +1471,7 @@ net\lwip\altcp_tls_create_config_server(input_cert_count)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_tls.h:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L70) · [altcp_tls.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L73)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [altcp_tls.h:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L70) · [altcp_tls.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L73) · [altcp_tls.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L70)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1493,11 +1483,11 @@ net\lwip\altcp_tls_create_config_server(input_cert_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privkey` | `@const_u8_t` | — |
+| `privkey` | `@const_u8_t` | Байты закодированного закрытого ключа идентификации конца TLS-соединения. † |
 | `privkey_len` | `size_t` | Длина или размер данных, на которые ссылается `privkey`. † |
-| `privkey_pass` | `@const_u8_t` | — |
+| `privkey_pass` | `@const_u8_t` | Байты пароля для расшифровки закодированного закрытого ключа TLS. † |
 | `privkey_pass_len` | `size_t` | Длина или размер данных, на которые ссылается `privkey_pass`. † |
-| `cert` | `@const_u8_t` | — |
+| `cert` | `@const_u8_t` | Байты закодированного сертификата либо доверенного CA для этой операции настройки TLS. † |
 | `cert_len` | `size_t` | Длина или размер данных, на которые ссылается `cert`. † |
 
 **Тип результата LMX:** `@struct_altcp_tls_config`.
@@ -1518,7 +1508,7 @@ net\lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_tls.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L83) · [altcp_tls.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L88)
+Источник: [altcp_tls.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L83) · [altcp_tls.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L88) · [altcp_tls.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L83)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1530,7 +1520,7 @@ net\lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conf` | `@struct_altcp_tls_config` | — |
+| `conf` | `@struct_altcp_tls_config` | Настройки TLS с учётными данными конца соединения, доверенными сертификатами и настройками согласования протоколов. † |
 
 ```c
 void altcp_tls_free_config ( struct altcp_tls_config * conf )
@@ -1546,9 +1536,7 @@ net\lwip\altcp_tls_free_config(input_conf)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_tls.h:113](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L113) · [altcp_tls.h:116](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L116)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [altcp_tls.h:113](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L113) · [altcp_tls.h:116](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L116) · [altcp_tls.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L113)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1588,7 +1576,7 @@ net\lwip\altcp_tls_free_entropy()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@struct_altcp_tls_session` | — |
+| `dest` | `@struct_altcp_tls_session` | Объект кэша TLS-сеанса, инициализируемый, заполняемый или освобождаемый этой операцией. † |
 
 ```c
 void altcp_tls_free_session ( struct altcp_tls_session * dest )
@@ -1604,9 +1592,7 @@ net\lwip\altcp_tls_free_session(input_dest)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_tls.h:184](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L184) · [altcp_tls.h:188](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L188)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [altcp_tls.h:184](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L184) · [altcp_tls.h:188](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L188) · [altcp_tls.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L184)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1619,7 +1605,7 @@ net\lwip\altcp_tls_free_session(input_dest)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `dest` | `@struct_altcp_tls_session` | — |
+| `dest` | `@struct_altcp_tls_session` | Объект кэша TLS-сеанса, инициализируемый, заполняемый или освобождаемый этой операцией. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -1637,7 +1623,7 @@ net\lwip\altcp_tls_get_session(input_conn input_dest)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_tls.h:170](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L170) · [altcp_tls.h:175](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L175)
+Источник: [altcp_tls.h:170](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L170) · [altcp_tls.h:175](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L175) · [altcp_tls.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L170)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1649,7 +1635,7 @@ net\lwip\altcp_tls_get_session(input_conn input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@struct_altcp_tls_session` | — |
+| `dest` | `@struct_altcp_tls_session` | Объект кэша TLS-сеанса, инициализируемый, заполняемый или освобождаемый этой операцией. † |
 
 ```c
 void altcp_tls_init_session ( struct altcp_tls_session * dest )
@@ -1665,9 +1651,7 @@ net\lwip\altcp_tls_init_session(input_dest)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_tls.h:164](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L164) · [altcp_tls.h:168](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L168)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [altcp_tls.h:164](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L164) · [altcp_tls.h:168](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L168) · [altcp_tls.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L164)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1679,8 +1663,8 @@ net\lwip\altcp_tls_init_session(input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@struct_altcp_tls_config` | — |
-| `ip_type` | `u8_t` | — |
+| `config` | `@struct_altcp_tls_config` | Настройки TLS с учётными данными конца соединения, доверенными сертификатами и настройками согласования протоколов. † |
+| `ip_type` | `u8_t` | Режим семейства IP-адресов для создаваемого соединения. † |
 
 **Тип результата LMX:** `@struct_altcp_pcb`.
 
@@ -1700,7 +1684,7 @@ net\lwip\altcp_tls_new(input_config input_ip_type)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_alloc.c:58](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_alloc.c#L58) · [altcp_tls.h:134](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L134) · [altcp_tls.h:137](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L137)
+Источник: [altcp_alloc.c:58](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_alloc.c#L58) · [altcp_tls.h:134](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L134) · [altcp_tls.h:137](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L137) · [altcp_alloc.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/altcp_alloc.c#L58) · [altcp_tls.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L134)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1713,7 +1697,7 @@ net\lwip\altcp_tls_new(input_config input_ip_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `from` | `@struct_altcp_tls_session` | — |
+| `from` | `@struct_altcp_tls_session` | Сохранённое состояние TLS-сеанса для возобновления. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -1731,7 +1715,7 @@ net\lwip\altcp_tls_set_session(input_conn input_from)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_tls.h:177](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L177) · [altcp_tls.h:182](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L182)
+Источник: [altcp_tls.h:177](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L177) · [altcp_tls.h:182](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L182) · [altcp_tls.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L177)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1743,7 +1727,7 @@ net\lwip\altcp_tls_set_session(input_conn input_from)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@struct_altcp_tls_config` | — |
+| `config` | `@struct_altcp_tls_config` | Настройки TLS с учётными данными конца соединения, доверенными сертификатами и настройками согласования протоколов. † |
 | `inner_pcb` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
 
 **Тип результата LMX:** `@struct_altcp_pcb`.
@@ -1762,7 +1746,7 @@ net\lwip\altcp_tls_wrap(input_config input_inner_pcb)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [altcp_tls.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L129) · [altcp_tls.h:132](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L132)
+Источник: [altcp_tls.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L129) · [altcp_tls.h:132](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L132) · [altcp_tls.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/altcp_tls.h#L129)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1775,9 +1759,9 @@ net\lwip\altcp_tls_wrap(input_config input_inner_pcb)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_altcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `dataptr` | `const_void_ptr` | — |
-| `len` | `u16_t` | — |
-| `apiflags` | `u8_t` | — |
+| `dataptr` | `const_void_ptr` | Байты приложения для постановки в очередь передачи TCP. † |
+| `len` | `u16_t` | Число байтов приложения, предлагаемых для передачи TCP. † |
+| `apiflags` | `u8_t` | Флаги записи или приёма lwIP для копирования, продолжения и блокирующего поведения этой операции. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -2173,8 +2157,8 @@ net\lwip\dhcp6_enable_stateless(input_netif)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `netif` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
-| `managed_addr_config` | `u8_t` | — |
-| `other_config` | `u8_t` | — |
+| `managed_addr_config` | `u8_t` | Флаг управляемой настройки адресов объявления маршрутизатора IPv6, управляющий конфигурацией адреса DHCPv6. † |
+| `other_config` | `u8_t` | Флаг прочей конфигурации объявления маршрутизатора IPv6, управляющий запросами настройки DHCPv6. † |
 
 ```c
 void dhcp6_nd6_ra_trigger ( struct netif * netif , u8_t managed_addr_config , u8_t other_config )
@@ -2192,7 +2176,7 @@ net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dhcp6.c:582](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/dhcp6.c#L582) · [dhcp6.h:87](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L87)
+Источник: [dhcp6.c:582](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/dhcp6.c#L582) · [dhcp6.h:87](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L87) · [dhcp6.c:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv6/dhcp6.c#L582)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2204,7 +2188,7 @@ net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num_ntp_servers` | `u8_t` | — |
+| `num_ntp_servers` | `u8_t` | Число адресов серверов NTP, предоставленных DHCP. † |
 | `ntp_server_addrs` | `@const_ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
 
 ```c
@@ -2223,7 +2207,7 @@ net\lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dhcp6.h:90](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L90) · [dhcp6.h:93](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L93)
+Источник: [dhcp6.h:90](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L90) · [dhcp6.h:93](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L93) · [dhcp6.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/dhcp6.h#L90)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2537,7 +2521,7 @@ net\lwip\dhcp_renew(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num_ntp_servers` | `u8_t` | — |
+| `num_ntp_servers` | `u8_t` | Число адресов серверов NTP, предоставленных DHCP. † |
 | `ntp_server_addrs` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
 
 ```c
@@ -2556,7 +2540,7 @@ net\lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dhcp.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L141) · [dhcp.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L144)
+Источник: [dhcp.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L141) · [dhcp.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L144) · [dhcp.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/dhcp.h#L141)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2997,7 +2981,7 @@ net\lwip\dns_tmr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `err_t` | — |
+| `err` | `err_t` | Код ошибки lwIP для преобразования в errno либо диагностическую строку. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3016,8 +3000,6 @@ net\lwip\err_to_errno(input_err)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [err.h:110](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/err.h#L110)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3488,8 +3470,8 @@ net\lwip\ethip6_output(input_netif input_q input_ip6addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `cmd` | `int` | — |
+| `s` | `int` | Дескриптор сокета, флаги которого запрашиваются или изменяются. † |
+| `cmd` | `int` | Операция управления дескриптором, например запрос либо изменение неблокирующего режима. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -3506,7 +3488,7 @@ int fcntl ( int s , int cmd , ... )
 
 **Форма вызова `fcntl`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [sockets.h:552](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L552) · [sockets.h:588](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L588)
+Источник: [sockets.h:552](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L552) · [sockets.h:588](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L588) · [sockets.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sockets.h#L552)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4264,7 +4246,7 @@ net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_
 | `p` | `@struct_pbuf` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
 | `proto` | `u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
 | `proto_len` | `u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
-| `chksum_len` | `u16_t` | — |
+| `chksum_len` | `u16_t` | Число байтов полезных данных, включённых в частичную транспортную контрольную сумму. † |
 | `src` | `@const_ip4_addr_t` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
 | `dest` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
 
@@ -4289,7 +4271,7 @@ net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_ch
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [inet_chksum.c:443](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L443) · [inet_chksum.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L83)
+Источник: [inet_chksum.c:443](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L443) · [inet_chksum.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L83) · [inet_chksum.c:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/inet_chksum.c#L443)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4588,12 +4570,12 @@ net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_pr
 | `p` | `@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
 | `src` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
 | `dest` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `ttl` | `u8_t` | — |
-| `tos` | `u8_t` | — |
-| `proto` | `u8_t` | — |
+| `ttl` | `u8_t` | Предел числа переходов IPv4 time-to-live, записываемый в исходящий пакет. † |
+| `tos` | `u8_t` | Байт типа обслуживания или класса трафика IPv4 для исходящего пакета. † |
+| `proto` | `u8_t` | Номер протокола IPv4, определяющий вложенные транспортные данные. † |
 | `netif` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
-| `ip_options` | `@` | — |
-| `optlen` | `u16_t` | — |
+| `ip_options` | `@` | Байты параметров заголовка IPv4 для включения в пакет. † |
+| `optlen` | `u16_t` | Длина параметров IPv4 в байтах. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -4615,7 +4597,7 @@ net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ip4.c:829](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L829) · [ip4.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L83)
+Источник: [ip4.c:829](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L829) · [ip4.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L83) · [ip4.c:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/ip4.c#L829)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4630,12 +4612,12 @@ net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos inpu
 | `p` | `@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
 | `src` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
 | `dest` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `ttl` | `u8_t` | — |
-| `tos` | `u8_t` | — |
-| `proto` | `u8_t` | — |
+| `ttl` | `u8_t` | Предел числа переходов IPv4 time-to-live, записываемый в исходящий пакет. † |
+| `tos` | `u8_t` | Байт типа обслуживания или класса трафика IPv4 для исходящего пакета. † |
+| `proto` | `u8_t` | Номер протокола IPv4, определяющий вложенные транспортные данные. † |
 | `netif` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
-| `ip_options` | `@` | — |
-| `optlen` | `u16_t` | — |
+| `ip_options` | `@` | Байты параметров заголовка IPv4 для включения в пакет. † |
+| `optlen` | `u16_t` | Длина параметров IPv4 в байтах. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -4655,7 +4637,7 @@ net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ip4.c:869](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L869) · [ip4.h:86](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L86)
+Источник: [ip4.c:869](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L869) · [ip4.h:86](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L86) · [ip4.c:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/ip4.c#L869)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4670,9 +4652,9 @@ net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos 
 | `p` | `@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
 | `src` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
 | `dest` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `ttl` | `u8_t` | — |
-| `tos` | `u8_t` | — |
-| `proto` | `u8_t` | — |
+| `ttl` | `u8_t` | Предел числа переходов IPv4 time-to-live, записываемый в исходящий пакет. † |
+| `tos` | `u8_t` | Байт типа обслуживания или класса трафика IPv4 для исходящего пакета. † |
+| `proto` | `u8_t` | Номер протокола IPv4, определяющий вложенные транспортные данные. † |
 | `netif` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
 
 **Тип результата LMX:** `err_t`.
@@ -4693,7 +4675,7 @@ net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ip4.c:856](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L856) · [ip4.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L76)
+Источник: [ip4.c:856](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L856) · [ip4.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L76) · [ip4.c:856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/ip4.c#L856)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5259,9 +5241,9 @@ net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_next
 | `p` | `@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
 | `src` | `@const_ip6_addr_t` | IP-адрес, используемый сетевой операцией. † |
 | `dest` | `@const_ip6_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `hl` | `u8_t` | — |
-| `tc` | `u8_t` | — |
-| `nexth` | `u8_t` | — |
+| `hl` | `u8_t` | Предел числа переходов IPv6 для исходящего пакета. † |
+| `tc` | `u8_t` | Поле класса трафика IPv6 для исходящего пакета. † |
+| `nexth` | `u8_t` | Номер протокола следующего заголовка IPv6, определяющий полезные данные. † |
 | `netif` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
 
 **Тип результата LMX:** `err_t`.
@@ -5282,7 +5264,7 @@ net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ip6.c:1169](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L1169) · [ip6.h:67](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L67)
+Источник: [ip6.c:1169](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L1169) · [ip6.h:67](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L67) · [ip6.c:1169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv6/ip6.c#L1169)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5564,7 +5546,7 @@ net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_de
 | `p` | `@struct_pbuf` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
 | `proto` | `u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
 | `proto_len` | `u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
-| `chksum_len` | `u16_t` | — |
+| `chksum_len` | `u16_t` | Число байтов полезных данных, включённых в частичную транспортную контрольную сумму. † |
 | `src` | `@const_ip_addr_t` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
 | `dest` | `@const_ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
 
@@ -5588,7 +5570,7 @@ net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chks
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [inet_chksum.c:514](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L514) · [inet_chksum.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L97)
+Источник: [inet_chksum.c:514](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L514) · [inet_chksum.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L97) · [inet_chksum.c:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/inet_chksum.c#L514)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5817,8 +5799,8 @@ net\lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `addr` | `@struct_sockaddr` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `addr` | `@struct_sockaddr` | Принимает адрес собеседника, отправителя или локальный адрес сокета, запрошенный этой операцией. † |
 | `addrlen` | `@socklen_t` | Длина или размер данных, на которые ссылается `addr`. † |
 
 **Тип результата LMX:** `int`.
@@ -5849,8 +5831,8 @@ net\lwip\lwip_accept(input_s input_addr input_addrlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `name` | `@const_struct_sockaddr` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `name` | `@const_struct_sockaddr` | Локальный адрес для привязки сокета. † |
 | `namelen` | `socklen_t` | Длина или размер данных, на которые ссылается `name`. † |
 
 **Тип результата LMX:** `int`.
@@ -5883,7 +5865,7 @@ net\lwip\lwip_bind(input_s input_name input_namelen)
 |---|---|---|
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `src` | `const_void_ptr` | Исходные данные операции. † |
-| `len` | `u16_t` | — |
+| `len` | `u16_t` | Число копируемых байтов с одновременным вычислением контрольной суммы. † |
 
 **Тип результата LMX:** `u16_t`.
 
@@ -5903,7 +5885,7 @@ net\lwip\lwip_chksum_copy(input_dst input_src input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [inet_chksum.c:598](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L598) · [inet_chksum.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L77)
+Источник: [inet_chksum.c:598](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L598) · [inet_chksum.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L77) · [inet_chksum.c:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/inet_chksum.c#L598)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5915,7 +5897,7 @@ net\lwip\lwip_chksum_copy(input_dst input_src input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5935,8 +5917,6 @@ net\lwip\lwip_close(input_s)
 
 Источник: [sockets.h:602](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L602)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -5947,8 +5927,8 @@ net\lwip\lwip_close(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `name` | `@const_struct_sockaddr` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `name` | `@const_struct_sockaddr` | Удалённый адрес для соединения. † |
 | `namelen` | `socklen_t` | Длина или размер данных, на которые ссылается `name`. † |
 
 **Тип результата LMX:** `int`.
@@ -6009,9 +5989,9 @@ net\lwip\lwip_cyclic_timer(input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `cmd` | `int` | — |
-| `val` | `int` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `cmd` | `int` | Операция управления дескриптором, например запрос либо изменение неблокирующего режима. † |
+| `val` | `int` | Значение или флаги дескриптора, применяемые согласно команде. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6031,8 +6011,6 @@ net\lwip\lwip_fcntl(input_s input_cmd input_val)
 
 Источник: [sockets.h:626](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L626)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6043,7 +6021,7 @@ net\lwip\lwip_fcntl(input_s input_cmd input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ai` | `@struct_addrinfo` | — |
+| `ai` | `@struct_addrinfo` | Освобождаемый список разрешённых адресов сокетов. † |
 
 ```c
 void lwip_freeaddrinfo ( struct addrinfo * ai )
@@ -6060,8 +6038,6 @@ net\lwip\lwip_freeaddrinfo(input_ai)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [netdb.h:125](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netdb.h#L125)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6103,10 +6079,10 @@ net\lwip\lwip_fuzz_rand()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nodename` | `const_char_ptr` | — |
-| `servname` | `const_char_ptr` | — |
-| `hints` | `@const_struct_addrinfo` | — |
-| `res` | `@@struct_addrinfo` | — |
+| `nodename` | `const_char_ptr` | Имя узла или текстовый адрес для разрешения. † |
+| `servname` | `const_char_ptr` | Имя сервиса или текстовый номер порта для сочетания с разрешённым адресом. † |
+| `hints` | `@const_struct_addrinfo` | Ограничения возвращаемых адресов: семейство, тип сокета, протокол и флаги поиска. † |
+| `res` | `@@struct_addrinfo` | Принимает связанный список подходящих адресов сокетов и сведений о протоколе. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6126,8 +6102,6 @@ net\lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
 
 Источник: [netdb.h:126](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netdb.h#L126)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6138,7 +6112,7 @@ net\lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Имя узла для разрешения в IP-адрес. † |
 
 **Тип результата LMX:** `@struct_hostent`.
 
@@ -6158,8 +6132,6 @@ net\lwip\lwip_gethostbyname(input_name)
 
 Источник: [netdb.h:122](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netdb.h#L122)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6170,12 +6142,12 @@ net\lwip\lwip_gethostbyname(input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `ret` | `@struct_hostent` | — |
-| `buf` | `@char` | — |
+| `name` | `const_char_ptr` | Имя узла для разрешения в IP-адрес. † |
+| `ret` | `@struct_hostent` | Структура hostent вызывающей стороны для сведений о разрешённом узле. † |
+| `buf` | `@char` | Память вызывающей стороны для строк и списков адресов возвращённой hostent. † |
 | `buflen` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
-| `result` | `@@struct_hostent` | — |
-| `h_errnop` | `@int` | — |
+| `result` | `@@struct_hostent` | Принимает указатель результирующей hostent либо признак неудачи. † |
+| `h_errnop` | `@int` | Принимает код ошибки разрешения имени узла. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6205,8 +6177,8 @@ net\lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `name` | `@struct_sockaddr` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `name` | `@struct_sockaddr` | Принимает адрес собеседника, отправителя или локальный адрес сокета, запрошенный этой операцией. † |
 | `namelen` | `@socklen_t` | Длина или размер данных, на которые ссылается `name`. † |
 
 **Тип результата LMX:** `int`.
@@ -6237,8 +6209,8 @@ net\lwip\lwip_getpeername(input_s input_name input_namelen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `name` | `@struct_sockaddr` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `name` | `@struct_sockaddr` | Принимает адрес собеседника, отправителя или локальный адрес сокета, запрошенный этой операцией. † |
 | `namelen` | `@socklen_t` | Длина или размер данных, на которые ссылается `name`. † |
 
 **Тип результата LMX:** `int`.
@@ -6269,11 +6241,11 @@ net\lwip\lwip_getsockname(input_s input_name input_namelen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `level` | `int` | — |
-| `optname` | `int` | — |
-| `optval` | `@` | — |
-| `optlen` | `@socklen_t` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `level` | `int` | Уровень протокола, на котором трактуется параметр сокета. † |
+| `optname` | `int` | Идентификатор запрашиваемого или настраиваемого параметра сокета. † |
+| `optval` | `@` | Место записи значения выбранного параметра сокета. † |
+| `optlen` | `@socklen_t` | На входе — вместимость памяти параметра в байтах; принимает длину возвращённого значения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6292,8 +6264,6 @@ net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_op
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [sockets.h:600](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L600)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6369,8 +6339,8 @@ net\lwip\lwip_htons(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifindex` | `uint` | — |
-| `ifname` | `@char` | — |
+| `ifindex` | `uint` | Индекс сетевого интерфейса для получения его имени. † |
+| `ifname` | `@char` | Целевой буфер для имени сетевого интерфейса. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -6390,8 +6360,6 @@ net\lwip\lwip_if_indextoname(input_ifindex input_ifname)
 
 Источник: [if_api.h:56](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/if_api.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6402,7 +6370,7 @@ net\lwip\lwip_if_indextoname(input_ifindex input_ifname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifname` | `const_char_ptr` | — |
+| `ifname` | `const_char_ptr` | Имя сетевого интерфейса, индекс которого запрашивается. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -6422,8 +6390,6 @@ net\lwip\lwip_if_nametoindex(input_ifname)
 
 Источник: [if_api.h:57](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/if_api.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6434,10 +6400,10 @@ net\lwip\lwip_if_nametoindex(input_ifname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_void_ptr` | — |
-| `dst` | `@char` | — |
-| `size` | `socklen_t` | — |
+| `af` | `int` | Семейство адресов, определяющее представление IPv4 или IPv6. † |
+| `src` | `const_void_ptr` | Двоичный сетевой адрес для текстового форматирования. † |
+| `dst` | `@char` | Целевой буфер для текстового сетевого адреса. † |
+| `size` | `socklen_t` | Вместимость целевого буфера текстового адреса в байтах. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -6457,8 +6423,6 @@ net\lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
 
 Источник: [sockets.h:627](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L627)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6469,9 +6433,9 @@ net\lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@` | — |
+| `af` | `int` | Семейство адресов, определяющее представление IPv4 или IPv6. † |
+| `src` | `const_char_ptr` | Текстовый адрес IPv4/IPv6 для разбора. † |
+| `dst` | `@` | Место записи разобранного двоичного IP-адреса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6490,8 +6454,6 @@ net\lwip\lwip_inet_pton(input_af input_src input_dst)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [sockets.h:628](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L628)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6531,9 +6493,9 @@ net\lwip\lwip_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `cmd` | `long` | — |
-| `argp` | `@` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `cmd` | `long` | Запрос управления вводом-выводом сокета, выбирающий запрашиваемое либо изменяемое свойство. † |
+| `argp` | `@` | Память данных управления конкретным запросом, читаемая либо записываемая согласно cmd. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6553,8 +6515,6 @@ net\lwip\lwip_ioctl(input_s input_cmd input_argp)
 
 Источник: [sockets.h:625](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L625)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6565,9 +6525,9 @@ net\lwip\lwip_ioctl(input_s input_cmd input_argp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `@char` | — |
-| `bufsize` | `size_t` | — |
-| `number` | `int` | — |
+| `result` | `@char` | Место записи десятичного текста целого. † |
+| `bufsize` | `size_t` | Вместимость места результата в байтах. † |
+| `number` | `int` | Знаковое целое для форматирования в текст. † |
 
 ```c
 void lwip_itoa ( char * result , size_t bufsize , int number )
@@ -6585,7 +6545,7 @@ net\lwip\lwip_itoa(input_result input_bufsize input_number)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [def.h:132](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L132) · [def.h:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L133)
+Источник: [def.h:132](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L132) · [def.h:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L133) · [def.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/def.h#L132)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6597,8 +6557,8 @@ net\lwip\lwip_itoa(input_result input_bufsize input_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `backlog` | `int` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `backlog` | `int` | Запрошенный предел ожидающих соединений слушающего сокета. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6618,8 +6578,6 @@ net\lwip\lwip_listen(input_s input_backlog)
 
 Источник: [sockets.h:604](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L604)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6630,9 +6588,9 @@ net\lwip\lwip_listen(input_s input_backlog)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const_void_ptr` | — |
-| `s2` | `const_void_ptr` | — |
-| `len` | `size_t` | — |
+| `s1` | `const_void_ptr` | Одна из двух последовательностей байтов для сравнения без зависящего от данных раннего завершения. † |
+| `s2` | `const_void_ptr` | Одна из двух последовательностей байтов для сравнения без зависящего от данных раннего завершения. † |
+| `len` | `size_t` | Число сравниваемых байтов каждой последовательности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6652,7 +6610,7 @@ net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [def.h:152](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L152) · [def.h:159](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L159)
+Источник: [def.h:152](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L152) · [def.h:159](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L159) · [def.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/def.h#L152)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6664,9 +6622,9 @@ net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fds` | `@struct_pollfd` | — |
+| `fds` | `@struct_pollfd` | Массив дескрипторов сокетов с запрошенными событиями и возвращаемыми флагами готовности. † |
 | `nfds` | `nfds_t` | Количество элементов `fds`. † |
-| `timeout` | `int` | — |
+| `timeout` | `int` | Предельное ожидание опроса в миллисекундах; отрицательное значение платформы задаёт бесконечное ожидание. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6696,9 +6654,9 @@ net\lwip\lwip_poll(input_fds input_nfds input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `mem` | `@` | — |
-| `len` | `size_t` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `mem` | `@` | Целевая память для байтов, принимаемых из сокета; векторная форма содержит целевые участки. † |
+| `len` | `size_t` | Максимальное число принимаемых байтов для записи в целевой буфер. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -6718,8 +6676,6 @@ net\lwip\lwip_read(input_s input_mem input_len)
 
 Источник: [sockets.h:606](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L606)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6730,9 +6686,9 @@ net\lwip\lwip_read(input_s input_mem input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `iov` | `@const_struct_iovec` | — |
-| `iovcnt` | `int` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `iov` | `@const_struct_iovec` | Вектор целевых буферов приёма данных сокета. † |
+| `iovcnt` | `int` | Число участков буфера в векторе разнесённого ввода-вывода. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -6752,8 +6708,6 @@ net\lwip\lwip_readv(input_s input_iov input_iovcnt)
 
 Источник: [sockets.h:607](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L607)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6764,10 +6718,10 @@ net\lwip\lwip_readv(input_s input_iov input_iovcnt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `mem` | `@` | — |
-| `len` | `size_t` | — |
-| `flags` | `int` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `mem` | `@` | Целевая память для байтов, принимаемых из сокета; векторная форма содержит целевые участки. † |
+| `len` | `size_t` | Максимальное число принимаемых байтов для записи в целевой буфер. † |
+| `flags` | `int` | Флаги сообщения сокета для этой операции приёма или отправки, например просмотра без извлечения или неблокирующей обработки, если они поддержаны. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -6787,8 +6741,6 @@ net\lwip\lwip_recv(input_s input_mem input_len input_flags)
 
 Источник: [sockets.h:605](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L605)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6799,11 +6751,11 @@ net\lwip\lwip_recv(input_s input_mem input_len input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `mem` | `@` | — |
-| `len` | `size_t` | — |
-| `flags` | `int` | — |
-| `from` | `@struct_sockaddr` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `mem` | `@` | Целевая память для байтов, принимаемых из сокета; векторная форма содержит целевые участки. † |
+| `len` | `size_t` | Максимальное число принимаемых байтов для записи в целевой буфер. † |
+| `flags` | `int` | Флаги сообщения сокета для этой операции приёма или отправки, например просмотра без извлечения или неблокирующей обработки, если они поддержаны. † |
+| `from` | `@struct_sockaddr` | Принимает адрес собеседника, отправителя или локальный адрес сокета, запрошенный этой операцией. † |
 | `fromlen` | `@socklen_t` | Длина или размер данных, на которые ссылается `from`. † |
 
 **Тип результата LMX:** `native_ssize_t`.
@@ -6834,9 +6786,9 @@ net\lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `message` | `@struct_msghdr` | — |
-| `flags` | `int` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `message` | `@struct_msghdr` | Дескриптор принимаемого сообщения с целевыми буферами, местом адреса собеседника и служебных данных. † |
+| `flags` | `int` | Флаги сообщения сокета для этой операции приёма или отправки, например просмотра без извлечения или неблокирующей обработки, если они поддержаны. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -6856,8 +6808,6 @@ net\lwip\lwip_recvmsg(input_s input_message input_flags)
 
 Источник: [sockets.h:610](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L610)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6868,11 +6818,11 @@ net\lwip\lwip_recvmsg(input_s input_message input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `maxfdp1` | `int` | — |
-| `readset` | `@fd_set` | — |
-| `writeset` | `@fd_set` | — |
-| `exceptset` | `@fd_set` | — |
-| `timeout` | `@struct_timeval` | — |
+| `maxfdp1` | `int` | Число на единицу больше максимального дескриптора, проверяемого select. † |
+| `readset` | `@fd_set` | Набор сокетов для проверки готовности чтения, заменяемый готовым подмножеством. † |
+| `writeset` | `@fd_set` | Набор сокетов для проверки готовности записи, заменяемый готовым подмножеством. † |
+| `exceptset` | `@fd_set` | Набор сокетов для проверки исключительных условий, заменяемый готовым подмножеством. † |
+| `timeout` | `@struct_timeval` | Предельное ожидание select, выраженное в секундах и микросекундах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6892,8 +6842,6 @@ net\lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset 
 
 Источник: [sockets.h:619](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L619)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6904,10 +6852,10 @@ net\lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `dataptr` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `flags` | `int` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `dataptr` | `const_void_ptr` | Исходные байты для передачи через сокет; векторная форма содержит исходные участки. † |
+| `size` | `size_t` | Число исходных байтов для передачи. † |
+| `flags` | `int` | Флаги сообщения сокета для этой операции приёма или отправки, например просмотра без извлечения или неблокирующей обработки, если они поддержаны. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -6927,8 +6875,6 @@ net\lwip\lwip_send(input_s input_dataptr input_size input_flags)
 
 Источник: [sockets.h:611](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L611)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6939,9 +6885,9 @@ net\lwip\lwip_send(input_s input_dataptr input_size input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `message` | `@const_struct_msghdr` | — |
-| `flags` | `int` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `message` | `@const_struct_msghdr` | Дескриптор отправляемого сообщения с исходными буферами, адресом назначения и служебными данными. † |
+| `flags` | `int` | Флаги сообщения сокета для этой операции приёма или отправки, например просмотра без извлечения или неблокирующей обработки, если они поддержаны. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -6961,8 +6907,6 @@ net\lwip\lwip_sendmsg(input_s input_message input_flags)
 
 Источник: [sockets.h:612](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L612)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -6973,11 +6917,11 @@ net\lwip\lwip_sendmsg(input_s input_message input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `dataptr` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `flags` | `int` | — |
-| `to` | `@const_struct_sockaddr` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `dataptr` | `const_void_ptr` | Исходные байты для передачи через сокет; векторная форма содержит исходные участки. † |
+| `size` | `size_t` | Число исходных байтов для передачи. † |
+| `flags` | `int` | Флаги сообщения сокета для этой операции приёма или отправки, например просмотра без извлечения или неблокирующей обработки, если они поддержаны. † |
+| `to` | `@const_struct_sockaddr` | Адрес назначения исходящей датаграммы. † |
 | `tolen` | `socklen_t` | Длина или размер данных, на которые ссылается `to`. † |
 
 **Тип результата LMX:** `native_ssize_t`.
@@ -7008,11 +6952,11 @@ net\lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `level` | `int` | — |
-| `optname` | `int` | — |
-| `optval` | `const_void_ptr` | — |
-| `optlen` | `socklen_t` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `level` | `int` | Уровень протокола, на котором трактуется параметр сокета. † |
+| `optname` | `int` | Идентификатор запрашиваемого или настраиваемого параметра сокета. † |
+| `optval` | `const_void_ptr` | Новое значение выбранного параметра сокета. † |
+| `optlen` | `socklen_t` | Размер переданного значения параметра сокета в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7032,8 +6976,6 @@ net\lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_op
 
 Источник: [sockets.h:601](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L601)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -7044,8 +6986,8 @@ net\lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_op
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `how` | `int` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `how` | `int` | Отключаемое направление обмена: приём, передача или оба. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7065,8 +7007,6 @@ net\lwip\lwip_shutdown(input_s input_how)
 
 Источник: [sockets.h:597](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L597)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -7077,9 +7017,9 @@ net\lwip\lwip_shutdown(input_s input_how)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `domain` | `int` | — |
-| `type` | `int` | — |
-| `protocol` | `int` | — |
+| `domain` | `int` | Семейство адресов нового сокета, например IPv4 или IPv6. † |
+| `type` | `int` | Тип обмена сокета, например потоковый или датаграммный. † |
+| `protocol` | `int` | Номер протокола, выбирающий транспорт в выбранном семействе и типе сокета. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7098,8 +7038,6 @@ net\lwip\lwip_socket(input_domain input_type input_protocol)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [sockets.h:615](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L615)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7167,7 +7105,7 @@ net\lwip\lwip_socket_thread_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `err_t` | — |
+| `err` | `err_t` | Код ошибки lwIP для преобразования в errno либо диагностическую строку. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -7187,8 +7125,6 @@ net\lwip\lwip_strerr(input_err)
 
 Источник: [err.h:104](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/err.h#L104)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -7199,8 +7135,8 @@ net\lwip\lwip_strerr(input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `const_char_ptr` | — |
-| `str2` | `const_char_ptr` | — |
+| `str1` | `const_char_ptr` | Одна из двух строк, сравниваемых без учёта регистра. † |
+| `str2` | `const_char_ptr` | Одна из двух строк, сравниваемых без учёта регистра. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7220,7 +7156,7 @@ net\lwip\lwip_stricmp(input_str1 input_str2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [def.h:140](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L140) · [def.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L141)
+Источник: [def.h:140](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L140) · [def.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L141) · [def.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/def.h#L140)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7232,9 +7168,9 @@ net\lwip\lwip_stricmp(input_str1 input_str2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `const_char_ptr` | — |
-| `str2` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `str1` | `const_char_ptr` | Одна из двух строк, сравниваемых без учёта регистра. † |
+| `str2` | `const_char_ptr` | Одна из двух строк, сравниваемых без учёта регистра. † |
+| `len` | `size_t` | Максимальное число сравниваемых байтов строк. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7254,7 +7190,7 @@ net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [def.h:136](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L136) · [def.h:137](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L137)
+Источник: [def.h:136](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L136) · [def.h:137](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L137) · [def.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/def.h#L136)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7266,9 +7202,9 @@ net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_char_ptr` | — |
-| `token` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `buffer` | `const_char_ptr` | Текстовый буфер для поиска подстроки. † |
+| `token` | `const_char_ptr` | Подстрока для поиска в ограниченном тексте. † |
+| `n` | `size_t` | Максимальное число проверяемых байтов исходного буфера. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -7288,7 +7224,7 @@ net\lwip\lwip_strnistr(input_buffer input_token input_n)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [def.h:148](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L148) · [def.h:149](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L149)
+Источник: [def.h:148](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L148) · [def.h:149](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L149) · [def.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/def.h#L148)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7300,9 +7236,9 @@ net\lwip\lwip_strnistr(input_buffer input_token input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_char_ptr` | — |
-| `token` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `buffer` | `const_char_ptr` | Текстовый буфер для поиска подстроки. † |
+| `token` | `const_char_ptr` | Подстрока для поиска в ограниченном тексте. † |
+| `n` | `size_t` | Максимальное число проверяемых байтов исходного буфера. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -7322,7 +7258,7 @@ net\lwip\lwip_strnstr(input_buffer input_token input_n)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [def.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L144) · [def.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L145)
+Источник: [def.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L144) · [def.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L145) · [def.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/def.h#L144)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7334,12 +7270,12 @@ net\lwip\lwip_strnstr(input_buffer input_token input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `@` | — |
+| `arg` | `@` | Прикладной контекст обработчика, связанный с управляющим блоком TCP. † |
 | `pcb` | `@struct_tcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `arg3` | `enum_lwip_event` | — |
+| `arg3` | `enum_lwip_event` | Вид события TCP, определяющий смысл события обработчика. † |
 | `p` | `@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
-| `size` | `u16_t` | — |
-| `err` | `err_t` | — |
+| `size` | `u16_t` | Число байтов, связанных с событием TCP, например подтверждённых отправленных данных. † |
+| `err` | `err_t` | Состояние или ошибка lwIP, связанные с данным событием TCP. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -7369,9 +7305,9 @@ net\lwip\lwip_tcp_event(input_arg input_pcb input_arg3 input_p input_size input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `dataptr` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `dataptr` | `const_void_ptr` | Исходные байты для передачи через сокет; векторная форма содержит исходные участки. † |
+| `size` | `size_t` | Число исходных байтов для передачи. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -7391,8 +7327,6 @@ net\lwip\lwip_write(input_s input_dataptr input_size)
 
 Источник: [sockets.h:616](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L616)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -7403,9 +7337,9 @@ net\lwip\lwip_write(input_s input_dataptr input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `int` | — |
-| `iov` | `@const_struct_iovec` | — |
-| `iovcnt` | `int` | — |
+| `s` | `int` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `iov` | `@const_struct_iovec` | Вектор исходных буферов данных сокета для отправки. † |
+| `iovcnt` | `int` | Число участков буфера в векторе разнесённого ввода-вывода. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -7424,8 +7358,6 @@ net\lwip\lwip_writev(input_s input_iov input_iovcnt)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [sockets.h:617](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L617)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7500,7 +7432,7 @@ net\lwip\mem_free(input_mem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@` | — |
+| `m` | `@` | Выделение кучи для освобождения через механизм обработчиков потока TCP/IP. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -7519,8 +7451,6 @@ net\lwip\mem_free_callback(input_m)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tcpip.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L97)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7682,7 +7612,7 @@ net\lwip\memp_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `memp_t` | — |
+| `type` | `memp_t` | Категория пула lwIP с фиксированным размером, из которого выделяется элемент. † |
 
 **Тип результата LMX:** `@`.
 
@@ -7702,8 +7632,6 @@ net\lwip\memp_malloc(input_type)
 
 Источник: [memp.h:147](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/memp.h#L147)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -7714,9 +7642,9 @@ net\lwip\memp_malloc(input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `memp_t` | — |
-| `file` | `const_char_ptr` | — |
-| `line` | `const_int` | — |
+| `type` | `memp_t` | Категория пула lwIP с фиксированным размером, из которого выделяется элемент. † |
+| `file` | `const_char_ptr` | Имя исходного файла, записываемое для диагностики выделения памяти. † |
+| `line` | `const_int` | Номер строки исходника, записываемый для диагностики выделения памяти. † |
 
 **Тип результата LMX:** `@`.
 
@@ -7735,8 +7663,6 @@ net\lwip\memp_malloc_fn(input_type input_file input_line)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [memp.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/memp.h#L144)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7809,7 +7735,7 @@ net\lwip\mib2_add_ip4(input_ni)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dflt` | `u8_t` | — |
+| `dflt` | `u8_t` | Признак представления маршрута IPv4 по умолчанию записью MIB-II. † |
 | `ni` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
 
 ```c
@@ -7953,7 +7879,7 @@ net\lwip\mib2_remove_ip4(input_ni)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dflt` | `u8_t` | — |
+| `dflt` | `u8_t` | Признак представления маршрута IPv4 по умолчанию записью MIB-II. † |
 | `ni` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
 
 ```c
@@ -8647,7 +8573,7 @@ net\lwip\nd6_tmr()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buf` | `@struct_netbuf` | Буфер сетевых данных для последовательного API lwIP. † |
-| `size` | `u16_t` | — |
+| `size` | `u16_t` | Вместимость полезных данных сетевого буфера в байтах для выделения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -8707,8 +8633,8 @@ net\lwip\netbuf_chain(input_head input_tail)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buf` | `@struct_netbuf` | Буфер сетевых данных для последовательного API lwIP. † |
-| `dataptr` | `@@` | — |
-| `len` | `@u16_t` | — |
+| `dataptr` | `@@` | Принимает адрес текущего участка полезных данных сетевого буфера. † |
+| `len` | `@u16_t` | Принимает длину текущего участка полезных данных сетевого буфера в байтах. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -8883,8 +8809,8 @@ net\lwip\netbuf_next(input_buf)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buf` | `@struct_netbuf` | Буфер сетевых данных для последовательного API lwIP. † |
-| `dataptr` | `const_void_ptr` | — |
-| `size` | `u16_t` | — |
+| `dataptr` | `const_void_ptr` | Внешние байты полезных данных, на которые ссылается сетевой буфер. † |
+| `size` | `u16_t` | Длина указанных полезных данных сети в байтах. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -8978,7 +8904,7 @@ net\lwip\netconn_bind(input_conn input_addr input_port)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_netconn` | Объект соединения lwIP для последовательного сетевого API. † |
-| `if_idx` | `u8_t` | — |
+| `if_idx` | `u8_t` | Индекс сетевого интерфейса, выбирающий интерфейс операции соединения или группы. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -9162,8 +9088,8 @@ net\lwip\netconn_err(input_conn)
 |---|---|---|
 | `conn` | `@struct_netconn` | Объект соединения lwIP для последовательного сетевого API. † |
 | `addr` | `@ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `port` | `@u16_t` | — |
-| `local` | `u8_t` | — |
+| `port` | `@u16_t` | Принимает запрошенный локальный или удалённый транспортный порт. † |
+| `local` | `u8_t` | Признак запроса локального конца соединения вместо удалённого. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -9183,7 +9109,7 @@ net\lwip\netconn_getaddr(input_conn input_addr input_port input_local)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [api.h:316](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L316) · [api.h:319](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L319)
+Источник: [api.h:316](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L316) · [api.h:319](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L319) · [api.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/api.h#L316)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9195,7 +9121,7 @@ net\lwip\netconn_getaddr(input_conn input_addr input_port input_local)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Имя узла для разрешения в IP-адрес. † |
 | `addr` | `@ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
 
 **Тип результата LMX:** `err_t`.
@@ -9226,9 +9152,9 @@ net\lwip\netconn_gethostbyname(input_name input_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Имя узла для разрешения в IP-адрес. † |
 | `addr` | `@ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `dns_addrtype` | `u8_t` | — |
+| `dns_addrtype` | `u8_t` | Предпочтение поиска IPv4/IPv6 для DNS-результата. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -9261,7 +9187,7 @@ net\lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype
 | `conn` | `@struct_netconn` | Объект соединения lwIP для последовательного сетевого API. † |
 | `multiaddr` | `@const_ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
 | `netif_addr` | `@const_ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `join_or_leave` | `enum_netconn_igmp` | — |
+| `join_or_leave` | `enum_netconn_igmp` | Признак присоединения к выбранной multicast-группе или выхода из неё. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -9293,8 +9219,8 @@ net\lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr in
 |---|---|---|
 | `conn` | `@struct_netconn` | Объект соединения lwIP для последовательного сетевого API. † |
 | `multiaddr` | `@const_ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `if_idx` | `u8_t` | — |
-| `join_or_leave` | `enum_netconn_igmp` | — |
+| `if_idx` | `u8_t` | Индекс сетевого интерфейса, выбирающий интерфейс операции соединения или группы. † |
+| `join_or_leave` | `enum_netconn_igmp` | Признак присоединения к выбранной multicast-группе или выхода из неё. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -9325,7 +9251,7 @@ net\lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_netconn` | Объект соединения lwIP для последовательного сетевого API. † |
-| `backlog` | `u8_t` | — |
+| `backlog` | `u8_t` | Максимальное число ожидающих входящих TCP-соединений. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -9356,8 +9282,8 @@ net\lwip\netconn_listen_with_backlog(input_conn input_backlog)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `enum_netconn_type` | `netconn_type` |
-| `proto` | `u8_t` | — |
-| `callback` | `netconn_callback` | — |
+| `proto` | `u8_t` | Номер IP-протокола нового сырого или сетевого соединения. † |
+| `callback` | `netconn_callback` | Обработчик уведомлений о готовности соединения к передаче или приёму и об ошибках. † |
 
 **Тип результата LMX:** `@struct_netconn`.
 
@@ -9375,7 +9301,7 @@ net\lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [api.h:307](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L307) · [api.h:312](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L312)
+Источник: [api.h:307](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L307) · [api.h:312](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L312) · [api.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/api.h#L307)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9481,7 +9407,7 @@ net\lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
 |---|---|---|
 | `conn` | `@struct_netconn` | Объект соединения lwIP для последовательного сетевого API. † |
 | `new_buf` | `@@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
-| `apiflags` | `u8_t` | — |
+| `apiflags` | `u8_t` | Флаги записи или приёма lwIP для копирования, продолжения и блокирующего поведения этой операции. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -9544,7 +9470,7 @@ net\lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
 |---|---|---|
 | `conn` | `@struct_netconn` | Объект соединения lwIP для последовательного сетевого API. † |
 | `new_buf` | `@@struct_netbuf` | Буфер сетевых данных для последовательного API lwIP. † |
-| `apiflags` | `u8_t` | — |
+| `apiflags` | `u8_t` | Флаги записи или приёма lwIP для копирования, продолжения и блокирующего поведения этой операции. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -9639,8 +9565,8 @@ net\lwip\netconn_sendto(input_conn input_buf input_addr input_port)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_netconn` | Объект соединения lwIP для последовательного сетевого API. † |
-| `shut_rx` | `u8_t` | — |
-| `shut_tx` | `u8_t` | — |
+| `shut_rx` | `u8_t` | Признак прекращения приёма данных этим соединением. † |
+| `shut_tx` | `u8_t` | Признак прекращения передачи данных этим соединением. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -9671,7 +9597,7 @@ net\lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_netconn` | Объект соединения lwIP для последовательного сетевого API. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Число принятых байтов, потреблённых приложением и возвращаемых в окно приёма TCP. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -9758,10 +9684,10 @@ net\lwip\netconn_thread_init()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_netconn` | Объект соединения lwIP для последовательного сетевого API. † |
-| `dataptr` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `apiflags` | `u8_t` | — |
-| `bytes_written` | `@size_t` | — |
+| `dataptr` | `const_void_ptr` | Байты приложения для постановки в очередь передачи TCP. † |
+| `size` | `size_t` | Число байтов приложения, предлагаемых для передачи TCP. † |
+| `apiflags` | `u8_t` | Флаги записи или приёма lwIP для копирования, продолжения и блокирующего поведения этой операции. † |
+| `bytes_written` | `@size_t` | Принимает число входных байтов, принятых для передачи. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -9792,10 +9718,10 @@ net\lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conn` | `@struct_netconn` | Объект соединения lwIP для последовательного сетевого API. † |
-| `vectors` | `@struct_netvector` | — |
-| `vectorcnt` | `u16_t` | — |
-| `apiflags` | `u8_t` | — |
-| `bytes_written` | `@size_t` | — |
+| `vectors` | `@struct_netvector` | Массив исходных участков байтов для постановки в очередь записи TCP. † |
+| `vectorcnt` | `u16_t` | Число исходных участков байтов в массиве vectors. † |
+| `apiflags` | `u8_t` | Флаги записи или приёма lwIP для копирования, продолжения и блокирующего поведения этой операции. † |
+| `bytes_written` | `@size_t` | Принимает число входных байтов, принятых для передачи. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -9829,9 +9755,9 @@ net\lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt i
 | `ipaddr` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
 | `netmask` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
 | `gw` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `state` | `@` | — |
-| `init` | `netif_init_fn` | — |
-| `input` | `netif_input_fn` | — |
+| `state` | `@` | Состояние драйвера сетевого интерфейса, сохраняемое объектом netif. † |
+| `init` | `netif_init_fn` | Обработчик инициализации драйвера сетевого интерфейса и параметров канального уровня. † |
+| `input` | `netif_input_fn` | Обработчик передачи принятых буферов пакетов с интерфейса в IP-стек. † |
 
 **Тип результата LMX:** `@struct_netif`.
 
@@ -9923,9 +9849,9 @@ net\lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `netif` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
-| `state` | `@` | — |
-| `init` | `netif_init_fn` | — |
-| `input` | `netif_input_fn` | — |
+| `state` | `@` | Состояние драйвера сетевого интерфейса, сохраняемое объектом netif. † |
+| `init` | `netif_init_fn` | Обработчик инициализации драйвера сетевого интерфейса и параметров канального уровня. † |
+| `input` | `netif_input_fn` | Обработчик передачи принятых буферов пакетов с интерфейса в IP-стек. † |
 
 **Тип результата LMX:** `@struct_netif`.
 
@@ -10685,7 +10611,7 @@ net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `netif` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
-| `link_callback` | `netif_status_callback_fn` | — |
+| `link_callback` | `netif_status_callback_fn` | Обработчик уведомления об изменении выбранного состояния канала, удалении или состоянии интерфейса. † |
 
 ```c
 void netif_set_link_callback ( struct netif * netif , netif_status_callback_fn link_callback )
@@ -10703,7 +10629,7 @@ net\lwip\netif_set_link_callback(input_netif input_link_callback)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [netif.h:490](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L490) · [netif.h:494](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L494)
+Источник: [netif.h:490](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L490) · [netif.h:494](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L494) · [netif.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/netif.h#L490)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip: netif_set_link_callback](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L494)
 
@@ -10803,7 +10729,7 @@ net\lwip\netif_set_netmask(input_netif input_netmask)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `netif` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
-| `remove_callback` | `netif_status_callback_fn` | — |
+| `remove_callback` | `netif_status_callback_fn` | Обработчик уведомления об изменении выбранного состояния канала, удалении или состоянии интерфейса. † |
 
 ```c
 void netif_set_remove_callback ( struct netif * netif , netif_status_callback_fn remove_callback )
@@ -10832,7 +10758,7 @@ net\lwip\netif_set_remove_callback(input_netif input_remove_callback)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `netif` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
-| `status_callback` | `netif_status_callback_fn` | — |
+| `status_callback` | `netif_status_callback_fn` | Обработчик уведомления об изменении выбранного состояния канала, удалении или состоянии интерфейса. † |
 
 ```c
 void netif_set_status_callback ( struct netif * netif , netif_status_callback_fn status_callback )
@@ -10848,7 +10774,7 @@ net\lwip\netif_set_status_callback(input_netif input_status_callback)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [netif.h:476](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L476) · [netif.h:482](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L482)
+Источник: [netif.h:476](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L476) · [netif.h:482](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L482) · [netif.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/netif.h#L476)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip: netif_set_status_callback](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L482)
 
@@ -10889,8 +10815,8 @@ net\lwip\netif_set_up(input_netif)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ipaddr` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `ethaddr` | `@struct_eth_addr` | — |
-| `type` | `enum_netifapi_arp_entry` | — |
+| `ethaddr` | `@struct_eth_addr` | Аппаратный Ethernet-адрес для связывания с IP-адресом в ARP. † |
+| `type` | `enum_netifapi_arp_entry` | Вид ARP-записи, управляющий постоянством и обработкой соответствия. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -10908,7 +10834,7 @@ net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [netifapi.h:65](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L65) · [netifapi.h:66](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L66)
+Источник: [netifapi.h:65](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L65) · [netifapi.h:66](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L66) · [netifapi.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/netifapi.h#L65)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -10921,7 +10847,7 @@ net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ipaddr` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `type` | `enum_netifapi_arp_entry` | — |
+| `type` | `enum_netifapi_arp_entry` | Вид ARP-записи, управляющий постоянством и обработкой соответствия. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -10939,7 +10865,7 @@ net\lwip\netifapi_arp_remove(input_ipaddr input_type)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [netifapi.h:67](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L67) · [netifapi.h:68](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L68)
+Источник: [netifapi.h:67](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L67) · [netifapi.h:68](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L68) · [netifapi.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/netifapi.h#L67)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -10955,9 +10881,9 @@ net\lwip\netifapi_arp_remove(input_ipaddr input_type)
 | `ipaddr` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
 | `netmask` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
 | `gw` | `@const_ip4_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `state` | `@` | — |
-| `init` | `netif_init_fn` | — |
-| `input` | `netif_input_fn` | — |
+| `state` | `@` | Состояние драйвера сетевого интерфейса, сохраняемое объектом netif. † |
+| `init` | `netif_init_fn` | Обработчик инициализации драйвера сетевого интерфейса и параметров канального уровня. † |
+| `input` | `netif_input_fn` | Обработчик передачи принятых буферов пакетов с интерфейса в IP-стек. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -10988,8 +10914,8 @@ net\lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `netif` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
-| `voidfunc` | `netifapi_void_fn` | — |
-| `errtfunc` | `netifapi_errt_fn` | — |
+| `voidfunc` | `netifapi_void_fn` | Операция сетевого интерфейса, выполняемая в потоке TCP/IP, с соответствующей сигнатурой без результата или с кодом ошибки. † |
+| `errtfunc` | `netifapi_errt_fn` | Операция сетевого интерфейса, выполняемая в потоке TCP/IP, с соответствующей сигнатурой без результата или с кодом ошибки. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -11019,8 +10945,8 @@ net\lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `index` | `u8_t` | — |
-| `name` | `@char` | — |
+| `index` | `u8_t` | Индекс сетевого интерфейса для получения его имени. † |
+| `name` | `@char` | Целевой буфер для имени сетевого интерфейса. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -11038,9 +10964,7 @@ net\lwip\netifapi_netif_index_to_name(input_index input_name)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [netifapi.h:87](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L87) · [netifapi.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L88)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [netifapi.h:87](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L87) · [netifapi.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L88) · [netifapi.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/netifapi.h#L87)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -11052,8 +10976,8 @@ net\lwip\netifapi_netif_index_to_name(input_index input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `index` | `@u8_t` | — |
+| `name` | `const_char_ptr` | Имя сетевого интерфейса, индекс которого запрашивается. † |
+| `index` | `@u8_t` | Принимает индекс сетевого интерфейса. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -11071,9 +10995,7 @@ net\lwip\netifapi_netif_name_to_index(input_name input_index)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [netifapi.h:85](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L85) · [netifapi.h:86](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L86)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [netifapi.h:85](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L85) · [netifapi.h:86](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L86) · [netifapi.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/netifapi.h#L85)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -11156,7 +11078,7 @@ net\lwip\pbuf_add_header(input_p input_header_size_increment)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
-| `header_size_increment` | `size_t` | — |
+| `header_size_increment` | `size_t` | Число байтов для открытия перед текущими данными pbuf в качестве заголовка. † |
 
 **Тип результата LMX:** `u8_t`.
 
@@ -11176,7 +11098,7 @@ net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pbuf.c:561](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L561) · [pbuf.h:289](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L289)
+Источник: [pbuf.c:561](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L561) · [pbuf.h:289](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L289) · [pbuf.c:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/pbuf.c#L561)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip: pbuf_add_header_force](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L289)
 
@@ -11861,7 +11783,7 @@ net\lwip\pbuf_header(input_p input_header_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
-| `header_size` | `s16_t` | — |
+| `header_size` | `s16_t` | Знаковое изменение размера заголовка: положительное открывает предшествующие байты, отрицательное убирает их из видимых данных. † |
 
 **Тип результата LMX:** `u8_t`.
 
@@ -11881,7 +11803,7 @@ net\lwip\pbuf_header_force(input_p input_header_size)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pbuf.c:656](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L656) · [pbuf.h:287](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L287)
+Источник: [pbuf.c:656](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L656) · [pbuf.h:287](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L287) · [pbuf.c:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/pbuf.c#L656)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip: pbuf_header_force](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L287)
 
@@ -12475,8 +12397,8 @@ net\lwip\raw_new_ip_type(input_type input_proto)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pcb` | `@struct_raw_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `recv` | `raw_recv_fn` | — |
-| `recv_arg` | `@` | — |
+| `recv` | `raw_recv_fn` | Обработчик пакетов, доставленных сырому IP-соединению. † |
+| `recv_arg` | `@` | Контекст приложения для обработчика приёма сырых пакетов. † |
 
 ```c
 void raw_recv ( struct raw_pcb * pcb , raw_recv_fn recv , void * recv_arg )
@@ -12894,8 +12816,8 @@ net\lwip\stats_display()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `igmp` | `@struct_stats_igmp` | — |
-| `name` | `const_char_ptr` | — |
+| `igmp` | `@struct_stats_igmp` | Счётчики протокола групповой подписки IGMP для вывода. † |
+| `name` | `const_char_ptr` | Метка статистики протокола либо пула памяти в отчёте. † |
 
 ```c
 void stats_display_igmp ( struct stats_igmp * igmp , const char * name )
@@ -12913,8 +12835,6 @@ net\lwip\stats_display_igmp(input_igmp input_name)
 
 Источник: [stats.h:477](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L477)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -12925,8 +12845,8 @@ net\lwip\stats_display_igmp(input_igmp input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mem` | `@struct_stats_mem` | — |
-| `name` | `const_char_ptr` | — |
+| `mem` | `@struct_stats_mem` | Счётчики использования, пикового использования и ошибок выделения пула памяти для вывода. † |
+| `name` | `const_char_ptr` | Метка статистики протокола либо пула памяти в отчёте. † |
 
 ```c
 void stats_display_mem ( struct stats_mem * mem , const char * name )
@@ -12944,8 +12864,6 @@ net\lwip\stats_display_mem(input_mem input_name)
 
 Источник: [stats.h:478](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L478)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -12956,8 +12874,8 @@ net\lwip\stats_display_mem(input_mem input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mem` | `@struct_stats_mem` | — |
-| `index` | `int` | — |
+| `mem` | `@struct_stats_mem` | Счётчики использования, пикового использования и ошибок выделения пула памяти для вывода. † |
+| `index` | `int` | Индекс пула памяти для обозначения статистики. † |
 
 ```c
 void stats_display_memp ( struct stats_mem * mem , int index )
@@ -12975,8 +12893,6 @@ net\lwip\stats_display_memp(input_mem input_index)
 
 Источник: [stats.h:479](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L479)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -12987,8 +12903,8 @@ net\lwip\stats_display_memp(input_mem input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `proto` | `@struct_stats_proto` | — |
-| `name` | `const_char_ptr` | — |
+| `proto` | `@struct_stats_proto` | Счётчики пакетов, ошибок и потерь протокола для вывода. † |
+| `name` | `const_char_ptr` | Метка статистики протокола либо пула памяти в отчёте. † |
 
 ```c
 void stats_display_proto ( struct stats_proto * proto , const char * name )
@@ -13006,8 +12922,6 @@ net\lwip\stats_display_proto(input_proto input_name)
 
 Источник: [stats.h:476](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L476)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -13018,7 +12932,7 @@ net\lwip\stats_display_proto(input_proto input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sys` | `@struct_stats_sys` | — |
+| `sys` | `@struct_stats_sys` | Статистика использования системных семафоров, мьютексов и почтовых ящиков для вывода. † |
 
 ```c
 void stats_display_sys ( struct stats_sys * sys )
@@ -13035,8 +12949,6 @@ net\lwip\stats_display_sys(input_sys)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [stats.h:480](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L480)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13206,7 +13118,7 @@ net\lwip\sys_arch_sem_wait(input_sem input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pval` | `sys_prot_t` | — |
+| `pval` | `sys_prot_t` | Предыдущее состояние защиты или прерываний, возвращённое sys_arch_protect, для восстановления. † |
 
 ```c
 void sys_arch_unprotect ( sys_prot_t pval )
@@ -13226,7 +13138,7 @@ net\lwip\sys_arch_unprotect(input_pval)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sys_arch.c:806](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/contrib/ports/unix/port/sys_arch.c#L806) · [sys.h:508](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L508)
+Источник: [sys_arch.c:806](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/contrib/ports/unix/port/sys_arch.c#L806) · [sys.h:508](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L508) · [sys_arch.c:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/contrib/ports/unix/port/sys_arch.c#L806)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13408,7 +13320,7 @@ net\lwip\sys_mbox_post(input_mbox input_msg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `@sys_mbox_t` | — |
+| `mbox` | `@sys_mbox_t` | Дескриптор системного ящика, мьютекса либо семафора, состояние действительности которого запрашивается или сбрасывается. † |
 
 ```c
 void sys_mbox_set_invalid ( sys_mbox_t * mbox )
@@ -13424,9 +13336,7 @@ net\lwip\sys_mbox_set_invalid(input_mbox)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sys.h:382](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L382) · [sys.h:389](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L389)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sys.h:382](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L382) · [sys.h:389](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L389) · [sys.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sys.h#L382)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13500,7 +13410,7 @@ net\lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `@sys_mbox_t` | — |
+| `mbox` | `@sys_mbox_t` | Дескриптор системного ящика, мьютекса либо семафора, состояние действительности которого запрашивается или сбрасывается. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13518,9 +13428,7 @@ net\lwip\sys_mbox_valid(input_mbox)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sys.h:372](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L372) · [sys.h:379](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L379)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sys.h:372](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L372) · [sys.h:379](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L379) · [sys.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sys.h#L372)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13650,7 +13558,7 @@ net\lwip\sys_mutex_new(input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@sys_mutex_t` | — |
+| `mutex` | `@sys_mutex_t` | Дескриптор системного ящика, мьютекса либо семафора, состояние действительности которого запрашивается или сбрасывается. † |
 
 ```c
 void sys_mutex_set_invalid ( sys_mutex_t * mutex )
@@ -13666,9 +13574,7 @@ net\lwip\sys_mutex_set_invalid(input_mutex)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sys.h:167](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L167) · [sys.h:174](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L174)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sys.h:167](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L167) · [sys.h:174](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L174) · [sys.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sys.h#L167)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13708,7 +13614,7 @@ net\lwip\sys_mutex_unlock(input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@sys_mutex_t` | — |
+| `mutex` | `@sys_mutex_t` | Дескриптор системного ящика, мьютекса либо семафора, состояние действительности которого запрашивается или сбрасывается. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13726,9 +13632,7 @@ net\lwip\sys_mutex_valid(input_mutex)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sys.h:157](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L157) · [sys.h:164](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L164)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sys.h:157](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L157) · [sys.h:164](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L164) · [sys.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sys.h#L157)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13851,7 +13755,7 @@ net\lwip\sys_sem_new(input_sem input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `@sys_sem_t` | — |
+| `sem` | `@sys_sem_t` | Дескриптор системного ящика, мьютекса либо семафора, состояние действительности которого запрашивается или сбрасывается. † |
 
 ```c
 void sys_sem_set_invalid ( sys_sem_t * sem )
@@ -13867,9 +13771,7 @@ net\lwip\sys_sem_set_invalid(input_sem)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sys.h:239](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L239) · [sys.h:246](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L246)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sys.h:239](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L239) · [sys.h:246](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L246) · [sys.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sys.h#L239)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13909,7 +13811,7 @@ net\lwip\sys_sem_signal(input_sem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `@sys_sem_t` | — |
+| `sem` | `@sys_sem_t` | Дескриптор системного ящика, мьютекса либо семафора, состояние действительности которого запрашивается или сбрасывается. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13927,9 +13829,7 @@ net\lwip\sys_sem_valid(input_sem)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sys.h:229](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L229) · [sys.h:236](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L236)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sys.h:229](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L229) · [sys.h:236](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L236) · [sys.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/sys.h#L229)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13975,9 +13875,9 @@ net\lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msecs` | `u32_t` | — |
-| `handler` | `sys_timeout_handler` | — |
-| `arg` | `@` | — |
+| `msecs` | `u32_t` | Задержка до вызова обработчика тайм-аута, в миллисекундах. † |
+| `handler` | `sys_timeout_handler` | Обработчик тайм-аута, планируемый в очереди таймеров TCP/IP либо удаляемый из неё. † |
+| `arg` | `@` | Контекст приложения для запланированного обработчика тайм-аута или инициализации. † |
 
 ```c
 void sys_timeout ( u32_t msecs , sys_timeout_handler handler , void * arg )
@@ -13995,8 +13895,6 @@ net\lwip\sys_timeout(input_msecs input_handler input_arg)
 
 Источник: [timeouts.h:109](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L109)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -14007,10 +13905,10 @@ net\lwip\sys_timeout(input_msecs input_handler input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msecs` | `u32_t` | — |
-| `handler` | `sys_timeout_handler` | — |
-| `arg` | `@` | — |
-| `handler_name` | `const_char_ptr` | — |
+| `msecs` | `u32_t` | Задержка до вызова обработчика тайм-аута, в миллисекундах. † |
+| `handler` | `sys_timeout_handler` | Обработчик тайм-аута, планируемый в очереди таймеров TCP/IP либо удаляемый из неё. † |
+| `arg` | `@` | Контекст приложения для запланированного обработчика тайм-аута или инициализации. † |
+| `handler_name` | `const_char_ptr` | Диагностическое имя запланированного обработчика тайм-аута. † |
 
 ```c
 void sys_timeout_debug ( u32_t msecs , sys_timeout_handler handler , void * arg , const char * handler_name )
@@ -14027,8 +13925,6 @@ net\lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_nam
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [timeouts.h:106](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L106)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14425,7 +14321,7 @@ net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `enum_tcp_state` | — |
+| `s` | `enum_tcp_state` | Значение перечисления состояния соединения TCP, диагностическое имя которого запрашивается. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -14445,7 +14341,7 @@ net\lwip\tcp_debug_state_str(input_s)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tcpbase.h:72](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpbase.h#L72) · [tcpbase.h:80](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpbase.h#L80)
+Источник: [tcpbase.h:72](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpbase.h#L72) · [tcpbase.h:80](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpbase.h#L80) · [tcpbase.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/tcpbase.h#L72)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14767,8 +14663,8 @@ net\lwip\tcp_output(input_pcb)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pcb` | `@struct_tcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `poll` | `tcp_poll_fn` | — |
-| `interval` | `u8_t` | — |
+| `poll` | `tcp_poll_fn` | Обработчик, периодически вызываемый при бездействии TCP-соединения. † |
+| `interval` | `u8_t` | Интервал опроса в тактах медленного таймера TCP. † |
 
 ```c
 void tcp_poll ( struct tcp_pcb * pcb , tcp_poll_fn poll , u8_t interval )
@@ -14945,9 +14841,9 @@ net\lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pcb` | `@struct_tcp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
-| `local` | `int` | — |
+| `local` | `int` | Признак запроса локального конца соединения вместо удалённого. † |
 | `addr` | `@ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `port` | `@u16_t` | — |
+| `port` | `@u16_t` | Принимает запрошенный локальный или удалённый транспортный порт. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -15010,8 +14906,8 @@ net\lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | — |
-| `ctx` | `@` | — |
+| `function` | `tcpip_callback_fn` | Обработчик приложения, выполняемый в основном потоке TCP/IP. † |
+| `ctx` | `@` | Контекст приложения для обработчика в потоке TCP/IP. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -15031,8 +14927,6 @@ net\lwip\tcpip_callback(input_function input_ctx)
 
 Источник: [tcpip.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L83)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15043,8 +14937,8 @@ net\lwip\tcpip_callback(input_function input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | — |
-| `ctx` | `@` | — |
+| `function` | `tcpip_callback_fn` | Обработчик приложения, выполняемый в основном потоке TCP/IP. † |
+| `ctx` | `@` | Контекст приложения для обработчика в потоке TCP/IP. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -15064,8 +14958,6 @@ net\lwip\tcpip_callback_wait(input_function input_ctx)
 
 Источник: [tcpip.h:84](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L84)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15076,7 +14968,7 @@ net\lwip\tcpip_callback_wait(input_function input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msg` | `@struct_tcpip_callback_msg` | — |
+| `msg` | `@struct_tcpip_callback_msg` | Предварительно выделенное сообщение с функцией и контекстом для вызова в потоке TCP/IP. † |
 
 ```c
 void tcpip_callbackmsg_delete ( struct tcpip_callback_msg * msg )
@@ -15094,8 +14986,6 @@ net\lwip\tcpip_callbackmsg_delete(input_msg)
 
 Источник: [tcpip.h:91](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L91)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15106,8 +14996,8 @@ net\lwip\tcpip_callbackmsg_delete(input_msg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | — |
-| `ctx` | `@` | — |
+| `function` | `tcpip_callback_fn` | Обработчик приложения, выполняемый в основном потоке TCP/IP. † |
+| `ctx` | `@` | Контекст приложения для обработчика в потоке TCP/IP. † |
 
 **Тип результата LMX:** `@struct_tcpip_callback_msg`.
 
@@ -15125,9 +15015,7 @@ net\lwip\tcpip_callbackmsg_new(input_function input_ctx)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tcpip.h:85](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L85) · [tcpip.h:90](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L90)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tcpip.h:85](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L85) · [tcpip.h:90](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L90) · [tcpip.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/tcpip.h#L85)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15139,7 +15027,7 @@ net\lwip\tcpip_callbackmsg_new(input_function input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msg` | `@struct_tcpip_callback_msg` | — |
+| `msg` | `@struct_tcpip_callback_msg` | Предварительно выделенное сообщение с функцией и контекстом для вызова в потоке TCP/IP. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -15159,8 +15047,6 @@ net\lwip\tcpip_callbackmsg_trycallback(input_msg)
 
 Источник: [tcpip.h:92](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L92)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15171,7 +15057,7 @@ net\lwip\tcpip_callbackmsg_trycallback(input_msg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msg` | `@struct_tcpip_callback_msg` | — |
+| `msg` | `@struct_tcpip_callback_msg` | Предварительно выделенное сообщение с функцией и контекстом для вызова в потоке TCP/IP. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -15191,8 +15077,6 @@ net\lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
 
 Источник: [tcpip.h:93](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L93)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15203,8 +15087,8 @@ net\lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tcpip_init_done` | `tcpip_init_done_fn` | — |
-| `arg` | `@` | — |
+| `tcpip_init_done` | `tcpip_init_done_fn` | Обработчик уведомления о завершении инициализации потока TCP/IP. † |
+| `arg` | `@` | Контекст приложения для запланированного обработчика тайм-аута или инициализации. † |
 
 ```c
 void tcpip_init ( tcpip_init_done_fn tcpip_init_done , void * arg )
@@ -15222,8 +15106,6 @@ net\lwip\tcpip_init(input_tcpip_init_done input_arg)
 
 Источник: [tcpip.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L77)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15236,7 +15118,7 @@ net\lwip\tcpip_init(input_tcpip_init_done input_arg)
 |---|---|---|
 | `p` | `@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
 | `inp` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
-| `input_fn` | `netif_input_fn` | — |
+| `input_fn` | `netif_input_fn` | Функция ввода протокола для обработки переданного пакета в потоке TCP/IP. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -15327,9 +15209,9 @@ net\lwip\tcpip_thread_poll_one()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msecs` | `u32_t` | — |
-| `h` | `sys_timeout_handler` | — |
-| `arg` | `@` | — |
+| `msecs` | `u32_t` | Задержка до вызова обработчика тайм-аута, в миллисекундах. † |
+| `h` | `sys_timeout_handler` | Обработчик тайм-аута, планируемый в очереди таймеров TCP/IP либо удаляемый из неё. † |
+| `arg` | `@` | Контекст приложения для запланированного обработчика тайм-аута или инициализации. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -15349,8 +15231,6 @@ net\lwip\tcpip_timeout(input_msecs input_h input_arg)
 
 Источник: [tcpip.h:100](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L100)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15361,8 +15241,8 @@ net\lwip\tcpip_timeout(input_msecs input_h input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | — |
-| `ctx` | `@` | — |
+| `function` | `tcpip_callback_fn` | Обработчик приложения, выполняемый в основном потоке TCP/IP. † |
+| `ctx` | `@` | Контекст приложения для обработчика в потоке TCP/IP. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -15382,8 +15262,6 @@ net\lwip\tcpip_try_callback(input_function input_ctx)
 
 Источник: [tcpip.h:82](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L82)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 
@@ -15394,8 +15272,8 @@ net\lwip\tcpip_try_callback(input_function input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `sys_timeout_handler` | — |
-| `arg` | `@` | — |
+| `h` | `sys_timeout_handler` | Обработчик тайм-аута, планируемый в очереди таймеров TCP/IP либо удаляемый из неё. † |
+| `arg` | `@` | Контекст приложения для запланированного обработчика тайм-аута или инициализации. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -15414,8 +15292,6 @@ net\lwip\tcpip_untimeout(input_h input_arg)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tcpip.h:101](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L101)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15846,8 +15722,8 @@ net\lwip\udp_send(input_pcb input_p)
 |---|---|---|
 | `pcb` | `@struct_udp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
 | `p` | `@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
-| `have_chksum` | `u8_t` | — |
-| `chksum` | `u16_t` | — |
+| `have_chksum` | `u8_t` | Признак предварительного вычисления и передачи контрольной суммы полезных данных. † |
+| `chksum` | `u16_t` | Предварительно вычисленная контрольная сумма полезных данных для формирования контрольной суммы UDP. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -15915,9 +15791,9 @@ net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
 | `pcb` | `@struct_udp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
 | `p` | `@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
 | `dst_ip` | `@const_ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `dst_port` | `u16_t` | — |
-| `have_chksum` | `u8_t` | — |
-| `chksum` | `u16_t` | — |
+| `dst_port` | `u16_t` | Порт UDP назначения исходящей датаграммы. † |
+| `have_chksum` | `u8_t` | Признак предварительного вычисления и передачи контрольной суммы полезных данных. † |
+| `chksum` | `u16_t` | Предварительно вычисленная контрольная сумма полезных данных для формирования контрольной суммы UDP. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -15986,10 +15862,10 @@ net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif
 | `pcb` | `@struct_udp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
 | `p` | `@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
 | `dst_ip` | `@const_ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `dst_port` | `u16_t` | — |
+| `dst_port` | `u16_t` | Порт UDP назначения исходящей датаграммы. † |
 | `netif` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
-| `have_chksum` | `u8_t` | — |
-| `chksum` | `u16_t` | — |
+| `have_chksum` | `u8_t` | Признак предварительного вычисления и передачи контрольной суммы полезных данных. † |
+| `chksum` | `u16_t` | Предварительно вычисленная контрольная сумма полезных данных для формирования контрольной суммы UDP. † |
 
 **Тип результата LMX:** `err_t`.
 
@@ -16009,7 +15885,7 @@ net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [udp.c:634](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L634) · [udp.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L141)
+Источник: [udp.c:634](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L634) · [udp.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L141) · [udp.c:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/udp.c#L634)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16024,7 +15900,7 @@ net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port inpu
 | `pcb` | `@struct_udp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
 | `p` | `@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
 | `dst_ip` | `@const_ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `dst_port` | `u16_t` | — |
+| `dst_port` | `u16_t` | Порт UDP назначения исходящей датаграммы. † |
 | `netif` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
 | `src_ip` | `@const_ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
 
@@ -16059,10 +15935,10 @@ net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_n
 | `pcb` | `@struct_udp_pcb` | Управляющий блок протокола с состоянием соединения или конечной точки lwIP. † |
 | `p` | `@struct_pbuf` | Буфер сетевого пакета, который может быть связан с дополнительными сегментами буфера. † |
 | `dst_ip` | `@const_ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
-| `dst_port` | `u16_t` | — |
+| `dst_port` | `u16_t` | Порт UDP назначения исходящей датаграммы. † |
 | `netif` | `@struct_netif` | Описание сетевого интерфейса, используемого стеком lwIP. † |
-| `have_chksum` | `u8_t` | — |
-| `chksum` | `u16_t` | — |
+| `have_chksum` | `u8_t` | Признак предварительного вычисления и передачи контрольной суммы полезных данных. † |
+| `chksum` | `u16_t` | Предварительно вычисленная контрольная сумма полезных данных для формирования контрольной суммы UDP. † |
 | `src_ip` | `@const_ip_addr_t` | IP-адрес, используемый сетевой операцией. † |
 
 **Тип результата LMX:** `err_t`.
@@ -16083,6 +15959,6 @@ net\lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [udp.c:709](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L709) · [udp.h:150](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L150)
+Источник: [udp.c:709](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L709) · [udp.h:150](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L150) · [udp.c:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/udp.c#L709)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)

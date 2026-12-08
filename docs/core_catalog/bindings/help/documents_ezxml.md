@@ -15,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `name` | `const_char_ptr` | — |
-| `off` | `size_t` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
+| `name` | `const_char_ptr` | Element tag name to create or look up. † |
+| `off` | `size_t` | Byte offset within the parent's text at which the child element is inserted. † |
 
 **LMX result type:** `ezxml_t`.
 
@@ -49,8 +49,8 @@ Source: [ezxml.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `attr` | `const_char_ptr` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
+| `attr` | `const_char_ptr` | Attribute name whose value is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -84,8 +84,8 @@ Source: [ezxml.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `name` | `const_char_ptr` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
+| `name` | `const_char_ptr` | Element tag name to create or look up. † |
 
 **LMX result type:** `ezxml_t`.
 
@@ -117,7 +117,7 @@ Source: [ezxml.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
 
 **LMX result type:** `ezxml_t`.
 
@@ -149,7 +149,7 @@ Source: [ezxml.c:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -183,7 +183,7 @@ Source: [ezxml.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
 
 ```c
 void ezxml_free ( ezxml_t xml )
@@ -215,7 +215,7 @@ Source: [ezxml.c:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -244,8 +244,8 @@ Source: [ezxml.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `idx` | `int` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
+| `idx` | `int` | Zero-based occurrence index among sibling elements with the same name. † |
 
 **LMX result type:** `ezxml_t`.
 
@@ -280,9 +280,9 @@ Source: [ezxml.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `dest` | `ezxml_t` | — |
-| `off` | `size_t` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
+| `dest` | `ezxml_t` | Parent node under which the existing XML node is inserted. † |
+| `off` | `size_t` | Byte offset within the parent's text at which the child element is inserted. † |
 
 **LMX result type:** `ezxml_t`.
 
@@ -314,7 +314,7 @@ Source: [ezxml.c:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Element tag name to create or look up. † |
 
 **LMX result type:** `ezxml_t`.
 
@@ -346,7 +346,7 @@ Source: [ezxml.c:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `int` | — |
+| `fd` | `int` | Open native file descriptor containing the XML input. † |
 
 **LMX result type:** `ezxml_t`.
 
@@ -378,7 +378,7 @@ Source: [ezxml.c:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `const_char_ptr` | — |
+| `file` | `const_char_ptr` | Filesystem path of the XML document to read. † |
 
 **LMX result type:** `ezxml_t`.
 
@@ -444,8 +444,8 @@ Source: [ezxml.c:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@char` | — |
-| `len` | `size_t` | — |
+| `s` | `@char` | Mutable XML input buffer used by the parser and resulting node strings. † |
+| `len` | `size_t` | Number of XML input bytes in the supplied buffer. † |
 
 **LMX result type:** `ezxml_t`.
 
@@ -479,8 +479,8 @@ Source: [ezxml.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `target` | `const_char_ptr` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
+| `target` | `const_char_ptr` | Processing-instruction target name whose instructions are requested. † |
 
 **LMX result type:** `const_char_ptr_ptr`.
 
@@ -515,9 +515,9 @@ Source: [ezxml.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `name` | `const_char_ptr` | — |
-| `value` | `const_char_ptr` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
+| `name` | `const_char_ptr` | Name of the attribute to set or remove. † |
+| `value` | `const_char_ptr` | Attribute text value, or null to remove the attribute. † |
 
 **LMX result type:** `ezxml_t`.
 
@@ -549,8 +549,8 @@ Source: [ezxml.c:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `flag` | `short` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
+| `flag` | `short` | Node bookkeeping flags controlling ownership of name and text storage. † |
 
 **LMX result type:** `ezxml_t`.
 
@@ -582,8 +582,8 @@ Source: [ezxml.c:958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
-| `txt` | `const_char_ptr` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
+| `txt` | `const_char_ptr` | Character content assigned to the element. † |
 
 **LMX result type:** `ezxml_t`.
 
@@ -615,7 +615,7 @@ Source: [ezxml.c:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `ezxml_t` | — |
+| `xml` | `ezxml_t` | XML node retaining its tag, attributes, text and parent/child/sibling relationships. † |
 
 **LMX result type:** `@char`.
 

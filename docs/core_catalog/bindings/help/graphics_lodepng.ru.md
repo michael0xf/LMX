@@ -15,10 +15,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
-| `key` | `const_char_ptr` | — |
-| `langtag` | `const_char_ptr` | — |
-| `transkey` | `const_char_ptr` | — |
+| `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
+| `key` | `const_char_ptr` | Ключевое слово текстовой записи метаданных. † |
+| `langtag` | `const_char_ptr` | Языковая метка международной текстовой записи. † |
+| `transkey` | `const_char_ptr` | Переведённое ключевое слово международной текстовой записи. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `uint`.
@@ -39,7 +39,7 @@ image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transke
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:783](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L783)
+Источник: [lodepng.h:783](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L783) · [lodepng.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L783)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_add_itext](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L783)
 
@@ -51,8 +51,8 @@ image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transke
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
-| `key` | `const_char_ptr` | — |
+| `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
+| `key` | `const_char_ptr` | Ключевое слово текстовой записи метаданных. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `uint`.
@@ -73,7 +73,7 @@ image\lodepng\lodepng_add_text(input_info input_key input_str)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:780](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L780)
+Источник: [lodepng.h:780](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L780) · [lodepng.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L780)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_add_text](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L780)
 
@@ -85,7 +85,7 @@ image\lodepng\lodepng_add_text(input_info input_key input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -105,7 +105,7 @@ image\lodepng\lodepng_can_have_alpha(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:453](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L453) · [lodepng.h:460](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L460)
+Источник: [lodepng.h:453](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L453) · [lodepng.h:460](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L460) · [lodepng.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L460)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_can_have_alpha](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L460)
 
@@ -117,7 +117,7 @@ image\lodepng\lodepng_can_have_alpha(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `uchar`.
 
@@ -137,7 +137,7 @@ image\lodepng\lodepng_chunk_ancillary(input_chunk)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1057](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1057) · [lodepng.h:1058](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1058)
+Источник: [lodepng.h:1057](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1057) · [lodepng.h:1058](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1058) · [lodepng.h:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1058)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_ancillary](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1058)
 
@@ -149,9 +149,9 @@ image\lodepng\lodepng_chunk_ancillary(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@@uchar` | — |
+| `out` | `@@uchar` | Выходной буфер PNG, дополняемый новым блоком. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -171,7 +171,7 @@ image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1094](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1094) · [lodepng.h:1099](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1099)
+Источник: [lodepng.h:1094](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1094) · [lodepng.h:1099](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1099) · [lodepng.h:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1099)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_append](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1099)
 
@@ -183,7 +183,7 @@ image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -203,7 +203,7 @@ image\lodepng\lodepng_chunk_check_crc(input_chunk)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1070](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1070) · [lodepng.h:1071](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1071)
+Источник: [lodepng.h:1070](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1070) · [lodepng.h:1071](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1071) · [lodepng.h:1071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1071)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_check_crc](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1071)
 
@@ -215,11 +215,11 @@ image\lodepng\lodepng_chunk_check_crc(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@@uchar` | — |
+| `out` | `@@uchar` | Выходной буфер PNG, дополняемый новым блоком. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `length` | `size_t` | — |
-| `type` | `const_char_ptr` | — |
-| `data` | `const_uchar_ptr` | — |
+| `length` | `size_t` | Количество байтов данных блока. † |
+| `type` | `const_char_ptr` | Четырёхсимвольный идентификатор типа блока PNG. † |
+| `data` | `const_uchar_ptr` | Байты данных создаваемого блока. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -239,7 +239,7 @@ image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_ty
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1101](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1101) · [lodepng.h:1107](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1107)
+Источник: [lodepng.h:1101](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1101) · [lodepng.h:1107](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1107) · [lodepng.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1107)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_create](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1107)
 
@@ -251,7 +251,7 @@ image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_ty
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `@uchar` | — |
+| `chunk` | `@uchar` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `@uchar`.
 
@@ -271,7 +271,7 @@ image\lodepng\lodepng_chunk_data(input_chunk)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1066](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1066) · [lodepng.h:1067](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1067)
+Источник: [lodepng.h:1066](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1066) · [lodepng.h:1067](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1067) · [lodepng.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1067)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_data](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1067)
 
@@ -283,7 +283,7 @@ image\lodepng\lodepng_chunk_data(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `const_uchar_ptr`.
 
@@ -301,9 +301,7 @@ image\lodepng\lodepng_chunk_data_const(input_chunk)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1068](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1068)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [lodepng.h:1068](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1068) · [lodepng.h:1068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1068)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_data_const](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1068)
 
@@ -315,9 +313,9 @@ image\lodepng\lodepng_chunk_data_const(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `@uchar` | — |
-| `end` | `@uchar` | — |
-| `type` | `const_char_array_5_parameter` | — |
+| `chunk` | `@uchar` | Блок PNG, начинающийся с поля длины. † |
+| `end` | `@uchar` | Конец буфера PNG, ограничивающий просмотр блоков. † |
+| `type` | `const_char_array_5_parameter` | Четырёхсимвольный идентификатор типа блока PNG. † |
 
 **Тип результата LMX:** `@uchar`.
 
@@ -337,7 +335,7 @@ image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1090](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1090) · [lodepng.h:1091](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1091)
+Источник: [lodepng.h:1090](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1090) · [lodepng.h:1091](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1091) · [lodepng.h:1091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1091)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_find](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1091)
 
@@ -349,9 +347,9 @@ image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
-| `end` | `const_uchar_ptr` | — |
-| `type` | `const_char_array_5_parameter` | — |
+| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
+| `end` | `const_uchar_ptr` | Конец буфера PNG, ограничивающий просмотр блоков. † |
+| `type` | `const_char_array_5_parameter` | Четырёхсимвольный идентификатор типа блока PNG. † |
 
 **Тип результата LMX:** `const_uchar_ptr`.
 
@@ -369,9 +367,7 @@ image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1092](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1092)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [lodepng.h:1092](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1092) · [lodepng.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1092)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_find_const](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1092)
 
@@ -383,7 +379,7 @@ image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `@uchar` | — |
+| `chunk` | `@uchar` | Блок PNG, начинающийся с поля длины. † |
 
 ```c
 void lodepng_chunk_generate_crc ( unsigned char * chunk )
@@ -401,7 +397,7 @@ image\lodepng\lodepng_chunk_generate_crc(input_chunk)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1073](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1073) · [lodepng.h:1074](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1074)
+Источник: [lodepng.h:1073](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1073) · [lodepng.h:1074](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1074) · [lodepng.h:1074](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1074)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_generate_crc](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1074)
 
@@ -413,7 +409,7 @@ image\lodepng\lodepng_chunk_generate_crc(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -433,7 +429,7 @@ image\lodepng\lodepng_chunk_length(input_chunk)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1044](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1044) · [lodepng.h:1049](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1049)
+Источник: [lodepng.h:1044](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1044) · [lodepng.h:1049](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1049) · [lodepng.h:1049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1049)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_length](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1049)
 
@@ -445,8 +441,8 @@ image\lodepng\lodepng_chunk_length(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `@uchar` | — |
-| `end` | `@uchar` | — |
+| `chunk` | `@uchar` | Блок PNG, начинающийся с поля длины. † |
+| `end` | `@uchar` | Конец буфера PNG, ограничивающий просмотр блоков. † |
 
 **Тип результата LMX:** `@uchar`.
 
@@ -466,7 +462,7 @@ image\lodepng\lodepng_chunk_next(input_chunk input_end)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1076](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1076) · [lodepng.h:1087](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1087)
+Источник: [lodepng.h:1076](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1076) · [lodepng.h:1087](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1087) · [lodepng.h:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1087)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_next](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1087)
 
@@ -478,8 +474,8 @@ image\lodepng\lodepng_chunk_next(input_chunk input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
-| `end` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
+| `end` | `const_uchar_ptr` | Конец буфера PNG, ограничивающий просмотр блоков. † |
 
 **Тип результата LMX:** `const_uchar_ptr`.
 
@@ -497,9 +493,7 @@ image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1088](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1088)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [lodepng.h:1088](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1088) · [lodepng.h:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1088)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_next_const](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1088)
 
@@ -511,7 +505,7 @@ image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `uchar`.
 
@@ -531,7 +525,7 @@ image\lodepng\lodepng_chunk_private(input_chunk)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1060](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1060) · [lodepng.h:1061](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1061)
+Источник: [lodepng.h:1060](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1060) · [lodepng.h:1061](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1061) · [lodepng.h:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1061)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_private](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1061)
 
@@ -543,7 +537,7 @@ image\lodepng\lodepng_chunk_private(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `uchar`.
 
@@ -563,7 +557,7 @@ image\lodepng\lodepng_chunk_safetocopy(input_chunk)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1063](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1063) · [lodepng.h:1064](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1064)
+Источник: [lodepng.h:1063](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1063) · [lodepng.h:1064](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1064) · [lodepng.h:1064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1064)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_safetocopy](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1064)
 
@@ -575,8 +569,8 @@ image\lodepng\lodepng_chunk_safetocopy(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `char_array_5_parameter` | — |
-| `chunk` | `const_uchar_ptr` | — |
+| `type` | `char_array_5_parameter` | Память результата для четырёхсимвольного типа блока PNG и завершающего нуля. † |
+| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
 
 ```c
 void lodepng_chunk_type ( char type [ 5 ] , const unsigned char * chunk )
@@ -594,7 +588,7 @@ image\lodepng\lodepng_chunk_type(input_type input_chunk)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1051](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1051) · [lodepng.h:1052](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1052)
+Источник: [lodepng.h:1051](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1051) · [lodepng.h:1052](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1052) · [lodepng.h:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1052)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1052)
 
@@ -606,8 +600,8 @@ image\lodepng\lodepng_chunk_type(input_type input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
-| `type` | `const_char_ptr` | — |
+| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
+| `type` | `const_char_ptr` | Четырёхсимвольный идентификатор типа блока PNG. † |
 
 **Тип результата LMX:** `uchar`.
 
@@ -627,7 +621,7 @@ image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1054](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1054) · [lodepng.h:1055](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1055)
+Источник: [lodepng.h:1054](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1054) · [lodepng.h:1055](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1055) · [lodepng.h:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1055)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_type_equals](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1055)
 
@@ -639,7 +633,7 @@ image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
 
 ```c
 void lodepng_clear_exif ( LodePNGInfo * info )
@@ -657,7 +651,7 @@ image\lodepng\lodepng_clear_exif(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:793](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L793)
+Источник: [lodepng.h:793](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L793) · [lodepng.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L793)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_clear_exif](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L793)
 
@@ -669,7 +663,7 @@ image\lodepng\lodepng_clear_exif(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
 
 ```c
 void lodepng_clear_icc ( LodePNGInfo * info )
@@ -687,7 +681,7 @@ image\lodepng\lodepng_clear_icc(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:789](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L789)
+Источник: [lodepng.h:789](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L789) · [lodepng.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L789)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_clear_icc](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L789)
 
@@ -699,7 +693,7 @@ image\lodepng\lodepng_clear_icc(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
 
 ```c
 void lodepng_clear_itext ( LodePNGInfo * info )
@@ -717,7 +711,7 @@ image\lodepng\lodepng_clear_itext(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:785](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L785)
+Источник: [lodepng.h:785](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L785) · [lodepng.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L785)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_clear_itext](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L785)
 
@@ -729,7 +723,7 @@ image\lodepng\lodepng_clear_itext(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
 
 ```c
 void lodepng_clear_text ( LodePNGInfo * info )
@@ -747,7 +741,7 @@ image\lodepng\lodepng_clear_text(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:781](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L781)
+Источник: [lodepng.h:781](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L781) · [lodepng.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L781)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_clear_text](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L781)
 
@@ -759,7 +753,7 @@ image\lodepng\lodepng_clear_text(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGColorMode` | — |
+| `info` | `@LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 ```c
 void lodepng_color_mode_cleanup ( LodePNGColorMode * info )
@@ -775,9 +769,7 @@ image\lodepng\lodepng_color_mode_cleanup(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:428](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L428)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [lodepng.h:428](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L428) · [lodepng.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L428)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_color_mode_cleanup](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L428)
 
@@ -822,7 +814,7 @@ image\lodepng\lodepng_color_mode_copy(input_dest input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGColorMode` | — |
+| `info` | `@LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 ```c
 void lodepng_color_mode_init ( LodePNGColorMode * info )
@@ -840,7 +832,7 @@ image\lodepng\lodepng_color_mode_init(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:426](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L426) · [lodepng.h:427](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L427)
+Источник: [lodepng.h:426](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L426) · [lodepng.h:427](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L427) · [lodepng.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L427)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_color_mode_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L427)
 
@@ -852,8 +844,8 @@ image\lodepng\lodepng_color_mode_init(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `colortype` | `LodePNGColorType` | — |
-| `bitdepth` | `uint` | — |
+| `colortype` | `LodePNGColorType` | Цветовая модель PNG: например, оттенки серого, RGB, палитра или RGBA. † |
+| `bitdepth` | `uint` | Число битов на цветовой отсчёт выбранной цветовой модели. † |
 
 **Тип результата LMX:** `LodePNGColorMode`.
 
@@ -873,7 +865,7 @@ image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:431](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L431) · [lodepng.h:432](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L432)
+Источник: [lodepng.h:431](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L431) · [lodepng.h:432](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L432) · [lodepng.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L432)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_color_mode_make](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L432)
 
@@ -885,7 +877,7 @@ image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stats` | `@LodePNGColorStats` | — |
+| `stats` | `@LodePNGColorStats` | Статистика цветов изображения, инициализируемая или накапливаемая этой операцией. † |
 
 ```c
 void lodepng_color_stats_init ( LodePNGColorStats * stats )
@@ -901,9 +893,7 @@ image\lodepng\lodepng_color_stats_init(input_stats)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:897](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L897)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [lodepng.h:897](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L897) · [lodepng.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L897)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_color_stats_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L897)
 
@@ -915,7 +905,7 @@ image\lodepng\lodepng_color_stats_init(input_stats)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `settings` | `@LodePNGCompressSettings` | — |
+| `settings` | `@LodePNGCompressSettings` | Структура настроек, инициализируемая значениями библиотеки по умолчанию. † |
 
 ```c
 void lodepng_compress_settings_init ( LodePNGCompressSettings * settings )
@@ -931,9 +921,7 @@ image\lodepng\lodepng_compress_settings_init(input_settings)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:375](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L375)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [lodepng.h:375](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L375) · [lodepng.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L375)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_compress_settings_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L375)
 
@@ -945,11 +933,11 @@ image\lodepng\lodepng_compress_settings_init(input_settings)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stats` | `@LodePNGColorStats` | — |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
-| `mode_in` | `@const_LodePNGColorMode` | — |
+| `stats` | `@LodePNGColorStats` | Статистика цветов изображения, инициализируемая или накапливаемая этой операцией. † |
+| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `w` | `uint` | Ширина исходного изображения. † |
+| `h` | `uint` | Высота исходного изображения. † |
+| `mode_in` | `@const_LodePNGColorMode` | Цветовой режим исходных пикселей. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -969,7 +957,7 @@ image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:899](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L899) · [lodepng.h:901](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L901)
+Источник: [lodepng.h:899](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L899) · [lodepng.h:901](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L901) · [lodepng.h:901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L901)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_compute_color_stats](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L901)
 
@@ -982,11 +970,11 @@ image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@uchar` | Место для результата операции. † |
-| `in` | `const_uchar_ptr` | — |
-| `mode_out` | `@const_LodePNGColorMode` | — |
-| `mode_in` | `@const_LodePNGColorMode` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
+| `in` | `const_uchar_ptr` | Исходные пиксели в режиме mode_in для преобразования в mode_out. † |
+| `mode_out` | `@const_LodePNGColorMode` | Требуемый цветовой режим преобразованных пикселей. † |
+| `mode_in` | `@const_LodePNGColorMode` | Цветовой режим исходных пикселей. † |
+| `w` | `uint` | Ширина исходного изображения. † |
+| `h` | `uint` | Высота исходного изображения. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1006,7 +994,7 @@ image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:796](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L796) · [lodepng.h:807](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L807)
+Источник: [lodepng.h:796](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L796) · [lodepng.h:807](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L807) · [lodepng.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L807)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_convert](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L807)
 
@@ -1018,8 +1006,8 @@ image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const_uchar_ptr` | — |
-| `len` | `size_t` | — |
+| `buf` | `const_uchar_ptr` | Исходные байты для вычисления CRC-32. † |
+| `len` | `size_t` | Количество исходных байтов для вычисления CRC-32. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1039,7 +1027,7 @@ image\lodepng\lodepng_crc32(input_buf input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1111](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1111) · [lodepng.h:1112](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1112)
+Источник: [lodepng.h:1111](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1111) · [lodepng.h:1112](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1112) · [lodepng.h:1112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1112)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_crc32](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1112)
 
@@ -1052,10 +1040,10 @@ image\lodepng\lodepng_crc32(input_buf input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
+| `w` | `@uint` | Ширина декодированного изображения. † |
+| `h` | `@uint` | Высота декодированного изображения. † |
 | `state` | `@LodePNGState` | Состояние кодека PNG с настройками и метаданными изображения. † |
-| `in` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
 
 **Тип результата LMX:** `uint`.
@@ -1096,7 +1084,7 @@ image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:980](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L980) · [lodepng.h:984](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L984) · [example_decode.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L90)
+Источник: [lodepng.h:980](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L980) · [lodepng.h:984](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L984) · [example_decode.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L90) · [lodepng.h:984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L984)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decode](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L984)
 
@@ -1109,9 +1097,9 @@ image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
-| `in` | `const_uchar_ptr` | — |
+| `w` | `@uint` | Ширина декодированного изображения. † |
+| `h` | `@uint` | Высота декодированного изображения. † |
+| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
 
 **Тип результата LMX:** `uint`.
@@ -1132,7 +1120,7 @@ image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L159) · [lodepng.h:160](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L160)
+Источник: [lodepng.h:159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L159) · [lodepng.h:160](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L160) · [lodepng.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L160)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decode24](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L160)
 
@@ -1145,8 +1133,8 @@ image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
+| `w` | `@uint` | Ширина декодированного изображения. † |
+| `h` | `@uint` | Высота декодированного изображения. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `uint`.
@@ -1169,7 +1157,7 @@ image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L181) · [lodepng.h:185](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L185)
+Источник: [lodepng.h:181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L181) · [lodepng.h:185](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L185) · [lodepng.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L185)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decode24_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L185)
 
@@ -1182,9 +1170,9 @@ image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
-| `in` | `const_uchar_ptr` | — |
+| `w` | `@uint` | Ширина декодированного изображения. † |
+| `h` | `@uint` | Высота декодированного изображения. † |
+| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
 
 **Тип результата LMX:** `uint`.
@@ -1225,7 +1213,7 @@ image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:155](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L155) · [lodepng.h:156](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L156) · [example_decode.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L64)
+Источник: [lodepng.h:155](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L155) · [lodepng.h:156](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L156) · [example_decode.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L64) · [lodepng.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L156)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decode32](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L156)
 
@@ -1238,8 +1226,8 @@ image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
+| `w` | `@uint` | Ширина декодированного изображения. † |
+| `h` | `@uint` | Высота декодированного изображения. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `uint`.
@@ -1282,7 +1270,7 @@ image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:174](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L174) · [lodepng.h:178](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L178) · [example_decode.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L44)
+Источник: [lodepng.h:174](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L174) · [lodepng.h:178](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L178) · [example_decode.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L44) · [lodepng.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L178)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decode32_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L178)
 
@@ -1295,11 +1283,11 @@ image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
+| `w` | `@uint` | Ширина декодированного изображения. † |
+| `h` | `@uint` | Высота декодированного изображения. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `colortype` | `LodePNGColorType` | — |
-| `bitdepth` | `uint` | — |
+| `colortype` | `LodePNGColorType` | Цветовая модель PNG: например, оттенки серого, RGB, палитра или RGBA. † |
+| `bitdepth` | `uint` | Число битов на цветовой отсчёт выбранной цветовой модели. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1321,7 +1309,7 @@ image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:164](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L164) · [lodepng.h:170](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L170)
+Источник: [lodepng.h:164](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L164) · [lodepng.h:170](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L170) · [lodepng.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L170)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decode_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L170)
 
@@ -1371,7 +1359,7 @@ image\lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_ins
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `settings` | `@LodePNGDecoderSettings` | — |
+| `settings` | `@LodePNGDecoderSettings` | Структура настроек, инициализируемая значениями библиотеки по умолчанию. † |
 
 ```c
 void lodepng_decoder_settings_init ( LodePNGDecoderSettings * settings )
@@ -1387,9 +1375,7 @@ image\lodepng\lodepng_decoder_settings_init(input_settings)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:848](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L848)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [lodepng.h:848](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L848) · [lodepng.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L848)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decoder_settings_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L848)
 
@@ -1401,7 +1387,7 @@ image\lodepng\lodepng_decoder_settings_init(input_settings)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `settings` | `@LodePNGDecompressSettings` | — |
+| `settings` | `@LodePNGDecompressSettings` | Структура настроек, инициализируемая значениями библиотеки по умолчанию. † |
 
 ```c
 void lodepng_decompress_settings_init ( LodePNGDecompressSettings * settings )
@@ -1417,9 +1403,7 @@ image\lodepng\lodepng_decompress_settings_init(input_settings)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:342](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L342)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [lodepng.h:342](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L342) · [lodepng.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L342)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decompress_settings_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L342)
 
@@ -1433,9 +1417,9 @@ image\lodepng\lodepng_decompress_settings_init(input_settings)
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `in` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Исходные байты для сжатия. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
-| `settings` | `@const_LodePNGCompressSettings` | — |
+| `settings` | `@const_LodePNGCompressSettings` | Параметры сжатия и необязательные пользовательские функции компрессии. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1455,7 +1439,7 @@ image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1159) · [lodepng.h:1160](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1160)
+Источник: [lodepng.h:1159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1159) · [lodepng.h:1160](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1160) · [lodepng.h:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1160)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_deflate](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1160)
 
@@ -1469,9 +1453,9 @@ image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize inpu
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
+| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `w` | `uint` | Ширина исходного изображения. † |
+| `h` | `uint` | Высота исходного изображения. † |
 | `state` | `@LodePNGState` | Состояние кодека PNG с настройками и метаданными изображения. † |
 
 **Тип результата LMX:** `uint`.
@@ -1512,7 +1496,7 @@ image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1014](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1014) · [lodepng.h:1015](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1015) · [example_encode.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L81)
+Источник: [lodepng.h:1014](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1014) · [lodepng.h:1015](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1015) · [example_encode.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L81) · [lodepng.h:1015](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1015)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1015)
 
@@ -1526,9 +1510,9 @@ image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
+| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `w` | `uint` | Ширина исходного изображения. † |
+| `h` | `uint` | Высота исходного изображения. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1548,7 +1532,7 @@ image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:216](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L216) · [lodepng.h:217](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L217)
+Источник: [lodepng.h:216](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L216) · [lodepng.h:217](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L217) · [lodepng.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L217)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode24](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L217)
 
@@ -1561,9 +1545,9 @@ image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
+| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `w` | `uint` | Ширина исходного изображения. † |
+| `h` | `uint` | Высота исходного изображения. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1585,7 +1569,7 @@ image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:240](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L240) · [lodepng.h:244](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L244)
+Источник: [lodepng.h:240](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L240) · [lodepng.h:244](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L244) · [lodepng.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L244)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode24_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L244)
 
@@ -1599,9 +1583,9 @@ image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
+| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `w` | `uint` | Ширина исходного изображения. † |
+| `h` | `uint` | Высота исходного изображения. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1641,7 +1625,7 @@ image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:212](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L212) · [lodepng.h:213](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L213) · [example_encode.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L58)
+Источник: [lodepng.h:212](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L212) · [lodepng.h:213](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L213) · [example_encode.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L58) · [lodepng.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L213)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode32](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L213)
 
@@ -1654,9 +1638,9 @@ image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
+| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `w` | `uint` | Ширина исходного изображения. † |
+| `h` | `uint` | Высота исходного изображения. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1698,7 +1682,7 @@ image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L233) · [lodepng.h:237](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L237) · [example_encode.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L43)
+Источник: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L233) · [lodepng.h:237](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L237) · [example_encode.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L43) · [lodepng.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L237)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode32_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L237)
 
@@ -1711,11 +1695,11 @@ image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
-| `colortype` | `LodePNGColorType` | — |
-| `bitdepth` | `uint` | — |
+| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `w` | `uint` | Ширина исходного изображения. † |
+| `h` | `uint` | Высота исходного изображения. † |
+| `colortype` | `LodePNGColorType` | Цветовая модель PNG: например, оттенки серого, RGB, палитра или RGBA. † |
+| `bitdepth` | `uint` | Число битов на цветовой отсчёт выбранной цветовой модели. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1739,7 +1723,7 @@ image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:221](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L221) · [lodepng.h:229](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L229)
+Источник: [lodepng.h:221](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L221) · [lodepng.h:229](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L229) · [lodepng.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L229)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L229)
 
@@ -1789,7 +1773,7 @@ image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `settings` | `@LodePNGEncoderSettings` | — |
+| `settings` | `@LodePNGEncoderSettings` | Структура настроек, инициализируемая значениями библиотеки по умолчанию. † |
 
 ```c
 void lodepng_encoder_settings_init ( LodePNGEncoderSettings * settings )
@@ -1805,9 +1789,7 @@ image\lodepng\lodepng_encoder_settings_init(input_settings)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:943](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L943)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [lodepng.h:943](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L943) · [lodepng.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L943)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encoder_settings_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L943)
 
@@ -1819,7 +1801,7 @@ image\lodepng\lodepng_encoder_settings_init(input_settings)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `uint` | — |
+| `code` | `uint` | Код ошибки LodePNG, для которого нужно описание. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -1859,7 +1841,7 @@ image\lodepng\lodepng_error_text(input_code)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:307](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L307) · [lodepng.h:308](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L308) · [example_decode.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L45)
+Источник: [lodepng.h:307](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L307) · [lodepng.h:308](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L308) · [example_decode.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L45) · [lodepng.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L308)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_error_text](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L308)
 
@@ -1871,7 +1853,7 @@ image\lodepng\lodepng_error_text(input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1891,7 +1873,7 @@ image\lodepng\lodepng_get_bpp(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:439](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L439) · [lodepng.h:440](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L440)
+Источник: [lodepng.h:439](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L439) · [lodepng.h:440](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L440) · [lodepng.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L440)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_get_bpp](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L440)
 
@@ -1903,7 +1885,7 @@ image\lodepng\lodepng_get_bpp(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1923,7 +1905,7 @@ image\lodepng\lodepng_get_channels(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:441](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L441) · [lodepng.h:443](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L443)
+Источник: [lodepng.h:441](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L441) · [lodepng.h:443](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L443) · [lodepng.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L443)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_get_channels](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L443)
 
@@ -1935,9 +1917,9 @@ image\lodepng\lodepng_get_channels(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `w` | `uint` | — |
-| `h` | `uint` | — |
-| `color` | `@const_LodePNGColorMode` | — |
+| `w` | `uint` | Ширина исходного изображения. † |
+| `h` | `uint` | Высота исходного изображения. † |
+| `color` | `@const_LodePNGColorMode` | Цветовой режим для расчёта размера памяти исходных пикселей. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1957,7 +1939,7 @@ image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:461](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L461) · [lodepng.h:462](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L462)
+Источник: [lodepng.h:461](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L461) · [lodepng.h:462](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L462) · [lodepng.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L462)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_get_raw_size](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L462)
 
@@ -1969,7 +1951,7 @@ image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1989,7 +1971,7 @@ image\lodepng\lodepng_has_palette_alpha(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:450](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L450) · [lodepng.h:452](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L452)
+Источник: [lodepng.h:450](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L450) · [lodepng.h:452](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L452) · [lodepng.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L452)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_has_palette_alpha](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L452)
 
@@ -2001,10 +1983,10 @@ image\lodepng\lodepng_has_palette_alpha(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lengths` | `@uint` | — |
-| `frequencies` | `const_uint_ptr` | — |
-| `numcodes` | `size_t` | — |
-| `maxbitlen` | `uint` | — |
+| `lengths` | `@uint` | Выходной массив длин кодов Хаффмана для каждого символа. † |
+| `frequencies` | `const_uint_ptr` | Частоты появления входных символов. † |
+| `numcodes` | `size_t` | Количество символов и элементов массивов частот и длин. † |
+| `maxbitlen` | `uint` | Максимально допустимая длина кода Хаффмана в битах. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2024,7 +2006,7 @@ image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1152](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1152) · [lodepng.h:1156](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1156)
+Источник: [lodepng.h:1152](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1152) · [lodepng.h:1156](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1156) · [lodepng.h:1156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1156)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_huffman_code_lengths](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1156)
 
@@ -2038,9 +2020,9 @@ image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `in` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
-| `settings` | `@const_LodePNGDecompressSettings` | — |
+| `settings` | `@const_LodePNGDecompressSettings` | Параметры распаковки и необязательные пользовательские функции декомпрессии. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2060,7 +2042,7 @@ image\lodepng\lodepng_inflate(input_out input_outsize input_in input_insize inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1124](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1124) · [lodepng.h:1125](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1125)
+Источник: [lodepng.h:1124](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1124) · [lodepng.h:1125](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1125) · [lodepng.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1125)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_inflate](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1125)
 
@@ -2072,7 +2054,7 @@ image\lodepng\lodepng_inflate(input_out input_outsize input_in input_insize inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
 
 ```c
 void lodepng_info_cleanup ( LodePNGInfo * info )
@@ -2090,7 +2072,7 @@ image\lodepng\lodepng_info_cleanup(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:774](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L774) · [lodepng.h:775](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L775)
+Источник: [lodepng.h:774](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L774) · [lodepng.h:775](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L775) · [lodepng.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L775)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_info_cleanup](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L775)
 
@@ -2135,7 +2117,7 @@ image\lodepng\lodepng_info_copy(input_dest input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
 
 ```c
 void lodepng_info_init ( LodePNGInfo * info )
@@ -2153,7 +2135,7 @@ image\lodepng\lodepng_info_init(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:772](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L772) · [lodepng.h:773](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L773)
+Источник: [lodepng.h:772](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L772) · [lodepng.h:773](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L773) · [lodepng.h:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L773)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_info_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L773)
 
@@ -2165,10 +2147,10 @@ image\lodepng\lodepng_info_init(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
+| `w` | `@uint` | Ширина декодированного изображения. † |
+| `h` | `@uint` | Высота декодированного изображения. † |
 | `state` | `@LodePNGState` | Состояние кодека PNG с настройками и метаданными изображения. † |
-| `in` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
 
 **Тип результата LMX:** `uint`.
@@ -2189,7 +2171,7 @@ image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:988](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L988) · [lodepng.h:993](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L993)
+Источник: [lodepng.h:988](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L988) · [lodepng.h:993](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L993) · [lodepng.h:993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L993)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_inspect](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L993)
 
@@ -2202,8 +2184,8 @@ image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@LodePNGState` | Состояние кодека PNG с настройками и метаданными изображения. † |
-| `pos` | `size_t` | — |
-| `in` | `const_uchar_ptr` | — |
+| `pos` | `size_t` | Смещение в байтах до проверяемого блока во входных данных PNG. † |
+| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
 
 **Тип результата LMX:** `uint`.
@@ -2224,7 +2206,7 @@ image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:998](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L998) · [lodepng.h:1010](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1010)
+Источник: [lodepng.h:998](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L998) · [lodepng.h:1010](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1010) · [lodepng.h:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1010)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_inspect_chunk](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1010)
 
@@ -2236,7 +2218,7 @@ image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2256,7 +2238,7 @@ image\lodepng\lodepng_is_alpha_type(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:446](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L446) · [lodepng.h:447](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L447)
+Источник: [lodepng.h:446](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L446) · [lodepng.h:447](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L447) · [lodepng.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L447)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_is_alpha_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L447)
 
@@ -2268,7 +2250,7 @@ image\lodepng\lodepng_is_alpha_type(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2288,7 +2270,7 @@ image\lodepng\lodepng_is_greyscale_type(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:444](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L444) · [lodepng.h:445](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L445)
+Источник: [lodepng.h:444](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L444) · [lodepng.h:445](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L445) · [lodepng.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L445)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_is_greyscale_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L445)
 
@@ -2300,7 +2282,7 @@ image\lodepng\lodepng_is_greyscale_type(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2320,7 +2302,7 @@ image\lodepng\lodepng_is_palette_type(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:448](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L448) · [lodepng.h:449](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L449)
+Источник: [lodepng.h:448](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L448) · [lodepng.h:449](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L449) · [lodepng.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L449)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_is_palette_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L449)
 
@@ -2388,11 +2370,11 @@ image\lodepng\lodepng_load_file(input_out input_outsize input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGColorMode` | — |
-| `r` | `uchar` | — |
-| `g` | `uchar` | — |
-| `b` | `uchar` | — |
-| `a` | `uchar` | — |
+| `info` | `@LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
+| `r` | `uchar` | Красная компонента записи палитры. † |
+| `g` | `uchar` | Зелёная компонента записи палитры. † |
+| `b` | `uchar` | Синяя компонента записи палитры. † |
+| `a` | `uchar` | Альфа- компонента записи палитры. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2412,7 +2394,7 @@ image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:435](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L435) · [lodepng.h:436](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L436)
+Источник: [lodepng.h:435](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L435) · [lodepng.h:436](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L436) · [lodepng.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L436)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_palette_add](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L436)
 
@@ -2424,7 +2406,7 @@ image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGColorMode` | — |
+| `info` | `@LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 ```c
 void lodepng_palette_clear ( LodePNGColorMode * info )
@@ -2440,9 +2422,7 @@ image\lodepng\lodepng_palette_clear(input_info)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:434](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L434)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [lodepng.h:434](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L434) · [lodepng.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L434)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_palette_clear](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L434)
 
@@ -2510,8 +2490,8 @@ image\lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
-| `exif` | `const_uchar_ptr` | — |
+| `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
+| `exif` | `const_uchar_ptr` | Байты метаданных Exif для сохранения в информационной структуре PNG. † |
 | `exif_size` | `uint` | Длина или размер данных, на которые ссылается `exif`. † |
 
 **Тип результата LMX:** `uint`.
@@ -2532,7 +2512,7 @@ image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:791](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L791) · [lodepng.h:792](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L792)
+Источник: [lodepng.h:791](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L791) · [lodepng.h:792](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L792) · [lodepng.h:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L792)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_set_exif](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L792)
 
@@ -2544,9 +2524,9 @@ image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
-| `name` | `const_char_ptr` | — |
-| `profile` | `const_uchar_ptr` | — |
+| `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
+| `name` | `const_char_ptr` | Имя встроенного цветового профиля ICC. † |
+| `profile` | `const_uchar_ptr` | Байты сохраняемого цветового профиля ICC. † |
 | `profile_size` | `uint` | Длина или размер данных, на которые ссылается `profile`. † |
 
 **Тип результата LMX:** `uint`.
@@ -2567,7 +2547,7 @@ image\lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:787](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L787) · [lodepng.h:788](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L788)
+Источник: [lodepng.h:787](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L787) · [lodepng.h:788](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L788) · [lodepng.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L788)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_set_icc](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L788)
 
@@ -2714,9 +2694,9 @@ image\lodepng\lodepng_state_init(input_state)
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `in` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Исходные байты для сжатия. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
-| `settings` | `@const_LodePNGCompressSettings` | — |
+| `settings` | `@const_LodePNGCompressSettings` | Параметры сжатия и необязательные пользовательские функции компрессии. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2736,7 +2716,7 @@ image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insiz
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1141](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1141) · [lodepng.h:1148](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1148)
+Источник: [lodepng.h:1141](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1141) · [lodepng.h:1148](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1148) · [lodepng.h:1148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1148)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_zlib_compress](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1148)
 
@@ -2750,9 +2730,9 @@ image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insiz
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `in` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
-| `settings` | `@const_LodePNGDecompressSettings` | — |
+| `settings` | `@const_LodePNGDecompressSettings` | Параметры распаковки и необязательные пользовательские функции декомпрессии. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2772,6 +2752,6 @@ image\lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_ins
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lodepng.h:1129](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1129) · [lodepng.h:1135](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1135)
+Источник: [lodepng.h:1129](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1129) · [lodepng.h:1135](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1135) · [lodepng.h:1135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1135)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_zlib_decompress](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1135)

@@ -15,13 +15,13 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `answer` | `mdns_record_t` | — |
-| `authority` | `@const_mdns_record_t` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `answer` | `mdns_record_t` | Основная запись DNS-ответа с именем, типом и данными соответствующего типа. † |
+| `authority` | `@const_mdns_record_t` | Массив DNS-записей раздела authority. † |
 | `authority_count` | `size_t` | Количество элементов `authority`. † |
-| `additional` | `@const_mdns_record_t` | — |
+| `additional` | `@const_mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
 | `additional_count` | `size_t` | Количество элементов `additional`. † |
 
 **Тип результата LMX:** `int`.
@@ -42,7 +42,7 @@ net\discovery\mdns\mdns_announce_multicast(input_sock input_buffer input_capacit
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L287) · [mdns.h:291](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L291)
+Источник: [mdns.h:287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L287) · [mdns.h:291](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L291) · [mdns.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L287)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_announce_multicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L291)
 
@@ -54,13 +54,13 @@ net\discovery\mdns\mdns_announce_multicast(input_sock input_buffer input_capacit
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `data` | `@` | — |
-| `record_type` | `mdns_record_type_t` | — |
-| `name` | `const_char_ptr` | — |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `data` | `@` | Текущая позиция записи в DNS-пакете для следующего закодированного поля. † |
+| `record_type` | `mdns_record_type_t` | Тип ресурсной записи DNS в вопросе или ответе. † |
+| `name` | `const_char_ptr` | DNS-имя сервиса или узла для кодирования в вопросе или записи. † |
 | `name_length` | `size_t` | Длина или размер данных, на которые ссылается `name`. † |
-| `string_table` | `@mdns_string_table_t` | — |
+| `string_table` | `@mdns_string_table_t` | Таблица сжатия DNS-имён с позициями ранее записанных меток внутри пакета. † |
 
 **Тип результата LMX:** `@`.
 
@@ -90,11 +90,11 @@ net\discovery\mdns\mdns_answer_add_question_unicast(input_buffer input_capacity 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `data` | `@` | — |
-| `record` | `mdns_record_t` | — |
-| `string_table` | `@mdns_string_table_t` | — |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `data` | `@` | Текущая позиция записи в DNS-пакете для следующего закодированного поля. † |
+| `record` | `mdns_record_t` | Ресурсная запись DNS с именем, типом, классом, временем жизни и полезными данными соответствующего типа. † |
+| `string_table` | `@mdns_string_table_t` | Таблица сжатия DNS-имён с позициями ранее записанных меток внутри пакета. † |
 
 **Тип результата LMX:** `@`.
 
@@ -114,8 +114,6 @@ net\discovery\mdns\mdns_answer_add_record(input_buffer input_capacity input_data
 
 Источник: [mdns.h:1229](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1229)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_answer_add_record](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1229)
 
 
@@ -126,11 +124,11 @@ net\discovery\mdns\mdns_answer_add_record(input_buffer input_capacity input_data
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `data` | `@` | — |
-| `record` | `mdns_record_t` | — |
-| `string_table` | `@mdns_string_table_t` | — |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `data` | `@` | Текущая позиция записи в DNS-пакете для следующего закодированного поля. † |
+| `record` | `mdns_record_t` | Ресурсная запись DNS с именем, типом, классом, временем жизни и полезными данными соответствующего типа. † |
+| `string_table` | `@mdns_string_table_t` | Таблица сжатия DNS-имён с позициями ранее записанных меток внутри пакета. † |
 
 **Тип результата LMX:** `@`.
 
@@ -150,8 +148,6 @@ net\discovery\mdns\mdns_answer_add_record_header(input_buffer input_capacity inp
 
 Источник: [mdns.h:1212](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1212)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_answer_add_record_header](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1212)
 
 
@@ -162,14 +158,14 @@ net\discovery\mdns\mdns_answer_add_record_header(input_buffer input_capacity inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `data` | `@` | — |
-| `records` | `@const_mdns_record_t` | — |
-| `record_count` | `size_t` | — |
-| `rclass` | `uint16_t` | — |
-| `ttl` | `uint32_t` | — |
-| `string_table` | `@mdns_string_table_t` | — |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `data` | `@` | Текущая позиция записи в DNS-пакете для следующего закодированного поля. † |
+| `records` | `@const_mdns_record_t` | Исходный массив описаний ресурсных записей DNS. † |
+| `record_count` | `size_t` | Число описаний ресурсных записей в переданном массиве. † |
+| `rclass` | `uint16_t` | Класс записи DNS и используемые пакетом флаговые биты класса mDNS. † |
+| `ttl` | `uint32_t` | Время жизни записи в секундах; запись goodbye задаёт истёкшее время жизни. † |
+| `string_table` | `@mdns_string_table_t` | Таблица сжатия DNS-имён с позициями ранее записанных меток внутри пакета. † |
 
 **Тип результата LMX:** `@`.
 
@@ -189,8 +185,6 @@ net\discovery\mdns\mdns_answer_add_txt_record(input_buffer input_capacity input_
 
 Источник: [mdns.h:1299](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1299)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_answer_add_txt_record](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1299)
 
 
@@ -201,8 +195,8 @@ net\discovery\mdns\mdns_answer_add_txt_record(input_buffer input_capacity input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `records` | `@const_mdns_record_t` | — |
-| `record_count` | `size_t` | — |
+| `records` | `@const_mdns_record_t` | Исходный массив описаний ресурсных записей DNS. † |
+| `record_count` | `size_t` | Число описаний ресурсных записей в переданном массиве. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -222,8 +216,6 @@ net\discovery\mdns\mdns_answer_get_record_count(input_records input_record_count
 
 Источник: [mdns.h:1349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1349)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_answer_get_record_count](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1349)
 
 
@@ -234,16 +226,16 @@ net\discovery\mdns\mdns_answer_get_record_count(input_records input_record_count
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `answer` | `mdns_record_t` | — |
-| `authority` | `@const_mdns_record_t` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `answer` | `mdns_record_t` | Основная запись DNS-ответа с именем, типом и данными соответствующего типа. † |
+| `authority` | `@const_mdns_record_t` | Массив DNS-записей раздела authority. † |
 | `authority_count` | `size_t` | Количество элементов `authority`. † |
-| `additional` | `@const_mdns_record_t` | — |
+| `additional` | `@const_mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
 | `additional_count` | `size_t` | Количество элементов `additional`. † |
-| `rclass` | `uint16_t` | — |
-| `ttl` | `uint32_t` | — |
+| `rclass` | `uint16_t` | Класс записи DNS и используемые пакетом флаговые биты класса mDNS. † |
+| `ttl` | `uint32_t` | Время жизни записи в секундах; запись goodbye задаёт истёкшее время жизни. † |
 
 **Тип результата LMX:** `int`.
 
@@ -273,10 +265,10 @@ net\discovery\mdns\mdns_answer_multicast_rclass_ttl(input_sock input_buffer inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `callback` | `mdns_record_callback_fn` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `callback` | `mdns_record_callback_fn` | Обработчик вопросов и ресурсных записей DNS, найденных в принятых пакетах. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `size_t`.
@@ -297,7 +289,7 @@ net\discovery\mdns\mdns_discovery_recv(input_sock input_buffer input_capacity in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:228](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L228) · [mdns.h:232](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L232)
+Источник: [mdns.h:228](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L228) · [mdns.h:232](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L232) · [mdns.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L228)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_discovery_recv](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L232)
 
@@ -309,7 +301,7 @@ net\discovery\mdns\mdns_discovery_recv(input_sock input_buffer input_capacity in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -329,7 +321,7 @@ net\discovery\mdns\mdns_discovery_send(input_sock)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:223](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L223) · [mdns.h:226](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L226)
+Источник: [mdns.h:223](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L223) · [mdns.h:226](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L226) · [mdns.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L223)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_discovery_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L226)
 
@@ -341,9 +333,9 @@ net\discovery\mdns\mdns_discovery_send(input_sock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rawdata` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `size_t` | — |
+| `rawdata` | `const_void_ptr` | Исходные байты DNS-пакета с закодированной последовательностью меток. † |
+| `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
+| `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 
 **Тип результата LMX:** `mdns_string_pair_t`.
 
@@ -363,8 +355,6 @@ net\discovery\mdns\mdns_get_next_substring(input_rawdata input_size input_offset
 
 Источник: [mdns.h:529](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L529)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_get_next_substring](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L529)
 
 
@@ -375,13 +365,13 @@ net\discovery\mdns\mdns_get_next_substring(input_rawdata input_size input_offset
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `answer` | `mdns_record_t` | — |
-| `authority` | `@const_mdns_record_t` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `answer` | `mdns_record_t` | Основная запись DNS-ответа с именем, типом и данными соответствующего типа. † |
+| `authority` | `@const_mdns_record_t` | Массив DNS-записей раздела authority. † |
 | `authority_count` | `size_t` | Количество элементов `authority`. † |
-| `additional` | `@const_mdns_record_t` | — |
+| `additional` | `@const_mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
 | `additional_count` | `size_t` | Количество элементов `additional`. † |
 
 **Тип результата LMX:** `int`.
@@ -402,7 +392,7 @@ net\discovery\mdns\mdns_goodbye_multicast(input_sock input_buffer input_capacity
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:295](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L295) · [mdns.h:298](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L298)
+Источник: [mdns.h:295](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L295) · [mdns.h:298](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L298) · [mdns.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L295)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_goodbye_multicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L298)
 
@@ -414,8 +404,8 @@ net\discovery\mdns\mdns_goodbye_multicast(input_sock input_buffer input_capacity
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@` | — |
-| `val` | `uint32_t` | — |
+| `data` | `@` | Целевой адрес для целого числа в сетевом порядке байтов. † |
+| `val` | `uint32_t` | Целое в порядке байтов узла для записи в сетевом порядке байтов. † |
 
 **Тип результата LMX:** `@`.
 
@@ -435,8 +425,6 @@ net\discovery\mdns\mdns_htonl(input_data input_val)
 
 Источник: [mdns.h:380](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L380)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_htonl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L380)
 
 
@@ -447,8 +435,8 @@ net\discovery\mdns\mdns_htonl(input_data input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@` | — |
-| `val` | `uint16_t` | — |
+| `data` | `@` | Целевой адрес для целого числа в сетевом порядке байтов. † |
+| `val` | `uint16_t` | Целое в порядке байтов узла для записи в сетевом порядке байтов. † |
 
 **Тип результата LMX:** `@`.
 
@@ -468,8 +456,6 @@ net\discovery\mdns\mdns_htons(input_data input_val)
 
 Источник: [mdns.h:373](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L373)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_htons](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L373)
 
 
@@ -480,7 +466,7 @@ net\discovery\mdns\mdns_htons(input_data input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `val` | `uint8_t` | — |
+| `val` | `uint8_t` | Начальный байт DNS-метки для проверки признака ссылки сжатого имени. † |
 
 **Тип результата LMX:** `int`.
 
@@ -500,8 +486,6 @@ net\discovery\mdns\mdns_is_string_ref(input_val)
 
 Источник: [mdns.h:524](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L524)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_is_string_ref](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L524)
 
 
@@ -512,9 +496,9 @@ net\discovery\mdns\mdns_is_string_ref(input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -534,8 +518,6 @@ net\discovery\mdns\mdns_multicast_send(input_sock input_buffer input_size)
 
 Источник: [mdns.h:819](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L819)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_multicast_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L819)
 
 
@@ -546,12 +528,12 @@ net\discovery\mdns\mdns_multicast_send(input_sock input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `query` | `@const_mdns_query_t` | — |
-| `count` | `size_t` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `query_id` | `uint16_t` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `query` | `@const_mdns_query_t` | Массив DNS-вопросов с типом записи и именем в каждом элементе. † |
+| `count` | `size_t` | Число DNS-вопросов в массиве запросов. † |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `query_id` | `uint16_t` | Идентификатор транзакции DNS-запроса в исходящих пакетах или для выбора соответствующих ответов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -571,7 +553,7 @@ net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:245](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L245) · [mdns.h:254](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L254)
+Источник: [mdns.h:245](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L245) · [mdns.h:254](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L254) · [mdns.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L245)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_multiquery_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L254)
 
@@ -583,7 +565,7 @@ net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Исходный адрес целого числа в сетевом порядке байтов. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -603,8 +585,6 @@ net\discovery\mdns\mdns_ntohl(input_data)
 
 Источник: [mdns.h:366](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L366)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_ntohl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L366)
 
 
@@ -615,7 +595,7 @@ net\discovery\mdns\mdns_ntohl(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Исходный адрес целого числа в сетевом порядке байтов. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -635,7 +615,7 @@ net\discovery\mdns\mdns_ntohs(input_data)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:356](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L356) · [mdns.h:359](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L359)
+Источник: [mdns.h:356](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L356) · [mdns.h:359](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L359) · [mdns.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L356)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_ntohs](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L359)
 
@@ -647,13 +627,13 @@ net\discovery\mdns\mdns_ntohs(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `answer` | `mdns_record_t` | — |
-| `authority` | `@const_mdns_record_t` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `answer` | `mdns_record_t` | Основная запись DNS-ответа с именем, типом и данными соответствующего типа. † |
+| `authority` | `@const_mdns_record_t` | Массив DNS-записей раздела authority. † |
 | `authority_count` | `size_t` | Количество элементов `authority`. † |
-| `additional` | `@const_mdns_record_t` | — |
+| `additional` | `@const_mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
 | `additional_count` | `size_t` | Количество элементов `additional`. † |
 
 **Тип результата LMX:** `int`.
@@ -674,7 +654,7 @@ net\discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_cap
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:278](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L278) · [mdns.h:283](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L283)
+Источник: [mdns.h:278](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L278) · [mdns.h:283](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L283) · [mdns.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L278)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_query_answer_multicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L283)
 
@@ -686,19 +666,19 @@ net\discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_cap
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `address` | `const_void_ptr` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `address` | `const_void_ptr` | Адрес сокета назначения для одноадресного DNS-пакета. † |
 | `address_size` | `size_t` | Длина или размер данных, на которые ссылается `address`. † |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `query_id` | `uint16_t` | — |
-| `record_type` | `mdns_record_type_t` | — |
-| `name` | `const_char_ptr` | — |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `query_id` | `uint16_t` | Идентификатор транзакции DNS-запроса в исходящих пакетах или для выбора соответствующих ответов. † |
+| `record_type` | `mdns_record_type_t` | Тип ресурсной записи DNS в вопросе или ответе. † |
+| `name` | `const_char_ptr` | DNS-имя сервиса или узла для кодирования в вопросе или записи. † |
 | `name_length` | `size_t` | Длина или размер данных, на которые ссылается `name`. † |
-| `answer` | `mdns_record_t` | — |
-| `authority` | `@const_mdns_record_t` | — |
+| `answer` | `mdns_record_t` | Основная запись DNS-ответа с именем, типом и данными соответствующего типа. † |
+| `authority` | `@const_mdns_record_t` | Массив DNS-записей раздела authority. † |
 | `authority_count` | `size_t` | Количество элементов `authority`. † |
-| `additional` | `@const_mdns_record_t` | — |
+| `additional` | `@const_mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
 | `additional_count` | `size_t` | Количество элементов `additional`. † |
 
 **Тип результата LMX:** `int`.
@@ -719,7 +699,7 @@ net\discovery\mdns\mdns_query_answer_unicast(input_sock input_address input_addr
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:266](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L266) · [mdns.h:272](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L272)
+Источник: [mdns.h:266](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L266) · [mdns.h:272](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L272) · [mdns.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L266)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_query_answer_unicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L272)
 
@@ -731,12 +711,12 @@ net\discovery\mdns\mdns_query_answer_unicast(input_sock input_address input_addr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `callback` | `mdns_record_callback_fn` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `callback` | `mdns_record_callback_fn` | Обработчик вопросов и ресурсных записей DNS, найденных в принятых пакетах. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `query_id` | `int` | — |
+| `query_id` | `int` | Идентификатор транзакции DNS-запроса в исходящих пакетах или для выбора соответствующих ответов. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -756,7 +736,7 @@ net\discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:257](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L257) · [mdns.h:263](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L263)
+Источник: [mdns.h:257](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L257) · [mdns.h:263](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L263) · [mdns.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L257)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_query_recv](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L263)
 
@@ -768,13 +748,13 @@ net\discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `type` | `mdns_record_type_t` | — |
-| `name` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `query_id` | `uint16_t` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `type` | `mdns_record_type_t` | Запрашиваемый тип ресурсной записи DNS. † |
+| `name` | `const_char_ptr` | DNS-имя сервиса или узла для кодирования в вопросе или записи. † |
+| `length` | `size_t` | Длина переданного DNS-имени или текста в байтах. † |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `query_id` | `uint16_t` | Идентификатор транзакции DNS-запроса в исходящих пакетах или для выбора соответствующих ответов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -794,7 +774,7 @@ net\discovery\mdns\mdns_query_send(input_sock input_type input_name input_length
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:235](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L235) · [mdns.h:242](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L242)
+Источник: [mdns.h:235](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L235) · [mdns.h:242](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L242) · [mdns.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L235)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_query_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L242)
 
@@ -806,11 +786,11 @@ net\discovery\mdns\mdns_query_send(input_sock input_type input_name input_length
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
-| `addr` | `@struct_sockaddr_in` | — |
+| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
+| `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
+| `length` | `size_t` | Длина данных записи в байтах по переданному смещению в пакете. † |
+| `addr` | `@struct_sockaddr_in` | Принимает адрес IPv4/IPv6, декодированный из DNS-записи. † |
 
 **Тип результата LMX:** `@struct_sockaddr_in`.
 
@@ -830,7 +810,7 @@ net\discovery\mdns\mdns_record_parse_a(input_buffer input_size input_offset inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:314](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L314) · [mdns.h:316](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L316)
+Источник: [mdns.h:314](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L314) · [mdns.h:316](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L316) · [mdns.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L314)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_record_parse_a](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L316)
 
@@ -842,11 +822,11 @@ net\discovery\mdns\mdns_record_parse_a(input_buffer input_size input_offset inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
-| `addr` | `@struct_sockaddr_in6` | — |
+| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
+| `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
+| `length` | `size_t` | Длина данных записи в байтах по переданному смещению в пакете. † |
+| `addr` | `@struct_sockaddr_in6` | Принимает адрес IPv4/IPv6, декодированный из DNS-записи. † |
 
 **Тип результата LMX:** `@struct_sockaddr_in6`.
 
@@ -866,7 +846,7 @@ net\discovery\mdns\mdns_record_parse_aaaa(input_buffer input_size input_offset i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:319](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L319) · [mdns.h:321](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L321)
+Источник: [mdns.h:319](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L319) · [mdns.h:321](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L321) · [mdns.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L319)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_record_parse_aaaa](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L321)
 
@@ -878,12 +858,12 @@ net\discovery\mdns\mdns_record_parse_aaaa(input_buffer input_size input_offset i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
-| `strbuffer` | `@char` | — |
-| `capacity` | `size_t` | — |
+| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
+| `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
+| `length` | `size_t` | Длина данных записи в байтах по переданному смещению в пакете. † |
+| `strbuffer` | `@char` | Целевой рабочий буфер для развёрнутого DNS-имени из записи. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
 
 **Тип результата LMX:** `mdns_string_t`.
 
@@ -905,7 +885,7 @@ net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:302](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L302) · [mdns.h:306](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L306)
+Источник: [mdns.h:302](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L302) · [mdns.h:306](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L306) · [mdns.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L302)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_record_parse_ptr](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L306)
 
@@ -917,12 +897,12 @@ net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
-| `strbuffer` | `@char` | — |
-| `capacity` | `size_t` | — |
+| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
+| `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
+| `length` | `size_t` | Длина данных записи в байтах по переданному смещению в пакете. † |
+| `strbuffer` | `@char` | Целевой рабочий буфер для развёрнутого DNS-имени из записи. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
 
 **Тип результата LMX:** `mdns_record_srv_t`.
 
@@ -942,7 +922,7 @@ net\discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:309](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L309) · [mdns.h:311](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L311)
+Источник: [mdns.h:309](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L309) · [mdns.h:311](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L311) · [mdns.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L309)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_record_parse_srv](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L311)
 
@@ -954,12 +934,12 @@ net\discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
-| `records` | `@mdns_record_txt_t` | — |
-| `capacity` | `size_t` | — |
+| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
+| `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
+| `length` | `size_t` | Длина данных записи в байтах по переданному смещению в пакете. † |
+| `records` | `@mdns_record_txt_t` | Целевой массив для разобранных полей ключ/значение TXT. † |
+| `capacity` | `size_t` | Вместимость целевого массива полей TXT в записях. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -979,7 +959,7 @@ net\discovery\mdns\mdns_record_parse_txt(input_buffer input_size input_offset in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:324](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L324) · [mdns.h:327](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L327)
+Источник: [mdns.h:324](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L324) · [mdns.h:327](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L327) · [mdns.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L324)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_record_parse_txt](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L327)
 
@@ -991,9 +971,9 @@ net\discovery\mdns\mdns_record_parse_txt(input_buffer input_size input_offset in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `record` | `@mdns_record_t` | — |
-| `rclass` | `uint16_t` | — |
-| `ttl` | `uint32_t` | — |
+| `record` | `@mdns_record_t` | Ресурсная запись DNS с именем, типом, классом, временем жизни и полезными данными соответствующего типа. † |
+| `rclass` | `uint16_t` | Класс записи DNS и используемые пакетом флаговые биты класса mDNS. † |
+| `ttl` | `uint32_t` | Время жизни записи в секундах; запись goodbye задаёт истёкшее время жизни. † |
 
 ```c
 static inline void mdns_record_update_rclass_ttl ( mdns_record_t * record , uint16_t rclass , uint32_t ttl )
@@ -1011,8 +991,6 @@ net\discovery\mdns\mdns_record_update_rclass_ttl(input_record input_rclass input
 
 Источник: [mdns.h:1287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1287)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_record_update_rclass_ttl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1287)
 
 
@@ -1023,16 +1001,16 @@ net\discovery\mdns\mdns_record_update_rclass_ttl(input_record input_rclass input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `from` | `@const_struct_sockaddr` | — |
-| `addrlen` | `size_t` | — |
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `@size_t` | — |
-| `type` | `mdns_entry_type_t` | — |
-| `query_id` | `uint16_t` | — |
-| `records` | `size_t` | — |
-| `callback` | `mdns_record_callback_fn` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `from` | `@const_struct_sockaddr` | Адрес сокета отправителя, передаваемый обработчикам принятого DNS-пакета. † |
+| `addrlen` | `size_t` | Размер структуры адреса сокета отправителя в байтах. † |
+| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
+| `offset` | `@size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
+| `type` | `mdns_entry_type_t` | Разбираемый раздел DNS-пакета: question, answer, authority или additional. † |
+| `query_id` | `uint16_t` | Идентификатор транзакции DNS-запроса в исходящих пакетах или для выбора соответствующих ответов. † |
+| `records` | `size_t` | Число DNS-записей для разбора в текущем разделе пакета. † |
+| `callback` | `mdns_record_callback_fn` | Обработчик вопросов и ресурсных записей DNS, найденных в принятых пакетах. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `size_t`.
@@ -1063,7 +1041,7 @@ net\discovery\mdns\mdns_records_parse(input_sock input_from input_addrlen input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
 
 ```c
 static inline void mdns_socket_close ( int sock )
@@ -1081,7 +1059,7 @@ net\discovery\mdns\mdns_socket_close(input_sock)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:211](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L211) · [mdns.h:213](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L213)
+Источник: [mdns.h:211](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L211) · [mdns.h:213](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L213) · [mdns.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L211)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_socket_close](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L213)
 
@@ -1093,10 +1071,10 @@ net\discovery\mdns\mdns_socket_close(input_sock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `callback` | `mdns_record_callback_fn` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `callback` | `mdns_record_callback_fn` | Обработчик вопросов и ресурсных записей DNS, найденных в принятых пакетах. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `size_t`.
@@ -1117,7 +1095,7 @@ net\discovery\mdns\mdns_socket_listen(input_sock input_buffer input_capacity inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:215](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L215) · [mdns.h:220](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L220)
+Источник: [mdns.h:215](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L215) · [mdns.h:220](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L220) · [mdns.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L215)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_socket_listen](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L220)
 
@@ -1129,7 +1107,7 @@ net\discovery\mdns\mdns_socket_listen(input_sock input_buffer input_capacity inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `saddr` | `@const_struct_sockaddr_in` | — |
+| `saddr` | `@const_struct_sockaddr_in` | Локальный адрес сокета IPv4/IPv6, выбирающий интерфейс и адрес multicast DNS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1151,7 +1129,7 @@ net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:177](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L177) · [mdns.h:185](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L185)
+Источник: [mdns.h:177](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L177) · [mdns.h:185](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L185) · [mdns.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L177)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_socket_open_ipv4](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L185)
 
@@ -1163,7 +1141,7 @@ net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `saddr` | `@const_struct_sockaddr_in6` | — |
+| `saddr` | `@const_struct_sockaddr_in6` | Локальный адрес сокета IPv4/IPv6, выбирающий интерфейс и адрес multicast DNS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1183,7 +1161,7 @@ net\discovery\mdns\mdns_socket_open_ipv6(input_saddr)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L195) · [mdns.h:201](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L201)
+Источник: [mdns.h:195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L195) · [mdns.h:201](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L201) · [mdns.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L195)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_socket_open_ipv6](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L201)
 
@@ -1195,8 +1173,8 @@ net\discovery\mdns\mdns_socket_open_ipv6(input_saddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `saddr` | `@const_struct_sockaddr_in` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `saddr` | `@const_struct_sockaddr_in` | Локальный адрес сокета IPv4/IPv6, выбирающий интерфейс и адрес multicast DNS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1216,7 +1194,7 @@ net\discovery\mdns\mdns_socket_setup_ipv4(input_sock input_saddr)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:187](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L187) · [mdns.h:193](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L193)
+Источник: [mdns.h:187](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L187) · [mdns.h:193](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L193) · [mdns.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L187)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_socket_setup_ipv4](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L193)
 
@@ -1228,8 +1206,8 @@ net\discovery\mdns\mdns_socket_setup_ipv4(input_sock input_saddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `saddr` | `@const_struct_sockaddr_in6` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `saddr` | `@const_struct_sockaddr_in6` | Локальный адрес сокета IPv4/IPv6, выбирающий интерфейс и адрес multicast DNS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1249,7 +1227,7 @@ net\discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:203](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L203) · [mdns.h:209](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L209)
+Источник: [mdns.h:203](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L203) · [mdns.h:209](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L209) · [mdns.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L203)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_socket_setup_ipv6](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L209)
 
@@ -1261,12 +1239,12 @@ net\discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer_lhs` | `const_void_ptr` | — |
-| `size_lhs` | `size_t` | — |
-| `ofs_lhs` | `@size_t` | — |
-| `buffer_rhs` | `const_void_ptr` | — |
-| `size_rhs` | `size_t` | — |
-| `ofs_rhs` | `@size_t` | — |
+| `buffer_lhs` | `const_void_ptr` | Один из DNS-пакетов с закодированным сравниваемым именем. † |
+| `size_lhs` | `size_t` | Доступный размер соответствующего DNS-пакета в байтах. † |
+| `ofs_lhs` | `@size_t` | Позиция соответствующего закодированного DNS-имени, продвигаемая при сравнении его меток. † |
+| `buffer_rhs` | `const_void_ptr` | Один из DNS-пакетов с закодированным сравниваемым именем. † |
+| `size_rhs` | `size_t` | Доступный размер соответствующего DNS-пакета в байтах. † |
+| `ofs_rhs` | `@size_t` | Позиция соответствующего закодированного DNS-имени, продвигаемая при сравнении его меток. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1286,7 +1264,7 @@ net\discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_l
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:341](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L341) · [mdns.h:345](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L345)
+Источник: [mdns.h:341](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L341) · [mdns.h:345](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L345) · [mdns.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L341)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_equal](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L345)
 
@@ -1298,11 +1276,11 @@ net\discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_l
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `@size_t` | — |
+| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
+| `offset` | `@size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 | `str` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `capacity` | `size_t` | — |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
 
 **Тип результата LMX:** `mdns_string_t`.
 
@@ -1322,7 +1300,7 @@ net\discovery\mdns\mdns_string_extract(input_buffer input_size input_offset inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mdns.h:330](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L330) · [mdns.h:333](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L333)
+Источник: [mdns.h:330](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L330) · [mdns.h:333](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L333) · [mdns.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L330)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_extract](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L333)
 
@@ -1335,9 +1313,9 @@ net\discovery\mdns\mdns_string_extract(input_buffer input_size input_offset inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `length` | `size_t` | — |
-| `c` | `char` | — |
-| `offset` | `size_t` | — |
+| `length` | `size_t` | Длина переданного DNS-имени или текста в байтах. † |
+| `c` | `char` | Искомый символ в переданном тексте DNS-имени. † |
+| `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1367,12 +1345,12 @@ net\discovery\mdns\mdns_string_find(input_str input_length input_c input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `data` | `@` | — |
-| `name` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
-| `string_table` | `@mdns_string_table_t` | — |
+| `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `data` | `@` | Текущая позиция записи в DNS-пакете для следующего закодированного поля. † |
+| `name` | `const_char_ptr` | DNS-имя сервиса или узла для кодирования в вопросе или записи. † |
+| `length` | `size_t` | Длина переданного DNS-имени или текста в байтах. † |
+| `string_table` | `@mdns_string_table_t` | Таблица сжатия DNS-имён с позициями ранее записанных меток внутри пакета. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1392,8 +1370,6 @@ net\discovery\mdns\mdns_string_make(input_buffer input_capacity input_data input
 
 Источник: [mdns.h:349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_make](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
 
 
@@ -1404,9 +1380,9 @@ net\discovery\mdns\mdns_string_make(input_buffer input_capacity input_data input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@` | — |
-| `capacity` | `size_t` | — |
-| `ref_offset` | `size_t` | — |
+| `data` | `@` | Текущая позиция записи в DNS-пакете для следующего закодированного поля. † |
+| `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
+| `ref_offset` | `size_t` | Байтовое смещение DNS-имени от начала пакета, используемого ссылкой сжатия. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1426,8 +1402,6 @@ net\discovery\mdns\mdns_string_make_ref(input_data input_capacity input_ref_offs
 
 Источник: [mdns.h:731](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L731)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_make_ref](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L731)
 
 
@@ -1438,9 +1412,9 @@ net\discovery\mdns\mdns_string_make_ref(input_data input_capacity input_ref_offs
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `@size_t` | — |
+| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
+| `offset` | `@size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1460,8 +1434,6 @@ net\discovery\mdns\mdns_string_skip(input_buffer input_size input_offset)
 
 Источник: [mdns.h:336](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L336)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_skip](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L336)
 
 
@@ -1472,8 +1444,8 @@ net\discovery\mdns\mdns_string_skip(input_buffer input_size input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string_table` | `@mdns_string_table_t` | — |
-| `offset` | `size_t` | — |
+| `string_table` | `@mdns_string_table_t` | Таблица сжатия DNS-имён с позициями ранее записанных меток внутри пакета. † |
+| `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 
 ```c
 static inline void mdns_string_table_add ( mdns_string_table_t * string_table , size_t offset )
@@ -1491,8 +1463,6 @@ net\discovery\mdns\mdns_string_table_add(input_string_table input_offset)
 
 Источник: [mdns.h:706](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L706)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_table_add](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L706)
 
 
@@ -1503,12 +1473,12 @@ net\discovery\mdns\mdns_string_table_add(input_string_table input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string_table` | `@mdns_string_table_t` | — |
-| `buffer` | `const_void_ptr` | — |
-| `capacity` | `size_t` | — |
+| `string_table` | `@mdns_string_table_t` | Таблица сжатия DNS-имён с позициями ранее записанных меток внутри пакета. † |
+| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `capacity` | `size_t` | Байтовая граница закодированного DNS-пакета, просматриваемого при поиске уже сохранённого суффикса сжатия имени. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `first_length` | `size_t` | — |
-| `total_length` | `size_t` | — |
+| `first_length` | `size_t` | Длина в байтах первого компонента имени для поиска в таблице сжатия. † |
+| `total_length` | `size_t` | Полная длина имени в байтах для поиска возможности повторного использования в таблице сжатия. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1538,11 +1508,11 @@ net\discovery\mdns\mdns_string_table_find(input_string_table input_buffer input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `int` | — |
-| `address` | `const_void_ptr` | — |
+| `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
+| `address` | `const_void_ptr` | Адрес сокета назначения для одноадресного DNS-пакета. † |
 | `address_size` | `size_t` | Длина или размер данных, на которые ссылается `address`. † |
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
 
 **Тип результата LMX:** `int`.
 

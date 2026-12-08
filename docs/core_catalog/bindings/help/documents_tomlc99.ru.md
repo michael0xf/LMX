@@ -15,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
+| `idx` | `int` | Индекс требуемого элемента массива, начиная с нуля. † |
 
 **Тип результата LMX:** `@toml_array_t`.
 
@@ -68,8 +68,8 @@ document\config\tomlc99\toml_array_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `tab` | `@const_toml_table_t` | Разобранная таблица TOML с парами ключ/значение, массивами и вложенными таблицами. † |
+| `key` | `const_char_ptr` | Ключ поля таблицы, определяющий искомое значение. † |
 
 **Тип результата LMX:** `@toml_array_t`.
 
@@ -121,7 +121,7 @@ document\config\tomlc99\toml_array_in(input_tab input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
+| `arr` | `@const_toml_array_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -153,7 +153,7 @@ document\config\tomlc99\toml_array_key(input_arr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
+| `arr` | `@const_toml_array_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
 
 **Тип результата LMX:** `char`.
 
@@ -205,7 +205,7 @@ document\config\tomlc99\toml_array_kind(input_arr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
+| `arr` | `@const_toml_array_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
 
 **Тип результата LMX:** `int`.
 
@@ -257,7 +257,7 @@ document\config\tomlc99\toml_array_nelem(input_arr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
+| `arr` | `@const_toml_array_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
 
 **Тип результата LMX:** `char`.
 
@@ -289,8 +289,8 @@ document\config\tomlc99\toml_array_type(input_arr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
+| `idx` | `int` | Индекс требуемого элемента массива, начиная с нуля. † |
 
 **Тип результата LMX:** `toml_datum_t`.
 
@@ -330,8 +330,6 @@ document\config\tomlc99\toml_bool_at(input_arr input_idx)
 
 Источник: [toml.h:98](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L98) · [toml_cat.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L246)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_bool_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L98)
 
 
@@ -342,8 +340,8 @@ document\config\tomlc99\toml_bool_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `arr` | `@const_toml_table_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
+| `key` | `const_char_ptr` | Ключ поля таблицы, определяющий искомое значение. † |
 
 **Тип результата LMX:** `toml_datum_t`.
 
@@ -383,8 +381,6 @@ document\config\tomlc99\toml_bool_in(input_arr input_key)
 
 Источник: [toml.h:114](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L114) · [toml_cat.c:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L170)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_bool_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L114)
 
 
@@ -395,8 +391,8 @@ document\config\tomlc99\toml_bool_in(input_arr input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
+| `idx` | `int` | Индекс требуемого элемента массива, начиная с нуля. † |
 
 **Тип результата LMX:** `toml_datum_t`.
 
@@ -436,8 +432,6 @@ document\config\tomlc99\toml_double_at(input_arr input_idx)
 
 Источник: [toml.h:100](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L100) · [toml_cat.c:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L260)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_double_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L100)
 
 
@@ -448,8 +442,8 @@ document\config\tomlc99\toml_double_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `arr` | `@const_toml_table_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
+| `key` | `const_char_ptr` | Ключ поля таблицы, определяющий искомое значение. † |
 
 **Тип результата LMX:** `toml_datum_t`.
 
@@ -489,8 +483,6 @@ document\config\tomlc99\toml_double_in(input_arr input_key)
 
 Источник: [toml.h:116](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L116) · [toml_cat.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L184)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_double_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L116)
 
 
@@ -501,7 +493,7 @@ document\config\tomlc99\toml_double_in(input_arr input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@toml_table_t` | — |
+| `tab` | `@toml_table_t` | Разобранная таблица TOML с парами ключ/значение, массивами и вложенными таблицами. † |
 
 ```c
 TOML_EXTERN void toml_free ( toml_table_t * tab )
@@ -551,8 +543,8 @@ document\config\tomlc99\toml_free(input_tab)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
+| `idx` | `int` | Индекс требуемого элемента массива, начиная с нуля. † |
 
 **Тип результата LMX:** `toml_datum_t`.
 
@@ -592,8 +584,6 @@ document\config\tomlc99\toml_int_at(input_arr input_idx)
 
 Источник: [toml.h:99](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L99) · [toml_cat.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L253)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_int_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L99)
 
 
@@ -604,8 +594,8 @@ document\config\tomlc99\toml_int_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `arr` | `@const_toml_table_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
+| `key` | `const_char_ptr` | Ключ поля таблицы, определяющий искомое значение. † |
 
 **Тип результата LMX:** `toml_datum_t`.
 
@@ -645,8 +635,6 @@ document\config\tomlc99\toml_int_in(input_arr input_key)
 
 Источник: [toml.h:115](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L115) · [toml_cat.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L177)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_int_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L115)
 
 
@@ -657,8 +645,8 @@ document\config\tomlc99\toml_int_in(input_arr input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `tab` | `@const_toml_table_t` | Разобранная таблица TOML с парами ключ/значение, массивами и вложенными таблицами. † |
+| `key` | `const_char_ptr` | Ключ поля таблицы, определяющий искомое значение. † |
 
 **Тип результата LMX:** `int`.
 
@@ -690,8 +678,8 @@ document\config\tomlc99\toml_key_exists(input_tab input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
-| `keyidx` | `int` | — |
+| `tab` | `@const_toml_table_t` | Разобранная таблица TOML с парами ключ/значение, массивами и вложенными таблицами. † |
+| `keyidx` | `int` | Позиция перечисляемого ключа таблицы, начиная с нуля. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -744,8 +732,8 @@ document\config\tomlc99\toml_key_in(input_tab input_keyidx)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `conf` | `@char` | String должна завершаться NUL. |
-| `errbuf` | `@char` | — |
-| `errbufsz` | `int` | — |
+| `errbuf` | `@char` | Буфер для поясняющего сообщения об ошибке разбора. † |
+| `errbufsz` | `int` | Вместимость буфера сообщения об ошибке в байтах. † |
 
 **Тип результата LMX:** `@toml_table_t`.
 
@@ -778,8 +766,8 @@ document\config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fp` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `errbuf` | `@char` | — |
-| `errbufsz` | `int` | — |
+| `errbuf` | `@char` | Буфер для поясняющего сообщения об ошибке разбора. † |
+| `errbufsz` | `int` | Вместимость буфера сообщения об ошибке в байтах. † |
 
 **Тип результата LMX:** `@toml_table_t`.
 
@@ -831,8 +819,8 @@ document\config\tomlc99\toml_parse_file(input_fp input_errbuf input_errbufsz)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
+| `idx` | `int` | Индекс требуемого элемента массива, начиная с нуля. † |
 
 **Тип результата LMX:** `toml_raw_t`.
 
@@ -872,8 +860,6 @@ document\config\tomlc99\toml_raw_at(input_arr input_idx)
 
 Источник: [toml.h:167](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L167) · [toml_json.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L178)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_raw_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L167)
 
 
@@ -884,8 +870,8 @@ document\config\tomlc99\toml_raw_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `tab` | `@const_toml_table_t` | Разобранная таблица TOML с парами ключ/значение, массивами и вложенными таблицами. † |
+| `key` | `const_char_ptr` | Ключ поля таблицы, определяющий искомое значение. † |
 
 **Тип результата LMX:** `toml_raw_t`.
 
@@ -925,8 +911,6 @@ document\config\tomlc99\toml_raw_in(input_tab input_key)
 
 Источник: [toml.h:166](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L166) · [toml_json.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L127)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_raw_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L166)
 
 
@@ -937,8 +921,8 @@ document\config\tomlc99\toml_raw_in(input_tab input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `toml_raw_t` | — |
-| `ret` | `@int` | — |
+| `s` | `toml_raw_t` | Исходный текст значения TOML для преобразования в требуемое машинное значение. † |
+| `ret` | `@int` | Принимает разобранное логическое значение как ноль либо ненулевое значение. † |
 
 **Тип результата LMX:** `int`.
 
@@ -990,8 +974,8 @@ document\config\tomlc99\toml_rtob(input_s input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `toml_raw_t` | — |
-| `ret` | `@double` | — |
+| `s` | `toml_raw_t` | Исходный текст значения TOML для преобразования в требуемое машинное значение. † |
+| `ret` | `@double` | Принимает разобранное вещественное число двойной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1011,8 +995,6 @@ document\config\tomlc99\toml_rtod(input_s input_ret)
 
 Источник: [toml.h:171](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L171)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_rtod](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L171)
 
 
@@ -1023,9 +1005,9 @@ document\config\tomlc99\toml_rtod(input_s input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `toml_raw_t` | — |
-| `ret` | `@double` | — |
-| `buf` | `@char` | — |
+| `s` | `toml_raw_t` | Исходный текст значения TOML для преобразования в требуемое машинное значение. † |
+| `ret` | `@double` | Принимает разобранное вещественное число двойной точности. † |
+| `buf` | `@char` | Предоставленный вызывающим кодом временный текстовый буфер преобразования вещественного литерала. † |
 | `buflen` | `int` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `int`.
@@ -1076,8 +1058,8 @@ document\config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `toml_raw_t` | — |
-| `ret` | `@int64_t` | — |
+| `s` | `toml_raw_t` | Исходный текст значения TOML для преобразования в требуемое машинное значение. † |
+| `ret` | `@int64_t` | Принимает разобранное знаковое 64-битное целое. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1129,8 +1111,8 @@ document\config\tomlc99\toml_rtoi(input_s input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `toml_raw_t` | — |
-| `ret` | `@@char` | — |
+| `s` | `toml_raw_t` | Исходный текст значения TOML для преобразования в требуемое машинное значение. † |
+| `ret` | `@@char` | Принимает выделенную декодированную строку с обработанным экранированием. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1170,8 +1152,6 @@ document\config\tomlc99\toml_rtos(input_s input_ret)
 
 Источник: [toml.h:168](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L168) · [toml_json.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L76)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_rtos](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L168)
 
 
@@ -1182,8 +1162,8 @@ document\config\tomlc99\toml_rtos(input_s input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `toml_raw_t` | — |
-| `ret` | `@toml_timestamp_t` | — |
+| `s` | `toml_raw_t` | Исходный текст значения TOML для преобразования в требуемое машинное значение. † |
+| `ret` | `@toml_timestamp_t` | Принимает разобранные компоненты даты и времени и имеющееся смещение часового пояса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1223,8 +1203,6 @@ document\config\tomlc99\toml_rtots(input_s input_ret)
 
 Источник: [toml.h:173](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L173) · [toml_json.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L87)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_rtots](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L173)
 
 
@@ -1235,8 +1213,8 @@ document\config\tomlc99\toml_rtots(input_s input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xxmalloc` | `allocator` | — |
-| `xxfree` | `toml_set_memutil_xxfree_callback` | — |
+| `xxmalloc` | `allocator` | Пользовательский обработчик выделения памяти разобранного TOML. † |
+| `xxfree` | `toml_set_memutil_xxfree_callback` | Пользовательский обработчик освобождения памяти, соответствующий настроенному выделителю. † |
 
 ```c
 TOML_EXTERN void toml_set_memutil ( void * ( * xxmalloc ) ( size_t ) , void ( * xxfree ) ( void * ) )
@@ -1254,8 +1232,6 @@ document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
 
 Источник: [toml.h:158](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L158)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_set_memutil](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L158)
 
 
@@ -1266,8 +1242,8 @@ document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
+| `idx` | `int` | Индекс требуемого элемента массива, начиная с нуля. † |
 
 **Тип результата LMX:** `toml_datum_t`.
 
@@ -1319,8 +1295,8 @@ document\config\tomlc99\toml_string_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `arr` | `@const_toml_table_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
+| `key` | `const_char_ptr` | Ключ поля таблицы, определяющий искомое значение. † |
 
 **Тип результата LMX:** `toml_datum_t`.
 
@@ -1372,8 +1348,8 @@ document\config\tomlc99\toml_string_in(input_arr input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
+| `idx` | `int` | Индекс требуемого элемента массива, начиная с нуля. † |
 
 **Тип результата LMX:** `@toml_table_t`.
 
@@ -1413,8 +1389,6 @@ document\config\tomlc99\toml_table_at(input_arr input_idx)
 
 Источник: [toml.h:104](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L104) · [toml_json.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L145)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_table_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L104)
 
 
@@ -1425,8 +1399,8 @@ document\config\tomlc99\toml_table_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `tab` | `@const_toml_table_t` | Разобранная таблица TOML с парами ключ/значение, массивами и вложенными таблицами. † |
+| `key` | `const_char_ptr` | Ключ поля таблицы, определяющий искомое значение. † |
 
 **Тип результата LMX:** `@toml_table_t`.
 
@@ -1466,8 +1440,6 @@ document\config\tomlc99\toml_table_in(input_tab input_key)
 
 Источник: [toml.h:123](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L123) · [toml_json.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L131)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_table_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L123)
 
 
@@ -1478,7 +1450,7 @@ document\config\tomlc99\toml_table_in(input_tab input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
+| `tab` | `@const_toml_table_t` | Разобранная таблица TOML с парами ключ/значение, массивами и вложенными таблицами. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -1510,7 +1482,7 @@ document\config\tomlc99\toml_table_key(input_tab)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
+| `tab` | `@const_toml_table_t` | Разобранная таблица TOML с парами ключ/значение, массивами и вложенными таблицами. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1542,7 +1514,7 @@ document\config\tomlc99\toml_table_narr(input_tab)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
+| `tab` | `@const_toml_table_t` | Разобранная таблица TOML с парами ключ/значение, массивами и вложенными таблицами. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1574,7 +1546,7 @@ document\config\tomlc99\toml_table_nkval(input_tab)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | — |
+| `tab` | `@const_toml_table_t` | Разобранная таблица TOML с парами ключ/значение, массивами и вложенными таблицами. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1606,8 +1578,8 @@ document\config\tomlc99\toml_table_ntab(input_tab)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | — |
-| `idx` | `int` | — |
+| `arr` | `@const_toml_array_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
+| `idx` | `int` | Индекс требуемого элемента массива, начиная с нуля. † |
 
 **Тип результата LMX:** `toml_datum_t`.
 
@@ -1647,8 +1619,6 @@ document\config\tomlc99\toml_timestamp_at(input_arr input_idx)
 
 Источник: [toml.h:101](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L101) · [toml_cat.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L267)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_timestamp_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L101)
 
 
@@ -1659,8 +1629,8 @@ document\config\tomlc99\toml_timestamp_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | — |
-| `key` | `const_char_ptr` | — |
+| `arr` | `@const_toml_table_t` | Разобранный массив TOML с элементами и сведениями об их виде. † |
+| `key` | `const_char_ptr` | Ключ поля таблицы, определяющий искомое значение. † |
 
 **Тип результата LMX:** `toml_datum_t`.
 
@@ -1700,8 +1670,6 @@ document\config\tomlc99\toml_timestamp_in(input_arr input_key)
 
 Источник: [toml.h:118](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L118) · [toml_cat.c:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L191)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_timestamp_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L118)
 
 
@@ -1712,8 +1680,8 @@ document\config\tomlc99\toml_timestamp_in(input_arr input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `int64_t` | — |
-| `buf` | `char_array_6_parameter` | — |
+| `code` | `int64_t` | Кодовая точка Unicode для кодирования в байты UTF-8. † |
+| `buf` | `char_array_6_parameter` | Буфер для последовательности байтов UTF-8 одной кодовой точки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1745,9 +1713,9 @@ document\config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `orig` | `const_char_ptr` | — |
-| `len` | `int` | — |
-| `ret` | `@int64_t` | — |
+| `orig` | `const_char_ptr` | Входная последовательность UTF-8 для декодирования одной кодовой точки. † |
+| `len` | `int` | Число доступных входных байтов. † |
+| `ret` | `@int64_t` | Принимает декодированную кодовую точку Unicode. † |
 
 **Тип результата LMX:** `int`.
 

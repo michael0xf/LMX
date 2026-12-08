@@ -15,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@ic_completion_env_t` | — |
-| `completion` | `const_char_ptr` | — |
+| `cenv` | `@ic_completion_env_t` | Completion environment retaining the input, cursor, callback context and collected suggestions. † |
+| `completion` | `const_char_ptr` | Replacement text inserted when the user accepts this completion. † |
 
 **LMX result type:** `native_bool`.
 
@@ -51,10 +51,10 @@ Source: [isocline.h:175](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@ic_completion_env_t` | — |
-| `completion` | `const_char_ptr` | — |
-| `display` | `const_char_ptr` | — |
-| `help` | `const_char_ptr` | — |
+| `cenv` | `@ic_completion_env_t` | Completion environment retaining the input, cursor, callback context and collected suggestions. † |
+| `completion` | `const_char_ptr` | Replacement text inserted when the user accepts this completion. † |
+| `display` | `const_char_ptr` | Optional menu label shown instead of the literal completion text. † |
+| `help` | `const_char_ptr` | Explanatory help displayed alongside the completion candidate. † |
 
 **LMX result type:** `native_bool`.
 
@@ -89,12 +89,12 @@ Source: [isocline.h:182](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@ic_completion_env_t` | — |
-| `completion` | `const_char_ptr` | — |
-| `display` | `const_char_ptr` | — |
-| `help` | `const_char_ptr` | — |
-| `delete_before` | `long` | — |
-| `delete_after` | `long` | — |
+| `cenv` | `@ic_completion_env_t` | Completion environment retaining the input, cursor, callback context and collected suggestions. † |
+| `completion` | `const_char_ptr` | Replacement text inserted when the user accepts this completion. † |
+| `display` | `const_char_ptr` | Optional menu label shown instead of the literal completion text. † |
+| `help` | `const_char_ptr` | Explanatory help displayed alongside the completion candidate. † |
+| `delete_before` | `long` | Number of input bytes before the cursor replaced by the completion. † |
+| `delete_after` | `long` | Number of input bytes after the cursor replaced by the completion. † |
 
 **LMX result type:** `native_bool`.
 
@@ -129,9 +129,9 @@ Source: [isocline.h:427](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@ic_completion_env_t` | — |
-| `prefix` | `const_char_ptr` | — |
-| `completions` | `const_char_ptr_ptr` | — |
+| `cenv` | `@ic_completion_env_t` | Completion environment retaining the input, cursor, callback context and collected suggestions. † |
+| `prefix` | `const_char_ptr` | Input prefix for which matching completion candidates are requested. † |
+| `completions` | `const_char_ptr_ptr` | Zero-terminated array of candidate completion strings. † |
 
 **LMX result type:** `native_bool`.
 
@@ -200,8 +200,8 @@ Source: [isocline.c:149](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `long` | — |
+| `s` | `const_char_ptr` | UTF-8 bytes of the character being classified. † |
+| `len` | `long` | Byte length of the UTF-8 character being classified. † |
 
 **LMX result type:** `native_bool`.
 
@@ -233,8 +233,8 @@ Source: [stringbuf.c:976](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `long` | — |
+| `s` | `const_char_ptr` | UTF-8 bytes of the character being classified. † |
+| `len` | `long` | Byte length of the UTF-8 character being classified. † |
 
 **LMX result type:** `native_bool`.
 
@@ -268,8 +268,8 @@ Source: [stringbuf.c:1004](https://github.com/daanx/isocline/blob/d55a58139badbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `long` | — |
+| `s` | `const_char_ptr` | UTF-8 bytes of the character being classified. † |
+| `len` | `long` | Byte length of the UTF-8 character being classified. † |
 
 **LMX result type:** `native_bool`.
 
@@ -301,8 +301,8 @@ Source: [stringbuf.c:983](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `long` | — |
+| `s` | `const_char_ptr` | UTF-8 bytes of the character being classified. † |
+| `len` | `long` | Byte length of the UTF-8 character being classified. † |
 
 **LMX result type:** `native_bool`.
 
@@ -334,8 +334,8 @@ Source: [stringbuf.c:997](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `long` | — |
+| `s` | `const_char_ptr` | UTF-8 bytes of the character being classified. † |
+| `len` | `long` | Byte length of the UTF-8 character being classified. † |
 
 **LMX result type:** `native_bool`.
 
@@ -367,8 +367,8 @@ Source: [stringbuf.c:990](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `long` | — |
+| `s` | `const_char_ptr` | UTF-8 bytes of the character being classified. † |
+| `len` | `long` | Byte length of the UTF-8 character being classified. † |
 
 **LMX result type:** `native_bool`.
 
@@ -400,8 +400,8 @@ Source: [stringbuf.c:970](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `long` | — |
+| `s` | `const_char_ptr` | UTF-8 bytes of the character being classified. † |
+| `len` | `long` | Byte length of the UTF-8 character being classified. † |
 
 **LMX result type:** `native_bool`.
 
@@ -433,8 +433,8 @@ Source: [stringbuf.c:958](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `long` | — |
+| `s` | `const_char_ptr` | UTF-8 bytes of the character being classified. † |
+| `len` | `long` | Byte length of the UTF-8 character being classified. † |
 
 **LMX result type:** `native_bool`.
 
@@ -468,8 +468,8 @@ Source: [stringbuf.c:963](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `long` | — |
+| `s` | `const_char_ptr` | UTF-8 bytes of the character being classified. † |
+| `len` | `long` | Byte length of the UTF-8 character being classified. † |
 
 **LMX result type:** `native_bool`.
 
@@ -501,11 +501,11 @@ Source: [stringbuf.c:951](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@ic_completion_env_t` | — |
-| `prefix` | `const_char_ptr` | — |
-| `dir_separator` | `char` | — |
-| `roots` | `const_char_ptr` | — |
-| `extensions` | `const_char_ptr` | — |
+| `cenv` | `@ic_completion_env_t` | Completion environment retaining the input, cursor, callback context and collected suggestions. † |
+| `prefix` | `const_char_ptr` | Input prefix for which matching completion candidates are requested. † |
+| `dir_separator` | `char` | Separator appended after a completed directory name, or zero to append none. † |
+| `roots` | `const_char_ptr` | Semicolon-separated root-directory list, or null for the current directory. † |
+| `extensions` | `const_char_ptr` | Semicolon-separated allowed-extension list, or null to accept every extension. † |
 
 ```c
 void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , char dir_separator , const char * roots , const char * extensions )
@@ -535,10 +535,10 @@ Source: [isocline.h:199](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@ic_completion_env_t` | — |
-| `prefix` | `const_char_ptr` | — |
-| `fun` | `@ic_completer_fun_t` | — |
-| `is_word_char` | `@ic_is_char_class_fun_t` | — |
+| `cenv` | `@ic_completion_env_t` | Completion environment retaining the input, cursor, callback context and collected suggestions. † |
+| `prefix` | `const_char_ptr` | Input prefix for which matching completion candidates are requested. † |
+| `fun` | `@ic_completer_fun_t` | User callback that produces completions for the current extracted word. † |
+| `is_word_char` | `@ic_is_char_class_fun_t` | Character-class callback defining which UTF-8 characters belong to a completion word. † |
 
 ```c
 void ic_complete_qword ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )
@@ -570,12 +570,12 @@ Source: [isocline.h:234](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@ic_completion_env_t` | — |
-| `prefix` | `const_char_ptr` | — |
-| `fun` | `ic_completer_fun_t` | — |
-| `is_word_char` | `@ic_is_char_class_fun_t` | — |
-| `escape_char` | `char` | — |
-| `quote_chars` | `const_char_ptr` | — |
+| `cenv` | `@ic_completion_env_t` | Completion environment retaining the input, cursor, callback context and collected suggestions. † |
+| `prefix` | `const_char_ptr` | Input prefix for which matching completion candidates are requested. † |
+| `fun` | `ic_completer_fun_t` | User callback that produces completions for the current extracted word. † |
+| `is_word_char` | `@ic_is_char_class_fun_t` | Character-class callback defining which UTF-8 characters belong to a completion word. † |
+| `escape_char` | `char` | Character used to escape special characters in a quoted completion word. † |
+| `quote_chars` | `const_char_ptr` | Set of quotation characters recognized around a completion word. † |
 
 ```c
 void ic_complete_qword_ex ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t fun , ic_is_char_class_fun_t * is_word_char , char escape_char , const char * quote_chars )
@@ -607,10 +607,10 @@ Source: [isocline.h:255](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@ic_completion_env_t` | — |
-| `prefix` | `const_char_ptr` | — |
-| `fun` | `@ic_completer_fun_t` | — |
-| `is_word_char` | `@ic_is_char_class_fun_t` | — |
+| `cenv` | `@ic_completion_env_t` | Completion environment retaining the input, cursor, callback context and collected suggestions. † |
+| `prefix` | `const_char_ptr` | Input prefix for which matching completion candidates are requested. † |
+| `fun` | `@ic_completer_fun_t` | User callback that produces completions for the current extracted word. † |
+| `is_word_char` | `@ic_is_char_class_fun_t` | Character-class callback defining which UTF-8 characters belong to a completion word. † |
 
 ```c
 void ic_complete_word ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )
@@ -642,7 +642,7 @@ Source: [isocline.h:222](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@const_ic_completion_env_t` | — |
+| `cenv` | `@const_ic_completion_env_t` | Completion environment retaining the input, cursor, callback context and collected suggestions. † |
 
 **LMX result type:** `@`.
 
@@ -674,8 +674,8 @@ Source: [isocline.h:417](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@ic_completion_env_t` | — |
-| `cursor` | `@long` | — |
+| `cenv` | `@ic_completion_env_t` | Completion environment retaining the input, cursor, callback context and collected suggestions. † |
+| `cursor` | `@long` | Receives the current cursor position within the completion input. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -689,8 +689,6 @@ const char * ic_completion_input ( ic_completion_env_t * cenv , long * cursor )
 
 Source: [isocline.h:415](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L415)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_completion_input](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L415)
 
 
@@ -701,7 +699,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables automatic completion after an unambiguous result and false disables it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -733,7 +731,7 @@ Source: [isocline.h:350](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables the audible terminal bell and false disables it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -765,7 +763,7 @@ Source: [isocline.h:337](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables automatic insertion of matching closing braces and false disables it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -797,7 +795,7 @@ Source: [isocline.h:395](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables visual highlighting of matching braces and false disables it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -829,7 +827,7 @@ Source: [isocline.h:388](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables coloured terminal output and false disables it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -861,7 +859,7 @@ Source: [isocline.h:342](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables preview of the selected completion in the edited line and false disables it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -893,7 +891,7 @@ Source: [isocline.h:355](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables syntax highlighting of the edited input and false disables it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -925,7 +923,7 @@ Source: [isocline.h:377](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables inline completion hints and false disables it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -957,7 +955,7 @@ Source: [isocline.h:369](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables duplicate entries in the command history and false disables it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -989,7 +987,7 @@ Source: [isocline.h:346](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables inline help for completion candidates and false disables it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1021,7 +1019,7 @@ Source: [isocline.h:364](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables multiline input editing and false disables it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1053,7 +1051,7 @@ Source: [isocline.h:333](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables automatic indentation of continuation lines and false disables it. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1085,7 +1083,7 @@ Source: [isocline.h:359](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@` | — |
+| `p` | `@` | Memory returned by isocline allocation or line-reading functions to release. † |
 
 ```c
 void ic_free ( void * p )
@@ -1175,7 +1173,7 @@ Source: [isocline.h:327](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@const_ic_completion_env_t` | — |
+| `cenv` | `@const_ic_completion_env_t` | Completion environment retaining the input, cursor, callback context and collected suggestions. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1207,10 +1205,10 @@ Source: [isocline.h:420](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `henv` | `@ic_highlight_env_t` | — |
-| `pos` | `long` | — |
-| `count` | `long` | — |
-| `style` | `const_char_ptr` | — |
+| `henv` | `@ic_highlight_env_t` | Highlighting environment associating style spans with the current edited input. † |
+| `pos` | `long` | Starting input position of the text span to style. † |
+| `count` | `long` | Number of input positions covered by the style span. † |
+| `style` | `const_char_ptr` | Named style or style specification applied to the selected text. † |
 
 ```c
 void ic_highlight ( ic_highlight_env_t * henv , long pos , long count , const char * style )
@@ -1240,9 +1238,9 @@ Source: [isocline.h:283](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `henv` | `@ic_highlight_env_t` | — |
-| `input` | `const_char_ptr` | — |
-| `formatted` | `const_char_ptr` | — |
+| `henv` | `@ic_highlight_env_t` | Highlighting environment associating style spans with the current edited input. † |
+| `input` | `const_char_ptr` | Original edited text whose characters must match the formatted version after tags are removed. † |
+| `formatted` | `const_char_ptr` | The same input text annotated with bbcode style tags. † |
 
 ```c
 void ic_highlight_formatted ( ic_highlight_env_t * henv , const char * input , const char * formatted )
@@ -1272,7 +1270,7 @@ Source: [isocline.h:290](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `entry` | `const_char_ptr` | — |
+| `entry` | `const_char_ptr` | Input line added to the editable command history. † |
 
 ```c
 void ic_history_add ( const char * entry )
@@ -1358,9 +1356,9 @@ Source: [isocline.h:133](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_malloc` | `@ic_malloc_fun_t` | — |
-| `_realloc` | `@ic_realloc_fun_t` | — |
-| `_free` | `@ic_free_fun_t` | — |
+| `_malloc` | `@ic_malloc_fun_t` | Custom callback allocating a block of the requested byte size. † |
+| `_realloc` | `@ic_realloc_fun_t` | Custom callback resizing a previously allocated block. † |
+| `_free` | `@ic_free_fun_t` | Custom callback releasing a previously allocated block. † |
 
 ```c
 void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _realloc , ic_free_fun_t * _free )
@@ -1384,9 +1382,9 @@ Source: [isocline.h:608](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `pos` | `long` | — |
-| `is_token_char` | `@ic_is_char_class_fun_t` | — |
+| `s` | `const_char_ptr` | Text inspected for a token beginning at the given position. † |
+| `pos` | `long` | Starting position at which a token match is tested. † |
+| `is_token_char` | `@ic_is_char_class_fun_t` | Character-class callback defining membership in a token. † |
 
 **LMX result type:** `long`.
 
@@ -1420,8 +1418,8 @@ Source: [stringbuf.c:1011](https://github.com/daanx/isocline/blob/d55a58139badbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `prefix` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Text whose initial characters are compared with a prefix. † |
+| `prefix` | `const_char_ptr` | Prefix text tested against the beginning of the input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1453,7 +1451,7 @@ Source: [isocline.h:458](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sz` | `size_t` | — |
+| `sz` | `size_t` | Number of bytes requested from the configured allocator. † |
 
 **LMX result type:** `@`.
 
@@ -1485,10 +1483,10 @@ Source: [isocline.h:615](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `pos` | `long` | — |
-| `is_token_char` | `@ic_is_char_class_fun_t` | — |
-| `tokens` | `const_char_ptr_ptr` | — |
+| `s` | `const_char_ptr` | Text inspected for a token beginning at the given position. † |
+| `pos` | `long` | Starting position at which a token match is tested. † |
+| `is_token_char` | `@ic_is_char_class_fun_t` | Character-class callback defining membership in a token. † |
+| `tokens` | `const_char_ptr_ptr` | Zero-terminated array of candidate token strings. † |
 
 **LMX result type:** `long`.
 
@@ -1525,10 +1523,10 @@ Source: [stringbuf.c:1041](https://github.com/daanx/isocline/blob/d55a58139badbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `pos` | `long` | — |
-| `is_token_char` | `@ic_is_char_class_fun_t` | — |
-| `token` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Text inspected for a token beginning at the given position. † |
+| `pos` | `long` | Starting position at which a token match is tested. † |
+| `is_token_char` | `@ic_is_char_class_fun_t` | Character-class callback defining membership in a token. † |
+| `token` | `const_char_ptr` | Token text to match at the selected position. † |
 
 **LMX result type:** `long`.
 
@@ -1564,8 +1562,8 @@ Source: [stringbuf.c:1027](https://github.com/daanx/isocline/blob/d55a58139badbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `pos` | `long` | — |
+| `s` | `const_char_ptr` | UTF-8 text in which the adjacent code-point boundary is located. † |
+| `pos` | `long` | Current byte offset from which the adjacent UTF-8 boundary is sought. † |
 
 **LMX result type:** `long`.
 
@@ -1597,8 +1595,8 @@ Source: [isocline.h:451](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `pos` | `long` | — |
+| `s` | `const_char_ptr` | UTF-8 text in which the adjacent code-point boundary is located. † |
+| `pos` | `long` | Current byte offset from which the adjacent UTF-8 boundary is sought. † |
 
 **LMX result type:** `long`.
 
@@ -1630,7 +1628,7 @@ Source: [stringbuf.c:914](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Text to write to the terminal. † |
 
 ```c
 void ic_print ( const char * s )
@@ -1647,8 +1645,6 @@ ui\terminal\isocline\ic_print(input_s)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [isocline.h:92](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L92)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_print](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L92)
 
@@ -1689,7 +1685,7 @@ Source: [isocline.h:98](https://github.com/daanx/isocline/blob/d55a58139badbe83d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Text to write to the terminal. † |
 
 ```c
 void ic_println ( const char * s )
@@ -1762,11 +1758,11 @@ Source: [isocline.h:51](https://github.com/daanx/isocline/blob/d55a58139badbe83d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prompt_text` | `const_char_ptr` | — |
-| `completer` | `@ic_completer_fun_t` | — |
-| `completer_arg` | `@` | — |
-| `highlighter` | `@ic_highlight_fun_t` | — |
-| `highlighter_arg` | `@` | — |
+| `prompt_text` | `const_char_ptr` | Prompt text displayed before the editable input line. † |
+| `completer` | `@ic_completer_fun_t` | Callback producing completion suggestions for this input line. † |
+| `completer_arg` | `@` | Application context passed to the line's completion callback. † |
+| `highlighter` | `@ic_highlight_fun_t` | Callback assigning syntax styles to the edited input. † |
+| `highlighter_arg` | `@` | Application context passed to the line's highlighting callback. † |
 
 **LMX result type:** `@char`.
 
@@ -1829,8 +1825,8 @@ Source: [isocline.h:167](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `highlighter` | `@ic_highlight_fun_t` | — |
-| `arg` | `@` | — |
+| `highlighter` | `@ic_highlight_fun_t` | Callback assigning syntax styles to the edited input. † |
+| `arg` | `@` | Application context passed to the default highlighting callback. † |
 
 ```c
 void ic_set_default_highlighter ( ic_highlight_fun_t * highlighter , void * arg )
@@ -1860,7 +1856,7 @@ Source: [isocline.h:279](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `delay_ms` | `long` | — |
+| `delay_ms` | `long` | Delay in milliseconds before a completion hint is shown. † |
 
 **LMX result type:** `long`.
 
@@ -1892,8 +1888,8 @@ Source: [isocline.h:374](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `const_char_ptr` | — |
-| `max_entries` | `long` | — |
+| `fname` | `const_char_ptr` | File path used to persist command history, or null for history kept only in memory. † |
+| `max_entries` | `long` | Maximum number of command-history entries retained. † |
 
 ```c
 void ic_set_history ( const char * fname , long max_entries )
@@ -1911,8 +1907,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [isocline.h:131](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L131)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_set_history](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L131)
 
 
@@ -1923,7 +1917,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `brace_pairs` | `const_char_ptr` | — |
+| `brace_pairs` | `const_char_ptr` | Paired opening and closing characters used for automatic insertion or matching. † |
 
 ```c
 void ic_set_insertion_braces ( const char * brace_pairs )
@@ -1953,7 +1947,7 @@ Source: [isocline.h:398](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `brace_pairs` | `const_char_ptr` | — |
+| `brace_pairs` | `const_char_ptr` | Paired opening and closing characters used for automatic insertion or matching. † |
 
 ```c
 void ic_set_matching_braces ( const char * brace_pairs )
@@ -1983,8 +1977,8 @@ Source: [isocline.h:391](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prompt_marker` | `const_char_ptr` | — |
-| `continuation_prompt_marker` | `const_char_ptr` | — |
+| `prompt_marker` | `const_char_ptr` | Marker shown with the first line's input prompt. † |
+| `continuation_prompt_marker` | `const_char_ptr` | Marker shown for continuation lines in multiline input. † |
 
 ```c
 void ic_set_prompt_marker ( const char * prompt_marker , const char * continuation_prompt_marker )
@@ -2002,8 +1996,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [isocline.h:325](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L325)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_set_prompt_marker](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L325)
 
 
@@ -2014,8 +2006,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `initial_delay_ms` | `long` | — |
-| `followup_delay_ms` | `long` | — |
+| `initial_delay_ms` | `long` | Millisecond timeout after an initial escape byte while waiting for a terminal key sequence. † |
+| `followup_delay_ms` | `long` | Millisecond timeout for subsequent bytes of a terminal escape sequence. † |
 
 ```c
 void ic_set_tty_esc_delay ( long initial_delay_ms , long followup_delay_ms )
@@ -2045,8 +2037,8 @@ Source: [isocline.h:383](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `prefix` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Text whose initial characters are compared with a prefix. † |
+| `prefix` | `const_char_ptr` | Prefix text tested against the beginning of the input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2082,7 +2074,7 @@ Source: [common.c:76](https://github.com/daanx/isocline/blob/d55a58139badbe83d61
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@const_ic_completion_env_t` | — |
+| `cenv` | `@const_ic_completion_env_t` | Completion environment retaining the input, cursor, callback context and collected suggestions. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2114,7 +2106,7 @@ Source: [isocline.h:423](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Zero-terminated string copied with the configured isocline allocator. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -2205,7 +2197,7 @@ Source: [isocline.h:106](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
+| `fmt` | `const_char_ptr` | Style specification opened for subsequent formatted text. † |
 
 ```c
 void ic_style_open ( const char * fmt )
@@ -2235,7 +2227,7 @@ Source: [isocline.h:113](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables bold text and false disables it. † |
 
 ```c
 void ic_term_bold ( bool enable )
@@ -2265,8 +2257,8 @@ Source: [isocline.h:548](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `foreground` | `native_bool` | — |
-| `color` | `int` | — |
+| `foreground` | `native_bool` | True selects the foreground colour and false selects the background colour. † |
+| `color` | `int` | ANSI terminal palette colour index. † |
 
 ```c
 void ic_term_color_ansi ( bool foreground , int color )
@@ -2296,8 +2288,8 @@ Source: [isocline.h:560](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `foreground` | `native_bool` | — |
-| `color` | `uint32_t` | — |
+| `foreground` | `native_bool` | True selects the foreground colour and false selects the background colour. † |
+| `color` | `uint32_t` | RGB colour packed into a 24-bit value. † |
 
 ```c
 void ic_term_color_rgb ( bool foreground , uint32_t color )
@@ -2447,7 +2439,7 @@ Source: [isocline.c:355](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables italic text and false disables it. † |
 
 ```c
 void ic_term_italic ( bool enable )
@@ -2505,7 +2497,7 @@ Source: [isocline.h:568](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables reversed foreground and background colours and false disables it. † |
 
 ```c
 void ic_term_reverse ( bool enable )
@@ -2535,7 +2527,7 @@ Source: [isocline.h:557](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const_char_ptr` | — |
+| `style` | `const_char_ptr` | Named style or style specification applied to the selected text. † |
 
 ```c
 void ic_term_style ( const char * style )
@@ -2565,7 +2557,7 @@ Source: [isocline.h:545](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `native_bool` | — |
+| `enable` | `native_bool` | True enables underlined text and false disables it. † |
 
 ```c
 void ic_term_underline ( bool enable )
@@ -2595,7 +2587,7 @@ Source: [isocline.h:551](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
+| `fmt` | `const_char_ptr` | Format string used to compose terminal output. † |
 | `args` | `va_list` | Native variable-argument list used by this operation. † |
 
 ```c
@@ -2626,7 +2618,7 @@ Source: [isocline.h:542](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Text to write to the terminal. † |
 
 ```c
 void ic_term_write ( const char * s )
@@ -2656,7 +2648,7 @@ Source: [isocline.h:531](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
+| `fmt` | `const_char_ptr` | Format string used to compose terminal output. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2683,7 +2675,7 @@ Source: [isocline.h:538](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Text to write to the terminal. † |
 
 ```c
 void ic_term_writeln ( const char * s )

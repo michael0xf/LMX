@@ -46,7 +46,7 @@ db\sql\sqlite3\activate_cerod(input_zPassPhrase)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `nBytes` | `int` | — |
+| `nBytes` | `int` | Запрошенный размер рабочего состояния агрегатной функции в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -122,7 +122,7 @@ db\sql\sqlite3\aggregate_count(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xEntryPoint` | `sqlite3_auto_extension_xEntryPoint_callback` | — |
+| `xEntryPoint` | `sqlite3_auto_extension_xEntryPoint_callback` | Точка входа инициализации расширения для добавления или удаления из автоматической инициализации соединений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -158,9 +158,9 @@ db\sql\sqlite3\auto_extension(input_xEntryPoint)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `arg2` | `sqlite3_autovacuum_pages_arg2_callback` | — |
-| `arg3` | `@` | — |
-| `arg4` | `sqlite3_autovacuum_pages_arg4_callback` | — |
+| `arg2` | `sqlite3_autovacuum_pages_arg2_callback` | Обработчик выбора числа свободных страниц для освобождения операцией auto-vacuum. † |
+| `arg3` | `@` | Контекст приложения для обработчика выбора страниц auto-vacuum. † |
+| `arg4` | `sqlite3_autovacuum_pages_arg4_callback` | Деструктор прикладного контекста при удалении регистрации обработчика auto-vacuum. † |
 
 **Тип результата LMX:** `int`.
 
@@ -324,7 +324,7 @@ db\sql\sqlite3\backup_remaining(input_p)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@sqlite3_backup` | Состояние операции резервного копирования базы SQLite. † |
-| `nPage` | `int` | — |
+| `nPage` | `int` | Максимальное число страниц базы для копирования за этот шаг резервирования; отрицательное значение запрашивает все оставшиеся страницы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -357,9 +357,9 @@ db\sql\sqlite3\backup_step(input_p input_nPage)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
-| `arg3` | `const_void_ptr` | — |
-| `n` | `int` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
+| `arg3` | `const_void_ptr` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
+| `n` | `int` | Длина связываемого значения или заполненного нулями blob в байтах; текстовые API также задают соглашение об отрицательной длине для строки с завершающим нулём там, где оно поддержано. † |
 | `arg5` | `sqlite3_bind_blob_arg5_callback` | Обработчик освобождения связанных данных приложения. † |
 
 **Тип результата LMX:** `int`.
@@ -395,9 +395,9 @@ db\sql\sqlite3\bind_blob(input_arg1 input_arg2 input_arg3 input_n input_arg5)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
-| `arg3` | `const_void_ptr` | — |
-| `arg4` | `sqlite3_uint64` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
+| `arg3` | `const_void_ptr` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
+| `arg4` | `sqlite3_uint64` | Длина связываемого значения или заполненного нулями blob в байтах; текстовые API также задают соглашение об отрицательной длине для строки с завершающим нулём там, где оно поддержано. † |
 | `arg5` | `sqlite3_bind_blob64_arg5_callback` | Обработчик освобождения связанных данных приложения. † |
 
 **Тип результата LMX:** `int`.
@@ -429,8 +429,8 @@ db\sql\sqlite3\bind_blob64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
-| `arg3` | `double` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
+| `arg3` | `double` | Числовое значение для связывания с выбранным SQL-параметром. † |
 
 **Тип результата LMX:** `int`.
 
@@ -448,7 +448,7 @@ db\sql\sqlite3\bind_double(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:5061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5061) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5061) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95093)
 
 **По теме:** [DevDocs: sqlite3_bind_double](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_double](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -461,8 +461,8 @@ db\sql\sqlite3\bind_double(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
-| `arg3` | `int` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
+| `arg3` | `int` | Числовое значение для связывания с выбранным SQL-параметром. † |
 
 **Тип результата LMX:** `int`.
 
@@ -480,7 +480,7 @@ db\sql\sqlite3\bind_int(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:5062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5062) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5062) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95104)
 
 **По теме:** [DevDocs: sqlite3_bind_int](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_int](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -493,8 +493,8 @@ db\sql\sqlite3\bind_int(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
-| `arg3` | `sqlite3_int64` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
+| `arg3` | `sqlite3_int64` | Числовое значение для связывания с выбранным SQL-параметром. † |
 
 **Тип результата LMX:** `int`.
 
@@ -525,7 +525,7 @@ db\sql\sqlite3\bind_int64(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -543,7 +543,7 @@ db\sql\sqlite3\bind_null(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:5064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5064) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5064) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95149)
 
 **По теме:** [DevDocs: sqlite3_bind_null](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_null](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -591,7 +591,7 @@ db\sql\sqlite3\bind_parameter_count(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `zName` | `const_char_ptr` | — |
+| `zName` | `const_char_ptr` | Именованный SQL-параметр с префиксом имени, индекс связывания которого запрашивается. † |
 
 **Тип результата LMX:** `int`.
 
@@ -624,7 +624,7 @@ db\sql\sqlite3\bind_parameter_index(input_arg1 input_zName)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -649,7 +649,7 @@ db\sql\sqlite3\bind_parameter_name(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:95289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95289) · [sqlite3.h:5095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5095) · [sqlite3.h:5121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5121) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95289) · [sqlite3.h:5095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5095) · [sqlite3.h:5121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5121) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95295)
 
 **По теме:** [DevDocs: sqlite3_bind_parameter_name](https://devdocs.io/sqlite/c3ref/bind_parameter_name) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_parameter_name](https://www.sqlite.org/c3ref/bind_parameter_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -662,10 +662,10 @@ db\sql\sqlite3\bind_parameter_name(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
-| `arg3` | `@` | — |
-| `arg4` | `const_char_ptr` | — |
-| `arg5` | `sqlite3_bind_pointer_arg5_callback` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
+| `arg3` | `@` | Указатель приложения, сохраняемый как типизированное значение SQL pointer. † |
+| `arg4` | `const_char_ptr` | Строковое имя типа для маркировки или проверки значения указателя приложения. † |
+| `arg5` | `sqlite3_bind_pointer_arg5_callback` | Деструктор, вызываемый, когда SQLite больше не нужен связанный указатель приложения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -683,7 +683,7 @@ db\sql\sqlite3\bind_pointer(input_arg1 input_arg2 input_arg3 input_arg4 input_ar
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:5070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5070) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5070) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95159)
 
 **По теме:** [DevDocs: sqlite3_bind_pointer](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_pointer](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -696,9 +696,9 @@ db\sql\sqlite3\bind_pointer(input_arg1 input_arg2 input_arg3 input_arg4 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
-| `arg3` | `const_char_ptr` | — |
-| `arg4` | `int` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
+| `arg3` | `const_char_ptr` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
+| `arg4` | `int` | Длина связываемого значения или заполненного нулями blob в байтах; текстовые API также задают соглашение об отрицательной длине для строки с завершающим нулём там, где оно поддержано. † |
 | `arg5` | `sqlite3_bind_text_arg5_callback` | Обработчик освобождения связанных данных приложения. † |
 
 **Тип результата LMX:** `int`.
@@ -730,9 +730,9 @@ db\sql\sqlite3\bind_text(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
-| `arg3` | `const_void_ptr` | — |
-| `arg4` | `int` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
+| `arg3` | `const_void_ptr` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
+| `arg4` | `int` | Длина связываемого значения или заполненного нулями blob в байтах; текстовые API также задают соглашение об отрицательной длине для строки с завершающим нулём там, где оно поддержано. † |
 | `arg5` | `sqlite3_bind_text16_arg5_callback` | Обработчик освобождения связанных данных приложения. † |
 
 **Тип результата LMX:** `int`.
@@ -764,11 +764,11 @@ db\sql\sqlite3\bind_text16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
-| `arg3` | `const_char_ptr` | — |
-| `arg4` | `sqlite3_uint64` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
+| `arg3` | `const_char_ptr` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
+| `arg4` | `sqlite3_uint64` | Длина связываемого значения или заполненного нулями blob в байтах; текстовые API также задают соглашение об отрицательной длине для строки с завершающим нулём там, где оно поддержано. † |
 | `arg5` | `sqlite3_bind_text64_arg5_callback` | Обработчик освобождения связанных данных приложения. † |
-| `encoding` | `uchar` | — |
+| `encoding` | `uchar` | Код текстовой кодировки SQLite: UTF-8 или выбранный порядок байтов UTF-16. † |
 
 **Тип результата LMX:** `int`.
 
@@ -799,7 +799,7 @@ db\sql\sqlite3\bind_text64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
 | `arg3` | `@const_sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
 
 **Тип результата LMX:** `int`.
@@ -818,7 +818,7 @@ db\sql\sqlite3\bind_value(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:5069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5069) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:5069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5069) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95213) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
 **По теме:** [DevDocs: sqlite3_bind_value](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_value](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -831,8 +831,8 @@ db\sql\sqlite3\bind_value(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
-| `n` | `int` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
+| `n` | `int` | Длина связываемого значения или заполненного нулями blob в байтах; текстовые API также задают соглашение об отрицательной длине для строки с завершающим нулём там, где оно поддержано. † |
 
 **Тип результата LMX:** `int`.
 
@@ -850,7 +850,7 @@ db\sql\sqlite3\bind_zeroblob(input_arg1 input_arg2 input_n)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:5071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5071) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5071) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95247)
 
 **По теме:** [DevDocs: sqlite3_bind_zeroblob](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_zeroblob](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -863,8 +863,8 @@ db\sql\sqlite3\bind_zeroblob(input_arg1 input_arg2 input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `arg2` | `int` | — |
-| `arg3` | `sqlite3_uint64` | — |
+| `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
+| `arg3` | `sqlite3_uint64` | Длина связываемого значения или заполненного нулями blob в байтах; текстовые API также задают соглашение об отрицательной длине для строки с завершающим нулём там, где оно поддержано. † |
 
 **Тип результата LMX:** `int`.
 
@@ -882,7 +882,7 @@ db\sql\sqlite3\bind_zeroblob64(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:5072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5072) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5072) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95262)
 
 **По теме:** [DevDocs: sqlite3_bind_zeroblob64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_zeroblob64](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -968,10 +968,10 @@ db\sql\sqlite3\blob_close(input_arg1)
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
 | `zDb` | `const_char_ptr` | Имя подключённой базы SQLite. † |
-| `zTable` | `const_char_ptr` | — |
-| `zColumn` | `const_char_ptr` | — |
-| `iRow` | `sqlite3_int64` | — |
-| `flags` | `int` | — |
+| `zTable` | `const_char_ptr` | Имя SQL-таблицы с целевыми данными. † |
+| `zColumn` | `const_char_ptr` | Имя SQL-столбца с целевым blob. † |
+| `iRow` | `sqlite3_int64` | Rowid, идентифицирующий целевую строку базы. † |
+| `flags` | `int` | Признак открытия дескриптора инкрементального blob для записи вместо доступа только на чтение. † |
 | `ppBlob` | `@@sqlite3_blob` | Дескриптор поэтапного доступа к значению BLOB в SQLite. † |
 
 **Тип результата LMX:** `int`.
@@ -1042,7 +1042,7 @@ db\sql\sqlite3\blob_read(input_arg1 input_Z input_N input_iOffset)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_blob` | Дескриптор поэтапного доступа к значению BLOB в SQLite. † |
-| `arg2` | `sqlite3_int64` | — |
+| `arg2` | `sqlite3_int64` | Rowid, идентифицирующий целевую строку базы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1084,8 +1084,8 @@ db\sql\sqlite3\blob_reopen(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_blob` | Дескриптор поэтапного доступа к значению BLOB в SQLite. † |
-| `z` | `const_void_ptr` | — |
-| `n` | `int` | — |
+| `z` | `const_void_ptr` | Исходные байты для записи в открытый blob. † |
+| `n` | `int` | Число байтов для записи в blob. † |
 | `iOffset` | `int` | Смещение в BLOB для поэтапной операции ввода-вывода. † |
 
 **Тип результата LMX:** `int`.
@@ -1121,8 +1121,8 @@ db\sql\sqlite3\blob_write(input_arg1 input_z input_n input_iOffset)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `arg2` | `sqlite3_busy_handler_arg2_callback` | — |
-| `arg3` | `@` | — |
+| `arg2` | `sqlite3_busy_handler_arg2_callback` | Обработчик, решающий, повторять ли операцию с заблокированной базой. † |
+| `arg3` | `@` | Контекст приложения для обработчика повторов при занятости базы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1145,7 +1145,7 @@ db\sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:190166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190166) · [sqlite3.h:3009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3009) · [sqlite3.h:3068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3068) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:190166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190166) · [sqlite3.h:3009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3009) · [sqlite3.h:3068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3068) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:190170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190170)
 
 **По теме:** [DevDocs: sqlite3_busy_handler](https://devdocs.io/sqlite/c3ref/busy_handler) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_busy_handler](https://www.sqlite.org/c3ref/busy_handler.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1158,7 +1158,7 @@ db\sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `ms` | `int` | — |
+| `ms` | `int` | Запрошенная длительность ожидания или тайм-аута в миллисекундах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1193,7 +1193,7 @@ db\sql\sqlite3\busy_timeout(input_arg1 input_ms)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xEntryPoint` | `sqlite3_cancel_auto_extension_xEntryPoint_callback` | — |
+| `xEntryPoint` | `sqlite3_cancel_auto_extension_xEntryPoint_callback` | Точка входа инициализации расширения для добавления или удаления из автоматической инициализации соединений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1491,8 +1491,8 @@ db\sql\sqlite3\close_v2(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `arg2` | `@` | — |
-| `arg3` | `sqlite3_collation_needed_arg3_callback` | — |
+| `arg2` | `@` | Контекст приложения, передаваемый при запросе SQLite отсутствующего порядка сравнения. † |
+| `arg3` | `sqlite3_collation_needed_arg3_callback` | Обработчик запроса регистрации отсутствующего порядка сравнения текста в требуемой кодировке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1515,7 +1515,7 @@ db\sql\sqlite3\collation_needed(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:192227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192227) · [sqlite3.h:6792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6792) · [sqlite3.h:6819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6819) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:192227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192227) · [sqlite3.h:6792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6792) · [sqlite3.h:6819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6819) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:192231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192231)
 
 **По теме:** [DevDocs: sqlite3_collation_needed](https://devdocs.io/sqlite/c3ref/collation_needed) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_collation_needed](https://www.sqlite.org/c3ref/collation_needed.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1528,8 +1528,8 @@ db\sql\sqlite3\collation_needed(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `arg2` | `@` | — |
-| `arg3` | `sqlite3_collation_needed16_arg3_callback` | — |
+| `arg2` | `@` | Контекст приложения, передаваемый при запросе SQLite отсутствующего порядка сравнения. † |
+| `arg3` | `sqlite3_collation_needed16_arg3_callback` | Обработчик запроса регистрации отсутствующего порядка сравнения текста в требуемой кодировке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1549,7 +1549,7 @@ db\sql\sqlite3\collation_needed16(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:192248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192248) · [sqlite3.h:6824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6824) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:192248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192248) · [sqlite3.h:6824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6824) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:192252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192252)
 
 **По теме:** [DevDocs: sqlite3_collation_needed16](https://devdocs.io/sqlite/c3ref/collation_needed) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_collation_needed16](https://www.sqlite.org/c3ref/collation_needed.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2275,7 +2275,7 @@ db\sql\sqlite3\commit_hook(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Индекс параметра сборки SQLite для получения, начиная с нуля. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -2307,7 +2307,7 @@ db\sql\sqlite3\compileoption_get(input_N)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zOptName` | `const_char_ptr` | — |
+| `zOptName` | `const_char_ptr` | Имя параметра сборки, наличие которого проверяется. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2345,7 +2345,7 @@ db\sql\sqlite3\compileoption_used(input_zOptName)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sql` | `const_char_ptr` | — |
+| `sql` | `const_char_ptr` | Исходный SQL-текст для проверки либо объявления схемы виртуальной таблицы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2377,7 +2377,7 @@ db\sql\sqlite3\complete(input_sql)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sql` | `const_void_ptr` | — |
+| `sql` | `const_void_ptr` | Исходный SQL-текст для проверки либо объявления схемы виртуальной таблицы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2409,7 +2409,7 @@ db\sql\sqlite3\complete16(input_sql)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Код настройки или управления, определяющий смысл сопровождающих значений параметров. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -2480,10 +2480,10 @@ db\sql\sqlite3\context_db_handle(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zName` | `const_char_ptr` | — |
+| `zName` | `const_char_ptr` | Имя, под которым порядок сравнения текста регистрируется в SQLite. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
-| `pArg` | `@` | — |
-| `xCompare` | `sqlite3_create_collation_xCompare_callback` | — |
+| `pArg` | `@` | Контекст приложения для обработчика сравнения текста. † |
+| `xCompare` | `sqlite3_create_collation_xCompare_callback` | Обработчик сравнения двух закодированных текстовых значений для зарегистрированного порядка сопоставления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2518,10 +2518,10 @@ db\sql\sqlite3\create_collation(input_arg1 input_zName input_eTextRep input_pArg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zName` | `const_void_ptr` | — |
+| `zName` | `const_void_ptr` | Имя, под которым порядок сравнения текста регистрируется в SQLite. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
-| `pArg` | `@` | — |
-| `xCompare` | `sqlite3_create_collation16_xCompare_callback` | — |
+| `pArg` | `@` | Контекст приложения для обработчика сравнения текста. † |
+| `xCompare` | `sqlite3_create_collation16_xCompare_callback` | Обработчик сравнения двух закодированных текстовых значений для зарегистрированного порядка сопоставления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2554,10 +2554,10 @@ db\sql\sqlite3\create_collation16(input_arg1 input_zName input_eTextRep input_pA
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zName` | `const_char_ptr` | — |
+| `zName` | `const_char_ptr` | Имя, под которым порядок сравнения текста регистрируется в SQLite. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
-| `pArg` | `@` | — |
-| `xCompare` | `sqlite3_create_collation_v2_xCompare_callback` | — |
+| `pArg` | `@` | Контекст приложения для обработчика сравнения текста. † |
+| `xCompare` | `sqlite3_create_collation_v2_xCompare_callback` | Обработчик сравнения двух закодированных текстовых значений для зарегистрированного порядка сопоставления. † |
 | `xDestroy` | `sqlite3_create_collation_v2_xDestroy_callback` | Обработчик освобождения связанных данных приложения. † |
 
 **Тип результата LMX:** `int`.
@@ -2590,11 +2590,11 @@ db\sql\sqlite3\create_collation_v2(input_arg1 input_zName input_eTextRep input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zDatabase` | `const_char_ptr` | — |
-| `zJournal` | `const_char_ptr` | — |
-| `zWal` | `const_char_ptr` | — |
-| `nParam` | `int` | — |
-| `azParam` | `const_char_ptr_ptr` | — |
+| `zDatabase` | `const_char_ptr` | Имя файла базы для включения в объект имени файла VFS. † |
+| `zJournal` | `const_char_ptr` | Имя файла журнала отката, связанного с именем файла базы. † |
+| `zWal` | `const_char_ptr` | Имя файла журнала WAL, связанного с именем файла базы. † |
+| `nParam` | `int` | Число пар ключа и значения запроса URI, сохраняемых с именем файла. † |
+| `azParam` | `const_char_ptr_ptr` | Массив из 2*nParam строк с чередующимися ключами и значениями запроса URI. † |
 
 **Тип результата LMX:** `sqlite3_filename`.
 
@@ -2638,10 +2638,10 @@ db\sql\sqlite3\create_filename(input_zDatabase input_zJournal input_zWal input_n
 | `zFunctionName` | `const_char_ptr` | Имя SQL-функции, регистрируемой вызовом. † |
 | `nArg` | `int` | Количество аргументов SQL-функции приложения. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
-| `pApp` | `@` | — |
-| `xFunc` | `sqlite3_create_function_xFunc_callback` | — |
-| `xStep` | `sqlite3_create_function_xStep_callback` | — |
-| `xFinal` | `sqlite3_create_function_xFinal_callback` | — |
+| `pApp` | `@` | Контекст приложения, связанный с зарегистрированной SQL-функцией и доступный её обработчикам. † |
+| `xFunc` | `sqlite3_create_function_xFunc_callback` | Обработчик вычисления одного вызова скалярной SQL-функции. † |
+| `xStep` | `sqlite3_create_function_xStep_callback` | Обработчик добавления текущей входной строки в состояние агрегатной или оконной функции. † |
+| `xFinal` | `sqlite3_create_function_xFinal_callback` | Обработчик формирования окончательного результата агрегата и завершения его состояния. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2679,10 +2679,10 @@ db\sql\sqlite3\create_function(input_db input_zFunctionName input_nArg input_eTe
 | `zFunctionName` | `const_void_ptr` | Имя SQL-функции, регистрируемой вызовом. † |
 | `nArg` | `int` | Количество аргументов SQL-функции приложения. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
-| `pApp` | `@` | — |
-| `xFunc` | `sqlite3_create_function16_xFunc_callback` | — |
-| `xStep` | `sqlite3_create_function16_xStep_callback` | — |
-| `xFinal` | `sqlite3_create_function16_xFinal_callback` | — |
+| `pApp` | `@` | Контекст приложения, связанный с зарегистрированной SQL-функцией и доступный её обработчикам. † |
+| `xFunc` | `sqlite3_create_function16_xFunc_callback` | Обработчик вычисления одного вызова скалярной SQL-функции. † |
+| `xStep` | `sqlite3_create_function16_xStep_callback` | Обработчик добавления текущей входной строки в состояние агрегатной или оконной функции. † |
+| `xFinal` | `sqlite3_create_function16_xFinal_callback` | Обработчик формирования окончательного результата агрегата и завершения его состояния. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2716,10 +2716,10 @@ db\sql\sqlite3\create_function16(input_db input_zFunctionName input_nArg input_e
 | `zFunctionName` | `const_char_ptr` | Имя SQL-функции, регистрируемой вызовом. † |
 | `nArg` | `int` | Количество аргументов SQL-функции приложения. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
-| `pApp` | `@` | — |
-| `xFunc` | `sqlite3_create_function_v2_xFunc_callback` | — |
-| `xStep` | `sqlite3_create_function_v2_xStep_callback` | — |
-| `xFinal` | `sqlite3_create_function_v2_xFinal_callback` | — |
+| `pApp` | `@` | Контекст приложения, связанный с зарегистрированной SQL-функцией и доступный её обработчикам. † |
+| `xFunc` | `sqlite3_create_function_v2_xFunc_callback` | Обработчик вычисления одного вызова скалярной SQL-функции. † |
+| `xStep` | `sqlite3_create_function_v2_xStep_callback` | Обработчик добавления текущей входной строки в состояние агрегатной или оконной функции. † |
+| `xFinal` | `sqlite3_create_function_v2_xFinal_callback` | Обработчик формирования окончательного результата агрегата и завершения его состояния. † |
 | `xDestroy` | `sqlite3_create_function_v2_xDestroy_callback` | Обработчик освобождения связанных данных приложения. † |
 
 **Тип результата LMX:** `int`.
@@ -2823,11 +2823,11 @@ db\sql\sqlite3\create_module_v2(input_db input_zName input_p input_pClientData i
 | `zFunctionName` | `const_char_ptr` | Имя SQL-функции, регистрируемой вызовом. † |
 | `nArg` | `int` | Количество аргументов SQL-функции приложения. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
-| `pApp` | `@` | — |
-| `xStep` | `sqlite3_create_window_function_xStep_callback` | — |
-| `xFinal` | `sqlite3_create_window_function_xFinal_callback` | — |
-| `xValue` | `sqlite3_create_window_function_xValue_callback` | — |
-| `xInverse` | `sqlite3_create_window_function_xInverse_callback` | — |
+| `pApp` | `@` | Контекст приложения, связанный с зарегистрированной SQL-функцией и доступный её обработчикам. † |
+| `xStep` | `sqlite3_create_window_function_xStep_callback` | Обработчик добавления текущей входной строки в состояние агрегатной или оконной функции. † |
+| `xFinal` | `sqlite3_create_window_function_xFinal_callback` | Обработчик формирования окончательного результата агрегата и завершения его состояния. † |
+| `xValue` | `sqlite3_create_window_function_xValue_callback` | Обработчик выдачи текущего результата оконного агрегата без завершения его состояния. † |
+| `xInverse` | `sqlite3_create_window_function_xInverse_callback` | Обработчик удаления выходящей строки из текущего оконного агрегата. † |
 | `xDestroy` | `sqlite3_create_window_function_xDestroy_callback` | Обработчик освобождения связанных данных приложения. † |
 
 **Тип результата LMX:** `int`.
@@ -2893,7 +2893,7 @@ db\sql\sqlite3\data_count(input_pStmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | Имя файла, полученное по договору имён VFS SQLite и определяющее его нижележащий файловый объект базы. † |
 
 **Тип результата LMX:** `@sqlite3_file`.
 
@@ -2917,7 +2917,7 @@ db\sql\sqlite3\database_file_object(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:64106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L64106) · [sqlite3.h:4144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4144) · [sqlite3.h:4161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4161)
+Источник: [sqlite3.c:64106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L64106) · [sqlite3.h:4144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4144) · [sqlite3.h:4161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4161) · [sqlite3.c:64111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L64111)
 
 **По теме:** [DevDocs: sqlite3_database_file_object](https://devdocs.io/sqlite/c3ref/database_file_object) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_database_file_object](https://www.sqlite.org/c3ref/database_file_object.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2965,7 +2965,7 @@ db\sql\sqlite3\db_cacheflush(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `op` | `int` | — |
+| `op` | `int` | Код настройки или управления, определяющий смысл сопровождающих значений параметров. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -2995,7 +2995,7 @@ SQLITE_API int sqlite3_db_config ( sqlite3 * , int op , ... )
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zDbName` | `const_char_ptr` | — |
+| `zDbName` | `const_char_ptr` | Имя подключённой базы или схемы, например main или temp. † |
 
 **Тип результата LMX:** `sqlite3_filename`.
 
@@ -3102,7 +3102,7 @@ db\sql\sqlite3\db_mutex(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `N` | `int` | — |
+| `N` | `int` | Индекс подключённой базы в соединении, начиная с нуля. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -3138,7 +3138,7 @@ db\sql\sqlite3\db_name(input_db input_N)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zDbName` | `const_char_ptr` | — |
+| `zDbName` | `const_char_ptr` | Имя подключённой базы или схемы, например main или temp. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3279,7 +3279,7 @@ db\sql\sqlite3\db_status64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zSQL` | `const_char_ptr` | — |
+| `zSQL` | `const_char_ptr` | Исходный SQL-текст для проверки либо объявления схемы виртуальной таблицы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3389,7 +3389,7 @@ db\sql\sqlite3\drop_modules(input_db input_azKeep)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `onoff` | `int` | — |
+| `onoff` | `int` | Признак включения загрузки расширений или расширенных кодов результата согласно выбранной операции. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3424,7 +3424,7 @@ db\sql\sqlite3\enable_load_extension(input_db input_onoff)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Признак использования общих кэшей SQLite последующими соединениями. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3450,7 +3450,7 @@ db\sql\sqlite3\enable_shared_cache(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:72819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L72819) · [sqlite3.h:7343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7343) · [sqlite3.h:7387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7387)
+Источник: [sqlite3.c:72819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L72819) · [sqlite3.h:7343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7343) · [sqlite3.h:7387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7387) · [sqlite3.c:72826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L72826)
 
 **По теме:** [DevDocs: sqlite3_enable_shared_cache](https://devdocs.io/sqlite/c3ref/enable_shared_cache) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_enable_shared_cache](https://www.sqlite.org/c3ref/enable_shared_cache.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3593,7 +3593,7 @@ db\sql\sqlite3\error_offset(input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Код результата или ошибки SQLite для описания или сообщения. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -3613,7 +3613,7 @@ db\sql\sqlite3\errstr(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:191245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191245) · [sqlite3.h:4285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4285)
+Источник: [sqlite3.c:191245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191245) · [sqlite3.h:4285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4285) · [sqlite3.c:191250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191250)
 
 **По теме:** [DevDocs: sqlite3_errstr](https://devdocs.io/sqlite/c3ref/errcode) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_errstr](https://www.sqlite.org/c3ref/errcode.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3756,7 +3756,7 @@ db\sql\sqlite3\extended_errcode(input_db)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `onoff` | `int` | — |
+| `onoff` | `int` | Признак включения загрузки расширений или расширенных кодов результата согласно выбранной операции. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3791,9 +3791,9 @@ db\sql\sqlite3\extended_result_codes(input_arg1 input_onoff)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zDbName` | `const_char_ptr` | — |
-| `op` | `int` | — |
-| `arg4` | `@` | — |
+| `zDbName` | `const_char_ptr` | Имя подключённой базы или схемы, например main или temp. † |
+| `op` | `int` | Код управляющей операции VFS, выбирающий запрошенную операцию файла. † |
+| `arg4` | `@` | Память параметра или значения конкретной операции, трактуемая согласно коду управления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3815,7 +3815,7 @@ db\sql\sqlite3\file_control(input_arg1 input_zDbName input_op input_arg4)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:192572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192572) · [sqlite3.h:8668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8668) · [sqlite3.h:8709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8709) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:192572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192572) · [sqlite3.h:8668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8668) · [sqlite3.h:8709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8709) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:192575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192575)
 
 **По теме:** [DevDocs: sqlite3_file_control](https://devdocs.io/sqlite/c3ref/file_control) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_file_control](https://www.sqlite.org/c3ref/file_control.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3827,7 +3827,7 @@ db\sql\sqlite3\file_control(input_arg1 input_zDbName input_op input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | — |
+| `arg1` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -3859,7 +3859,7 @@ db\sql\sqlite3\filename_database(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | — |
+| `arg1` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -3879,8 +3879,6 @@ db\sql\sqlite3\filename_journal(input_arg1)
 
 Источник: [sqlite3.h:4141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4141)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: sqlite3_filename_journal](https://devdocs.io/sqlite/c3ref/filename_database) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_filename_journal](https://www.sqlite.org/c3ref/filename_database.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 
@@ -3891,7 +3889,7 @@ db\sql\sqlite3\filename_journal(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | — |
+| `arg1` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -3910,8 +3908,6 @@ db\sql\sqlite3\filename_wal(input_arg1)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [sqlite3.h:4142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4142)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: sqlite3_filename_wal](https://devdocs.io/sqlite/c3ref/filename_database) · [Википедия: Упреждающая журнализация](https://ru.wikipedia.org/wiki/%D0%A3%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%89%D0%B0%D1%8F_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_filename_wal](https://www.sqlite.org/c3ref/filename_database.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3963,7 +3959,7 @@ db\sql\sqlite3\finalize(input_pStmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Существующий блок памяти SQLite, размер которого запрашивается, изменяется либо который освобождается. † |
 
 ```c
 SQLITE_API void sqlite3_free ( void * )
@@ -3981,7 +3977,7 @@ db\sql\sqlite3\free(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:32214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32214) · [sqlite3.h:3338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3338)
+Источник: [sqlite3.c:32214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32214) · [sqlite3.h:3338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3338) · [sqlite3.c:32217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32217)
 
 **По теме:** [DevDocs: sqlite3_free](https://devdocs.io/sqlite/c3ref/free) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_free](https://www.sqlite.org/c3ref/free.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3993,7 +3989,7 @@ db\sql\sqlite3\free(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | — |
+| `arg1` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
 
 ```c
 SQLITE_API void sqlite3_free_filename ( sqlite3_filename )
@@ -4010,8 +4006,6 @@ db\sql\sqlite3\free_filename(input_arg1)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [sqlite3.h:4215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4215)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: sqlite3_free_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_free_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4089,7 +4083,7 @@ db\sql\sqlite3\get_autocommit(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `N` | `int` | — |
+| `N` | `int` | Индекс аргумента SQL-функции, вспомогательные данные которого используются, начиная с нуля. † |
 
 **Тип результата LMX:** `@`.
 
@@ -4131,7 +4125,7 @@ db\sql\sqlite3\get_auxdata(input_arg1 input_N)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Имя связи прикладных данных для получения из соединения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -4153,7 +4147,7 @@ db\sql\sqlite3\get_clientdata(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:192269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192269) · [sqlite3.h:6402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6402) · [sqlite3.h:6460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6460) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:192269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192269) · [sqlite3.h:6402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6402) · [sqlite3.h:6460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6460) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:192272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192272)
 
 **По теме:** [DevDocs: sqlite3_get_clientdata](https://devdocs.io/sqlite/c3ref/get_clientdata) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_get_clientdata](https://www.sqlite.org/c3ref/get_clientdata.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4232,7 +4226,7 @@ db\sql\sqlite3\global_recover()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `sqlite3_int64` | — |
+| `N` | `sqlite3_int64` | Предел выделения памяти в байтах для выбранной операции жёсткого или мягкого ограничения кучи. † |
 
 **Тип результата LMX:** `sqlite3_int64`.
 
@@ -4264,7 +4258,7 @@ db\sql\sqlite3\hard_heap_limit64(input_N)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sql` | `const_char_ptr` | — |
+| `sql` | `const_char_ptr` | Исходный SQL-текст для проверки либо объявления схемы виртуальной таблицы. † |
 
 **Тип результата LMX:** `sqlite3_int64`.
 
@@ -4390,8 +4384,8 @@ db\sql\sqlite3\is_interrupted(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `int` | — |
+| `arg1` | `const_char_ptr` | Текст токена для проверки в наборе ключевых слов SQLite. † |
+| `arg2` | `int` | Длина текста токена в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4409,9 +4403,7 @@ db\sql\sqlite3\keyword_check(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:8829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8829)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:8829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8829) · [sqlite3.c:187122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L187122)
 
 **По теме:** [DevDocs: sqlite3_keyword_check](https://devdocs.io/sqlite/c3ref/keyword_check) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_keyword_check](https://www.sqlite.org/c3ref/keyword_check.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4453,9 +4445,9 @@ db\sql\sqlite3\keyword_count()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `const_char_ptr_ptr` | — |
-| `arg3` | `@int` | — |
+| `arg1` | `int` | Индекс с нуля ключевого слова SQLite для получения. † |
+| `arg2` | `const_char_ptr_ptr` | Принимает указатель текста выбранного ключевого слова. † |
+| `arg3` | `@int` | Принимает длину выбранного ключевого слова в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4473,9 +4465,7 @@ db\sql\sqlite3\keyword_name(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:8828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8828)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:8828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8828) · [sqlite3.c:187114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L187114)
 
 **По теме:** [DevDocs: sqlite3_keyword_name](https://devdocs.io/sqlite/c3ref/keyword_check) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_keyword_name](https://www.sqlite.org/c3ref/keyword_check.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4590,8 +4580,8 @@ db\sql\sqlite3\libversion_number()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `id` | `int` | — |
-| `newVal` | `int` | — |
+| `id` | `int` | Категория SQLITE_LIMIT_*, предел ресурса которой запрашивается или изменяется для соединения. † |
+| `newVal` | `int` | Новое значение предела; отрицательное значение лишь запрашивает предел без изменения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4667,7 +4657,7 @@ db\sql\sqlite3\load_extension(input_db input_zFile input_zProc input_pzErrMsg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iErrCode` | `int` | — |
+| `iErrCode` | `int` | Код результата или ошибки SQLite для описания или сообщения. † |
 | `zFormat` | `const_char_ptr` | Строка формата для формирования результата SQL или текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
@@ -4761,9 +4751,9 @@ db\sql\sqlite3\malloc64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_memory_alarm_arg1_callback` | — |
-| `arg2` | `@` | — |
-| `arg3` | `sqlite3_int64` | — |
+| `arg1` | `sqlite3_memory_alarm_arg1_callback` | Прежний обработчик предупреждения памяти; данная устаревшая реализация игнорирует его и возвращает SQLITE_OK. † |
+| `arg2` | `@` | Прежний прикладной контекст предупреждения памяти; игнорируется данной пустой реализацией. † |
+| `arg3` | `sqlite3_int64` | Прежний порог предупреждения памяти; игнорируется данной пустой реализацией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4783,8 +4773,6 @@ db\sql\sqlite3\memory_alarm(input_arg1 input_arg2 input_arg3)
 
 Источник: [sqlite3.h:6057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6057)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 
@@ -4795,7 +4783,7 @@ db\sql\sqlite3\memory_alarm(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resetFlag` | `int` | — |
+| `resetFlag` | `int` | Признак сброса сообщённого максимума или счётчика после чтения. † |
 
 **Тип результата LMX:** `sqlite3_int64`.
 
@@ -4859,7 +4847,7 @@ db\sql\sqlite3\memory_used()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | Шаблон формата printf SQLite для формируемой строки. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -4888,7 +4876,7 @@ SQLITE_API char * sqlite3_mprintf ( const char * , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Существующий блок памяти SQLite, размер которого запрашивается, изменяется либо который освобождается. † |
 
 **Тип результата LMX:** `sqlite3_uint64`.
 
@@ -4906,9 +4894,7 @@ db\sql\sqlite3\msize(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:3339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3339)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:3339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3339) · [sqlite3.c:32208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32208)
 
 **По теме:** [DevDocs: sqlite3_msize](https://devdocs.io/sqlite/c3ref/free) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_msize](https://www.sqlite.org/c3ref/free.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4920,7 +4906,7 @@ db\sql\sqlite3\msize(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Вид мьютекса SQLite или идентификатор статического мьютекса для получения. † |
 
 **Тип результата LMX:** `@sqlite3_mutex`.
 
@@ -4942,7 +4928,7 @@ db\sql\sqlite3\mutex_alloc(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:30657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30657) · [sqlite3.h:8398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8398) · [sqlite3.h:8507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8507)
+Источник: [sqlite3.c:30657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30657) · [sqlite3.h:8398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8398) · [sqlite3.h:8507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8507) · [sqlite3.c:30660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30660)
 
 **По теме:** [DevDocs: sqlite3_mutex_alloc](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_mutex_alloc](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5376,8 +5362,8 @@ db\sql\sqlite3\os_init()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zFuncName` | `const_char_ptr` | — |
-| `nArg` | `int` | — |
+| `zFuncName` | `const_char_ptr` | Имя функции SQL, реализация которой может предоставляться виртуальной таблицей. † |
+| `nArg` | `int` | Число аргументов SQL перегружаемой сигнатуры функции. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5725,8 +5711,8 @@ db\sql\sqlite3\preupdate_depth(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `xPreUpdate` | `sqlite3_preupdate_hook_xPreUpdate_callback` | — |
-| `arg3` | `@` | — |
+| `xPreUpdate` | `sqlite3_preupdate_hook_xPreUpdate_callback` | Обработчик уведомления перед вставкой, изменением либо удалением строки базы. † |
+| `arg3` | `@` | Контекст приложения для обработчика перед изменением строки. † |
 
 **Тип результата LMX:** `@`.
 
@@ -5759,7 +5745,7 @@ db\sql\sqlite3\preupdate_hook(input_db input_xPreUpdate input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Номер столбца с нуля, новое или старое значение которого запрашивается в обработчике перед изменением. † |
 | `arg3` | `@@sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
 
 **Тип результата LMX:** `int`.
@@ -5780,7 +5766,7 @@ db\sql\sqlite3\preupdate_new(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:95718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95718) · [sqlite3.h:11003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11003) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.c:95718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95718) · [sqlite3.h:11003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11003) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:95722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95722) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
 **По теме:** [DevDocs: sqlite3_preupdate_new](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_preupdate_new](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5793,7 +5779,7 @@ db\sql\sqlite3\preupdate_new(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Номер столбца с нуля, новое или старое значение которого запрашивается в обработчике перед изменением. † |
 | `arg3` | `@@sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
 
 **Тип результата LMX:** `int`.
@@ -5814,7 +5800,7 @@ db\sql\sqlite3\preupdate_old(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:95558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95558) · [sqlite3.h:11000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11000) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.c:95558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95558) · [sqlite3.h:11000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11000) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:95562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95562) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
 **По теме:** [DevDocs: sqlite3_preupdate_old](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_preupdate_old](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5827,8 +5813,8 @@ db\sql\sqlite3\preupdate_old(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `xProfile` | `sqlite3_profile_xProfile_callback` | — |
-| `arg3` | `@` | — |
+| `xProfile` | `sqlite3_profile_xProfile_callback` | Обработчик завершения инструкции, получающий её SQL и длительность выполнения. † |
+| `arg3` | `@` | Контекст приложения для обработчика профилирования инструкций. † |
 
 **Тип результата LMX:** `@`.
 
@@ -5859,9 +5845,9 @@ db\sql\sqlite3\profile(input_arg1 input_xProfile input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `arg2` | `int` | — |
-| `arg3` | `sqlite3_progress_handler_arg3_callback` | — |
-| `arg4` | `@` | — |
+| `arg2` | `int` | Приблизительное число инструкций виртуальной машины между вызовами обработчика прогресса. † |
+| `arg3` | `sqlite3_progress_handler_arg3_callback` | Периодический обработчик прогресса; ненулевой результат запрашивает прерывание. † |
+| `arg4` | `@` | Контекст приложения для обработчика прогресса. † |
 
 ```c
 SQLITE_API void sqlite3_progress_handler ( sqlite3 * , int , int ( * ) ( void * ) , void * )
@@ -5883,7 +5869,7 @@ db\sql\sqlite3\progress_handler(input_arg1 input_arg2 input_arg3 input_arg4)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:190191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190191) · [sqlite3.h:3709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3709) · [sqlite3.h:3748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3748) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:190191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190191) · [sqlite3.h:3709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3709) · [sqlite3.h:3748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3748) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:190196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190196)
 
 **По теме:** [DevDocs: sqlite3_progress_handler](https://devdocs.io/sqlite/c3ref/progress_handler) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_progress_handler](https://www.sqlite.org/c3ref/progress_handler.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5895,8 +5881,8 @@ db\sql\sqlite3\progress_handler(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
-| `P` | `@` | — |
+| `N` | `int` | Число записываемых псевдослучайных байтов. † |
+| `P` | `@` | Место записи сформированных псевдослучайных байтов. † |
 
 ```c
 SQLITE_API void sqlite3_randomness ( int N , void * P )
@@ -5928,7 +5914,7 @@ db\sql\sqlite3\randomness(input_N input_P)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Существующий блок памяти SQLite, размер которого запрашивается, изменяется либо который освобождается. † |
 | `arg2` | `int` | Размер запрошенного выделения памяти. † |
 
 **Тип результата LMX:** `@`.
@@ -5961,7 +5947,7 @@ db\sql\sqlite3\realloc(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Существующий блок памяти SQLite, размер которого запрашивается, изменяется либо который освобождается. † |
 | `arg2` | `sqlite3_uint64` | Размер запрошенного выделения памяти. † |
 
 **Тип результата LMX:** `@`.
@@ -5992,7 +5978,7 @@ db\sql\sqlite3\realloc64(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Запрошенное число освобождаемых байтов кэша. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6016,7 +6002,7 @@ db\sql\sqlite3\release_memory(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:31844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31844) · [sqlite3.h:7389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7389) · [sqlite3.h:7403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7403)
+Источник: [sqlite3.c:31844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31844) · [sqlite3.h:7389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7389) · [sqlite3.h:7403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7403) · [sqlite3.c:31849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31849)
 
 **По теме:** [DevDocs: sqlite3_release_memory](https://devdocs.io/sqlite/c3ref/release_memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_release_memory](https://www.sqlite.org/c3ref/release_memory.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6098,8 +6084,8 @@ db\sql\sqlite3\reset_auto_extension()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_void_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_void_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_blob_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
 
 ```c
@@ -6131,8 +6117,8 @@ db\sql\sqlite3\result_blob(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_void_ptr` | — |
-| `arg3` | `sqlite3_uint64` | — |
+| `arg2` | `const_void_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg3` | `sqlite3_uint64` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_blob64_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
 
 ```c
@@ -6162,7 +6148,7 @@ db\sql\sqlite3\result_blob64(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `double` | — |
+| `arg2` | `double` | Числовое значение, возвращаемое SQL-функцией. † |
 
 ```c
 SQLITE_API void sqlite3_result_double ( sqlite3_context * , double )
@@ -6178,7 +6164,7 @@ db\sql\sqlite3\result_double(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:6639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6639) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.h:6639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6639) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93740)
 
 **По теме:** [DevDocs: sqlite3_result_double](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_double](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6191,8 +6177,8 @@ db\sql\sqlite3\result_double(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_char_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 
 ```c
 SQLITE_API void sqlite3_result_error ( sqlite3_context * , const char * , int )
@@ -6208,7 +6194,7 @@ db\sql\sqlite3\result_error(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:6640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6640) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.h:6640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6640) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93747)
 
 **По теме:** [DevDocs: sqlite3_result_error](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_error](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6221,8 +6207,8 @@ db\sql\sqlite3\result_error(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_void_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_void_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 
 ```c
 SQLITE_API void sqlite3_result_error16 ( sqlite3_context * , const void * , int )
@@ -6238,7 +6224,7 @@ db\sql\sqlite3\result_error16(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:6641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6641) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.h:6641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6641) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93756)
 
 **По теме:** [DevDocs: sqlite3_result_error16](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_error16](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6251,7 +6237,7 @@ db\sql\sqlite3\result_error16(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Код ошибки SQLite для сообщения о результате вычисления SQL-функции. † |
 
 ```c
 SQLITE_API void sqlite3_result_error_code ( sqlite3_context * , int )
@@ -6267,7 +6253,7 @@ db\sql\sqlite3\result_error_code(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:6644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6644) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.h:6644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6644) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93937)
 
 **По теме:** [DevDocs: sqlite3_result_error_code](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_error_code](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6340,7 +6326,7 @@ db\sql\sqlite3\result_error_toobig(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Числовое значение, возвращаемое SQL-функцией. † |
 
 ```c
 SQLITE_API void sqlite3_result_int ( sqlite3_context * , int )
@@ -6356,7 +6342,7 @@ db\sql\sqlite3\result_int(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:6645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6645) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.h:6645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6645) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93765)
 
 **По теме:** [DevDocs: sqlite3_result_int](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_int](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6369,7 +6355,7 @@ db\sql\sqlite3\result_int(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `sqlite3_int64` | — |
+| `arg2` | `sqlite3_int64` | Числовое значение, возвращаемое SQL-функцией. † |
 
 ```c
 SQLITE_API void sqlite3_result_int64 ( sqlite3_context * , sqlite3_int64 )
@@ -6426,9 +6412,9 @@ db\sql\sqlite3\result_null(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `@` | — |
-| `arg3` | `const_char_ptr` | — |
-| `arg4` | `sqlite3_result_pointer_arg4_callback` | — |
+| `arg2` | `@` | Указатель приложения, сохраняемый как типизированное значение SQL pointer. † |
+| `arg3` | `const_char_ptr` | Строковое имя типа для маркировки или проверки значения указателя приложения. † |
+| `arg4` | `sqlite3_result_pointer_arg4_callback` | Деструктор, вызываемый, когда SQLite больше не нужен связанный указатель приложения. † |
 
 ```c
 SQLITE_API void sqlite3_result_pointer ( sqlite3_context * , void * , const char * , void ( * ) ( void * ) )
@@ -6444,7 +6430,7 @@ db\sql\sqlite3\result_pointer(input_arg1 input_arg2 input_arg3 input_arg4)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:6655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6655) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.h:6655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6655) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93786)
 
 **По теме:** [DevDocs: sqlite3_result_pointer](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_pointer](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6458,7 +6444,7 @@ db\sql\sqlite3\result_pointer(input_arg1 input_arg2 input_arg3 input_arg4)
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
 | `arg2` | `@sqlite3_str` | Динамически формируемая строка SQLite и состояние её дополнения. † |
-| `arg3` | `int` | — |
+| `arg3` | `int` | Режим владения, управляющий сохранением или потреблением переданного строкового результата SQLite. † |
 
 ```c
 SQLITE_API void sqlite3_result_str ( sqlite3_context * , sqlite3_str * , int )
@@ -6509,7 +6495,7 @@ db\sql\sqlite3\result_str(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `uint` | — |
+| `arg2` | `uint` | Определённая приложением метка подтипа, присоединяемая к значению результата SQL. † |
 
 ```c
 SQLITE_API void sqlite3_result_subtype ( sqlite3_context * , unsigned int )
@@ -6527,7 +6513,7 @@ db\sql\sqlite3\result_subtype(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:6660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6660) · [sqlite3.h:6686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6686) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.h:6660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6660) · [sqlite3.h:6686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6686) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93805)
 
 **По теме:** [DevDocs: sqlite3_result_subtype](https://devdocs.io/sqlite/c3ref/result_subtype) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_subtype](https://www.sqlite.org/c3ref/result_subtype.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6540,8 +6526,8 @@ db\sql\sqlite3\result_subtype(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_char_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_text_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
 
 ```c
@@ -6571,8 +6557,8 @@ db\sql\sqlite3\result_text(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_void_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_void_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_text16_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
 
 ```c
@@ -6602,8 +6588,8 @@ db\sql\sqlite3\result_text16(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_void_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_void_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_text16be_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
 
 ```c
@@ -6633,8 +6619,8 @@ db\sql\sqlite3\result_text16be(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_void_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_void_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_text16le_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
 
 ```c
@@ -6664,10 +6650,10 @@ db\sql\sqlite3\result_text16le(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `z` | `const_char_ptr` | — |
-| `n` | `sqlite3_uint64` | — |
+| `z` | `const_char_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `n` | `sqlite3_uint64` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_text64_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
-| `encoding` | `uchar` | — |
+| `encoding` | `uchar` | Код текстовой кодировки SQLite: UTF-8 или выбранный порядок байтов UTF-16. † |
 
 ```c
 SQLITE_API void sqlite3_result_text64 ( sqlite3_context * , const char * z , sqlite3_uint64 n , void ( * ) ( void * ) , unsigned char encoding )
@@ -6725,7 +6711,7 @@ db\sql\sqlite3\result_value(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `n` | `int` | — |
+| `n` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 
 ```c
 SQLITE_API void sqlite3_result_zeroblob ( sqlite3_context * , int n )
@@ -6754,7 +6740,7 @@ db\sql\sqlite3\result_zeroblob(input_arg1 input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `n` | `sqlite3_uint64` | — |
+| `n` | `sqlite3_uint64` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6817,9 +6803,9 @@ db\sql\sqlite3\rollback_hook(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zGeom` | `const_char_ptr` | — |
-| `xGeom` | `sqlite3_rtree_geometry_callback_xGeom_callback` | — |
-| `pContext` | `@` | — |
+| `zGeom` | `const_char_ptr` | Имя SQL для регистрации геометрической проверки R-tree. † |
+| `xGeom` | `sqlite3_rtree_geometry_callback_xGeom_callback` | Обработчик геометрической проверки оператора MATCH дерева R-tree. † |
+| `pContext` | `@` | Контекст приложения, связанный с обработчиком геометрии R-tree. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6923,7 +6909,7 @@ db\sql\sqlite3\serialize(input_db input_zSchema input_piSize input_mFlags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `xAuth` | `sqlite3_set_authorizer_xAuth_callback` | — |
+| `xAuth` | `sqlite3_set_authorizer_xAuth_callback` | Обработчик разрешения операций SQL при подготовке инструкции. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.
@@ -7001,9 +6987,9 @@ db\sql\sqlite3\set_authorizer(input_arg1 input_xAuth input_pUserData)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `N` | `int` | — |
-| `arg3` | `@` | — |
-| `arg4` | `sqlite3_set_auxdata_arg4_callback` | — |
+| `N` | `int` | Индекс аргумента SQL-функции, вспомогательные данные которого используются, начиная с нуля. † |
+| `arg3` | `@` | Кэшированные данные приложения, связываемые с выбранным аргументом SQL-функции. † |
+| `arg4` | `sqlite3_set_auxdata_arg4_callback` | Деструктор кэшированных данных аргумента SQL-функции. † |
 
 ```c
 SQLITE_API void sqlite3_set_auxdata ( sqlite3_context * , int N , void * , void ( * ) ( void * ) )
@@ -7021,7 +7007,7 @@ db\sql\sqlite3\set_auxdata(input_arg1 input_N input_arg3 input_arg4)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:94500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94500) · [sqlite3.h:6400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6400) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.c:94500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94500) · [sqlite3.h:6400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6400) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:94511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94511)
 
 **По теме:** [DevDocs: sqlite3_set_auxdata](https://devdocs.io/sqlite/c3ref/get_auxdata) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_set_auxdata](https://www.sqlite.org/c3ref/get_auxdata.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7067,8 +7053,8 @@ db\sql\sqlite3\set_clientdata(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `errcode` | `int` | — |
-| `zErrMsg` | `const_char_ptr` | — |
+| `errcode` | `int` | Код результата или ошибки SQLite для описания или сообщения. † |
+| `zErrMsg` | `const_char_ptr` | Диагностическое сообщение об ошибке для связывания с соединением. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7107,7 +7093,7 @@ db\sql\sqlite3\set_errmsg(input_db input_errcode input_zErrMsg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `arg2` | `sqlite3_int64` | — |
+| `arg2` | `sqlite3_int64` | Rowid, идентифицирующий целевую строку базы. † |
 
 ```c
 SQLITE_API void sqlite3_set_last_insert_rowid ( sqlite3 * , sqlite3_int64 )
@@ -7127,7 +7113,7 @@ db\sql\sqlite3\set_last_insert_rowid(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:189498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189498) · [sqlite3.h:2797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2797) · [sqlite3.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2805) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:189498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189498) · [sqlite3.h:2797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2797) · [sqlite3.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2805) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:189501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189501)
 
 **По теме:** [DevDocs: sqlite3_set_last_insert_rowid](https://devdocs.io/sqlite/c3ref/set_last_insert_rowid) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_set_last_insert_rowid](https://www.sqlite.org/c3ref/set_last_insert_rowid.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7140,8 +7126,8 @@ db\sql\sqlite3\set_last_insert_rowid(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `ms` | `int` | — |
-| `flags` | `int` | — |
+| `ms` | `int` | Запрошенная длительность ожидания или тайм-аута в миллисекундах. † |
+| `flags` | `int` | Флаги настройки тайм-аута блокирующих захватов SQLite. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7205,7 +7191,7 @@ db\sql\sqlite3\shutdown()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Запрошенная длительность ожидания или тайм-аута в миллисекундах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7227,7 +7213,7 @@ db\sql\sqlite3\sleep(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:192543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192543) · [sqlite3.h:6840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6840) · [sqlite3.h:6864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6864)
+Источник: [sqlite3.c:192543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192543) · [sqlite3.h:6840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6840) · [sqlite3.h:6864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6864) · [sqlite3.c:192546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192546)
 
 **По теме:** [DevDocs: sqlite3_sleep](https://devdocs.io/sqlite/c3ref/sleep) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_sleep](https://www.sqlite.org/c3ref/sleep.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7239,8 +7225,8 @@ db\sql\sqlite3\sleep(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p1` | `@sqlite3_snapshot` | — |
-| `p2` | `@sqlite3_snapshot` | — |
+| `p1` | `@sqlite3_snapshot` | Один из объектов снимков WAL, относительный возраст которых сравнивается. † |
+| `p2` | `@sqlite3_snapshot` | Один из объектов снимков WAL, относительный возраст которых сравнивается. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7275,7 +7261,7 @@ db\sql\sqlite3\snapshot_cmp(input_p1 input_p2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@sqlite3_snapshot` | — |
+| `arg1` | `@sqlite3_snapshot` | Снимок WAL, фиксирующий состояние чтения базы для открытия либо освобождения. † |
 
 ```c
 SQLITE_API void sqlite3_snapshot_free ( sqlite3_snapshot * )
@@ -7295,7 +7281,7 @@ db\sql\sqlite3\snapshot_free(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:193566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193566) · [sqlite3.h:11150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11150) · [sqlite3.h:11161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11161)
+Источник: [sqlite3.c:193566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193566) · [sqlite3.h:11150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11150) · [sqlite3.h:11161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11161) · [sqlite3.c:193569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193569)
 
 **По теме:** [DevDocs: sqlite3_snapshot_free](https://devdocs.io/sqlite/c3ref/snapshot_free) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_snapshot_free](https://www.sqlite.org/c3ref/snapshot_free.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7308,8 +7294,8 @@ db\sql\sqlite3\snapshot_free(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zSchema` | `const_char_ptr` | — |
-| `ppSnapshot` | `@@sqlite3_snapshot` | — |
+| `zSchema` | `const_char_ptr` | Имя подключённой базы или схемы, например main или temp. † |
+| `ppSnapshot` | `@@sqlite3_snapshot` | Принимает снимок WAL текущего состояния чтения базы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7345,8 +7331,8 @@ db\sql\sqlite3\snapshot_get(input_db input_zSchema input_ppSnapshot)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zSchema` | `const_char_ptr` | — |
-| `pSnapshot` | `@sqlite3_snapshot` | — |
+| `zSchema` | `const_char_ptr` | Имя подключённой базы или схемы, например main или temp. † |
+| `pSnapshot` | `@sqlite3_snapshot` | Снимок WAL, фиксирующий состояние чтения базы для открытия либо освобождения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7416,9 +7402,9 @@ db\sql\sqlite3\snapshot_recover(input_db input_zDb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `@char` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg1` | `int` | Вместимость выходного буфера в байтах, включая место завершающего NUL. † |
+| `arg2` | `@char` | Место записи форматированного вывода с завершающим NUL. † |
+| `arg3` | `const_char_ptr` | Шаблон формата printf SQLite для вывода. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -7445,7 +7431,7 @@ SQLITE_API char * sqlite3_snprintf ( int , char * , const char * , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Предел выделения памяти в байтах для выбранной операции жёсткого или мягкого ограничения кучи. † |
 
 ```c
 SQLITE_API SQLITE_DEPRECATED void sqlite3_soft_heap_limit ( int N )
@@ -7475,7 +7461,7 @@ db\sql\sqlite3\soft_heap_limit(input_N)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `sqlite3_int64` | — |
+| `N` | `sqlite3_int64` | Предел выделения памяти в байтах для выбранной операции жёсткого или мягкого ограничения кучи. † |
 
 **Тип результата LMX:** `sqlite3_int64`.
 
@@ -7581,10 +7567,10 @@ db\sql\sqlite3\sql(input_pStmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `op` | `int` | — |
-| `pCurrent` | `@int` | — |
-| `pHighwater` | `@int` | — |
-| `resetFlag` | `int` | — |
+| `op` | `int` | Идентификатор метрики состояния, выбирающий счётчик или статистику памяти для запроса. † |
+| `pCurrent` | `@int` | Принимает текущее либо максимальное значение выбранной метрики состояния SQLite. † |
+| `pHighwater` | `@int` | Принимает текущее либо максимальное значение выбранной метрики состояния SQLite. † |
+| `resetFlag` | `int` | Признак сброса сообщённого максимума или счётчика после чтения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7616,10 +7602,10 @@ db\sql\sqlite3\status(input_op input_pCurrent input_pHighwater input_resetFlag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `op` | `int` | — |
-| `pCurrent` | `@sqlite3_int64` | — |
-| `pHighwater` | `@sqlite3_int64` | — |
-| `resetFlag` | `int` | — |
+| `op` | `int` | Идентификатор метрики состояния, выбирающий счётчик или статистику памяти для запроса. † |
+| `pCurrent` | `@sqlite3_int64` | Принимает текущее либо максимальное значение выбранной метрики состояния SQLite. † |
+| `pHighwater` | `@sqlite3_int64` | Принимает текущее либо максимальное значение выбранной метрики состояния SQLite. † |
+| `resetFlag` | `int` | Признак сброса сообщённого максимума или счётчика после чтения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7722,7 +7708,7 @@ db\sql\sqlite3\stmt_busy(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pStmt` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `eMode` | `int` | — |
+| `eMode` | `int` | Режим инструкции: обычное выполнение, EXPLAIN либо EXPLAIN QUERY PLAN. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7928,8 +7914,8 @@ db\sql\sqlite3\stmt_scanstatus_v2(input_pStmt input_idx input_iScanStatusOp inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `op` | `int` | — |
-| `resetFlg` | `int` | — |
+| `op` | `int` | Идентификатор метрики состояния, выбирающий счётчик или статистику памяти для запроса. † |
+| `resetFlg` | `int` | Признак сброса сообщённого максимума или счётчика после чтения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7964,8 +7950,8 @@ db\sql\sqlite3\stmt_status(input_arg1 input_op input_resetFlg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_str` | Динамически формируемая строка SQLite и состояние её дополнения. † |
-| `zIn` | `const_char_ptr` | — |
-| `N` | `int` | — |
+| `zIn` | `const_char_ptr` | Текст для добавления к накапливаемой строке SQLite. † |
+| `N` | `int` | Число добавляемых байтов входного текста. † |
 
 ```c
 SQLITE_API void sqlite3_str_append ( sqlite3_str * , const char * zIn , int N )
@@ -7996,7 +7982,7 @@ db\sql\sqlite3\str_append(input_arg1 input_zIn input_N)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_str` | Динамически формируемая строка SQLite и состояние её дополнения. † |
-| `zIn` | `const_char_ptr` | — |
+| `zIn` | `const_char_ptr` | Текст для добавления к накапливаемой строке SQLite. † |
 
 ```c
 SQLITE_API void sqlite3_str_appendall ( sqlite3_str * , const char * zIn )
@@ -8027,8 +8013,8 @@ db\sql\sqlite3\str_appendall(input_arg1 input_zIn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_str` | Динамически формируемая строка SQLite и состояние её дополнения. † |
-| `N` | `int` | — |
-| `C` | `char` | — |
+| `N` | `int` | Число добавляемых копий символа. † |
+| `C` | `char` | Байт символа для повторения в добавляемом тексте. † |
 
 ```c
 SQLITE_API void sqlite3_str_appendchar ( sqlite3_str * , int N , char C )
@@ -8279,7 +8265,7 @@ db\sql\sqlite3\str_reset(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_str` | Динамически формируемая строка SQLite и состояние её дополнения. † |
-| `N` | `int` | — |
+| `N` | `int` | Новая длина в байтах после усечения накапливаемой строки. † |
 
 ```c
 SQLITE_API void sqlite3_str_truncate ( sqlite3_str * , int N )
@@ -8371,8 +8357,8 @@ db\sql\sqlite3\str_vappendf(input_arg1 input_zFormat input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zGlob` | `const_char_ptr` | — |
-| `zStr` | `const_char_ptr` | — |
+| `zGlob` | `const_char_ptr` | Шаблон GLOB или LIKE, синтаксис подстановок которого управляет сопоставлением. † |
+| `zStr` | `const_char_ptr` | Текст для проверки по шаблону GLOB либо LIKE. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8419,8 +8405,8 @@ db\sql\sqlite3\strglob(input_zGlob input_zStr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | Одна из двух строк UTF-8, сравниваемых с правилами регистра SQLite. † |
+| `arg2` | `const_char_ptr` | Одна из двух строк UTF-8, сравниваемых с правилами регистра SQLite. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8449,7 +8435,7 @@ db\sql\sqlite3\stricmp(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:37240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L37240) · [sqlite3.h:9969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9969) · [sqlite3.h:9977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9977)
+Источник: [sqlite3.c:37240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L37240) · [sqlite3.h:9969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9969) · [sqlite3.h:9977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9977) · [sqlite3.c:37250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L37250)
 
 **По теме:** [DevDocs: sqlite3_stricmp](https://devdocs.io/sqlite/c3ref/stricmp) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stricmp](https://www.sqlite.org/c3ref/stricmp.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8461,9 +8447,9 @@ db\sql\sqlite3\stricmp(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zGlob` | `const_char_ptr` | — |
-| `zStr` | `const_char_ptr` | — |
-| `cEsc` | `uint` | — |
+| `zGlob` | `const_char_ptr` | Шаблон GLOB или LIKE, синтаксис подстановок которого управляет сопоставлением. † |
+| `zStr` | `const_char_ptr` | Текст для проверки по шаблону GLOB либо LIKE. † |
+| `cEsc` | `uint` | Экранирующий символ для буквальной трактовки подстановочных символов LIKE. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8516,9 +8502,9 @@ db\sql\sqlite3\strlike(input_zGlob input_zStr input_cEsc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `int` | — |
+| `arg1` | `const_char_ptr` | Одна из двух строк UTF-8, сравниваемых с правилами регистра SQLite. † |
+| `arg2` | `const_char_ptr` | Одна из двух строк UTF-8, сравниваемых с правилами регистра SQLite. † |
+| `arg3` | `int` | Максимальное число сравниваемых байтов каждой строки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8536,9 +8522,7 @@ db\sql\sqlite3\strnicmp(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:9978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9978)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [sqlite3.h:9978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9978) · [sqlite3.c:37277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L37277)
 
 **По теме:** [DevDocs: sqlite3_strnicmp](https://devdocs.io/sqlite/c3ref/stricmp) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_strnicmp](https://www.sqlite.org/c3ref/stricmp.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8622,7 +8606,7 @@ db\sql\sqlite3\table_column_metadata(input_db input_zDbName input_zTableName inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `op` | `int` | — |
+| `op` | `int` | Код настройки или управления, определяющий смысл сопровождающих значений параметров. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -8778,8 +8762,8 @@ db\sql\sqlite3\total_changes64(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `xTrace` | `sqlite3_trace_xTrace_callback` | — |
-| `arg3` | `@` | — |
+| `xTrace` | `sqlite3_trace_xTrace_callback` | Старый обработчик получения текста трассировки выполнения инструкций SQL. † |
+| `arg3` | `@` | Контекст приложения для обработчика трассировки SQL. † |
 
 **Тип результата LMX:** `@`.
 
@@ -8806,7 +8790,7 @@ db\sql\sqlite3\trace(input_arg1 input_xTrace input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:190633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190633) · [sqlite3.h:3577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3577) · [sqlite3.h:3609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3609) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:190633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190633) · [sqlite3.h:3577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3577) · [sqlite3.h:3609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3609) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:190642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190642)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8887,7 +8871,7 @@ db\sql\sqlite3\transfer_bindings(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zSchema` | `const_char_ptr` | — |
+| `zSchema` | `const_char_ptr` | Имя подключённой базы или схемы, например main или temp. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8957,8 +8941,8 @@ db\sql\sqlite3\unlock_notify(input_pBlocked input_xNotify input_pNotifyArg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `arg2` | `sqlite3_update_hook_arg2_callback` | — |
-| `arg3` | `@` | — |
+| `arg2` | `sqlite3_update_hook_arg2_callback` | Обработчик уведомления после INSERT, UPDATE либо DELETE отдельной строки. † |
+| `arg3` | `@` | Контекст приложения для обработчика изменения строки. † |
 
 **Тип результата LMX:** `@`.
 
@@ -8990,9 +8974,9 @@ db\sql\sqlite3\update_hook(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `sqlite3_filename` | — |
-| `zParam` | `const_char_ptr` | — |
-| `bDefault` | `int` | — |
+| `z` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
+| `zParam` | `const_char_ptr` | Имя параметра запроса URI для поиска в объекте имени файла. † |
+| `bDefault` | `int` | Резервное значение при отсутствии параметра URI либо невозможности требуемой интерпретации. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9012,8 +8996,6 @@ db\sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
 
 Источник: [sqlite3.h:4109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4109)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: sqlite3_uri_boolean](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_boolean](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 
@@ -9024,9 +9006,9 @@ db\sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `sqlite3_int64` | — |
+| `arg1` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
+| `arg2` | `const_char_ptr` | Имя параметра запроса URI для поиска в объекте имени файла. † |
+| `arg3` | `sqlite3_int64` | Резервное значение при отсутствии параметра URI либо невозможности требуемой интерпретации. † |
 
 **Тип результата LMX:** `sqlite3_int64`.
 
@@ -9046,8 +9028,6 @@ db\sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
 
 Источник: [sqlite3.h:4110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4110)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: sqlite3_uri_int64](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_int64](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 
@@ -9058,8 +9038,8 @@ db\sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `sqlite3_filename` | — |
-| `N` | `int` | — |
+| `z` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
+| `N` | `int` | Порядковый номер с нуля ключа запроса URI для получения. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -9079,8 +9059,6 @@ db\sql\sqlite3\uri_key(input_z input_N)
 
 Источник: [sqlite3.h:4111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4111)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: sqlite3_uri_key](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_key](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 
@@ -9091,8 +9069,8 @@ db\sql\sqlite3\uri_key(input_z input_N)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `sqlite3_filename` | — |
-| `zParam` | `const_char_ptr` | — |
+| `z` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
+| `zParam` | `const_char_ptr` | Имя параметра запроса URI для поиска в объекте имени файла. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -9538,7 +9516,7 @@ db\sql\sqlite3\value_numeric_type(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Строковое имя типа для маркировки или проверки значения указателя приложения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -9556,7 +9534,7 @@ db\sql\sqlite3\value_pointer(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:6189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6189) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:6189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6189) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854) · [sqlite3.c:93464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93464)
 
 **По теме:** [DevDocs: sqlite3_value_pointer](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_pointer](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9752,7 +9730,7 @@ db\sql\sqlite3\value_type(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zVfsName` | `const_char_ptr` | — |
+| `zVfsName` | `const_char_ptr` | Имя реализации виртуальной файловой системы SQLite для поиска. † |
 
 **Тип результата LMX:** `@sqlite3_vfs`.
 
@@ -9787,8 +9765,8 @@ db\sql\sqlite3\vfs_find(input_zVfsName)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@sqlite3_vfs` | — |
-| `makeDflt` | `int` | — |
+| `arg1` | `@sqlite3_vfs` | Описание виртуальной файловой системы с обработчиками файловых и платформенных операций. † |
+| `makeDflt` | `int` | Признак использования этой VFS по умолчанию при последующих открытиях баз. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9808,7 +9786,7 @@ db\sql\sqlite3\vfs_register(input_arg1 input_makeDflt)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:28068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28068) · [sqlite3.h:8395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8395)
+Источник: [sqlite3.c:28068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28068) · [sqlite3.h:8395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8395) · [sqlite3.c:28073](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28073)
 
 **По теме:** [DevDocs: sqlite3_vfs_register](https://devdocs.io/sqlite/c3ref/vfs_find) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vfs_register](https://www.sqlite.org/c3ref/vfs_find.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9820,7 +9798,7 @@ db\sql\sqlite3\vfs_register(input_arg1 input_makeDflt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@sqlite3_vfs` | — |
+| `arg1` | `@sqlite3_vfs` | Описание виртуальной файловой системы с обработчиками файловых и платформенных операций. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9840,7 +9818,7 @@ db\sql\sqlite3\vfs_unregister(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:28098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28098) · [sqlite3.h:8396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8396)
+Источник: [sqlite3.c:28098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28098) · [sqlite3.h:8396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8396) · [sqlite3.c:28101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28101)
 
 **По теме:** [DevDocs: sqlite3_vfs_unregister](https://devdocs.io/sqlite/c3ref/vfs_find) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vfs_unregister](https://www.sqlite.org/c3ref/vfs_find.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9885,8 +9863,8 @@ db\sql\sqlite3\vmprintf(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `@char` | — |
+| `arg1` | `int` | Вместимость выходного буфера в байтах, включая место завершающего NUL. † |
+| `arg2` | `@char` | Место записи форматированного вывода с завершающим NUL. † |
 | `arg3` | `const_char_ptr` | Строка формата для формирования результата SQL или текста. † |
 | `arg4` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
@@ -9924,8 +9902,8 @@ db\sql\sqlite3\vsnprintf(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@sqlite3_index_info` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@sqlite3_index_info` | Сведения планирования запроса виртуальной таблицы: ограничения, порядок и запрошенное использование индекса. † |
+| `arg2` | `int` | Индекс ограничения в массиве планирования запроса виртуальной таблицы. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -9959,7 +9937,7 @@ db\sql\sqlite3\vtab_collation(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:174248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174248) · [sqlite3.h:10405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10405) · [sqlite3.h:10438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10438)
+Источник: [sqlite3.c:174248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174248) · [sqlite3.h:10405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10405) · [sqlite3.h:10438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10438) · [sqlite3.c:174263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174263)
 
 **По теме:** [DevDocs: sqlite3_vtab_collation](https://devdocs.io/sqlite/c3ref/vtab_collation) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_collation](https://www.sqlite.org/c3ref/vtab_collation.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9972,7 +9950,7 @@ db\sql\sqlite3\vtab_collation(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `op` | `int` | — |
+| `op` | `int` | Код настройки или управления, определяющий смысл сопровождающих значений параметров. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -10001,7 +9979,7 @@ SQLITE_API int sqlite3_vtab_config ( sqlite3 * , int op , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@sqlite3_index_info` | — |
+| `arg1` | `@sqlite3_index_info` | Сведения планирования запроса виртуальной таблицы: ограничения, порядок и запрошенное использование индекса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10023,7 +10001,7 @@ db\sql\sqlite3\vtab_distinct(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:174335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174335) · [sqlite3.h:10440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10440) · [sqlite3.h:10533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10533)
+Источник: [sqlite3.c:174335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174335) · [sqlite3.h:10440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10440) · [sqlite3.h:10533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10533) · [sqlite3.c:174338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174338)
 
 **По теме:** [DevDocs: sqlite3_vtab_distinct](https://devdocs.io/sqlite/c3ref/vtab_distinct) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_distinct](https://www.sqlite.org/c3ref/vtab_distinct.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10035,9 +10013,9 @@ db\sql\sqlite3\vtab_distinct(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@sqlite3_index_info` | — |
-| `iCons` | `int` | — |
-| `bHandle` | `int` | — |
+| `arg1` | `@sqlite3_index_info` | Сведения планирования запроса виртуальной таблицы: ограничения, порядок и запрошенное использование индекса. † |
+| `iCons` | `int` | Индекс ограничения в массиве планирования запроса виртуальной таблицы. † |
+| `bHandle` | `int` | Признак обработки виртуальной таблицей выбранного ограничения IN как полного набора значений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10061,7 +10039,7 @@ db\sql\sqlite3\vtab_in(input_arg1 input_iCons input_bHandle)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:174278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174278) · [sqlite3.h:10535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10535) · [sqlite3.h:10606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10606)
+Источник: [sqlite3.c:174278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174278) · [sqlite3.h:10535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10535) · [sqlite3.h:10606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10606) · [sqlite3.c:174283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174283)
 
 **По теме:** [DevDocs: sqlite3_vtab_in](https://devdocs.io/sqlite/c3ref/vtab_in) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_in](https://www.sqlite.org/c3ref/vtab_in.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10260,7 +10238,7 @@ db\sql\sqlite3\vtab_rhs_value(input_arg1 input_arg2 input_ppVal)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `N` | `int` | — |
+| `N` | `int` | Порог числа страниц WAL для автоматического запуска checkpoint. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10376,7 +10354,7 @@ db\sql\sqlite3\wal_checkpoint_v2(input_db input_zDb input_eMode input_pnLog inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Присоединить hook к этому db handle |
-| `arg2` | `sqlite3_wal_hook_arg2_callback` | — |
+| `arg2` | `sqlite3_wal_hook_arg2_callback` | Обработчик уведомления после фиксации транзакции в журнале WAL. † |
 | `arg3` | `@` | Первый аргумент, передаваемый xCallback() |
 
 **Тип результата LMX:** `@`.
@@ -10397,7 +10375,7 @@ db\sql\sqlite3\wal_hook(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.h:10043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10043) · [sqlite3.h:10091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10091) · [sqlite3.c:190904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190904) · [sqlite3.c:190906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190906)
+Источник: [sqlite3.h:10043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10043) · [sqlite3.h:10091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10091) · [sqlite3.c:190904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190904) · [sqlite3.c:190903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190903) · [sqlite3.c:190906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190906)
 
 **По теме:** [DevDocs: sqlite3_wal_hook](https://devdocs.io/sqlite/c3ref/wal_hook) · [Википедия: Упреждающая журнализация](https://ru.wikipedia.org/wiki/%D0%A3%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%89%D0%B0%D1%8F_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_wal_hook](https://www.sqlite.org/c3ref/wal_hook.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10505,8 +10483,8 @@ db\sql\sqlite3\win32_set_directory8(input_type input_zValue)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
-| `nData` | `int` | — |
-| `pData` | `@` | — |
+| `nData` | `int` | Длина переданного changeset в байтах. † |
+| `pData` | `@` | Закодированные байты changeset для объединения в группу изменений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10577,7 +10555,7 @@ db\sql\sqlite3\sqlite3changegroup_add_change(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
-| `xInput` | `sqlite3changegroup_add_strm_xInput_callback` | — |
+| `xInput` | `sqlite3changegroup_add_strm_xInput_callback` | Обработчик ввода, предоставляющий очередные байты потока changeset или patchset. † |
 | `pIn` | `@` | Контекст приложения, передаваемый обработчику потокового ввода. † |
 
 **Тип результата LMX:** `int`.
@@ -10611,10 +10589,10 @@ db\sql\sqlite3\sqlite3changegroup_add_strm(input_arg1 input_xInput input_pIn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
-| `eOp` | `int` | — |
-| `zTab` | `const_char_ptr` | — |
-| `bIndirect` | `int` | — |
-| `pzErr` | `@@char` | — |
+| `eOp` | `int` | Код операции изменения SQLite: вставка, обновление или удаление. † |
+| `zTab` | `const_char_ptr` | Имя таблицы, к которой относится запись изменения. † |
+| `bIndirect` | `int` | Признак маркировки этого изменения как косвенного. † |
+| `pzErr` | `@@char` | Принимает строку диагностики ошибки операции построения изменения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10649,10 +10627,10 @@ db\sql\sqlite3\sqlite3changegroup_change_begin(input_arg1 input_eOp input_zTab i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
-| `arg2` | `int` | — |
-| `arg3` | `int` | — |
-| `pVal` | `const_void_ptr` | — |
-| `nVal` | `int` | — |
+| `arg2` | `int` | Признак принадлежности значения столбца новому образу строки, а не прежнему. † |
+| `arg3` | `int` | Индекс столбца записи изменения, начиная с нуля. † |
+| `pVal` | `const_void_ptr` | Значение столбца для сохранения в выбранном старом или новом образе строки. † |
+| `nVal` | `int` | Длина переданного текстового или двоичного значения столбца в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10687,9 +10665,9 @@ db\sql\sqlite3\sqlite3changegroup_change_blob(input_arg1 input_arg2 input_arg3 i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
-| `arg2` | `int` | — |
-| `arg3` | `int` | — |
-| `arg4` | `double` | — |
+| `arg2` | `int` | Признак принадлежности значения столбца новому образу строки, а не прежнему. † |
+| `arg3` | `int` | Индекс столбца записи изменения, начиная с нуля. † |
+| `arg4` | `double` | Значение столбца для сохранения в выбранном старом или новом образе строки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10724,8 +10702,8 @@ db\sql\sqlite3\sqlite3changegroup_change_double(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
-| `bDiscard` | `int` | — |
-| `pzErr` | `@@char` | — |
+| `bDiscard` | `int` | Признак отбрасывания завершаемого изменения вместо добавления в группу. † |
+| `pzErr` | `@@char` | Принимает строку диагностики ошибки операции построения изменения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10760,9 +10738,9 @@ db\sql\sqlite3\sqlite3changegroup_change_finish(input_arg1 input_bDiscard input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
-| `bNew` | `int` | — |
-| `iCol` | `int` | — |
-| `iVal` | `sqlite3_int64` | — |
+| `bNew` | `int` | Признак принадлежности значения столбца новому образу строки, а не прежнему. † |
+| `iCol` | `int` | Индекс столбца записи изменения, начиная с нуля. † |
+| `iVal` | `sqlite3_int64` | Значение столбца для сохранения в выбранном старом или новом образе строки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10797,8 +10775,8 @@ db\sql\sqlite3\sqlite3changegroup_change_int64(input_arg1 input_bNew input_iCol 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
-| `arg2` | `int` | — |
-| `arg3` | `int` | — |
+| `arg2` | `int` | Признак принадлежности значения столбца новому образу строки, а не прежнему. † |
+| `arg3` | `int` | Индекс столбца записи изменения, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10833,10 +10811,10 @@ db\sql\sqlite3\sqlite3changegroup_change_null(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
-| `arg2` | `int` | — |
-| `arg3` | `int` | — |
-| `pVal` | `const_char_ptr` | — |
-| `nVal` | `int` | — |
+| `arg2` | `int` | Признак принадлежности значения столбца новому образу строки, а не прежнему. † |
+| `arg3` | `int` | Индекс столбца записи изменения, начиная с нуля. † |
+| `pVal` | `const_char_ptr` | Значение столбца для сохранения в выбранном старом или новом образе строки. † |
+| `nVal` | `int` | Длина переданного текстового или двоичного значения столбца в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10871,8 +10849,8 @@ db\sql\sqlite3\sqlite3changegroup_change_text(input_arg1 input_arg2 input_arg3 i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
-| `arg2` | `int` | — |
-| `pArg` | `@` | — |
+| `arg2` | `int` | Код настройки или управления, определяющий смысл сопровождающих значений параметров. † |
+| `pArg` | `@` | Память параметра или значения конкретной операции, трактуемая согласно коду управления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11010,7 +10988,7 @@ db\sql\sqlite3\sqlite3changegroup_output(input_arg1 input_pnData input_ppData)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
-| `xOutput` | `sqlite3changegroup_output_strm_xOutput_callback` | — |
+| `xOutput` | `sqlite3changegroup_output_strm_xOutput_callback` | Обработчик вывода, принимающий сформированные байты changeset или patchset. † |
 | `pOut` | `@` | Контекст приложения, передаваемый обработчику потокового вывода. † |
 
 **Тип результата LMX:** `int`.
@@ -11045,7 +11023,7 @@ db\sql\sqlite3\sqlite3changegroup_output_strm(input_arg1 input_xOutput input_pOu
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
 | `arg2` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zDb` | `const_char_ptr` | — |
+| `zDb` | `const_char_ptr` | Имя схемы базы, определения таблиц которой используются группой изменений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11082,8 +11060,8 @@ db\sql\sqlite3\sqlite3changegroup_schema(input_arg1 input_arg2 input_zDb)
 | `db` | `@sqlite3` | Применить изменение к "main" db этого handle |
 | `nChangeset` | `int` | Размер changeset в bytes |
 | `pChangeset` | `@` | Blob changeset |
-| `xFilter` | `sqlite3changeset_apply_xFilter_callback` | — |
-| `xConflict` | `sqlite3changeset_apply_xConflict_callback` | — |
+| `xFilter` | `sqlite3changeset_apply_xFilter_callback` | Обработчик выбора, включается ли текущая таблица или изменение в обработку changeset. † |
+| `xConflict` | `sqlite3changeset_apply_xConflict_callback` | Обработчик разрешения конфликта между входящим изменением и целевой базой. † |
 | `pCtx` | `@` | Первый аргумент, передаваемый xConflict |
 
 **Тип результата LMX:** `int`.
@@ -11119,8 +11097,8 @@ db\sql\sqlite3\sqlite3changeset_apply(input_db input_nChangeset input_pChangeset
 | `db` | `@sqlite3` | Применить изменение к "main" db этого handle |
 | `xInput` | `sqlite3changeset_apply_strm_xInput_callback` | Входная функция |
 | `pIn` | `@` | Первый arg для xInput |
-| `xFilter` | `sqlite3changeset_apply_strm_xFilter_callback` | — |
-| `xConflict` | `sqlite3changeset_apply_strm_xConflict_callback` | — |
+| `xFilter` | `sqlite3changeset_apply_strm_xFilter_callback` | Обработчик выбора, включается ли текущая таблица или изменение в обработку changeset. † |
+| `xConflict` | `sqlite3changeset_apply_strm_xConflict_callback` | Обработчик разрешения конфликта между входящим изменением и целевой базой. † |
 | `pCtx` | `@` | Первый аргумент, передаваемый xConflict |
 
 **Тип результата LMX:** `int`.
@@ -11156,10 +11134,10 @@ db\sql\sqlite3\sqlite3changeset_apply_strm(input_db input_xInput input_pIn input
 | `db` | `@sqlite3` | Применить изменение к "main" db этого handle |
 | `nChangeset` | `int` | Размер changeset в bytes |
 | `pChangeset` | `@` | Blob changeset |
-| `xFilter` | `sqlite3changeset_apply_v2_xFilter_callback` | — |
-| `xConflict` | `sqlite3changeset_apply_v2_xConflict_callback` | — |
+| `xFilter` | `sqlite3changeset_apply_v2_xFilter_callback` | Обработчик выбора, включается ли текущая таблица или изменение в обработку changeset. † |
+| `xConflict` | `sqlite3changeset_apply_v2_xConflict_callback` | Обработчик разрешения конфликта между входящим изменением и целевой базой. † |
 | `pCtx` | `@` | Первый аргумент, передаваемый xConflict |
-| `ppRebase` | `@@` | — |
+| `ppRebase` | `@@` | Принимает сведения для перебазирования, сформированные при применении changeset. † |
 | `pnRebase` | `@int` | [out] Данные rebase |
 | `flags` | `int` | Flags SESSION_CHANGESETAPPLY_* |
 
@@ -11194,12 +11172,12 @@ db\sql\sqlite3\sqlite3changeset_apply_v2(input_db input_nChangeset input_pChange
 | `db` | `@sqlite3` | Применить изменение к "main" db этого handle |
 | `xInput` | `sqlite3changeset_apply_v2_strm_xInput_callback` | Входная функция |
 | `pIn` | `@` | Первый arg для xInput |
-| `xFilter` | `sqlite3changeset_apply_v2_strm_xFilter_callback` | — |
-| `xConflict` | `sqlite3changeset_apply_v2_strm_xConflict_callback` | — |
+| `xFilter` | `sqlite3changeset_apply_v2_strm_xFilter_callback` | Обработчик выбора, включается ли текущая таблица или изменение в обработку changeset. † |
+| `xConflict` | `sqlite3changeset_apply_v2_strm_xConflict_callback` | Обработчик разрешения конфликта между входящим изменением и целевой базой. † |
 | `pCtx` | `@` | Первый аргумент, передаваемый xConflict |
-| `ppRebase` | `@@` | — |
-| `pnRebase` | `@int` | — |
-| `flags` | `int` | — |
+| `ppRebase` | `@@` | Принимает сведения для перебазирования, сформированные при применении changeset. † |
+| `pnRebase` | `@int` | Принимает длину сформированных сведений для перебазирования в байтах. † |
+| `flags` | `int` | Флаги режима обработки changeset, определённые для этой операции apply или start. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11232,10 +11210,10 @@ db\sql\sqlite3\sqlite3changeset_apply_v2_strm(input_db input_xInput input_pIn in
 | `db` | `@sqlite3` | Применить изменение к "main" db этого handle |
 | `nChangeset` | `int` | Размер changeset в bytes |
 | `pChangeset` | `@` | Blob changeset |
-| `xFilter` | `sqlite3changeset_apply_v3_xFilter_callback` | — |
-| `xConflict` | `sqlite3changeset_apply_v3_xConflict_callback` | — |
+| `xFilter` | `sqlite3changeset_apply_v3_xFilter_callback` | Обработчик выбора, включается ли текущая таблица или изменение в обработку changeset. † |
+| `xConflict` | `sqlite3changeset_apply_v3_xConflict_callback` | Обработчик разрешения конфликта между входящим изменением и целевой базой. † |
 | `pCtx` | `@` | Первый аргумент, передаваемый xConflict |
-| `ppRebase` | `@@` | — |
+| `ppRebase` | `@@` | Принимает сведения для перебазирования, сформированные при применении changeset. † |
 | `pnRebase` | `@int` | [out] Данные rebase |
 | `flags` | `int` | Flags SESSION_CHANGESETAPPLY_* |
 
@@ -11270,12 +11248,12 @@ db\sql\sqlite3\sqlite3changeset_apply_v3(input_db input_nChangeset input_pChange
 | `db` | `@sqlite3` | Применить изменение к "main" db этого handle |
 | `xInput` | `sqlite3changeset_apply_v3_strm_xInput_callback` | Входная функция |
 | `pIn` | `@` | Первый arg для xInput |
-| `xFilter` | `sqlite3changeset_apply_v3_strm_xFilter_callback` | — |
-| `xConflict` | `sqlite3changeset_apply_v3_strm_xConflict_callback` | — |
+| `xFilter` | `sqlite3changeset_apply_v3_strm_xFilter_callback` | Обработчик выбора, включается ли текущая таблица или изменение в обработку changeset. † |
+| `xConflict` | `sqlite3changeset_apply_v3_strm_xConflict_callback` | Обработчик разрешения конфликта между входящим изменением и целевой базой. † |
 | `pCtx` | `@` | Первый аргумент, передаваемый xConflict |
-| `ppRebase` | `@@` | — |
-| `pnRebase` | `@int` | — |
-| `flags` | `int` | — |
+| `ppRebase` | `@@` | Принимает сведения для перебазирования, сформированные при применении changeset. † |
+| `pnRebase` | `@int` | Принимает длину сформированных сведений для перебазирования в байтах. † |
+| `flags` | `int` | Флаги режима обработки changeset, определённые для этой операции apply или start. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11342,11 +11320,11 @@ db\sql\sqlite3\sqlite3changeset_concat(input_nA input_pA input_nB input_pB input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xInputA` | `sqlite3changeset_concat_strm_xInputA_callback` | — |
-| `pInA` | `@` | — |
-| `xInputB` | `sqlite3changeset_concat_strm_xInputB_callback` | — |
-| `pInB` | `@` | — |
-| `xOutput` | `sqlite3changeset_concat_strm_xOutput_callback` | — |
+| `xInputA` | `sqlite3changeset_concat_strm_xInputA_callback` | Обработчик ввода, предоставляющий очередные байты потока changeset или patchset. † |
+| `pInA` | `@` | Контекст входного потока приложения для соответствующего обработчика xInputA или xInputB. † |
+| `xInputB` | `sqlite3changeset_concat_strm_xInputB_callback` | Обработчик ввода, предоставляющий очередные байты потока changeset или patchset. † |
+| `pInB` | `@` | Контекст входного потока приложения для соответствующего обработчика xInputA или xInputB. † |
+| `xOutput` | `sqlite3changeset_concat_strm_xOutput_callback` | Обработчик вывода, принимающий сформированные байты changeset или patchset. † |
 | `pOut` | `@` | Контекст приложения, передаваемый обработчику потокового вывода. † |
 
 **Тип результата LMX:** `int`.
@@ -11518,9 +11496,9 @@ db\sql\sqlite3\sqlite3changeset_invert(input_nIn input_pIn input_pnOut input_ppO
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xInput` | `sqlite3changeset_invert_strm_xInput_callback` | — |
+| `xInput` | `sqlite3changeset_invert_strm_xInput_callback` | Обработчик ввода, предоставляющий очередные байты потока changeset или patchset. † |
 | `pIn` | `@` | Контекст приложения, передаваемый обработчику потокового ввода. † |
-| `xOutput` | `sqlite3changeset_invert_strm_xOutput_callback` | — |
+| `xOutput` | `sqlite3changeset_invert_strm_xOutput_callback` | Обработчик вывода, принимающий сформированные байты changeset или patchset. † |
 | `pOut` | `@` | Контекст приложения, передаваемый обработчику потокового вывода. † |
 
 **Тип результата LMX:** `int`.
@@ -11765,7 +11743,7 @@ db\sql\sqlite3\sqlite3changeset_start(input_pp input_nChangeset input_pChangeset
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pp` | `@@sqlite3_changeset_iter` | [out] Handle changeset iterator |
-| `xInput` | `sqlite3changeset_start_strm_xInput_callback` | — |
+| `xInput` | `sqlite3changeset_start_strm_xInput_callback` | Обработчик ввода, предоставляющий очередные байты потока changeset или patchset. † |
 | `pIn` | `@` | Контекст приложения, передаваемый обработчику потокового ввода. † |
 
 **Тип результата LMX:** `int`.
@@ -11830,9 +11808,9 @@ db\sql\sqlite3\sqlite3changeset_start_v2(input_pp input_nChangeset input_pChange
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pp` | `@@sqlite3_changeset_iter` | [out] Handle changeset iterator |
-| `xInput` | `sqlite3changeset_start_v2_strm_xInput_callback` | — |
+| `xInput` | `sqlite3changeset_start_v2_strm_xInput_callback` | Обработчик ввода, предоставляющий очередные байты потока changeset или patchset. † |
 | `pIn` | `@` | Контекст приложения, передаваемый обработчику потокового ввода. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Флаги режима обработки changeset, определённые для этой операции apply или start. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11862,9 +11840,9 @@ db\sql\sqlite3\sqlite3changeset_start_v2_strm(input_pp input_xInput input_pIn in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@sqlite3_rebaser` | — |
-| `nRebase` | `int` | — |
-| `pRebase` | `const_void_ptr` | — |
+| `arg1` | `@sqlite3_rebaser` | Объект перебазирования changeset со сведениями разрешения конфликтов для преобразования последующих изменений. † |
+| `nRebase` | `int` | Длина переданных данных перебазирования в байтах. † |
+| `pRebase` | `const_void_ptr` | Данные перебазирования, ранее созданные при применении changeset. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11886,7 +11864,7 @@ db\sql\sqlite3\sqlite3rebaser_configure(input_arg1 input_nRebase input_pRebase)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:242300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242300) · [sqlite3.h:13181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13181) · [sqlite3.h:13190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13190)
+Источник: [sqlite3.c:242300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242300) · [sqlite3.h:13181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13181) · [sqlite3.h:13190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13190) · [sqlite3.c:242303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242303)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11898,7 +11876,7 @@ db\sql\sqlite3\sqlite3rebaser_configure(input_arg1 input_nRebase input_pRebase)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ppNew` | `@@sqlite3_rebaser` | — |
+| `ppNew` | `@@sqlite3_rebaser` | Принимает созданный объект перебазирования changeset. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11932,7 +11910,7 @@ db\sql\sqlite3\sqlite3rebaser_create(input_ppNew)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@sqlite3_rebaser` | — |
+| `p` | `@sqlite3_rebaser` | Объект перебазирования changeset со сведениями разрешения конфликтов для преобразования последующих изменений. † |
 
 ```c
 SQLITE_API void sqlite3rebaser_delete ( sqlite3_rebaser * p )
@@ -11964,11 +11942,11 @@ db\sql\sqlite3\sqlite3rebaser_delete(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@sqlite3_rebaser` | — |
-| `nIn` | `int` | — |
-| `pIn` | `const_void_ptr` | — |
-| `pnOut` | `@int` | — |
-| `ppOut` | `@@` | — |
+| `arg1` | `@sqlite3_rebaser` | Объект перебазирования changeset со сведениями разрешения конфликтов для преобразования последующих изменений. † |
+| `nIn` | `int` | Длина входного changeset в байтах. † |
+| `pIn` | `const_void_ptr` | Закодированный входной changeset для перебазирования. † |
+| `pnOut` | `@int` | Принимает длину преобразованного changeset в байтах. † |
+| `ppOut` | `@@` | Принимает буфер преобразованного changeset. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11990,7 +11968,7 @@ db\sql\sqlite3\sqlite3rebaser_rebase(input_arg1 input_nIn input_pIn input_pnOut 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sqlite3.c:242317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242317) · [sqlite3.h:13195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13195) · [sqlite3.h:13209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13209)
+Источник: [sqlite3.c:242317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242317) · [sqlite3.h:13195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13195) · [sqlite3.h:13209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13209) · [sqlite3.c:242320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242320)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12002,10 +11980,10 @@ db\sql\sqlite3\sqlite3rebaser_rebase(input_arg1 input_nIn input_pIn input_pnOut 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pRebaser` | `@sqlite3_rebaser` | — |
-| `xInput` | `sqlite3rebaser_rebase_strm_xInput_callback` | — |
+| `pRebaser` | `@sqlite3_rebaser` | Объект перебазирования changeset со сведениями разрешения конфликтов для преобразования последующих изменений. † |
+| `xInput` | `sqlite3rebaser_rebase_strm_xInput_callback` | Обработчик ввода, предоставляющий очередные байты потока changeset или patchset. † |
 | `pIn` | `@` | Контекст приложения, передаваемый обработчику потокового ввода. † |
-| `xOutput` | `sqlite3rebaser_rebase_strm_xOutput_callback` | — |
+| `xOutput` | `sqlite3rebaser_rebase_strm_xOutput_callback` | Обработчик вывода, принимающий сформированные байты changeset или patchset. † |
 | `pOut` | `@` | Контекст приложения, передаваемый обработчику потокового вывода. † |
 
 **Тип результата LMX:** `int`.
@@ -12140,7 +12118,7 @@ db\sql\sqlite3\sqlite3session_changeset_size(input_pSession)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | Сессия SQLite, записывающая изменения выбранных таблиц базы данных. † |
-| `xOutput` | `sqlite3session_changeset_strm_xOutput_callback` | — |
+| `xOutput` | `sqlite3session_changeset_strm_xOutput_callback` | Обработчик вывода, принимающий сформированные байты changeset или patchset. † |
 | `pOut` | `@` | Контекст приложения, передаваемый обработчику потокового вывода. † |
 
 **Тип результата LMX:** `int`.
@@ -12173,8 +12151,8 @@ db\sql\sqlite3\sqlite3session_changeset_strm(input_pSession input_xOutput input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `op` | `int` | — |
-| `pArg` | `@` | — |
+| `op` | `int` | Код настройки или управления, определяющий смысл сопровождающих значений параметров. † |
+| `pArg` | `@` | Память параметра или значения конкретной операции, трактуемая согласно коду управления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12275,9 +12253,9 @@ db\sql\sqlite3\sqlite3session_delete(input_pSession)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | Сессия SQLite, записывающая изменения выбранных таблиц базы данных. † |
-| `zFromDb` | `const_char_ptr` | — |
-| `zTbl` | `const_char_ptr` | — |
-| `pzErrMsg` | `@@char` | — |
+| `zFromDb` | `const_char_ptr` | Схема подключённой исходной базы для сравнения с базой сеанса. † |
+| `zTbl` | `const_char_ptr` | Имя таблицы, различия которой записываются. † |
+| `pzErrMsg` | `@@char` | Принимает диагностическое сообщение об ошибке сравнения схемы или таблицы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12310,7 +12288,7 @@ db\sql\sqlite3\sqlite3session_diff(input_pSession input_zFromDb input_zTbl input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | Сессия SQLite, записывающая изменения выбранных таблиц базы данных. † |
-| `bEnable` | `int` | — |
+| `bEnable` | `int` | Признак записи последующих изменений базы этим сеансом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12345,7 +12323,7 @@ db\sql\sqlite3\sqlite3session_enable(input_pSession input_bEnable)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | Сессия SQLite, записывающая изменения выбранных таблиц базы данных. † |
-| `bIndirect` | `int` | — |
+| `bIndirect` | `int` | Признак маркировки последующих записанных изменений как косвенных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12449,8 +12427,8 @@ db\sql\sqlite3\sqlite3session_memory_used(input_pSession)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_session` | Сессия SQLite, записывающая изменения выбранных таблиц базы данных. † |
-| `op` | `int` | — |
-| `pArg` | `@` | — |
+| `op` | `int` | Код настройки или управления, определяющий смысл сопровождающих значений параметров. † |
+| `pArg` | `@` | Память параметра или значения конкретной операции, трактуемая согласно коду управления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12519,7 +12497,7 @@ db\sql\sqlite3\sqlite3session_patchset(input_pSession input_pnPatchset input_ppP
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | Сессия SQLite, записывающая изменения выбранных таблиц базы данных. † |
-| `xOutput` | `sqlite3session_patchset_strm_xOutput_callback` | — |
+| `xOutput` | `sqlite3session_patchset_strm_xOutput_callback` | Обработчик вывода, принимающий сформированные байты changeset или patchset. † |
 | `pOut` | `@` | Контекст приложения, передаваемый обработчику потокового вывода. † |
 
 **Тип результата LMX:** `int`.
@@ -12553,7 +12531,7 @@ db\sql\sqlite3\sqlite3session_patchset_strm(input_pSession input_xOutput input_p
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | Объект session |
-| `xFilter` | `sqlite3session_table_filter_xFilter_callback` | — |
+| `xFilter` | `sqlite3session_table_filter_xFilter_callback` | Обработчик выбора, включается ли текущая таблица или изменение в обработку changeset. † |
 | `pCtx` | `@` | Первый аргумент, передаваемый xFilter |
 
 ```c

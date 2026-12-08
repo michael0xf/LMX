@@ -46,7 +46,7 @@ Source: [sqlite3.h:6831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `nBytes` | `int` | — |
+| `nBytes` | `int` | Requested size in bytes of the per-aggregate-function working state. † |
 
 **LMX result type:** `@`.
 
@@ -122,7 +122,7 @@ Source: [sqlite3.c:94559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xEntryPoint` | `sqlite3_auto_extension_xEntryPoint_callback` | — |
+| `xEntryPoint` | `sqlite3_auto_extension_xEntryPoint_callback` | Extension initialization entry point to add to or remove from automatic connection initialization. † |
 
 **LMX result type:** `int`.
 
@@ -158,9 +158,9 @@ Source: [sqlite3.c:144508](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `db` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `arg2` | `sqlite3_autovacuum_pages_arg2_callback` | — |
-| `arg3` | `@` | — |
-| `arg4` | `sqlite3_autovacuum_pages_arg4_callback` | — |
+| `arg2` | `sqlite3_autovacuum_pages_arg2_callback` | Callback choosing how many free pages an auto-vacuum operation should reclaim. † |
+| `arg3` | `@` | Application context passed to the auto-vacuum page-selection callback. † |
+| `arg4` | `sqlite3_autovacuum_pages_arg4_callback` | Destructor for the application context when the auto-vacuum callback registration is discarded. † |
 
 **LMX result type:** `int`.
 
@@ -324,7 +324,7 @@ Source: [sqlite3.c:85038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@sqlite3_backup` | State of an SQLite database backup operation. † |
-| `nPage` | `int` | — |
+| `nPage` | `int` | Maximum number of database pages to copy in this backup step; a negative value requests all remaining pages. † |
 
 **LMX result type:** `int`.
 
@@ -357,9 +357,9 @@ Source: [sqlite3.c:84710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
-| `arg3` | `const_void_ptr` | — |
-| `n` | `int` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
+| `arg3` | `const_void_ptr` | Text or binary value to bind to the selected SQL parameter. † |
+| `n` | `int` | Byte length of the value or zero-filled blob being bound; text APIs also define a negative-length terminated-string convention where supported. † |
 | `arg5` | `sqlite3_bind_blob_arg5_callback` | Callback releasing associated application data. † |
 
 **LMX result type:** `int`.
@@ -395,9 +395,9 @@ Source: [sqlite3.c:95068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
-| `arg3` | `const_void_ptr` | — |
-| `arg4` | `sqlite3_uint64` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
+| `arg3` | `const_void_ptr` | Text or binary value to bind to the selected SQL parameter. † |
+| `arg4` | `sqlite3_uint64` | Byte length of the value or zero-filled blob being bound; text APIs also define a negative-length terminated-string convention where supported. † |
 | `arg5` | `sqlite3_bind_blob64_arg5_callback` | Callback releasing associated application data. † |
 
 **LMX result type:** `int`.
@@ -429,8 +429,8 @@ Source: [sqlite3.h:5059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
-| `arg3` | `double` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
+| `arg3` | `double` | Numeric value to bind to the selected SQL parameter. † |
 
 **LMX result type:** `int`.
 
@@ -448,7 +448,7 @@ db\sql\sqlite3\bind_double(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:5061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5061) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Source: [sqlite3.h:5061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5061) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95093)
 
 **Further reading:** [DevDocs: sqlite3_bind_double](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_double](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -461,8 +461,8 @@ Source: [sqlite3.h:5061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
-| `arg3` | `int` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
+| `arg3` | `int` | Numeric value to bind to the selected SQL parameter. † |
 
 **LMX result type:** `int`.
 
@@ -480,7 +480,7 @@ db\sql\sqlite3\bind_int(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:5062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5062) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Source: [sqlite3.h:5062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5062) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95104)
 
 **Further reading:** [DevDocs: sqlite3_bind_int](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_int](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -493,8 +493,8 @@ Source: [sqlite3.h:5062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
-| `arg3` | `sqlite3_int64` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
+| `arg3` | `sqlite3_int64` | Numeric value to bind to the selected SQL parameter. † |
 
 **LMX result type:** `int`.
 
@@ -525,7 +525,7 @@ Source: [sqlite3.h:5063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
 
 **LMX result type:** `int`.
 
@@ -543,7 +543,7 @@ db\sql\sqlite3\bind_null(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:5064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5064) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Source: [sqlite3.h:5064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5064) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95149)
 
 **Further reading:** [DevDocs: sqlite3_bind_null](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_null](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -591,7 +591,7 @@ Source: [sqlite3.c:95280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `zName` | `const_char_ptr` | — |
+| `zName` | `const_char_ptr` | Named SQL parameter, including its name prefix, whose binding index is requested. † |
 
 **LMX result type:** `int`.
 
@@ -624,7 +624,7 @@ Source: [sqlite3.h:5123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -649,7 +649,7 @@ db\sql\sqlite3\bind_parameter_name(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:95289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95289) · [sqlite3.h:5095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5095) · [sqlite3.h:5121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5121) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Source: [sqlite3.c:95289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95289) · [sqlite3.h:5095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5095) · [sqlite3.h:5121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5121) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95295)
 
 **Further reading:** [DevDocs: sqlite3_bind_parameter_name](https://devdocs.io/sqlite/c3ref/bind_parameter_name) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_parameter_name](https://www.sqlite.org/c3ref/bind_parameter_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -662,10 +662,10 @@ Source: [sqlite3.c:95289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
-| `arg3` | `@` | — |
-| `arg4` | `const_char_ptr` | — |
-| `arg5` | `sqlite3_bind_pointer_arg5_callback` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
+| `arg3` | `@` | Application pointer stored as a typed SQL pointer value. † |
+| `arg4` | `const_char_ptr` | Type-name string used to tag or validate the application pointer value. † |
+| `arg5` | `sqlite3_bind_pointer_arg5_callback` | Destructor invoked when SQLite no longer needs the associated application pointer. † |
 
 **LMX result type:** `int`.
 
@@ -683,7 +683,7 @@ db\sql\sqlite3\bind_pointer(input_arg1 input_arg2 input_arg3 input_arg4 input_ar
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:5070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5070) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Source: [sqlite3.h:5070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5070) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95159)
 
 **Further reading:** [DevDocs: sqlite3_bind_pointer](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_pointer](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -696,9 +696,9 @@ Source: [sqlite3.h:5070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
-| `arg3` | `const_char_ptr` | — |
-| `arg4` | `int` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
+| `arg3` | `const_char_ptr` | Text or binary value to bind to the selected SQL parameter. † |
+| `arg4` | `int` | Byte length of the value or zero-filled blob being bound; text APIs also define a negative-length terminated-string convention where supported. † |
 | `arg5` | `sqlite3_bind_text_arg5_callback` | Callback releasing associated application data. † |
 
 **LMX result type:** `int`.
@@ -730,9 +730,9 @@ Source: [sqlite3.h:5065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
-| `arg3` | `const_void_ptr` | — |
-| `arg4` | `int` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
+| `arg3` | `const_void_ptr` | Text or binary value to bind to the selected SQL parameter. † |
+| `arg4` | `int` | Byte length of the value or zero-filled blob being bound; text APIs also define a negative-length terminated-string convention where supported. † |
 | `arg5` | `sqlite3_bind_text16_arg5_callback` | Callback releasing associated application data. † |
 
 **LMX result type:** `int`.
@@ -764,11 +764,11 @@ Source: [sqlite3.h:5066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
-| `arg3` | `const_char_ptr` | — |
-| `arg4` | `sqlite3_uint64` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
+| `arg3` | `const_char_ptr` | Text or binary value to bind to the selected SQL parameter. † |
+| `arg4` | `sqlite3_uint64` | Byte length of the value or zero-filled blob being bound; text APIs also define a negative-length terminated-string convention where supported. † |
 | `arg5` | `sqlite3_bind_text64_arg5_callback` | Callback releasing associated application data. † |
-| `encoding` | `uchar` | — |
+| `encoding` | `uchar` | SQLite text encoding code specifying UTF-8 or the selected UTF-16 byte order. † |
 
 **LMX result type:** `int`.
 
@@ -799,7 +799,7 @@ Source: [sqlite3.h:5067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
 | `arg3` | `@const_sqlite3_value` | SQLite dynamically typed value representing an integer, floating-point number, text, BLOB or SQL NULL. |
 
 **LMX result type:** `int`.
@@ -818,7 +818,7 @@ db\sql\sqlite3\bind_value(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:5069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5069) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Source: [sqlite3.h:5069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5069) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95213) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
 **Further reading:** [DevDocs: sqlite3_bind_value](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_value](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -831,8 +831,8 @@ Source: [sqlite3.h:5069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
-| `n` | `int` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
+| `n` | `int` | Byte length of the value or zero-filled blob being bound; text APIs also define a negative-length terminated-string convention where supported. † |
 
 **LMX result type:** `int`.
 
@@ -850,7 +850,7 @@ db\sql\sqlite3\bind_zeroblob(input_arg1 input_arg2 input_n)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:5071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5071) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Source: [sqlite3.h:5071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5071) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95247)
 
 **Further reading:** [DevDocs: sqlite3_bind_zeroblob](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_zeroblob](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -863,8 +863,8 @@ Source: [sqlite3.h:5071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `arg2` | `int` | — |
-| `arg3` | `sqlite3_uint64` | — |
+| `arg2` | `int` | One-based SQL parameter index in the prepared statement. † |
+| `arg3` | `sqlite3_uint64` | Byte length of the value or zero-filled blob being bound; text APIs also define a negative-length terminated-string convention where supported. † |
 
 **LMX result type:** `int`.
 
@@ -882,7 +882,7 @@ db\sql\sqlite3\bind_zeroblob64(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:5072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5072) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Source: [sqlite3.h:5072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5072) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95262)
 
 **Further reading:** [DevDocs: sqlite3_bind_zeroblob64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_zeroblob64](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -968,10 +968,10 @@ Source: [sqlite3.c:106209](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
 | `zDb` | `const_char_ptr` | Name of the attached SQLite database. † |
-| `zTable` | `const_char_ptr` | — |
-| `zColumn` | `const_char_ptr` | — |
-| `iRow` | `sqlite3_int64` | — |
-| `flags` | `int` | — |
+| `zTable` | `const_char_ptr` | SQL table name containing the target data. † |
+| `zColumn` | `const_char_ptr` | SQL column name containing the target blob. † |
+| `iRow` | `sqlite3_int64` | Rowid identifying the target database row. † |
+| `flags` | `int` | Whether the incremental blob handle is opened for writing rather than read-only access. † |
 | `ppBlob` | `@@sqlite3_blob` | Handle for incremental access to an SQLite BLOB value. † |
 
 **LMX result type:** `int`.
@@ -1042,7 +1042,7 @@ Source: [sqlite3.c:106321](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_blob` | Handle for incremental access to an SQLite BLOB value. † |
-| `arg2` | `sqlite3_int64` | — |
+| `arg2` | `sqlite3_int64` | Rowid identifying the target database row. † |
 
 **LMX result type:** `int`.
 
@@ -1084,8 +1084,8 @@ Source: [sqlite3.c:106346](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_blob` | Handle for incremental access to an SQLite BLOB value. † |
-| `z` | `const_void_ptr` | — |
-| `n` | `int` | — |
+| `z` | `const_void_ptr` | Source bytes to write into the open blob. † |
+| `n` | `int` | Number of bytes to write into the blob. † |
 | `iOffset` | `int` | Offset in the BLOB for the incremental I/O operation. † |
 
 **LMX result type:** `int`.
@@ -1121,8 +1121,8 @@ Source: [sqlite3.c:106328](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `arg2` | `sqlite3_busy_handler_arg2_callback` | — |
-| `arg3` | `@` | — |
+| `arg2` | `sqlite3_busy_handler_arg2_callback` | Callback deciding whether a locked-database operation should be retried. † |
+| `arg3` | `@` | Application context passed to the busy-retry callback. † |
 
 **LMX result type:** `int`.
 
@@ -1145,7 +1145,7 @@ db\sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:190166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190166) · [sqlite3.h:3009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3009) · [sqlite3.h:3068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3068) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Source: [sqlite3.c:190166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190166) · [sqlite3.h:3009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3009) · [sqlite3.h:3068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3068) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:190170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190170)
 
 **Further reading:** [DevDocs: sqlite3_busy_handler](https://devdocs.io/sqlite/c3ref/busy_handler) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_busy_handler](https://www.sqlite.org/c3ref/busy_handler.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -1158,7 +1158,7 @@ Source: [sqlite3.c:190166](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `ms` | `int` | — |
+| `ms` | `int` | Requested waiting/timeout duration in milliseconds. † |
 
 **LMX result type:** `int`.
 
@@ -1193,7 +1193,7 @@ Source: [sqlite3.c:190223](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xEntryPoint` | `sqlite3_cancel_auto_extension_xEntryPoint_callback` | — |
+| `xEntryPoint` | `sqlite3_cancel_auto_extension_xEntryPoint_callback` | Extension initialization entry point to add to or remove from automatic connection initialization. † |
 
 **LMX result type:** `int`.
 
@@ -1491,8 +1491,8 @@ Source: [sqlite3.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `arg2` | `@` | — |
-| `arg3` | `sqlite3_collation_needed_arg3_callback` | — |
+| `arg2` | `@` | Application context passed when SQLite requests an unavailable collation. † |
+| `arg3` | `sqlite3_collation_needed_arg3_callback` | Callback asked to register a missing text collation in the requested encoding. † |
 
 **LMX result type:** `int`.
 
@@ -1515,7 +1515,7 @@ db\sql\sqlite3\collation_needed(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:192227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192227) · [sqlite3.h:6792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6792) · [sqlite3.h:6819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6819) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Source: [sqlite3.c:192227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192227) · [sqlite3.h:6792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6792) · [sqlite3.h:6819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6819) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:192231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192231)
 
 **Further reading:** [DevDocs: sqlite3_collation_needed](https://devdocs.io/sqlite/c3ref/collation_needed) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_collation_needed](https://www.sqlite.org/c3ref/collation_needed.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -1528,8 +1528,8 @@ Source: [sqlite3.c:192227](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `arg2` | `@` | — |
-| `arg3` | `sqlite3_collation_needed16_arg3_callback` | — |
+| `arg2` | `@` | Application context passed when SQLite requests an unavailable collation. † |
+| `arg3` | `sqlite3_collation_needed16_arg3_callback` | Callback asked to register a missing text collation in the requested encoding. † |
 
 **LMX result type:** `int`.
 
@@ -1549,7 +1549,7 @@ db\sql\sqlite3\collation_needed16(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:192248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192248) · [sqlite3.h:6824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6824) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Source: [sqlite3.c:192248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192248) · [sqlite3.h:6824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6824) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:192252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192252)
 
 **Further reading:** [DevDocs: sqlite3_collation_needed16](https://devdocs.io/sqlite/c3ref/collation_needed) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_collation_needed16](https://www.sqlite.org/c3ref/collation_needed.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -2275,7 +2275,7 @@ Source: [sqlite3.h:7164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Zero-based index of the SQLite compile-time option to retrieve. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -2307,7 +2307,7 @@ Source: [sqlite3.c:193611](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zOptName` | `const_char_ptr` | — |
+| `zOptName` | `const_char_ptr` | Compile-time option name whose presence is tested. † |
 
 **LMX result type:** `int`.
 
@@ -2345,7 +2345,7 @@ Source: [sqlite3.c:193575](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sql` | `const_char_ptr` | — |
+| `sql` | `const_char_ptr` | SQL source text to inspect or declare as the virtual-table schema. † |
 
 **LMX result type:** `int`.
 
@@ -2377,7 +2377,7 @@ Source: [sqlite3.h:2957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sql` | `const_void_ptr` | — |
+| `sql` | `const_void_ptr` | SQL source text to inspect or declare as the virtual-table schema. † |
 
 **LMX result type:** `int`.
 
@@ -2409,7 +2409,7 @@ Source: [sqlite3.c:188228](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Configuration/control operation code determining the meaning of the accompanying option values. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2480,10 +2480,10 @@ Source: [sqlite3.c:94286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `zName` | `const_char_ptr` | — |
+| `zName` | `const_char_ptr` | Name under which the text collation is registered in SQLite. † |
 | `eTextRep` | `int` | Text-encoding and property flags of the registered SQL function or collation. † |
-| `pArg` | `@` | — |
-| `xCompare` | `sqlite3_create_collation_xCompare_callback` | — |
+| `pArg` | `@` | Application context passed to the collation comparator. † |
+| `xCompare` | `sqlite3_create_collation_xCompare_callback` | Comparator callback ordering two encoded text values for the registered collation. † |
 
 **LMX result type:** `int`.
 
@@ -2518,10 +2518,10 @@ Source: [sqlite3.c:192160](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `zName` | `const_void_ptr` | — |
+| `zName` | `const_void_ptr` | Name under which the text collation is registered in SQLite. † |
 | `eTextRep` | `int` | Text-encoding and property flags of the registered SQL function or collation. † |
-| `pArg` | `@` | — |
-| `xCompare` | `sqlite3_create_collation16_xCompare_callback` | — |
+| `pArg` | `@` | Application context passed to the collation comparator. † |
+| `xCompare` | `sqlite3_create_collation16_xCompare_callback` | Comparator callback ordering two encoded text values for the registered collation. † |
 
 **LMX result type:** `int`.
 
@@ -2554,10 +2554,10 @@ Source: [sqlite3.c:192198](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `zName` | `const_char_ptr` | — |
+| `zName` | `const_char_ptr` | Name under which the text collation is registered in SQLite. † |
 | `eTextRep` | `int` | Text-encoding and property flags of the registered SQL function or collation. † |
-| `pArg` | `@` | — |
-| `xCompare` | `sqlite3_create_collation_v2_xCompare_callback` | — |
+| `pArg` | `@` | Application context passed to the collation comparator. † |
+| `xCompare` | `sqlite3_create_collation_v2_xCompare_callback` | Comparator callback ordering two encoded text values for the registered collation. † |
 | `xDestroy` | `sqlite3_create_collation_v2_xDestroy_callback` | Callback releasing associated application data. † |
 
 **LMX result type:** `int`.
@@ -2590,11 +2590,11 @@ Source: [sqlite3.c:192173](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zDatabase` | `const_char_ptr` | — |
-| `zJournal` | `const_char_ptr` | — |
-| `zWal` | `const_char_ptr` | — |
-| `nParam` | `int` | — |
-| `azParam` | `const_char_ptr_ptr` | — |
+| `zDatabase` | `const_char_ptr` | Database filename to embed in the VFS filename object. † |
+| `zJournal` | `const_char_ptr` | Rollback-journal filename associated with the database filename. † |
+| `zWal` | `const_char_ptr` | Write-ahead-log filename associated with the database filename. † |
+| `nParam` | `int` | Number of URI query key/value pairs stored with the filename. † |
+| `azParam` | `const_char_ptr_ptr` | Array of 2*nParam strings containing alternating URI query keys and values. † |
 
 **LMX result type:** `sqlite3_filename`.
 
@@ -2638,10 +2638,10 @@ Source: [sqlite3.c:193234](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `zFunctionName` | `const_char_ptr` | Name of the SQL function registered by this call. † |
 | `nArg` | `int` | Number of arguments accepted by the application-defined SQL function. † |
 | `eTextRep` | `int` | Text-encoding and property flags of the registered SQL function or collation. † |
-| `pApp` | `@` | — |
-| `xFunc` | `sqlite3_create_function_xFunc_callback` | — |
-| `xStep` | `sqlite3_create_function_xStep_callback` | — |
-| `xFinal` | `sqlite3_create_function_xFinal_callback` | — |
+| `pApp` | `@` | Application context associated with the registered SQL function and accessible to its callbacks. † |
+| `xFunc` | `sqlite3_create_function_xFunc_callback` | Callback evaluating one call of the scalar SQL function. † |
+| `xStep` | `sqlite3_create_function_xStep_callback` | Callback adding the current input row to the aggregate/window state. † |
+| `xFinal` | `sqlite3_create_function_xFinal_callback` | Callback producing the aggregate final result and completing its state. † |
 
 **LMX result type:** `int`.
 
@@ -2679,10 +2679,10 @@ Source: [sqlite3.c:190500](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `zFunctionName` | `const_void_ptr` | Name of the SQL function registered by this call. † |
 | `nArg` | `int` | Number of arguments accepted by the application-defined SQL function. † |
 | `eTextRep` | `int` | Text-encoding and property flags of the registered SQL function or collation. † |
-| `pApp` | `@` | — |
-| `xFunc` | `sqlite3_create_function16_xFunc_callback` | — |
-| `xStep` | `sqlite3_create_function16_xStep_callback` | — |
-| `xFinal` | `sqlite3_create_function16_xFinal_callback` | — |
+| `pApp` | `@` | Application context associated with the registered SQL function and accessible to its callbacks. † |
+| `xFunc` | `sqlite3_create_function16_xFunc_callback` | Callback evaluating one call of the scalar SQL function. † |
+| `xStep` | `sqlite3_create_function16_xStep_callback` | Callback adding the current input row to the aggregate/window state. † |
+| `xFinal` | `sqlite3_create_function16_xFinal_callback` | Callback producing the aggregate final result and completing its state. † |
 
 **LMX result type:** `int`.
 
@@ -2716,10 +2716,10 @@ Source: [sqlite3.h:5841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | `zFunctionName` | `const_char_ptr` | Name of the SQL function registered by this call. † |
 | `nArg` | `int` | Number of arguments accepted by the application-defined SQL function. † |
 | `eTextRep` | `int` | Text-encoding and property flags of the registered SQL function or collation. † |
-| `pApp` | `@` | — |
-| `xFunc` | `sqlite3_create_function_v2_xFunc_callback` | — |
-| `xStep` | `sqlite3_create_function_v2_xStep_callback` | — |
-| `xFinal` | `sqlite3_create_function_v2_xFinal_callback` | — |
+| `pApp` | `@` | Application context associated with the registered SQL function and accessible to its callbacks. † |
+| `xFunc` | `sqlite3_create_function_v2_xFunc_callback` | Callback evaluating one call of the scalar SQL function. † |
+| `xStep` | `sqlite3_create_function_v2_xStep_callback` | Callback adding the current input row to the aggregate/window state. † |
+| `xFinal` | `sqlite3_create_function_v2_xFinal_callback` | Callback producing the aggregate final result and completing its state. † |
 | `xDestroy` | `sqlite3_create_function_v2_xDestroy_callback` | Callback releasing associated application data. † |
 
 **LMX result type:** `int`.
@@ -2823,11 +2823,11 @@ Source: [sqlite3.h:8022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | `zFunctionName` | `const_char_ptr` | Name of the SQL function registered by this call. † |
 | `nArg` | `int` | Number of arguments accepted by the application-defined SQL function. † |
 | `eTextRep` | `int` | Text-encoding and property flags of the registered SQL function or collation. † |
-| `pApp` | `@` | — |
-| `xStep` | `sqlite3_create_window_function_xStep_callback` | — |
-| `xFinal` | `sqlite3_create_window_function_xFinal_callback` | — |
-| `xValue` | `sqlite3_create_window_function_xValue_callback` | — |
-| `xInverse` | `sqlite3_create_window_function_xInverse_callback` | — |
+| `pApp` | `@` | Application context associated with the registered SQL function and accessible to its callbacks. † |
+| `xStep` | `sqlite3_create_window_function_xStep_callback` | Callback adding the current input row to the aggregate/window state. † |
+| `xFinal` | `sqlite3_create_window_function_xFinal_callback` | Callback producing the aggregate final result and completing its state. † |
+| `xValue` | `sqlite3_create_window_function_xValue_callback` | Callback returning the current window-aggregate result without finalizing its state. † |
+| `xInverse` | `sqlite3_create_window_function_xInverse_callback` | Callback removing a departing row from the current window aggregate. † |
 | `xDestroy` | `sqlite3_create_window_function_xDestroy_callback` | Callback releasing associated application data. † |
 
 **LMX result type:** `int`.
@@ -2893,7 +2893,7 @@ Source: [sqlite3.c:94583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | SQLite filename obtained in the VFS filename contract, identifying its underlying database file object. † |
 
 **LMX result type:** `@sqlite3_file`.
 
@@ -2917,7 +2917,7 @@ db\sql\sqlite3\database_file_object(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:64106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L64106) · [sqlite3.h:4144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4144) · [sqlite3.h:4161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4161)
+Source: [sqlite3.c:64106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L64106) · [sqlite3.h:4144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4144) · [sqlite3.h:4161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4161) · [sqlite3.c:64111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L64111)
 
 **Further reading:** [DevDocs: sqlite3_database_file_object](https://devdocs.io/sqlite/c3ref/database_file_object) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_database_file_object](https://www.sqlite.org/c3ref/database_file_object.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -2965,7 +2965,7 @@ Source: [sqlite3.c:189285](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `op` | `int` | — |
+| `op` | `int` | Configuration/control operation code determining the meaning of the accompanying option values. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2995,7 +2995,7 @@ Source: [sqlite3.h:1731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `db` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `zDbName` | `const_char_ptr` | — |
+| `zDbName` | `const_char_ptr` | Attached database/schema name, such as main or temp. † |
 
 **LMX result type:** `sqlite3_filename`.
 
@@ -3102,7 +3102,7 @@ Source: [sqlite3.c:189248](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `db` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `N` | `int` | — |
+| `N` | `int` | Zero-based index of an attached database in the connection. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -3138,7 +3138,7 @@ Source: [sqlite3.c:193385](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `db` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `zDbName` | `const_char_ptr` | — |
+| `zDbName` | `const_char_ptr` | Attached database/schema name, such as main or temp. † |
 
 **LMX result type:** `int`.
 
@@ -3279,7 +3279,7 @@ Source: [sqlite3.h:9152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `zSQL` | `const_char_ptr` | — |
+| `zSQL` | `const_char_ptr` | SQL source text to inspect or declare as the virtual-table schema. † |
 
 **LMX result type:** `int`.
 
@@ -3389,7 +3389,7 @@ Source: [sqlite3.c:162740](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `db` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `onoff` | `int` | — |
+| `onoff` | `int` | Whether to enable the extension-loading or extended-result-code facility selected by this operation. † |
 
 **LMX result type:** `int`.
 
@@ -3424,7 +3424,7 @@ Source: [sqlite3.c:144459](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Whether subsequent connections use SQLite shared-cache mode. † |
 
 **LMX result type:** `int`.
 
@@ -3450,7 +3450,7 @@ db\sql\sqlite3\enable_shared_cache(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:72819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L72819) · [sqlite3.h:7343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7343) · [sqlite3.h:7387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7387)
+Source: [sqlite3.c:72819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L72819) · [sqlite3.h:7343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7343) · [sqlite3.h:7387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7387) · [sqlite3.c:72826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L72826)
 
 **Further reading:** [DevDocs: sqlite3_enable_shared_cache](https://devdocs.io/sqlite/c3ref/enable_shared_cache) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_enable_shared_cache](https://www.sqlite.org/c3ref/enable_shared_cache.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -3593,7 +3593,7 @@ Source: [sqlite3.c:191143](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | SQLite result/error code to describe or report. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -3613,7 +3613,7 @@ db\sql\sqlite3\errstr(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:191245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191245) · [sqlite3.h:4285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4285)
+Source: [sqlite3.c:191245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191245) · [sqlite3.h:4285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4285) · [sqlite3.c:191250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191250)
 
 **Further reading:** [DevDocs: sqlite3_errstr](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_errstr](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -3756,7 +3756,7 @@ Source: [sqlite3.h:4282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `onoff` | `int` | — |
+| `onoff` | `int` | Whether to enable the extension-loading or extended-result-code facility selected by this operation. † |
 
 **LMX result type:** `int`.
 
@@ -3791,9 +3791,9 @@ Source: [sqlite3.c:192559](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `zDbName` | `const_char_ptr` | — |
-| `op` | `int` | — |
-| `arg4` | `@` | — |
+| `zDbName` | `const_char_ptr` | Attached database/schema name, such as main or temp. † |
+| `op` | `int` | VFS file-control opcode selecting the requested file operation. † |
+| `arg4` | `@` | Operation-specific option/value storage interpreted according to the control opcode. † |
 
 **LMX result type:** `int`.
 
@@ -3815,7 +3815,7 @@ db\sql\sqlite3\file_control(input_arg1 input_zDbName input_op input_arg4)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:192572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192572) · [sqlite3.h:8668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8668) · [sqlite3.h:8709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8709) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Source: [sqlite3.c:192572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192572) · [sqlite3.h:8668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8668) · [sqlite3.h:8709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8709) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:192575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192575)
 
 **Further reading:** [DevDocs: sqlite3_file_control](https://devdocs.io/sqlite/c3ref/file_control) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_file_control](https://www.sqlite.org/c3ref/file_control.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -3827,7 +3827,7 @@ Source: [sqlite3.c:192572](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | — |
+| `arg1` | `sqlite3_filename` | SQLite-managed filename object carrying database/journal/WAL names and URI query parameters. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -3859,7 +3859,7 @@ Source: [sqlite3.h:4113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | — |
+| `arg1` | `sqlite3_filename` | SQLite-managed filename object carrying database/journal/WAL names and URI query parameters. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -3879,8 +3879,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sqlite3.h:4141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4141)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: sqlite3_filename_journal](https://devdocs.io/sqlite/c3ref/filename_database) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_filename_journal](https://www.sqlite.org/c3ref/filename_database.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 
@@ -3891,7 +3889,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | — |
+| `arg1` | `sqlite3_filename` | SQLite-managed filename object carrying database/journal/WAL names and URI query parameters. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -3910,8 +3908,6 @@ db\sql\sqlite3\filename_wal(input_arg1)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sqlite3.h:4142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4142)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: sqlite3_filename_wal](https://devdocs.io/sqlite/c3ref/filename_database) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_filename_wal](https://www.sqlite.org/c3ref/filename_database.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -3963,7 +3959,7 @@ Source: [sqlite3.c:93340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Existing SQLite allocation whose size is queried, changed or released. † |
 
 ```c
 SQLITE_API void sqlite3_free ( void * )
@@ -3981,7 +3977,7 @@ db\sql\sqlite3\free(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:32214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32214) · [sqlite3.h:3338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3338)
+Source: [sqlite3.c:32214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32214) · [sqlite3.h:3338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3338) · [sqlite3.c:32217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32217)
 
 **Further reading:** [DevDocs: sqlite3_free](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_free](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -3993,7 +3989,7 @@ Source: [sqlite3.c:32214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | — |
+| `arg1` | `sqlite3_filename` | SQLite-managed filename object carrying database/journal/WAL names and URI query parameters. † |
 
 ```c
 SQLITE_API void sqlite3_free_filename ( sqlite3_filename )
@@ -4010,8 +4006,6 @@ db\sql\sqlite3\free_filename(input_arg1)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sqlite3.h:4215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4215)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: sqlite3_free_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_free_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -4089,7 +4083,7 @@ Source: [sqlite3.c:192348](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `N` | `int` | — |
+| `N` | `int` | Zero-based SQL-function argument index whose auxiliary data is accessed. † |
 
 **LMX result type:** `@`.
 
@@ -4131,7 +4125,7 @@ Source: [sqlite3.c:94470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Name of the application-data association to retrieve from the connection. † |
 
 **LMX result type:** `@`.
 
@@ -4153,7 +4147,7 @@ db\sql\sqlite3\get_clientdata(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:192269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192269) · [sqlite3.h:6402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6402) · [sqlite3.h:6460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6460) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Source: [sqlite3.c:192269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192269) · [sqlite3.h:6402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6402) · [sqlite3.h:6460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6460) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:192272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192272)
 
 **Further reading:** [DevDocs: sqlite3_get_clientdata](https://devdocs.io/sqlite/c3ref/get_clientdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_get_clientdata](https://www.sqlite.org/c3ref/get_clientdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -4232,7 +4226,7 @@ Source: [sqlite3.c:192339](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `sqlite3_int64` | — |
+| `N` | `sqlite3_int64` | Memory-allocation limit in bytes used by the selected hard/soft heap-limit operation. † |
 
 **LMX result type:** `sqlite3_int64`.
 
@@ -4264,7 +4258,7 @@ Source: [sqlite3.c:31951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sql` | `const_char_ptr` | — |
+| `sql` | `const_char_ptr` | SQL source text to inspect or declare as the virtual-table schema. † |
 
 **LMX result type:** `sqlite3_int64`.
 
@@ -4390,8 +4384,8 @@ Source: [sqlite3.c:190295](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `int` | — |
+| `arg1` | `const_char_ptr` | Token text to test for membership in the SQLite keyword set. † |
+| `arg2` | `int` | Length of the token text in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -4409,9 +4403,7 @@ db\sql\sqlite3\keyword_check(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:8829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8829)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [sqlite3.h:8829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8829) · [sqlite3.c:187122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L187122)
 
 **Further reading:** [DevDocs: sqlite3_keyword_check](https://devdocs.io/sqlite/c3ref/keyword_check) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_keyword_check](https://www.sqlite.org/c3ref/keyword_check.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -4453,9 +4445,9 @@ Source: [sqlite3.h:8780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `const_char_ptr_ptr` | — |
-| `arg3` | `@int` | — |
+| `arg1` | `int` | Zero-based index of the SQLite keyword to retrieve. † |
+| `arg2` | `const_char_ptr_ptr` | Receives a pointer to the selected keyword text. † |
+| `arg3` | `@int` | Receives the selected keyword length in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -4473,9 +4465,7 @@ db\sql\sqlite3\keyword_name(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:8828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8828)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [sqlite3.h:8828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8828) · [sqlite3.c:187114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L187114)
 
 **Further reading:** [DevDocs: sqlite3_keyword_name](https://devdocs.io/sqlite/c3ref/keyword_check) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_keyword_name](https://www.sqlite.org/c3ref/keyword_check.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -4590,8 +4580,8 @@ Source: [sqlite3.c:188459](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `id` | `int` | — |
-| `newVal` | `int` | — |
+| `id` | `int` | SQLITE_LIMIT_* category whose per-connection resource limit is queried or changed. † |
+| `newVal` | `int` | New limit value; a negative value leaves the limit unchanged and only queries it. † |
 
 **LMX result type:** `int`.
 
@@ -4667,7 +4657,7 @@ Source: [sqlite3.h:7579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iErrCode` | `int` | — |
+| `iErrCode` | `int` | SQLite result/error code to describe or report. † |
 | `zFormat` | `const_char_ptr` | Format string used to construct the SQL/text result. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
@@ -4761,9 +4751,9 @@ Source: [sqlite3.h:3335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `sqlite3_memory_alarm_arg1_callback` | — |
-| `arg2` | `@` | — |
-| `arg3` | `sqlite3_int64` | — |
+| `arg1` | `sqlite3_memory_alarm_arg1_callback` | Former memory-alarm callback; this deprecated implementation ignores it and returns SQLITE_OK. † |
+| `arg2` | `@` | Former memory-alarm application context; ignored by this no-op implementation. † |
+| `arg3` | `sqlite3_int64` | Former memory-alarm threshold; ignored by this no-op implementation. † |
 
 **LMX result type:** `int`.
 
@@ -4783,8 +4773,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sqlite3.h:6057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6057)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 
@@ -4795,7 +4783,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resetFlag` | `int` | — |
+| `resetFlag` | `int` | Whether to reset the reported high-water mark/counter after reading it. † |
 
 **LMX result type:** `sqlite3_int64`.
 
@@ -4859,7 +4847,7 @@ Source: [sqlite3.c:32020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | SQLite printf-format template controlling the generated string. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -4888,7 +4876,7 @@ Source: [sqlite3.h:3214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Existing SQLite allocation whose size is queried, changed or released. † |
 
 **LMX result type:** `sqlite3_uint64`.
 
@@ -4906,9 +4894,7 @@ db\sql\sqlite3\msize(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:3339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3339)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [sqlite3.h:3339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3339) · [sqlite3.c:32208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32208)
 
 **Further reading:** [DevDocs: sqlite3_msize](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_msize](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -4920,7 +4906,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | SQLite mutex kind or static-mutex identifier to obtain. † |
 
 **LMX result type:** `@sqlite3_mutex`.
 
@@ -4942,7 +4928,7 @@ db\sql\sqlite3\mutex_alloc(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:30657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30657) · [sqlite3.h:8398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8398) · [sqlite3.h:8507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8507)
+Source: [sqlite3.c:30657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30657) · [sqlite3.h:8398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8398) · [sqlite3.h:8507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8507) · [sqlite3.c:30660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30660)
 
 **Further reading:** [DevDocs: sqlite3_mutex_alloc](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_alloc](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -5376,8 +5362,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `zFuncName` | `const_char_ptr` | — |
-| `nArg` | `int` | — |
+| `zFuncName` | `const_char_ptr` | SQL function name whose implementation may be supplied by a virtual table. † |
+| `nArg` | `int` | Number of SQL arguments for the overloaded function signature. † |
 
 **LMX result type:** `int`.
 
@@ -5725,8 +5711,8 @@ Source: [sqlite3.c:95679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `db` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `xPreUpdate` | `sqlite3_preupdate_hook_xPreUpdate_callback` | — |
-| `arg3` | `@` | — |
+| `xPreUpdate` | `sqlite3_preupdate_hook_xPreUpdate_callback` | Callback notified before a database row is inserted, updated or deleted. † |
+| `arg3` | `@` | Application context delivered to the pre-update callback. † |
 
 **LMX result type:** `@`.
 
@@ -5759,7 +5745,7 @@ Source: [sqlite3.h:10890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Zero-based column number whose new or old value is requested in the pre-update hook. † |
 | `arg3` | `@@sqlite3_value` | SQLite dynamically typed value representing an integer, floating-point number, text, BLOB or SQL NULL. |
 
 **LMX result type:** `int`.
@@ -5780,7 +5766,7 @@ db\sql\sqlite3\preupdate_new(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:95718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95718) · [sqlite3.h:11003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11003) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Source: [sqlite3.c:95718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95718) · [sqlite3.h:11003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11003) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:95722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95722) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
 **Further reading:** [DevDocs: sqlite3_preupdate_new](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_new](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -5793,7 +5779,7 @@ Source: [sqlite3.c:95718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Zero-based column number whose new or old value is requested in the pre-update hook. † |
 | `arg3` | `@@sqlite3_value` | SQLite dynamically typed value representing an integer, floating-point number, text, BLOB or SQL NULL. |
 
 **LMX result type:** `int`.
@@ -5814,7 +5800,7 @@ db\sql\sqlite3\preupdate_old(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:95558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95558) · [sqlite3.h:11000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11000) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Source: [sqlite3.c:95558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95558) · [sqlite3.h:11000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11000) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:95562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95562) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
 **Further reading:** [DevDocs: sqlite3_preupdate_old](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_old](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -5827,8 +5813,8 @@ Source: [sqlite3.c:95558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `xProfile` | `sqlite3_profile_xProfile_callback` | — |
-| `arg3` | `@` | — |
+| `xProfile` | `sqlite3_profile_xProfile_callback` | Callback notified when a statement finishes, with its SQL and execution time. † |
+| `arg3` | `@` | Application context passed to the statement-profile callback. † |
 
 **LMX result type:** `@`.
 
@@ -5859,9 +5845,9 @@ Source: [sqlite3.h:3611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `arg2` | `int` | — |
-| `arg3` | `sqlite3_progress_handler_arg3_callback` | — |
-| `arg4` | `@` | — |
+| `arg2` | `int` | Approximate number of virtual-machine instructions between progress-callback invocations. † |
+| `arg3` | `sqlite3_progress_handler_arg3_callback` | Callback periodically reporting progress; a nonzero return requests interruption. † |
+| `arg4` | `@` | Application context passed to the progress callback. † |
 
 ```c
 SQLITE_API void sqlite3_progress_handler ( sqlite3 * , int , int ( * ) ( void * ) , void * )
@@ -5883,7 +5869,7 @@ db\sql\sqlite3\progress_handler(input_arg1 input_arg2 input_arg3 input_arg4)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:190191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190191) · [sqlite3.h:3709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3709) · [sqlite3.h:3748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3748) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Source: [sqlite3.c:190191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190191) · [sqlite3.h:3709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3709) · [sqlite3.h:3748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3748) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:190196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190196)
 
 **Further reading:** [DevDocs: sqlite3_progress_handler](https://devdocs.io/sqlite/c3ref/progress_handler) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_progress_handler](https://www.sqlite.org/c3ref/progress_handler.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -5895,8 +5881,8 @@ Source: [sqlite3.c:190191](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
-| `P` | `@` | — |
+| `N` | `int` | Number of pseudo-random bytes to write. † |
+| `P` | `@` | Destination for the generated pseudo-random bytes. † |
 
 ```c
 SQLITE_API void sqlite3_randomness ( int N , void * P )
@@ -5928,7 +5914,7 @@ Source: [sqlite3.c:35858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Existing SQLite allocation whose size is queried, changed or released. † |
 | `arg2` | `int` | Size of the requested memory allocation. † |
 
 **LMX result type:** `@`.
@@ -5961,7 +5947,7 @@ Source: [sqlite3.c:32384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@` | — |
+| `arg1` | `@` | Existing SQLite allocation whose size is queried, changed or released. † |
 | `arg2` | `sqlite3_uint64` | Size of the requested memory allocation. † |
 
 **LMX result type:** `@`.
@@ -5992,7 +5978,7 @@ Source: [sqlite3.h:3337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Requested number of cached bytes to release. † |
 
 **LMX result type:** `int`.
 
@@ -6016,7 +6002,7 @@ db\sql\sqlite3\release_memory(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:31844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31844) · [sqlite3.h:7389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7389) · [sqlite3.h:7403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7403)
+Source: [sqlite3.c:31844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31844) · [sqlite3.h:7389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7389) · [sqlite3.h:7403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7403) · [sqlite3.c:31849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31849)
 
 **Further reading:** [DevDocs: sqlite3_release_memory](https://devdocs.io/sqlite/c3ref/release_memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_release_memory](https://www.sqlite.org/c3ref/release_memory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -6098,8 +6084,8 @@ Source: [sqlite3.c:144587](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `const_void_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_void_ptr` | Text, binary data or error text supplied as the SQL function result selected by this operation. † |
+| `arg3` | `int` | Byte length of the supplied result or zero-filled blob; terminated-text variants also support the documented negative-length convention. † |
 | `arg4` | `sqlite3_result_blob_arg4_callback` | Callback releasing associated application data. † |
 
 ```c
@@ -6131,8 +6117,8 @@ Source: [sqlite3.h:6481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `const_void_ptr` | — |
-| `arg3` | `sqlite3_uint64` | — |
+| `arg2` | `const_void_ptr` | Text, binary data or error text supplied as the SQL function result selected by this operation. † |
+| `arg3` | `sqlite3_uint64` | Byte length of the supplied result or zero-filled blob; terminated-text variants also support the documented negative-length convention. † |
 | `arg4` | `sqlite3_result_blob64_arg4_callback` | Callback releasing associated application data. † |
 
 ```c
@@ -6162,7 +6148,7 @@ Source: [sqlite3.h:6637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `double` | — |
+| `arg2` | `double` | Numeric value returned by the SQL function. † |
 
 ```c
 SQLITE_API void sqlite3_result_double ( sqlite3_context * , double )
@@ -6178,7 +6164,7 @@ db\sql\sqlite3\result_double(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:6639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6639) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Source: [sqlite3.h:6639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6639) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93740)
 
 **Further reading:** [DevDocs: sqlite3_result_double](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_double](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -6191,8 +6177,8 @@ Source: [sqlite3.h:6639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_char_ptr` | Text, binary data or error text supplied as the SQL function result selected by this operation. † |
+| `arg3` | `int` | Byte length of the supplied result or zero-filled blob; terminated-text variants also support the documented negative-length convention. † |
 
 ```c
 SQLITE_API void sqlite3_result_error ( sqlite3_context * , const char * , int )
@@ -6208,7 +6194,7 @@ db\sql\sqlite3\result_error(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:6640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6640) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Source: [sqlite3.h:6640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6640) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93747)
 
 **Further reading:** [DevDocs: sqlite3_result_error](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_error](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -6221,8 +6207,8 @@ Source: [sqlite3.h:6640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `const_void_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_void_ptr` | Text, binary data or error text supplied as the SQL function result selected by this operation. † |
+| `arg3` | `int` | Byte length of the supplied result or zero-filled blob; terminated-text variants also support the documented negative-length convention. † |
 
 ```c
 SQLITE_API void sqlite3_result_error16 ( sqlite3_context * , const void * , int )
@@ -6238,7 +6224,7 @@ db\sql\sqlite3\result_error16(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:6641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6641) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Source: [sqlite3.h:6641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6641) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93756)
 
 **Further reading:** [DevDocs: sqlite3_result_error16](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_error16](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -6251,7 +6237,7 @@ Source: [sqlite3.h:6641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | SQLite error code to report for this SQL function evaluation. † |
 
 ```c
 SQLITE_API void sqlite3_result_error_code ( sqlite3_context * , int )
@@ -6267,7 +6253,7 @@ db\sql\sqlite3\result_error_code(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:6644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6644) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Source: [sqlite3.h:6644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6644) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93937)
 
 **Further reading:** [DevDocs: sqlite3_result_error_code](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_error_code](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -6340,7 +6326,7 @@ Source: [sqlite3.c:93951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Numeric value returned by the SQL function. † |
 
 ```c
 SQLITE_API void sqlite3_result_int ( sqlite3_context * , int )
@@ -6356,7 +6342,7 @@ db\sql\sqlite3\result_int(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:6645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6645) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Source: [sqlite3.h:6645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6645) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93765)
 
 **Further reading:** [DevDocs: sqlite3_result_int](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_int](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -6369,7 +6355,7 @@ Source: [sqlite3.h:6645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `sqlite3_int64` | — |
+| `arg2` | `sqlite3_int64` | Numeric value returned by the SQL function. † |
 
 ```c
 SQLITE_API void sqlite3_result_int64 ( sqlite3_context * , sqlite3_int64 )
@@ -6426,9 +6412,9 @@ Source: [sqlite3.h:6647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `@` | — |
-| `arg3` | `const_char_ptr` | — |
-| `arg4` | `sqlite3_result_pointer_arg4_callback` | — |
+| `arg2` | `@` | Application pointer stored as a typed SQL pointer value. † |
+| `arg3` | `const_char_ptr` | Type-name string used to tag or validate the application pointer value. † |
+| `arg4` | `sqlite3_result_pointer_arg4_callback` | Destructor invoked when SQLite no longer needs the associated application pointer. † |
 
 ```c
 SQLITE_API void sqlite3_result_pointer ( sqlite3_context * , void * , const char * , void ( * ) ( void * ) )
@@ -6444,7 +6430,7 @@ db\sql\sqlite3\result_pointer(input_arg1 input_arg2 input_arg3 input_arg4)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:6655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6655) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Source: [sqlite3.h:6655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6655) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93786)
 
 **Further reading:** [DevDocs: sqlite3_result_pointer](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_pointer](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -6458,7 +6444,7 @@ Source: [sqlite3.h:6655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
 | `arg2` | `@sqlite3_str` | SQLite dynamically constructed string and its append state. † |
-| `arg3` | `int` | — |
+| `arg3` | `int` | Ownership mode controlling how the supplied SQLite string result is retained or consumed. † |
 
 ```c
 SQLITE_API void sqlite3_result_str ( sqlite3_context * , sqlite3_str * , int )
@@ -6509,7 +6495,7 @@ Source: [sqlite3.c:93973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `uint` | — |
+| `arg2` | `uint` | Application-defined subtype tag attached to the SQL result value. † |
 
 ```c
 SQLITE_API void sqlite3_result_subtype ( sqlite3_context * , unsigned int )
@@ -6527,7 +6513,7 @@ db\sql\sqlite3\result_subtype(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:6660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6660) · [sqlite3.h:6686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6686) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Source: [sqlite3.h:6660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6660) · [sqlite3.h:6686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6686) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93805)
 
 **Further reading:** [DevDocs: sqlite3_result_subtype](https://devdocs.io/sqlite/c3ref/result_subtype) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_subtype](https://www.sqlite.org/c3ref/result_subtype.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -6540,8 +6526,8 @@ Source: [sqlite3.h:6660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_char_ptr` | Text, binary data or error text supplied as the SQL function result selected by this operation. † |
+| `arg3` | `int` | Byte length of the supplied result or zero-filled blob; terminated-text variants also support the documented negative-length convention. † |
 | `arg4` | `sqlite3_result_text_arg4_callback` | Callback releasing associated application data. † |
 
 ```c
@@ -6571,8 +6557,8 @@ Source: [sqlite3.h:6648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `const_void_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_void_ptr` | Text, binary data or error text supplied as the SQL function result selected by this operation. † |
+| `arg3` | `int` | Byte length of the supplied result or zero-filled blob; terminated-text variants also support the documented negative-length convention. † |
 | `arg4` | `sqlite3_result_text16_arg4_callback` | Callback releasing associated application data. † |
 
 ```c
@@ -6602,8 +6588,8 @@ Source: [sqlite3.h:6651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `const_void_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_void_ptr` | Text, binary data or error text supplied as the SQL function result selected by this operation. † |
+| `arg3` | `int` | Byte length of the supplied result or zero-filled blob; terminated-text variants also support the documented negative-length convention. † |
 | `arg4` | `sqlite3_result_text16be_arg4_callback` | Callback releasing associated application data. † |
 
 ```c
@@ -6633,8 +6619,8 @@ Source: [sqlite3.h:6653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `arg2` | `const_void_ptr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `const_void_ptr` | Text, binary data or error text supplied as the SQL function result selected by this operation. † |
+| `arg3` | `int` | Byte length of the supplied result or zero-filled blob; terminated-text variants also support the documented negative-length convention. † |
 | `arg4` | `sqlite3_result_text16le_arg4_callback` | Callback releasing associated application data. † |
 
 ```c
@@ -6664,10 +6650,10 @@ Source: [sqlite3.h:6652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `z` | `const_char_ptr` | — |
-| `n` | `sqlite3_uint64` | — |
+| `z` | `const_char_ptr` | Text, binary data or error text supplied as the SQL function result selected by this operation. † |
+| `n` | `sqlite3_uint64` | Byte length of the supplied result or zero-filled blob; terminated-text variants also support the documented negative-length convention. † |
 | `arg4` | `sqlite3_result_text64_arg4_callback` | Callback releasing associated application data. † |
-| `encoding` | `uchar` | — |
+| `encoding` | `uchar` | SQLite text encoding code specifying UTF-8 or the selected UTF-16 byte order. † |
 
 ```c
 SQLITE_API void sqlite3_result_text64 ( sqlite3_context * , const char * z , sqlite3_uint64 n , void ( * ) ( void * ) , unsigned char encoding )
@@ -6725,7 +6711,7 @@ Source: [sqlite3.h:6654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `n` | `int` | — |
+| `n` | `int` | Byte length of the supplied result or zero-filled blob; terminated-text variants also support the documented negative-length convention. † |
 
 ```c
 SQLITE_API void sqlite3_result_zeroblob ( sqlite3_context * , int n )
@@ -6754,7 +6740,7 @@ Source: [sqlite3.h:6656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `n` | `sqlite3_uint64` | — |
+| `n` | `sqlite3_uint64` | Byte length of the supplied result or zero-filled blob; terminated-text variants also support the documented negative-length convention. † |
 
 **LMX result type:** `int`.
 
@@ -6817,9 +6803,9 @@ Source: [sqlite3.h:7212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `db` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `zGeom` | `const_char_ptr` | — |
-| `xGeom` | `sqlite3_rtree_geometry_callback_xGeom_callback` | — |
-| `pContext` | `@` | — |
+| `zGeom` | `const_char_ptr` | SQL name under which the R-tree geometry test is registered. † |
+| `xGeom` | `sqlite3_rtree_geometry_callback_xGeom_callback` | Geometry-test callback used by the R-tree MATCH operator. † |
+| `pContext` | `@` | Application context associated with the R-tree geometry callback. † |
 
 **LMX result type:** `int`.
 
@@ -6923,7 +6909,7 @@ Source: [sqlite3.h:11218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `xAuth` | `sqlite3_set_authorizer_xAuth_callback` | — |
+| `xAuth` | `sqlite3_set_authorizer_xAuth_callback` | Callback deciding whether SQL operations are allowed during statement preparation. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
@@ -7001,9 +6987,9 @@ Source: [sqlite3.c:126524](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Execution context of an application-defined SQL function, used for its result, aggregate state and associated user data. |
-| `N` | `int` | — |
-| `arg3` | `@` | — |
-| `arg4` | `sqlite3_set_auxdata_arg4_callback` | — |
+| `N` | `int` | Zero-based SQL-function argument index whose auxiliary data is accessed. † |
+| `arg3` | `@` | Application-owned cached data associated with the selected SQL-function argument. † |
+| `arg4` | `sqlite3_set_auxdata_arg4_callback` | Destructor for the cached SQL-function argument data. † |
 
 ```c
 SQLITE_API void sqlite3_set_auxdata ( sqlite3_context * , int N , void * , void ( * ) ( void * ) )
@@ -7021,7 +7007,7 @@ db\sql\sqlite3\set_auxdata(input_arg1 input_N input_arg3 input_arg4)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:94500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94500) · [sqlite3.h:6400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6400) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Source: [sqlite3.c:94500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94500) · [sqlite3.h:6400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6400) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:94511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94511)
 
 **Further reading:** [DevDocs: sqlite3_set_auxdata](https://devdocs.io/sqlite/c3ref/get_auxdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_auxdata](https://www.sqlite.org/c3ref/get_auxdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -7067,8 +7053,8 @@ Source: [sqlite3.h:6461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `db` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `errcode` | `int` | — |
-| `zErrMsg` | `const_char_ptr` | — |
+| `errcode` | `int` | SQLite result/error code to describe or report. † |
+| `zErrMsg` | `const_char_ptr` | Diagnostic error message to associate with the connection. † |
 
 **LMX result type:** `int`.
 
@@ -7107,7 +7093,7 @@ Source: [sqlite3.c:191120](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `arg2` | `sqlite3_int64` | — |
+| `arg2` | `sqlite3_int64` | Rowid identifying the target database row. † |
 
 ```c
 SQLITE_API void sqlite3_set_last_insert_rowid ( sqlite3 * , sqlite3_int64 )
@@ -7127,7 +7113,7 @@ db\sql\sqlite3\set_last_insert_rowid(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:189498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189498) · [sqlite3.h:2797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2797) · [sqlite3.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2805) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Source: [sqlite3.c:189498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189498) · [sqlite3.h:2797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2797) · [sqlite3.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2805) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:189501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189501)
 
 **Further reading:** [DevDocs: sqlite3_set_last_insert_rowid](https://devdocs.io/sqlite/c3ref/set_last_insert_rowid) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_last_insert_rowid](https://www.sqlite.org/c3ref/set_last_insert_rowid.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -7140,8 +7126,8 @@ Source: [sqlite3.c:189498](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `ms` | `int` | — |
-| `flags` | `int` | — |
+| `ms` | `int` | Requested waiting/timeout duration in milliseconds. † |
+| `flags` | `int` | Flags controlling the SQLite blocking-lock timeout configuration. † |
 
 **LMX result type:** `int`.
 
@@ -7205,7 +7191,7 @@ Source: [sqlite3.c:188732](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Requested waiting/timeout duration in milliseconds. † |
 
 **LMX result type:** `int`.
 
@@ -7227,7 +7213,7 @@ db\sql\sqlite3\sleep(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:192543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192543) · [sqlite3.h:6840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6840) · [sqlite3.h:6864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6864)
+Source: [sqlite3.c:192543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192543) · [sqlite3.h:6840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6840) · [sqlite3.h:6864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6864) · [sqlite3.c:192546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192546)
 
 **Further reading:** [DevDocs: sqlite3_sleep](https://devdocs.io/sqlite/c3ref/sleep) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_sleep](https://www.sqlite.org/c3ref/sleep.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -7239,8 +7225,8 @@ Source: [sqlite3.c:192543](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p1` | `@sqlite3_snapshot` | — |
-| `p2` | `@sqlite3_snapshot` | — |
+| `p1` | `@sqlite3_snapshot` | One of the WAL snapshot objects whose relative age is compared. † |
+| `p2` | `@sqlite3_snapshot` | One of the WAL snapshot objects whose relative age is compared. † |
 
 **LMX result type:** `int`.
 
@@ -7275,7 +7261,7 @@ Source: [sqlite3.c:71527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@sqlite3_snapshot` | — |
+| `arg1` | `@sqlite3_snapshot` | WAL snapshot recording the database read state to open or release. † |
 
 ```c
 SQLITE_API void sqlite3_snapshot_free ( sqlite3_snapshot * )
@@ -7295,7 +7281,7 @@ db\sql\sqlite3\snapshot_free(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:193566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193566) · [sqlite3.h:11150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11150) · [sqlite3.h:11161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11161)
+Source: [sqlite3.c:193566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193566) · [sqlite3.h:11150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11150) · [sqlite3.h:11161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11161) · [sqlite3.c:193569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193569)
 
 **Further reading:** [DevDocs: sqlite3_snapshot_free](https://devdocs.io/sqlite/c3ref/snapshot_free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_free](https://www.sqlite.org/c3ref/snapshot_free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -7308,8 +7294,8 @@ Source: [sqlite3.c:193566](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `db` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `zSchema` | `const_char_ptr` | — |
-| `ppSnapshot` | `@@sqlite3_snapshot` | — |
+| `zSchema` | `const_char_ptr` | Attached database/schema name, such as main or temp. † |
+| `ppSnapshot` | `@@sqlite3_snapshot` | Receives a WAL snapshot of the current database read state. † |
 
 **LMX result type:** `int`.
 
@@ -7345,8 +7331,8 @@ Source: [sqlite3.c:193438](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `db` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `zSchema` | `const_char_ptr` | — |
-| `pSnapshot` | `@sqlite3_snapshot` | — |
+| `zSchema` | `const_char_ptr` | Attached database/schema name, such as main or temp. † |
+| `pSnapshot` | `@sqlite3_snapshot` | WAL snapshot recording the database read state to open or release. † |
 
 **LMX result type:** `int`.
 
@@ -7416,9 +7402,9 @@ Source: [sqlite3.c:193534](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `@char` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg1` | `int` | Output-buffer capacity in bytes, including room for the terminating NUL. † |
+| `arg2` | `@char` | Destination for the formatted, NUL-terminated output. † |
+| `arg3` | `const_char_ptr` | SQLite printf-format template controlling the output. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -7445,7 +7431,7 @@ Source: [sqlite3.h:3256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | — |
+| `N` | `int` | Memory-allocation limit in bytes used by the selected hard/soft heap-limit operation. † |
 
 ```c
 SQLITE_API SQLITE_DEPRECATED void sqlite3_soft_heap_limit ( int N )
@@ -7475,7 +7461,7 @@ Source: [sqlite3.h:7486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `sqlite3_int64` | — |
+| `N` | `sqlite3_int64` | Memory-allocation limit in bytes used by the selected hard/soft heap-limit operation. † |
 
 **LMX result type:** `sqlite3_int64`.
 
@@ -7581,10 +7567,10 @@ Source: [sqlite3.c:95488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `op` | `int` | — |
-| `pCurrent` | `@int` | — |
-| `pHighwater` | `@int` | — |
-| `resetFlag` | `int` | — |
+| `op` | `int` | Status metric identifier selecting the counter or memory statistic to query. † |
+| `pCurrent` | `@int` | Receives the current or peak value of the selected SQLite status metric. † |
+| `pHighwater` | `@int` | Receives the current or peak value of the selected SQLite status metric. † |
+| `resetFlag` | `int` | Whether to reset the reported high-water mark/counter after reading it. † |
 
 **LMX result type:** `int`.
 
@@ -7616,10 +7602,10 @@ Source: [sqlite3.h:9007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `op` | `int` | — |
-| `pCurrent` | `@sqlite3_int64` | — |
-| `pHighwater` | `@sqlite3_int64` | — |
-| `resetFlag` | `int` | — |
+| `op` | `int` | Status metric identifier selecting the counter or memory statistic to query. † |
+| `pCurrent` | `@sqlite3_int64` | Receives the current or peak value of the selected SQLite status metric. † |
+| `pHighwater` | `@sqlite3_int64` | Receives the current or peak value of the selected SQLite status metric. † |
+| `resetFlag` | `int` | Whether to reset the reported high-water mark/counter after reading it. † |
 
 **LMX result type:** `int`.
 
@@ -7722,7 +7708,7 @@ Source: [sqlite3.c:95424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStmt` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `eMode` | `int` | — |
+| `eMode` | `int` | Statement execution mode: ordinary execution, EXPLAIN or EXPLAIN QUERY PLAN. † |
 
 **LMX result type:** `int`.
 
@@ -7928,8 +7914,8 @@ Source: [sqlite3.h:10832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Prepared SQL statement object containing a compiled statement that can bind values, execute, reset and be finalized. |
-| `op` | `int` | — |
-| `resetFlg` | `int` | — |
+| `op` | `int` | Status metric identifier selecting the counter or memory statistic to query. † |
+| `resetFlg` | `int` | Whether to reset the reported high-water mark/counter after reading it. † |
 
 **LMX result type:** `int`.
 
@@ -7964,8 +7950,8 @@ Source: [sqlite3.c:95456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_str` | SQLite dynamically constructed string and its append state. † |
-| `zIn` | `const_char_ptr` | — |
-| `N` | `int` | — |
+| `zIn` | `const_char_ptr` | Text to append to the accumulating SQLite string. † |
+| `N` | `int` | Number of input text bytes to append. † |
 
 ```c
 SQLITE_API void sqlite3_str_append ( sqlite3_str * , const char * zIn , int N )
@@ -7996,7 +7982,7 @@ Source: [sqlite3.c:34025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_str` | SQLite dynamically constructed string and its append state. † |
-| `zIn` | `const_char_ptr` | — |
+| `zIn` | `const_char_ptr` | Text to append to the accumulating SQLite string. † |
 
 ```c
 SQLITE_API void sqlite3_str_appendall ( sqlite3_str * , const char * zIn )
@@ -8027,8 +8013,8 @@ Source: [sqlite3.c:34057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_str` | SQLite dynamically constructed string and its append state. † |
-| `N` | `int` | — |
-| `C` | `char` | — |
+| `N` | `int` | Number of copies of the character to append. † |
+| `C` | `char` | Character byte to repeat in the appended text. † |
 
 ```c
 SQLITE_API void sqlite3_str_appendchar ( sqlite3_str * , int N , char C )
@@ -8279,7 +8265,7 @@ Source: [sqlite3.h:8971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_str` | SQLite dynamically constructed string and its append state. † |
-| `N` | `int` | — |
+| `N` | `int` | New byte length after truncating the accumulated string. † |
 
 ```c
 SQLITE_API void sqlite3_str_truncate ( sqlite3_str * , int N )
@@ -8371,8 +8357,8 @@ Source: [sqlite3.h:8967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zGlob` | `const_char_ptr` | — |
-| `zStr` | `const_char_ptr` | — |
+| `zGlob` | `const_char_ptr` | GLOB/LIKE match pattern whose wildcard syntax controls matching. † |
+| `zStr` | `const_char_ptr` | Text to test against the GLOB/LIKE pattern. † |
 
 **LMX result type:** `int`.
 
@@ -8419,8 +8405,8 @@ Source: [sqlite3.c:135134](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | One of the two UTF-8 strings compared using SQLite case folding. † |
+| `arg2` | `const_char_ptr` | One of the two UTF-8 strings compared using SQLite case folding. † |
 
 **LMX result type:** `int`.
 
@@ -8449,7 +8435,7 @@ db\sql\sqlite3\stricmp(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:37240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L37240) · [sqlite3.h:9969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9969) · [sqlite3.h:9977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9977)
+Source: [sqlite3.c:37240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L37240) · [sqlite3.h:9969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9969) · [sqlite3.h:9977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9977) · [sqlite3.c:37250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L37250)
 
 **Further reading:** [DevDocs: sqlite3_stricmp](https://devdocs.io/sqlite/c3ref/stricmp) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stricmp](https://www.sqlite.org/c3ref/stricmp.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -8461,9 +8447,9 @@ Source: [sqlite3.c:37240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zGlob` | `const_char_ptr` | — |
-| `zStr` | `const_char_ptr` | — |
-| `cEsc` | `uint` | — |
+| `zGlob` | `const_char_ptr` | GLOB/LIKE match pattern whose wildcard syntax controls matching. † |
+| `zStr` | `const_char_ptr` | Text to test against the GLOB/LIKE pattern. † |
+| `cEsc` | `uint` | Escape character used to treat LIKE wildcard characters literally. † |
 
 **LMX result type:** `int`.
 
@@ -8516,9 +8502,9 @@ Source: [sqlite3.c:135148](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `int` | — |
+| `arg1` | `const_char_ptr` | One of the two UTF-8 strings compared using SQLite case folding. † |
+| `arg2` | `const_char_ptr` | One of the two UTF-8 strings compared using SQLite case folding. † |
+| `arg3` | `int` | Maximum number of bytes to compare in each string. † |
 
 **LMX result type:** `int`.
 
@@ -8536,9 +8522,7 @@ db\sql\sqlite3\strnicmp(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:9978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9978)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [sqlite3.h:9978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9978) · [sqlite3.c:37277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L37277)
 
 **Further reading:** [DevDocs: sqlite3_strnicmp](https://devdocs.io/sqlite/c3ref/stricmp) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_strnicmp](https://www.sqlite.org/c3ref/stricmp.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -8622,7 +8606,7 @@ Source: [sqlite3.h:7498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `op` | `int` | — |
+| `op` | `int` | Configuration/control operation code determining the meaning of the accompanying option values. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -8778,8 +8762,8 @@ Source: [sqlite3.c:189534](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `xTrace` | `sqlite3_trace_xTrace_callback` | — |
-| `arg3` | `@` | — |
+| `xTrace` | `sqlite3_trace_xTrace_callback` | Legacy callback receiving SQL statement execution trace text. † |
+| `arg3` | `@` | Application context passed to the SQL trace callback. † |
 
 **LMX result type:** `@`.
 
@@ -8806,7 +8790,7 @@ db\sql\sqlite3\trace(input_arg1 input_xTrace input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:190633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190633) · [sqlite3.h:3577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3577) · [sqlite3.h:3609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3609) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Source: [sqlite3.c:190633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190633) · [sqlite3.h:3577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3577) · [sqlite3.h:3609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3609) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:190642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190642)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -8887,7 +8871,7 @@ Source: [sqlite3.c:95332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `zSchema` | `const_char_ptr` | — |
+| `zSchema` | `const_char_ptr` | Attached database/schema name, such as main or temp. † |
 
 **LMX result type:** `int`.
 
@@ -8957,8 +8941,8 @@ Source: [sqlite3.h:9847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `arg2` | `sqlite3_update_hook_arg2_callback` | — |
-| `arg3` | `@` | — |
+| `arg2` | `sqlite3_update_hook_arg2_callback` | Callback notified after a row-level INSERT, UPDATE or DELETE. † |
+| `arg3` | `@` | Application context passed to the row-update callback. † |
 
 **LMX result type:** `@`.
 
@@ -8990,9 +8974,9 @@ Source: [sqlite3.h:7280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `sqlite3_filename` | — |
-| `zParam` | `const_char_ptr` | — |
-| `bDefault` | `int` | — |
+| `z` | `sqlite3_filename` | SQLite-managed filename object carrying database/journal/WAL names and URI query parameters. † |
+| `zParam` | `const_char_ptr` | URI query parameter name to look up in the filename object. † |
+| `bDefault` | `int` | Fallback value returned when the URI parameter is absent or cannot be interpreted as required. † |
 
 **LMX result type:** `int`.
 
@@ -9012,8 +8996,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sqlite3.h:4109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4109)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: sqlite3_uri_boolean](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_uri_boolean](https://www.sqlite.org/c3ref/uri_boolean.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 
@@ -9024,9 +9006,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `sqlite3_filename` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `sqlite3_int64` | — |
+| `arg1` | `sqlite3_filename` | SQLite-managed filename object carrying database/journal/WAL names and URI query parameters. † |
+| `arg2` | `const_char_ptr` | URI query parameter name to look up in the filename object. † |
+| `arg3` | `sqlite3_int64` | Fallback value returned when the URI parameter is absent or cannot be interpreted as required. † |
 
 **LMX result type:** `sqlite3_int64`.
 
@@ -9046,8 +9028,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sqlite3.h:4110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4110)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: sqlite3_uri_int64](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_uri_int64](https://www.sqlite.org/c3ref/uri_boolean.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 
@@ -9058,8 +9038,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `sqlite3_filename` | — |
-| `N` | `int` | — |
+| `z` | `sqlite3_filename` | SQLite-managed filename object carrying database/journal/WAL names and URI query parameters. † |
+| `N` | `int` | Zero-based ordinal of the URI query key to retrieve. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -9079,8 +9059,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sqlite3.h:4111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4111)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: sqlite3_uri_key](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_uri_key](https://www.sqlite.org/c3ref/uri_boolean.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 
@@ -9091,8 +9069,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `sqlite3_filename` | — |
-| `zParam` | `const_char_ptr` | — |
+| `z` | `sqlite3_filename` | SQLite-managed filename object carrying database/journal/WAL names and URI query parameters. † |
+| `zParam` | `const_char_ptr` | URI query parameter name to look up in the filename object. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -9538,7 +9516,7 @@ Source: [sqlite3.c:96706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_value` | SQLite dynamically typed value representing an integer, floating-point number, text, BLOB or SQL NULL. |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Type-name string used to tag or validate the application pointer value. † |
 
 **LMX result type:** `@`.
 
@@ -9556,7 +9534,7 @@ db\sql\sqlite3\value_pointer(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:6189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6189) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Source: [sqlite3.h:6189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6189) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854) · [sqlite3.c:93464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93464)
 
 **Further reading:** [DevDocs: sqlite3_value_pointer](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_pointer](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -9752,7 +9730,7 @@ Source: [sqlite3.c:93491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zVfsName` | `const_char_ptr` | — |
+| `zVfsName` | `const_char_ptr` | Name of the SQLite virtual filesystem implementation to look up. † |
 
 **LMX result type:** `@sqlite3_vfs`.
 
@@ -9787,8 +9765,8 @@ Source: [sqlite3.c:28023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@sqlite3_vfs` | — |
-| `makeDflt` | `int` | — |
+| `arg1` | `@sqlite3_vfs` | Virtual-filesystem descriptor containing file and platform operation callbacks. † |
+| `makeDflt` | `int` | Whether this VFS becomes the default for later database opens. † |
 
 **LMX result type:** `int`.
 
@@ -9808,7 +9786,7 @@ db\sql\sqlite3\vfs_register(input_arg1 input_makeDflt)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:28068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28068) · [sqlite3.h:8395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8395)
+Source: [sqlite3.c:28068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28068) · [sqlite3.h:8395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8395) · [sqlite3.c:28073](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28073)
 
 **Further reading:** [DevDocs: sqlite3_vfs_register](https://devdocs.io/sqlite/c3ref/vfs_find) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vfs_register](https://www.sqlite.org/c3ref/vfs_find.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -9820,7 +9798,7 @@ Source: [sqlite3.c:28068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@sqlite3_vfs` | — |
+| `arg1` | `@sqlite3_vfs` | Virtual-filesystem descriptor containing file and platform operation callbacks. † |
 
 **LMX result type:** `int`.
 
@@ -9840,7 +9818,7 @@ db\sql\sqlite3\vfs_unregister(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:28098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28098) · [sqlite3.h:8396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8396)
+Source: [sqlite3.c:28098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28098) · [sqlite3.h:8396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8396) · [sqlite3.c:28101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28101)
 
 **Further reading:** [DevDocs: sqlite3_vfs_unregister](https://devdocs.io/sqlite/c3ref/vfs_find) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vfs_unregister](https://www.sqlite.org/c3ref/vfs_find.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -9885,8 +9863,8 @@ Source: [sqlite3.c:34226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `@char` | — |
+| `arg1` | `int` | Output-buffer capacity in bytes, including room for the terminating NUL. † |
+| `arg2` | `@char` | Destination for the formatted, NUL-terminated output. † |
 | `arg3` | `const_char_ptr` | Format string used to construct the SQL/text result. † |
 | `arg4` | `va_list` | Native variable-argument list used by this operation. † |
 
@@ -9920,8 +9898,8 @@ Source: [sqlite3.c:34266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@sqlite3_index_info` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@sqlite3_index_info` | Virtual-table query-planning information: constraints, ordering and requested index usage. † |
+| `arg2` | `int` | Index of the constraint in the virtual-table query-planning array. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -9955,7 +9933,7 @@ db\sql\sqlite3\vtab_collation(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:174248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174248) · [sqlite3.h:10405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10405) · [sqlite3.h:10438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10438)
+Source: [sqlite3.c:174248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174248) · [sqlite3.h:10405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10405) · [sqlite3.h:10438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10438) · [sqlite3.c:174263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174263)
 
 **Further reading:** [DevDocs: sqlite3_vtab_collation](https://devdocs.io/sqlite/c3ref/vtab_collation) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_collation](https://www.sqlite.org/c3ref/vtab_collation.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -9968,7 +9946,7 @@ Source: [sqlite3.c:174248](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `op` | `int` | — |
+| `op` | `int` | Configuration/control operation code determining the meaning of the accompanying option values. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -9997,7 +9975,7 @@ Source: [sqlite3.h:10271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@sqlite3_index_info` | — |
+| `arg1` | `@sqlite3_index_info` | Virtual-table query-planning information: constraints, ordering and requested index usage. † |
 
 **LMX result type:** `int`.
 
@@ -10019,7 +9997,7 @@ db\sql\sqlite3\vtab_distinct(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:174335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174335) · [sqlite3.h:10440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10440) · [sqlite3.h:10533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10533)
+Source: [sqlite3.c:174335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174335) · [sqlite3.h:10440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10440) · [sqlite3.h:10533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10533) · [sqlite3.c:174338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174338)
 
 **Further reading:** [DevDocs: sqlite3_vtab_distinct](https://devdocs.io/sqlite/c3ref/vtab_distinct) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_distinct](https://www.sqlite.org/c3ref/vtab_distinct.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -10031,9 +10009,9 @@ Source: [sqlite3.c:174335](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@sqlite3_index_info` | — |
-| `iCons` | `int` | — |
-| `bHandle` | `int` | — |
+| `arg1` | `@sqlite3_index_info` | Virtual-table query-planning information: constraints, ordering and requested index usage. † |
+| `iCons` | `int` | Index of the constraint in the virtual-table query-planning array. † |
+| `bHandle` | `int` | Whether the virtual table will handle the selected IN constraint as a complete value set. † |
 
 **LMX result type:** `int`.
 
@@ -10057,7 +10035,7 @@ db\sql\sqlite3\vtab_in(input_arg1 input_iCons input_bHandle)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:174278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174278) · [sqlite3.h:10535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10535) · [sqlite3.h:10606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10606)
+Source: [sqlite3.c:174278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174278) · [sqlite3.h:10535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10535) · [sqlite3.h:10606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10606) · [sqlite3.c:174283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174283)
 
 **Further reading:** [DevDocs: sqlite3_vtab_in](https://devdocs.io/sqlite/c3ref/vtab_in) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_in](https://www.sqlite.org/c3ref/vtab_in.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -10256,7 +10234,7 @@ Source: [sqlite3.h:10656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `db` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `N` | `int` | — |
+| `N` | `int` | WAL page-count threshold triggering automatic checkpoints. † |
 
 **LMX result type:** `int`.
 
@@ -10372,7 +10350,7 @@ Source: [sqlite3.h:10151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3` | Attach the hook to this db handle |
-| `arg2` | `sqlite3_wal_hook_arg2_callback` | — |
+| `arg2` | `sqlite3_wal_hook_arg2_callback` | Callback notified after a transaction commits to the write-ahead log. † |
 | `arg3` | `@` | First argument passed to xCallback() |
 
 **LMX result type:** `@`.
@@ -10393,7 +10371,7 @@ db\sql\sqlite3\wal_hook(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.h:10043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10043) · [sqlite3.h:10091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10091) · [sqlite3.c:190904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190904) · [sqlite3.c:190906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190906)
+Source: [sqlite3.h:10043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10043) · [sqlite3.h:10091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10091) · [sqlite3.c:190904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190904) · [sqlite3.c:190903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190903) · [sqlite3.c:190906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190906)
 
 **Further reading:** [DevDocs: sqlite3_wal_hook](https://devdocs.io/sqlite/c3ref/wal_hook) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_wal_hook](https://www.sqlite.org/c3ref/wal_hook.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -10501,8 +10479,8 @@ Source: [sqlite3.h:6984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Group used to combine SQLite changesets. † |
-| `nData` | `int` | — |
-| `pData` | `@` | — |
+| `nData` | `int` | Length of the supplied changeset in bytes. † |
+| `pData` | `@` | Encoded changeset bytes to merge into the change group. † |
 
 **LMX result type:** `int`.
 
@@ -10573,7 +10551,7 @@ Source: [sqlite3.c:241880](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Group used to combine SQLite changesets. † |
-| `xInput` | `sqlite3changegroup_add_strm_xInput_callback` | — |
+| `xInput` | `sqlite3changegroup_add_strm_xInput_callback` | Input callback supplying the next bytes of a changeset/patchset stream. † |
 | `pIn` | `@` | Application context passed to the streaming-input callback. † |
 
 **LMX result type:** `int`.
@@ -10607,10 +10585,10 @@ Source: [sqlite3.c:241914](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Group used to combine SQLite changesets. † |
-| `eOp` | `int` | — |
-| `zTab` | `const_char_ptr` | — |
-| `bIndirect` | `int` | — |
-| `pzErr` | `@@char` | — |
+| `eOp` | `int` | SQLite change operation code identifying insertion, update or deletion. † |
+| `zTab` | `const_char_ptr` | Table name to which the change record applies. † |
+| `bIndirect` | `int` | Whether to mark this change as indirect. † |
+| `pzErr` | `@@char` | Receives a diagnostic error-message string for the change-building operation. † |
 
 **LMX result type:** `int`.
 
@@ -10645,10 +10623,10 @@ Source: [sqlite3.c:242389](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Group used to combine SQLite changesets. † |
-| `arg2` | `int` | — |
-| `arg3` | `int` | — |
-| `pVal` | `const_void_ptr` | — |
-| `nVal` | `int` | — |
+| `arg2` | `int` | Whether this column value belongs to the new row image rather than the old row image. † |
+| `arg3` | `int` | Zero-based column index in the change record. † |
+| `pVal` | `const_void_ptr` | Column value to store in the selected old/new row image. † |
+| `nVal` | `int` | Byte length of the supplied text/blob column value. † |
 
 **LMX result type:** `int`.
 
@@ -10683,9 +10661,9 @@ Source: [sqlite3.c:242569](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Group used to combine SQLite changesets. † |
-| `arg2` | `int` | — |
-| `arg3` | `int` | — |
-| `arg4` | `double` | — |
+| `arg2` | `int` | Whether this column value belongs to the new row image rather than the old row image. † |
+| `arg3` | `int` | Zero-based column index in the change record. † |
+| `arg4` | `double` | Column value to store in the selected old/new row image. † |
 
 **LMX result type:** `int`.
 
@@ -10720,8 +10698,8 @@ Source: [sqlite3.c:242521](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Group used to combine SQLite changesets. † |
-| `bDiscard` | `int` | — |
-| `pzErr` | `@@char` | — |
+| `bDiscard` | `int` | Whether to discard the change being finished instead of adding it to the group. † |
+| `pzErr` | `@@char` | Receives a diagnostic error-message string for the change-building operation. † |
 
 **LMX result type:** `int`.
 
@@ -10756,9 +10734,9 @@ Source: [sqlite3.c:242595](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Group used to combine SQLite changesets. † |
-| `bNew` | `int` | — |
-| `iCol` | `int` | — |
-| `iVal` | `sqlite3_int64` | — |
+| `bNew` | `int` | Whether this column value belongs to the new row image rather than the old row image. † |
+| `iCol` | `int` | Zero-based column index in the change record. † |
+| `iVal` | `sqlite3_int64` | Column value to store in the selected old/new row image. † |
 
 **LMX result type:** `int`.
 
@@ -10793,8 +10771,8 @@ Source: [sqlite3.c:242481](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Group used to combine SQLite changesets. † |
-| `arg2` | `int` | — |
-| `arg3` | `int` | — |
+| `arg2` | `int` | Whether this column value belongs to the new row image rather than the old row image. † |
+| `arg3` | `int` | Zero-based column index in the change record. † |
 
 **LMX result type:** `int`.
 
@@ -10829,10 +10807,10 @@ Source: [sqlite3.c:242502](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Group used to combine SQLite changesets. † |
-| `arg2` | `int` | — |
-| `arg3` | `int` | — |
-| `pVal` | `const_char_ptr` | — |
-| `nVal` | `int` | — |
+| `arg2` | `int` | Whether this column value belongs to the new row image rather than the old row image. † |
+| `arg3` | `int` | Zero-based column index in the change record. † |
+| `pVal` | `const_char_ptr` | Column value to store in the selected old/new row image. † |
+| `nVal` | `int` | Byte length of the supplied text/blob column value. † |
 
 **LMX result type:** `int`.
 
@@ -10867,8 +10845,8 @@ Source: [sqlite3.c:242542](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Group used to combine SQLite changesets. † |
-| `arg2` | `int` | — |
-| `pArg` | `@` | — |
+| `arg2` | `int` | Configuration/control operation code determining the meaning of the accompanying option values. † |
+| `pArg` | `@` | Operation-specific option/value storage interpreted according to the control opcode. † |
 
 **LMX result type:** `int`.
 
@@ -11006,7 +10984,7 @@ Source: [sqlite3.c:241902](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Group used to combine SQLite changesets. † |
-| `xOutput` | `sqlite3changegroup_output_strm_xOutput_callback` | — |
+| `xOutput` | `sqlite3changegroup_output_strm_xOutput_callback` | Output callback consuming the produced changeset/patchset bytes. † |
 | `pOut` | `@` | Application context passed to the streaming-output callback. † |
 
 **LMX result type:** `int`.
@@ -11041,7 +11019,7 @@ Source: [sqlite3.c:241933](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Group used to combine SQLite changesets. † |
 | `arg2` | `@sqlite3` | SQLite database connection object used to access an open database and its connection-wide configuration and operations. |
-| `zDb` | `const_char_ptr` | — |
+| `zDb` | `const_char_ptr` | Database schema name whose table definitions are used by the change group. † |
 
 **LMX result type:** `int`.
 
@@ -11078,8 +11056,8 @@ Source: [sqlite3.c:241839](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `db` | `@sqlite3` | Apply change to "main" db of this handle |
 | `nChangeset` | `int` | Size of changeset in bytes |
 | `pChangeset` | `@` | Changeset blob |
-| `xFilter` | `sqlite3changeset_apply_xFilter_callback` | — |
-| `xConflict` | `sqlite3changeset_apply_xConflict_callback` | — |
+| `xFilter` | `sqlite3changeset_apply_xFilter_callback` | Callback deciding whether the current table/change is included in changeset processing. † |
+| `xConflict` | `sqlite3changeset_apply_xConflict_callback` | Callback resolving a conflict between an incoming change and the target database. † |
 | `pCtx` | `@` | First argument passed to xConflict |
 
 **LMX result type:** `int`.
@@ -11115,8 +11093,8 @@ Source: [sqlite3.h:12697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `db` | `@sqlite3` | Apply change to "main" db of this handle |
 | `xInput` | `sqlite3changeset_apply_strm_xInput_callback` | Input function |
 | `pIn` | `@` | First arg for xInput |
-| `xFilter` | `sqlite3changeset_apply_strm_xFilter_callback` | — |
-| `xConflict` | `sqlite3changeset_apply_strm_xConflict_callback` | — |
+| `xFilter` | `sqlite3changeset_apply_strm_xFilter_callback` | Callback deciding whether the current table/change is included in changeset processing. † |
+| `xConflict` | `sqlite3changeset_apply_strm_xConflict_callback` | Callback resolving a conflict between an incoming change and the target database. † |
 | `pCtx` | `@` | First argument passed to xConflict |
 
 **LMX result type:** `int`.
@@ -11152,10 +11130,10 @@ Source: [sqlite3.h:13225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `db` | `@sqlite3` | Apply change to "main" db of this handle |
 | `nChangeset` | `int` | Size of changeset in bytes |
 | `pChangeset` | `@` | Changeset blob |
-| `xFilter` | `sqlite3changeset_apply_v2_xFilter_callback` | — |
-| `xConflict` | `sqlite3changeset_apply_v2_xConflict_callback` | — |
+| `xFilter` | `sqlite3changeset_apply_v2_xFilter_callback` | Callback deciding whether the current table/change is included in changeset processing. † |
+| `xConflict` | `sqlite3changeset_apply_v2_xConflict_callback` | Callback resolving a conflict between an incoming change and the target database. † |
 | `pCtx` | `@` | First argument passed to xConflict |
-| `ppRebase` | `@@` | — |
+| `ppRebase` | `@@` | Receives rebase information generated while applying the changeset. † |
 | `pnRebase` | `@int` | [out] Rebase data |
 | `flags` | `int` | SESSION_CHANGESETAPPLY_* flags |
 
@@ -11190,12 +11168,12 @@ Source: [sqlite3.h:12882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `db` | `@sqlite3` | Apply change to "main" db of this handle |
 | `xInput` | `sqlite3changeset_apply_v2_strm_xInput_callback` | Input function |
 | `pIn` | `@` | First arg for xInput |
-| `xFilter` | `sqlite3changeset_apply_v2_strm_xFilter_callback` | — |
-| `xConflict` | `sqlite3changeset_apply_v2_strm_xConflict_callback` | — |
+| `xFilter` | `sqlite3changeset_apply_v2_strm_xFilter_callback` | Callback deciding whether the current table/change is included in changeset processing. † |
+| `xConflict` | `sqlite3changeset_apply_v2_strm_xConflict_callback` | Callback resolving a conflict between an incoming change and the target database. † |
 | `pCtx` | `@` | First argument passed to xConflict |
-| `ppRebase` | `@@` | — |
-| `pnRebase` | `@int` | — |
-| `flags` | `int` | — |
+| `ppRebase` | `@@` | Receives rebase information generated while applying the changeset. † |
+| `pnRebase` | `@int` | Receives the byte length of the generated rebase information. † |
+| `flags` | `int` | Changeset-processing mode flags defined for this apply/start operation. † |
 
 **LMX result type:** `int`.
 
@@ -11228,10 +11206,10 @@ Source: [sqlite3.h:13330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `db` | `@sqlite3` | Apply change to "main" db of this handle |
 | `nChangeset` | `int` | Size of changeset in bytes |
 | `pChangeset` | `@` | Changeset blob |
-| `xFilter` | `sqlite3changeset_apply_v3_xFilter_callback` | — |
-| `xConflict` | `sqlite3changeset_apply_v3_xConflict_callback` | — |
+| `xFilter` | `sqlite3changeset_apply_v3_xFilter_callback` | Callback deciding whether the current table/change is included in changeset processing. † |
+| `xConflict` | `sqlite3changeset_apply_v3_xConflict_callback` | Callback resolving a conflict between an incoming change and the target database. † |
 | `pCtx` | `@` | First argument passed to xConflict |
-| `ppRebase` | `@@` | — |
+| `ppRebase` | `@@` | Receives rebase information generated while applying the changeset. † |
 | `pnRebase` | `@int` | [out] Rebase data |
 | `flags` | `int` | SESSION_CHANGESETAPPLY_* flags |
 
@@ -11266,12 +11244,12 @@ Source: [sqlite3.h:12899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `db` | `@sqlite3` | Apply change to "main" db of this handle |
 | `xInput` | `sqlite3changeset_apply_v3_strm_xInput_callback` | Input function |
 | `pIn` | `@` | First arg for xInput |
-| `xFilter` | `sqlite3changeset_apply_v3_strm_xFilter_callback` | — |
-| `xConflict` | `sqlite3changeset_apply_v3_strm_xConflict_callback` | — |
+| `xFilter` | `sqlite3changeset_apply_v3_strm_xFilter_callback` | Callback deciding whether the current table/change is included in changeset processing. † |
+| `xConflict` | `sqlite3changeset_apply_v3_strm_xConflict_callback` | Callback resolving a conflict between an incoming change and the target database. † |
 | `pCtx` | `@` | First argument passed to xConflict |
-| `ppRebase` | `@@` | — |
-| `pnRebase` | `@int` | — |
-| `flags` | `int` | — |
+| `ppRebase` | `@@` | Receives rebase information generated while applying the changeset. † |
+| `pnRebase` | `@int` | Receives the byte length of the generated rebase information. † |
+| `flags` | `int` | Changeset-processing mode flags defined for this apply/start operation. † |
 
 **LMX result type:** `int`.
 
@@ -11338,11 +11316,11 @@ Source: [sqlite3.h:12440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xInputA` | `sqlite3changeset_concat_strm_xInputA_callback` | — |
-| `pInA` | `@` | — |
-| `xInputB` | `sqlite3changeset_concat_strm_xInputB_callback` | — |
-| `pInB` | `@` | — |
-| `xOutput` | `sqlite3changeset_concat_strm_xOutput_callback` | — |
+| `xInputA` | `sqlite3changeset_concat_strm_xInputA_callback` | Input callback supplying the next bytes of a changeset/patchset stream. † |
+| `pInA` | `@` | Application input-stream context passed to the corresponding xInputA/xInputB callback. † |
+| `xInputB` | `sqlite3changeset_concat_strm_xInputB_callback` | Input callback supplying the next bytes of a changeset/patchset stream. † |
+| `pInB` | `@` | Application input-stream context passed to the corresponding xInputA/xInputB callback. † |
+| `xOutput` | `sqlite3changeset_concat_strm_xOutput_callback` | Output callback consuming the produced changeset/patchset bytes. † |
 | `pOut` | `@` | Application context passed to the streaming-output callback. † |
 
 **LMX result type:** `int`.
@@ -11514,9 +11492,9 @@ Source: [sqlite3.h:12407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xInput` | `sqlite3changeset_invert_strm_xInput_callback` | — |
+| `xInput` | `sqlite3changeset_invert_strm_xInput_callback` | Input callback supplying the next bytes of a changeset/patchset stream. † |
 | `pIn` | `@` | Application context passed to the streaming-input callback. † |
-| `xOutput` | `sqlite3changeset_invert_strm_xOutput_callback` | — |
+| `xOutput` | `sqlite3changeset_invert_strm_xOutput_callback` | Output callback consuming the produced changeset/patchset bytes. † |
 | `pOut` | `@` | Application context passed to the streaming-output callback. † |
 
 **LMX result type:** `int`.
@@ -11761,7 +11739,7 @@ Source: [sqlite3.h:12101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pp` | `@@sqlite3_changeset_iter` | [out] Changeset iterator handle |
-| `xInput` | `sqlite3changeset_start_strm_xInput_callback` | — |
+| `xInput` | `sqlite3changeset_start_strm_xInput_callback` | Input callback supplying the next bytes of a changeset/patchset stream. † |
 | `pIn` | `@` | Application context passed to the streaming-input callback. † |
 
 **LMX result type:** `int`.
@@ -11826,9 +11804,9 @@ Source: [sqlite3.h:12147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pp` | `@@sqlite3_changeset_iter` | [out] Changeset iterator handle |
-| `xInput` | `sqlite3changeset_start_v2_strm_xInput_callback` | — |
+| `xInput` | `sqlite3changeset_start_v2_strm_xInput_callback` | Input callback supplying the next bytes of a changeset/patchset stream. † |
 | `pIn` | `@` | Application context passed to the streaming-input callback. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Changeset-processing mode flags defined for this apply/start operation. † |
 
 **LMX result type:** `int`.
 
@@ -11858,9 +11836,9 @@ Source: [sqlite3.h:13383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@sqlite3_rebaser` | — |
-| `nRebase` | `int` | — |
-| `pRebase` | `const_void_ptr` | — |
+| `arg1` | `@sqlite3_rebaser` | Changeset rebaser containing conflict-resolution information used to transform later changesets. † |
+| `nRebase` | `int` | Byte length of the supplied rebase data. † |
+| `pRebase` | `const_void_ptr` | Rebase data previously produced by changeset application. † |
 
 **LMX result type:** `int`.
 
@@ -11882,7 +11860,7 @@ db\sql\sqlite3\sqlite3rebaser_configure(input_arg1 input_nRebase input_pRebase)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:242300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242300) · [sqlite3.h:13181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13181) · [sqlite3.h:13190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13190)
+Source: [sqlite3.c:242300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242300) · [sqlite3.h:13181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13181) · [sqlite3.h:13190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13190) · [sqlite3.c:242303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242303)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -11894,7 +11872,7 @@ Source: [sqlite3.c:242300](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ppNew` | `@@sqlite3_rebaser` | — |
+| `ppNew` | `@@sqlite3_rebaser` | Receives the newly created changeset rebaser. † |
 
 **LMX result type:** `int`.
 
@@ -11928,7 +11906,7 @@ Source: [sqlite3.c:242283](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@sqlite3_rebaser` | — |
+| `p` | `@sqlite3_rebaser` | Changeset rebaser containing conflict-resolution information used to transform later changesets. † |
 
 ```c
 SQLITE_API void sqlite3rebaser_delete ( sqlite3_rebaser * p )
@@ -11960,11 +11938,11 @@ Source: [sqlite3.c:242357](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@sqlite3_rebaser` | — |
-| `nIn` | `int` | — |
-| `pIn` | `const_void_ptr` | — |
-| `pnOut` | `@int` | — |
-| `ppOut` | `@@` | — |
+| `arg1` | `@sqlite3_rebaser` | Changeset rebaser containing conflict-resolution information used to transform later changesets. † |
+| `nIn` | `int` | Input changeset length in bytes. † |
+| `pIn` | `const_void_ptr` | Encoded input changeset to rebase. † |
+| `pnOut` | `@int` | Receives the transformed changeset length in bytes. † |
+| `ppOut` | `@@` | Receives the transformed changeset buffer. † |
 
 **LMX result type:** `int`.
 
@@ -11986,7 +11964,7 @@ db\sql\sqlite3\sqlite3rebaser_rebase(input_arg1 input_nIn input_pIn input_pnOut 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sqlite3.c:242317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242317) · [sqlite3.h:13195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13195) · [sqlite3.h:13209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13209)
+Source: [sqlite3.c:242317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242317) · [sqlite3.h:13195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13195) · [sqlite3.h:13209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13209) · [sqlite3.c:242320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242320)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -11998,10 +11976,10 @@ Source: [sqlite3.c:242317](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pRebaser` | `@sqlite3_rebaser` | — |
-| `xInput` | `sqlite3rebaser_rebase_strm_xInput_callback` | — |
+| `pRebaser` | `@sqlite3_rebaser` | Changeset rebaser containing conflict-resolution information used to transform later changesets. † |
+| `xInput` | `sqlite3rebaser_rebase_strm_xInput_callback` | Input callback supplying the next bytes of a changeset/patchset stream. † |
 | `pIn` | `@` | Application context passed to the streaming-input callback. † |
-| `xOutput` | `sqlite3rebaser_rebase_strm_xOutput_callback` | — |
+| `xOutput` | `sqlite3rebaser_rebase_strm_xOutput_callback` | Output callback consuming the produced changeset/patchset bytes. † |
 | `pOut` | `@` | Application context passed to the streaming-output callback. † |
 
 **LMX result type:** `int`.
@@ -12136,7 +12114,7 @@ Source: [sqlite3.c:238440](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | SQLite session that records changes to selected database tables. † |
-| `xOutput` | `sqlite3session_changeset_strm_xOutput_callback` | — |
+| `xOutput` | `sqlite3session_changeset_strm_xOutput_callback` | Output callback consuming the produced changeset/patchset bytes. † |
 | `pOut` | `@` | Application context passed to the streaming-output callback. † |
 
 **LMX result type:** `int`.
@@ -12169,8 +12147,8 @@ Source: [sqlite3.c:238309](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `op` | `int` | — |
-| `pArg` | `@` | — |
+| `op` | `int` | Configuration/control operation code determining the meaning of the accompanying option values. † |
+| `pArg` | `@` | Operation-specific option/value storage interpreted according to the control opcode. † |
 
 **LMX result type:** `int`.
 
@@ -12271,9 +12249,9 @@ Source: [sqlite3.c:237476](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | SQLite session that records changes to selected database tables. † |
-| `zFromDb` | `const_char_ptr` | — |
-| `zTbl` | `const_char_ptr` | — |
-| `pzErrMsg` | `@@char` | — |
+| `zFromDb` | `const_char_ptr` | Attached source database schema to compare with the session database. † |
+| `zTbl` | `const_char_ptr` | Name of the table whose differences are recorded. † |
+| `pzErrMsg` | `@@char` | Receives a diagnostic error message for the schema/table comparison. † |
 
 **LMX result type:** `int`.
 
@@ -12306,7 +12284,7 @@ Source: [sqlite3.h:11975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | SQLite session that records changes to selected database tables. † |
-| `bEnable` | `int` | — |
+| `bEnable` | `int` | Whether the session records subsequent database changes. † |
 
 **LMX result type:** `int`.
 
@@ -12341,7 +12319,7 @@ Source: [sqlite3.c:238349](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | SQLite session that records changes to selected database tables. † |
-| `bIndirect` | `int` | — |
+| `bIndirect` | `int` | Whether subsequently recorded changes are marked indirect. † |
 
 **LMX result type:** `int`.
 
@@ -12445,8 +12423,8 @@ Source: [sqlite3.c:238394](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@sqlite3_session` | SQLite session that records changes to selected database tables. † |
-| `op` | `int` | — |
-| `pArg` | `@` | — |
+| `op` | `int` | Configuration/control operation code determining the meaning of the accompanying option values. † |
+| `pArg` | `@` | Operation-specific option/value storage interpreted according to the control opcode. † |
 
 **LMX result type:** `int`.
 
@@ -12515,7 +12493,7 @@ Source: [sqlite3.h:12041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | SQLite session that records changes to selected database tables. † |
-| `xOutput` | `sqlite3session_patchset_strm_xOutput_callback` | — |
+| `xOutput` | `sqlite3session_patchset_strm_xOutput_callback` | Output callback consuming the produced changeset/patchset bytes. † |
 | `pOut` | `@` | Application context passed to the streaming-output callback. † |
 
 **LMX result type:** `int`.
@@ -12549,7 +12527,7 @@ Source: [sqlite3.c:238321](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | Session object |
-| `xFilter` | `sqlite3session_table_filter_xFilter_callback` | — |
+| `xFilter` | `sqlite3session_table_filter_xFilter_callback` | Callback deciding whether the current table/change is included in changeset processing. † |
 | `pCtx` | `@` | First argument passed to xFilter |
 
 ```c

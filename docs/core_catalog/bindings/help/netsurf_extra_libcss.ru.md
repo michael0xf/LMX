@@ -15,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const_css_fixed` | — |
-| `y` | `const_css_fixed` | — |
+| `x` | `const_css_fixed` | Левый операнд с фиксированной точкой для сложения. † |
+| `y` | `const_css_fixed` | Правый операнд с фиксированной точкой для сложения. † |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -35,8 +35,6 @@ document\css\libcss\css_add_fixed(input_x input_y)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fpmath.h:29](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L29)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -169,7 +167,7 @@ document\css\libcss\css_computed_background_attachment(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «background-color». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -200,7 +198,7 @@ document\css\libcss\css_computed_background_color(input_style input_color)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `url` | `@@lwc_string` | — |
+| `url` | `@@lwc_string` | Принимает URL изображения, сохранённый в вычисленном свойстве CSS. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -231,10 +229,10 @@ document\css\libcss\css_computed_background_image(input_style input_url)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `hlength` | `@css_fixed` | — |
-| `hunit` | `@css_unit` | — |
-| `vlength` | `@css_fixed` | — |
-| `vunit` | `@css_unit` | — |
+| `hlength` | `@css_fixed` | Принимает числовую величину горизонтальной составляющей вычисленного CSS-свойства «background-position»; единица измерения выдаётся отдельно. † |
+| `hunit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «background-position». † |
+| `vlength` | `@css_fixed` | Принимает числовую величину вертикальной составляющей вычисленного CSS-свойства «background-position»; единица измерения выдаётся отдельно. † |
+| `vunit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «background-position». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -295,7 +293,7 @@ document\css\libcss\css_computed_background_repeat(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «border-bottom-color». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -356,8 +354,8 @@ document\css\libcss\css_computed_border_bottom_style(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «border-bottom-width»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «border-bottom-width». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -418,7 +416,7 @@ document\css\libcss\css_computed_border_collapse(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «border-left-color». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -479,8 +477,8 @@ document\css\libcss\css_computed_border_left_style(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «border-left-width»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «border-left-width». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -511,7 +509,7 @@ document\css\libcss\css_computed_border_left_width(input_style input_length inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «border-right-color». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -572,8 +570,8 @@ document\css\libcss\css_computed_border_right_style(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «border-right-width»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «border-right-width». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -604,10 +602,10 @@ document\css\libcss\css_computed_border_right_width(input_style input_length inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `hlength` | `@css_fixed` | — |
-| `hunit` | `@css_unit` | — |
-| `vlength` | `@css_fixed` | — |
-| `vunit` | `@css_unit` | — |
+| `hlength` | `@css_fixed` | Принимает числовую величину горизонтальной составляющей вычисленного CSS-свойства «border-spacing»; единица измерения выдаётся отдельно. † |
+| `hunit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «border-spacing». † |
+| `vlength` | `@css_fixed` | Принимает числовую величину вертикальной составляющей вычисленного CSS-свойства «border-spacing»; единица измерения выдаётся отдельно. † |
+| `vunit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «border-spacing». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -638,7 +636,7 @@ document\css\libcss\css_computed_border_spacing(input_style input_hlength input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «border-top-color». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -699,8 +697,8 @@ document\css\libcss\css_computed_border_top_style(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «border-top-width»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «border-top-width». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -731,8 +729,8 @@ document\css\libcss\css_computed_border_top_width(input_style input_length input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «bottom»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «bottom». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -943,7 +941,7 @@ document\css\libcss\css_computed_clear(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `rect` | `@css_computed_clip_rect` | — |
+| `rect` | `@css_computed_clip_rect` | Принимает стороны прямоугольника отсечения, их единицы и признаки автоматических значений. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -974,7 +972,7 @@ document\css\libcss\css_computed_clip(input_style input_rect)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «color». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1005,7 +1003,7 @@ document\css\libcss\css_computed_color(input_style input_color)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `column_count` | `@int32_t` | — |
+| `column_count` | `@int32_t` | Принимает числовое значение вычисленного CSS-свойства «column-count». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1066,8 +1064,8 @@ document\css\libcss\css_computed_column_fill(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «column-gap»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «column-gap». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1098,7 +1096,7 @@ document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «column-rule-color». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1159,8 +1157,8 @@ document\css\libcss\css_computed_column_rule_style(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «column-rule-width»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «column-rule-width». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1221,8 +1219,8 @@ document\css\libcss\css_computed_column_span(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «column-width»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «column-width». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1253,7 +1251,7 @@ document\css\libcss\css_computed_column_width(input_style input_length input_uni
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `content` | `@@const_css_computed_content_item` | — |
+| `content` | `@@const_css_computed_content_item` | Принимает список элементов вычисленного генерируемого содержимого: строк, изображений и счётчиков. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1284,7 +1282,7 @@ document\css\libcss\css_computed_content(input_style input_content)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `counters` | `@@const_css_computed_counter` | — |
+| `counters` | `@@const_css_computed_counter` | Принимает имена счётчиков и числовые значения их изменения или сброса из вычисленного свойства CSS. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1315,7 +1313,7 @@ document\css\libcss\css_computed_counter_increment(input_style input_counters)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `counters` | `@@const_css_computed_counter` | — |
+| `counters` | `@@const_css_computed_counter` | Принимает имена счётчиков и числовые значения их изменения или сброса из вычисленного свойства CSS. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1346,7 +1344,7 @@ document\css\libcss\css_computed_counter_reset(input_style input_counters)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `urls` | `@@@lwc_string` | — |
+| `urls` | `@@@lwc_string` | Принимает список URL изображений курсора из вычисленного свойства CSS cursor. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1407,7 +1405,7 @@ document\css\libcss\css_computed_direction(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `root` | `native_bool` | — |
+| `root` | `native_bool` | Признак корневого элемента документа, влияющий на уточнение вычисленного display. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1498,7 +1496,7 @@ document\css\libcss\css_computed_empty_cells(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `fill_opacity` | `@css_fixed` | — |
+| `fill_opacity` | `@css_fixed` | Принимает числовое значение вычисленного CSS-свойства «fill-opacity». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1529,8 +1527,8 @@ document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «flex-basis»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «flex-basis». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1591,7 +1589,7 @@ document\css\libcss\css_computed_flex_direction(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `number` | `@css_fixed` | — |
+| `number` | `@css_fixed` | Принимает числовое значение вычисленного CSS-свойства «flex-grow». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1622,7 +1620,7 @@ document\css\libcss\css_computed_flex_grow(input_style input_number)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `number` | `@css_fixed` | — |
+| `number` | `@css_fixed` | Принимает числовое значение вычисленного CSS-свойства «flex-shrink». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1713,7 +1711,7 @@ document\css\libcss\css_computed_float(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `names` | `@@@lwc_string` | — |
+| `names` | `@@@lwc_string` | Принимает упорядоченные имена семейств шрифтов из вычисленного CSS-свойства font-family. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1744,8 +1742,8 @@ document\css\libcss\css_computed_font_family(input_style input_names)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «font-size»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «font-size». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1904,8 +1902,8 @@ document\css\libcss\css_computed_format_list_style(input_style input_value input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «height»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «height». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1966,8 +1964,8 @@ document\css\libcss\css_computed_justify_content(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «left»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «left». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1998,8 +1996,8 @@ document\css\libcss\css_computed_left(input_style input_length input_unit)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «letter-spacing»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «letter-spacing». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2019,7 +2017,7 @@ document\css\libcss\css_computed_letter_spacing(input_style input_length input_u
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [computed.c:334](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L334) · [computed.h:111](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L111) · [computed.h:115](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115)
+Источник: [computed.c:334](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L334) · [computed.h:111](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L111) · [computed.h:115](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115) · [computed.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/computed.c#L334) · [computed.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h#L111)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_letter_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115)
 
@@ -2032,8 +2030,8 @@ document\css\libcss\css_computed_letter_spacing(input_style input_length input_u
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «line-height»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «line-height». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2064,7 +2062,7 @@ document\css\libcss\css_computed_line_height(input_style input_length input_unit
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `url` | `@@lwc_string` | — |
+| `url` | `@@lwc_string` | Принимает URL изображения, сохранённый в вычисленном свойстве CSS. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2155,8 +2153,8 @@ document\css\libcss\css_computed_list_style_type(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «margin-bottom»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «margin-bottom». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2187,8 +2185,8 @@ document\css\libcss\css_computed_margin_bottom(input_style input_length input_un
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «margin-left»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «margin-left». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2219,8 +2217,8 @@ document\css\libcss\css_computed_margin_left(input_style input_length input_unit
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «margin-right»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «margin-right». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2251,8 +2249,8 @@ document\css\libcss\css_computed_margin_right(input_style input_length input_uni
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «margin-top»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «margin-top». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2283,8 +2281,8 @@ document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «max-height»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «max-height». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2315,8 +2313,8 @@ document\css\libcss\css_computed_max_height(input_style input_length input_unit)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «max-width»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «max-width». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2347,8 +2345,8 @@ document\css\libcss\css_computed_max_width(input_style input_length input_unit)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «min-height»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «min-height». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2379,8 +2377,8 @@ document\css\libcss\css_computed_min_height(input_style input_length input_unit)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «min-width»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «min-width». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2411,7 +2409,7 @@ document\css\libcss\css_computed_min_width(input_style input_length input_unit)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `opacity` | `@css_fixed` | — |
+| `opacity` | `@css_fixed` | Принимает числовое значение вычисленного CSS-свойства «opacity». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2442,7 +2440,7 @@ document\css\libcss\css_computed_opacity(input_style input_opacity)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `order` | `@int32_t` | — |
+| `order` | `@int32_t` | Принимает числовое значение вычисленного CSS-свойства «order». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2473,7 +2471,7 @@ document\css\libcss\css_computed_order(input_style input_order)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `orphans` | `@int32_t` | — |
+| `orphans` | `@int32_t` | Принимает числовое значение вычисленного CSS-свойства «orphans». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2504,7 +2502,7 @@ document\css\libcss\css_computed_orphans(input_style input_orphans)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «outline-color». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2565,8 +2563,8 @@ document\css\libcss\css_computed_outline_style(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «outline-width»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «outline-width». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2657,8 +2655,8 @@ document\css\libcss\css_computed_overflow_y(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «padding-bottom»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «padding-bottom». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2689,8 +2687,8 @@ document\css\libcss\css_computed_padding_bottom(input_style input_length input_u
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «padding-left»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «padding-left». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2721,8 +2719,8 @@ document\css\libcss\css_computed_padding_left(input_style input_length input_uni
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «padding-right»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «padding-right». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2753,8 +2751,8 @@ document\css\libcss\css_computed_padding_right(input_style input_length input_un
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «padding-top»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «padding-top». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2905,7 +2903,7 @@ document\css\libcss\css_computed_position(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `quotes` | `@@@lwc_string` | — |
+| `quotes` | `@@@lwc_string` | Принимает пары открывающих и закрывающих строк кавычек из вычисленного CSS-свойства quotes. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2936,8 +2934,8 @@ document\css\libcss\css_computed_quotes(input_style input_quotes)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «right»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «right». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2968,8 +2966,8 @@ document\css\libcss\css_computed_right(input_style input_length input_unit)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «row-gap»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «row-gap». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3000,7 +2998,7 @@ document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `stroke_opacity` | `@css_fixed` | — |
+| `stroke_opacity` | `@css_fixed` | Принимает числовое значение вычисленного CSS-свойства «stroke-opacity». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3032,7 +3030,7 @@ document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity
 |---|---|---|
 | `parent` | `const_css_computed_style_ptr_restrict` | Родительский стиль |
 | `child` | `const_css_computed_style_ptr_restrict` | Детский стиль |
-| `unit_ctx` | `@const_css_unit_ctx` | — |
+| `unit_ctx` | `@const_css_unit_ctx` | Окружение для разрешения единиц CSS, включая размеры области просмотра и контекст размеров шрифта. † |
 | `result` | `css_computed_style_ptr_ptr_restrict` | Обновлено, чтобы указать на новый составной стиль. Право собственности передано клиенту. |
 
 **Тип результата LMX:** `css_error`.
@@ -3055,7 +3053,7 @@ document\css\libcss\css_computed_style_compose(input_parent input_child input_un
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L283) · [computed.h:82](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82)
+Источник: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L283) · [computed.h:82](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82) · [computed.c:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/computed.c#L283)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_style_compose](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82)
 
@@ -3190,8 +3188,8 @@ document\css\libcss\css_computed_text_decoration(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «text-indent»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «text-indent». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3252,8 +3250,8 @@ document\css\libcss\css_computed_text_transform(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «top»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «top». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3314,8 +3312,8 @@ document\css\libcss\css_computed_unicode_bidi(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «vertical-align»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «vertical-align». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3406,7 +3404,7 @@ document\css\libcss\css_computed_white_space(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `widows` | `@int32_t` | — |
+| `widows` | `@int32_t` | Принимает числовое значение вычисленного CSS-свойства «widows». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3437,8 +3435,8 @@ document\css\libcss\css_computed_widows(input_style input_widows)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «width»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «width». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3508,8 +3506,8 @@ document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_avail
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «word-spacing»; единица измерения выдаётся отдельно. † |
+| `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «word-spacing». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3570,7 +3568,7 @@ document\css\libcss\css_computed_writing_mode(input_style)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `z_index` | `@int32_t` | — |
+| `z_index` | `@int32_t` | Принимает числовое значение вычисленного CSS-свойства «z-index». † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3600,8 +3598,8 @@ document\css\libcss\css_computed_z_index(input_style input_z_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const_css_fixed` | — |
-| `y` | `const_css_fixed` | — |
+| `x` | `const_css_fixed` | Левый операнд с фиксированной точкой для деления. † |
+| `y` | `const_css_fixed` | Правый операнд с фиксированной точкой для деления. † |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -3620,8 +3618,6 @@ document\css\libcss\css_divide_fixed(input_x input_y)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fpmath.h:55](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L55)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3667,7 +3663,7 @@ document\css\libcss\css_error_to_string(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_float` | — |
+| `a` | `const_float` | Числовое значение для преобразования в представление CSS с фиксированной точкой. † |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -3686,8 +3682,6 @@ document\css\libcss\css_float_to_fixed(input_a)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fpmath.h:94](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L94)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3732,7 +3726,7 @@ document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | — |
+| `font_face` | `@const_css_font_face` | Разобранное описание @font-face с семейством, стилем, насыщенностью и источниками шрифта. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3752,7 +3746,7 @@ document\css\libcss\css_font_face_font_style(input_font_face)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [font_face.c:122](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L122) · [font_face.h:72](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L72)
+Источник: [font_face.c:122](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L122) · [font_face.h:72](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L72) · [font_face.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L122)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3764,7 +3758,7 @@ document\css\libcss\css_font_face_font_style(input_font_face)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | — |
+| `font_face` | `@const_css_font_face` | Разобранное описание @font-face с семейством, стилем, насыщенностью и источниками шрифта. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3784,7 +3778,7 @@ document\css\libcss\css_font_face_font_weight(input_font_face)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L133) · [font_face.h:73](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L73)
+Источник: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L133) · [font_face.h:73](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L73) · [font_face.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L133)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3797,7 +3791,7 @@ document\css\libcss\css_font_face_font_weight(input_font_face)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `font_face` | `@const_css_font_face` | Шрифт-лицо |
-| `font_family` | `@@lwc_string` | — |
+| `font_family` | `@@lwc_string` | Принимает объявленное имя семейства @font-face. † |
 
 **Тип результата LMX:** `css_error`.
 
@@ -3817,7 +3811,7 @@ document\css\libcss\css_font_face_get_font_family(input_font_face input_font_fam
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [font_face.c:103](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L103) · [font_face.h:56](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L56)
+Источник: [font_face.c:103](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L103) · [font_face.h:56](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L56) · [font_face.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L103)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3895,8 +3889,8 @@ document\css\libcss\css_font_face_src_format(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_css_font_face_src` | — |
-| `location` | `@@lwc_string` | — |
+| `src` | `@const_css_font_face_src` | Один источник @font-face с именем локального шрифта или URL и сведениями о формате. † |
+| `location` | `@@lwc_string` | Принимает место источника шрифта: URL или локальное имя шрифта согласно типу источника. † |
 
 **Тип результата LMX:** `css_error`.
 
@@ -3918,7 +3912,7 @@ document\css\libcss\css_font_face_src_get_location(input_src input_location)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L182) · [font_face.h:65](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L65)
+Источник: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L182) · [font_face.h:65](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L65) · [font_face.c:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L182)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3962,7 +3956,7 @@ document\css\libcss\css_font_face_src_location_type(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_int` | — |
+| `a` | `const_int` | Числовое значение для преобразования в представление CSS с фиксированной точкой. † |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -3981,8 +3975,6 @@ document\css\libcss\css_int_to_fixed(input_a)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fpmath.h:81](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L81)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4042,8 +4034,8 @@ document\css\libcss\css_libcss_node_data_handler(input_handler input_action inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const_css_fixed` | — |
-| `y` | `const_css_fixed` | — |
+| `x` | `const_css_fixed` | Левый операнд с фиксированной точкой для умножения. † |
+| `y` | `const_css_fixed` | Правый операнд с фиксированной точкой для умножения. † |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -4062,8 +4054,6 @@ document\css\libcss\css_multiply_fixed(input_x input_y)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fpmath.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L68)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4826,7 +4816,7 @@ document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sheet` | `@css_stylesheet` | Таблица стилей, которую следует учитывать |
-| `allowed` | `@native_bool` | — |
+| `allowed` | `@native_bool` | Принимает признак разрешённого для таблицы стилей разбора в режиме совместимости quirks. † |
 
 **Тип результата LMX:** `css_error`.
 
@@ -4846,7 +4836,7 @@ document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stylesheet.c:515](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L515) · [stylesheet.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155)
+Источник: [stylesheet.c:515](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L515) · [stylesheet.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155) · [stylesheet.c:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/stylesheet.c#L515)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_quirks_allowed](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155)
 
@@ -4994,8 +4984,8 @@ document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const_css_fixed` | — |
-| `y` | `const_css_fixed` | — |
+| `x` | `const_css_fixed` | Левый операнд с фиксированной точкой для вычитания. † |
+| `y` | `const_css_fixed` | Правый операнд с фиксированной точкой для вычитания. † |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -5014,8 +5004,6 @@ document\css\libcss\css_subtract_fixed(input_x input_y)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fpmath.h:42](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L42)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 

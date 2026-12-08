@@ -15,17 +15,17 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `xp` | `int` | — |
-| `yp` | `int` | — |
-| `u1` | `@int` | — |
-| `u2` | `@int` | — |
-| `det` | `@int` | — |
+| `x1` | `int` | Horizontal coordinate of vertex 1. † |
+| `y1` | `int` | Vertical coordinate of vertex 1. † |
+| `x2` | `int` | Horizontal coordinate of vertex 2. † |
+| `y2` | `int` | Vertical coordinate of vertex 2. † |
+| `x3` | `int` | Horizontal coordinate of vertex 3. † |
+| `y3` | `int` | Vertical coordinate of vertex 3. † |
+| `xp` | `int` | Horizontal coordinate of the point tested against the triangle. † |
+| `yp` | `int` | Vertical coordinate of the point tested against the triangle. † |
+| `u1` | `@int` | Result location for the first unnormalized barycentric numerator. † |
+| `u2` | `@int` | Result location for the second unnormalized barycentric numerator. † |
+| `det` | `@int` | Result location for the triangle determinant used to normalize barycentric coordinates. † |
 
 **LMX result type:** `native_bool`.
 
@@ -45,7 +45,7 @@ image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:743](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L743) · [olive.c:427](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L427)
+Source: [olive.c:743](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L743) · [olive.c:427](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L427) · [olive.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L427)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_barycentric](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L427)
 
@@ -57,8 +57,8 @@ Source: [olive.c:743](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c1` | `@uint32_t` | — |
-| `c2` | `uint32_t` | — |
+| `c1` | `@uint32_t` | Destination packed color, updated by alpha blending. † |
+| `c2` | `uint32_t` | Source packed color blended over the destination. † |
 
 ```c
 static inline void olivec_blend_color ( uint32_t * c1 , uint32_t c2 )
@@ -95,7 +95,7 @@ image\olive\olivec_blend_color(input_c1 input_c2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:527](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L527) · [olive.c:418](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L418) · [triangle3d.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle3d.c#L108)
+Source: [olive.c:527](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L527) · [olive.c:418](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L418) · [triangle3d.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle3d.c#L108) · [olive.c:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L418)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_blend_color](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L418)
 
@@ -107,10 +107,10 @@ Source: [olive.c:527](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pixels` | `@uint32_t` | — |
-| `width` | `size_t` | — |
-| `height` | `size_t` | — |
-| `stride` | `size_t` | — |
+| `pixels` | `@uint32_t` | Pixel storage exposed through the new canvas view. † |
+| `width` | `size_t` | Canvas width in pixels. † |
+| `height` | `size_t` | Canvas height in pixels. † |
+| `stride` | `size_t` | Distance between row starts, measured in uint32_t pixel elements. † |
 
 **LMX result type:** `Olivec_Canvas`.
 
@@ -148,9 +148,7 @@ image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:415](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415) · [dots3d.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L27)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:415](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415) · [dots3d.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L27) · [olive.c:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L415)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_canvas](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415)
 
@@ -162,11 +160,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `cx` | `int` | — |
-| `cy` | `int` | — |
-| `r` | `int` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `cx` | `int` | Horizontal coordinate of the shape center. † |
+| `cy` | `int` | Vertical coordinate of the shape center. † |
+| `r` | `int` | Radius of the circle. † |
+| `color` | `uint32_t` | Packed drawing color. † |
 
 ```c
 static inline void olivec_circle ( Olivec_Canvas oc , int cx , int cy , int r , uint32_t color )
@@ -202,9 +200,7 @@ image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:422](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L422) · [dots3d.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L59)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:422](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L422) · [dots3d.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L59) · [olive.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L422)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_circle](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L422)
 
@@ -216,12 +212,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `cx` | `int` | — |
-| `cy` | `int` | — |
-| `rx` | `int` | — |
-| `ry` | `int` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `cx` | `int` | Horizontal coordinate of the shape center. † |
+| `cy` | `int` | Vertical coordinate of the shape center. † |
+| `rx` | `int` | Horizontal radius of the ellipse. † |
+| `ry` | `int` | Vertical radius of the ellipse. † |
+| `color` | `uint32_t` | Packed drawing color. † |
 
 ```c
 static inline void olivec_ellipse ( Olivec_Canvas oc , int cx , int cy , int rx , int ry , uint32_t color )
@@ -237,9 +233,7 @@ image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_co
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:423](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L423)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:423](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L423) · [olive.c:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L423)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_ellipse](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L423)
 
@@ -251,8 +245,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `color` | `uint32_t` | Packed drawing color. † |
 
 ```c
 static inline void olivec_fill ( Olivec_Canvas oc , uint32_t color )
@@ -288,9 +282,7 @@ image\olive\olivec_fill(input_oc input_color)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:419](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L419) · [dots3d.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L29)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:419](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L419) · [dots3d.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L29) · [olive.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L419)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_fill](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L419)
 
@@ -302,13 +294,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `thiccness` | `size_t` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `x` | `int` | Horizontal coordinate of the position or rectangle origin. † |
+| `y` | `int` | Vertical coordinate of the position or rectangle origin. † |
+| `w` | `int` | Requested width of the rectangle or resampled sprite. † |
+| `h` | `int` | Requested height of the rectangle or resampled sprite. † |
+| `thiccness` | `size_t` | Thickness of the rectangular frame. † |
+| `color` | `uint32_t` | Packed drawing color. † |
 
 ```c
 static inline void olivec_frame ( Olivec_Canvas oc , int x , int y , int w , int h , size_t thiccness , uint32_t color )
@@ -324,9 +316,7 @@ image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccnes
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:421](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L421)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:421](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L421) · [olive.c:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L421)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_frame](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L421)
 
@@ -338,9 +328,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `x` | `int` | Horizontal coordinate of the position or rectangle origin. † |
+| `y` | `int` | Vertical coordinate of the position or rectangle origin. † |
 
 **LMX result type:** `native_bool`.
 
@@ -358,9 +348,7 @@ image\olive\olivec_in_bounds(input_oc input_x input_y)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:417](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L417)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:417](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L417) · [olive.c:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L417)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_in_bounds](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L417)
 
@@ -372,12 +360,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `x1` | `int` | Horizontal coordinate of vertex 1. † |
+| `y1` | `int` | Vertical coordinate of vertex 1. † |
+| `x2` | `int` | Horizontal coordinate of vertex 2. † |
+| `y2` | `int` | Vertical coordinate of vertex 2. † |
+| `color` | `uint32_t` | Packed drawing color. † |
 
 ```c
 static inline void olivec_line ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , uint32_t color )
@@ -397,7 +385,7 @@ image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:643](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L643) · [olive.c:424](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L424) · [olive.c:425](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L425)
+Source: [olive.c:643](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L643) · [olive.c:424](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L424) · [olive.c:425](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L425) · [olive.c:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L425)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_line](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L425)
 
@@ -409,13 +397,13 @@ Source: [olive.c:643](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `canvas_width` | `size_t` | — |
-| `canvas_height` | `size_t` | — |
-| `nr` | `@Olivec_Normalized_Rect` | — |
+| `x` | `int` | Horizontal coordinate of the position or rectangle origin. † |
+| `y` | `int` | Vertical coordinate of the position or rectangle origin. † |
+| `w` | `int` | Requested width of the rectangle or resampled sprite. † |
+| `h` | `int` | Requested height of the rectangle or resampled sprite. † |
+| `canvas_width` | `size_t` | Width of the canvas used for clipping. † |
+| `canvas_height` | `size_t` | Height of the canvas used for clipping. † |
+| `nr` | `@Olivec_Normalized_Rect` | Result structure receiving the normalized and clipped rectangle. † |
 
 **LMX result type:** `native_bool`.
 
@@ -446,7 +434,7 @@ image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_w
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:449](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L449) · [olive.c:461](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L461)
+Source: [olive.c:449](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L449) · [olive.c:461](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L461) · [olive.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L461)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_normalize_rect](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L461)
 
@@ -458,18 +446,18 @@ Source: [olive.c:449](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `width` | `size_t` | — |
-| `height` | `size_t` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `lx` | `@int` | — |
-| `hx` | `@int` | — |
-| `ly` | `@int` | — |
-| `hy` | `@int` | — |
+| `width` | `size_t` | Width of the clipping canvas. † |
+| `height` | `size_t` | Height of the clipping canvas. † |
+| `x1` | `int` | Horizontal coordinate of vertex 1. † |
+| `y1` | `int` | Vertical coordinate of vertex 1. † |
+| `x2` | `int` | Horizontal coordinate of vertex 2. † |
+| `y2` | `int` | Vertical coordinate of vertex 2. † |
+| `x3` | `int` | Horizontal coordinate of vertex 3. † |
+| `y3` | `int` | Vertical coordinate of vertex 3. † |
+| `lx` | `@int` | Result location for the clipped minimum x coordinate. † |
+| `hx` | `@int` | Result location for the clipped maximum x coordinate. † |
+| `ly` | `@int` | Result location for the clipped minimum y coordinate. † |
+| `hy` | `@int` | Result location for the clipped maximum y coordinate. † |
 
 **LMX result type:** `native_bool`.
 
@@ -487,9 +475,7 @@ image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:426](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L426)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:426](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L426) · [olive.c:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L426)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_normalize_triangle](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L426)
 
@@ -501,11 +487,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sprite` | `Olivec_Canvas` | — |
-| `nx` | `int` | — |
-| `ny` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `sprite` | `Olivec_Canvas` | Source canvas containing the sprite pixels. † |
+| `nx` | `int` | Horizontal position in the resampled sprite grid. † |
+| `ny` | `int` | Vertical position in the resampled sprite grid. † |
+| `w` | `int` | Requested width of the rectangle or resampled sprite. † |
+| `h` | `int` | Requested height of the rectangle or resampled sprite. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -525,7 +511,7 @@ image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:955](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L955) · [olive.c:437](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L437)
+Source: [olive.c:955](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L955) · [olive.c:437](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L437) · [olive.c:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L437)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_pixel_bilinear](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L437)
 
@@ -537,12 +523,12 @@ Source: [olive.c:955](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `x` | `int` | Horizontal coordinate of the position or rectangle origin. † |
+| `y` | `int` | Vertical coordinate of the position or rectangle origin. † |
+| `w` | `int` | Requested width of the rectangle or resampled sprite. † |
+| `h` | `int` | Requested height of the rectangle or resampled sprite. † |
+| `color` | `uint32_t` | Packed drawing color. † |
 
 ```c
 static inline void olivec_rect ( Olivec_Canvas oc , int x , int y , int w , int h , uint32_t color )
@@ -558,9 +544,7 @@ image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:420](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L420)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:420](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L420) · [olive.c:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L420)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_rect](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L420)
 
@@ -572,12 +556,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `sprite` | `Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `x` | `int` | Horizontal coordinate of the position or rectangle origin. † |
+| `y` | `int` | Vertical coordinate of the position or rectangle origin. † |
+| `w` | `int` | Requested width of the rectangle or resampled sprite. † |
+| `h` | `int` | Requested height of the rectangle or resampled sprite. † |
+| `sprite` | `Olivec_Canvas` | Source canvas containing the sprite pixels. † |
 
 ```c
 static inline void olivec_sprite_blend ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
@@ -593,9 +577,7 @@ image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_s
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:434](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L434)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:434](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L434) · [olive.c:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L434)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_sprite_blend](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L434)
 
@@ -607,12 +589,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `sprite` | `Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `x` | `int` | Horizontal coordinate of the position or rectangle origin. † |
+| `y` | `int` | Vertical coordinate of the position or rectangle origin. † |
+| `w` | `int` | Requested width of the rectangle or resampled sprite. † |
+| `h` | `int` | Requested height of the rectangle or resampled sprite. † |
+| `sprite` | `Olivec_Canvas` | Source canvas containing the sprite pixels. † |
 
 ```c
 static inline void olivec_sprite_copy ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
@@ -628,9 +610,7 @@ image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:435](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L435)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:435](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L435) · [olive.c:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L435)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_sprite_copy](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L435)
 
@@ -642,12 +622,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `sprite` | `Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `x` | `int` | Horizontal coordinate of the position or rectangle origin. † |
+| `y` | `int` | Vertical coordinate of the position or rectangle origin. † |
+| `w` | `int` | Requested width of the rectangle or resampled sprite. † |
+| `h` | `int` | Requested height of the rectangle or resampled sprite. † |
+| `sprite` | `Olivec_Canvas` | Source canvas containing the sprite pixels. † |
 
 ```c
 static inline void olivec_sprite_copy_bilinear ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
@@ -663,9 +643,7 @@ image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:436](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L436)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:436](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L436) · [olive.c:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L436)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_sprite_copy_bilinear](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L436)
 
@@ -677,11 +655,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `x` | `int` | Horizontal coordinate of the position or rectangle origin. † |
+| `y` | `int` | Vertical coordinate of the position or rectangle origin. † |
+| `w` | `int` | Requested width of the rectangle or resampled sprite. † |
+| `h` | `int` | Requested height of the rectangle or resampled sprite. † |
 
 **LMX result type:** `Olivec_Canvas`.
 
@@ -719,9 +697,7 @@ image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:416](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L416) · [vc.c:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/vc.c#L528)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:416](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L416) · [vc.c:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/vc.c#L528) · [olive.c:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L416)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_subcanvas](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L416)
 
@@ -733,13 +709,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
 | `text` | `const_char_ptr` | Character data processed by this text operation. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `font` | `Olivec_Font` | — |
-| `size` | `size_t` | — |
-| `color` | `uint32_t` | — |
+| `x` | `int` | Horizontal coordinate of the position or rectangle origin. † |
+| `y` | `int` | Vertical coordinate of the position or rectangle origin. † |
+| `font` | `Olivec_Font` | Bitmap font and its glyph dimensions. † |
+| `size` | `size_t` | Scale applied to each bitmap-font glyph pixel. † |
+| `color` | `uint32_t` | Packed drawing color. † |
 
 ```c
 static inline void olivec_text ( Olivec_Canvas oc , const char * text , int x , int y , Olivec_Font font , size_t size , uint32_t color )
@@ -771,7 +747,7 @@ image\olive\olivec_text(input_oc input_text input_x input_y input_font input_siz
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:433](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L433) · [dots3d.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L65)
+Source: [olive.c:433](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L433) · [dots3d.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L65) · [olive.c:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L433)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_text](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L433)
 
@@ -783,14 +759,14 @@ Source: [olive.c:433](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `color` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `x1` | `int` | Horizontal coordinate of vertex 1. † |
+| `y1` | `int` | Vertical coordinate of vertex 1. † |
+| `x2` | `int` | Horizontal coordinate of vertex 2. † |
+| `y2` | `int` | Vertical coordinate of vertex 2. † |
+| `x3` | `int` | Horizontal coordinate of vertex 3. † |
+| `y3` | `int` | Vertical coordinate of vertex 3. † |
+| `color` | `uint32_t` | Packed drawing color. † |
 
 ```c
 static inline void olivec_triangle ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t color )
@@ -808,7 +784,7 @@ image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:875](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L875) · [olive.c:428](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L428)
+Source: [olive.c:875](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L875) · [olive.c:428](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L428) · [olive.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L428)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_triangle](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L428)
 
@@ -820,16 +796,16 @@ Source: [olive.c:875](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `c1` | `uint32_t` | — |
-| `c2` | `uint32_t` | — |
-| `c3` | `uint32_t` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `x1` | `int` | Horizontal coordinate of vertex 1. † |
+| `y1` | `int` | Vertical coordinate of vertex 1. † |
+| `x2` | `int` | Horizontal coordinate of vertex 2. † |
+| `y2` | `int` | Vertical coordinate of vertex 2. † |
+| `x3` | `int` | Horizontal coordinate of vertex 3. † |
+| `y3` | `int` | Vertical coordinate of vertex 3. † |
+| `c1` | `uint32_t` | Packed color at vertex 1. † |
+| `c2` | `uint32_t` | Packed color at vertex 2. † |
+| `c3` | `uint32_t` | Packed color at vertex 3. † |
 
 ```c
 static inline void olivec_triangle3c ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t c1 , uint32_t c2 , uint32_t c3 )
@@ -865,9 +841,7 @@ image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:429](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L429) · [triangle.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle.c#L49)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:429](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L429) · [triangle.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle.c#L49) · [olive.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L429)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_triangle3c](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L429)
 
@@ -879,23 +853,23 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `tx1` | `float` | — |
-| `ty1` | `float` | — |
-| `tx2` | `float` | — |
-| `ty2` | `float` | — |
-| `tx3` | `float` | — |
-| `ty3` | `float` | — |
-| `z1` | `float` | — |
-| `z2` | `float` | — |
-| `z3` | `float` | — |
-| `texture` | `Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `x1` | `int` | Horizontal coordinate of vertex 1. † |
+| `y1` | `int` | Vertical coordinate of vertex 1. † |
+| `x2` | `int` | Horizontal coordinate of vertex 2. † |
+| `y2` | `int` | Vertical coordinate of vertex 2. † |
+| `x3` | `int` | Horizontal coordinate of vertex 3. † |
+| `y3` | `int` | Vertical coordinate of vertex 3. † |
+| `tx1` | `float` | Horizontal texture coordinate at vertex 1. † |
+| `ty1` | `float` | Vertical texture coordinate at vertex 1. † |
+| `tx2` | `float` | Horizontal texture coordinate at vertex 2. † |
+| `ty2` | `float` | Vertical texture coordinate at vertex 2. † |
+| `tx3` | `float` | Horizontal texture coordinate at vertex 3. † |
+| `ty3` | `float` | Vertical texture coordinate at vertex 3. † |
+| `z1` | `float` | Depth-related value associated with vertex 1 for interpolation. † |
+| `z2` | `float` | Depth-related value associated with vertex 2 for interpolation. † |
+| `z3` | `float` | Depth-related value associated with vertex 3 for interpolation. † |
+| `texture` | `Olivec_Canvas` | Source canvas sampled as the triangle texture. † |
 
 ```c
 static inline void olivec_triangle3uv ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float tx1 , float ty1 , float tx2 , float ty2 , float tx3 , float ty3 , float z1 , float z2 , float z3 , Olivec_Canvas texture )
@@ -911,9 +885,7 @@ image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:431](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L431)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:431](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L431) · [olive.c:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L431)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_triangle3uv](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L431)
 
@@ -925,23 +897,23 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `tx1` | `float` | — |
-| `ty1` | `float` | — |
-| `tx2` | `float` | — |
-| `ty2` | `float` | — |
-| `tx3` | `float` | — |
-| `ty3` | `float` | — |
-| `z1` | `float` | — |
-| `z2` | `float` | — |
-| `z3` | `float` | — |
-| `texture` | `Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `x1` | `int` | Horizontal coordinate of vertex 1. † |
+| `y1` | `int` | Vertical coordinate of vertex 1. † |
+| `x2` | `int` | Horizontal coordinate of vertex 2. † |
+| `y2` | `int` | Vertical coordinate of vertex 2. † |
+| `x3` | `int` | Horizontal coordinate of vertex 3. † |
+| `y3` | `int` | Vertical coordinate of vertex 3. † |
+| `tx1` | `float` | Horizontal texture coordinate at vertex 1. † |
+| `ty1` | `float` | Vertical texture coordinate at vertex 1. † |
+| `tx2` | `float` | Horizontal texture coordinate at vertex 2. † |
+| `ty2` | `float` | Vertical texture coordinate at vertex 2. † |
+| `tx3` | `float` | Horizontal texture coordinate at vertex 3. † |
+| `ty3` | `float` | Vertical texture coordinate at vertex 3. † |
+| `z1` | `float` | Depth-related value associated with vertex 1 for interpolation. † |
+| `z2` | `float` | Depth-related value associated with vertex 2 for interpolation. † |
+| `z3` | `float` | Depth-related value associated with vertex 3 for interpolation. † |
+| `texture` | `Olivec_Canvas` | Source canvas sampled as the triangle texture. † |
 
 ```c
 static inline void olivec_triangle3uv_bilinear ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float tx1 , float ty1 , float tx2 , float ty2 , float tx3 , float ty3 , float z1 , float z2 , float z3 , Olivec_Canvas texture )
@@ -957,9 +929,7 @@ image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:432](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L432)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:432](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L432) · [olive.c:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L432)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_triangle3uv_bilinear](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L432)
 
@@ -971,16 +941,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | — |
-| `x1` | `int` | — |
-| `y1` | `int` | — |
-| `x2` | `int` | — |
-| `y2` | `int` | — |
-| `x3` | `int` | — |
-| `y3` | `int` | — |
-| `z1` | `float` | — |
-| `z2` | `float` | — |
-| `z3` | `float` | — |
+| `oc` | `Olivec_Canvas` | Canvas view containing the destination pixels, dimensions and row stride. † |
+| `x1` | `int` | Horizontal coordinate of vertex 1. † |
+| `y1` | `int` | Vertical coordinate of vertex 1. † |
+| `x2` | `int` | Horizontal coordinate of vertex 2. † |
+| `y2` | `int` | Vertical coordinate of vertex 2. † |
+| `x3` | `int` | Horizontal coordinate of vertex 3. † |
+| `y3` | `int` | Vertical coordinate of vertex 3. † |
+| `z1` | `float` | Depth-related value associated with vertex 1 for interpolation. † |
+| `z2` | `float` | Depth-related value associated with vertex 2 for interpolation. † |
+| `z3` | `float` | Depth-related value associated with vertex 3 for interpolation. † |
 
 ```c
 static inline void olivec_triangle3z ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float z1 , float z2 , float z3 )
@@ -1016,8 +986,6 @@ image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [olive.c:430](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L430) · [triangle3d.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle3d.c#L73)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [olive.c:430](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L430) · [triangle3d.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle3d.c#L73) · [olive.c:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L430)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_triangle3z](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L430)

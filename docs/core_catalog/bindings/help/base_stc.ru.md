@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@struct__FILETIME` | — |
+| `arg1` | `@struct__FILETIME` | Структура для системного времени Windows в представлении FILETIME. † |
 
 **Тип результата LMX:** `c_LINKC_void`.
 
@@ -35,8 +35,6 @@ seq\stc\GetSystemTimeAsFileTime(input_arg1)
 
 Источник: [coroutine.h:375](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L375)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -47,7 +45,7 @@ seq\stc\GetSystemTimeAsFileTime(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `ulong` | — |
+| `arg1` | `ulong` | Интервал в миллисекундах, на который текущий поток уступает исполнение. † |
 
 **Тип результата LMX:** `c_LINKC_void`.
 
@@ -67,8 +65,6 @@ seq\stc\Sleep(input_arg1)
 
 Источник: [coroutine.h:376](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L376)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -79,8 +75,8 @@ seq\stc\Sleep(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `const_void_ptr` | — |
-| `len` | `isize` | — |
+| `key` | `const_void_ptr` | Входные байты, хеш которых вычисляется. † |
+| `len` | `isize` | Число входных байтов, включаемых в хеш. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -112,8 +108,8 @@ seq\stc\c_basehash_n(input_key input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `const_void_ptr` | — |
-| `len` | `isize` | — |
+| `key` | `const_void_ptr` | Входные байты, хеш которых вычисляется. † |
+| `len` | `isize` | Число входных байтов, включаемых в хеш. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -132,8 +128,6 @@ seq\stc\c_hash_n(input_key input_len)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [common.h:254](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/common.h#L254)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
@@ -175,7 +169,7 @@ seq\stc\c_hash_str(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `isize` | — |
+| `n` | `isize` | Целая вместимость, округляемая вверх до степени двойки. † |
 
 **Тип результата LMX:** `isize`.
 
@@ -207,7 +201,7 @@ seq\stc\c_next_pow2(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `uintptr_t` | — |
+| `x` | `uintptr_t` | Целое слово, единичные биты которого подсчитываются. † |
 
 **Тип результата LMX:** `int`.
 
@@ -254,9 +248,9 @@ seq\stc\c_popcount(input_x)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `slen` | `isize` | — |
-| `needle` | `const_char_ptr` | — |
-| `nlen` | `isize` | — |
+| `slen` | `isize` | Длина в байтах ограниченного текста, в котором выполняется поиск. † |
+| `needle` | `const_char_ptr` | Байтовая последовательность для поиска в ограниченном тексте. † |
+| `nlen` | `isize` | Длина искомой последовательности в байтах. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -286,7 +280,7 @@ seq\stc\c_strnstrn(input_str input_slen input_needle input_nlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `other` | `cbits` | — |
+| `other` | `cbits` | Исходный битовый массив, содержимое которого копируется. † |
 
 **Тип результата LMX:** `cbits`.
 
@@ -306,8 +300,6 @@ seq\stc\cbits_clone(input_other)
 
 Источник: [cbits.h:169](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L169)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -318,8 +310,8 @@ seq\stc\cbits_clone(input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@cbits` | — |
-| `other` | `@const_cbits` | — |
+| `self` | `@cbits` | Состояние динамического битового массива с выделенными словами и логическим числом битов. † |
+| `other` | `@const_cbits` | Исходный битовый массив, содержимое которого копируется. † |
 
 **Тип результата LMX:** `@cbits`.
 
@@ -339,8 +331,6 @@ seq\stc\cbits_copy(input_self input_other)
 
 Источник: [cbits.h:175](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L175)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -351,7 +341,7 @@ seq\stc\cbits_copy(input_self input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@cbits` | — |
+| `self` | `@cbits` | Состояние динамического битового массива с выделенными словами и логическим числом битов. † |
 
 ```c
 STC_INLINE void cbits_drop ( cbits * self )
@@ -369,8 +359,6 @@ seq\stc\cbits_drop(input_self)
 
 Источник: [cbits.h:158](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L158)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -381,7 +369,7 @@ seq\stc\cbits_drop(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@cbits` | — |
+| `self` | `@cbits` | Состояние динамического битового массива с выделенными словами и логическим числом битов. † |
 
 **Тип результата LMX:** `cbits`.
 
@@ -401,8 +389,6 @@ seq\stc\cbits_move(input_self)
 
 Источник: [cbits.h:203](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L203)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -413,9 +399,9 @@ seq\stc\cbits_move(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@cbits` | — |
-| `size` | `const_isize` | — |
-| `value` | `const_native_bool` | — |
+| `self` | `@cbits` | Состояние динамического битового массива с выделенными словами и логическим числом битов. † |
+| `size` | `const_isize` | Логическое число битов получаемого битового массива. † |
+| `value` | `const_native_bool` | Начальное значение, назначаемое вновь создаваемым битам. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -435,8 +421,6 @@ seq\stc\cbits_resize(input_self input_size input_value)
 
 Источник: [cbits.h:184](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L184)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -447,8 +431,8 @@ seq\stc\cbits_resize(input_self input_size input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@cbits` | — |
-| `value` | `const_native_bool` | — |
+| `self` | `@cbits` | Состояние динамического битового массива с выделенными словами и логическим числом битов. † |
+| `value` | `const_native_bool` | Логическое значение, записываемое во все биты массива. † |
 
 ```c
 STC_INLINE void cbits_set_all ( cbits * self , const bool value )
@@ -466,8 +450,6 @@ seq\stc\cbits_set_all(input_self input_value)
 
 Источник: [cbits.h:200](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L200)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -478,8 +460,8 @@ seq\stc\cbits_set_all(input_self input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@cbits` | — |
-| `pattern` | `const_uintptr_t` | — |
+| `self` | `@cbits` | Состояние динамического битового массива с выделенными словами и логическим числом битов. † |
+| `pattern` | `const_uintptr_t` | Битовый узор машинного слова, повторяемый по памяти битового массива. † |
 
 ```c
 STC_INLINE void cbits_set_pattern ( cbits * self , const uintptr_t pattern )
@@ -497,8 +479,6 @@ seq\stc\cbits_set_pattern(input_self input_pattern)
 
 Источник: [cbits.h:201](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L201)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -509,7 +489,7 @@ seq\stc\cbits_set_pattern(input_self input_pattern)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@const_cbits` | — |
+| `self` | `@const_cbits` | Состояние динамического битового массива с выделенными словами и логическим числом битов. † |
 
 **Тип результата LMX:** `isize`.
 
@@ -529,8 +509,6 @@ seq\stc\cbits_size(input_self)
 
 Источник: [cbits.h:159](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L159)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -541,8 +519,8 @@ seq\stc\cbits_size(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@cbits` | — |
-| `other` | `cbits` | — |
+| `self` | `@cbits` | Состояние динамического битового массива с выделенными словами и логическим числом битов. † |
+| `other` | `cbits` | Битовый массив, владение памятью которого передаётся целевому объекту. † |
 
 **Тип результата LMX:** `@cbits`.
 
@@ -562,8 +540,6 @@ seq\stc\cbits_take(input_self input_other)
 
 Источник: [cbits.h:161](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L161)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -574,8 +550,8 @@ seq\stc\cbits_take(input_self input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `const_isize` | — |
-| `pattern` | `const_uintptr_t` | — |
+| `size` | `const_isize` | Логическое число битов получаемого битового массива. † |
+| `pattern` | `const_uintptr_t` | Битовый узор машинного слова, повторяемый по памяти битового массива. † |
 
 **Тип результата LMX:** `cbits`.
 
@@ -595,8 +571,6 @@ seq\stc\cbits_with_pattern(input_size input_pattern)
 
 Источник: [cbits.h:215](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L215)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -607,8 +581,8 @@ seq\stc\cbits_with_pattern(input_size input_pattern)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `const_isize` | — |
-| `value` | `const_native_bool` | — |
+| `size` | `const_isize` | Логическое число битов получаемого битового массива. † |
+| `value` | `const_native_bool` | Начальное значение, назначаемое вновь создаваемым битам. † |
 
 **Тип результата LMX:** `cbits`.
 
@@ -628,8 +602,6 @@ seq\stc\cbits_with_size(input_size input_value)
 
 Источник: [cbits.h:209](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L209)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -640,7 +612,7 @@ seq\stc\cbits_with_size(input_size input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sec` | `double` | — |
+| `sec` | `double` | Требуемая длительность таймера либо ожидания в секундах. † |
 
 **Тип результата LMX:** `cco_timer`.
 
@@ -660,8 +632,6 @@ seq\stc\cco_make_timer_sec(input_sec)
 
 Источник: [coroutine.h:405](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L405)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -672,7 +642,7 @@ seq\stc\cco_make_timer_sec(input_sec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@cco_timer` | — |
+| `tm` | `@cco_timer` | Состояние таймера сопрограммы с временем начала и заданной длительностью. † |
 
 ```c
 static inline void cco_restart_timer ( cco_timer * tm )
@@ -690,8 +660,6 @@ seq\stc\cco_restart_timer(input_tm)
 
 Источник: [coroutine.h:415](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L415)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -702,7 +670,7 @@ seq\stc\cco_restart_timer(input_tm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sec` | `double` | — |
+| `sec` | `double` | Требуемая длительность таймера либо ожидания в секундах. † |
 
 ```c
 static inline void cco_sleep_sec ( double sec )
@@ -720,8 +688,6 @@ seq\stc\cco_sleep_sec(input_sec)
 
 Источник: [coroutine.h:384](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L384)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -732,8 +698,8 @@ seq\stc\cco_sleep_sec(input_sec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@cco_timer` | — |
-| `sec` | `double` | — |
+| `tm` | `@cco_timer` | Состояние таймера сопрограммы с временем начала и заданной длительностью. † |
+| `sec` | `double` | Требуемая длительность таймера либо ожидания в секундах. † |
 
 ```c
 static inline void cco_start_timer_sec ( cco_timer * tm , double sec )
@@ -751,8 +717,6 @@ seq\stc\cco_start_timer_sec(input_tm input_sec)
 
 Источник: [coroutine.h:410](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L410)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -763,7 +727,7 @@ seq\stc\cco_start_timer_sec(input_tm input_sec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `co` | `@struct_cco_taskrunner` | — |
+| `co` | `@struct_cco_taskrunner` | Состояние исполнителя задач сопрограмм с активной задачей и ходом планирования. † |
 
 **Тип результата LMX:** `int`.
 
@@ -782,8 +746,6 @@ seq\stc\cco_taskrunner(input_co)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [coroutine.h:241](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L241)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
@@ -825,7 +787,7 @@ seq\stc\cco_time()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@cco_timer` | — |
+| `tm` | `@cco_timer` | Состояние таймера сопрограммы с временем начала и заданной длительностью. † |
 
 **Тип результата LMX:** `double`.
 
@@ -845,8 +807,6 @@ seq\stc\cco_timer_elapsed_sec(input_tm)
 
 Источник: [coroutine.h:423](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L423)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -857,7 +817,7 @@ seq\stc\cco_timer_elapsed_sec(input_tm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@cco_timer` | — |
+| `tm` | `@cco_timer` | Состояние таймера сопрограммы с временем начала и заданной длительностью. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -877,8 +837,6 @@ seq\stc\cco_timer_expired(input_tm)
 
 Источник: [coroutine.h:419](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L419)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -889,7 +847,7 @@ seq\stc\cco_timer_expired(input_tm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@cco_timer` | — |
+| `tm` | `@cco_timer` | Состояние таймера сопрограммы с временем начала и заданной длительностью. † |
 
 **Тип результата LMX:** `double`.
 
@@ -909,8 +867,6 @@ seq\stc\cco_timer_remaining_sec(input_tm)
 
 Источник: [coroutine.h:427](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L427)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -922,10 +878,10 @@ seq\stc\cco_timer_remaining_sec(input_tm)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opt` | `@coption` | выход; должен быть инициализирован coption_init() при первом вызове |
-| `argc` | `int` | — |
-| `argv` | `char_ptr_array_parameter` | — |
-| `shortopts` | `const_char_ptr` | — |
-| `longopts` | `@const_coption_long` | — |
+| `argc` | `int` | Число элементов командной строки в argv. † |
+| `argv` | `char_ptr_array_parameter` | Строки аргументов командной строки, просматриваемые в поиске параметров. † |
+| `shortopts` | `const_char_ptr` | Описание коротких параметров с отметками обязательных либо необязательных значений. † |
+| `longopts` | `@const_coption_long` | Массив описаний длинных параметров с именами, требованиями к значениям и возвращаемыми кодами. † |
 
 **Тип результата LMX:** `int`.
 
@@ -985,9 +941,9 @@ seq\stc\coption_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `argv` | `char_ptr_array_parameter` | — |
-| `j` | `int` | — |
-| `n` | `int` | — |
+| `argv` | `char_ptr_array_parameter` | Входной и выходной массив указателей аргументов, в котором один элемент переносится влево, а промежуточные сдвигаются вправо. † |
+| `j` | `int` | Индекс элемента аргументов, перемещаемого влево. † |
+| `n` | `int` | Число позиций, на которое argv[j] перемещается влево. † |
 
 ```c
 static void coption_permute_ ( char * argv [ ] , int j , int n )
@@ -1047,8 +1003,8 @@ seq\stc\crand32_from(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `low` | `int32_t` | — |
-| `high` | `int32_t` | — |
+| `low` | `int32_t` | Включённая нижняя граница равномерного целочисленного распределения. † |
+| `high` | `int32_t` | Включённая верхняя граница равномерного целочисленного распределения. † |
 
 **Тип результата LMX:** `crand32_uniform_dist`.
 
@@ -1067,8 +1023,6 @@ seq\stc\crand32_make_uniform(input_low input_high)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [random.h:202](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L202)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: crand32_make_uniform](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L202)
 
@@ -1110,8 +1064,8 @@ seq\stc\crand32_real()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@crand32` | — |
-| `stream` | `uint32_t` | — |
+| `rng` | `@crand32` | Изменяемое состояние генератора случайных чисел, продвигаемое при извлечении значений. † |
+| `stream` | `uint32_t` | Выбор последовательности, различающий независимые потоки генератора случайных чисел. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1130,8 +1084,6 @@ seq\stc\crand32_real_r(input_rng input_stream)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [random.h:174](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L174)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: crand32_real_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L174)
 
@@ -1171,7 +1123,7 @@ seq\stc\crand32_seed(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@crand32` | — |
+| `rng` | `@crand32` | Изменяемое состояние генератора случайных чисел, продвигаемое при извлечении значений. † |
 | `seed` | `uint32_t` | Начальное значение состояния генератора псевдослучайных чисел. † |
 
 ```c
@@ -1230,8 +1182,8 @@ seq\stc\crand32_uint()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@crand32` | — |
-| `stream` | `uint32_t` | — |
+| `rng` | `@crand32` | Изменяемое состояние генератора случайных чисел, продвигаемое при извлечении значений. † |
+| `stream` | `uint32_t` | Выбор последовательности, различающий независимые потоки генератора случайных чисел. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1263,7 +1215,7 @@ seq\stc\crand32_uint_r(input_rng input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@crand32_uniform_dist` | — |
+| `d` | `@crand32_uniform_dist` | Подготовленные параметры равномерного распределения с целочисленным интервалом и коэффициентами выборки. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -1283,8 +1235,6 @@ seq\stc\crand32_uniform(input_d)
 
 Источник: [random.h:217](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L217)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: crand32_uniform](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L217)
 
 
@@ -1295,9 +1245,9 @@ seq\stc\crand32_uniform(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@crand32` | — |
-| `stream` | `uint32_t` | — |
-| `d` | `@crand32_uniform_dist` | — |
+| `rng` | `@crand32` | Изменяемое состояние генератора случайных чисел, продвигаемое при извлечении значений. † |
+| `stream` | `uint32_t` | Выбор последовательности, различающий независимые потоки генератора случайных чисел. † |
+| `d` | `@crand32_uniform_dist` | Подготовленные параметры равномерного распределения с целочисленным интервалом и коэффициентами выборки. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -1316,8 +1266,6 @@ seq\stc\crand32_uniform_r(input_rng input_stream input_d)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [random.h:209](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L209)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: crand32_uniform_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L209)
 
@@ -1359,8 +1307,8 @@ seq\stc\crand64_from(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `low` | `int64_t` | — |
-| `high` | `int64_t` | — |
+| `low` | `int64_t` | Включённая нижняя граница равномерного целочисленного распределения. † |
+| `high` | `int64_t` | Включённая верхняя граница равномерного целочисленного распределения. † |
 
 **Тип результата LMX:** `crand64_uniform_dist`.
 
@@ -1380,8 +1328,6 @@ seq\stc\crand64_make_uniform(input_low input_high)
 
 Источник: [random.h:119](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L119)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: crand64_make_uniform](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L119)
 
 
@@ -1392,7 +1338,7 @@ seq\stc\crand64_make_uniform(input_low input_high)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@crand64_normal_dist` | — |
+| `d` | `@crand64_normal_dist` | Состояние нормального распределения со средним, отклонением и возможным сохранённым отсчётом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1412,8 +1358,6 @@ seq\stc\crand64_normal(input_d)
 
 Источник: [random.h:43](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L43)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: crand64_normal](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L43)
 
 
@@ -1424,9 +1368,9 @@ seq\stc\crand64_normal(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@crand64` | — |
-| `stream` | `uint64_t` | — |
-| `d` | `@crand64_normal_dist` | — |
+| `rng` | `@crand64` | Изменяемое состояние генератора случайных чисел, продвигаемое при извлечении значений. † |
+| `stream` | `uint64_t` | Выбор последовательности, различающий независимые потоки генератора случайных чисел. † |
+| `d` | `@crand64_normal_dist` | Состояние нормального распределения со средним, отклонением и возможным сохранённым отсчётом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1445,8 +1389,6 @@ seq\stc\crand64_normal_r(input_rng input_stream input_d)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [random.h:44](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L44)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: crand64_normal_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L44)
 
@@ -1488,8 +1430,8 @@ seq\stc\crand64_real()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@crand64` | — |
-| `stream` | `uint64_t` | — |
+| `rng` | `@crand64` | Изменяемое состояние генератора случайных чисел, продвигаемое при извлечении значений. † |
+| `stream` | `uint64_t` | Выбор последовательности, различающий независимые потоки генератора случайных чисел. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1508,8 +1450,6 @@ seq\stc\crand64_real_r(input_rng input_stream)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [random.h:91](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L91)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: crand64_real_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L91)
 
@@ -1549,7 +1489,7 @@ seq\stc\crand64_seed(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@crand64` | — |
+| `rng` | `@crand64` | Изменяемое состояние генератора случайных чисел, продвигаемое при извлечении значений. † |
 | `seed` | `uint64_t` | Начальное значение состояния генератора псевдослучайных чисел. † |
 
 ```c
@@ -1608,8 +1548,8 @@ seq\stc\crand64_uint()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@crand64` | — |
-| `stream` | `uint64_t` | — |
+| `rng` | `@crand64` | Изменяемое состояние генератора случайных чисел, продвигаемое при извлечении значений. † |
+| `stream` | `uint64_t` | Выбор последовательности, различающий независимые потоки генератора случайных чисел. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -1641,7 +1581,7 @@ seq\stc\crand64_uint_r(input_rng input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@crand64_uniform_dist` | — |
+| `d` | `@crand64_uniform_dist` | Подготовленные параметры равномерного распределения с целочисленным интервалом и коэффициентами выборки. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -1661,8 +1601,6 @@ seq\stc\crand64_uniform(input_d)
 
 Источник: [random.h:149](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L149)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: crand64_uniform](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L149)
 
 
@@ -1673,9 +1611,9 @@ seq\stc\crand64_uniform(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@crand64` | — |
-| `stream` | `uint64_t` | — |
-| `d` | `@crand64_uniform_dist` | — |
+| `rng` | `@crand64` | Изменяемое состояние генератора случайных чисел, продвигаемое при извлечении значений. † |
+| `stream` | `uint64_t` | Выбор последовательности, различающий независимые потоки генератора случайных чисел. † |
+| `d` | `@crand64_uniform_dist` | Подготовленные параметры равномерного распределения с целочисленным интервалом и коэффициентами выборки. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -1695,8 +1633,6 @@ seq\stc\crand64_uniform_r(input_rng input_stream input_d)
 
 Источник: [random.h:139](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L139)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: crand64_uniform_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L139)
 
 
@@ -1707,7 +1643,7 @@ seq\stc\crand64_uniform_r(input_rng input_stream input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@const_cregex` | — |
+| `re` | `@const_cregex` | Объект регулярного выражения со скомпилированным шаблоном и сведениями о группах захвата. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1739,8 +1675,8 @@ seq\stc\cregex_captures(input_re)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@cregex` | — |
-| `pattern` | `const_char_ptr` | — |
+| `re` | `@cregex` | Объект регулярного выражения со скомпилированным шаблоном и сведениями о группах захвата. † |
+| `pattern` | `const_char_ptr` | Текст регулярного выражения для компиляции и поиска либо замены. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1760,8 +1696,6 @@ seq\stc\cregex_compile(input_re input_pattern)
 
 Источник: [cregex.h:95](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L95)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -1772,9 +1706,9 @@ seq\stc\cregex_compile(input_re input_pattern)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@cregex` | — |
-| `pattern` | `const_char_ptr` | — |
-| `cflags` | `int` | — |
+| `re` | `@cregex` | Объект регулярного выражения со скомпилированным шаблоном и сведениями о группах захвата. † |
+| `pattern` | `const_char_ptr` | Текст регулярного выражения для компиляции и поиска либо замены. † |
+| `cflags` | `int` | Флаги компиляции шаблона, например игнорирование регистра либо совпадение точки с переводом строки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1808,7 +1742,7 @@ seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@cregex` | — |
+| `re` | `@cregex` | Объект регулярного выражения со скомпилированным шаблоном и сведениями о группах захвата. † |
 
 ```c
 void cregex_drop ( cregex * re )
@@ -1838,7 +1772,7 @@ seq\stc\cregex_drop(input_re)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `const_char_ptr` | — |
+| `pattern` | `const_char_ptr` | Текст регулярного выражения для компиляции и поиска либо замены. † |
 
 **Тип результата LMX:** `cregex`.
 
@@ -1858,8 +1792,6 @@ seq\stc\cregex_from(input_pattern)
 
 Источник: [cregex.h:104](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L104)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -1870,8 +1802,8 @@ seq\stc\cregex_from(input_pattern)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `const_char_ptr` | — |
+| `re` | `@const_cregex` | Объект регулярного выражения со скомпилированным шаблоном и сведениями о группах захвата. † |
+| `input` | `const_char_ptr` | Текст либо ограниченный строковый срез для поиска совпадений регулярного выражения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1891,8 +1823,6 @@ seq\stc\cregex_is_match(input_re input_input)
 
 Источник: [cregex.h:123](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L123)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -1903,8 +1833,8 @@ seq\stc\cregex_is_match(input_re input_input)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `const_char_ptr` | — |
-| `cflags` | `int` | — |
+| `pattern` | `const_char_ptr` | Текст регулярного выражения для компиляции и поиска либо замены. † |
+| `cflags` | `int` | Флаги компиляции шаблона, например игнорирование регистра либо совпадение точки с переводом строки. † |
 
 **Тип результата LMX:** `cregex`.
 
@@ -1936,9 +1866,9 @@ seq\stc\cregex_make(input_pattern input_cflags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `const_char_ptr` | — |
-| `match` | `csview_array` | — |
+| `re` | `@const_cregex` | Объект регулярного выражения со скомпилированным шаблоном и сведениями о группах захвата. † |
+| `input` | `const_char_ptr` | Текст либо ограниченный строковый срез для поиска совпадений регулярного выражения. † |
+| `match` | `csview_array` | Выходной массив строковых срезов для полного совпадения и захваченных групп. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1958,8 +1888,6 @@ seq\stc\cregex_match(input_re input_input input_match)
 
 Источник: [cregex.h:120](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L120)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -1970,9 +1898,9 @@ seq\stc\cregex_match(input_re input_input input_match)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `const_char_ptr` | — |
-| `input` | `const_char_ptr` | — |
-| `match` | `csview_array` | — |
+| `pattern` | `const_char_ptr` | Текст регулярного выражения для компиляции и поиска либо замены. † |
+| `input` | `const_char_ptr` | Текст либо ограниченный строковый срез для поиска совпадений регулярного выражения. † |
+| `match` | `csview_array` | Выходной массив строковых срезов для полного совпадения и захваченных групп. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2004,9 +1932,9 @@ seq\stc\cregex_match_aio(input_pattern input_input input_match)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `const_char_ptr` | — |
-| `match` | `csview_array` | — |
+| `re` | `@const_cregex` | Объект регулярного выражения со скомпилированным шаблоном и сведениями о группах захвата. † |
+| `input` | `const_char_ptr` | Текст либо ограниченный строковый срез для поиска совпадений регулярного выражения. † |
+| `match` | `csview_array` | Входные и выходные срезы совпадений, сохраняющие прежнее совпадение и принимающие следующее вместе с группами захвата. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2026,8 +1954,6 @@ seq\stc\cregex_match_next(input_re input_input input_match)
 
 Источник: [cregex.h:134](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L134)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -2038,9 +1964,9 @@ seq\stc\cregex_match_next(input_re input_input input_match)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `csview` | — |
-| `match` | `csview_array` | — |
+| `re` | `@const_cregex` | Объект регулярного выражения со скомпилированным шаблоном и сведениями о группах захвата. † |
+| `input` | `csview` | Текст либо ограниченный строковый срез для поиска совпадений регулярного выражения. † |
+| `match` | `csview_array` | Входные и выходные срезы совпадений, сохраняющие прежнее совпадение и принимающие следующее вместе с группами захвата. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2060,8 +1986,6 @@ seq\stc\cregex_match_next_sv(input_re input_input input_match)
 
 Источник: [cregex.h:126](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L126)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -2072,10 +1996,10 @@ seq\stc\cregex_match_next_sv(input_re input_input input_match)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `const_char_ptr` | — |
-| `match` | `csview_array` | — |
-| `mflags` | `int` | — |
+| `re` | `@const_cregex` | Объект регулярного выражения со скомпилированным шаблоном и сведениями о группах захвата. † |
+| `input` | `const_char_ptr` | Текст либо ограниченный строковый срез для поиска совпадений регулярного выражения. † |
+| `match` | `csview_array` | Выходной массив строковых срезов для полного совпадения и захваченных групп. † |
+| `mflags` | `int` | Флаги поиска совпадений, управляющие применением скомпилированного выражения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2107,9 +2031,9 @@ seq\stc\cregex_match_pro(input_re input_input input_match input_mflags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `csview` | — |
-| `match` | `csview_array` | — |
+| `re` | `@const_cregex` | Объект регулярного выражения со скомпилированным шаблоном и сведениями о группах захвата. † |
+| `input` | `csview` | Текст либо ограниченный строковый срез для поиска совпадений регулярного выражения. † |
+| `match` | `csview_array` | Выходной массив строковых срезов для полного совпадения и захваченных групп. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2129,8 +2053,6 @@ seq\stc\cregex_match_sv(input_re input_input input_match)
 
 Источник: [cregex.h:115](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L115)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -2141,9 +2063,9 @@ seq\stc\cregex_match_sv(input_re input_input input_match)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `const_char_ptr` | — |
-| `replace` | `const_char_ptr` | — |
+| `re` | `@const_cregex` | Объект регулярного выражения со скомпилированным шаблоном и сведениями о группах захвата. † |
+| `input` | `const_char_ptr` | Текст либо ограниченный строковый срез для поиска совпадений регулярного выражения. † |
+| `replace` | `const_char_ptr` | Шаблон замены, вставляемый вместо совпадения, включая поддерживаемые ссылки на группы. † |
 
 **Тип результата LMX:** `cstr`.
 
@@ -2175,9 +2097,9 @@ seq\stc\cregex_replace(input_re input_input input_replace)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `const_char_ptr` | — |
-| `input` | `const_char_ptr` | — |
-| `replace` | `const_char_ptr` | — |
+| `pattern` | `const_char_ptr` | Текст регулярного выражения для компиляции и поиска либо замены. † |
+| `input` | `const_char_ptr` | Текст либо ограниченный строковый срез для поиска совпадений регулярного выражения. † |
+| `replace` | `const_char_ptr` | Шаблон замены, вставляемый вместо совпадения, включая поддерживаемые ссылки на группы. † |
 
 **Тип результата LMX:** `cstr`.
 
@@ -2197,8 +2119,6 @@ seq\stc\cregex_replace_aio(input_pattern input_input input_replace)
 
 Источник: [cregex.h:157](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L157)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc](https://github.com/stclib/STC)
 
 
@@ -2209,12 +2129,12 @@ seq\stc\cregex_replace_aio(input_pattern input_input input_replace)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `const_char_ptr` | — |
-| `input` | `csview` | — |
-| `replace` | `const_char_ptr` | — |
-| `count` | `int` | — |
-| `transform` | `cregex_replace_aio_pro_transform_callback` | — |
-| `crflags` | `int` | — |
+| `pattern` | `const_char_ptr` | Текст регулярного выражения для компиляции и поиска либо замены. † |
+| `input` | `csview` | Текст либо ограниченный строковый срез для поиска совпадений регулярного выражения. † |
+| `replace` | `const_char_ptr` | Шаблон замены, вставляемый вместо совпадения, включая поддерживаемые ссылки на группы. † |
+| `count` | `int` | Максимальное число заменяемых совпадений. † |
+| `transform` | `cregex_replace_aio_pro_transform_callback` | Необязательный обработчик преобразования захваченной группы в текст замены в переданной результирующей строке. † |
+| `crflags` | `int` | Объединённые флаги компиляции шаблона и настроек замены. † |
 
 **Тип результата LMX:** `cstr`.
 
@@ -2246,12 +2166,12 @@ seq\stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_cou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `csview` | — |
-| `replace` | `const_char_ptr` | — |
-| `count` | `int` | — |
-| `transform` | `cregex_replace_pro_transform_callback` | — |
-| `rflags` | `int` | — |
+| `re` | `@const_cregex` | Объект регулярного выражения со скомпилированным шаблоном и сведениями о группах захвата. † |
+| `input` | `csview` | Текст либо ограниченный строковый срез для поиска совпадений регулярного выражения. † |
+| `replace` | `const_char_ptr` | Шаблон замены, вставляемый вместо совпадения, включая поддерживаемые ссылки на группы. † |
+| `count` | `int` | Максимальное число заменяемых совпадений. † |
+| `transform` | `cregex_replace_pro_transform_callback` | Необязательный обработчик преобразования захваченной группы в текст замены в переданной результирующей строке. † |
+| `rflags` | `int` | Флаги замены, управляющие перебором совпадений и построением результата. † |
 
 **Тип результата LMX:** `cstr`.
 
@@ -2283,8 +2203,8 @@ seq\stc\cregex_replace_pro(input_re input_input input_replace input_count input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `csview_iter` | — |
-| `u8pos` | `isize` | — |
+| `it` | `csview_iter` | Итератор UTF-8, сохраняющий срез текущего символа и конечную позицию. † |
+| `u8pos` | `isize` | Знаковое число кодовых точек Unicode, на которое перемещается итератор. † |
 
 **Тип результата LMX:** `csview_iter`.
 
@@ -2316,7 +2236,7 @@ seq\stc\csview_advance(input_it input_u8pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@const_csview` | — |
+| `self` | `@const_csview` | Описатель строкового среза с заимствованным указателем символов и длиной в байтах. † |
 
 **Тип результата LMX:** `csview_iter`.
 
@@ -2348,7 +2268,7 @@ seq\stc\csview_begin(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@csview` | — |
+| `self` | `@csview` | Описатель строкового среза с заимствованным указателем символов и длиной в байтах. † |
 
 ```c
 STC_INLINE void csview_clear ( csview * self )
@@ -2366,8 +2286,6 @@ seq\stc\csview_clear(input_self)
 
 Источник: [csview.h:48](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_clear](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L48)
 
 
@@ -2378,8 +2296,8 @@ seq\stc\csview_clear(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@const_csview` | — |
-| `y` | `@const_csview` | — |
+| `x` | `@const_csview` | Один из двух сравниваемых заимствованных строковых срезов. † |
+| `y` | `@const_csview` | Один из двух сравниваемых заимствованных строковых срезов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2411,7 +2329,7 @@ seq\stc\csview_cmp(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -2442,7 +2360,7 @@ seq\stc\csview_contains(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@const_csview` | — |
+| `self` | `@const_csview` | Описатель строкового среза с заимствованным указателем символов и длиной в байтах. † |
 
 **Тип результата LMX:** `csview_iter`.
 
@@ -2462,8 +2380,6 @@ seq\stc\csview_end(input_self)
 
 Источник: [csview.h:114](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L114)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_end](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L114)
 
 
@@ -2474,7 +2390,7 @@ seq\stc\csview_end(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -2505,8 +2421,8 @@ seq\stc\csview_ends_with(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@const_csview` | — |
-| `y` | `@const_csview` | — |
+| `x` | `@const_csview` | Один из двух сравниваемых заимствованных строковых срезов. † |
+| `y` | `@const_csview` | Один из двух сравниваемых заимствованных строковых срезов. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2526,8 +2442,6 @@ seq\stc\csview_eq(input_x input_y)
 
 Источник: [csview.h:149](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L149)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_eq](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L149)
 
 
@@ -2538,7 +2452,7 @@ seq\stc\csview_eq(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -2569,8 +2483,8 @@ seq\stc\csview_equals(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv1` | `csview` | — |
-| `sv2` | `csview` | — |
+| `sv1` | `csview` | Один из двух строковых срезов, проверяемых на равенство. † |
+| `sv2` | `csview` | Один из двух строковых срезов, проверяемых на равенство. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2590,8 +2504,6 @@ seq\stc\csview_equals_sv(input_sv1 input_sv2)
 
 Источник: [csview.h:52](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L52)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_equals_sv](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L52)
 
 
@@ -2602,7 +2514,7 @@ seq\stc\csview_equals_sv(input_sv1 input_sv2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `isize`.
@@ -2633,8 +2545,8 @@ seq\stc\csview_find(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
-| `search` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `search` | `csview` | Ограниченная текстовая последовательность для поиска в исходном срезе. † |
 
 **Тип результата LMX:** `isize`.
 
@@ -2653,8 +2565,6 @@ seq\stc\csview_find_sv(input_sv input_search)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [csview.h:61](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L61)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_find_sv](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L61)
 
@@ -2696,7 +2606,7 @@ seq\stc\csview_from(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@const_csview` | — |
+| `self` | `@const_csview` | Описатель строкового среза с заимствованным указателем символов и длиной в байтах. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2716,8 +2626,6 @@ seq\stc\csview_hash(input_self)
 
 Источник: [csview.h:58](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L58)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_hash](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L58)
 
 
@@ -2728,8 +2636,8 @@ seq\stc\csview_hash(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@const_csview` | — |
-| `y` | `@const_csview` | — |
+| `x` | `@const_csview` | Один из двух сравниваемых заимствованных строковых срезов. † |
+| `y` | `@const_csview` | Один из двух сравниваемых заимствованных строковых срезов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2749,8 +2657,6 @@ seq\stc\csview_icmp(input_x input_y)
 
 Источник: [csview.h:163](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L163)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_icmp](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L163)
 
 
@@ -2761,7 +2667,7 @@ seq\stc\csview_icmp(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -2792,8 +2698,8 @@ seq\stc\csview_iends_with(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@const_csview` | — |
-| `y` | `@const_csview` | — |
+| `x` | `@const_csview` | Один из двух сравниваемых заимствованных строковых срезов. † |
+| `y` | `@const_csview` | Один из двух сравниваемых заимствованных строковых срезов. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2813,8 +2719,6 @@ seq\stc\csview_ieq(input_x input_y)
 
 Источник: [csview.h:160](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L160)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_ieq](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L160)
 
 
@@ -2825,7 +2729,7 @@ seq\stc\csview_ieq(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -2856,8 +2760,8 @@ seq\stc\csview_iequals(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv1` | `csview` | — |
-| `sv2` | `csview` | — |
+| `sv1` | `csview` | Один из двух строковых срезов, проверяемых на равенство. † |
+| `sv2` | `csview` | Один из двух строковых срезов, проверяемых на равенство. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2889,7 +2793,7 @@ seq\stc\csview_iequals_sv(input_sv1 input_sv2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2909,8 +2813,6 @@ seq\stc\csview_is_empty(input_sv)
 
 Источник: [csview.h:50](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L50)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_is_empty](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L50)
 
 
@@ -2921,7 +2823,7 @@ seq\stc\csview_is_empty(input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -2952,7 +2854,7 @@ seq\stc\csview_istarts_with(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `@csview_iter` | — |
+| `it` | `@csview_iter` | Итератор UTF-8, сохраняющий срез текущего символа и конечную позицию. † |
 
 ```c
 STC_INLINE void csview_next ( csview_iter * it )
@@ -2970,8 +2872,6 @@ seq\stc\csview_next(input_it)
 
 Источник: [csview.h:117](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L117)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_next](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L117)
 
 
@@ -2982,7 +2882,7 @@ seq\stc\csview_next(input_it)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 
 **Тип результата LMX:** `isize`.
 
@@ -3002,8 +2902,6 @@ seq\stc\csview_size(input_sv)
 
 Источник: [csview.h:49](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L49)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_size](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L49)
 
 
@@ -3014,9 +2912,9 @@ seq\stc\csview_size(input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
-| `p1` | `isize` | — |
-| `p2` | `isize` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `p1` | `isize` | Включённое начальное смещение среза в байтах. † |
+| `p2` | `isize` | Исключённое конечное смещение среза в байтах. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -3036,8 +2934,6 @@ seq\stc\csview_slice(input_sv input_p1 input_p2)
 
 Источник: [csview.h:89](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L89)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_slice](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L89)
 
 
@@ -3048,7 +2944,7 @@ seq\stc\csview_slice(input_sv input_p1 input_p2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -3079,9 +2975,9 @@ seq\stc\csview_starts_with(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
-| `pos` | `isize` | — |
-| `len` | `isize` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `pos` | `isize` | Начальное смещение требуемого среза в байтах. † |
+| `len` | `isize` | Длина требуемого текстового среза в байтах. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -3101,8 +2997,6 @@ seq\stc\csview_subview(input_sv input_pos input_len)
 
 Источник: [csview.h:82](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L82)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_subview](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L82)
 
 
@@ -3113,9 +3007,9 @@ seq\stc\csview_subview(input_sv input_pos input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
-| `pos` | `isize` | — |
-| `n` | `isize` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `pos` | `isize` | Начальное смещение требуемого среза в байтах. † |
+| `n` | `isize` | Длина требуемого текстового среза в байтах. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -3135,8 +3029,6 @@ seq\stc\csview_subview_pro(input_sv input_pos input_n)
 
 Источник: [csview.h:37](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L37)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_subview_pro](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L37)
 
 
@@ -3147,8 +3039,8 @@ seq\stc\csview_subview_pro(input_sv input_pos input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
-| `len` | `isize` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `len` | `isize` | Длина требуемого текстового среза в байтах. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -3168,8 +3060,6 @@ seq\stc\csview_tail(input_sv input_len)
 
 Источник: [csview.h:105](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L105)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_tail](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L105)
 
 
@@ -3180,9 +3070,9 @@ seq\stc\csview_tail(input_sv input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
-| `sep` | `const_char_ptr` | — |
-| `pos` | `@isize` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `sep` | `const_char_ptr` | Текстовый разделитель последовательных токенов. † |
+| `pos` | `@isize` | Входное и выходное смещение в байтах, задающее начало поиска следующего токена. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -3202,8 +3092,6 @@ seq\stc\csview_token(input_sv input_sep input_pos)
 
 Источник: [csview.h:38](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L38)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_token](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L38)
 
 
@@ -3214,7 +3102,7 @@ seq\stc\csview_token(input_sv input_sep input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -3234,8 +3122,6 @@ seq\stc\csview_trim(input_sv)
 
 Источник: [csview.h:102](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L102)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_trim](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L102)
 
 
@@ -3246,7 +3132,7 @@ seq\stc\csview_trim(input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -3266,8 +3152,6 @@ seq\stc\csview_trim_end(input_sv)
 
 Источник: [csview.h:99](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L99)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_trim_end](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L99)
 
 
@@ -3278,7 +3162,7 @@ seq\stc\csview_trim_end(input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -3298,8 +3182,6 @@ seq\stc\csview_trim_start(input_sv)
 
 Источник: [csview.h:96](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L96)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_trim_start](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L96)
 
 
@@ -3310,8 +3192,8 @@ seq\stc\csview_trim_start(input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
-| `u8pos` | `isize` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `u8pos` | `isize` | Начальная позиция, отсчитываемая в кодовых точках Unicode. † |
 
 **Тип результата LMX:** `csview_iter`.
 
@@ -3331,8 +3213,6 @@ seq\stc\csview_u8_at(input_sv input_u8pos)
 
 Источник: [csview.h:41](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_u8_at](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L41)
 
 
@@ -3344,8 +3224,8 @@ seq\stc\csview_u8_at(input_sv input_u8pos)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `u8pos` | `isize` | — |
-| `u8len` | `isize` | — |
+| `u8pos` | `isize` | Начальная позиция, отсчитываемая в кодовых точках Unicode. † |
+| `u8len` | `isize` | Число кодовых точек Unicode, включаемых в получаемый срез. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -3377,7 +3257,7 @@ seq\stc\csview_u8_from(input_str input_u8pos input_u8len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 
 **Тип результата LMX:** `isize`.
 
@@ -3397,8 +3277,6 @@ seq\stc\csview_u8_size(input_sv)
 
 Источник: [csview.h:127](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L127)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_u8_size](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L127)
 
 
@@ -3409,9 +3287,9 @@ seq\stc\csview_u8_size(input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
-| `u8pos` | `isize` | — |
-| `u8len` | `isize` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `u8pos` | `isize` | Начальная позиция, отсчитываемая в кодовых точках Unicode. † |
+| `u8len` | `isize` | Число кодовых точек Unicode, включаемых в получаемый срез. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -3431,8 +3309,6 @@ seq\stc\csview_u8_subview(input_sv input_u8pos input_u8len)
 
 Источник: [csview.h:39](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_u8_subview](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L39)
 
 
@@ -3443,8 +3319,8 @@ seq\stc\csview_u8_subview(input_sv input_u8pos input_u8len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
-| `u8len` | `isize` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `u8len` | `isize` | Число кодовых точек Unicode, включаемых в получаемый срез. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -3464,8 +3340,6 @@ seq\stc\csview_u8_tail(input_sv input_u8len)
 
 Источник: [csview.h:40](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L40)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_u8_tail](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L40)
 
 
@@ -3476,7 +3350,7 @@ seq\stc\csview_u8_tail(input_sv input_u8len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -3496,8 +3370,6 @@ seq\stc\csview_u8_valid(input_sv)
 
 Источник: [csview.h:130](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L130)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_u8_valid](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L130)
 
 
@@ -3509,7 +3381,7 @@ seq\stc\csview_u8_valid(input_sv)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `n` | `isize` | — |
+| `n` | `isize` | Длина требуемого текстового среза в байтах. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -3539,8 +3411,8 @@ seq\stc\csview_with_n(input_str input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `zsview_iter` | — |
-| `u8pos` | `isize` | — |
+| `it` | `zsview_iter` | Итератор UTF-8, сохраняющий срез текущего символа и конечную позицию. † |
+| `u8pos` | `isize` | Знаковое число кодовых точек Unicode, на которое перемещается итератор. † |
 
 **Тип результата LMX:** `zsview_iter`.
 
@@ -3560,8 +3432,6 @@ seq\stc\zsview_advance(input_it input_u8pos)
 
 Источник: [zsview.h:132](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L132)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_advance](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L132)
 
 
@@ -3572,7 +3442,7 @@ seq\stc\zsview_advance(input_it input_u8pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@const_zsview` | — |
+| `self` | `@const_zsview` | Описатель строкового среза с заимствованным указателем символов и длиной в байтах. † |
 
 **Тип результата LMX:** `zsview_iter`.
 
@@ -3604,7 +3474,7 @@ seq\stc\zsview_begin(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@zsview` | — |
+| `self` | `@zsview` | Описатель строкового среза с заимствованным указателем символов и длиной в байтах. † |
 
 ```c
 STC_INLINE void zsview_clear ( zsview * self )
@@ -3622,8 +3492,6 @@ seq\stc\zsview_clear(input_self)
 
 Источник: [zsview.h:40](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L40)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_clear](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L40)
 
 
@@ -3634,8 +3502,8 @@ seq\stc\zsview_clear(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@const_zsview` | — |
-| `y` | `@const_zsview` | — |
+| `x` | `@const_zsview` | Один из двух сравниваемых заимствованных строковых срезов. † |
+| `y` | `@const_zsview` | Один из двух сравниваемых заимствованных строковых срезов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3655,8 +3523,6 @@ seq\stc\zsview_cmp(input_x input_y)
 
 Источник: [zsview.h:144](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L144)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_cmp](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L144)
 
 
@@ -3667,7 +3533,7 @@ seq\stc\zsview_cmp(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -3698,7 +3564,7 @@ seq\stc\zsview_contains(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@const_zsview` | — |
+| `self` | `@const_zsview` | Описатель строкового среза с заимствованным указателем символов и длиной в байтах. † |
 
 **Тип результата LMX:** `zsview_iter`.
 
@@ -3718,8 +3584,6 @@ seq\stc\zsview_end(input_self)
 
 Источник: [zsview.h:122](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L122)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_end](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L122)
 
 
@@ -3730,7 +3594,7 @@ seq\stc\zsview_end(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -3761,8 +3625,8 @@ seq\stc\zsview_ends_with(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@const_zsview` | — |
-| `y` | `@const_zsview` | — |
+| `x` | `@const_zsview` | Один из двух сравниваемых заимствованных строковых срезов. † |
+| `y` | `@const_zsview` | Один из двух сравниваемых заимствованных строковых срезов. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -3782,8 +3646,6 @@ seq\stc\zsview_eq(input_x input_y)
 
 Источник: [zsview.h:147](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L147)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_eq](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L147)
 
 
@@ -3794,7 +3656,7 @@ seq\stc\zsview_eq(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -3825,8 +3687,8 @@ seq\stc\zsview_equals(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `search` | `const_char_ptr` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `search` | `const_char_ptr` | Подстрока с завершающим нулём для поиска в исходном срезе. † |
 
 **Тип результата LMX:** `isize`.
 
@@ -3845,8 +3707,6 @@ seq\stc\zsview_find(input_zs input_search)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [zsview.h:51](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L51)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_find](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L51)
 
@@ -3890,8 +3750,8 @@ seq\stc\zsview_from(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `pos` | `isize` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `pos` | `isize` | Начальное смещение требуемого среза в байтах. † |
 
 **Тип результата LMX:** `zsview`.
 
@@ -3911,8 +3771,6 @@ seq\stc\zsview_from_pos(input_zs input_pos)
 
 Источник: [zsview.h:69](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_from_pos](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L69)
 
 
@@ -3923,7 +3781,7 @@ seq\stc\zsview_from_pos(input_zs input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@const_zsview` | — |
+| `self` | `@const_zsview` | Описатель строкового среза с заимствованным указателем символов и длиной в байтах. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -3955,8 +3813,8 @@ seq\stc\zsview_hash(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@const_zsview` | — |
-| `y` | `@const_zsview` | — |
+| `x` | `@const_zsview` | Один из двух сравниваемых заимствованных строковых срезов. † |
+| `y` | `@const_zsview` | Один из двух сравниваемых заимствованных строковых срезов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3976,8 +3834,6 @@ seq\stc\zsview_icmp(input_x input_y)
 
 Источник: [zsview.h:150](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L150)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_icmp](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L150)
 
 
@@ -3988,7 +3844,7 @@ seq\stc\zsview_icmp(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -4019,8 +3875,8 @@ seq\stc\zsview_iends_with(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@const_zsview` | — |
-| `y` | `@const_zsview` | — |
+| `x` | `@const_zsview` | Один из двух сравниваемых заимствованных строковых срезов. † |
+| `y` | `@const_zsview` | Один из двух сравниваемых заимствованных строковых срезов. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -4040,8 +3896,6 @@ seq\stc\zsview_ieq(input_x input_y)
 
 Источник: [zsview.h:153](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L153)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_ieq](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L153)
 
 
@@ -4052,7 +3906,7 @@ seq\stc\zsview_ieq(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -4085,7 +3939,7 @@ seq\stc\zsview_iequals(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -4105,8 +3959,6 @@ seq\stc\zsview_is_empty(input_zs)
 
 Источник: [zsview.h:44](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_is_empty](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L44)
 
 
@@ -4117,7 +3969,7 @@ seq\stc\zsview_is_empty(input_zs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -4148,7 +4000,7 @@ seq\stc\zsview_istarts_with(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `@zsview_iter` | — |
+| `it` | `@zsview_iter` | Итератор UTF-8, сохраняющий срез текущего символа и конечную позицию. † |
 
 ```c
 STC_INLINE void zsview_next ( zsview_iter * it )
@@ -4166,8 +4018,6 @@ seq\stc\zsview_next(input_it)
 
 Источник: [zsview.h:126](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L126)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_next](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L126)
 
 
@@ -4178,7 +4028,7 @@ seq\stc\zsview_next(input_it)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 
 **Тип результата LMX:** `isize`.
 
@@ -4198,8 +4048,6 @@ seq\stc\zsview_size(input_zs)
 
 Источник: [zsview.h:43](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L43)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_size](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L43)
 
 
@@ -4210,7 +4058,7 @@ seq\stc\zsview_size(input_zs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -4241,9 +4089,9 @@ seq\stc\zsview_starts_with(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `pos` | `isize` | — |
-| `len` | `isize` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `pos` | `isize` | Начальное смещение требуемого среза в байтах. † |
+| `len` | `isize` | Длина требуемого текстового среза в байтах. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -4263,8 +4111,6 @@ seq\stc\zsview_subview(input_zs input_pos input_len)
 
 Источник: [zsview.h:74](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L74)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_subview](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L74)
 
 
@@ -4275,7 +4121,7 @@ seq\stc\zsview_subview(input_zs input_pos input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -4295,8 +4141,6 @@ seq\stc\zsview_sv(input_zs)
 
 Источник: [zsview.h:41](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_sv](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L41)
 
 
@@ -4307,8 +4151,8 @@ seq\stc\zsview_sv(input_zs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `len` | `isize` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `len` | `isize` | Длина требуемого текстового среза в байтах. † |
 
 **Тип результата LMX:** `zsview`.
 
@@ -4328,8 +4172,6 @@ seq\stc\zsview_tail(input_zs input_len)
 
 Источник: [zsview.h:80](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L80)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_tail](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L80)
 
 
@@ -4340,8 +4182,8 @@ seq\stc\zsview_tail(input_zs input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `u8pos` | `isize` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `u8pos` | `isize` | Начальная позиция, отсчитываемая в кодовых точках Unicode. † |
 
 **Тип результата LMX:** `zsview_iter`.
 
@@ -4361,8 +4203,6 @@ seq\stc\zsview_u8_at(input_zs input_u8pos)
 
 Источник: [zsview.h:103](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L103)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_u8_at](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L103)
 
 
@@ -4373,8 +4213,8 @@ seq\stc\zsview_u8_at(input_zs input_u8pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `u8pos` | `isize` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `u8pos` | `isize` | Начальная позиция, отсчитываемая в кодовых точках Unicode. † |
 
 **Тип результата LMX:** `zsview`.
 
@@ -4406,7 +4246,7 @@ seq\stc\zsview_u8_from_pos(input_zs input_u8pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 
 **Тип результата LMX:** `isize`.
 
@@ -4426,8 +4266,6 @@ seq\stc\zsview_u8_size(input_zs)
 
 Источник: [zsview.h:110](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L110)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_u8_size](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L110)
 
 
@@ -4438,9 +4276,9 @@ seq\stc\zsview_u8_size(input_zs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `u8pos` | `isize` | — |
-| `u8len` | `isize` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `u8pos` | `isize` | Начальная позиция, отсчитываемая в кодовых точках Unicode. † |
+| `u8len` | `isize` | Число кодовых точек Unicode, включаемых в получаемый срез. † |
 
 **Тип результата LMX:** `csview`.
 
@@ -4460,8 +4298,6 @@ seq\stc\zsview_u8_subview(input_zs input_u8pos input_u8len)
 
 Источник: [zsview.h:100](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L100)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_u8_subview](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L100)
 
 
@@ -4472,8 +4308,8 @@ seq\stc\zsview_u8_subview(input_zs input_u8pos input_u8len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `u8len` | `isize` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
+| `u8len` | `isize` | Число кодовых точек Unicode, включаемых в получаемый срез. † |
 
 **Тип результата LMX:** `zsview`.
 
@@ -4493,8 +4329,6 @@ seq\stc\zsview_u8_tail(input_zs input_u8len)
 
 Источник: [zsview.h:92](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L92)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_u8_tail](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L92)
 
 
@@ -4505,7 +4339,7 @@ seq\stc\zsview_u8_tail(input_zs input_u8len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Заимствованный текстовый срез с символами и явной длиной в байтах для просмотра либо выделения части. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -4524,7 +4358,5 @@ seq\stc\zsview_u8_valid(input_zs)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [zsview.h:113](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L113)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: zsview_u8_valid](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L113)

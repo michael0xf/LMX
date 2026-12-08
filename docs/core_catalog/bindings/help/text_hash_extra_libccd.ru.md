@@ -15,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `ccd_real_t` | — |
-| `b` | `ccd_real_t` | — |
+| `a` | `ccd_real_t` | Вещественные значения, сравниваемые с допуском библиотеки. † |
+| `b` | `ccd_real_t` | Вещественные значения, сравниваемые с допуском библиотеки. † |
 
 **Тип результата LMX:** `ccd_inline_int`.
 
@@ -48,9 +48,9 @@ geo\collision\libccd\ccdEq(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `o1` | `const_void_ptr` | — |
-| `o2` | `const_void_ptr` | — |
-| `dir` | `@ccd_vec3_t` | — |
+| `o1` | `const_void_ptr` | Объектные аргументы callback начального направления; реализация по умолчанию их игнорирует. † |
+| `o2` | `const_void_ptr` | Объектные аргументы callback начального направления; реализация по умолчанию их игнорирует. † |
+| `dir` | `@ccd_vec3_t` | Место для записи начального направления поиска по умолчанию. † |
 
 ```c
 CCD_EXPORT void ccdFirstDirDefault ( const void * o1 , const void * o2 , ccd_vec3_t * dir )
@@ -80,9 +80,9 @@ geo\collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj1` | `const_void_ptr` | — |
-| `obj2` | `const_void_ptr` | — |
-| `ccd` | `@const_ccd_t` | — |
+| `obj1` | `const_void_ptr` | Первый или второй выпуклый объект, обрабатываемый callbacks опорных точек и центров из ccd. † |
+| `obj2` | `const_void_ptr` | Первый или второй выпуклый объект, обрабатываемый callbacks опорных точек и центров из ccd. † |
+| `ccd` | `@const_ccd_t` | Конфигурация поиска столкновения: callbacks опорных точек и центров, начальное направление, предел итераций и геометрические допуски. † |
 
 **Тип результата LMX:** `int`.
 
@@ -114,12 +114,12 @@ geo\collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj1` | `const_void_ptr` | — |
-| `obj2` | `const_void_ptr` | — |
-| `ccd` | `@const_ccd_t` | — |
-| `depth` | `@ccd_real_t` | — |
-| `dir` | `@ccd_vec3_t` | — |
-| `pos` | `@ccd_vec3_t` | — |
+| `obj1` | `const_void_ptr` | Первый или второй выпуклый объект, обрабатываемый callbacks опорных точек и центров из ccd. † |
+| `obj2` | `const_void_ptr` | Первый или второй выпуклый объект, обрабатываемый callbacks опорных точек и центров из ccd. † |
+| `ccd` | `@const_ccd_t` | Конфигурация поиска столкновения: callbacks опорных точек и центров, начальное направление, предел итераций и геометрические допуски. † |
+| `depth` | `@ccd_real_t` | Выходная глубина проникновения для перемещения obj2 до касания с obj1. † |
+| `dir` | `@ccd_vec3_t` | Выходное направление перемещения obj2 на depth до касания. † |
+| `pos` | `@ccd_vec3_t` | Выходная позиция контакта в глобальных координатах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -157,10 +157,10 @@ geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_dep
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj1` | `const_void_ptr` | — |
-| `obj2` | `const_void_ptr` | — |
-| `ccd` | `@const_ccd_t` | — |
-| `sep` | `@ccd_vec3_t` | — |
+| `obj1` | `const_void_ptr` | Первый или второй выпуклый объект, обрабатываемый callbacks опорных точек и центров из ccd. † |
+| `obj2` | `const_void_ptr` | Первый или второй выпуклый объект, обрабатываемый callbacks опорных точек и центров из ccd. † |
+| `ccd` | `@const_ccd_t` | Конфигурация поиска столкновения: callbacks опорных точек и центров, начальное направление, предел итераций и геометрические допуски. † |
+| `sep` | `@ccd_vec3_t` | Выходной вектор минимального перемещения, разделяющего obj2 и obj1. † |
 
 **Тип результата LMX:** `int`.
 
@@ -192,7 +192,7 @@ geo\collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `val` | `ccd_real_t` | — |
+| `val` | `ccd_real_t` | Вещественное число для проверки близости к нулю либо определения знака. † |
 
 **Тип результата LMX:** `ccd_inline_int`.
 
@@ -224,9 +224,9 @@ geo\collision\libccd\ccdIsZero(input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj1` | `const_void_ptr` | — |
-| `obj2` | `const_void_ptr` | — |
-| `ccd` | `@const_ccd_t` | — |
+| `obj1` | `const_void_ptr` | Первый или второй выпуклый объект, обрабатываемый callbacks опорных точек и центров из ccd. † |
+| `obj2` | `const_void_ptr` | Первый или второй выпуклый объект, обрабатываемый callbacks опорных точек и центров из ccd. † |
+| `ccd` | `@const_ccd_t` | Конфигурация поиска столкновения: callbacks опорных точек и центров, начальное направление, предел итераций и геометрические допуски. † |
 
 **Тип результата LMX:** `int`.
 
@@ -258,12 +258,12 @@ geo\collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj1` | `const_void_ptr` | — |
-| `obj2` | `const_void_ptr` | — |
-| `ccd` | `@const_ccd_t` | — |
-| `depth` | `@ccd_real_t` | — |
-| `dir` | `@ccd_vec3_t` | — |
-| `pos` | `@ccd_vec3_t` | — |
+| `obj1` | `const_void_ptr` | Первый или второй выпуклый объект, обрабатываемый callbacks опорных точек и центров из ccd. † |
+| `obj2` | `const_void_ptr` | Первый или второй выпуклый объект, обрабатываемый callbacks опорных точек и центров из ccd. † |
+| `ccd` | `@const_ccd_t` | Конфигурация поиска столкновения: callbacks опорных точек и центров, начальное направление, предел итераций и геометрические допуски. † |
+| `depth` | `@ccd_real_t` | Выходная глубина проникновения для перемещения obj2 до касания с obj1. † |
+| `dir` | `@ccd_vec3_t` | Выходное направление перемещения obj2 на depth до касания. † |
+| `pos` | `@ccd_vec3_t` | Выходная позиция контакта в глобальных координатах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -330,7 +330,7 @@ geo\collision\libccd\ccdQuatCopy(input_dest input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
+| `q` | `@ccd_quat_t` | Кватернион, изменяемый на месте обращением, нормированием, масштабированием либо умножением справа на q2. † |
 
 **Тип результата LMX:** `ccd_inline_int`.
 
@@ -362,8 +362,8 @@ geo\collision\libccd\ccdQuatInvert(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@ccd_quat_t` | — |
-| `src` | `@const_ccd_quat_t` | — |
+| `dest` | `@ccd_quat_t` | Кватернион для записи обратного src. † |
+| `src` | `@const_ccd_quat_t` | Исходный кватернион для обращения. † |
 
 **Тип результата LMX:** `ccd_inline_int`.
 
@@ -383,8 +383,6 @@ geo\collision\libccd\ccdQuatInvert2(input_dest input_src)
 
 Источник: [quat.h:65](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L65)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: libccd: ccdQuatInvert2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L65)
 
 
@@ -395,7 +393,7 @@ geo\collision\libccd\ccdQuatInvert2(input_dest input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@const_ccd_quat_t` | — |
+| `q` | `@const_ccd_quat_t` | Входной кватернион для измерения нормы либо поворота v. † |
 
 **Тип результата LMX:** `ccd_inline_ccd_real_t`.
 
@@ -415,8 +413,6 @@ geo\collision\libccd\ccdQuatLen(input_q)
 
 Источник: [quat.h:37](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L37)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: libccd: ccdQuatLen](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L37)
 
 
@@ -427,7 +423,7 @@ geo\collision\libccd\ccdQuatLen(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@const_ccd_quat_t` | — |
+| `q` | `@const_ccd_quat_t` | Входной кватернион для измерения нормы либо поворота v. † |
 
 **Тип результата LMX:** `ccd_inline_ccd_real_t`.
 
@@ -459,8 +455,8 @@ geo\collision\libccd\ccdQuatLen2(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
-| `q2` | `@const_ccd_quat_t` | — |
+| `q` | `@ccd_quat_t` | Кватернион, изменяемый на месте обращением, нормированием, масштабированием либо умножением справа на q2. † |
+| `q2` | `@const_ccd_quat_t` | Правый кватернионный множитель в q = q*q2. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -492,9 +488,9 @@ geo\collision\libccd\ccdQuatMul(input_q input_q2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
-| `a` | `@const_ccd_quat_t` | — |
-| `b` | `@const_ccd_quat_t` | — |
+| `q` | `@ccd_quat_t` | Кватернион для записи заданных компонент, поворота по оси и углу либо произведения a*b. † |
+| `a` | `@const_ccd_quat_t` | Левый (a) или правый (b) множитель кватернионного произведения a*b. † |
+| `b` | `@const_ccd_quat_t` | Левый (a) или правый (b) множитель кватернионного произведения a*b. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -526,7 +522,7 @@ geo\collision\libccd\ccdQuatMul2(input_q input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
+| `q` | `@ccd_quat_t` | Кватернион, изменяемый на месте обращением, нормированием, масштабированием либо умножением справа на q2. † |
 
 **Тип результата LMX:** `ccd_inline_int`.
 
@@ -546,8 +542,6 @@ geo\collision\libccd\ccdQuatNormalize(input_q)
 
 Источник: [quat.h:42](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: libccd: ccdQuatNormalize](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L42)
 
 
@@ -558,8 +552,8 @@ geo\collision\libccd\ccdQuatNormalize(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `@ccd_vec3_t` | — |
-| `q` | `@const_ccd_quat_t` | — |
+| `v` | `@ccd_vec3_t` | Вектор, поворачиваемый на месте кватернионом q. † |
+| `q` | `@const_ccd_quat_t` | Входной кватернион для измерения нормы либо поворота v. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -591,8 +585,8 @@ geo\collision\libccd\ccdQuatRotVec(input_v input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
-| `k` | `ccd_real_t` | — |
+| `q` | `@ccd_quat_t` | Кватернион, изменяемый на месте обращением, нормированием, масштабированием либо умножением справа на q2. † |
+| `k` | `ccd_real_t` | Скалярный множитель каждой компоненты. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -612,8 +606,6 @@ geo\collision\libccd\ccdQuatScale(input_q input_k)
 
 Источник: [quat.h:47](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: libccd: ccdQuatScale](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L47)
 
 
@@ -624,11 +616,11 @@ geo\collision\libccd\ccdQuatScale(input_q input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
-| `x` | `ccd_real_t` | — |
-| `y` | `ccd_real_t` | — |
-| `z` | `ccd_real_t` | — |
-| `w` | `ccd_real_t` | — |
+| `q` | `@ccd_quat_t` | Кватернион для записи заданных компонент, поворота по оси и углу либо произведения a*b. † |
+| `x` | `ccd_real_t` | Соответствующая явно заданная декартова или кватернионная компонента. † |
+| `y` | `ccd_real_t` | Соответствующая явно заданная декартова или кватернионная компонента. † |
+| `z` | `ccd_real_t` | Соответствующая явно заданная декартова или кватернионная компонента. † |
+| `w` | `ccd_real_t` | Соответствующая явно заданная декартова или кватернионная компонента. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -648,8 +640,6 @@ geo\collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
 
 Источник: [quat.h:39](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: libccd: ccdQuatSet](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L39)
 
 
@@ -660,9 +650,9 @@ geo\collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@ccd_quat_t` | — |
-| `angle` | `ccd_real_t` | — |
-| `axis` | `@const_ccd_vec3_t` | — |
+| `q` | `@ccd_quat_t` | Кватернион для записи заданных компонент, поворота по оси и углу либо произведения a*b. † |
+| `angle` | `ccd_real_t` | Угол вращения в радианах. † |
+| `axis` | `@const_ccd_vec3_t` | Вектор оси вращения. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -682,8 +672,6 @@ geo\collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
 
 Источник: [quat.h:44](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: libccd: ccdQuatSetAngleAxis](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L44)
 
 
@@ -694,7 +682,7 @@ geo\collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `val` | `ccd_real_t` | — |
+| `val` | `ccd_real_t` | Вещественное число для проверки близости к нулю либо определения знака. † |
 
 **Тип результата LMX:** `ccd_inline_int`.
 
@@ -726,8 +714,8 @@ geo\collision\libccd\ccdSign(input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `@ccd_vec3_t` | — |
-| `w` | `@const_ccd_vec3_t` | — |
+| `v` | `@ccd_vec3_t` | Вектор, обновляемый сложением с w, вычитанием w либо копированием w соответственно. † |
+| `w` | `@const_ccd_vec3_t` | Исходный вектор, используемый как слагаемое, вычитаемое или копируемое значение. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -759,8 +747,8 @@ geo\collision\libccd\ccdVec3Add(input_v input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `@ccd_vec3_t` | — |
-| `w` | `@const_ccd_vec3_t` | — |
+| `v` | `@ccd_vec3_t` | Вектор, обновляемый сложением с w, вычитанием w либо копированием w соответственно. † |
+| `w` | `@const_ccd_vec3_t` | Исходный вектор, используемый как слагаемое, вычитаемое или копируемое значение. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -792,9 +780,9 @@ geo\collision\libccd\ccdVec3Copy(input_v input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@ccd_vec3_t` | — |
-| `a` | `@const_ccd_vec3_t` | — |
-| `b` | `@const_ccd_vec3_t` | — |
+| `d` | `@ccd_vec3_t` | Вектор для записи векторного произведения a на b. † |
+| `a` | `@const_ccd_vec3_t` | Входные трёхмерные векторы для скалярного произведения, расстояния, сравнения или векторного произведения. † |
+| `b` | `@const_ccd_vec3_t` | Входные трёхмерные векторы для скалярного произведения, расстояния, сравнения или векторного произведения. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -826,8 +814,8 @@ geo\collision\libccd\ccdVec3Cross(input_d input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_ccd_vec3_t` | — |
-| `b` | `@const_ccd_vec3_t` | — |
+| `a` | `@const_ccd_vec3_t` | Входные трёхмерные векторы для скалярного произведения, расстояния, сравнения или векторного произведения. † |
+| `b` | `@const_ccd_vec3_t` | Входные трёхмерные векторы для скалярного произведения, расстояния, сравнения или векторного произведения. † |
 
 **Тип результата LMX:** `ccd_inline_ccd_real_t`.
 
@@ -859,8 +847,8 @@ geo\collision\libccd\ccdVec3Dist2(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_ccd_vec3_t` | — |
-| `b` | `@const_ccd_vec3_t` | — |
+| `a` | `@const_ccd_vec3_t` | Входные трёхмерные векторы для скалярного произведения, расстояния, сравнения или векторного произведения. † |
+| `b` | `@const_ccd_vec3_t` | Входные трёхмерные векторы для скалярного произведения, расстояния, сравнения или векторного произведения. † |
 
 **Тип результата LMX:** `ccd_inline_ccd_real_t`.
 
@@ -892,8 +880,8 @@ geo\collision\libccd\ccdVec3Dot(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_ccd_vec3_t` | — |
-| `b` | `@const_ccd_vec3_t` | — |
+| `a` | `@const_ccd_vec3_t` | Входные трёхмерные векторы для скалярного произведения, расстояния, сравнения или векторного произведения. † |
+| `b` | `@const_ccd_vec3_t` | Входные трёхмерные векторы для скалярного произведения, расстояния, сравнения или векторного произведения. † |
 
 **Тип результата LMX:** `ccd_inline_int`.
 
@@ -925,7 +913,7 @@ geo\collision\libccd\ccdVec3Eq(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `@const_ccd_vec3_t` | — |
+| `v` | `@const_ccd_vec3_t` | Трёхкомпонентный вектор, у которого читается выбранная координата или квадрат нормы. † |
 
 **Тип результата LMX:** `ccd_inline_ccd_real_t`.
 
@@ -957,7 +945,7 @@ geo\collision\libccd\ccdVec3Len2(input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@ccd_vec3_t` | — |
+| `d` | `@ccd_vec3_t` | Вектор для масштабирования на месте либо нормирования до единичной длины. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -989,10 +977,10 @@ geo\collision\libccd\ccdVec3Normalize(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `P` | `@const_ccd_vec3_t` | — |
-| `a` | `@const_ccd_vec3_t` | — |
-| `b` | `@const_ccd_vec3_t` | — |
-| `witness` | `@ccd_vec3_t` | — |
+| `P` | `@const_ccd_vec3_t` | Точка, квадрат расстояния от которой до отрезка или треугольника вычисляется. † |
+| `a` | `@const_ccd_vec3_t` | Конец отрезка или вершина треугольника для вычисления расстояния. † |
+| `b` | `@const_ccd_vec3_t` | Конец отрезка или вершина треугольника для вычисления расстояния. † |
+| `witness` | `@ccd_vec3_t` | Место для записи ближайшей точки отрезка или треугольника. † |
 
 **Тип результата LMX:** `ccd_real_t`.
 
@@ -1024,11 +1012,11 @@ geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witn
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `P` | `@const_ccd_vec3_t` | — |
-| `a` | `@const_ccd_vec3_t` | — |
-| `b` | `@const_ccd_vec3_t` | — |
-| `c` | `@const_ccd_vec3_t` | — |
-| `witness` | `@ccd_vec3_t` | — |
+| `P` | `@const_ccd_vec3_t` | Точка, квадрат расстояния от которой до отрезка или треугольника вычисляется. † |
+| `a` | `@const_ccd_vec3_t` | Конец отрезка или вершина треугольника для вычисления расстояния. † |
+| `b` | `@const_ccd_vec3_t` | Конец отрезка или вершина треугольника для вычисления расстояния. † |
+| `c` | `@const_ccd_vec3_t` | Конец отрезка или вершина треугольника для вычисления расстояния. † |
+| `witness` | `@ccd_vec3_t` | Место для записи ближайшей точки отрезка или треугольника. † |
 
 **Тип результата LMX:** `ccd_real_t`.
 
@@ -1060,8 +1048,8 @@ geo\collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@ccd_vec3_t` | — |
-| `k` | `ccd_real_t` | — |
+| `d` | `@ccd_vec3_t` | Вектор для масштабирования на месте либо нормирования до единичной длины. † |
+| `k` | `ccd_real_t` | Скалярный множитель каждой компоненты. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -1093,10 +1081,10 @@ geo\collision\libccd\ccdVec3Scale(input_d input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `@ccd_vec3_t` | — |
-| `x` | `ccd_real_t` | — |
-| `y` | `ccd_real_t` | — |
-| `z` | `ccd_real_t` | — |
+| `v` | `@ccd_vec3_t` | Вектор для записи заданных компонент x, y и z. † |
+| `x` | `ccd_real_t` | Соответствующая явно заданная декартова или кватернионная компонента. † |
+| `y` | `ccd_real_t` | Соответствующая явно заданная декартова или кватернионная компонента. † |
+| `z` | `ccd_real_t` | Соответствующая явно заданная декартова или кватернионная компонента. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -1116,8 +1104,6 @@ geo\collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
 
 Источник: [vec3.h:139](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L139)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: libccd: ccdVec3Set](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L139)
 
 
@@ -1128,8 +1114,8 @@ geo\collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `@ccd_vec3_t` | — |
-| `w` | `@const_ccd_vec3_t` | — |
+| `v` | `@ccd_vec3_t` | Вектор, обновляемый сложением с w, вычитанием w либо копированием w соответственно. † |
+| `w` | `@const_ccd_vec3_t` | Исходный вектор, используемый как слагаемое, вычитаемое или копируемое значение. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -1161,9 +1147,9 @@ geo\collision\libccd\ccdVec3Sub(input_v input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@ccd_vec3_t` | — |
-| `v` | `@const_ccd_vec3_t` | — |
-| `w` | `@const_ccd_vec3_t` | — |
+| `d` | `@ccd_vec3_t` | Вектор для записи разности v минус w. † |
+| `v` | `@const_ccd_vec3_t` | Уменьшаемый вектор в v минус w. † |
+| `w` | `@const_ccd_vec3_t` | Исходный вектор, используемый как слагаемое, вычитаемое или копируемое значение. † |
 
 **Тип результата LMX:** `ccd_inline_void`.
 
@@ -1195,7 +1181,7 @@ geo\collision\libccd\ccdVec3Sub2(input_d input_v input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `@const_ccd_vec3_t` | — |
+| `v` | `@const_ccd_vec3_t` | Трёхкомпонентный вектор, у которого читается выбранная координата или квадрат нормы. † |
 
 **Тип результата LMX:** `ccd_inline_ccd_real_t`.
 
@@ -1215,8 +1201,6 @@ geo\collision\libccd\ccdVec3X(input_v)
 
 Источник: [vec3.h:119](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L119)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: libccd: ccdVec3X](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L119)
 
 
@@ -1227,7 +1211,7 @@ geo\collision\libccd\ccdVec3X(input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `@const_ccd_vec3_t` | — |
+| `v` | `@const_ccd_vec3_t` | Трёхкомпонентный вектор, у которого читается выбранная координата или квадрат нормы. † |
 
 **Тип результата LMX:** `ccd_inline_ccd_real_t`.
 
@@ -1247,8 +1231,6 @@ geo\collision\libccd\ccdVec3Y(input_v)
 
 Источник: [vec3.h:120](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L120)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: libccd: ccdVec3Y](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L120)
 
 
@@ -1259,7 +1241,7 @@ geo\collision\libccd\ccdVec3Y(input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `@const_ccd_vec3_t` | — |
+| `v` | `@const_ccd_vec3_t` | Трёхкомпонентный вектор, у которого читается выбранная координата или квадрат нормы. † |
 
 **Тип результата LMX:** `ccd_inline_ccd_real_t`.
 
@@ -1278,7 +1260,5 @@ geo\collision\libccd\ccdVec3Z(input_v)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [vec3.h:121](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L121)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: libccd: ccdVec3Z](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L121)

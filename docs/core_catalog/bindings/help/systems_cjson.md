@@ -16,7 +16,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `array` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
-| `operation` | `const_char_ptr_const` | — |
+| `operation` | `const_char_ptr_const` | JSON Patch operation name, such as add, remove or replace. † |
 | `path` | `const_char_ptr_const` | JSON Pointer identifying the location changed by the patch operation. † |
 | `value` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
@@ -274,7 +274,7 @@ Source: [cJSON_Utils.h:40](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
-| `pointer` | `const_char_ptr` | — |
+| `pointer` | `const_char_ptr` | JSON Pointer path identifying the value inside the document. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -307,7 +307,7 @@ Source: [cJSON_Utils.h:33](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
-| `pointer` | `const_char_ptr` | — |
+| `pointer` | `const_char_ptr` | JSON Pointer path identifying the value inside the document. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -460,7 +460,7 @@ Source: [cJSON_Utils.h:82](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
-| `name` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Object-member name assigned to the newly added JSON value. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -491,8 +491,8 @@ Source: [cJSON.h:278](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
-| `name` | `const_char_ptr_const` | — |
-| `boolean` | `const_cJSON_bool` | — |
+| `name` | `const_char_ptr_const` | Object-member name assigned to the newly added JSON value. † |
+| `boolean` | `const_cJSON_bool` | Boolean value represented by the created JSON node. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -523,7 +523,7 @@ Source: [cJSON.h:273](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
-| `name` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Object-member name assigned to the newly added JSON value. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -778,7 +778,7 @@ Source: [cJSON.h:230](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
-| `name` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Object-member name assigned to the newly added JSON value. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -811,8 +811,8 @@ Source: [cJSON.h:268](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
-| `name` | `const_char_ptr_const` | — |
-| `number` | `const_double` | — |
+| `name` | `const_char_ptr_const` | Object-member name assigned to the newly added JSON value. † |
+| `number` | `const_double` | Numeric value stored in the JSON number node. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -863,7 +863,7 @@ Source: [cJSON.h:274](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
-| `name` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Object-member name assigned to the newly added JSON value. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -894,8 +894,8 @@ Source: [cJSON.h:277](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
-| `name` | `const_char_ptr_const` | — |
-| `raw` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Object-member name assigned to the newly added JSON value. † |
+| `raw` | `const_char_ptr_const` | Already serialized JSON fragment stored without parsing or escaping. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -926,7 +926,7 @@ Source: [cJSON.h:276](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
-| `name` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Object-member name assigned to the newly added JSON value. † |
 | `string` | `const_char_ptr_const` | Name of the JSON object member selected or stored by this operation. † |
 
 **LMX result type:** `@cJSON`.
@@ -978,7 +978,7 @@ Source: [cJSON.h:275](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
-| `name` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Object-member name assigned to the newly added JSON value. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1010,7 +1010,7 @@ Source: [cJSON.h:271](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 |---|---|---|
 | `a` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `b` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
-| `case_sensitive` | `const_cJSON_bool` | — |
+| `case_sensitive` | `const_cJSON_bool` | Nonzero compares object-member names with case sensitivity. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -1122,7 +1122,7 @@ Source: [cJSON.h:218](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `boolean` | `cJSON_bool` | — |
+| `boolean` | `cJSON_bool` | Boolean value represented by the created JSON node. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1142,8 +1142,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:204](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L204)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateBool](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L204)
 
 
@@ -1154,8 +1152,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `numbers` | `const_double_ptr` | — |
-| `count` | `int` | — |
+| `numbers` | `const_double_ptr` | Input numeric array copied into JSON number elements. † |
+| `count` | `int` | Number of input elements to include in the JSON array. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1174,8 +1172,6 @@ document\json\cjson\CreateDoubleArray(input_numbers input_count)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cJSON.h:224](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L224)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateDoubleArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L224)
 
@@ -1217,8 +1213,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `numbers` | `const_float_ptr` | — |
-| `count` | `int` | — |
+| `numbers` | `const_float_ptr` | Input numeric array copied into JSON number elements. † |
+| `count` | `int` | Number of input elements to include in the JSON array. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1238,8 +1234,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:223](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L223)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateFloatArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L223)
 
 
@@ -1250,8 +1244,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `numbers` | `const_int_ptr` | — |
-| `count` | `int` | — |
+| `numbers` | `const_int_ptr` | Input numeric array copied into JSON number elements. † |
+| `count` | `int` | Number of input elements to include in the JSON array. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1333,7 +1327,7 @@ Source: [cJSON.h:200](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `num` | `double` | — |
+| `num` | `double` | Numeric value stored in the JSON number node. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1352,8 +1346,6 @@ document\json\cjson\CreateNumber(input_num)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cJSON.h:205](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L205)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateNumber](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L205)
 
@@ -1447,7 +1439,7 @@ Source: [cJSON.h:215](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `raw` | `const_char_ptr` | — |
+| `raw` | `const_char_ptr` | Already serialized JSON fragment stored without parsing or escaping. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1529,8 +1521,8 @@ Source: [cJSON.h:206](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strings` | `const_char_ptr_const_ptr` | — |
-| `count` | `int` | — |
+| `strings` | `const_char_ptr_const_ptr` | Input string array copied into JSON string elements. † |
+| `count` | `int` | Number of input elements to include in the JSON array. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1569,8 +1561,6 @@ document\json\cjson\CreateStringArray(input_strings input_count)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cJSON.h:225](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L225) · [test.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L185)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateStringArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L225)
 
@@ -1695,7 +1685,7 @@ Source: [cJSON.h:170](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `array` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
-| `which` | `int` | — |
+| `which` | `int` | Zero-based position of the JSON array element to access or modify. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromArray ( cJSON * array , int which )
@@ -1782,7 +1772,7 @@ Source: [cJSON.h:245](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `array` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
-| `which` | `int` | — |
+| `which` | `int` | Zero-based position of the JSON array element to access or modify. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1908,7 +1898,7 @@ Source: [cJSON.h:238](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `item` | `@const_cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
-| `recurse` | `cJSON_bool` | — |
+| `recurse` | `cJSON_bool` | Nonzero recursively duplicates child nodes as well as the selected node. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1941,7 +1931,7 @@ Source: [cJSON.h:254](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `array` | `@const_cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
-| `index` | `int` | — |
+| `index` | `int` | Zero-based position of the JSON array element to access or modify. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -2192,7 +2182,7 @@ Source: [cJSON.h:180](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hooks` | `@cJSON_Hooks` | — |
+| `hooks` | `@cJSON_Hooks` | Allocation/free callback pair used for cJSON-owned memory. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )
@@ -2223,7 +2213,7 @@ Source: [cJSON.h:149](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `array` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
-| `which` | `int` | — |
+| `which` | `int` | Zero-based position of the JSON array element to access or modify. † |
 | `newitem` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
@@ -2558,7 +2548,7 @@ Source: [cJSON.h:191](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@char` | — |
+| `json` | `@char` | Mutable JSON text whose insignificant whitespace and supported comments are removed in place. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_Minify ( char * json )
@@ -2588,7 +2578,7 @@ Source: [cJSON.h:263](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Input JSON text to parse into a tree of values. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -2620,8 +2610,8 @@ Source: [cJSON.h:153](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
-| `buffer_length` | `size_t` | — |
+| `value` | `const_char_ptr` | Input JSON text to parse into a tree of values. † |
+| `buffer_length` | `size_t` | Number of accessible bytes in the input JSON buffer. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -2641,8 +2631,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:155](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L155)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_ParseWithLength](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L155)
 
 
@@ -2653,10 +2641,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
-| `buffer_length` | `size_t` | — |
-| `return_parse_end` | `const_char_ptr_ptr` | — |
-| `require_null_terminated` | `cJSON_bool` | — |
+| `value` | `const_char_ptr` | Input JSON text to parse into a tree of values. † |
+| `buffer_length` | `size_t` | Number of accessible bytes in the input JSON buffer. † |
+| `return_parse_end` | `const_char_ptr_ptr` | Receives the position after the parsed value, or the error position on failure. † |
+| `require_null_terminated` | `cJSON_bool` | Nonzero requires the parsed JSON value to be followed by the terminating zero. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -2676,8 +2664,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:159](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L159)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_ParseWithLengthOpts](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L159)
 
 
@@ -2688,9 +2674,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
-| `return_parse_end` | `const_char_ptr_ptr` | — |
-| `require_null_terminated` | `cJSON_bool` | — |
+| `value` | `const_char_ptr` | Input JSON text to parse into a tree of values. † |
+| `return_parse_end` | `const_char_ptr_ptr` | Receives the position after the parsed value, or the error position on failure. † |
+| `require_null_terminated` | `cJSON_bool` | Nonzero requires the parsed JSON value to be followed by the terminating zero. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -2775,8 +2761,8 @@ Source: [cJSON.h:161](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `item` | `@const_cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
-| `prebuffer` | `int` | — |
-| `fmt` | `cJSON_bool` | — |
+| `prebuffer` | `int` | Initial output-buffer capacity estimate in bytes before automatic growth. † |
+| `fmt` | `cJSON_bool` | Nonzero requests formatted output with indentation and whitespace. † |
 
 **LMX result type:** `@char`.
 
@@ -2809,9 +2795,9 @@ Source: [cJSON.h:165](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `item` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
-| `buffer` | `@char` | — |
-| `length` | `const_int` | — |
-| `format` | `const_cJSON_bool` | — |
+| `buffer` | `@char` | Caller-provided destination for the serialized JSON text. † |
+| `length` | `const_int` | Capacity of the caller-provided output buffer in bytes. † |
+| `format` | `const_cJSON_bool` | Nonzero requests indented, human-readable output. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2896,7 +2882,7 @@ Source: [cJSON.h:163](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `array` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
-| `which` | `int` | — |
+| `which` | `int` | Zero-based position of the JSON array element to access or modify. † |
 | `newitem` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
@@ -3024,7 +3010,7 @@ Source: [cJSON.h:249](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
-| `number` | `double` | — |
+| `number` | `double` | Numeric value stored in the JSON number node. † |
 
 **LMX result type:** `double`.
 
@@ -3057,7 +3043,7 @@ Source: [cJSON.h:282](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
-| `valuestring` | `const_char_ptr` | — |
+| `valuestring` | `const_char_ptr` | Replacement string value copied into the existing JSON string node. † |
 
 **LMX result type:** `@char`.
 
@@ -3138,7 +3124,7 @@ Source: [cJSON.h:146](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@` | — |
+| `object` | `@` | Memory allocated with cJSON's configured allocator to release. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_free ( void * object )
@@ -3156,8 +3142,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:300](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L300)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_free](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L300)
 
 
@@ -3168,7 +3152,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Number of bytes requested from cJSON's configured allocator. † |
 
 **LMX result type:** `@`.
 

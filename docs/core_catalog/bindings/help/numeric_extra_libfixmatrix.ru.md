@@ -15,11 +15,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_fix16_t` | — |
-| `a_stride` | `uint_fast8_t` | — |
-| `b` | `@const_fix16_t` | — |
-| `b_stride` | `uint_fast8_t` | — |
-| `n` | `uint_fast8_t` | — |
+| `a` | `@const_fix16_t` | Вектор с фиксированной точкой и заданным шагом для скалярного произведения или нормы. † |
+| `a_stride` | `uint_fast8_t` | Шаг между последовательными элементами соответствующего вектора в элементах fix16_t. † |
+| `b` | `@const_fix16_t` | Вектор с фиксированной точкой и заданным шагом для скалярного произведения или нормы. † |
+| `b_stride` | `uint_fast8_t` | Шаг между последовательными элементами соответствующего вектора в элементах fix16_t. † |
+| `n` | `uint_fast8_t` | Число элементов вектора, участвующих в скалярном произведении или норме. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -51,9 +51,9 @@ math\linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_fix16_t` | — |
-| `a_stride` | `uint_fast8_t` | — |
-| `n` | `uint_fast8_t` | — |
+| `a` | `@const_fix16_t` | Вектор с фиксированной точкой и заданным шагом для скалярного произведения или нормы. † |
+| `a_stride` | `uint_fast8_t` | Шаг между последовательными элементами соответствующего вектора в элементах fix16_t. † |
+| `n` | `uint_fast8_t` | Число элементов вектора, участвующих в скалярном произведении или норме. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -87,11 +87,11 @@ math\linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@` | — |
-| `a` | `@@` | — |
-| `b` | `@@` | — |
-| `tmp` | `@` | — |
-| `size` | `uint` | — |
+| `dest` | `@` | Адрес результата, с которым сравниваются исходные указатели на совпадение. † |
+| `a` | `@@` | Адрес исходного указателя; он перенаправляется в tmp при совпадении с dest. † |
+| `b` | `@@` | Адрес исходного указателя; он перенаправляется в tmp при совпадении с dest. † |
+| `tmp` | `@` | Временная память для копии исходного объекта, совпавшего с результатом. † |
+| `size` | `uint` | Число копируемых байтов, если исходный объект совпадает с результатом. † |
 
 ```c
 void fa16_unalias ( void * dest , void * * a , void * * b , void * tmp , unsigned size )
@@ -121,9 +121,9 @@ math\linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `a` | `@const_mf16` | — |
-| `b` | `@const_mf16` | — |
+| `dest` | `@mf16` | Место для записи покомпонентной суммы в представлении с фиксированной точкой. † |
+| `a` | `@const_mf16` | Левая исходная матрица в упорядоченной матричной операции. † |
+| `b` | `@const_mf16` | Правая исходная матрица в упорядоченной матричной операции. † |
 
 ```c
 void mf16_add ( mf16 * dest , const mf16 * a , const mf16 * b )
@@ -153,8 +153,8 @@ math\linear\libfixmatrix\mf16_add(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `matrix` | `@const_mf16` | — |
+| `dest` | `@mf16` | Место для записи нижнетреугольного множителя Холецкого L, для которого L на transpose(L) равно matrix в представлении с фиксированной точкой. † |
+| `matrix` | `@const_mf16` | Симметричная положительно определённая матрица A; её нижний треугольник используется для вычисления множителя Холецкого. † |
 
 ```c
 void mf16_cholesky ( mf16 * dest , const mf16 * matrix )
@@ -196,9 +196,9 @@ math\linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `matrix` | `@const_mf16` | — |
-| `scalar` | `fix16_t` | — |
+| `dest` | `@mf16` | Место для записи входного значения, делённого на скаляр в представлении с фиксированной точкой. † |
+| `matrix` | `@const_mf16` | Исходная матрица с фиксированной точкой для транспонирования или операции со скаляром. † |
+| `scalar` | `fix16_t` | Скаляр с фиксированной точкой, на который умножается или делится каждый элемент матрицы. † |
 
 ```c
 void mf16_div_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
@@ -216,8 +216,6 @@ math\linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
 
 Источник: [fixmatrix.h:91](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L91)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix: mf16_div_s](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L91)
 
 
@@ -228,8 +226,8 @@ math\linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `value` | `fix16_t` | — |
+| `dest` | `@mf16` | Матрица с уже заданным числом строк и столбцов; вызов заполняет значения и сбрасывает флаги ошибок. † |
+| `value` | `fix16_t` | Число с фиксированной точкой для заполнения всех элементов либо только диагонали в fill_diagonal. † |
 
 ```c
 void mf16_fill ( mf16 * dest , fix16_t value )
@@ -264,8 +262,8 @@ math\linear\libfixmatrix\mf16_fill(input_dest input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `value` | `fix16_t` | — |
+| `dest` | `@mf16` | Матрица с уже заданным числом строк и столбцов; вызов заполняет значения и сбрасывает флаги ошибок. † |
+| `value` | `fix16_t` | Число с фиксированной точкой для заполнения всех элементов либо только диагонали в fill_diagonal. † |
 
 ```c
 void mf16_fill_diagonal ( mf16 * dest , fix16_t value )
@@ -295,8 +293,8 @@ math\linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `matrix` | `@const_mf16` | — |
+| `dest` | `@mf16` | Место для записи обратной A по нижнетреугольному множителю L, где A = L на transpose(L) в представлении с фиксированной точкой. † |
+| `matrix` | `@const_mf16` | Нижнетреугольный множитель L, полученный разложением Холецкого A = L на transpose(L). † |
 
 ```c
 void mf16_invert_lt ( mf16 * dest , const mf16 * matrix )
@@ -337,9 +335,9 @@ math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `a` | `@const_mf16` | — |
-| `b` | `@const_mf16` | — |
+| `dest` | `@mf16` | Место для записи упорядоченного произведения в представлении с фиксированной точкой. † |
+| `a` | `@const_mf16` | Левая исходная матрица в упорядоченной матричной операции. † |
+| `b` | `@const_mf16` | Правая исходная матрица в упорядоченной матричной операции. † |
 
 ```c
 void mf16_mul ( mf16 * dest , const mf16 * a , const mf16 * b )
@@ -372,9 +370,9 @@ math\linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `at` | `@const_mf16` | — |
-| `b` | `@const_mf16` | — |
+| `dest` | `@mf16` | Место для записи произведения transpose(at) на b в представлении с фиксированной точкой. † |
+| `at` | `@const_mf16` | Матрица, транспонируемая перед умножением на b. † |
+| `b` | `@const_mf16` | Правая исходная матрица в упорядоченной матричной операции. † |
 
 ```c
 void mf16_mul_at ( mf16 * dest , const mf16 * at , const mf16 * b )
@@ -404,9 +402,9 @@ math\linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `a` | `@const_mf16` | — |
-| `bt` | `@const_mf16` | — |
+| `dest` | `@mf16` | Место для записи произведения a на transpose(bt) в представлении с фиксированной точкой. † |
+| `a` | `@const_mf16` | Левая исходная матрица в упорядоченной матричной операции. † |
+| `bt` | `@const_mf16` | Матрица, транспонируемая перед умножением слева на a. † |
 
 ```c
 void mf16_mul_bt ( mf16 * dest , const mf16 * a , const mf16 * bt )
@@ -436,9 +434,9 @@ math\linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `matrix` | `@const_mf16` | — |
-| `scalar` | `fix16_t` | — |
+| `dest` | `@mf16` | Место для записи входного значения, умноженного на скаляр в представлении с фиксированной точкой. † |
+| `matrix` | `@const_mf16` | Исходная матрица с фиксированной точкой для транспонирования или операции со скаляром. † |
+| `scalar` | `fix16_t` | Скаляр с фиксированной точкой, на который умножается или делится каждый элемент матрицы. † |
 
 ```c
 void mf16_mul_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
@@ -468,10 +466,10 @@ math\linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@mf16` | — |
-| `r` | `@mf16` | — |
-| `matrix` | `@const_mf16` | — |
-| `reorthogonalize` | `int` | — |
+| `q` | `@mf16` | Выходной ортогональный множитель Q разложения QR. † |
+| `r` | `@mf16` | Выходной верхнетреугольный множитель R разложения QR. † |
+| `matrix` | `@const_mf16` | Входная матрица A для разложения в произведение Q на R. † |
+| `reorthogonalize` | `int` | Число дополнительных итераций ортогонализации для повышения численной точности. † |
 
 ```c
 void mf16_qr_decomposition ( mf16 * q , mf16 * r , const mf16 * matrix , int reorthogonalize )
@@ -513,10 +511,10 @@ math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `q` | `@const_mf16` | — |
-| `r` | `@const_mf16` | — |
-| `matrix` | `@const_mf16` | — |
+| `dest` | `@mf16` | Решение x либо решение методом наименьших квадратов для переопределённой системы. † |
+| `q` | `@const_mf16` | Ранее вычисленный множитель Q или R матрицы коэффициентов A. † |
+| `r` | `@const_mf16` | Ранее вычисленный множитель Q или R матрицы коэффициентов A. † |
+| `matrix` | `@const_mf16` | Правая часть b системы A*x=b; несколько столбцов задают независимые правые части. † |
 
 ```c
 void mf16_solve ( mf16 * dest , const mf16 * q , const mf16 * r , const mf16 * matrix )
@@ -546,9 +544,9 @@ math\linear\libfixmatrix\mf16_solve(input_dest input_q input_r input_matrix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `a` | `@const_mf16` | — |
-| `b` | `@const_mf16` | — |
+| `dest` | `@mf16` | Место для записи упорядоченной покомпонентной разности в представлении с фиксированной точкой. † |
+| `a` | `@const_mf16` | Левая исходная матрица в упорядоченной матричной операции. † |
+| `b` | `@const_mf16` | Правая исходная матрица в упорядоченной матричной операции. † |
 
 ```c
 void mf16_sub ( mf16 * dest , const mf16 * a , const mf16 * b )
@@ -566,8 +564,6 @@ math\linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
 
 Источник: [fixmatrix.h:82](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L82)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix: mf16_sub](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L82)
 
 
@@ -578,8 +574,8 @@ math\linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `matrix` | `@const_mf16` | — |
+| `dest` | `@mf16` | Место для записи транспонированной матрицы в представлении с фиксированной точкой. † |
+| `matrix` | `@const_mf16` | Исходная матрица с фиксированной точкой для транспонирования или операции со скаляром. † |
 
 ```c
 void mf16_transpose ( mf16 * dest , const mf16 * matrix )
@@ -613,9 +609,9 @@ math\linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `value` | `fix16_t` | — |
-| `width` | `uint_fast8_t` | — |
-| `decimals` | `uint_fast8_t` | — |
+| `value` | `fix16_t` | Число с фиксированной точкой для вывода десятичным текстом. † |
+| `width` | `uint_fast8_t` | Требуемая ширина поля вывода. † |
+| `decimals` | `uint_fast8_t` | Число десятичных знаков после точки для вывода. † |
 
 ```c
 void print_fix16_t ( FILE * stream , fix16_t value , uint_fast8_t width , uint_fast8_t decimals )
@@ -646,7 +642,7 @@ math\linear\libfixmatrix\print_fix16_t(input_stream input_value input_width inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `matrix` | `@const_mf16` | — |
+| `matrix` | `@const_mf16` | Матрица, кватернион или вектор с фиксированной точкой, числовые компоненты которых выводятся. † |
 
 ```c
 void print_mf16 ( FILE * stream , const mf16 * matrix )
@@ -675,7 +671,7 @@ math\linear\libfixmatrix\print_mf16(input_stream input_matrix)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `quat` | `@const_qf16` | — |
+| `quat` | `@const_qf16` | Матрица, кватернион или вектор с фиксированной точкой, числовые компоненты которых выводятся. † |
 
 ```c
 void print_qf16 ( FILE * stream , const qf16 * quat )
@@ -704,7 +700,7 @@ math\linear\libfixmatrix\print_qf16(input_stream input_quat)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `vector` | `@const_v2d` | — |
+| `vector` | `@const_v2d` | Матрица, кватернион или вектор с фиксированной точкой, числовые компоненты которых выводятся. † |
 
 ```c
 void print_v2d ( FILE * stream , const v2d * vector )
@@ -733,7 +729,7 @@ math\linear\libfixmatrix\print_v2d(input_stream input_vector)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `vector` | `@const_v3d` | — |
+| `vector` | `@const_v3d` | Матрица, кватернион или вектор с фиксированной точкой, числовые компоненты которых выводятся. † |
 
 ```c
 void print_v3d ( FILE * stream , const v3d * vector )
@@ -761,9 +757,9 @@ math\linear\libfixmatrix\print_v3d(input_stream input_vector)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
-| `r` | `@const_qf16` | — |
+| `dest` | `@qf16` | Место для записи покомпонентной суммы в представлении с фиксированной точкой. † |
+| `q` | `@const_qf16` | Кватернионный операнд упорядоченной операции над q и r с вещественной и i,j,k-компонентами фиксированной точки. † |
+| `r` | `@const_qf16` | Кватернионный операнд упорядоченной операции над q и r с вещественной и i,j,k-компонентами фиксированной точки. † |
 
 ```c
 void qf16_add ( qf16 * dest , const qf16 * q , const qf16 * r )
@@ -793,10 +789,10 @@ math\linear\libfixmatrix\qf16_add(input_dest input_q input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q1` | `@const_qf16` | — |
-| `q2` | `@const_qf16` | — |
-| `weight` | `fix16_t` | — |
+| `dest` | `@qf16` | Место для записи взвешенного среднего ориентаций q1 и q2 в представлении с фиксированной точкой. † |
+| `q1` | `@const_qf16` | Первый или второй кватернион ориентации для усреднения. † |
+| `q2` | `@const_qf16` | Первый или второй кватернион ориентации для усреднения. † |
+| `weight` | `fix16_t` | Вес q1; q2 получает дополнительный вес один минус weight. † |
 
 ```c
 void qf16_avg ( qf16 * dest , const qf16 * q1 , const qf16 * q2 , fix16_t weight )
@@ -828,8 +824,8 @@ math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
+| `dest` | `@qf16` | Место для записи сопряжённого кватерниона в представлении с фиксированной точкой. † |
+| `q` | `@const_qf16` | Входной кватернион с вещественной компонентой a и мнимыми b,c,d в формате фиксированной точки. † |
 
 ```c
 void qf16_conj ( qf16 * dest , const qf16 * q )
@@ -859,9 +855,9 @@ math\linear\libfixmatrix\qf16_conj(input_dest input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
-| `s` | `fix16_t` | — |
+| `dest` | `@qf16` | Место для записи входного значения, делённого на скаляр в представлении с фиксированной точкой. † |
+| `q` | `@const_qf16` | Входной кватернион с вещественной компонентой a и мнимыми b,c,d в формате фиксированной точки. † |
+| `s` | `fix16_t` | Скаляр с фиксированной точкой для умножения или деления каждой компоненты кватерниона. † |
 
 ```c
 void qf16_div_s ( qf16 * dest , const qf16 * q , fix16_t s )
@@ -891,8 +887,8 @@ math\linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@const_qf16` | — |
-| `r` | `@const_qf16` | — |
+| `q` | `@const_qf16` | Кватернионный операнд упорядоченной операции над q и r с вещественной и i,j,k-компонентами фиксированной точки. † |
+| `r` | `@const_qf16` | Кватернионный операнд упорядоченной операции над q и r с вещественной и i,j,k-компонентами фиксированной точки. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -924,9 +920,9 @@ math\linear\libfixmatrix\qf16_dot(input_q input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `axis` | `@const_v3d` | — |
-| `angle` | `fix16_t` | — |
+| `dest` | `@qf16` | Место для записи единичного кватерниона по оси и углу в представлении с фиксированной точкой. † |
+| `axis` | `@const_v3d` | Ось вращения единичной длины. † |
+| `angle` | `fix16_t` | Угол вращения в радианах в формате фиксированной точки. † |
 
 ```c
 void qf16_from_axis_angle ( qf16 * dest , const v3d * axis , fix16_t angle )
@@ -956,9 +952,9 @@ math\linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@qf16` | — |
-| `v` | `@const_v3d` | — |
-| `a` | `fix16_t` | — |
+| `q` | `@qf16` | Кватернион для объединения скаляра a и вектора v. † |
+| `v` | `@const_v3d` | Вектор, задающий три мнимые компоненты кватерниона. † |
+| `a` | `fix16_t` | Вещественная компонента кватерниона, заданная отдельно от векторной части. † |
 
 ```c
 static inline void qf16_from_v3d ( qf16 * q , const v3d * v , fix16_t a )
@@ -976,8 +972,6 @@ math\linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
 
 Источник: [fixquat.h:58](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L58)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix: qf16_from_v3d](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L58)
 
 
@@ -988,9 +982,9 @@ math\linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
-| `r` | `@const_qf16` | — |
+| `dest` | `@qf16` | Место для записи упорядоченного произведения в представлении с фиксированной точкой. † |
+| `q` | `@const_qf16` | Кватернионный операнд упорядоченной операции над q и r с вещественной и i,j,k-компонентами фиксированной точки. † |
+| `r` | `@const_qf16` | Кватернионный операнд упорядоченной операции над q и r с вещественной и i,j,k-компонентами фиксированной точки. † |
 
 ```c
 void qf16_mul ( qf16 * dest , const qf16 * q , const qf16 * r )
@@ -1022,9 +1016,9 @@ math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
-| `s` | `fix16_t` | — |
+| `dest` | `@qf16` | Место для записи входного значения, умноженного на скаляр в представлении с фиксированной точкой. † |
+| `q` | `@const_qf16` | Входной кватернион с вещественной компонентой a и мнимыми b,c,d в формате фиксированной точки. † |
+| `s` | `fix16_t` | Скаляр с фиксированной точкой для умножения или деления каждой компоненты кватерниона. † |
 
 ```c
 void qf16_mul_s ( qf16 * dest , const qf16 * q , fix16_t s )
@@ -1054,7 +1048,7 @@ math\linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@const_qf16` | — |
+| `q` | `@const_qf16` | Входной кватернион с вещественной компонентой a и мнимыми b,c,d в формате фиксированной точки. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1086,8 +1080,8 @@ math\linear\libfixmatrix\qf16_norm(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
+| `dest` | `@qf16` | Место для записи входного направления единичной длины в представлении с фиксированной точкой. † |
+| `q` | `@const_qf16` | Входной кватернион с вещественной компонентой a и мнимыми b,c,d в формате фиксированной точки. † |
 
 ```c
 void qf16_normalize ( qf16 * dest , const qf16 * q )
@@ -1117,9 +1111,9 @@ math\linear\libfixmatrix\qf16_normalize(input_dest input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
-| `power` | `fix16_t` | — |
+| `dest` | `@qf16` | Место для записи кватерниона в степени power в представлении с фиксированной точкой. † |
+| `q` | `@const_qf16` | Входной кватернион с вещественной компонентой a и мнимыми b,c,d в формате фиксированной точки. † |
+| `power` | `fix16_t` | Показатель степени для входного кватерниона. † |
 
 ```c
 void qf16_pow ( qf16 * dest , const qf16 * q , fix16_t power )
@@ -1151,9 +1145,9 @@ math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `q` | `@const_qf16` | — |
-| `v` | `@const_v3d` | — |
+| `dest` | `@v3d` | Место для записи повёрнутого вектора в представлении с фиксированной точкой. † |
+| `q` | `@const_qf16` | Входной кватернион с вещественной компонентой a и мнимыми b,c,d в формате фиксированной точки. † |
+| `v` | `@const_v3d` | Трёхмерный вектор для поворота кватернионом q. † |
 
 ```c
 void qf16_rotate ( v3d * dest , const qf16 * q , const v3d * v )
@@ -1183,8 +1177,8 @@ math\linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `q` | `@const_qf16` | — |
+| `dest` | `@mf16` | Место для записи матрицы поворота, заданного q в представлении с фиксированной точкой. † |
+| `q` | `@const_qf16` | Входной кватернион с вещественной компонентой a и мнимыми b,c,d в формате фиксированной точки. † |
 
 ```c
 void qf16_to_matrix ( mf16 * dest , const qf16 * q )
@@ -1214,8 +1208,8 @@ math\linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `@v3d` | — |
-| `q` | `@const_qf16` | — |
+| `v` | `@v3d` | Вектор для записи мнимых компонент b,c,d кватерниона q. † |
+| `q` | `@const_qf16` | Входной кватернион с вещественной компонентой a и мнимыми b,c,d в формате фиксированной точки. † |
 
 ```c
 static inline void qf16_to_v3d ( v3d * v , const qf16 * q )
@@ -1233,8 +1227,6 @@ math\linear\libfixmatrix\qf16_to_v3d(input_v input_q)
 
 Источник: [fixquat.h:66](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix: qf16_to_v3d](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L66)
 
 
@@ -1245,9 +1237,9 @@ math\linear\libfixmatrix\qf16_to_v3d(input_v input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@v2d` | — |
-| `a` | `@const_v2d` | — |
-| `b` | `@const_v2d` | — |
+| `dest` | `@v2d` | Место для записи покомпонентной суммы в представлении с фиксированной точкой. † |
+| `a` | `@const_v2d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
+| `b` | `@const_v2d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
 
 ```c
 void v2d_add ( v2d * dest , const v2d * a , const v2d * b )
@@ -1277,9 +1269,9 @@ math\linear\libfixmatrix\v2d_add(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@v2d` | — |
-| `a` | `@const_v2d` | — |
-| `b` | `fix16_t` | — |
+| `dest` | `@v2d` | Место для записи входного значения, делённого на скаляр в представлении с фиксированной точкой. † |
+| `a` | `@const_v2d` | Входной вектор с фиксированной точкой для вычисления нормы, нормирования, поворота или операции со скаляром. † |
+| `b` | `fix16_t` | Скаляр, на который умножается или делится вектор a. † |
 
 ```c
 void v2d_div_s ( v2d * dest , const v2d * a , fix16_t b )
@@ -1297,8 +1289,6 @@ math\linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
 
 Источник: [fixvector2d.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector2d.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
 
@@ -1309,8 +1299,8 @@ math\linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_v2d` | — |
-| `b` | `@const_v2d` | — |
+| `a` | `@const_v2d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
+| `b` | `@const_v2d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1342,9 +1332,9 @@ math\linear\libfixmatrix\v2d_dot(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@v2d` | — |
-| `a` | `@const_v2d` | — |
-| `b` | `fix16_t` | — |
+| `dest` | `@v2d` | Место для записи входного значения, умноженного на скаляр в представлении с фиксированной точкой. † |
+| `a` | `@const_v2d` | Входной вектор с фиксированной точкой для вычисления нормы, нормирования, поворота или операции со скаляром. † |
+| `b` | `fix16_t` | Скаляр, на который умножается или делится вектор a. † |
 
 ```c
 void v2d_mul_s ( v2d * dest , const v2d * a , fix16_t b )
@@ -1362,8 +1352,6 @@ math\linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
 
 Источник: [fixvector2d.h:16](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector2d.h#L16)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
 
@@ -1374,7 +1362,7 @@ math\linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_v2d` | — |
+| `a` | `@const_v2d` | Входной вектор с фиксированной точкой для вычисления нормы, нормирования, поворота или операции со скаляром. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1406,8 +1394,8 @@ math\linear\libfixmatrix\v2d_norm(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@v2d` | — |
-| `a` | `@const_v2d` | — |
+| `dest` | `@v2d` | Место для записи входного направления единичной длины в представлении с фиксированной точкой. † |
+| `a` | `@const_v2d` | Входной вектор с фиксированной точкой для вычисления нормы, нормирования, поворота или операции со скаляром. † |
 
 ```c
 void v2d_normalize ( v2d * dest , const v2d * a )
@@ -1425,8 +1413,6 @@ math\linear\libfixmatrix\v2d_normalize(input_dest input_a)
 
 Источник: [fixvector2d.h:21](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector2d.h#L21)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Единичный вектор](https://ru.wikipedia.org/wiki/%D0%95%D0%B4%D0%B8%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
 
@@ -1437,9 +1423,9 @@ math\linear\libfixmatrix\v2d_normalize(input_dest input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@v2d` | — |
-| `a` | `@const_v2d` | — |
-| `angle` | `fix16_t` | — |
+| `dest` | `@v2d` | Место для записи повёрнутого вектора в представлении с фиксированной точкой. † |
+| `a` | `@const_v2d` | Входной вектор с фиксированной точкой для вычисления нормы, нормирования, поворота или операции со скаляром. † |
+| `angle` | `fix16_t` | Угол вращения в радианах в формате фиксированной точки. † |
 
 ```c
 void v2d_rotate ( v2d * dest , const v2d * a , fix16_t angle )
@@ -1469,9 +1455,9 @@ math\linear\libfixmatrix\v2d_rotate(input_dest input_a input_angle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@v2d` | — |
-| `a` | `@const_v2d` | — |
-| `b` | `@const_v2d` | — |
+| `dest` | `@v2d` | Место для записи упорядоченной покомпонентной разности в представлении с фиксированной точкой. † |
+| `a` | `@const_v2d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
+| `b` | `@const_v2d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
 
 ```c
 void v2d_sub ( v2d * dest , const v2d * a , const v2d * b )
@@ -1489,8 +1475,6 @@ math\linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
 
 Источник: [fixvector2d.h:15](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector2d.h#L15)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
 
@@ -1501,9 +1485,9 @@ math\linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `a` | `@const_v3d` | — |
-| `b` | `@const_v3d` | — |
+| `dest` | `@v3d` | Место для записи покомпонентной суммы в представлении с фиксированной точкой. † |
+| `a` | `@const_v3d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
+| `b` | `@const_v3d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
 
 ```c
 void v3d_add ( v3d * dest , const v3d * a , const v3d * b )
@@ -1533,9 +1517,9 @@ math\linear\libfixmatrix\v3d_add(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `a` | `@const_v3d` | — |
-| `b` | `@const_v3d` | — |
+| `dest` | `@v3d` | Место для записи векторного произведения a и b в представлении с фиксированной точкой. † |
+| `a` | `@const_v3d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
+| `b` | `@const_v3d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
 
 ```c
 void v3d_cross ( v3d * dest , const v3d * a , const v3d * b )
@@ -1565,9 +1549,9 @@ math\linear\libfixmatrix\v3d_cross(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `a` | `@const_v3d` | — |
-| `b` | `fix16_t` | — |
+| `dest` | `@v3d` | Место для записи входного значения, делённого на скаляр в представлении с фиксированной точкой. † |
+| `a` | `@const_v3d` | Входной вектор с фиксированной точкой для вычисления нормы, нормирования, поворота или операции со скаляром. † |
+| `b` | `fix16_t` | Скаляр, на который умножается или делится вектор a. † |
 
 ```c
 void v3d_div_s ( v3d * dest , const v3d * a , fix16_t b )
@@ -1585,8 +1569,6 @@ math\linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
 
 Источник: [fixvector3d.h:18](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix: v3d_div_s](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L18)
 
 
@@ -1597,8 +1579,8 @@ math\linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_v3d` | — |
-| `b` | `@const_v3d` | — |
+| `a` | `@const_v3d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
+| `b` | `@const_v3d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1630,9 +1612,9 @@ math\linear\libfixmatrix\v3d_dot(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `a` | `@const_v3d` | — |
-| `b` | `fix16_t` | — |
+| `dest` | `@v3d` | Место для записи входного значения, умноженного на скаляр в представлении с фиксированной точкой. † |
+| `a` | `@const_v3d` | Входной вектор с фиксированной точкой для вычисления нормы, нормирования, поворота или операции со скаляром. † |
+| `b` | `fix16_t` | Скаляр, на который умножается или делится вектор a. † |
 
 ```c
 void v3d_mul_s ( v3d * dest , const v3d * a , fix16_t b )
@@ -1650,8 +1632,6 @@ math\linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
 
 Источник: [fixvector3d.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix: v3d_mul_s](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L17)
 
 
@@ -1662,7 +1642,7 @@ math\linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_v3d` | — |
+| `a` | `@const_v3d` | Входной вектор с фиксированной точкой для вычисления нормы, нормирования, поворота или операции со скаляром. † |
 
 **Тип результата LMX:** `fix16_t`.
 
@@ -1694,8 +1674,8 @@ math\linear\libfixmatrix\v3d_norm(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `a` | `@const_v3d` | — |
+| `dest` | `@v3d` | Место для записи входного направления единичной длины в представлении с фиксированной точкой. † |
+| `a` | `@const_v3d` | Входной вектор с фиксированной точкой для вычисления нормы, нормирования, поворота или операции со скаляром. † |
 
 ```c
 void v3d_normalize ( v3d * dest , const v3d * a )
@@ -1713,8 +1693,6 @@ math\linear\libfixmatrix\v3d_normalize(input_dest input_a)
 
 Источник: [fixvector3d.h:22](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L22)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Единичный вектор](https://ru.wikipedia.org/wiki/%D0%95%D0%B4%D0%B8%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix: v3d_normalize](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L22)
 
 
@@ -1725,9 +1703,9 @@ math\linear\libfixmatrix\v3d_normalize(input_dest input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `a` | `@const_v3d` | — |
-| `b` | `@const_v3d` | — |
+| `dest` | `@v3d` | Место для записи упорядоченной покомпонентной разности в представлении с фиксированной точкой. † |
+| `a` | `@const_v3d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
+| `b` | `@const_v3d` | Левый или правый векторный операнд объявленной арифметической операции с фиксированной точкой. † |
 
 ```c
 void v3d_sub ( v3d * dest , const v3d * a , const v3d * b )
@@ -1744,7 +1722,5 @@ math\linear\libfixmatrix\v3d_sub(input_dest input_a input_b)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fixvector3d.h:16](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L16)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix: v3d_sub](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L16)

@@ -15,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `double` | — |
-| `arg2` | `int` | — |
+| `arg1` | `double` | Линейное значение яркости для кодирования в логарифмической форме. † |
+| `arg2` | `int` | Метод кодирования SGILOG, выбирающий квантование с дизерингом или без него. † |
 
 **Тип результата LMX:** `int`.
 
@@ -34,9 +34,7 @@ image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L630)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L630) · [tif_luv.c:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L888)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -48,7 +46,7 @@ image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | 10-битный код логарифмической яркости для декодирования. † |
 
 **Тип результата LMX:** `double`.
 
@@ -74,9 +72,7 @@ image\tiff\libtiff\LogL10toY(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L617)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L617) · [tif_luv.c:878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L878)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -88,8 +84,8 @@ image\tiff\libtiff\LogL10toY(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `double` | — |
-| `arg2` | `int` | — |
+| `arg1` | `double` | Линейное значение яркости для кодирования в логарифмической форме. † |
+| `arg2` | `int` | Метод кодирования SGILOG, выбирающий квантование с дизерингом или без него. † |
 
 **Тип результата LMX:** `int`.
 
@@ -107,9 +103,7 @@ image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L629)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L629) · [tif_luv.c:810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L810)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -121,7 +115,7 @@ image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | 16-битный код логарифмической яркости для декодирования. † |
 
 **Тип результата LMX:** `double`.
 
@@ -139,9 +133,7 @@ image\tiff\libtiff\LogL16toY(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L616)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L616) · [tif_luv.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L796)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -153,8 +145,8 @@ image\tiff\libtiff\LogL16toY(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@float` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@float` | Входные трёхкомпонентные значения CIE XYZ для кодирования в LogLuv. † |
+| `arg2` | `int` | Метод кодирования SGILOG, выбирающий квантование с дизерингом или без него. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -172,9 +164,7 @@ image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L632)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L632) · [tif_luv.c:1057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L1057)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -186,8 +176,8 @@ image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint32_t` | — |
-| `arg2` | `@float` | — |
+| `arg1` | `uint32_t` | Упакованное цветовое значение LogLuv для декодирования. † |
+| `arg2` | `@float` | Выходной массив трёх компонент CIE XYZ. † |
 
 ```c
 extern void LogLuv24toXYZ ( uint32_t , float * )
@@ -203,9 +193,7 @@ image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L620)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L620) · [tif_luv.c:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L1027)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -217,8 +205,8 @@ image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@float` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@float` | Входные трёхкомпонентные значения CIE XYZ для кодирования в LogLuv. † |
+| `arg2` | `int` | Метод кодирования SGILOG, выбирающий квантование с дизерингом или без него. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -236,9 +224,7 @@ image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L633)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L633) · [tif_luv.c:1198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L1198)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -250,8 +236,8 @@ image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint32_t` | — |
-| `arg2` | `@float` | — |
+| `arg1` | `uint32_t` | Упакованное цветовое значение LogLuv для декодирования. † |
+| `arg2` | `@float` | Выходной массив трёх компонент CIE XYZ. † |
 
 ```c
 extern void LogLuv32toXYZ ( uint32_t , float * )
@@ -267,9 +253,7 @@ image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L621)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L621) · [tif_luv.c:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L1173)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -313,9 +297,9 @@ image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@TIFFCIELabToRGB` | — |
-| `arg2` | `@const_TIFFDisplay` | — |
-| `arg3` | `@float` | — |
+| `arg1` | `@TIFFCIELabToRGB` | Инициализируемое состояние преобразования CIELab/XYZ в RGB. † |
+| `arg2` | `@const_TIFFDisplay` | Параметры цветопередачи и гаммы устройства, копируемые в состояние преобразования. † |
+| `arg3` | `@float` | Компоненты CIE XYZ опорного белого. † |
 
 **Тип результата LMX:** `int`.
 
@@ -335,7 +319,7 @@ image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tif_color.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L131) · [tiffio.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L637)
+Источник: [tif_color.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L131) · [tiffio.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L637) · [tif_color.c:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L135)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -347,13 +331,13 @@ image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@TIFFCIELabToRGB` | — |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `int32_t` | — |
-| `arg4` | `int32_t` | — |
-| `arg5` | `@float` | — |
-| `arg6` | `@float` | — |
-| `arg7` | `@float` | — |
+| `arg1` | `@TIFFCIELabToRGB` | Инициализированное состояние преобразования с опорным белым. † |
+| `arg2` | `uint32_t` | Входная кодированная компонента светлоты CIELab. † |
+| `arg3` | `int32_t` | Входная компонента цветности a пространства CIELab. † |
+| `arg4` | `int32_t` | Входная компонента цветности b пространства CIELab. † |
+| `arg5` | `@float` | Выходная компонента X пространства CIE XYZ. † |
+| `arg6` | `@float` | Выходная компонента Y пространства CIE XYZ. † |
+| `arg7` | `@float` | Выходная компонента Z пространства CIE XYZ. † |
 
 ```c
 extern void TIFFCIELabToXYZ ( TIFFCIELabToRGB * , uint32_t , int32_t , int32_t , float * , float * , float * )
@@ -371,7 +355,7 @@ image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tif_color.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L40) · [tiffio.h:639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L639)
+Источник: [tif_color.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L40) · [tiffio.h:639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L639) · [tif_color.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L43)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -384,10 +368,10 @@ image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `x` | `uint32_t` | — |
-| `y` | `uint32_t` | — |
-| `z` | `uint32_t` | — |
-| `s` | `uint16_t` | — |
+| `x` | `uint32_t` | Горизонтальная координата пикселя для выбора плитки. † |
+| `y` | `uint32_t` | Вертикальная координата пикселя для выбора плитки. † |
+| `z` | `uint32_t` | Координата глубины для выбора плитки объёмного изображения. † |
+| `s` | `uint16_t` | Индекс плоскости отсчётов для изображения с раздельными плоскостями. † |
 
 **Тип результата LMX:** `int`.
 
@@ -481,16 +465,16 @@ image\tiff\libtiff\TIFFCleanup(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `thandle_t` | — |
-| `arg4` | `TIFFReadWriteProc` | — |
-| `arg5` | `TIFFReadWriteProc` | — |
-| `arg6` | `TIFFSeekProc` | — |
-| `arg7` | `TIFFCloseProc` | — |
-| `arg8` | `TIFFSizeProc` | — |
-| `arg9` | `TIFFMapFileProc` | — |
-| `arg10` | `TIFFUnmapFileProc` | — |
+| `arg1` | `const_char_ptr` | Имя TIFF-файла или клиентского потока, используемое также в диагностике. † |
+| `arg2` | `const_char_ptr` | Режим открытия файла и специальные параметры режима TIFF. † |
+| `arg3` | `thandle_t` | Клиентский дескриптор ввода-вывода, передаваемый функциям работы с потоком. † |
+| `arg4` | `TIFFReadWriteProc` | Функция чтения байтов из клиентского потока. † |
+| `arg5` | `TIFFReadWriteProc` | Функция записи байтов в клиентский поток. † |
+| `arg6` | `TIFFSeekProc` | Функция изменения позиции в клиентском потоке. † |
+| `arg7` | `TIFFCloseProc` | Функция закрытия клиентского потока. † |
+| `arg8` | `TIFFSizeProc` | Функция получения размера клиентского потока. † |
+| `arg9` | `TIFFMapFileProc` | Функция отображения клиентского файла в память. † |
+| `arg10` | `TIFFUnmapFileProc` | Функция освобождения отображения клиентского файла в памяти. † |
 
 **Тип результата LMX:** `@TIFF`.
 
@@ -508,9 +492,7 @@ image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L547)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L547) · [tif_open.c:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_open.c#L289)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -522,16 +504,16 @@ image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `thandle_t` | — |
-| `arg4` | `TIFFReadWriteProc` | — |
-| `arg5` | `TIFFReadWriteProc` | — |
-| `arg6` | `TIFFSeekProc` | — |
-| `arg7` | `TIFFCloseProc` | — |
-| `arg8` | `TIFFSizeProc` | — |
-| `arg9` | `TIFFMapFileProc` | — |
-| `arg10` | `TIFFUnmapFileProc` | — |
+| `arg1` | `const_char_ptr` | Имя TIFF-файла или клиентского потока, используемое также в диагностике. † |
+| `arg2` | `const_char_ptr` | Режим открытия файла и специальные параметры режима TIFF. † |
+| `arg3` | `thandle_t` | Клиентский дескриптор ввода-вывода, передаваемый функциям работы с потоком. † |
+| `arg4` | `TIFFReadWriteProc` | Функция чтения байтов из клиентского потока. † |
+| `arg5` | `TIFFReadWriteProc` | Функция записи байтов в клиентский поток. † |
+| `arg6` | `TIFFSeekProc` | Функция изменения позиции в клиентском потоке. † |
+| `arg7` | `TIFFCloseProc` | Функция закрытия клиентского потока. † |
+| `arg8` | `TIFFSizeProc` | Функция получения размера клиентского потока. † |
+| `arg9` | `TIFFMapFileProc` | Функция отображения клиентского файла в память. † |
+| `arg10` | `TIFFUnmapFileProc` | Функция освобождения отображения клиентского файла в памяти. † |
 | `opts` | `@TIFFOpenOptions` | Настройки открытия файла изображения TIFF. † |
 
 **Тип результата LMX:** `@TIFF`.
@@ -550,7 +532,7 @@ image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L551)
+Источник: [tiffio.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L551) · [tif_open.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_open.c#L300)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -628,8 +610,8 @@ image\tiff\libtiff\TIFFClose(input_tif)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `uint16_t` | — |
+| `arg2` | `uint32_t` | Строка изображения для выбора строки развёртки, полосы или плитки. † |
+| `arg3` | `uint16_t` | Индекс плоскости отсчётов для изображения с раздельными плоскостями. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -662,10 +644,10 @@ image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `x` | `uint32_t` | — |
-| `y` | `uint32_t` | — |
-| `z` | `uint32_t` | — |
-| `s` | `uint16_t` | — |
+| `x` | `uint32_t` | Горизонтальная координата пикселя для выбора плитки. † |
+| `y` | `uint32_t` | Вертикальная координата пикселя для выбора плитки. † |
+| `z` | `uint32_t` | Координата глубины для выбора плитки объёмного изображения. † |
+| `s` | `uint16_t` | Индекс плоскости отсчётов для изображения с раздельными плоскостями. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -698,7 +680,7 @@ image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `@const_TIFFFieldArray` | — |
+| `arg2` | `@const_TIFFFieldArray` | Массив определений полей пользовательского каталога TIFF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -984,7 +966,7 @@ image\tiff\libtiff\TIFFCurrentTile(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFDataType` | — |
+| `arg1` | `TIFFDataType` | Тип данных TIFF, размер хранения которого запрашивается. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1006,7 +988,7 @@ image\tiff\libtiff\TIFFDataWidth(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tif_dirinfo.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L692) · [tiffio.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L588)
+Источник: [tif_dirinfo.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L692) · [tiffio.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L588) · [tif_dirinfo.c:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L695)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1019,7 +1001,7 @@ image\tiff\libtiff\TIFFDataWidth(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `request` | `uint32_t` | — |
+| `request` | `uint32_t` | Запрашиваемое число строк в полосе; ноль выбирает значение библиотеки по умолчанию. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1052,8 +1034,8 @@ image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `@uint32_t` | — |
-| `arg3` | `@uint32_t` | — |
+| `arg2` | `@uint32_t` | Запрашиваемая ширина плитки на входе и скорректированная ширина или значение по умолчанию на выходе. † |
+| `arg3` | `@uint32_t` | Запрашиваемая высота плитки на входе и скорректированная высота или значение по умолчанию на выходе. † |
 
 ```c
 extern void TIFFDefaultTileSize ( TIFF * , uint32_t * , uint32_t * )
@@ -1122,8 +1104,8 @@ image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | Имя модуля, добавляемое к диагностическому сообщению. † |
+| `arg2` | `const_char_ptr` | Строка форматирования диагностического сообщения в стиле printf. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -1136,7 +1118,7 @@ extern void TIFFError ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( _
 
 **Форма вызова `TIFFError`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [tiffio.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L498)
+Источник: [tiffio.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L498) · [tif_error.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_error.c#L46)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1148,9 +1130,9 @@ extern void TIFFError ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( _
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `thandle_t` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg1` | `thandle_t` | Клиентский дескриптор, передаваемый расширенному обработчику диагностики. † |
+| `arg2` | `const_char_ptr` | Имя модуля, добавляемое к диагностическому сообщению. † |
+| `arg3` | `const_char_ptr` | Строка форматирования диагностического сообщения в стиле printf. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -1163,7 +1145,7 @@ extern void TIFFErrorExt ( thandle_t , const char * , const char * , ... ) TIFF_
 
 **Форма вызова `TIFFErrorExt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [tiffio.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L500)
+Источник: [tiffio.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L500) · [tif_error.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_error.c#L63)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1176,8 +1158,8 @@ extern void TIFFErrorExt ( thandle_t , const char * , const char * , ... ) TIFF_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Имя модуля, добавляемое к диагностическому сообщению. † |
+| `arg3` | `const_char_ptr` | Строка форматирования диагностического сообщения в стиле printf. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -1190,7 +1172,7 @@ extern void TIFFErrorExtR ( TIFF * , const char * , const char * , ... ) TIFF_AT
 
 **Форма вызова `TIFFErrorExtR`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [tiffio.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L513)
+Источник: [tiffio.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L513) · [tif_error.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_error.c#L107)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1202,9 +1184,9 @@ extern void TIFFErrorExtR ( TIFF * , const char * , const char * , ... ) TIFF_AT
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg1` | `int` | Уже открытый файловый дескриптор для ввода и вывода TIFF. † |
+| `arg2` | `const_char_ptr` | Имя файла, сохраняемое для диагностики TIFF. † |
+| `arg3` | `const_char_ptr` | Режим доступа к файлу и специальные параметры открытия TIFF. † |
 
 **Тип результата LMX:** `@TIFF`.
 
@@ -1224,8 +1206,6 @@ image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
 
 Источник: [tiffio.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L544)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
 
@@ -1236,9 +1216,9 @@ image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg1` | `int` | Уже открытый файловый дескриптор для ввода и вывода TIFF. † |
+| `arg2` | `const_char_ptr` | Имя файла, сохраняемое для диагностики TIFF. † |
+| `arg3` | `const_char_ptr` | Режим доступа к файлу и специальные параметры открытия TIFF. † |
 | `opts` | `@TIFFOpenOptions` | Настройки открытия файла изображения TIFF. † |
 
 **Тип результата LMX:** `@TIFF`.
@@ -1514,7 +1494,7 @@ image\tiff\libtiff\TIFFFieldTag(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Имя зарегистрированного поля TIFF для поиска. † |
 
 **Тип результата LMX:** `@const_TIFFField`.
 
@@ -1545,7 +1525,7 @@ image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Идентификатор тега TIFF, выбирающий поле. † |
 
 **Тип результата LMX:** `@const_TIFFField`.
 
@@ -1669,7 +1649,7 @@ image\tiff\libtiff\TIFFFileno(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint16_t` | — |
+| `arg1` | `uint16_t` | Идентификатор схемы сжатия TIFF. † |
 
 **Тип результата LMX:** `@const_TIFFCodec`.
 
@@ -1687,9 +1667,7 @@ image\tiff\libtiff\TIFFFindCODEC(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L316)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L316) · [tif_compress.c:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_compress.c#L214)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1702,8 +1680,8 @@ image\tiff\libtiff\TIFFFindCODEC(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `TIFFDataType` | — |
+| `arg2` | `uint32_t` | Идентификатор тега TIFF, выбирающий поле. † |
+| `arg3` | `TIFFDataType` | Требуемый тип данных поля TIFF либо TIFF_ANY для любого типа. † |
 
 **Тип результата LMX:** `@const_TIFFField`.
 
@@ -1867,7 +1845,7 @@ image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Ненулевое значение выбирает таблицу обращения порядка битов; ноль выбирает тождественную таблицу. † |
 
 **Тип результата LMX:** `const_uchar_ptr`.
 
@@ -1885,9 +1863,7 @@ image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L603)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L603) · [tif_swab.c:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L305)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1900,7 +1876,7 @@ image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Имя записи клиентских данных данного дескриптора TIFF. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1993,7 +1969,7 @@ image\tiff\libtiff\TIFFGetConfiguredCODECs()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `tag` | `uint32_t` | — |
+| `tag` | `uint32_t` | Идентификатор тега TIFF, выбирающий поле. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -2021,7 +1997,7 @@ extern int TIFFGetField ( TIFF * tif , uint32_t tag , ... )
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `tag` | `uint32_t` | — |
+| `tag` | `uint32_t` | Идентификатор тега TIFF, выбирающий поле. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -2239,7 +2215,7 @@ image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `strile` | `uint32_t` | — |
+| `strile` | `uint32_t` | Индекс полосы или плитки, для которой запрашивается число байтов или смещение в файле. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -2272,8 +2248,8 @@ image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `strile` | `uint32_t` | — |
-| `pbErr` | `@int` | — |
+| `strile` | `uint32_t` | Индекс полосы или плитки, для которой запрашивается число байтов или смещение в файле. † |
+| `pbErr` | `@int` | Выходной признак ошибки чтения метаданных полосы или плитки. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -2306,7 +2282,7 @@ image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pb
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `strile` | `uint32_t` | — |
+| `strile` | `uint32_t` | Индекс полосы или плитки, для которой запрашивается число байтов или смещение в файле. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -2339,8 +2315,8 @@ image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `strile` | `uint32_t` | — |
-| `pbErr` | `@int` | — |
+| `strile` | `uint32_t` | Индекс полосы или плитки, для которой запрашивается число байтов или смещение в файле. † |
+| `pbErr` | `@int` | Выходной признак ошибки чтения метаданных полосы или плитки. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -2409,7 +2385,7 @@ image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `tag_index` | `int` | — |
+| `tag_index` | `int` | Индекс записи тега в списке тегов каталога. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2629,7 +2605,7 @@ image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint16_t` | — |
+| `arg1` | `uint16_t` | Идентификатор схемы сжатия TIFF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2649,7 +2625,7 @@ image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tif_codec.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_codec.c#L139) · [tiffio.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L319)
+Источник: [tif_codec.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_codec.c#L139) · [tiffio.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L319) · [tif_codec.c:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_codec.c#L146)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2790,8 +2766,8 @@ image\tiff\libtiff\TIFFLastDirectory(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `const_TIFFFieldInfo_array` | — |
-| `arg3` | `uint32_t` | — |
+| `arg2` | `const_TIFFFieldInfo_array` | Массив дополнительных определений полей TIFF для регистрации. † |
+| `arg3` | `uint32_t` | Количество определений полей в info. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2917,8 +2893,8 @@ image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | Имя TIFF-файла или клиентского потока, используемое также в диагностике. † |
+| `arg2` | `const_char_ptr` | Режим открытия файла и специальные параметры режима TIFF. † |
 
 **Тип результата LMX:** `@TIFF`.
 
@@ -2938,7 +2914,7 @@ image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tif_unix.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L230) · [tiffio.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L537)
+Источник: [tif_unix.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L230) · [tiffio.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L537) · [tif_unix.c:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L233)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2950,8 +2926,8 @@ image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | Имя TIFF-файла или клиентского потока, используемое также в диагностике. † |
+| `arg2` | `const_char_ptr` | Режим открытия файла и специальные параметры режима TIFF. † |
 | `opts` | `@TIFFOpenOptions` | Настройки открытия файла изображения TIFF. † |
 
 **Тип результата LMX:** `@TIFF`.
@@ -2970,7 +2946,7 @@ image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L538)
+Источник: [tiffio.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L538) · [tif_unix.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L238)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3041,8 +3017,8 @@ image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@TIFFOpenOptions` | Настройки открытия файла изображения TIFF. † |
-| `handler` | `TIFFErrorHandlerExtR` | — |
-| `errorhandler_user_data` | `@` | — |
+| `handler` | `TIFFErrorHandlerExtR` | Функция обработки ошибок или предупреждений отдельного дескриптора в параметрах открытия. † |
+| `errorhandler_user_data` | `@` | Пользовательский контекст настроенного обработчика ошибок. † |
 
 ```c
 extern void TIFFOpenOptionsSetErrorHandlerExtR ( TIFFOpenOptions * opts , TIFFErrorHandlerExtR handler , void * errorhandler_user_data )
@@ -3071,7 +3047,7 @@ image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@TIFFOpenOptions` | Настройки открытия файла изображения TIFF. † |
-| `max_cumulated_mem_alloc` | `tmsize_t` | — |
+| `max_cumulated_mem_alloc` | `tmsize_t` | Максимальный суммарный размер выделенной памяти в байтах для дескриптора TIFF. † |
 
 ```c
 extern void TIFFOpenOptionsSetMaxCumulatedMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_cumulated_mem_alloc )
@@ -3102,7 +3078,7 @@ image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_c
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@TIFFOpenOptions` | Настройки открытия файла изображения TIFF. † |
-| `max_single_mem_alloc` | `tmsize_t` | — |
+| `max_single_mem_alloc` | `tmsize_t` | Максимально допустимый размер в байтах одного выделения памяти через дескриптор TIFF. † |
 
 ```c
 extern void TIFFOpenOptionsSetMaxSingleMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_single_mem_alloc )
@@ -3133,7 +3109,7 @@ image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_sing
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@TIFFOpenOptions` | Настройки открытия файла изображения TIFF. † |
-| `warn_about_unknown_tags` | `int` | — |
+| `warn_about_unknown_tags` | `int` | Признак выдачи предупреждений о неизвестных тегах TIFF. † |
 
 ```c
 extern void TIFFOpenOptionsSetWarnAboutUnknownTags ( TIFFOpenOptions * opts , int warn_about_unknown_tags )
@@ -3164,8 +3140,8 @@ image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opts` | `@TIFFOpenOptions` | Настройки открытия файла изображения TIFF. † |
-| `handler` | `TIFFErrorHandlerExtR` | — |
-| `warnhandler_user_data` | `@` | — |
+| `handler` | `TIFFErrorHandlerExtR` | Функция обработки ошибок или предупреждений отдельного дескриптора в параметрах открытия. † |
+| `warnhandler_user_data` | `@` | Пользовательский контекст настроенного обработчика предупреждений. † |
 
 ```c
 extern void TIFFOpenOptionsSetWarningHandlerExtR ( TIFFOpenOptions * opts , TIFFErrorHandlerExtR handler , void * warnhandler_user_data )
@@ -3193,8 +3169,8 @@ image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_wchar_t_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_wchar_t_ptr` | Имя TIFF-файла или клиентского потока, используемое также в диагностике. † |
+| `arg2` | `const_char_ptr` | Режим открытия файла и специальные параметры режима TIFF. † |
 
 **Тип результата LMX:** `@TIFF`.
 
@@ -3214,7 +3190,7 @@ image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tif_unix.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L276) · [tiffio.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L540)
+Источник: [tif_unix.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L276) · [tiffio.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L540) · [tif_unix.c:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L279)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3226,8 +3202,8 @@ image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_wchar_t_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_wchar_t_ptr` | Имя TIFF-файла или клиентского потока, используемое также в диагностике. † |
+| `arg2` | `const_char_ptr` | Режим открытия файла и специальные параметры режима TIFF. † |
 | `opts` | `@TIFFOpenOptions` | Настройки открытия файла изображения TIFF. † |
 
 **Тип результата LMX:** `@TIFF`.
@@ -3246,7 +3222,7 @@ image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L541)
+Источник: [tiffio.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L541) · [tif_unix.c:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L283)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3260,7 +3236,7 @@ image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
 | `arg2` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `arg3` | `long` | — |
+| `arg3` | `long` | Флаги дополнительных сведений о каталоге для печати. † |
 
 ```c
 extern void TIFFPrintDirectory ( TIFF * , FILE * , long )
@@ -3290,10 +3266,10 @@ image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@TIFFRGBAImage` | — |
+| `arg1` | `@TIFFRGBAImage` | Состояние преобразования RGBA, инициализированное из TIFF-изображения. † |
 | `arg2` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg3` | `int` | — |
-| `arg4` | `char_array_1024_parameter` | — |
+| `arg3` | `int` | Признак прекращения декодирования при обнаружении ошибки. † |
+| `arg4` | `char_array_1024_parameter` | Предоставленный вызывающей стороной буфер на 1024 символа для диагностики при ошибке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3323,7 +3299,7 @@ image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@TIFFRGBAImage` | — |
+| `arg1` | `@TIFFRGBAImage` | Состояние преобразования RGBA, инициализированное из TIFF-изображения. † |
 
 ```c
 extern void TIFFRGBAImageEnd ( TIFFRGBAImage * )
@@ -3339,9 +3315,7 @@ image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L494)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L494) · [tif_getimage.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_getimage.c#L254)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3353,10 +3327,10 @@ image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@TIFFRGBAImage` | — |
-| `arg2` | `@uint32_t` | — |
-| `arg3` | `uint32_t` | — |
-| `arg4` | `uint32_t` | — |
+| `arg1` | `@TIFFRGBAImage` | Состояние преобразования RGBA, инициализированное из TIFF-изображения. † |
+| `arg2` | `@uint32_t` | Выходной растр упакованных 32-битных пикселей RGBA. † |
+| `arg3` | `uint32_t` | Ширина запрашиваемого растра RGBA в пикселях. † |
+| `arg4` | `uint32_t` | Высота запрашиваемого растра RGBA в пикселях. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3374,9 +3348,7 @@ image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L492)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L492) · [tif_getimage.c:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_getimage.c#L590)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3389,7 +3361,7 @@ image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `char_array_1024_parameter` | — |
+| `arg2` | `char_array_1024_parameter` | Предоставленный вызывающей стороной буфер на 1024 символа для диагностики при ошибке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3482,7 +3454,7 @@ image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `strip` | `uint32_t` | — |
+| `strip` | `uint32_t` | Индекс полосы изображения, к которой выполняется обращение. † |
 
 **Тип результата LMX:** `tmsize_t`.
 
@@ -3513,7 +3485,7 @@ image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `strip` | `uint32_t` | — |
+| `strip` | `uint32_t` | Индекс полосы изображения, к которой выполняется обращение. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -3546,8 +3518,8 @@ image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `bp` | `@` | — |
-| `size` | `tmsize_t` | — |
+| `bp` | `@` | Предоставленный вызывающей стороной буфер сырых данных либо нулевой указатель для выделения буфера библиотекой. † |
+| `size` | `tmsize_t` | Размер буфера сырых данных в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3580,8 +3552,8 @@ image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `diroff` | `toff_t` | — |
-| `infoarray` | `@const_TIFFFieldArray` | — |
+| `diroff` | `toff_t` | Байтовое смещение в файле каталога, который нужно прочитать или выбрать. † |
+| `infoarray` | `@const_TIFFFieldArray` | Массив определений полей пользовательского каталога TIFF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3646,7 +3618,7 @@ image\tiff\libtiff\TIFFReadDirectory(input_tif)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `diroff` | `toff_t` | — |
+| `diroff` | `toff_t` | Байтовое смещение в файле каталога, который нужно прочитать или выбрать. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3679,9 +3651,9 @@ image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `strip` | `uint32_t` | — |
-| `buf` | `@` | — |
-| `size` | `tmsize_t` | — |
+| `strip` | `uint32_t` | Индекс полосы изображения, к которой выполняется обращение. † |
+| `buf` | `@` | Целевой буфер для данных запрошенной полосы или плитки. † |
+| `size` | `tmsize_t` | Максимальное число считываемых или декодируемых байтов; -1 запрашивает всю полосу или плитку. † |
 
 **Тип результата LMX:** `tmsize_t`.
 
@@ -3714,9 +3686,9 @@ image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_si
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `tile` | `uint32_t` | — |
-| `buf` | `@` | — |
-| `size` | `tmsize_t` | — |
+| `tile` | `uint32_t` | Индекс плитки изображения, к которой выполняется обращение. † |
+| `buf` | `@` | Целевой буфер для данных запрошенной полосы или плитки. † |
+| `size` | `tmsize_t` | Максимальное число считываемых или декодируемых байтов; -1 запрашивает всю полосу или плитку. † |
 
 **Тип результата LMX:** `tmsize_t`.
 
@@ -3749,11 +3721,11 @@ image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `strile` | `uint32_t` | — |
-| `inbuf` | `@` | — |
-| `insize` | `tmsize_t` | — |
-| `outbuf` | `@` | — |
-| `outsize` | `tmsize_t` | — |
+| `strile` | `uint32_t` | Индекс полосы или плитки, состояние декодера которой используется. † |
+| `inbuf` | `@` | Буфер закодированных входных данных; его байты должны допускать запись для возможного обращения порядка битов. † |
+| `insize` | `tmsize_t` | Размер буфера закодированных входных данных в байтах. † |
+| `outbuf` | `@` | Целевой буфер распакованной полосы или плитки. † |
+| `outsize` | `tmsize_t` | Запрашиваемый размер распакованных выходных данных в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3786,7 +3758,7 @@ image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `diroff` | `toff_t` | — |
+| `diroff` | `toff_t` | Байтовое смещение в файле каталога, который нужно прочитать или выбрать. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3819,10 +3791,10 @@ image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `uint32_t` | — |
-| `arg4` | `@uint32_t` | — |
-| `arg5` | `int` | — |
+| `arg2` | `uint32_t` | Ширина запрашиваемого растра RGBA в пикселях. † |
+| `arg3` | `uint32_t` | Высота запрашиваемого растра RGBA в пикселях. † |
+| `arg4` | `@uint32_t` | Выходной растр упакованных 32-битных пикселей RGBA. † |
+| `arg5` | `int` | Признак прекращения декодирования при обнаружении ошибки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3855,11 +3827,11 @@ image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `uint32_t` | — |
-| `arg4` | `@uint32_t` | — |
-| `arg5` | `int` | — |
-| `arg6` | `int` | — |
+| `arg2` | `uint32_t` | Ширина запрашиваемого растра RGBA в пикселях. † |
+| `arg3` | `uint32_t` | Высота запрашиваемого растра RGBA в пикселях. † |
+| `arg4` | `@uint32_t` | Выходной растр упакованных 32-битных пикселей RGBA. † |
+| `arg5` | `int` | Запрашиваемая ориентация TIFF выходного растра. † |
+| `arg6` | `int` | Признак прекращения декодирования при обнаружении ошибки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3892,8 +3864,8 @@ image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@uint32_t` | — |
+| `arg2` | `uint32_t` | Строка изображения для выбора строки развёртки, полосы или плитки. † |
+| `arg3` | `@uint32_t` | Выходной растр упакованных 32-битных пикселей RGBA. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3926,9 +3898,9 @@ image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@uint32_t` | — |
-| `stop_on_error` | `int` | — |
+| `arg2` | `uint32_t` | Строка изображения для выбора строки развёртки, полосы или плитки. † |
+| `arg3` | `@uint32_t` | Выходной растр упакованных 32-битных пикселей RGBA. † |
+| `stop_on_error` | `int` | Признак прекращения декодирования при обнаружении ошибки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3959,9 +3931,9 @@ image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_s
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `uint32_t` | — |
-| `arg4` | `@uint32_t` | — |
+| `arg2` | `uint32_t` | Столбец изображения для выбора плитки. † |
+| `arg3` | `uint32_t` | Строка изображения для выбора строки развёртки, полосы или плитки. † |
+| `arg4` | `@uint32_t` | Выходной растр упакованных 32-битных пикселей RGBA. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3994,10 +3966,10 @@ image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `uint32_t` | — |
-| `arg4` | `@uint32_t` | — |
-| `stop_on_error` | `int` | — |
+| `arg2` | `uint32_t` | Столбец изображения для выбора плитки. † |
+| `arg3` | `uint32_t` | Строка изображения для выбора строки развёртки, полосы или плитки. † |
+| `arg4` | `@uint32_t` | Выходной растр упакованных 32-битных пикселей RGBA. † |
+| `stop_on_error` | `int` | Признак прекращения декодирования при обнаружении ошибки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4028,9 +4000,9 @@ image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `strip` | `uint32_t` | — |
-| `buf` | `@` | — |
-| `size` | `tmsize_t` | — |
+| `strip` | `uint32_t` | Индекс полосы изображения, к которой выполняется обращение. † |
+| `buf` | `@` | Целевой буфер для данных запрошенной полосы или плитки. † |
+| `size` | `tmsize_t` | Максимальное число считываемых или декодируемых байтов; -1 запрашивает всю полосу или плитку. † |
 
 **Тип результата LMX:** `tmsize_t`.
 
@@ -4063,9 +4035,9 @@ image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `tile` | `uint32_t` | — |
-| `buf` | `@` | — |
-| `size` | `tmsize_t` | — |
+| `tile` | `uint32_t` | Индекс плитки изображения, к которой выполняется обращение. † |
+| `buf` | `@` | Целевой буфер для данных запрошенной полосы или плитки. † |
+| `size` | `tmsize_t` | Максимальное число считываемых или декодируемых байтов; -1 запрашивает всю полосу или плитку. † |
 
 **Тип результата LMX:** `tmsize_t`.
 
@@ -4098,9 +4070,9 @@ image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `buf` | `@` | — |
-| `row` | `uint32_t` | — |
-| `sample` | `uint16_t` | — |
+| `buf` | `@` | Целевой буфер декодированной строки развёртки или плитки. † |
+| `row` | `uint32_t` | Строка изображения для выбора строки развёртки, полосы или плитки. † |
+| `sample` | `uint16_t` | Индекс плоскости отсчётов для изображения с раздельными плоскостями. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4131,11 +4103,11 @@ image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `buf` | `@` | — |
-| `x` | `uint32_t` | — |
-| `y` | `uint32_t` | — |
-| `z` | `uint32_t` | — |
-| `s` | `uint16_t` | — |
+| `buf` | `@` | Целевой буфер декодированной строки развёртки или плитки. † |
+| `x` | `uint32_t` | Горизонтальная координата пикселя для выбора плитки. † |
+| `y` | `uint32_t` | Вертикальная координата пикселя для выбора плитки. † |
+| `z` | `uint32_t` | Координата глубины для выбора плитки объёмного изображения. † |
+| `s` | `uint16_t` | Индекс плоскости отсчётов для изображения с раздельными плоскостями. † |
 
 **Тип результата LMX:** `tmsize_t`.
 
@@ -4167,9 +4139,9 @@ image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint16_t` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `TIFFInitMethod` | — |
+| `arg1` | `uint16_t` | Идентификатор схемы сжатия TIFF. † |
+| `arg2` | `const_char_ptr` | Читаемое имя регистрируемого кодека сжатия. † |
+| `arg3` | `TIFFInitMethod` | Функция инициализации кодека. † |
 
 **Тип результата LMX:** `@TIFFCodec`.
 
@@ -4187,9 +4159,7 @@ image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L317)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L317) · [tif_compress.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_compress.c#L228)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4201,8 +4171,8 @@ image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `@uint8_t` | — |
-| `n` | `tmsize_t` | — |
+| `cp` | `@uint8_t` | Байтовый буфер, в каждом байте которого порядок битов меняется на месте. † |
+| `n` | `tmsize_t` | Количество обрабатываемых байтов. † |
 
 ```c
 extern void TIFFReverseBits ( uint8_t * cp , tmsize_t n )
@@ -4219,8 +4189,6 @@ image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tiffio.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L602)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4327,8 +4295,8 @@ image\tiff\libtiff\TIFFScanlineSize64(input_tif)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `@` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg2` | `@` | Указатель приложения, сохраняемый в именованной записи клиентских данных. † |
+| `arg3` | `const_char_ptr` | Имя записи клиентских данных данного дескриптора TIFF. † |
 
 ```c
 extern void TIFFSetClientInfo ( TIFF * , void * , const char * )
@@ -4357,7 +4325,7 @@ image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `thandle_t` | — |
+| `arg2` | `thandle_t` | Новый клиентский дескриптор ввода-вывода, сохраняемый в объекте TIFF. † |
 
 **Тип результата LMX:** `thandle_t`.
 
@@ -4390,7 +4358,7 @@ image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `tdir_t` | — |
+| `arg2` | `tdir_t` | Индекс каталога, который требуется сделать текущим; нумерация начинается с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4422,7 +4390,7 @@ image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFErrorHandler` | — |
+| `arg1` | `TIFFErrorHandler` | Устанавливаемая функция обработки ошибок или предупреждений; нулевой указатель отключает этот обработчик. † |
 
 **Тип результата LMX:** `TIFFErrorHandler`.
 
@@ -4440,9 +4408,7 @@ image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L506)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L506) · [tif_error.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_error.c#L32)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4454,7 +4420,7 @@ image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFErrorHandlerExt` | — |
+| `arg1` | `TIFFErrorHandlerExt` | Устанавливаемая функция обработки ошибок или предупреждений; нулевой указатель отключает этот обработчик. † |
 
 **Тип результата LMX:** `TIFFErrorHandlerExt`.
 
@@ -4472,9 +4438,7 @@ image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L507)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L507) · [tif_error.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_error.c#L39)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4487,7 +4451,7 @@ image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Идентификатор тега TIFF, выбирающий поле. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -4502,7 +4466,7 @@ extern int TIFFSetField ( TIFF * , uint32_t , ... )
 
 **Форма вызова `TIFFSetField`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [tiffio.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L453)
+Источник: [tiffio.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L453) · [tif_dir.c:1167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dir.c#L1167)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4515,7 +4479,7 @@ extern int TIFFSetField ( TIFF * , uint32_t , ... )
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Новое имя файла, используемое дескриптором TIFF. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4548,7 +4512,7 @@ image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Новый файловый дескриптор, сохраняемый в дескрипторе TIFF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4581,7 +4545,7 @@ image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Новый низкоуровневый режим доступа к файлу. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4614,7 +4578,7 @@ image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `uint64_t` | — |
+| `arg2` | `uint64_t` | Байтовое смещение в файле каталога, который нужно прочитать или выбрать. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4646,7 +4610,7 @@ image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFExtendProc` | — |
+| `arg1` | `TIFFExtendProc` | Функция регистрации дополнительных полей TIFF при инициализации каталога. † |
 
 **Тип результата LMX:** `TIFFExtendProc`.
 
@@ -4664,9 +4628,7 @@ image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L556)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L556) · [tif_dir.c:1716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dir.c#L1716)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4678,7 +4640,7 @@ image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFErrorHandler` | — |
+| `arg1` | `TIFFErrorHandler` | Устанавливаемая функция обработки ошибок или предупреждений; нулевой указатель отключает этот обработчик. † |
 
 **Тип результата LMX:** `TIFFErrorHandler`.
 
@@ -4696,9 +4658,7 @@ image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L508)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L508) · [tif_warning.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_warning.c#L32)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4710,7 +4670,7 @@ image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFErrorHandlerExt` | — |
+| `arg1` | `TIFFErrorHandlerExt` | Устанавливаемая функция обработки ошибок или предупреждений; нулевой указатель отключает этот обработчик. † |
 
 **Тип результата LMX:** `TIFFErrorHandlerExt`.
 
@@ -4728,9 +4688,7 @@ image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L509)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L509) · [tif_warning.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_warning.c#L39)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4743,7 +4701,7 @@ image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `off` | `toff_t` | — |
+| `off` | `toff_t` | Байтовое смещение в файле для последующей записи закодированных данных. † |
 
 ```c
 extern void TIFFSetWriteOffset ( TIFF * tif , toff_t off )
@@ -4867,8 +4825,8 @@ image\tiff\libtiff\TIFFStripSize64(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dp` | `@double` | — |
-| `n` | `tmsize_t` | — |
+| `dp` | `@double` | Значение или массив, порядок байтов которого меняется на месте. † |
+| `n` | `tmsize_t` | Количество элементов массива, порядок байтов которых изменяется. † |
 
 ```c
 extern void TIFFSwabArrayOfDouble ( double * dp , tmsize_t n )
@@ -4886,8 +4844,6 @@ image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
 
 Источник: [tiffio.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L601)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
 
@@ -4898,8 +4854,8 @@ image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@float` | — |
-| `n` | `tmsize_t` | — |
+| `fp` | `@float` | Значение или массив, порядок байтов которого меняется на месте. † |
+| `n` | `tmsize_t` | Количество элементов массива, порядок байтов которых изменяется. † |
 
 ```c
 extern void TIFFSwabArrayOfFloat ( float * fp , tmsize_t n )
@@ -4917,8 +4873,6 @@ image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
 
 Источник: [tiffio.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L600)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
 
@@ -4929,8 +4883,8 @@ image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lp` | `@uint32_t` | — |
-| `n` | `tmsize_t` | — |
+| `lp` | `@uint32_t` | Значение или массив, порядок байтов которого меняется на месте. † |
+| `n` | `tmsize_t` | Количество элементов массива, порядок байтов которых изменяется. † |
 
 ```c
 extern void TIFFSwabArrayOfLong ( uint32_t * lp , tmsize_t n )
@@ -4948,8 +4902,6 @@ image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
 
 Источник: [tiffio.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L598)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
 
@@ -4960,8 +4912,8 @@ image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lp` | `@uint64_t` | — |
-| `n` | `tmsize_t` | — |
+| `lp` | `@uint64_t` | Значение или массив, порядок байтов которого меняется на месте. † |
+| `n` | `tmsize_t` | Количество элементов массива, порядок байтов которых изменяется. † |
 
 ```c
 extern void TIFFSwabArrayOfLong8 ( uint64_t * lp , tmsize_t n )
@@ -4979,8 +4931,6 @@ image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
 
 Источник: [tiffio.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L599)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
 
@@ -4991,8 +4941,8 @@ image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wp` | `@uint16_t` | — |
-| `n` | `tmsize_t` | — |
+| `wp` | `@uint16_t` | Значение или массив, порядок байтов которого меняется на месте. † |
+| `n` | `tmsize_t` | Количество элементов массива, порядок байтов которых изменяется. † |
 
 ```c
 extern void TIFFSwabArrayOfShort ( uint16_t * wp , tmsize_t n )
@@ -5010,8 +4960,6 @@ image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
 
 Источник: [tiffio.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L596)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
 
@@ -5022,8 +4970,8 @@ image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tp` | `@uint8_t` | — |
-| `n` | `tmsize_t` | — |
+| `tp` | `@uint8_t` | Значение или массив, порядок байтов которого меняется на месте. † |
+| `n` | `tmsize_t` | Количество трёхбайтовых элементов, в которых меняются местами первый и третий байты. † |
 
 ```c
 extern void TIFFSwabArrayOfTriples ( uint8_t * tp , tmsize_t n )
@@ -5039,9 +4987,7 @@ image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L597)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L597) · [tif_swab.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L99)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5053,7 +4999,7 @@ image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@double` | — |
+| `arg1` | `@double` | Значение или массив, порядок байтов которого меняется на месте. † |
 
 ```c
 extern void TIFFSwabDouble ( double * )
@@ -5069,9 +5015,7 @@ image\tiff\libtiff\TIFFSwabDouble(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L595)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L595) · [tif_swab.c:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L201)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5083,7 +5027,7 @@ image\tiff\libtiff\TIFFSwabDouble(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@float` | — |
+| `arg1` | `@float` | Значение или массив, порядок байтов которого меняется на месте. † |
 
 ```c
 extern void TIFFSwabFloat ( float * )
@@ -5099,9 +5043,7 @@ image\tiff\libtiff\TIFFSwabFloat(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L594)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L594) · [tif_swab.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L165)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5113,7 +5055,7 @@ image\tiff\libtiff\TIFFSwabFloat(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@uint32_t` | — |
+| `arg1` | `@uint32_t` | Значение или массив, порядок байтов которого меняется на месте. † |
 
 ```c
 extern void TIFFSwabLong ( uint32_t * )
@@ -5129,9 +5071,7 @@ image\tiff\libtiff\TIFFSwabLong(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L592)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L592) · [tif_swab.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L45)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5143,7 +5083,7 @@ image\tiff\libtiff\TIFFSwabLong(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@uint64_t` | — |
+| `arg1` | `@uint64_t` | Значение или массив, порядок байтов которого меняется на месте. † |
 
 ```c
 extern void TIFFSwabLong8 ( uint64_t * )
@@ -5159,9 +5099,7 @@ image\tiff\libtiff\TIFFSwabLong8(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L593)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L593) · [tif_swab.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L60)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5173,7 +5111,7 @@ image\tiff\libtiff\TIFFSwabLong8(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@uint16_t` | — |
+| `arg1` | `@uint16_t` | Значение или массив, порядок байтов которого меняется на месте. † |
 
 ```c
 extern void TIFFSwabShort ( uint16_t * )
@@ -5193,7 +5131,7 @@ image\tiff\libtiff\TIFFSwabShort(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tif_swab.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L25) · [tiffio.h:591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L591)
+Источник: [tif_swab.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L25) · [tiffio.h:591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L591) · [tif_swab.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L33)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5329,7 +5267,7 @@ image\tiff\libtiff\TIFFTileSize64(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@TIFFCodec` | — |
+| `arg1` | `@TIFFCodec` | Запись кодека, полученная от TIFFRegisterCODEC и теперь удаляемая. † |
 
 ```c
 extern void TIFFUnRegisterCODEC ( TIFFCodec * )
@@ -5345,9 +5283,7 @@ image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L318)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L318) · [tif_compress.c:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_compress.c#L256)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5360,7 +5296,7 @@ image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `tdir_t` | — |
+| `arg2` | `tdir_t` | Номер удаляемого каталога в основной цепочке; нумерация начинается с единицы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5393,7 +5329,7 @@ image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Идентификатор тега TIFF, выбирающий поле. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5426,7 +5362,7 @@ image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `tag` | `uint32_t` | — |
+| `tag` | `uint32_t` | Идентификатор тега TIFF, выбирающий поле. † |
 | `ap` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `int`.
@@ -5460,7 +5396,7 @@ image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `tag` | `uint32_t` | — |
+| `tag` | `uint32_t` | Идентификатор тега TIFF, выбирающий поле. † |
 | `ap` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `int`.
@@ -5496,7 +5432,7 @@ image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Идентификатор тега TIFF, выбирающий поле. † |
 | `arg3` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `int`.
@@ -5530,7 +5466,7 @@ image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `nrows` | `uint32_t` | — |
+| `nrows` | `uint32_t` | Количество строк изображения для вычисления размера полосы или плитки в байтах. † |
 
 **Тип результата LMX:** `tmsize_t`.
 
@@ -5561,7 +5497,7 @@ image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `nrows` | `uint32_t` | — |
+| `nrows` | `uint32_t` | Количество строк изображения для вычисления размера полосы или плитки в байтах. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -5594,7 +5530,7 @@ image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `nrows` | `uint32_t` | — |
+| `nrows` | `uint32_t` | Количество строк изображения для вычисления размера полосы или плитки в байтах. † |
 
 **Тип результата LMX:** `tmsize_t`.
 
@@ -5625,7 +5561,7 @@ image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `nrows` | `uint32_t` | — |
+| `nrows` | `uint32_t` | Количество строк изображения для вычисления размера полосы или плитки в байтах. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -5657,8 +5593,8 @@ image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | Имя модуля, добавляемое к диагностическому сообщению. † |
+| `arg2` | `const_char_ptr` | Строка форматирования диагностического сообщения в стиле printf. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -5671,7 +5607,7 @@ extern void TIFFWarning ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( (
 
 **Форма вызова `TIFFWarning`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [tiffio.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L502)
+Источник: [tiffio.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L502) · [tif_warning.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_warning.c#L46)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5683,9 +5619,9 @@ extern void TIFFWarning ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( (
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `thandle_t` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg1` | `thandle_t` | Клиентский дескриптор, передаваемый расширенному обработчику диагностики. † |
+| `arg2` | `const_char_ptr` | Имя модуля, добавляемое к диагностическому сообщению. † |
+| `arg3` | `const_char_ptr` | Строка форматирования диагностического сообщения в стиле printf. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -5698,7 +5634,7 @@ extern void TIFFWarningExt ( thandle_t , const char * , const char * , ... ) TIF
 
 **Форма вызова `TIFFWarningExt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [tiffio.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L504)
+Источник: [tiffio.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L504) · [tif_warning.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_warning.c#L63)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5711,8 +5647,8 @@ extern void TIFFWarningExt ( thandle_t , const char * , const char * , ... ) TIF
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Имя модуля, добавляемое к диагностическому сообщению. † |
+| `arg3` | `const_char_ptr` | Строка форматирования диагностического сообщения в стиле printf. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -5725,7 +5661,7 @@ extern void TIFFWarningExtR ( TIFF * , const char * , const char * , ... ) TIFF_
 
 **Форма вызова `TIFFWarningExtR`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [tiffio.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L511)
+Источник: [tiffio.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L511) · [tif_warning.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_warning.c#L80)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5738,8 +5674,8 @@ extern void TIFFWarningExtR ( TIFF * , const char * , const char * , ... ) TIFF_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `bp` | `@` | — |
-| `size` | `tmsize_t` | — |
+| `bp` | `@` | Предоставленный вызывающей стороной буфер сырых данных либо нулевой указатель для выделения буфера библиотекой. † |
+| `size` | `tmsize_t` | Размер буфера сырых данных в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5772,8 +5708,8 @@ image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `int` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg2` | `int` | Признак записи плиток вместо полос или строк развёртки. † |
+| `arg3` | `const_char_ptr` | Имя вызывающего модуля для сообщений об ошибках проверки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5806,7 +5742,7 @@ image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `arg2` | `@uint64_t` | — |
+| `arg2` | `@uint64_t` | Место возврата байтового смещения записанного каталога в файле. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5869,9 +5805,9 @@ image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `strip` | `uint32_t` | — |
-| `data` | `@` | — |
-| `cc` | `tmsize_t` | — |
+| `strip` | `uint32_t` | Индекс полосы изображения, к которой выполняется обращение. † |
+| `data` | `@` | Буфер данных полосы или плитки для записи; функции WriteEncoded сжимают эти входные данные. † |
+| `cc` | `tmsize_t` | Количество входных байтов для записи или кодирования. † |
 
 **Тип результата LMX:** `tmsize_t`.
 
@@ -5906,9 +5842,9 @@ image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `tile` | `uint32_t` | — |
-| `data` | `@` | — |
-| `cc` | `tmsize_t` | — |
+| `tile` | `uint32_t` | Индекс плитки изображения, к которой выполняется обращение. † |
+| `data` | `@` | Буфер данных полосы или плитки для записи; функции WriteEncoded сжимают эти входные данные. † |
+| `cc` | `tmsize_t` | Количество входных байтов для записи или кодирования. † |
 
 **Тип результата LMX:** `tmsize_t`.
 
@@ -5943,9 +5879,9 @@ image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `strip` | `uint32_t` | — |
-| `data` | `@` | — |
-| `cc` | `tmsize_t` | — |
+| `strip` | `uint32_t` | Индекс полосы изображения, к которой выполняется обращение. † |
+| `data` | `@` | Буфер данных полосы или плитки для записи; функции WriteEncoded сжимают эти входные данные. † |
+| `cc` | `tmsize_t` | Количество входных байтов для записи или кодирования. † |
 
 **Тип результата LMX:** `tmsize_t`.
 
@@ -5980,9 +5916,9 @@ image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `tile` | `uint32_t` | — |
-| `data` | `@` | — |
-| `cc` | `tmsize_t` | — |
+| `tile` | `uint32_t` | Индекс плитки изображения, к которой выполняется обращение. † |
+| `data` | `@` | Буфер данных полосы или плитки для записи; функции WriteEncoded сжимают эти входные данные. † |
+| `cc` | `tmsize_t` | Количество входных байтов для записи или кодирования. † |
 
 **Тип результата LMX:** `tmsize_t`.
 
@@ -6017,9 +5953,9 @@ image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `buf` | `@` | — |
-| `row` | `uint32_t` | — |
-| `sample` | `uint16_t` | — |
+| `buf` | `@` | Буфер пикселей строки развёртки или плитки для кодирования и записи. † |
+| `row` | `uint32_t` | Строка изображения для выбора строки развёртки, полосы или плитки. † |
+| `sample` | `uint16_t` | Индекс плоскости отсчётов для изображения с раздельными плоскостями. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6050,11 +5986,11 @@ image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tif` | `@TIFF` | Дескриптор файла TIFF и состояние его каталога и кодека. † |
-| `buf` | `@` | — |
-| `x` | `uint32_t` | — |
-| `y` | `uint32_t` | — |
-| `z` | `uint32_t` | — |
-| `s` | `uint16_t` | — |
+| `buf` | `@` | Буфер пикселей строки развёртки или плитки для кодирования и записи. † |
+| `x` | `uint32_t` | Горизонтальная координата пикселя для выбора плитки. † |
+| `y` | `uint32_t` | Вертикальная координата пикселя для выбора плитки. † |
+| `z` | `uint32_t` | Координата глубины для выбора плитки объёмного изображения. † |
+| `s` | `uint16_t` | Индекс плоскости отсчётов для изображения с раздельными плоскостями. † |
 
 **Тип результата LMX:** `tmsize_t`.
 
@@ -6086,13 +6022,13 @@ image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@TIFFCIELabToRGB` | — |
-| `arg2` | `float` | — |
-| `arg3` | `float` | — |
-| `arg4` | `float` | — |
-| `arg5` | `@uint32_t` | — |
-| `arg6` | `@uint32_t` | — |
-| `arg7` | `@uint32_t` | — |
+| `arg1` | `@TIFFCIELabToRGB` | Инициализированное состояние преобразования XYZ в RGB устройства. † |
+| `arg2` | `float` | Входная компонента X пространства CIE XYZ. † |
+| `arg3` | `float` | Входная компонента Y пространства CIE XYZ. † |
+| `arg4` | `float` | Входная компонента Z пространства CIE XYZ. † |
+| `arg5` | `@uint32_t` | Место возврата красной компоненты. † |
+| `arg6` | `@uint32_t` | Место возврата зелёной компоненты. † |
+| `arg7` | `@uint32_t` | Место возврата синей компоненты. † |
 
 ```c
 extern void TIFFXYZToRGB ( TIFFCIELabToRGB * , float , float , float , uint32_t * , uint32_t * , uint32_t * )
@@ -6110,7 +6046,7 @@ image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tif_color.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L86) · [tiffio.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L641)
+Источник: [tif_color.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L86) · [tiffio.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L641) · [tif_color.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L89)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6122,9 +6058,9 @@ image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@TIFFYCbCrToRGB` | — |
-| `arg2` | `@float` | — |
-| `arg3` | `@float` | — |
+| `arg1` | `@TIFFYCbCrToRGB` | Инициализируемое состояние преобразования с памятью таблиц, предоставленное вызывающей стороной. † |
+| `arg2` | `@float` | Коэффициенты яркости красной, зелёной и синей компонент для преобразования YCbCr. † |
+| `arg3` | `@float` | Опорные чёрные и белые значения для Y, Cb и Cr. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6150,7 +6086,7 @@ image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tif_color.c:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L235) · [tiffio.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L644)
+Источник: [tif_color.c:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L235) · [tiffio.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L644) · [tif_color.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L251)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6162,13 +6098,13 @@ image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@TIFFYCbCrToRGB` | — |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `int32_t` | — |
-| `arg4` | `int32_t` | — |
-| `arg5` | `@uint32_t` | — |
-| `arg6` | `@uint32_t` | — |
-| `arg7` | `@uint32_t` | — |
+| `arg1` | `@TIFFYCbCrToRGB` | Инициализированное состояние преобразования YCbCr в RGB. † |
+| `arg2` | `uint32_t` | Входной отсчёт яркости Y. † |
+| `arg3` | `int32_t` | Входной цветоразностный отсчёт Cb. † |
+| `arg4` | `int32_t` | Входной цветоразностный отсчёт Cr. † |
+| `arg5` | `@uint32_t` | Место возврата красной компоненты. † |
+| `arg6` | `@uint32_t` | Место возврата зелёной компоненты. † |
+| `arg7` | `@uint32_t` | Место возврата синей компоненты. † |
 
 ```c
 extern void TIFFYCbCrtoRGB ( TIFFYCbCrToRGB * , uint32_t , int32_t , int32_t , uint32_t * , uint32_t * , uint32_t * )
@@ -6184,9 +6120,7 @@ image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L645)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L645) · [tif_color.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L199)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6198,8 +6132,8 @@ image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@float` | — |
-| `arg2` | `@uint8_t` | — |
+| `arg1` | `@float` | Входной массив трёх компонент CIE XYZ. † |
+| `arg2` | `@uint8_t` | Выходной массив трёх 8-битных компонент RGB. † |
 
 ```c
 extern void XYZtoRGB24 ( float * , uint8_t * )
@@ -6215,9 +6149,7 @@ image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L618)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L618) · [tif_luv.c:858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L858)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6229,9 +6161,9 @@ image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@double` | — |
-| `arg2` | `@double` | — |
-| `arg3` | `int` | — |
+| `arg1` | `@double` | Место возврата декодированной координаты цветности u′. † |
+| `arg2` | `@double` | Место возврата декодированной координаты цветности v′. † |
+| `arg3` | `int` | Квантованный индекс цветности для декодирования. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6249,9 +6181,7 @@ image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L619)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L619) · [tif_luv.c:993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L993)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6263,9 +6193,9 @@ image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `double` | — |
-| `arg2` | `double` | — |
-| `arg3` | `int` | — |
+| `arg1` | `double` | Входная координата цветности CIE u′ для кодирования. † |
+| `arg2` | `double` | Входная координата цветности CIE v′ для кодирования. † |
+| `arg3` | `int` | Метод кодирования SGILOG, выбирающий квантование с дизерингом или без него. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6283,8 +6213,6 @@ image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tiffio.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L631)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tiffio.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L631) · [tif_luv.c:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L962)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)

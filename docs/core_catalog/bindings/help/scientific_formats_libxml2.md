@@ -15,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_htmlElemDesc` | — |
-| `arg2` | `@const_xmlChar` | — |
-| `arg3` | `int` | — |
+| `arg1` | `@const_htmlElemDesc` | Former element description slot; this deprecated compatibility stub ignores it and always returns HTML_VALID. † |
+| `arg2` | `@const_xmlChar` | Former attribute name slot; this deprecated compatibility stub ignores it and always returns HTML_VALID. † |
+| `arg3` | `int` | Former legacy-attribute allowance flag slot; this deprecated compatibility stub ignores it and always returns HTML_VALID. † |
 
 **LMX result type:** `XML_DEPRECATED_htmlStatus`.
 
@@ -37,7 +37,7 @@ document\html\libxml2\htmlAttrAllowed(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [HTMLparser.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L380) · [HTMLparser.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L384)
+Source: [HTMLparser.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L380) · [HTMLparser.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L384) · [HTMLparser.c:5457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5457)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -576,10 +576,10 @@ Source: [SAX2.c:2833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@xmlOutputBuffer` | — |
-| `cur` | `@xmlDoc` | — |
-| `encoding` | `const_char_ptr` | — |
-| `format` | `int` | — |
+| `buf` | `@xmlOutputBuffer` | XML/HTML output sink combining a byte buffer, encoding conversion and write/close callbacks. † |
+| `cur` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `encoding` | `const_char_ptr` | Character-encoding name used for serialization of the XML/HTML output. † |
+| `format` | `int` | Whether to enable formatted/indented document output. † |
 
 ```c
 XMLPUBFUN void htmlDocContentDumpFormatOutput ( xmlOutputBuffer * buf , xmlDoc * cur , const char * encoding , int format )
@@ -597,8 +597,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [HTMLtree.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L104)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -609,9 +607,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@xmlOutputBuffer` | — |
-| `cur` | `@xmlDoc` | — |
-| `encoding` | `const_char_ptr` | — |
+| `buf` | `@xmlOutputBuffer` | XML/HTML output sink combining a byte buffer, encoding conversion and write/close callbacks. † |
+| `cur` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `encoding` | `const_char_ptr` | Character-encoding name used for serialization of the XML/HTML output. † |
 
 ```c
 XMLPUBFUN void htmlDocContentDumpOutput ( xmlOutputBuffer * buf , xmlDoc * cur , const char * encoding )
@@ -628,8 +626,6 @@ document\html\libxml2\htmlDocContentDumpOutput(input_buf input_cur input_encodin
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [HTMLtree.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L100)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -755,8 +751,8 @@ Source: [HTMLtree.c:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_htmlElemDesc` | — |
-| `arg2` | `@const_xmlChar` | — |
+| `arg1` | `@const_htmlElemDesc` | Former parent-element description slot; this deprecated compatibility stub ignores it and always returns 1. † |
+| `arg2` | `@const_xmlChar` | Former child element name slot; this deprecated compatibility stub ignores it and always returns 1. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -774,9 +770,7 @@ document\html\libxml2\htmlElementAllowedHere(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [HTMLparser.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L386)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [HTMLparser.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L386) · [HTMLparser.c:5430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5430)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -788,8 +782,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_htmlElemDesc` | — |
-| `arg2` | `@const_htmlElemDesc` | — |
+| `arg1` | `@const_htmlElemDesc` | Former parent-element description slot; this deprecated compatibility stub ignores it and always returns HTML_VALID. † |
+| `arg2` | `@const_htmlElemDesc` | Former child-element description slot; this deprecated compatibility stub ignores it and always returns HTML_VALID. † |
 
 **LMX result type:** `XML_DEPRECATED_htmlStatus`.
 
@@ -807,9 +801,7 @@ document\html\libxml2\htmlElementStatusHere(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [HTMLparser.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L388)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [HTMLparser.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L388) · [HTMLparser.c:5443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5443)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -1381,10 +1373,10 @@ Source: [HTMLtree.c:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@FILE` | C file stream used by the operation. † |
-| `doc` | `@xmlDoc` | — |
-| `cur` | `@xmlNode` | — |
-| `encoding` | `const_char_ptr` | — |
-| `format` | `int` | — |
+| `doc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `cur` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
+| `encoding` | `const_char_ptr` | Character-encoding name used for serialization of the XML/HTML output. † |
+| `format` | `int` | Whether to enable formatted/indented document output. † |
 
 **LMX result type:** `int`.
 
@@ -1414,11 +1406,11 @@ Source: [HTMLtree.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@xmlOutputBuffer` | — |
-| `doc` | `@xmlDoc` | — |
-| `cur` | `@xmlNode` | — |
-| `encoding` | `const_char_ptr` | — |
-| `format` | `int` | — |
+| `buf` | `@xmlOutputBuffer` | XML/HTML output sink combining a byte buffer, encoding conversion and write/close callbacks. † |
+| `doc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `cur` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
+| `encoding` | `const_char_ptr` | Character-encoding name used for serialization of the XML/HTML output. † |
+| `format` | `int` | Whether to enable formatted/indented document output. † |
 
 ```c
 XMLPUBFUN void htmlNodeDumpFormatOutput ( xmlOutputBuffer * buf , xmlDoc * doc , xmlNode * cur , const char * encoding , int format )
@@ -1436,8 +1428,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [HTMLtree.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L94)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -1448,10 +1438,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@xmlOutputBuffer` | — |
-| `doc` | `@xmlDoc` | — |
-| `cur` | `@xmlNode` | — |
-| `encoding` | `const_char_ptr` | — |
+| `buf` | `@xmlOutputBuffer` | XML/HTML output sink combining a byte buffer, encoding conversion and write/close callbacks. † |
+| `doc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `cur` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
+| `encoding` | `const_char_ptr` | Character-encoding name used for serialization of the XML/HTML output. † |
 
 ```c
 XMLPUBFUN void htmlNodeDumpOutput ( xmlOutputBuffer * buf , xmlDoc * doc , xmlNode * cur , const char * encoding )
@@ -1469,8 +1459,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [HTMLtree.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L89)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -1481,8 +1469,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@xmlNode` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
+| `arg2` | `int` | Former legacy-element allowance flag slot; this deprecated compatibility stub ignores it and always returns HTML_VALID. † |
 
 **LMX result type:** `XML_DEPRECATED_htmlStatus`.
 
@@ -1500,9 +1488,7 @@ document\html\libxml2\htmlNodeStatus(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [HTMLparser.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L390)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [HTMLparser.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L390) · [HTMLparser.c:5472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5472)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -1514,7 +1500,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@htmlParserCtxt` | — |
+| `ctxt` | `@htmlParserCtxt` | Parser context tracking the input stream, current document/tree construction, parsing options and error state. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -1533,8 +1519,6 @@ document\html\libxml2\htmlParseCharRef(input_ctxt)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [HTMLparser.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L135)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -1697,8 +1681,8 @@ Source: [HTMLparser.c:4299](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@htmlParserCtxt` | — |
-| `str` | `@@const_xmlChar` | — |
+| `ctxt` | `@htmlParserCtxt` | Parser context tracking the input stream, current document/tree construction, parsing options and error state. † |
+| `str` | `@@const_xmlChar` | Receives the parsed entity-reference name. † |
 
 **LMX result type:** `@XML_DEPRECATED_const_htmlEntityDesc`.
 
@@ -1717,8 +1701,6 @@ document\html\libxml2\htmlParseEntityRef(input_ctxt input_str)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [HTMLparser.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L131)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -3385,10 +3367,10 @@ Source: [xmlIO.c:1311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@xmlBuffer` | — |
-| `doc` | `@xmlDoc` | — |
-| `attr` | `@xmlAttr` | — |
-| `string` | `@const_xmlChar` | — |
+| `buf` | `@xmlBuffer` | Growable byte buffer with its contents, used length and allocation policy. † |
+| `doc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `attr` | `@xmlAttr` | XML attribute node containing its name, namespace and value text. † |
+| `string` | `@const_xmlChar` | Attribute-value text to escape into the serialization buffer. † |
 
 ```c
 XMLPUBFUN void xmlAttrSerializeTxtContent ( xmlBuffer * buf , xmlDoc * doc , xmlAttr * attr , const xmlChar * string )
@@ -3405,8 +3387,6 @@ document\xml\libxml2\xmlAttrSerializeTxtContent(input_buf input_doc input_attr i
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tree.h:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1310)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -4772,8 +4752,8 @@ Source: [buf.c:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@xmlBuffer` | — |
-| `scheme` | `xmlBufferAllocationScheme` | — |
+| `buf` | `@xmlBuffer` | Growable byte buffer with its contents, used length and allocation policy. † |
+| `scheme` | `xmlBufferAllocationScheme` | Buffer growth/allocation strategy used by libxml. † |
 
 ```c
 XMLPUBFUN void xmlBufferSetAllocationScheme ( xmlBuffer * buf , xmlBufferAllocationScheme scheme )
@@ -4790,8 +4770,6 @@ document\xml\libxml2\xmlBufferSetAllocationScheme(input_buf input_scheme)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tree.h:1546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1546)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -6367,8 +6345,8 @@ Source: [xmlIO.c:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlParserCtxt` | — |
-| `ret` | `@xmlParserInput` | — |
+| `ctxt` | `@xmlParserCtxt` | Parser context tracking the input stream, current document/tree construction, parsing options and error state. † |
+| `ret` | `@xmlParserInput` | Parser input stream with its byte buffer, current position, encoding and source location. † |
 
 **LMX result type:** `@XML_DEPRECATED_xmlParserInput`.
 
@@ -6387,8 +6365,6 @@ document\xml\libxml2\xmlCheckHTTPInput(input_ctxt input_ret)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xmlIO.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L322)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -7040,9 +7016,9 @@ Source: [valid.c:1817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `int` | — |
-| `out` | `@xmlChar` | — |
-| `val` | `int` | — |
+| `len` | `int` | Legacy encoded-character length parameter for the character-copy API. † |
+| `out` | `@xmlChar` | Destination for the UTF-8 bytes encoding the supplied character. † |
+| `val` | `int` | Unicode character value to encode. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -7061,8 +7037,6 @@ document\xml\libxml2\xmlCopyChar(input_len input_out input_val)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [parserInternals.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L533)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -9866,14 +9840,14 @@ Source: [tree.c:8731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlDOMWrapCtxt` | — |
-| `sourceDoc` | `@xmlDoc` | — |
-| `node` | `@xmlNode` | — |
-| `clonedNode` | `@@xmlNode` | — |
-| `destDoc` | `@xmlDoc` | — |
-| `destParent` | `@xmlNode` | — |
-| `deep` | `int` | — |
-| `options` | `int` | — |
+| `ctxt` | `@xmlDOMWrapCtxt` | DOM wrapper context used when cloning, removing or reconciling nodes across documents and namespaces. † |
+| `sourceDoc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `node` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
+| `clonedNode` | `@@xmlNode` | Receives the cloned node created for the destination document. † |
+| `destDoc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `destParent` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
+| `deep` | `int` | Whether to clone the descendants as well as the selected node. † |
+| `options` | `int` | Flags controlling this DOM node/namespace reconciliation operation. † |
 
 **LMX result type:** `int`.
 
@@ -9892,8 +9866,6 @@ document\xml\libxml2\xmlDOMWrapCloneNode(input_ctxt input_sourceDoc input_node i
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tree.h:1453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1453)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -9967,9 +9939,9 @@ Source: [tree.c:6927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlDOMWrapCtxt` | — |
-| `elem` | `@xmlNode` | — |
-| `options` | `int` | — |
+| `ctxt` | `@xmlDOMWrapCtxt` | DOM wrapper context used when cloning, removing or reconciling nodes across documents and namespaces. † |
+| `elem` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
+| `options` | `int` | Flags controlling this DOM node/namespace reconciliation operation. † |
 
 **LMX result type:** `int`.
 
@@ -9989,8 +9961,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tree.h:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1437)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -10001,10 +9971,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlDOMWrapCtxt` | — |
-| `doc` | `@xmlDoc` | — |
-| `node` | `@xmlNode` | — |
-| `options` | `int` | — |
+| `ctxt` | `@xmlDOMWrapCtxt` | DOM wrapper context used when cloning, removing or reconciling nodes across documents and namespaces. † |
+| `doc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `node` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
+| `options` | `int` | Flags controlling this DOM node/namespace reconciliation operation. † |
 
 **LMX result type:** `int`.
 
@@ -10023,8 +9993,6 @@ document\xml\libxml2\xmlDOMWrapRemoveNode(input_ctxt input_doc input_node input_
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tree.h:1448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1448)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -10926,9 +10894,9 @@ Source: [dict.c:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hinstDLL` | `@` | — |
-| `fdwReason` | `ulong` | — |
-| `lpvReserved` | `@` | — |
+| `hinstDLL` | `@` | Windows DLL module-instance callback parameter; this entry point does not use it. † |
+| `fdwReason` | `ulong` | Windows DLL notification reason, such as process or thread attachment/detachment. † |
+| `lpvReserved` | `@` | Reserved Windows DLL callback parameter; unused by this entry point. † |
 
 **LMX result type:** `int`.
 
@@ -10947,8 +10915,6 @@ document\xml\libxml2\xmlDllMain(input_hinstDLL input_fdwReason input_lpvReserved
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [threads.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/threads.h#L70)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -11698,7 +11664,7 @@ Source: [entities.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@const_xmlDoc` | — |
+| `doc` | `@const_xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
 | `input` | `@const_xmlChar` | Input data consumed by the operation. † |
 
 **LMX result type:** `@xmlChar`.
@@ -13794,9 +13760,9 @@ Source: [tree.c:5578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@const_xmlDoc` | — |
-| `node` | `@const_xmlNode` | — |
-| `out` | `@@@xmlNs` | — |
+| `doc` | `@const_xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `node` | `@const_xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
+| `out` | `@@@xmlNs` | Receives the namespace declaration list in scope for the selected node. † |
 
 **LMX result type:** `int`.
 
@@ -13815,8 +13781,6 @@ document\xml\libxml2\xmlGetNsListSafe(input_doc input_node input_out)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tree.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1187)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -14540,8 +14504,8 @@ Source: [hash.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `entry` | `@` | — |
-| `name` | `@const_xmlChar` | — |
+| `entry` | `@` | Hash-table payload allocation to release. † |
+| `name` | `@const_xmlChar` | Hash-entry name supplied by the hash deallocator callback interface. † |
 
 ```c
 XMLPUBFUN void xmlHashDefaultDeallocator ( void * entry , const xmlChar * name )
@@ -14558,8 +14522,6 @@ document\xml\libxml2\xmlHashDefaultDeallocator(input_entry input_name)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [hash.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L103)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -15205,7 +15167,7 @@ Source: [hash.c:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@` | — |
+| `context` | `@` | Former HTTP client context slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -15223,9 +15185,7 @@ document\xml\libxml2\xmlIOHTTPClose(input_context)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [xmlIO.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L378)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [xmlIO.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L378) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -15299,8 +15259,8 @@ Source: [xmlIO.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `post_uri` | `const_char_ptr` | — |
-| `compression` | `int` | — |
+| `post_uri` | `const_char_ptr` | Former destination URI for the HTTP upload slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
+| `compression` | `int` | Former HTTP upload compression setting slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `@XML_DEPRECATED_void`.
 
@@ -15318,9 +15278,7 @@ document\xml\libxml2\xmlIOHTTPOpenW(input_post_uri input_compression)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [xmlIO.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L368)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [xmlIO.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L368) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -15332,9 +15290,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@` | — |
-| `buffer` | `@char` | — |
-| `len` | `int` | — |
+| `context` | `@` | Former HTTP client context slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
+| `buffer` | `@char` | Former HTTP receive destination slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
+| `len` | `int` | Former receive-buffer capacity in bytes slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -15352,9 +15310,7 @@ document\xml\libxml2\xmlIOHTTPRead(input_context input_buffer input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [xmlIO.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L373)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [xmlIO.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L373) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -16307,7 +16263,7 @@ Source: [tree.c:3220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `val` | `int` | — |
+| `val` | `int` | Whether line-number recording is enabled by default. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -16326,8 +16282,6 @@ document\xml\libxml2\xmlLineNumbersDefault(input_val)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [parser.h:1425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1425)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -17435,9 +17389,9 @@ Source: [encoding.c:963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | — |
-| `file` | `const_char_ptr` | — |
-| `line` | `int` | — |
+| `size` | `size_t` | Requested allocation size in bytes, recorded with source diagnostics. † |
+| `file` | `const_char_ptr` | Source filename attached to the memory/error diagnostic. † |
+| `line` | `int` | Source line number attached to the memory/error diagnostic. † |
 
 **LMX result type:** `@XML_DEPRECATED_void`.
 
@@ -17457,8 +17411,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xmlmemory.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L193)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -17469,9 +17421,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | — |
-| `file` | `const_char_ptr` | — |
-| `line` | `int` | — |
+| `size` | `size_t` | Requested allocation size in bytes, recorded with source diagnostics. † |
+| `file` | `const_char_ptr` | Source filename attached to the memory/error diagnostic. † |
+| `line` | `int` | Source line number attached to the memory/error diagnostic. † |
 
 **LMX result type:** `@XML_DEPRECATED_void`.
 
@@ -17490,8 +17442,6 @@ document\xml\libxml2\xmlMallocLoc(input_size input_file input_line)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xmlmemory.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L187)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -17564,7 +17514,7 @@ Source: [xmlmemory.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fp` | `@FILE` | C file stream used by the operation. † |
-| `nbBytes` | `long` | — |
+| `nbBytes` | `long` | Amount of recent allocated memory to include in the diagnostic display. † |
 
 **LMX result type:** `XML_DEPRECATED_void`.
 
@@ -17766,7 +17716,7 @@ Source: [xmlmemory.c:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fp` | `@FILE` | C file stream used by the operation. † |
-| `nr` | `int` | — |
+| `nr` | `int` | Maximum number of memory-allocation entries to display. † |
 
 **LMX result type:** `XML_DEPRECATED_void`.
 
@@ -17829,8 +17779,8 @@ Source: [xmlmemory.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `file` | `const_char_ptr` | — |
-| `line` | `int` | — |
+| `file` | `const_char_ptr` | Source filename attached to the memory/error diagnostic. † |
+| `line` | `int` | Source line number attached to the memory/error diagnostic. † |
 
 **LMX result type:** `@XML_DEPRECATED_char`.
 
@@ -18022,7 +17972,7 @@ Source: [xmlmodule.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `options` | `int` | — |
+| `options` | `int` | Dynamic-module loading mode flags. † |
 
 **LMX result type:** `@XML_DEPRECATED_xmlModule`.
 
@@ -18153,7 +18103,7 @@ Source: [threads.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Former HTTP client context slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `@XML_DEPRECATED_const_char`.
 
@@ -18171,9 +18121,7 @@ document\xml\libxml2\xmlNanoHTTPAuthHeader(input_ctx)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L69)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nanohttp.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L69) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18215,7 +18163,7 @@ Source: [nanohttp.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Former HTTP client context slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `XML_DEPRECATED_void`.
 
@@ -18233,9 +18181,7 @@ document\xml\libxml2\xmlNanoHTTPClose(input_ctx)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L95)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nanohttp.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L95) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18247,7 +18193,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Former HTTP client context slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -18265,9 +18211,7 @@ document\xml\libxml2\xmlNanoHTTPContentLength(input_ctx)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L75)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nanohttp.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L75) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18279,7 +18223,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Former HTTP client context slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `@XML_DEPRECATED_const_char`.
 
@@ -18297,9 +18241,7 @@ document\xml\libxml2\xmlNanoHTTPEncoding(input_ctx)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L78)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nanohttp.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L78) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18311,9 +18253,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `URL` | `const_char_ptr` | — |
+| `URL` | `const_char_ptr` | Former request/proxy URL slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `contentType` | `@@char` | — |
+| `contentType` | `@@char` | Compatibility output for the Content-Type; this vendored HTTP stub clears a supplied output slot to NULL. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -18331,7 +18273,7 @@ document\xml\libxml2\xmlNanoHTTPFetch(input_URL input_filename input_contentType
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L35)
+Source: [nanohttp.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L35) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18373,12 +18315,12 @@ Source: [nanohttp.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `URL` | `const_char_ptr` | — |
-| `method` | `const_char_ptr` | — |
-| `input` | `const_char_ptr` | — |
-| `contentType` | `@@char` | — |
-| `headers` | `const_char_ptr` | — |
-| `ilen` | `int` | — |
+| `URL` | `const_char_ptr` | Former request/proxy URL slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
+| `method` | `const_char_ptr` | Former HTTP request method slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
+| `input` | `const_char_ptr` | Former HTTP request-body text slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
+| `contentType` | `@@char` | Compatibility output for the Content-Type; this vendored HTTP stub clears a supplied output slot to NULL. † |
+| `headers` | `const_char_ptr` | Former additional HTTP request headers slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
+| `ilen` | `int` | Former request-body length in bytes slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `@XML_DEPRECATED_void`.
 
@@ -18396,9 +18338,7 @@ document\xml\libxml2\xmlNanoHTTPMethod(input_URL input_method input_input input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L40)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nanohttp.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L40) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18410,13 +18350,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `URL` | `const_char_ptr` | — |
-| `method` | `const_char_ptr` | — |
-| `input` | `const_char_ptr` | — |
-| `contentType` | `@@char` | — |
-| `redir` | `@@char` | — |
-| `headers` | `const_char_ptr` | — |
-| `ilen` | `int` | — |
+| `URL` | `const_char_ptr` | Former request/proxy URL slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
+| `method` | `const_char_ptr` | Former HTTP request method slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
+| `input` | `const_char_ptr` | Former HTTP request-body text slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
+| `contentType` | `@@char` | Compatibility output for the Content-Type; this vendored HTTP stub clears a supplied output slot to NULL. † |
+| `redir` | `@@char` | Compatibility output for the redirect URL; this vendored HTTP stub clears a supplied output slot to NULL. † |
+| `headers` | `const_char_ptr` | Former additional HTTP request headers slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
+| `ilen` | `int` | Former request-body length in bytes slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `@XML_DEPRECATED_void`.
 
@@ -18434,9 +18374,7 @@ document\xml\libxml2\xmlNanoHTTPMethodRedir(input_URL input_method input_input i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L48)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nanohttp.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L48) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18448,7 +18386,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Former HTTP client context slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `@XML_DEPRECATED_const_char`.
 
@@ -18466,9 +18404,7 @@ document\xml\libxml2\xmlNanoHTTPMimeType(input_ctx)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L81)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nanohttp.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L81) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18480,8 +18416,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `URL` | `const_char_ptr` | — |
-| `contentType` | `@@char` | — |
+| `URL` | `const_char_ptr` | Former request/proxy URL slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
+| `contentType` | `@@char` | Compatibility output for the Content-Type; this vendored HTTP stub clears a supplied output slot to NULL. † |
 
 **LMX result type:** `@XML_DEPRECATED_void`.
 
@@ -18499,9 +18435,7 @@ document\xml\libxml2\xmlNanoHTTPOpen(input_URL input_contentType)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L57)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nanohttp.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L57) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18513,9 +18447,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `URL` | `const_char_ptr` | — |
-| `contentType` | `@@char` | — |
-| `redir` | `@@char` | — |
+| `URL` | `const_char_ptr` | Former request/proxy URL slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
+| `contentType` | `@@char` | Compatibility output for the Content-Type; this vendored HTTP stub clears a supplied output slot to NULL. † |
+| `redir` | `@@char` | Compatibility output for the redirect URL; this vendored HTTP stub clears a supplied output slot to NULL. † |
 
 **LMX result type:** `@XML_DEPRECATED_void`.
 
@@ -18533,9 +18467,7 @@ document\xml\libxml2\xmlNanoHTTPOpenRedir(input_URL input_contentType input_redi
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L61)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nanohttp.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L61) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18547,9 +18479,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Former HTTP client context slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 | `dest` | `@` | Destination storage for the operation result. † |
-| `len` | `int` | — |
+| `len` | `int` | Former receive-buffer capacity in bytes slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -18567,7 +18499,7 @@ document\xml\libxml2\xmlNanoHTTPRead(input_ctx input_dest input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L84)
+Source: [nanohttp.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L84) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18579,7 +18511,7 @@ Source: [nanohttp.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Former HTTP client context slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `@XML_DEPRECATED_const_char`.
 
@@ -18597,9 +18529,7 @@ document\xml\libxml2\xmlNanoHTTPRedir(input_ctx)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L72)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nanohttp.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L72) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18611,7 +18541,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Former HTTP client context slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -18629,9 +18559,7 @@ document\xml\libxml2\xmlNanoHTTPReturnCode(input_ctx)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L66)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nanohttp.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L66) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18643,7 +18571,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@` | — |
+| `ctxt` | `@` | Former HTTP client context slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
@@ -18662,7 +18590,7 @@ document\xml\libxml2\xmlNanoHTTPSave(input_ctxt input_filename)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L90)
+Source: [nanohttp.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L90) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -18674,7 +18602,7 @@ Source: [nanohttp.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `URL` | `const_char_ptr` | — |
+| `URL` | `const_char_ptr` | Former request/proxy URL slot; this vendored compatibility implementation ignores it because the HTTP client was removed. † |
 
 **LMX result type:** `XML_DEPRECATED_void`.
 
@@ -18692,9 +18620,7 @@ document\xml\libxml2\xmlNanoHTTPScanProxy(input_URL)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nanohttp.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L32)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nanohttp.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L32) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -19654,10 +19580,10 @@ Source: [parserInternals.c:2492](https://github.com/michael0xf/LMX/blob/43981fc2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `url` | `const_char_ptr` | URI or URL identifying the resource used by the operation. † |
-| `ioRead` | `xmlInputReadCallback` | — |
-| `ioClose` | `xmlInputCloseCallback` | — |
-| `ioCtxt` | `@` | — |
-| `flags` | `xmlParserInputFlags` | — |
+| `ioRead` | `xmlInputReadCallback` | Callback supplying the next input bytes to the XML parser. † |
+| `ioClose` | `xmlInputCloseCallback` | Callback closing the custom XML input source. † |
+| `ioCtxt` | `@` | Application input-source state passed to the read/close callbacks. † |
+| `flags` | `xmlParserInputFlags` | Parser input flags controlling interpretation of the custom input source. † |
 
 **LMX result type:** `@xmlParserInput`.
 
@@ -20626,8 +20552,8 @@ Source: [xmlwriter.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@xmlBuffer` | — |
-| `compression` | `int` | — |
+| `buf` | `@xmlBuffer` | Growable byte buffer with its contents, used length and allocation policy. † |
+| `compression` | `int` | Requested output compression level for the selected serialization sink. † |
 
 **LMX result type:** `@xmlTextWriter`.
 
@@ -20647,8 +20573,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xmlwriter.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -20659,8 +20583,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlParserCtxt` | — |
-| `compression` | `int` | — |
+| `ctxt` | `@xmlParserCtxt` | Parser context tracking the input stream, current document/tree construction, parsing options and error state. † |
+| `compression` | `int` | Requested output compression level for the selected serialization sink. † |
 
 **LMX result type:** `@xmlTextWriter`.
 
@@ -20679,8 +20603,6 @@ document\xml\libxml2\xmlNewTextWriterPushParser(input_ctxt input_compression)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xmlwriter.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L43)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -21319,9 +21241,9 @@ Source: [tree.c:6613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@const_xmlDoc` | — |
-| `list` | `@const_xmlNode` | — |
-| `inLine` | `int` | — |
+| `doc` | `@const_xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `list` | `@const_xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
+| `inLine` | `int` | Whether to substitute entity references while assembling the attribute-value text. † |
 
 **LMX result type:** `@xmlChar`.
 
@@ -21340,8 +21262,6 @@ document\xml\libxml2\xmlNodeListGetRawString(input_doc input_list input_inLine)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tree.h:1248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1248)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -21859,9 +21779,9 @@ Source: [xmlIO.c:1767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `URI` | `const_char_ptr` | — |
-| `encoder` | `@xmlCharEncodingHandler` | — |
-| `compression` | `int` | — |
+| `URI` | `const_char_ptr` | Destination URI or filename for serialized XML output. † |
+| `encoder` | `@xmlCharEncodingHandler` | Character-encoding conversion handler for the serialized output. † |
+| `compression` | `int` | Requested output compression level for the selected serialization sink. † |
 
 **LMX result type:** `@xmlOutputBuffer`.
 
@@ -21880,8 +21800,6 @@ document\xml\libxml2\xmlOutputBufferCreateFilename(input_URI input_encoder input
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xmlIO.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L263)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -22563,8 +22481,8 @@ Source: [catalog.c:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlParserCtxt` | — |
-| `cdata` | `int` | — |
+| `ctxt` | `@xmlParserCtxt` | Parser context tracking the input stream, current document/tree construction, parsing options and error state. † |
+| `cdata` | `int` | Whether character parsing is in a CDATA-section context. † |
 
 **LMX result type:** `XML_DEPRECATED_void`.
 
@@ -22583,8 +22501,6 @@ document\xml\libxml2\xmlParseCharData(input_ctxt input_cdata)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [parserInternals.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L356)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -24799,8 +24715,8 @@ Source: [parserInternals.c:3607](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
-| `msg` | `const_char_ptr` | — |
+| `ctx` | `@` | Parser/validation context associated with this diagnostic callback. † |
+| `msg` | `const_char_ptr` | Printf-style diagnostic message for the parser warning/error. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -25416,8 +25332,8 @@ Source: [parserInternals.c:698](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@xmlParserInput` | — |
-| `len` | `int` | — |
+| `in` | `@xmlParserInput` | Parser input stream with its byte buffer, current position, encoding and source location. † |
+| `len` | `int` | Requested additional input size in bytes. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -25547,8 +25463,8 @@ Source: [error.c:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
-| `msg` | `const_char_ptr` | — |
+| `ctx` | `@` | Parser/validation context associated with this diagnostic callback. † |
+| `msg` | `const_char_ptr` | Printf-style diagnostic message for the parser warning/error. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -25573,8 +25489,8 @@ Source: [xmlerror.h:1028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
-| `msg` | `const_char_ptr` | — |
+| `ctx` | `@` | Parser/validation context associated with this diagnostic callback. † |
+| `msg` | `const_char_ptr` | Printf-style diagnostic message for the parser warning/error. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -25599,8 +25515,8 @@ Source: [xmlerror.h:1032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
-| `msg` | `const_char_ptr` | — |
+| `ctx` | `@` | Parser/validation context associated with this diagnostic callback. † |
+| `msg` | `const_char_ptr` | Printf-style diagnostic message for the parser warning/error. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -26183,7 +26099,7 @@ Source: [threads.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tok` | `@xmlRMutex` | — |
+| `tok` | `@xmlRMutex` | Recursive mutex protecting shared libxml state. † |
 
 ```c
 XMLPUBFUN void xmlRMutexUnlock ( xmlRMutex * tok )
@@ -26200,8 +26116,6 @@ document\xml\libxml2\xmlRMutexUnlock(input_tok)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [threads.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/threads.h#L48)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -26833,10 +26747,10 @@ Source: [xmlreader.c:4951](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `@` | — |
-| `size` | `size_t` | — |
-| `file` | `const_char_ptr` | — |
-| `line` | `int` | — |
+| `ptr` | `@` | Existing allocation to resize. † |
+| `size` | `size_t` | Requested allocation size in bytes, recorded with source diagnostics. † |
+| `file` | `const_char_ptr` | Source filename attached to the memory/error diagnostic. † |
+| `line` | `int` | Source line number attached to the memory/error diagnostic. † |
 
 **LMX result type:** `@XML_DEPRECATED_void`.
 
@@ -26855,8 +26769,6 @@ document\xml\libxml2\xmlReallocLoc(input_ptr input_size input_file input_line)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xmlmemory.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L190)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -27390,7 +27302,7 @@ Source: [xmlregexp.c:5542](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `output` | `@FILE` | C file stream used by the operation. † |
-| `regexp` | `@xmlRegexp` | — |
+| `regexp` | `@xmlRegexp` | Compiled XML regular expression whose automaton is being inspected or printed. † |
 
 **LMX result type:** `XML_DEPRECATED_void`.
 
@@ -28333,9 +28245,9 @@ Source: [relaxng.c:10719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlRelaxNGValidCtxt` | — |
-| `doc` | `@xmlDoc` | — |
-| `elem` | `@xmlNode` | — |
+| `ctxt` | `@xmlRelaxNGValidCtxt` | Relax NG validation state with the compiled schema, traversal state and error callbacks. † |
+| `doc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `elem` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
 
 **LMX result type:** `int`.
 
@@ -28355,8 +28267,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [relaxng.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L217)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: RELAX NG](https://en.wikipedia.org/wiki/RELAX_NG) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -28367,9 +28277,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlRelaxNGValidCtxt` | — |
-| `doc` | `@xmlDoc` | — |
-| `elem` | `@xmlNode` | — |
+| `ctxt` | `@xmlRelaxNGValidCtxt` | Relax NG validation state with the compiled schema, traversal state and error callbacks. † |
+| `doc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `elem` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
 
 **LMX result type:** `int`.
 
@@ -28389,8 +28299,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [relaxng.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L213)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: RELAX NG](https://en.wikipedia.org/wiki/RELAX_NG) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -28401,9 +28309,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlRelaxNGValidCtxt` | — |
-| `data` | `@const_xmlChar` | — |
-| `len` | `int` | — |
+| `ctxt` | `@xmlRelaxNGValidCtxt` | Relax NG validation state with the compiled schema, traversal state and error callbacks. † |
+| `data` | `@const_xmlChar` | Character data supplied to the incremental Relax NG validator. † |
+| `len` | `int` | Length of the supplied character-data segment in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -28423,8 +28331,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [relaxng.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L209)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: RELAX NG](https://en.wikipedia.org/wiki/RELAX_NG) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -28435,9 +28341,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlRelaxNGValidCtxt` | — |
-| `doc` | `@xmlDoc` | — |
-| `elem` | `@xmlNode` | — |
+| `ctxt` | `@xmlRelaxNGValidCtxt` | Relax NG validation state with the compiled schema, traversal state and error callbacks. † |
+| `doc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `elem` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
 
 **LMX result type:** `int`.
 
@@ -28936,8 +28842,8 @@ Source: [SAX2.c:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
-| `name` | `@const_xmlChar` | — |
+| `ctx` | `@` | SAX callback context identifying the parser/document-construction state. † |
+| `name` | `@const_xmlChar` | Qualified name of the element whose closing boundary was parsed. † |
 
 **LMX result type:** `XML_DEPRECATED_void`.
 
@@ -28957,8 +28863,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [SAX2.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L108)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Simple API for XML](https://en.wikipedia.org/wiki/Simple_API_for_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -28969,10 +28873,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
-| `localname` | `@const_xmlChar` | — |
-| `prefix` | `@const_xmlChar` | — |
-| `URI` | `@const_xmlChar` | — |
+| `ctx` | `@` | SAX callback context identifying the parser/document-construction state. † |
+| `localname` | `@const_xmlChar` | Local part of the name of the element being closed. † |
+| `prefix` | `@const_xmlChar` | Namespace prefix of the element being closed. † |
+| `URI` | `@const_xmlChar` | Namespace URI of the element being closed. † |
 
 ```c
 XMLPUBFUN void xmlSAX2EndElementNs ( void * ctx , const xmlChar * localname , const xmlChar * prefix , const xmlChar * URI )
@@ -28989,8 +28893,6 @@ document\xml\libxml2\xmlSAX2EndElementNs(input_ctx input_localname input_prefix 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [SAX2.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L121)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Simple API for XML](https://en.wikipedia.org/wiki/Simple_API_for_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -29200,7 +29102,7 @@ Source: [SAX2.c:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | SAX callback context identifying the parser/document-construction state. † |
 
 **LMX result type:** `@const_xmlChar`.
 
@@ -29219,8 +29121,6 @@ document\xml\libxml2\xmlSAX2GetPublicId(input_ctx)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [SAX2.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L25)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Simple API for XML](https://en.wikipedia.org/wiki/Simple_API_for_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -29328,9 +29228,9 @@ Source: [SAX2.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
-| `ch` | `@const_xmlChar` | — |
-| `len` | `int` | — |
+| `ctx` | `@` | SAX callback context identifying the parser/document-construction state. † |
+| `ch` | `@const_xmlChar` | Whitespace character bytes reported by the SAX parser. † |
+| `len` | `int` | Length of the reported whitespace segment in bytes. † |
 
 ```c
 XMLPUBFUN void xmlSAX2IgnorableWhitespace ( void * ctx , const xmlChar * ch , int len )
@@ -29347,8 +29247,6 @@ document\xml\libxml2\xmlSAX2IgnorableWhitespace(input_ctx input_ch input_len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [SAX2.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L133)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Simple API for XML](https://en.wikipedia.org/wiki/Simple_API_for_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -29616,8 +29514,8 @@ Source: [SAX2.c:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
-| `loc` | `@xmlSAXLocator` | — |
+| `ctx` | `@` | SAX callback context identifying the parser/document-construction state. † |
+| `loc` | `@xmlSAXLocator` | Locator callbacks providing document source positions to SAX handlers. † |
 
 ```c
 XMLPUBFUN void xmlSAX2SetDocumentLocator ( void * ctx , xmlSAXLocator * loc )
@@ -29634,8 +29532,6 @@ document\xml\libxml2\xmlSAX2SetDocumentLocator(input_ctx input_loc)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [SAX2.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L29)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Simple API for XML](https://en.wikipedia.org/wiki/Simple_API_for_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -30575,8 +30471,8 @@ Source: [xmlsave.c:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlSaveCtxt` | — |
-| `escape` | `xmlCharEncodingOutputFunc` | — |
+| `ctxt` | `@xmlSaveCtxt` | XML/HTML serialization context with output encoding, sink and formatting settings. † |
+| `escape` | `xmlCharEncodingOutputFunc` | Callback used to escape attribute text while serializing XML. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -30595,8 +30491,6 @@ document\xml\libxml2\xmlSaveSetAttrEscape(input_ctxt input_escape)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xmlsave.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L136)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -30907,10 +30801,10 @@ Source: [uri.c:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `facet` | `@xmlSchemaFacet` | — |
-| `typeDecl` | `@xmlSchemaType` | — |
-| `ctxt` | `@xmlSchemaParserCtxt` | — |
-| `name` | `@const_xmlChar` | — |
+| `facet` | `@xmlSchemaFacet` | XML Schema restriction facet containing its kind and constraint value. † |
+| `typeDecl` | `@xmlSchemaType` | XML Schema type declaration to which the restriction facet applies. † |
+| `ctxt` | `@xmlSchemaParserCtxt` | XML Schema parsing context used to build and check the schema components. † |
+| `name` | `@const_xmlChar` | Diagnostic name of the schema component being checked. † |
 
 **LMX result type:** `int`.
 
@@ -30929,8 +30823,6 @@ document\schema\libxml2\xmlSchemaCheckFacet(input_facet input_typeDecl input_ctx
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xmlschemastypes.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L73)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML Schema (W3C)](https://en.wikipedia.org/wiki/XML_Schema_%28W3C%29) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -32567,9 +32459,9 @@ Source: [xmlschemastypes.c:5719](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlSchemaValidCtxt` | — |
+| `ctxt` | `@xmlSchemaValidCtxt` | XML Schema validation state containing the schema, validation options and diagnostics. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `options` | `int` | — |
+| `options` | `int` | Parser options applied while reading the document for schema validation. † |
 
 **LMX result type:** `int`.
 
@@ -33371,9 +33263,9 @@ Source: [schematron.c:1912](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@xmlDoc` | — |
-| `node` | `@xmlNode` | — |
-| `nameSpace` | `@const_xmlChar` | — |
+| `doc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `node` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
+| `nameSpace` | `@const_xmlChar` | Namespace prefix to resolve among declarations in scope. † |
 
 **LMX result type:** `@xmlNs`.
 
@@ -33405,9 +33297,9 @@ Source: [tree.h:1175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@xmlDoc` | — |
-| `node` | `@xmlNode` | — |
-| `href` | `@const_xmlChar` | — |
+| `doc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `node` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
+| `href` | `@const_xmlChar` | Namespace URI to locate among declarations in scope. † |
 
 **LMX result type:** `@xmlNs`.
 
@@ -33427,8 +33319,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tree.h:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1183)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -33439,7 +33329,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `scheme` | `xmlBufferAllocationScheme` | — |
+| `scheme` | `xmlBufferAllocationScheme` | Buffer growth/allocation strategy used by libxml. † |
 
 **LMX result type:** `XML_DEPRECATED_void`.
 
@@ -34106,9 +33996,9 @@ Source: [tree.c:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@char` | — |
-| `content` | `@xmlElementContent` | — |
-| `englob` | `int` | — |
+| `buf` | `@char` | Legacy element-content formatting slot; this deprecated vendored function is an empty compatibility stub and does not use it. † |
+| `content` | `@xmlElementContent` | Legacy element-content formatting slot; this deprecated vendored function is an empty compatibility stub and does not use it. † |
+| `englob` | `int` | Legacy element-content formatting slot; this deprecated vendored function is an empty compatibility stub and does not use it. † |
 
 **LMX result type:** `XML_DEPRECATED_void`.
 
@@ -34126,9 +34016,7 @@ document\xml\libxml2\xmlSprintfElementContent(input_buf input_content input_engl
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [valid.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L166)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [valid.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L166) · [valid.c:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L955)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -34682,9 +34570,9 @@ Source: [pattern.c:2036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlParserCtxt` | — |
-| `cur` | `@const_xmlChar` | — |
-| `len` | `@int` | — |
+| `ctxt` | `@xmlParserCtxt` | Parser context tracking the input stream, current document/tree construction, parsing options and error state. † |
+| `cur` | `@const_xmlChar` | Current byte position in the XML character string. † |
+| `len` | `@int` | Receives the byte length of the character decoded at the current position. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -34704,8 +34592,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [parserInternals.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L515)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 
@@ -34716,12 +34602,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlParserCtxt` | — |
-| `str` | `@const_xmlChar` | — |
-| `what` | `int` | — |
-| `end` | `xmlChar` | — |
-| `end2` | `xmlChar` | — |
-| `end3` | `xmlChar` | — |
+| `ctxt` | `@xmlParserCtxt` | Parser context tracking the input stream, current document/tree construction, parsing options and error state. † |
+| `str` | `@const_xmlChar` | XML text containing entity references to decode. † |
+| `what` | `int` | Entity-substitution mode selecting which reference kinds are expanded. † |
+| `end` | `xmlChar` | Terminating character at which entity-decoding stops. † |
+| `end2` | `xmlChar` | Terminating character at which entity-decoding stops. † |
+| `end3` | `xmlChar` | Terminating character at which entity-decoding stops. † |
 
 **LMX result type:** `@XML_DEPRECATED_xmlChar`.
 
@@ -34740,8 +34626,6 @@ document\xml\libxml2\xmlStringDecodeEntities(input_ctxt input_str input_what inp
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [parserInternals.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L490) · [parserInternals.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L493)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -34793,13 +34677,13 @@ Source: [tree.c:1265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlParserCtxt` | — |
-| `str` | `@const_xmlChar` | — |
-| `len` | `int` | — |
-| `what` | `int` | — |
-| `end` | `xmlChar` | — |
-| `end2` | `xmlChar` | — |
-| `end3` | `xmlChar` | — |
+| `ctxt` | `@xmlParserCtxt` | Parser context tracking the input stream, current document/tree construction, parsing options and error state. † |
+| `str` | `@const_xmlChar` | XML text containing entity references to decode. † |
+| `len` | `int` | Length of the source XML text in bytes. † |
+| `what` | `int` | Entity-substitution mode selecting which reference kinds are expanded. † |
+| `end` | `xmlChar` | Terminating character at which entity-decoding stops. † |
+| `end2` | `xmlChar` | Terminating character at which entity-decoding stops. † |
+| `end3` | `xmlChar` | Terminating character at which entity-decoding stops. † |
 
 **LMX result type:** `@XML_DEPRECATED_xmlChar`.
 
@@ -34818,8 +34702,6 @@ document\xml\libxml2\xmlStringLenDecodeEntities(input_ctxt input_str input_len i
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [parserInternals.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L501)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -40537,7 +40419,7 @@ Source: [globals.c:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `int` | — |
+| `v` | `int` | Whether line-number recording is enabled by default. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -40556,8 +40438,6 @@ document\xml\libxml2\xmlThrDefLineNumbersDefaultValue(input_v)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [parser.h:1438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1438)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -42230,9 +42110,9 @@ Source: [valid.c:3236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlValidCtxt` | — |
-| `doc` | `@xmlDoc` | — |
-| `nota` | `@xmlNotation` | — |
+| `ctxt` | `@xmlValidCtxt` | DTD validation context holding traversal state and validity diagnostics. † |
+| `doc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `nota` | `@xmlNotation` | DTD notation declaration identifying an external non-XML data format. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -42251,8 +42131,6 @@ document\xml\libxml2\xmlValidateNotationDecl(input_ctxt input_doc input_nota)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [valid.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L323)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -42442,10 +42320,10 @@ Source: [valid.c:4038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlValidCtxt` | — |
-| `doc` | `@xmlDoc` | — |
-| `elem` | `@xmlNode` | — |
-| `qname` | `@const_xmlChar` | — |
+| `ctxt` | `@xmlValidCtxt` | DTD validation context holding traversal state and validity diagnostics. † |
+| `doc` | `@xmlDoc` | XML/HTML document containing the tree, document metadata and namespace/DTD associations. † |
+| `elem` | `@xmlNode` | XML/HTML tree node with its name, content, attributes, namespaces and parent/sibling links. † |
+| `qname` | `@const_xmlChar` | Qualified name of the element whose validation scope is closing. † |
 
 **LMX result type:** `XML_DEPRECATED_int`.
 
@@ -42464,8 +42342,6 @@ document\xml\libxml2\xmlValidatePopElement(input_ctxt input_doc input_elem input
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [valid.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L441)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -46991,7 +46867,7 @@ Source: [xpath.c:6921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlXPathContext` | — |
+| `ctxt` | `@xmlXPathContext` | XPath evaluation environment containing the document/current node, namespaces, variables and function registry. † |
 
 ```c
 XMLPUBFUN void xmlXPathRegisterAllFunctions ( xmlXPathContext * ctxt )
@@ -47008,8 +46884,6 @@ document\xpath\libxml2\xmlXPathRegisterAllFunctions(input_ctxt)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xpathInternals.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L511)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XPath](https://en.wikipedia.org/wiki/XPath) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
@@ -48202,10 +48076,10 @@ Source: [xpath.c:4112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctxt` | `@xmlXPathParserContext` | — |
-| `file` | `const_char_ptr` | — |
-| `line` | `int` | — |
-| `no` | `int` | — |
+| `ctxt` | `@xmlXPathParserContext` | XPath expression parser/evaluator state, including the current expression position and error state. † |
+| `file` | `const_char_ptr` | Source filename attached to the memory/error diagnostic. † |
+| `line` | `int` | Source line number attached to the memory/error diagnostic. † |
+| `no` | `int` | XPath error code to report at the supplied source position. † |
 
 ```c
 XMLPUBFUN void xmlXPatherror ( xmlXPathParserContext * ctxt , const char * file , int line , int no )

@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@const_LZ4F_cctx` | — |
+| `cctx` | `@const_LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
 
 **LMX result type:** `size_t`.
 
@@ -47,10 +47,10 @@ Source: [lz4frame.h:902](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+| `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
+| `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
+| `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -83,11 +83,11 @@ Source: [lz4frame.h:375](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `cdict` | `@const_LZ4F_CDict` | — |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+| `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
+| `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
+| `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
+| `cdict` | `@const_LZ4F_CDict` | Prepared compression dictionary containing reusable dictionary bytes and search state. † |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -120,12 +120,12 @@ Source: [lz4frame.h:731](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `dictBuffer` | `const_void_ptr` | — |
-| `dictSize` | `size_t` | — |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+| `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
+| `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
+| `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
+| `dictBuffer` | `const_void_ptr` | Dictionary bytes used as compression history. † |
+| `dictSize` | `size_t` | Dictionary length in bytes. † |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -164,8 +164,8 @@ Source: [lz4frame.h:656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `srcSize` | `size_t` | — |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+| `srcSize` | `size_t` | Number of uncompressed input bytes, also used when computing an output bound. † |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -212,10 +212,10 @@ Source: [lz4frame.c:1123](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+| `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
+| `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
+| `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | Per-call compression options, including whether the source buffer remains stable. † |
 
 **LMX result type:** `size_t`.
 
@@ -258,11 +258,11 @@ Source: [lz4frame.c:2645](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `srcBuffer` | `const_void_ptr` | — |
-| `srcSize` | `size_t` | — |
-| `preferencesPtr` | `@const_LZ4F_preferences_t` | — |
+| `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
+| `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
+| `srcBuffer` | `const_void_ptr` | Uncompressed input bytes to encode in the LZ4 frame. † |
+| `srcSize` | `size_t` | Number of uncompressed input bytes, also used when computing an output bound. † |
+| `preferencesPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -315,8 +315,8 @@ Source: [lz4frame.c:641](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `srcSize` | `size_t` | — |
-| `preferencesPtr` | `@const_LZ4F_preferences_t` | — |
+| `srcSize` | `size_t` | Number of uncompressed input bytes, also used when computing an output bound. † |
+| `preferencesPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -348,13 +348,13 @@ Source: [lz4frame.h:288](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
 | `dst` | `@` | Destination storage for the operation result. † |
 | `dstCapacity` | `size_t` | Available capacity of the `dst` buffer. † |
 | `src` | `const_void_ptr` | Source data used by the operation. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
-| `cdict` | `@const_LZ4F_CDict` | — |
-| `preferencesPtr` | `@const_LZ4F_preferences_t` | — |
+| `cdict` | `@const_LZ4F_CDict` | Prepared compression dictionary containing reusable dictionary bytes and search state. † |
+| `preferencesPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -400,12 +400,12 @@ Source: [lz4frame.c:570](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `srcBuffer` | `const_void_ptr` | — |
-| `srcSize` | `size_t` | — |
-| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+| `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
+| `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
+| `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
+| `srcBuffer` | `const_void_ptr` | Uncompressed input bytes to encode in the LZ4 frame. † |
+| `srcSize` | `size_t` | Number of uncompressed input bytes, also used when computing an output bound. † |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | Per-call compression options, including whether the source buffer remains stable. † |
 
 **LMX result type:** `size_t`.
 
@@ -482,8 +482,8 @@ Source: [lz4frame.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `const_void_ptr` | — |
-| `dictSize` | `size_t` | — |
+| `dictBuffer` | `const_void_ptr` | Dictionary bytes used as compression history. † |
+| `dictSize` | `size_t` | Dictionary length in bytes. † |
 
 **LMX result type:** `@LZ4F_CDict`.
 
@@ -521,9 +521,9 @@ Source: [lz4frame.c:736](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `LZ4F_CustomMem` | — |
-| `dictBuffer` | `const_void_ptr` | — |
-| `dictSize` | `size_t` | — |
+| `customMem` | `LZ4F_CustomMem` | Allocation, optional zero-allocation, and free callbacks with their opaque context. † |
+| `dictBuffer` | `const_void_ptr` | Dictionary bytes used as compression history. † |
+| `dictSize` | `size_t` | Dictionary length in bytes. † |
 
 **LMX result type:** `@LZ4F_CDict`.
 
@@ -555,8 +555,8 @@ Source: [lz4frame.c:694](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctxPtr` | `@@LZ4F_cctx` | — |
-| `version` | `uint` | — |
+| `cctxPtr` | `@@LZ4F_cctx` | Receives the newly created frame-compression context. † |
+| `version` | `uint` | LZ4F_VERSION expected by the caller for context API compatibility. † |
 
 **LMX result type:** `LZ4F_errorCode_t`.
 
@@ -596,8 +596,8 @@ Source: [lz4frame.c:776](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `LZ4F_CustomMem` | — |
-| `version` | `uint` | — |
+| `customMem` | `LZ4F_CustomMem` | Allocation, optional zero-allocation, and free callbacks with their opaque context. † |
+| `version` | `uint` | LZ4F_VERSION expected by the caller for context API compatibility. † |
 
 **LMX result type:** `@LZ4F_cctx`.
 
@@ -629,8 +629,8 @@ Source: [lz4frame.c:758](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctxPtr` | `@@LZ4F_dctx` | — |
-| `version` | `uint` | — |
+| `dctxPtr` | `@@LZ4F_dctx` | Receives the newly created frame-decompression context. † |
+| `version` | `uint` | LZ4F_VERSION expected by the caller for context API compatibility. † |
 
 **LMX result type:** `LZ4F_errorCode_t`.
 
@@ -667,8 +667,8 @@ Source: [lz4frame.c:2764](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `LZ4F_CustomMem` | — |
-| `version` | `uint` | — |
+| `customMem` | `LZ4F_CustomMem` | Allocation, optional zero-allocation, and free callbacks with their opaque context. † |
+| `version` | `uint` | LZ4F_VERSION expected by the caller for context API compatibility. † |
 
 **LMX result type:** `@LZ4F_dctx`.
 
@@ -688,8 +688,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lz4frame.h:899](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L899)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_createDecompressionContext_advanced](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L899)
 
 
@@ -700,7 +698,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@const_LZ4F_dctx` | — |
+| `dctx` | `@const_LZ4F_dctx` | Frame-decompression context holding parsing stage, decoded frame metadata, buffers, and dictionary history. † |
 
 **LMX result type:** `size_t`.
 
@@ -720,8 +718,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lz4frame.h:906](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L906)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_dctx_size](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L906)
 
 
@@ -737,7 +733,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `dstSizePtr` | `@size_t` | [in,out] In: capacity of `dstBuffer` in bytes. Out: number of bytes written (<= input value). |
 | `srcBuffer` | `const_void_ptr` | [in] Source buffer containing (more) compressed data. May point to the middle of a larger buffer. |
 | `srcSizePtr` | `@size_t` | [in,out] In: number of available bytes in `srcBuffer.` Out: number of bytes consumed (<= input value). |
-| `dOptPtr` | `@const_LZ4F_decompressOptions_t` | — |
+| `dOptPtr` | `@const_LZ4F_decompressOptions_t` | Per-call decompression options, including destination stability and checksum handling. † |
 
 **LMX result type:** `size_t`.
 
@@ -828,14 +824,14 @@ Source: [lz4frame.c:3152](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctxPtr` | `@LZ4F_dctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstSizePtr` | `@size_t` | — |
-| `srcBuffer` | `const_void_ptr` | — |
-| `srcSizePtr` | `@size_t` | — |
-| `dict` | `const_void_ptr` | — |
+| `dctxPtr` | `@LZ4F_dctx` | Frame-decompression context holding parsing stage, decoded frame metadata, buffers, and dictionary history. † |
+| `dstBuffer` | `@` | Destination for decompressed bytes. † |
+| `dstSizePtr` | `@size_t` | Destination capacity on entry; receives the number of decompressed bytes produced. † |
+| `srcBuffer` | `const_void_ptr` | Compressed frame bytes to decode or inspect. † |
+| `srcSizePtr` | `@size_t` | Available compressed input bytes on entry; receives the number consumed. † |
+| `dict` | `const_void_ptr` | Dictionary bytes used to resolve compressed back-references. † |
 | `dictSize` | `size_t` | Length or extent of the data referenced by `dict`. † |
-| `decompressOptionsPtr` | `@const_LZ4F_decompressOptions_t` | — |
+| `decompressOptionsPtr` | `@const_LZ4F_decompressOptions_t` | Per-call decompression options, including destination stability and checksum handling. † |
 
 **LMX result type:** `size_t`.
 
@@ -872,10 +868,10 @@ Source: [lz4frame.c:3578](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+| `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
+| `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
+| `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | Per-call compression options, including whether the source buffer remains stable. † |
 
 **LMX result type:** `size_t`.
 
@@ -923,7 +919,7 @@ Source: [lz4frame.c:2606](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `CDict` | `@LZ4F_CDict` | — |
+| `CDict` | `@LZ4F_CDict` | Prepared compression dictionary containing reusable dictionary bytes and search state. † |
 
 ```c
 LZ4FLIB_API void LZ4F_freeCDict ( LZ4F_CDict * CDict )
@@ -941,8 +937,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lz4frame.h:709](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L709)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_freeCDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L709)
 
 
@@ -953,7 +947,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
 
 **LMX result type:** `LZ4F_errorCode_t`.
 
@@ -973,8 +967,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lz4frame.h:355](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L355)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_freeCompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L355)
 
 
@@ -985,7 +977,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@LZ4F_dctx` | — |
+| `dctx` | `@LZ4F_dctx` | Frame-decompression context holding parsing stage, decoded frame metadata, buffers, and dictionary history. † |
 
 **LMX result type:** `LZ4F_errorCode_t`.
 
@@ -1005,8 +997,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lz4frame.h:501](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L501)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_freeDecompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L501)
 
 
@@ -1017,7 +1007,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `blockSizeID` | `LZ4F_blockSizeID_t` | — |
+| `blockSizeID` | `LZ4F_blockSizeID_t` | Frame block-size enum to convert to the corresponding byte limit. † |
 
 **LMX result type:** `size_t`.
 
@@ -1049,7 +1039,7 @@ Source: [lz4frame.h:821](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `functionResult` | `size_t` | — |
+| `functionResult` | `size_t` | Result returned by an LZ4 frame operation, potentially encoding an error. † |
 
 **LMX result type:** `LZ4F_errorCodes`.
 
@@ -1081,7 +1071,7 @@ Source: [lz4frame.h:812](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `LZ4F_errorCode_t` | — |
+| `code` | `LZ4F_errorCode_t` | LZ4 frame result or encoded error code to inspect. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -1113,10 +1103,10 @@ Source: [lz4frame.h:120](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@LZ4F_dctx` | — |
-| `frameInfoPtr` | `@LZ4F_frameInfo_t` | — |
-| `srcBuffer` | `const_void_ptr` | — |
-| `srcSizePtr` | `@size_t` | — |
+| `dctx` | `@LZ4F_dctx` | Frame-decompression context holding parsing stage, decoded frame metadata, buffers, and dictionary history. † |
+| `frameInfoPtr` | `@LZ4F_frameInfo_t` | Receives decoded frame metadata such as block mode, checksums, content size, and dictionary identifier. † |
+| `srcBuffer` | `const_void_ptr` | Compressed frame bytes to decode or inspect. † |
+| `srcSizePtr` | `@size_t` | Available compressed input bytes on entry; receives the number consumed. † |
 
 **LMX result type:** `size_t`.
 
@@ -1263,7 +1253,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_void_ptr` | — |
+| `src` | `const_void_ptr` | Start of an encoded LZ4 frame header. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
 
 **LMX result type:** `size_t`.
@@ -1304,7 +1294,7 @@ Source: [lz4frame.c:2916](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `LZ4F_errorCode_t` | — |
+| `code` | `LZ4F_errorCode_t` | LZ4 frame result or encoded error code to inspect. † |
 
 **LMX result type:** `uint`.
 
@@ -1336,9 +1326,9 @@ Source: [lz4frame.h:119](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `@LZ4_readFile_t` | — |
-| `buf` | `@` | — |
-| `size` | `size_t` | — |
+| `lz4fRead` | `@LZ4_readFile_t` | LZ4 input-file handle with decompression state, buffers, and decoded position. † |
+| `buf` | `@` | Destination for decompressed file bytes. † |
+| `size` | `size_t` | Requested number of uncompressed bytes to read or write. † |
 
 **LMX result type:** `size_t`.
 
@@ -1372,7 +1362,7 @@ Source: [lz4file.h:74](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `@LZ4_readFile_t` | — |
+| `lz4fRead` | `@LZ4_readFile_t` | LZ4 input-file handle with decompression state, buffers, and decoded position. † |
 
 **LMX result type:** `LZ4F_errorCode_t`.
 
@@ -1440,9 +1430,9 @@ Source: [lz4file.h:51](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `@@LZ4_readFile_t` | — |
+| `lz4fRead` | `@@LZ4_readFile_t` | Receives the newly created LZ4 input-file handle. † |
 | `fp` | `@FILE` | C file stream used by the operation. † |
-| `customMem` | `LZ4F_CustomMem` | — |
+| `customMem` | `LZ4F_CustomMem` | Allocation, optional zero-allocation, and free callbacks with their opaque context. † |
 
 **LMX result type:** `LZ4F_errorCode_t`.
 
@@ -1474,7 +1464,7 @@ Source: [lz4file.h:68](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@LZ4F_dctx` | — |
+| `dctx` | `@LZ4F_dctx` | Frame-decompression context holding parsing stage, decoded frame metadata, buffers, and dictionary history. † |
 
 ```c
 LZ4FLIB_API void LZ4F_resetDecompressionContext ( LZ4F_dctx * dctx )
@@ -1506,10 +1496,10 @@ Source: [lz4frame.c:2803](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@LZ4F_dctx` | — |
-| `frameInfo` | `@const_LZ4F_frameInfo_t` | — |
-| `decodedPos` | `ulonglong` | — |
-| `dict` | `const_void_ptr` | — |
+| `dctx` | `@LZ4F_dctx` | Frame-decompression context holding parsing stage, decoded frame metadata, buffers, and dictionary history. † |
+| `frameInfo` | `@const_LZ4F_frameInfo_t` | Previously decoded metadata of the frame being resumed. † |
+| `decodedPos` | `ulonglong` | Number of bytes already decoded within the resumed frame before the new block boundary. † |
+| `dict` | `const_void_ptr` | History bytes preceding the resumed block for linked blocks, or the frame dictionary for independent blocks. † |
 | `dictSize` | `size_t` | Length or extent of the data referenced by `dict`. † |
 
 **LMX result type:** `size_t`.
@@ -1545,9 +1535,9 @@ Source: [lz4frame.c:3598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `@LZ4_readFile_t` | — |
-| `offset` | `longlong` | — |
-| `origin` | `int` | — |
+| `lz4fRead` | `@LZ4_readFile_t` | LZ4 input-file handle with decompression state, buffers, and decoded position. † |
+| `offset` | `longlong` | Byte offset in decoded data relative to origin. † |
+| `origin` | `int` | SEEK_SET or SEEK_CUR origin in decoded data; SEEK_END is unsupported. † |
 
 **LMX result type:** `LZ4F_errorCode_t`.
 
@@ -1580,7 +1570,7 @@ Source: [lz4file.h:85](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `@const_LZ4_readFile_t` | — |
+| `lz4fRead` | `@const_LZ4_readFile_t` | LZ4 input-file handle with decompression state, buffers, and decoded position. † |
 
 **LMX result type:** `ulonglong`.
 
@@ -1612,12 +1602,12 @@ Source: [lz4file.h:99](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `srcBuffer` | `const_void_ptr` | — |
-| `srcSize` | `size_t` | — |
-| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+| `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
+| `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
+| `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
+| `srcBuffer` | `const_void_ptr` | Uncompressed input bytes to encode in the LZ4 frame. † |
+| `srcSize` | `size_t` | Number of uncompressed input bytes, also used when computing an output bound. † |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | Per-call compression options, including whether the source buffer remains stable. † |
 
 ```c
 LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead" ) LZ4FLIB_STATIC_API size_t LZ4F_uncompressedUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )
@@ -1641,9 +1631,9 @@ Source: [lz4frame.c:2551](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fWrite` | `@LZ4_writeFile_t` | — |
-| `buf` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `lz4fWrite` | `@LZ4_writeFile_t` | LZ4 output-file handle with compression state and output buffers. † |
+| `buf` | `const_void_ptr` | Uncompressed file bytes to encode and write. † |
+| `size` | `size_t` | Requested number of uncompressed bytes to read or write. † |
 
 **LMX result type:** `size_t`.
 
@@ -1675,7 +1665,7 @@ Source: [lz4file.h:136](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fWrite` | `@LZ4_writeFile_t` | — |
+| `lz4fWrite` | `@LZ4_writeFile_t` | LZ4 output-file handle with compression state and output buffers. † |
 
 **LMX result type:** `LZ4F_errorCode_t`.
 
@@ -1711,7 +1701,7 @@ Source: [lz4file.h:144](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 |---|---|---|
 | `lz4fWrite` | `@@LZ4_writeFile_t` | Pointer to receive the write file handle. It is an OUT parameter, so its initial value is ignored and will be overwritten. Its value on exit is only valid if the function returns LZ4F_OK_NoError. On failure, it is set to NULL. |
 | `fp` | `@FILE` | FILE* positioned at start of LZ4 file (binary mode). |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `LZ4F_errorCode_t`.
 
@@ -1746,10 +1736,10 @@ Source: [lz4file.h:112](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fWrite` | `@@LZ4_writeFile_t` | — |
+| `lz4fWrite` | `@@LZ4_writeFile_t` | Receives the newly created LZ4 output-file handle. † |
 | `fp` | `@FILE` | C file stream used by the operation. † |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
-| `customMem` | `LZ4F_CustomMem` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
+| `customMem` | `LZ4F_CustomMem` | Allocation, optional zero-allocation, and free callbacks with their opaque context. † |
 
 **LMX result type:** `LZ4F_errorCode_t`.
 
@@ -1781,8 +1771,8 @@ Source: [lz4file.h:129](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `working_stream` | `@LZ4_streamHC_t` | — |
-| `dictionary_stream` | `@const_LZ4_streamHC_t` | — |
+| `working_stream` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
+| `dictionary_stream` | `@const_LZ4_streamHC_t` | Prepared dictionary stream whose compression history is attached to the working stream. † |
 
 ```c
 LZ4LIB_API void LZ4_attach_HC_dictionary ( LZ4_streamHC_t * working_stream , const LZ4_streamHC_t * dictionary_stream )
@@ -1833,8 +1823,8 @@ Source: [lz4hc.h:191](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `workingStream` | `@LZ4_stream_t` | — |
-| `dictionaryStream` | `@const_LZ4_stream_t` | — |
+| `workingStream` | `@LZ4_stream_t` | Block-compression stream state with hash tables and dictionary history. † |
+| `dictionaryStream` | `@const_LZ4_stream_t` | Prepared dictionary stream whose compression history is attached to the working stream. † |
 
 ```c
 LZ4LIB_API void LZ4_attach_dictionary ( LZ4_stream_t * workingStream , const LZ4_stream_t * dictionaryStream )
@@ -1972,11 +1962,11 @@ Source: [lz4hc.h:55](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
-| `maxDstSize` | `int` | — |
+| `maxDstSize` | `int` | Capacity of the destination buffer in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -2006,11 +1996,11 @@ Source: [lz4hc.h:163](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
-| `srcSizePtr` | `@int` | — |
-| `targetDstSize` | `int` | — |
+| `srcSizePtr` | `@int` | Input byte count on entry; receives how many source bytes were compressed into the output budget. † |
+| `targetDstSize` | `int` | Maximum compressed-output byte budget; only as much input as fits is consumed. † |
 
 **LMX result type:** `int`.
 
@@ -2045,11 +2035,11 @@ Source: [lz4hc.h:167](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stateHC` | `@` | — |
+| `stateHC` | `@` | Caller-allocated workspace for LZ4 compression search state; its required size is given by the matching sizeofState API. † |
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
-| `srcSizePtr` | `@int` | — |
-| `targetDstSize` | `int` | — |
+| `srcSizePtr` | `@int` | Input byte count on entry; receives how many source bytes were compressed into the output budget. † |
+| `targetDstSize` | `int` | Maximum compressed-output byte budget; only as much input as fits is consumed. † |
 | `compressionLevel` | `int` | Compression-level setting used by the codec. † |
 
 **LMX result type:** `int`.
@@ -2086,11 +2076,11 @@ Source: [lz4hc.c:1638](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stateHC` | `@` | — |
+| `stateHC` | `@` | Caller-allocated workspace for LZ4 compression search state; its required size is given by the matching sizeofState API. † |
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
-| `maxDstSize` | `int` | — |
+| `maxDstSize` | `int` | Capacity of the destination buffer in bytes. † |
 | `compressionLevel` | `int` | Compression-level setting used by the codec. † |
 
 **LMX result type:** `int`.
@@ -2121,7 +2111,7 @@ Source: [lz4hc.h:83](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@` | — |
+| `state` | `@` | Caller-allocated workspace for LZ4 compression search state; its required size is given by the matching sizeofState API. † |
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
@@ -2208,8 +2198,8 @@ Source: [lz4.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 |---|---|---|
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
-| `srcSizePtr` | `@int` | — |
-| `targetDstSize` | `int` | — |
+| `srcSizePtr` | `@int` | Input byte count on entry; receives how many source bytes were compressed into the output budget. † |
+| `targetDstSize` | `int` | Maximum compressed-output byte budget; only as much input as fits is consumed. † |
 
 **LMX result type:** `int`.
 
@@ -2259,12 +2249,12 @@ Source: [lz4.h:255](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@` | — |
+| `state` | `@` | Caller-allocated workspace for LZ4 compression search state; its required size is given by the matching sizeofState API. † |
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
-| `srcSizePtr` | `@int` | — |
-| `targetDstSize` | `int` | — |
-| `acceleration` | `int` | — |
+| `srcSizePtr` | `@int` | Input byte count on entry; receives how many source bytes were compressed into the output budget. † |
+| `targetDstSize` | `int` | Maximum compressed-output byte budget; only as much input as fits is consumed. † |
+| `acceleration` | `int` | Match-search acceleration: larger values trade compression ratio for speed. † |
 
 **LMX result type:** `int`.
 
@@ -2300,7 +2290,7 @@ Source: [lz4.h:630](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
-| `acceleration` | `int` | — |
+| `acceleration` | `int` | Match-search acceleration: larger values trade compression ratio for speed. † |
 
 **LMX result type:** `int`.
 
@@ -2332,12 +2322,12 @@ Source: [lz4.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | Block-compression stream state with hash tables and dictionary history. † |
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
-| `acceleration` | `int` | — |
+| `acceleration` | `int` | Match-search acceleration: larger values trade compression ratio for speed. † |
 
 **LMX result type:** `int`.
 
@@ -2389,12 +2379,12 @@ Source: [lz4.c:1848](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@` | — |
+| `state` | `@` | Caller-allocated workspace for LZ4 compression search state; its required size is given by the matching sizeofState API. † |
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
-| `acceleration` | `int` | — |
+| `acceleration` | `int` | Match-search acceleration: larger values trade compression ratio for speed. † |
 
 **LMX result type:** `int`.
 
@@ -2424,12 +2414,12 @@ Source: [lz4.h:253](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@` | — |
+| `state` | `@` | Caller-allocated workspace for LZ4 compression search state; its required size is given by the matching sizeofState API. † |
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
-| `acceleration` | `int` | — |
+| `acceleration` | `int` | Match-search acceleration: larger values trade compression ratio for speed. † |
 
 **LMX result type:** `int`.
 
@@ -2568,7 +2558,7 @@ Source: [lz4hc.c:1653](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `maxBlockSize` | `int` | — |
+| `maxBlockSize` | `int` | Largest uncompressed block size, in bytes, that the decoding ring buffer must handle. † |
 
 **LMX result type:** `int`.
 
@@ -2634,10 +2624,10 @@ Source: [lz4.h:852](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
+| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | Block-decompression history containing prefix and external-dictionary references. † |
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
-| `originalSize` | `int` | — |
+| `originalSize` | `int` | Exact uncompressed block length in bytes required by the fast decoder. † |
 
 ```c
 LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating towards LZ4_decompress_safe_continue() instead. " "Note that the contract will change (requires block's compressed size, instead of decompressed size)" ) LZ4LIB_API int LZ4_decompress_fast_continue ( LZ4_streamDecode_t * LZ4_streamDecode , const char * src , char * dst , int originalSize )
@@ -2661,9 +2651,9 @@ Source: [lz4.h:855](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 |---|---|---|
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
-| `originalSize` | `int` | — |
-| `dictStart` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `originalSize` | `int` | Exact uncompressed block length in bytes required by the fast decoder. † |
+| `dictStart` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 ```c
 LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial_usingDict() instead" ) LZ4LIB_API int LZ4_decompress_fast_usingDict ( const char * src , char * dst , int originalSize , const char * dictStart , int dictSize )
@@ -2687,7 +2677,7 @@ Source: [lz4.h:857](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 |---|---|---|
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
-| `compressedSize` | `int` | — |
+| `compressedSize` | `int` | Available compressed block length in bytes. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
 
 **LMX result type:** `int`.
@@ -2734,7 +2724,7 @@ Source: [lz4.c:2566](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
+| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | Block-decompression history containing prefix and external-dictionary references. † |
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
@@ -2808,7 +2798,7 @@ Source: [lz4.c:2746](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
-| `targetOutputSize` | `int` | — |
+| `targetOutputSize` | `int` | Requested number of decompressed bytes before stopping the partial decoder. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
 
 **LMX result type:** `int`.
@@ -2867,11 +2857,11 @@ Source: [lz4.h:283](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 |---|---|---|
 | `src` | `const_char_ptr` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
-| `compressedSize` | `int` | — |
-| `targetOutputSize` | `int` | — |
-| `maxOutputSize` | `int` | — |
-| `dictStart` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `compressedSize` | `int` | Available compressed block length in bytes. † |
+| `targetOutputSize` | `int` | Requested number of decompressed bytes before stopping the partial decoder. † |
+| `maxOutputSize` | `int` | Capacity of the destination buffer in bytes. † |
+| `dictStart` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -2907,8 +2897,8 @@ Source: [lz4.h:559](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
-| `dictStart` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `dictStart` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -2945,8 +2935,8 @@ Source: [lz4.c:2835](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
-| `favor` | `int` | — |
+| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
+| `favor` | `int` | Enable the high-compression parser preference for faster decompression over a smaller compressed result. † |
 
 ```c
 LZ4LIB_STATIC_API void LZ4_favorDecompressionSpeed ( LZ4_streamHC_t * LZ4_streamHCPtr , int favor )
@@ -2976,7 +2966,7 @@ Source: [lz4hc.h:341](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | Block-compression stream state with hash tables and dictionary history. † |
 
 **LMX result type:** `int`.
 
@@ -2996,8 +2986,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lz4.h:341](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L341)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_freeStream](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L341)
 
 
@@ -3008,7 +2996,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_stream` | `@LZ4_streamDecode_t` | — |
+| `LZ4_stream` | `@LZ4_streamDecode_t` | Block-decompression history containing prefix and external-dictionary references. † |
 
 **LMX result type:** `int`.
 
@@ -3028,8 +3016,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lz4.h:475](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L475)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_freeStreamDecode](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L475)
 
 
@@ -3040,7 +3026,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
 
 **LMX result type:** `int`.
 
@@ -3060,8 +3046,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lz4hc.h:113](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L113)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
 
@@ -3072,8 +3056,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stateBuffer` | `@` | — |
-| `size` | `size_t` | — |
+| `stateBuffer` | `@` | Caller-provided storage to initialize as an LZ4 compression stream. † |
+| `size` | `size_t` | Byte capacity of the provided stream-state storage. † |
 
 **LMX result type:** `@LZ4_stream_t`.
 
@@ -3114,8 +3098,8 @@ Source: [lz4.h:752](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@` | — |
-| `size` | `size_t` | — |
+| `buffer` | `@` | Caller-provided storage to initialize as an LZ4 compression stream. † |
+| `size` | `size_t` | Byte capacity of the provided stream-state storage. † |
 
 **LMX result type:** `@LZ4_streamHC_t`.
 
@@ -3147,9 +3131,9 @@ Source: [lz4hc.h:281](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
-| `dictionary` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `streamPtr` | `@LZ4_stream_t` | Block-compression stream state with hash tables and dictionary history. † |
+| `dictionary` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -3181,9 +3165,9 @@ Source: [lz4.h:369](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `@LZ4_streamHC_t` | — |
-| `dictionary` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
+| `dictionary` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -3215,9 +3199,9 @@ Source: [lz4hc.c:1730](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
-| `dictionary` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `streamPtr` | `@LZ4_stream_t` | Block-compression stream state with hash tables and dictionary history. † |
+| `dictionary` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -3249,7 +3233,7 @@ Source: [lz4.h:382](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | Block-compression stream state with hash tables and dictionary history. † |
 
 ```c
 LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) LZ4LIB_API void LZ4_resetStream ( LZ4_stream_t * streamPtr )
@@ -3276,7 +3260,7 @@ Source: [lz4.c:1692](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
 | `compressionLevel` | `int` | Compression-level setting used by the codec. † |
 
 ```c
@@ -3303,7 +3287,7 @@ Source: [lz4hc.c:1697](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
 | `compressionLevel` | `int` | Compression-level setting used by the codec. † |
 
 ```c
@@ -3371,7 +3355,7 @@ Source: [lz4hc.h:115](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | Block-compression stream state with hash tables and dictionary history. † |
 
 ```c
 LZ4LIB_API void LZ4_resetStream_fast ( LZ4_stream_t * streamPtr )
@@ -3419,9 +3403,9 @@ Source: [lz4.h:345](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
-| `safeBuffer` | `@char` | — |
-| `maxDictSize` | `int` | — |
+| `streamPtr` | `@LZ4_stream_t` | Block-compression stream state with hash tables and dictionary history. † |
+| `safeBuffer` | `@char` | Destination to retain dictionary history independently of earlier source buffers. † |
+| `maxDictSize` | `int` | Destination capacity and maximum retained dictionary size in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -3461,9 +3445,9 @@ Source: [lz4.c:1958](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `@LZ4_streamHC_t` | — |
-| `safeBuffer` | `@char` | — |
-| `maxDictSize` | `int` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
+| `safeBuffer` | `@char` | Destination to retain dictionary history independently of earlier source buffers. † |
+| `maxDictSize` | `int` | Destination capacity and maximum retained dictionary size in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -3503,7 +3487,7 @@ Source: [lz4hc.c:1851](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
 | `compressionLevel` | `int` | Compression-level setting used by the codec. † |
 
 ```c
@@ -3534,9 +3518,9 @@ Source: [lz4hc.h:333](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
-| `dictionary` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | Block-decompression history containing prefix and external-dictionary references. † |
+| `dictionary` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -3698,7 +3682,7 @@ Source: [lz4.h:147](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr` | Input data consumed by the operation. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Number of input bytes included in the xxHash calculation. † |
 | `seed` | `uint` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH32_hash_t`.
@@ -3731,8 +3715,8 @@ Source: [xxhash.h:164](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `@XXH32_canonical_t` | — |
-| `hash` | `XXH32_hash_t` | — |
+| `dst` | `@XXH32_canonical_t` | Destination for the portable canonical byte representation of the hash. † |
+| `hash` | `XXH32_hash_t` | Native hash value to convert to canonical bytes. † |
 
 ```c
 XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )
@@ -3762,8 +3746,8 @@ Source: [xxhash.c:559](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst_state` | `@XXH32_state_t` | — |
-| `src_state` | `@const_XXH32_state_t` | — |
+| `dst_state` | `@XXH32_state_t` | Destination state receiving an independent copy of the hash calculation. † |
+| `src_state` | `@const_XXH32_state_t` | Existing incremental hash state to copy. † |
 
 ```c
 XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )
@@ -3780,8 +3764,6 @@ archive\lz4\XXH32_copyState(input_dst_state input_src_state)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:175](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L175)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_copyState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L175)
 
@@ -3823,7 +3805,7 @@ Source: [xxhash.c:420](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@const_XXH32_state_t` | — |
+| `statePtr` | `@const_XXH32_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
 
 **LMX result type:** `XXH32_hash_t`.
 
@@ -3843,8 +3825,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:179](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L179)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_digest](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L179)
 
 
@@ -3855,7 +3835,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@XXH32_state_t` | — |
+| `statePtr` | `@XXH32_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
 
 **LMX result type:** `XXH_errorcode`.
 
@@ -3874,8 +3854,6 @@ archive\lz4\XXH32_freeState(input_statePtr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:174](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L174)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_freeState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L174)
 
@@ -3917,7 +3895,7 @@ Source: [xxhash.h:206](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@XXH32_state_t` | — |
+| `statePtr` | `@XXH32_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
 | `seed` | `uint` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_errorcode`.
@@ -3948,9 +3926,9 @@ Source: [xxhash.h:177](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@XXH32_state_t` | — |
+| `statePtr` | `@XXH32_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
 | `input` | `const_void_ptr` | Input data consumed by the operation. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Number of input bytes included in the xxHash calculation. † |
 
 **LMX result type:** `XXH_errorcode`.
 
@@ -3981,7 +3959,7 @@ Source: [xxhash.h:178](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr` | Input data consumed by the operation. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Number of input bytes included in the xxHash calculation. † |
 | `seed` | `ulonglong` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH64_hash_t`.
@@ -4014,8 +3992,8 @@ Source: [xxhash.h:221](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `@XXH64_canonical_t` | — |
-| `hash` | `XXH64_hash_t` | — |
+| `dst` | `@XXH64_canonical_t` | Destination for the portable canonical byte representation of the hash. † |
+| `hash` | `XXH64_hash_t` | Native hash value to convert to canonical bytes. † |
 
 ```c
 XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_hash_t hash )
@@ -4045,8 +4023,8 @@ Source: [xxhash.c:1016](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst_state` | `@XXH64_state_t` | — |
-| `src_state` | `@const_XXH64_state_t` | — |
+| `dst_state` | `@XXH64_state_t` | Destination state receiving an independent copy of the hash calculation. † |
+| `src_state` | `@const_XXH64_state_t` | Existing incremental hash state to copy. † |
 
 ```c
 XXH_PUBLIC_API void XXH64_copyState ( XXH64_state_t * dst_state , const XXH64_state_t * src_state )
@@ -4063,8 +4041,6 @@ archive\lz4\XXH64_copyState(input_dst_state input_src_state)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:232](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L232)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_copyState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L232)
 
@@ -4106,7 +4082,7 @@ Source: [xxhash.c:881](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@const_XXH64_state_t` | — |
+| `statePtr` | `@const_XXH64_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
 
 **LMX result type:** `XXH64_hash_t`.
 
@@ -4126,8 +4102,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:236](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L236)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_digest](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L236)
 
 
@@ -4138,7 +4112,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@XXH64_state_t` | — |
+| `statePtr` | `@XXH64_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
 
 **LMX result type:** `XXH_errorcode`.
 
@@ -4157,8 +4131,6 @@ archive\lz4\XXH64_freeState(input_statePtr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:231](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L231)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_freeState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L231)
 
@@ -4200,7 +4172,7 @@ Source: [xxhash.h:241](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@XXH64_state_t` | — |
+| `statePtr` | `@XXH64_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
 | `seed` | `ulonglong` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_errorcode`.
@@ -4231,9 +4203,9 @@ Source: [xxhash.h:234](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@XXH64_state_t` | — |
+| `statePtr` | `@XXH64_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
 | `input` | `const_void_ptr` | Input data consumed by the operation. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Number of input bytes included in the xxHash calculation. † |
 
 **LMX result type:** `XXH_errorcode`.
 

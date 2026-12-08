@@ -18,7 +18,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -52,7 +52,7 @@ Source: [libbf.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -84,9 +84,9 @@ Source: [libbf.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
-| `b1` | `int64_t` | — |
+| `b1` | `int64_t` | Native integer addend or multiplier of the arbitrary-precision operand. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -119,7 +119,7 @@ Source: [libbf.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -152,7 +152,7 @@ Source: [libbf.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -186,7 +186,7 @@ Source: [libbf.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `y` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `x` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -218,10 +218,10 @@ Source: [libbf.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `a` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `pnext` | `const_char_ptr_ptr` | — |
+| `pnext` | `const_char_ptr_ptr` | Destination for the first character not consumed while parsing the number. † |
 | `radix` | `int` | Numeral-system base used for numeric conversion. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Parsing options together with rounding and exponent-range controls; BF_ATOF options govern prefixes and special values. † |
 
 **LMX result type:** `int`.
 
@@ -254,12 +254,12 @@ Source: [libbf.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
-| `pexponent` | `@slimb_t` | — |
+| `pexponent` | `@slimb_t` | Destination for the radix exponent returned separately from the significand. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `pnext` | `const_char_ptr_ptr` | — |
+| `pnext` | `const_char_ptr_ptr` | Destination for the first character not consumed while parsing the number. † |
 | `radix` | `int` | Numeral-system base used for numeric conversion. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Parsing options together with rounding and exponent-range controls; BF_ATOF options govern prefixes and special values. † |
 
 **LMX result type:** `int`.
 
@@ -301,7 +301,7 @@ Source: [libbf.c:3148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `slimb_t` | Requested arithmetic precision for the operation. † |
 | `rnd_mode` | `bf_rnd_t` | Rounding mode for the numeric result. † |
-| `k` | `slimb_t` | — |
+| `k` | `slimb_t` | Accuracy exponent bounding the unknown exact value by \|exact − a\| ≤ 2^(EXP(a) − k). † |
 
 **LMX result type:** `int`.
 
@@ -557,7 +557,7 @@ Source: [libbf.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `T` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -591,7 +591,7 @@ Source: [libbf.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `T` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -650,8 +650,8 @@ Source: [libbf.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
-| `realloc_func` | `@bf_realloc_func_t` | — |
-| `realloc_opaque` | `@` | — |
+| `realloc_func` | `@bf_realloc_func_t` | Allocation/reallocation callback used for all memory owned by this arithmetic context. † |
+| `realloc_opaque` | `@` | Opaque application state supplied to the allocation callback. † |
 
 ```c
 void bf_context_init ( bf_context_t * s , bf_realloc_func_t * realloc_func , void * realloc_opaque )
@@ -682,7 +682,7 @@ Source: [libbf.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -744,7 +744,7 @@ Source: [libbf.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -779,7 +779,7 @@ Source: [libbf.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 | `rnd_mode` | `int` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
@@ -821,7 +821,7 @@ Source: [libbf.c:1743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -852,7 +852,7 @@ Source: [libbf.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
-| `ptr` | `@` | — |
+| `ptr` | `@` | Existing context allocation to resize or release. † |
 
 ```c
 static inline void bf_free ( bf_context_t * s , void * ptr )
@@ -880,11 +880,11 @@ Source: [libbf.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `plen` | `@size_t` | — |
+| `plen` | `@size_t` | Destination for the length of the generated numeric text. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `radix` | `int` | Numeral-system base used for numeric conversion. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Formatting mode and options, including rounding, fixed/fractional/free format and exponential/prefix controls. † |
 
 **LMX result type:** `@char`.
 
@@ -916,7 +916,7 @@ Source: [libbf.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -935,8 +935,6 @@ number\real\libbf\get_exp_bits(input_flags)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [libbf.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L152)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
@@ -980,9 +978,9 @@ Source: [libbf.c:1637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdpl` | `@int` | — |
-| `pnb_mods` | `@int` | — |
-| `len` | `limb_t` | — |
+| `pdpl` | `@int` | Receives the selected number of operand bits packed into each transform digit. † |
+| `pnb_mods` | `@int` | Receives the selected number of NTT moduli used for exact convolution. † |
+| `len` | `limb_t` | Total limb length used to choose the multiplication transform size. † |
 
 **LMX result type:** `int`.
 
@@ -1002,8 +1000,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L385)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
@@ -1015,7 +1011,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
-| `pres` | `@double` | — |
+| `pres` | `@double` | Destination for the converted native numeric value. † |
 | `rnd_mode` | `bf_rnd_t` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
@@ -1046,9 +1042,9 @@ Source: [libbf.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pres` | `@int` | — |
+| `pres` | `@int` | Destination for the converted native numeric value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Integer conversion policy; BF_GET_INT_MOD selects modular reduction instead of saturation. † |
 
 **LMX result type:** `int`.
 
@@ -1083,9 +1079,9 @@ Source: [libbf.c:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pres` | `@int64_t` | — |
+| `pres` | `@int64_t` | Destination for the converted native numeric value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Integer conversion policy; BF_GET_INT_MOD selects modular reduction instead of saturation. † |
 
 **LMX result type:** `int`.
 
@@ -1117,7 +1113,7 @@ Source: [libbf.c:2594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pres` | `@uint64_t` | — |
+| `pres` | `@uint64_t` | Destination for the converted native numeric value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
@@ -1269,7 +1265,7 @@ Source: [libbf.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `limb_t` | — |
+| `a` | `limb_t` | Unsigned limb whose integer square root is computed. † |
 
 **LMX result type:** `limb_t`.
 
@@ -1304,7 +1300,7 @@ Source: [libbf.c:1949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -1437,7 +1433,7 @@ Source: [libbf.c:2433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Requested allocation size in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -1469,8 +1465,8 @@ Source: [libbf.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `slimb_t` | — |
-| `b` | `slimb_t` | — |
+| `a` | `slimb_t` | Integer operand used to select the maximum or minimum. † |
+| `b` | `slimb_t` | Integer operand used to select the maximum or minimum. † |
 
 **LMX result type:** `slimb_t`.
 
@@ -1489,8 +1485,6 @@ number\real\libbf\max(input_a input_b)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [libbf.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L178)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
@@ -1531,8 +1525,8 @@ Source: [libbf.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `slimb_t` | — |
-| `b` | `slimb_t` | — |
+| `a` | `slimb_t` | Integer operand used to select the maximum or minimum. † |
+| `b` | `slimb_t` | Integer operand used to select the maximum or minimum. † |
 
 **LMX result type:** `slimb_t`.
 
@@ -1551,8 +1545,6 @@ number\real\libbf\min(input_a input_b)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [libbf.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L186)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
@@ -1599,7 +1591,7 @@ Source: [libbf.c:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -1630,9 +1622,9 @@ Source: [libbf.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
-| `e` | `slimb_t` | — |
+| `e` | `slimb_t` | Signed binary exponent used to scale the value by 2^e. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -1664,10 +1656,10 @@ Source: [libbf.c:1624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a1` | `slimb_t` | — |
+| `a1` | `slimb_t` | Signed integer factor multiplied by log2(radix), or its reciprocal when is_inv is set. † |
 | `radix` | `uint` | Numeral-system base used for numeric conversion. † |
-| `is_inv` | `int` | — |
-| `is_ceil1` | `int` | — |
+| `is_inv` | `int` | Selects multiplication by 1/log2(radix) instead of log2(radix). † |
+| `is_ceil1` | `int` | Selects ceiling rounding of the scaled integer result; zero selects floor. † |
 
 **LMX result type:** `slimb_t`.
 
@@ -1702,9 +1694,9 @@ Source: [libbf.c:3331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `T` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `radix` | `limb_t` | Numeral-system base used for numeric conversion. † |
-| `expn` | `slimb_t` | — |
+| `expn` | `slimb_t` | Signed exponent of the supplied radix multiplier. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -1738,9 +1730,9 @@ Source: [libbf.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
-| `b1` | `int64_t` | — |
+| `b1` | `int64_t` | Native integer addend or multiplier of the arbitrary-precision operand. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -1772,9 +1764,9 @@ Source: [libbf.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
-| `b1` | `uint64_t` | — |
+| `b1` | `uint64_t` | Native integer addend or multiplier of the arbitrary-precision operand. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -1833,8 +1825,8 @@ Source: [libbf.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
-| `prec1` | `limb_t` | — |
-| `flags` | `bf_flags_t` | — |
+| `prec1` | `limb_t` | Target significand precision for normalization and rounding. † |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -1870,7 +1862,7 @@ Source: [libbf.c:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `x` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `y` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -1934,8 +1926,8 @@ Source: [libbf.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
-| `ptr` | `@` | — |
-| `size` | `size_t` | — |
+| `ptr` | `@` | Existing context allocation to resize or release. † |
+| `size` | `size_t` | Requested allocation size in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -1969,7 +1961,7 @@ Source: [libbf.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 | `rnd_mode` | `int` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
@@ -2000,12 +1992,12 @@ Source: [libbf.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pq` | `@slimb_t` | — |
+| `pq` | `@slimb_t` | Destination for the integer quotient information accompanying the remainder. † |
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 | `rnd_mode` | `int` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
@@ -2037,7 +2029,7 @@ Source: [libbf.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
-| `len` | `limb_t` | — |
+| `len` | `limb_t` | Requested significand-storage length in internal limb_t words. † |
 
 **LMX result type:** `int`.
 
@@ -2106,7 +2098,7 @@ Source: [libbf.c:2317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -2171,7 +2163,7 @@ Source: [libbf.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of exponent bits to encode in a bf_flags_t value. † |
 
 **LMX result type:** `bf_flags_t`.
 
@@ -2191,8 +2183,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L162)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
@@ -2204,7 +2194,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
-| `d` | `double` | — |
+| `d` | `double` | Native integer or binary64 value assigned to the arbitrary-precision destination. † |
 
 **LMX result type:** `int`.
 
@@ -2235,7 +2225,7 @@ Source: [libbf.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
-| `is_neg` | `int` | — |
+| `is_neg` | `int` | Nonzero sets a negative sign on the infinity or zero. † |
 
 ```c
 void bf_set_inf ( bf_t * r , int is_neg )
@@ -2292,7 +2282,7 @@ Source: [libbf.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
-| `a` | `int64_t` | — |
+| `a` | `int64_t` | Native integer or binary64 value assigned to the arbitrary-precision destination. † |
 
 **LMX result type:** `int`.
 
@@ -2325,7 +2315,7 @@ Source: [libbf.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
-| `a` | `uint64_t` | — |
+| `a` | `uint64_t` | Native integer or binary64 value assigned to the arbitrary-precision destination. † |
 
 **LMX result type:** `int`.
 
@@ -2358,7 +2348,7 @@ Source: [libbf.c:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
-| `is_neg` | `int` | — |
+| `is_neg` | `int` | Nonzero sets a negative sign on the infinity or zero. † |
 
 ```c
 void bf_set_zero ( bf_t * r , int is_neg )
@@ -2389,7 +2379,7 @@ Source: [libbf.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -2422,7 +2412,7 @@ Source: [libbf.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -2490,7 +2480,7 @@ Source: [libbf.c:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -2523,7 +2513,7 @@ Source: [libbf.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -2557,7 +2547,7 @@ Source: [libbf.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -2589,9 +2579,9 @@ Source: [libbf.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
-| `b1` | `int64_t` | — |
+| `b1` | `int64_t` | Native integer addend or multiplier of the arbitrary-precision operand. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -2623,9 +2613,9 @@ Source: [libbf.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `pnext` | `const_char_ptr_ptr` | — |
+| `pnext` | `const_char_ptr_ptr` | Destination for the first character not consumed while parsing the number. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Parsing options together with rounding and exponent-range controls; BF_ATOF options govern prefixes and special values. † |
 
 **LMX result type:** `int`.
 
@@ -2873,7 +2863,7 @@ Source: [libbf.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -2908,7 +2898,7 @@ Source: [libbf.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 | `rnd_mode` | `int` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
@@ -2950,7 +2940,7 @@ Source: [libbf.c:6923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -2982,10 +2972,10 @@ Source: [libbf.c:7242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `plen` | `@size_t` | — |
+| `plen` | `@size_t` | Destination for the length of the generated numeric text. † |
 | `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Formatting mode and options, including rounding, fixed/fractional/free format and exponential/prefix controls. † |
 
 **LMX result type:** `@char`.
 
@@ -3015,7 +3005,7 @@ Source: [libbf.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pres` | `@int` | — |
+| `pres` | `@int` | Destination for the converted native numeric value. † |
 | `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 **LMX result type:** `int`.
@@ -3231,7 +3221,7 @@ Source: [libbf.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -3263,9 +3253,9 @@ Source: [libbf.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
-| `b1` | `int64_t` | — |
+| `b1` | `int64_t` | Native integer addend or multiplier of the arbitrary-precision operand. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -3324,8 +3314,8 @@ Source: [libbf.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
-| `prec1` | `limb_t` | — |
-| `flags` | `bf_flags_t` | — |
+| `prec1` | `limb_t` | Target significand precision for normalization and rounding. † |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -3359,7 +3349,7 @@ Source: [libbf.c:6508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
-| `b` | `limb_t` | — |
+| `b` | `limb_t` | Unsigned integer exponent of the decimal value. † |
 
 **LMX result type:** `int`.
 
@@ -3426,7 +3416,7 @@ Source: [libbf.c:6251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 | `rnd_mode` | `int` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
@@ -3458,7 +3448,7 @@ Source: [libbf.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
-| `len` | `limb_t` | — |
+| `len` | `limb_t` | Requested significand-storage length in internal limb_t words. † |
 
 **LMX result type:** `int`.
 
@@ -3523,7 +3513,7 @@ Source: [libbf.c:7048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -3587,7 +3577,7 @@ Source: [libbf.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
-| `is_neg` | `int` | — |
+| `is_neg` | `int` | Nonzero sets a negative sign on the infinity or zero. † |
 
 ```c
 static inline void bfdec_set_inf ( bfdec_t * r , int is_neg )
@@ -3644,7 +3634,7 @@ Source: [libbf.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
-| `a` | `int64_t` | — |
+| `a` | `int64_t` | Native integer or binary64 value assigned to the arbitrary-precision destination. † |
 
 **LMX result type:** `int`.
 
@@ -3675,7 +3665,7 @@ Source: [libbf.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
-| `a` | `uint64_t` | — |
+| `a` | `uint64_t` | Native integer or binary64 value assigned to the arbitrary-precision destination. † |
 
 **LMX result type:** `int`.
 
@@ -3706,7 +3696,7 @@ Source: [libbf.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
-| `is_neg` | `int` | — |
+| `is_neg` | `int` | Nonzero sets a negative sign on the infinity or zero. † |
 
 ```c
 static inline void bfdec_set_zero ( bfdec_t * r , int is_neg )
@@ -3737,7 +3727,7 @@ Source: [libbf.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -3771,7 +3761,7 @@ Source: [libbf.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -3804,7 +3794,7 @@ Source: [libbf.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
-| `flags` | `bf_flags_t` | — |
+| `flags` | `bf_flags_t` | Rounding mode and exponent-range/representation controls encoded in bf_flags_t. † |
 
 **LMX result type:** `int`.
 
@@ -3836,9 +3826,9 @@ Source: [libbf.c:7216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `val` | `int` | — |
-| `min_val` | `int` | — |
-| `max_val` | `int` | — |
+| `val` | `int` | Integer clamped to the interval from min_val to max_val. † |
+| `min_val` | `int` | Lower or upper bound of the integer clamping interval. † |
+| `max_val` | `int` | Lower or upper bound of the integer clamping interval. † |
 
 **LMX result type:** `int`.
 
@@ -3858,8 +3848,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
@@ -3870,7 +3858,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint` | — |
+| `a` | `uint` | Unsigned word whose leading or trailing zero bits are counted. † |
 
 **LMX result type:** `int`.
 
@@ -3902,7 +3890,7 @@ Source: [cutils.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint64_t` | — |
+| `a` | `uint64_t` | Unsigned word whose leading or trailing zero bits are counted. † |
 
 **LMX result type:** `int`.
 
@@ -3934,7 +3922,7 @@ Source: [cutils.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint` | — |
+| `a` | `uint` | Unsigned word whose leading or trailing zero bits are counted. † |
 
 **LMX result type:** `int`.
 
@@ -3966,7 +3954,7 @@ Source: [cutils.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint64_t` | — |
+| `a` | `uint64_t` | Unsigned word whose leading or trailing zero bits are counted. † |
 
 **LMX result type:** `int`.
 
@@ -4086,7 +4074,7 @@ Source: [cutils.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
 | `opaque` | `@` | Application-defined context associated with this operation or object. † |
-| `realloc_func` | `@DynBufReallocFunc` | — |
+| `realloc_func` | `@DynBufReallocFunc` | Callback used to grow or release the dynamic byte buffer. † |
 
 ```c
 void dbuf_init2 ( DynBuf * s , void * opaque , DynBufReallocFunc * realloc_func )
@@ -4141,8 +4129,8 @@ Source: [cutils.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
-| `data` | `const_uint8_t_ptr` | — |
-| `len` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Source bytes appended to or written into the dynamic buffer. † |
+| `len` | `size_t` | Number of source bytes to copy into the dynamic buffer. † |
 
 **LMX result type:** `int`.
 
@@ -4173,7 +4161,7 @@ Source: [cutils.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
-| `val` | `uint16_t` | — |
+| `val` | `uint16_t` | Native integer or byte appended to the dynamic buffer. † |
 
 **LMX result type:** `int`.
 
@@ -4204,7 +4192,7 @@ Source: [cutils.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
-| `val` | `uint32_t` | — |
+| `val` | `uint32_t` | Native integer or byte appended to the dynamic buffer. † |
 
 **LMX result type:** `int`.
 
@@ -4235,7 +4223,7 @@ Source: [cutils.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
-| `c` | `uint8_t` | — |
+| `c` | `uint8_t` | Native integer or byte appended to the dynamic buffer. † |
 
 **LMX result type:** `int`.
 
@@ -4297,7 +4285,7 @@ Source: [cutils.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
-| `new_size` | `size_t` | — |
+| `new_size` | `size_t` | Required dynamic-buffer capacity in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -4330,9 +4318,9 @@ Source: [cutils.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
-| `offset` | `size_t` | — |
-| `data` | `const_uint8_t_ptr` | — |
-| `len` | `size_t` | — |
+| `offset` | `size_t` | Byte offset in the destination dynamic buffer. † |
+| `data` | `const_uint8_t_ptr` | Source bytes appended to or written into the dynamic buffer. † |
+| `len` | `size_t` | Number of source bytes to copy into the dynamic buffer. † |
 
 **LMX result type:** `int`.
 
@@ -4362,7 +4350,7 @@ Source: [cutils.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `const_uint8_t_ptr` | — |
+| `tab` | `const_uint8_t_ptr` | Input byte storage from which the native-width integer is loaded. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -4382,8 +4370,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L129)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
@@ -4394,7 +4380,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `const_uint8_t_ptr` | — |
+| `tab` | `const_uint8_t_ptr` | Input byte storage from which the native-width integer is loaded. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -4414,8 +4400,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L119)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
@@ -4426,8 +4410,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `int` | — |
-| `b` | `int` | — |
+| `a` | `int` | Integer operand used to select the maximum or minimum. † |
+| `b` | `int` | Integer operand used to select the maximum or minimum. † |
 
 **LMX result type:** `int`.
 
@@ -4447,8 +4431,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L61)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
@@ -4459,8 +4441,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `int` | — |
-| `b` | `int` | — |
+| `a` | `int` | Integer operand used to select the maximum or minimum. † |
+| `b` | `int` | Integer operand used to select the maximum or minimum. † |
 
 **LMX result type:** `int`.
 
@@ -4480,8 +4462,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L69)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
@@ -4492,11 +4472,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `@limb_t` | — |
-| `op1` | `@const_limb_t` | — |
-| `op2` | `@const_limb_t` | — |
-| `n` | `limb_t` | — |
-| `carry` | `limb_t` | — |
+| `res` | `@limb_t` | Output n-limb sum of op1, op2 and the incoming carry; the final carry is returned separately. † |
+| `op1` | `@const_limb_t` | Input n-limb unsigned addend, stored from the least significant limb upwards. † |
+| `op2` | `@const_limb_t` | Input n-limb unsigned addend, stored from the least significant limb upwards. † |
+| `n` | `limb_t` | Number of machine-word limbs in the operand array. † |
+| `carry` | `limb_t` | Incoming carry added to the least significant limb of the sum. † |
 
 **LMX result type:** `limb_t`.
 
@@ -4516,8 +4496,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L393)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
@@ -4528,9 +4506,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@limb_t` | — |
-| `b` | `limb_t` | — |
-| `n` | `size_t` | — |
+| `tab` | `@limb_t` | Multi-limb integer updated in place by adding the single-word value b. † |
+| `b` | `limb_t` | Single-word unsigned addend propagated through the limb array. † |
+| `n` | `size_t` | Number of machine-word limbs in the operand array. † |
 
 **LMX result type:** `limb_t`.
 
@@ -4550,8 +4528,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L395)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
@@ -4563,10 +4539,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
-| `result` | `@limb_t` | — |
-| `op1` | `@const_limb_t` | — |
+| `result` | `@limb_t` | Output product storage for op1_size + op2_size machine-word limbs. † |
+| `op1` | `@const_limb_t` | Input multi-limb unsigned factor, with its length supplied by the corresponding op1_size or op2_size. † |
 | `op1_size` | `limb_t` | Length or extent of the data referenced by `op1`. † |
-| `op2` | `@const_limb_t` | — |
+| `op2` | `@const_limb_t` | Input multi-limb unsigned factor, with its length supplied by the corresponding op1_size or op2_size. † |
 | `op2_size` | `limb_t` | Length or extent of the data referenced by `op2`. † |
 
 **LMX result type:** `int`.
@@ -4600,8 +4576,8 @@ Source: [libbf.c:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `tab` | `@const_limb_t` | — |
-| `n` | `limb_t` | — |
+| `tab` | `@const_limb_t` | Input multi-limb integer to print in hexadecimal, with low-order limbs first in memory. † |
+| `n` | `limb_t` | Number of machine-word limbs in the operand array. † |
 
 ```c
 void mp_print_str ( const char * str , const limb_t * tab , limb_t n )
@@ -4632,9 +4608,9 @@ Source: [libbf.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
-| `tabr` | `@limb_t` | — |
-| `taba` | `@const_limb_t` | — |
-| `n` | `limb_t` | — |
+| `tabr` | `@limb_t` | Output n+1-limb scaled reciprocal approximation used by the multi-precision division algorithm. † |
+| `taba` | `@const_limb_t` | Normalized n-limb divisor whose most significant limb is at least half the limb radix. † |
+| `n` | `limb_t` | Number of machine-word limbs in the operand array. † |
 
 **LMX result type:** `int`.
 
@@ -4670,9 +4646,9 @@ Source: [libbf.c:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
-| `tabs` | `@limb_t` | — |
-| `taba` | `@limb_t` | — |
-| `n` | `limb_t` | — |
+| `tabs` | `@limb_t` | Output n-limb integer square root, floor(sqrt(a)). † |
+| `taba` | `@limb_t` | Normalized 2n-limb input integer, overwritten with workspace and the low n limbs of the remainder a − floor(sqrt(a))². † |
+| `n` | `limb_t` | Number of root limbs; the input contains twice this many limbs and n must be at least one. † |
 
 **LMX result type:** `int`.
 
@@ -4704,9 +4680,9 @@ Source: [libbf.c:2067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@char` | — |
+| `buf` | `@char` | Destination string buffer for bounded copy or concatenation. † |
 | `buf_size` | `int` | Length or extent of the data referenced by `buf`. † |
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Zero-terminated string appended to the destination. † |
 
 **LMX result type:** `@char`.
 
@@ -4738,7 +4714,7 @@ Source: [cutils.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@char` | — |
+| `buf` | `@char` | Destination string buffer for bounded copy or concatenation. † |
 | `buf_size` | `int` | Length or extent of the data referenced by `buf`. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
@@ -4768,8 +4744,8 @@ Source: [cutils.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@uint8_t` | — |
-| `val` | `uint16_t` | — |
+| `tab` | `@uint8_t` | Output byte storage for the native-width integer. † |
+| `val` | `uint16_t` | Integer value written into the byte storage. † |
 
 ```c
 static inline void put_u16 ( uint8_t * tab , uint16_t val )
@@ -4787,8 +4763,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L134)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
@@ -4799,8 +4773,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@uint8_t` | — |
-| `val` | `uint32_t` | — |
+| `tab` | `@uint8_t` | Output byte storage for the native-width integer. † |
+| `val` | `uint32_t` | Integer value written into the byte storage. † |
 
 ```c
 static inline void put_u32 ( uint8_t * tab , uint32_t val )
@@ -4818,8 +4792,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L124)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
@@ -4831,8 +4803,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `val` | `const_char_ptr` | — |
-| `ptr` | `const_char_ptr_ptr` | — |
+| `val` | `const_char_ptr` | Prefix string to test against the input string. † |
+| `ptr` | `const_char_ptr_ptr` | Destination for a pointer just past the matched prefix. † |
 
 **LMX result type:** `int`.
 
@@ -4862,9 +4834,9 @@ Source: [cutils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_uint8_t_ptr` | — |
-| `max_len` | `int` | — |
-| `pp` | `const_uint8_t_ptr_ptr` | — |
+| `p` | `const_uint8_t_ptr` | Input UTF-8 byte sequence containing the next code point. † |
+| `max_len` | `int` | Maximum readable input byte count. † |
+| `pp` | `const_uint8_t_ptr_ptr` | Destination for the input pointer advanced past the decoded code point. † |
 
 **LMX result type:** `int`.
 
@@ -4896,8 +4868,8 @@ Source: [cutils.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@uint8_t` | — |
-| `c` | `uint` | — |
+| `buf` | `@uint8_t` | Output bytes for the encoded Unicode code point. † |
+| `c` | `uint` | Unicode code point to encode as UTF-8. † |
 
 **LMX result type:** `int`.
 

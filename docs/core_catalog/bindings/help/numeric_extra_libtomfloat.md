@@ -152,7 +152,7 @@ Source: [mpf_add.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
-| `b` | `long` | — |
+| `b` | `long` | Native integer addend to the multiprecision floating-point value. † |
 | `c` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
@@ -388,8 +388,8 @@ Source: [mpf_cmp.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
-| `b` | `long` | — |
-| `res` | `@int` | — |
+| `b` | `long` | Native integer against which the floating-point value is compared. † |
+| `res` | `@int` | Destination for the comparison ordering result. † |
 
 **LMX result type:** `int`.
 
@@ -642,7 +642,7 @@ Source: [mpf_const_2rpi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
-| `d` | `long` | — |
+| `d` | `long` | Native integer constant to represent in the multiprecision format. † |
 
 **LMX result type:** `int`.
 
@@ -863,7 +863,7 @@ Source: [mpf_const_le2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
-| `b` | `long` | — |
+| `b` | `long` | Integer whose natural logarithm is constructed. † |
 
 **LMX result type:** `int`.
 
@@ -1074,7 +1074,7 @@ Source: [mpf_const_r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
-| `b` | `long` | — |
+| `b` | `long` | Integer whose square root is constructed. † |
 
 **LMX result type:** `int`.
 
@@ -1288,7 +1288,7 @@ Source: [mpf_div_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
-| `b` | `long` | — |
+| `b` | `long` | Native integer divisor. † |
 | `c` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
@@ -1792,7 +1792,7 @@ Source: [mpf_mul_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
-| `b` | `long` | — |
+| `b` | `long` | Native integer multiplier. † |
 | `c` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
@@ -2167,7 +2167,7 @@ Source: [mpf_sub.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
-| `b` | `long` | — |
+| `b` | `long` | Native integer subtrahend from the multiprecision floating-point value. † |
 | `c` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.

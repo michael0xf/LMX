@@ -1253,7 +1253,7 @@ Source: [easy.c:997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
 | `string` | `const_char_ptr` | Character data processed by this text operation. † |
-| `length` | `int` | — |
+| `length` | `int` | Number of input bytes to percent-encode/decode; zero requests a NUL-terminated input string. † |
 
 **LMX result type:** `@char`.
 
@@ -1295,7 +1295,7 @@ Source: [escape.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
-| `info` | `CURLINFO` | — |
+| `info` | `CURLINFO` | CURLINFO selector identifying the transfer information to retrieve. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -1355,11 +1355,11 @@ Source: [easy.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
-| `name` | `const_char_ptr` | — |
-| `nameindex` | `size_t` | — |
-| `origin` | `uint` | — |
-| `request` | `int` | — |
-| `hout` | `@@struct_curl_header` | — |
+| `name` | `const_char_ptr` | HTTP header field name to look up. † |
+| `nameindex` | `size_t` | Zero-based occurrence of this header name among repeated fields. † |
+| `origin` | `uint` | Mask of header origins to search: ordinary response, trailer, CONNECT, informational or pseudo-header. † |
+| `request` | `int` | Request index within the transfer history whose headers are selected. † |
+| `hout` | `@@struct_curl_header` | Receives the selected header record with its name, value, repetition count and origin. † |
 
 **LMX result type:** `CURLHcode`.
 
@@ -1462,9 +1462,9 @@ Source: [easy.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
-| `origin` | `uint` | — |
-| `request` | `int` | — |
-| `prev` | `@struct_curl_header` | — |
+| `origin` | `uint` | Mask of header origins to search: ordinary response, trailer, CONNECT, informational or pseudo-header. † |
+| `request` | `int` | Request index within the transfer history whose headers are selected. † |
+| `prev` | `@struct_curl_header` | Previous header record used to continue header enumeration. † |
 
 **LMX result type:** `@struct_curl_header`.
 
@@ -1516,7 +1516,7 @@ Source: [headers.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `id` | `CURLoption` | — |
+| `id` | `CURLoption` | CURLoption identifier whose metadata is requested. † |
 
 **LMX result type:** `@const_struct_curl_easyoption`.
 
@@ -1536,8 +1536,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [options.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L62)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_option_by_id](https://curl.se/libcurl/c/curl_easy_option_by_id.html) · [Repository: curl](https://github.com/curl/curl)
 
 
@@ -1548,7 +1546,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Textual easy-option name to look up in the option registry. † |
 
 **LMX result type:** `@const_struct_curl_easyoption`.
 
@@ -1568,8 +1566,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [options.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_option_by_name](https://curl.se/libcurl/c/curl_easy_option_by_name.html) · [Repository: curl](https://github.com/curl/curl)
 
 
@@ -1580,7 +1576,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prev` | `@const_struct_curl_easyoption` | — |
+| `prev` | `@const_struct_curl_easyoption` | Previous option-metadata record used to continue enumeration. † |
 
 **LMX result type:** `@const_struct_curl_easyoption`.
 
@@ -1613,7 +1609,7 @@ Source: [easygetopt.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
-| `action` | `int` | — |
+| `action` | `int` | Pause-state mask selecting whether sending and/or receiving are paused or resumed. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -1715,9 +1711,9 @@ Source: [easy.c:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
-| `buffer` | `@` | — |
-| `buflen` | `size_t` | — |
-| `n` | `@size_t` | — |
+| `buffer` | `@` | Destination byte buffer for received connection data. † |
+| `buflen` | `size_t` | Capacity of the receive buffer in bytes. † |
+| `n` | `@size_t` | Receives the number of bytes actually read into the buffer. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -1796,9 +1792,9 @@ Source: [easy.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
-| `buffer` | `const_void_ptr` | — |
-| `buflen` | `size_t` | — |
-| `n` | `@size_t` | — |
+| `buffer` | `const_void_ptr` | Source bytes to send over the established connection. † |
+| `buflen` | `size_t` | Number of source bytes offered in this send call. † |
+| `n` | `@size_t` | Receives the number of source bytes actually accepted for sending. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -1839,7 +1835,7 @@ Source: [easy.c:1367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
-| `option` | `CURLoption` | — |
+| `option` | `CURLoption` | Typed option identifier selecting the handle setting and the required value contract. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -1887,7 +1883,7 @@ Source: [easy.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
-| `export_fn` | `@curl_ssls_export_cb` | — |
+| `export_fn` | `@curl_ssls_export_cb` | Callback receiving each cached TLS session/ticket and its associated metadata for export. † |
 | `userptr` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `CURLcode`.
@@ -1927,10 +1923,10 @@ Source: [curl.h:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
-| `session_key` | `const_char_ptr` | — |
-| `shmac` | `const_uchar_ptr` | — |
+| `session_key` | `const_char_ptr` | Cache key identifying the connection context of the exported TLS session. † |
+| `shmac` | `const_uchar_ptr` | Authentication/HMAC data accompanying the exported TLS session. † |
 | `shmac_len` | `size_t` | Length or extent of the data referenced by `shmac`. † |
-| `sdata` | `const_uchar_ptr` | — |
+| `sdata` | `const_uchar_ptr` | Serialized TLS session/ticket bytes to import into the session cache. † |
 | `sdata_len` | `size_t` | Length or extent of the data referenced by `sdata`. † |
 
 **LMX result type:** `CURLcode`.
@@ -1968,7 +1964,7 @@ Source: [curl.h:3293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `CURLcode` | — |
+| `error` | `CURLcode` | Error/status code in this curl API family whose human-readable explanation is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -2028,8 +2024,8 @@ Source: [curl.h:3251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
 | `string` | `const_char_ptr` | Character data processed by this text operation. † |
-| `inlength` | `int` | — |
-| `outlength` | `@int` | — |
+| `inlength` | `int` | Number of input bytes to percent-encode/decode; zero requests a NUL-terminated input string. † |
+| `outlength` | `@int` | Receives the decoded byte length, which can include embedded NUL bytes. † |
 
 **LMX result type:** `@char`.
 
@@ -2114,7 +2110,7 @@ Source: [easy.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `string` | `const_char_ptr` | Character data processed by this text operation. † |
-| `length` | `int` | — |
+| `length` | `int` | Number of input bytes to percent-encode/decode; zero requests a NUL-terminated input string. † |
 
 **LMX result type:** `@char`.
 
@@ -2148,8 +2144,8 @@ Source: [escape.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `httppost` | `@@struct_curl_httppost` | — |
-| `last_post` | `@@struct_curl_httppost` | — |
+| `httppost` | `@@struct_curl_httppost` | Address of the first record in the legacy multipart form list, updated while adding a part. † |
+| `last_post` | `@@struct_curl_httppost` | Address of the last multipart-form record, maintained while appending parts. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2174,7 +2170,7 @@ Source: [curl.h:2662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `form` | `@struct_curl_httppost` | — |
+| `form` | `@struct_curl_httppost` | Legacy multipart form list with field descriptions and body sources. † |
 
 ```c
 CURL_EXTERN void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" ) curl_formfree ( struct curl_httppost * form )
@@ -2198,9 +2194,9 @@ Source: [formdata.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `form` | `@struct_curl_httppost` | — |
-| `arg` | `@` | — |
-| `append` | `curl_formget_callback` | — |
+| `form` | `@struct_curl_httppost` | Legacy multipart form list with field descriptions and body sources. † |
+| `arg` | `@` | Application context passed to the callback consuming serialized form bytes. † |
+| `append` | `curl_formget_callback` | Callback consuming chunks of the serialized multipart form. † |
 
 ```c
 CURL_EXTERN int CURL_DEPRECATED ( 7.56 . 0 , "" ) curl_formget ( struct curl_httppost * form , void * arg , curl_formget_callback append )
@@ -2224,7 +2220,7 @@ Source: [formdata.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@` | — |
+| `p` | `@` | Memory allocated by a curl API and returned to the caller for eventual release. † |
 
 ```c
 CURL_EXTERN void curl_free ( void * p )
@@ -2263,8 +2259,8 @@ Source: [escape.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
-| `unused` | `@const_time_t` | — |
+| `p` | `const_char_ptr` | Textual date/time to parse into a Unix timestamp. † |
+| `unused` | `@const_time_t` | Unused compatibility parameter; it does not supply the current time to this implementation. † |
 
 **LMX result type:** `time_t`.
 
@@ -2302,7 +2298,7 @@ Source: [curl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `variable` | `const_char_ptr` | — |
+| `variable` | `const_char_ptr` | Environment-variable name whose value is requested. † |
 
 **LMX result type:** `@char`.
 
@@ -2389,7 +2385,7 @@ Source: [easy.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `long` | — |
+| `flags` | `long` | Mask selecting global libcurl initialization facilities. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -2452,12 +2448,12 @@ Source: [easy.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `long` | — |
-| `m` | `curl_malloc_callback` | — |
-| `f` | `curl_free_callback` | — |
-| `r` | `curl_realloc_callback` | — |
-| `s` | `curl_strdup_callback` | — |
-| `c` | `curl_calloc_callback` | — |
+| `flags` | `long` | Mask selecting global libcurl initialization facilities. † |
+| `m` | `curl_malloc_callback` | Replacement malloc callback for library memory allocation. † |
+| `f` | `curl_free_callback` | Replacement free callback for releasing library memory. † |
+| `r` | `curl_realloc_callback` | Replacement realloc callback for resizing library allocations. † |
+| `s` | `curl_strdup_callback` | Replacement strdup callback for copying strings into allocated storage. † |
+| `c` | `curl_calloc_callback` | Replacement calloc callback for zero-initialized allocations. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -2502,9 +2498,9 @@ Source: [easy.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `id` | `curl_sslbackend` | — |
-| `name` | `const_char_ptr` | — |
-| `avail` | `@@@const_curl_ssl_backend` | — |
+| `id` | `curl_sslbackend` | TLS backend identifier requested for global selection. † |
+| `name` | `const_char_ptr` | TLS backend name requested for global selection. † |
+| `avail` | `@@@const_curl_ssl_backend` | Receives the list of available TLS backends. † |
 
 **LMX result type:** `CURLsslset`.
 
@@ -2536,7 +2532,7 @@ Source: [easy.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const_char_ptr` | — |
+| `config` | `const_char_ptr` | Text configuration selecting libcurl trace components. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -2633,7 +2629,7 @@ Source: [mprintf.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mime` | `@curl_mime` | — |
+| `mime` | `@curl_mime` | MIME multipart body containing parts, headers and their data sources. † |
 
 **LMX result type:** `@curl_mimepart`.
 
@@ -2672,8 +2668,8 @@ Source: [mime.c:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
-| `data` | `const_char_ptr` | — |
+| `part` | `@curl_mimepart` | One MIME body part whose name, content, media type, encoding and headers are being configured. † |
+| `data` | `const_char_ptr` | In-memory payload to use as this MIME part body. † |
 | `datasize` | `size_t` | Length or extent of the data referenced by `data`. † |
 
 **LMX result type:** `CURLcode`.
@@ -2712,12 +2708,12 @@ Source: [mime.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
-| `datasize` | `curl_off_t` | — |
-| `readfunc` | `curl_read_callback` | — |
-| `seekfunc` | `curl_seek_callback` | — |
-| `freefunc` | `curl_free_callback` | — |
-| `arg` | `@` | — |
+| `part` | `@curl_mimepart` | One MIME body part whose name, content, media type, encoding and headers are being configured. † |
+| `datasize` | `curl_off_t` | Known payload size in bytes, or the API unknown-size sentinel for a streamed part. † |
+| `readfunc` | `curl_read_callback` | Callback supplying body bytes for this MIME part. † |
+| `seekfunc` | `curl_seek_callback` | Callback repositioning the MIME body data source when retrying or seeking. † |
+| `freefunc` | `curl_free_callback` | Callback releasing the application data-source context when the part is cleaned up. † |
+| `arg` | `@` | Application data-source context passed to this part read, seek and cleanup callbacks. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -2755,8 +2751,8 @@ Source: [mime.c:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
-| `encoding` | `const_char_ptr` | — |
+| `part` | `@curl_mimepart` | One MIME body part whose name, content, media type, encoding and headers are being configured. † |
+| `encoding` | `const_char_ptr` | Content-transfer encoding name applied to the MIME part. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -2794,7 +2790,7 @@ Source: [mime.c:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
+| `part` | `@curl_mimepart` | One MIME body part whose name, content, media type, encoding and headers are being configured. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `CURLcode`.
@@ -2833,7 +2829,7 @@ Source: [mime.c:1363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
+| `part` | `@curl_mimepart` | One MIME body part whose name, content, media type, encoding and headers are being configured. † |
 | `filename` | `const_char_ptr` | File name advertised for the MIME part. † |
 
 **LMX result type:** `CURLcode`.
@@ -2872,7 +2868,7 @@ Source: [mime.c:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mime` | `@curl_mime` | — |
+| `mime` | `@curl_mime` | MIME multipart body containing parts, headers and their data sources. † |
 
 ```c
 CURL_EXTERN void curl_mime_free ( curl_mime * mime )
@@ -2908,9 +2904,9 @@ Source: [mime.c:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
+| `part` | `@curl_mimepart` | One MIME body part whose name, content, media type, encoding and headers are being configured. † |
 | `headers` | `@struct_curl_slist` | Linked list of strings used by libcurl. † |
-| `take_ownership` | `int` | — |
+| `take_ownership` | `int` | Whether the MIME part assumes responsibility for freeing the supplied header list. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -2987,8 +2983,8 @@ Source: [mime.c:2233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
-| `name` | `const_char_ptr` | — |
+| `part` | `@curl_mimepart` | One MIME body part whose name, content, media type, encoding and headers are being configured. † |
+| `name` | `const_char_ptr` | Form field name advertised for this MIME part. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -3026,8 +3022,8 @@ Source: [mime.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
-| `subparts` | `@curl_mime` | — |
+| `part` | `@curl_mimepart` | One MIME body part whose name, content, media type, encoding and headers are being configured. † |
+| `subparts` | `@curl_mime` | MIME multipart body containing parts, headers and their data sources. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -3063,8 +3059,8 @@ Source: [curl.h:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@curl_mimepart` | — |
-| `mimetype` | `const_char_ptr` | — |
+| `part` | `@curl_mimepart` | One MIME body part whose name, content, media type, encoding and headers are being configured. † |
+| `mimetype` | `const_char_ptr` | Media type advertised in this part Content-Type header. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -3129,8 +3125,8 @@ Source: [mprintf.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@char` | — |
-| `maxlength` | `size_t` | — |
+| `buffer` | `@char` | Destination for the formatted output text. † |
+| `maxlength` | `size_t` | Maximum destination-buffer size in bytes, including the terminating NUL. † |
 | `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
@@ -3158,7 +3154,7 @@ Source: [mprintf.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Destination for the formatted output text. † |
 | `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
@@ -3242,8 +3238,8 @@ Source: [multi.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `sockfd` | `curl_socket_t` | — |
-| `sockp` | `@` | — |
+| `sockfd` | `curl_socket_t` | Socket descriptor to associate with application socket state. † |
+| `sockp` | `@` | Application socket state later supplied to the multi socket callback. † |
 
 **LMX result type:** `CURLMcode`.
 
@@ -3337,10 +3333,10 @@ Source: [multi.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `read_fd_set` | `@fd_set` | — |
-| `write_fd_set` | `@fd_set` | — |
-| `exc_fd_set` | `@fd_set` | — |
-| `max_fd` | `@int` | — |
+| `read_fd_set` | `@fd_set` | Read/write/exception descriptor set populated with sockets relevant to the multi transfers. † |
+| `write_fd_set` | `@fd_set` | Read/write/exception descriptor set populated with sockets relevant to the multi transfers. † |
+| `exc_fd_set` | `@fd_set` | Read/write/exception descriptor set populated with sockets relevant to the multi transfers. † |
+| `max_fd` | `@int` | Receives the highest socket descriptor in the returned sets. † |
 
 **LMX result type:** `CURLMcode`.
 
@@ -3414,8 +3410,8 @@ Source: [multi.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `info` | `CURLMinfo_offt` | — |
-| `pvalue` | `@curl_off_t` | — |
+| `info` | `CURLMinfo_offt` | Selector of the multi-handle numeric information to retrieve. † |
+| `pvalue` | `@curl_off_t` | Receives the selected multi-handle numeric value. † |
 
 **LMX result type:** `CURLMcode`.
 
@@ -3450,7 +3446,7 @@ Source: [multi.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `msgs_in_queue` | `@int` | — |
+| `msgs_in_queue` | `@int` | Receives the number of completion messages still queued after this read. † |
 
 **LMX result type:** `@CURLMsg`.
 
@@ -3563,7 +3559,7 @@ Source: [multi.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `notification` | `uint` | — |
+| `notification` | `uint` | Notification category to enable or disable for the multi handle. † |
 
 **LMX result type:** `CURLMcode`.
 
@@ -3594,7 +3590,7 @@ Source: [multi.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `notification` | `uint` | — |
+| `notification` | `uint` | Notification category to enable or disable for the multi handle. † |
 
 **LMX result type:** `CURLMcode`.
 
@@ -3625,7 +3621,7 @@ Source: [multi.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `running_handles` | `@int` | — |
+| `running_handles` | `@int` | Receives the number of easy handles whose transfers are still running. † |
 
 **LMX result type:** `CURLMcode`.
 
@@ -3689,10 +3685,10 @@ Source: [multi.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `extra_fds` | `struct_curl_waitfd_array` | — |
-| `extra_nfds` | `uint` | — |
+| `extra_fds` | `struct_curl_waitfd_array` | Additional application socket descriptors and requested/returned readiness events to include in the wait. † |
+| `extra_nfds` | `uint` | Number of additional descriptor records in extra_fds. † |
 | `timeout_ms` | `int` | Timeout or duration expressed in milliseconds. † |
-| `ret` | `@int` | — |
+| `ret` | `@int` | Receives the number of descriptors reporting readiness events. † |
 
 **LMX result type:** `CURLMcode`.
 
@@ -3803,7 +3799,7 @@ Source: [multi.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `option` | `CURLMoption` | — |
+| `option` | `CURLMoption` | Typed option identifier selecting the handle setting and the required value contract. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -3835,8 +3831,8 @@ Source: [multi.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `s` | `curl_socket_t` | — |
-| `running_handles` | `@int` | — |
+| `s` | `curl_socket_t` | Socket whose readiness is being processed, or the curl timeout sentinel. † |
+| `running_handles` | `@int` | Receives the number of easy handles whose transfers are still running. † |
 
 ```c
 CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" ) curl_multi_socket ( CURLM * m , curl_socket_t s , int * running_handles )
@@ -3861,9 +3857,9 @@ Source: [multi.c:3461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `s` | `curl_socket_t` | — |
-| `ev_bitmask` | `int` | — |
-| `running_handles` | `@int` | — |
+| `s` | `curl_socket_t` | Socket whose readiness is being processed, or the curl timeout sentinel. † |
+| `ev_bitmask` | `int` | Bit mask of observed socket readiness/error events supplied to the multi state machine. † |
+| `running_handles` | `@int` | Receives the number of easy handles whose transfers are still running. † |
 
 **LMX result type:** `CURLMcode`.
 
@@ -3894,7 +3890,7 @@ Source: [multi.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `running_handles` | `@int` | — |
+| `running_handles` | `@int` | Receives the number of easy handles whose transfers are still running. † |
 
 ```c
 CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" ) curl_multi_socket_all ( CURLM * m , int * running_handles )
@@ -3916,7 +3912,7 @@ Source: [multi.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `CURLMcode` | — |
+| `error` | `CURLMcode` | Error/status code in this curl API family whose human-readable explanation is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -3953,7 +3949,7 @@ Source: [multi.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `timeout_ms` | `@long` | — |
+| `timeout_ms` | `@long` | Receives the maximum recommended wait in milliseconds before the next multi timeout action. † |
 
 **LMX result type:** `CURLMcode`.
 
@@ -3990,10 +3986,10 @@ Source: [multi.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `extra_fds` | `struct_curl_waitfd_array` | — |
-| `extra_nfds` | `uint` | — |
+| `extra_fds` | `struct_curl_waitfd_array` | Additional application socket descriptors and requested/returned readiness events to include in the wait. † |
+| `extra_nfds` | `uint` | Number of additional descriptor records in extra_fds. † |
 | `timeout_ms` | `int` | Timeout or duration expressed in milliseconds. † |
-| `ret` | `@int` | — |
+| `ret` | `@int` | Receives the number of descriptors reporting readiness events. † |
 
 **LMX result type:** `CURLMcode`.
 
@@ -4029,9 +4025,9 @@ Source: [multi.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@CURLM` | libcurl multi handle coordinating several transfers. † |
-| `ufds` | `@struct_curl_waitfd` | — |
-| `size` | `uint` | — |
-| `fd_count` | `@uint` | — |
+| `ufds` | `@struct_curl_waitfd` | Destination array for socket descriptors and readiness interests used by the multi handle. † |
+| `size` | `uint` | Capacity of the supplied curl_waitfd array in elements. † |
+| `fd_count` | `@uint` | Receives the number of socket records required by the multi handle. † |
 
 **LMX result type:** `CURLMcode`.
 
@@ -4195,8 +4191,8 @@ Source: [mprintf.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@char` | — |
-| `maxlength` | `size_t` | — |
+| `buffer` | `@char` | Destination for the formatted output text. † |
+| `maxlength` | `size_t` | Maximum destination-buffer size in bytes, including the terminating NUL. † |
 | `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `args` | `va_list` | Native variable-argument list used by this operation. † |
 
@@ -4228,7 +4224,7 @@ Source: [mprintf.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Destination for the formatted output text. † |
 | `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `args` | `va_list` | Native variable-argument list used by this operation. † |
 
@@ -4260,8 +4256,8 @@ Source: [mprintf.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `@struct_curl_pushheaders` | — |
-| `name` | `const_char_ptr` | — |
+| `h` | `@struct_curl_pushheaders` | HTTP/2 server-push header collection supplied to the push callback. † |
+| `name` | `const_char_ptr` | Header field name to retrieve from the pushed request. † |
 
 **LMX result type:** `@char`.
 
@@ -4293,8 +4289,8 @@ Source: [http2.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `@struct_curl_pushheaders` | — |
-| `num` | `size_t` | — |
+| `h` | `@struct_curl_pushheaders` | HTTP/2 server-push header collection supplied to the push callback. † |
+| `num` | `size_t` | Zero-based index of the pushed request header to retrieve. † |
 
 **LMX result type:** `@char`.
 
@@ -4314,8 +4310,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [multi.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L511)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_pushheader_bynum](https://curl.se/libcurl/c/curl_pushheader_bynum.html) · [Repository: curl](https://github.com/curl/curl)
 
 
@@ -4326,7 +4320,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sh` | `@CURLSH` | — |
+| `sh` | `@CURLSH` | Share handle controlling which caches/state are shared by participating easy handles and their locking callbacks. † |
 
 **LMX result type:** `CURLSHcode`.
 
@@ -4345,8 +4339,6 @@ net\curl\curl_share_cleanup(input_sh)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [curl.h:3111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3111)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_share_cleanup](https://curl.se/libcurl/c/curl_share_cleanup.html) · [Repository: curl](https://github.com/curl/curl)
 
@@ -4388,8 +4380,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sh` | `@CURLSH` | — |
-| `option` | `CURLSHoption` | — |
+| `sh` | `@CURLSH` | Share handle controlling which caches/state are shared by participating easy handles and their locking callbacks. † |
+| `option` | `CURLSHoption` | Typed option identifier selecting the handle setting and the required value contract. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -4416,7 +4408,7 @@ Source: [curl.h:3110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `CURLSHcode` | — |
+| `error` | `CURLSHcode` | Error/status code in this curl API family whose human-readable explanation is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4455,7 +4447,7 @@ Source: [curl.h:3262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `list` | `@struct_curl_slist` | Linked list of strings used by libcurl. † |
-| `data` | `const_char_ptr` | — |
+| `data` | `const_char_ptr` | NUL-terminated text to copy into the new string-list entry. † |
 
 **LMX result type:** `@struct_curl_slist`.
 
@@ -4571,8 +4563,8 @@ Source: [slist.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const_char_ptr` | — |
-| `s2` | `const_char_ptr` | — |
+| `s1` | `const_char_ptr` | One of the two input strings compared without regard to case. † |
+| `s2` | `const_char_ptr` | One of the two input strings compared without regard to case. † |
 
 **LMX result type:** `int`.
 
@@ -4606,9 +4598,9 @@ Source: [strequal.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const_char_ptr` | — |
-| `s2` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `s1` | `const_char_ptr` | One of the two input strings compared without regard to case. † |
+| `s2` | `const_char_ptr` | One of the two input strings compared without regard to case. † |
+| `n` | `size_t` | Maximum number of string bytes to compare. † |
 
 **LMX result type:** `int`.
 
@@ -4641,7 +4633,7 @@ Source: [strequal.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `string` | `const_char_ptr` | Character data processed by this text operation. † |
-| `length` | `int` | — |
+| `length` | `int` | Number of input bytes to percent-encode/decode; zero requests a NUL-terminated input string. † |
 
 **LMX result type:** `@char`.
 
@@ -4725,7 +4717,7 @@ Source: [urlapi.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `u` | `@CURLU` | — |
+| `u` | `@CURLU` | Parsed URL object with separately stored scheme, authority, path, query and fragment components. † |
 
 ```c
 CURL_EXTERN void curl_url_cleanup ( CURLU * u )
@@ -4772,7 +4764,7 @@ Source: [urlapi.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@const_CURLU` | — |
+| `in` | `@const_CURLU` | Parsed URL object with separately stored scheme, authority, path, query and fragment components. † |
 
 **LMX result type:** `@CURLU`.
 
@@ -4804,10 +4796,10 @@ Source: [urlapi.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `u` | `@const_CURLU` | — |
-| `what` | `CURLUPart` | — |
-| `part` | `@@char` | — |
-| `flags` | `uint` | — |
+| `u` | `@const_CURLU` | Parsed URL object with separately stored scheme, authority, path, query and fragment components. † |
+| `what` | `CURLUPart` | URL component selector, such as the whole URL, scheme, host, path or query. † |
+| `part` | `@@char` | Receives the selected URL component as an allocated string. † |
+| `flags` | `uint` | URL API flags controlling parsing, encoding and component formatting for this operation. † |
 
 **LMX result type:** `CURLUcode`.
 
@@ -4839,10 +4831,10 @@ Source: [urlapi.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `u` | `@CURLU` | — |
-| `what` | `CURLUPart` | — |
-| `part` | `const_char_ptr` | — |
-| `flags` | `uint` | — |
+| `u` | `@CURLU` | Parsed URL object with separately stored scheme, authority, path, query and fragment components. † |
+| `what` | `CURLUPart` | URL component selector, such as the whole URL, scheme, host, path or query. † |
+| `part` | `const_char_ptr` | New textual value of the selected URL component. † |
+| `flags` | `uint` | URL API flags controlling parsing, encoding and component formatting for this operation. † |
 
 **LMX result type:** `CURLUcode`.
 
@@ -4894,7 +4886,7 @@ Source: [urlapi.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `CURLUcode` | — |
+| `error` | `CURLUcode` | Error/status code in this curl API family whose human-readable explanation is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4986,7 +4978,7 @@ Source: [version.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stamp` | `CURLversion` | — |
+| `stamp` | `CURLversion` | Version-info structure generation understood by the caller. † |
 
 **LMX result type:** `@curl_version_info_data`.
 
@@ -5056,10 +5048,10 @@ Source: [websockets.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
-| `buffer` | `@` | — |
-| `buflen` | `size_t` | — |
-| `recv` | `@size_t` | — |
-| `metap` | `@@const_struct_curl_ws_frame` | — |
+| `buffer` | `@` | Destination byte buffer for received connection data. † |
+| `buflen` | `size_t` | Capacity of the receive buffer in bytes. † |
+| `recv` | `@size_t` | Receives the number of bytes actually read into the buffer. † |
+| `metap` | `@@const_struct_curl_ws_frame` | Receives WebSocket frame metadata: type flags, data offset, remaining bytes and current chunk length. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -5097,11 +5089,11 @@ Source: [websockets.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
-| `buffer_arg` | `const_void_ptr` | — |
-| `buflen` | `size_t` | — |
-| `sent` | `@size_t` | — |
-| `fragsize` | `curl_off_t` | — |
-| `flags` | `uint` | — |
+| `buffer_arg` | `const_void_ptr` | Source bytes to send over the established connection. † |
+| `buflen` | `size_t` | Number of source bytes offered in this send call. † |
+| `sent` | `@size_t` | Receives the number of source bytes actually accepted for sending. † |
+| `fragsize` | `curl_off_t` | Full frame payload size for a frame sent in partial calls using CURLWS_OFFSET. † |
+| `flags` | `uint` | WebSocket frame flags selecting text/binary, continuation or control-frame behaviour. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -5139,8 +5131,8 @@ Source: [websockets.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `curl` | `@CURL` | libcurl easy handle describing one transfer and its options. † |
-| `flags` | `uint` | — |
-| `frame_len` | `curl_off_t` | — |
+| `flags` | `uint` | WebSocket frame flags selecting text/binary, continuation or control-frame behaviour. † |
+| `frame_len` | `curl_off_t` | Payload length in bytes advertised in the new WebSocket frame header. † |
 
 **LMX result type:** `CURLcode`.
 
@@ -5178,9 +5170,9 @@ Source: [websockets.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@` | — |
-| `arg2` | `size_t` | — |
-| `arg3` | `size_t` | — |
+| `arg1` | `@` | Destination for elements read from the input FILE stream. † |
+| `arg2` | `size_t` | Size of one stream element in bytes. † |
+| `arg3` | `size_t` | Number of elements requested for the stream transfer. † |
 | `arg4` | `@FILE` | C file stream used by the operation. † |
 
 **LMX result type:** `size_t`.
@@ -5211,9 +5203,9 @@ Source: [stdcheaders.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_void_ptr` | — |
-| `arg2` | `size_t` | — |
-| `arg3` | `size_t` | — |
+| `arg1` | `const_void_ptr` | Source elements to write to the output FILE stream. † |
+| `arg2` | `size_t` | Size of one stream element in bytes. † |
+| `arg3` | `size_t` | Number of elements requested for the stream transfer. † |
 | `arg4` | `@FILE` | C file stream used by the operation. † |
 
 **LMX result type:** `size_t`.
@@ -5264,8 +5256,8 @@ Source: [stdcheaders.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | One of the two input strings compared without regard to case. † |
+| `arg2` | `const_char_ptr` | One of the two input strings compared without regard to case. † |
 
 **LMX result type:** `int`.
 
@@ -5285,8 +5277,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stdcheaders.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
 
@@ -5297,9 +5287,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `size_t` | — |
+| `arg1` | `const_char_ptr` | One of the two input strings compared without regard to case. † |
+| `arg2` | `const_char_ptr` | One of the two input strings compared without regard to case. † |
+| `arg3` | `size_t` | Maximum number of string bytes to compare. † |
 
 **LMX result type:** `int`.
 
@@ -5318,7 +5308,5 @@ net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stdcheaders.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L33)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)

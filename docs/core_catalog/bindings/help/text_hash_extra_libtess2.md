@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_978eb2430789b8f5"></a>
 ## `tessAddContour`
 
@@ -77,7 +79,7 @@ Source: [tesselator.h:195](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Tessellator state holding input contours, generated vertices/elements, options and operation status. † |
 
 **LMX result type:** `int`.
 
@@ -109,7 +111,7 @@ Source: [tesselator.h:241](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Tessellator state holding input contours, generated vertices/elements, options and operation status. † |
 
 **LMX result type:** `@const_TESSindex`.
 
@@ -141,7 +143,7 @@ Source: [tesselator.h:244](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Tessellator state holding input contours, generated vertices/elements, options and operation status. † |
 
 **LMX result type:** `TESSstatus`.
 
@@ -173,7 +175,7 @@ Source: [tesselator.h:253](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Tessellator state holding input contours, generated vertices/elements, options and operation status. † |
 
 **LMX result type:** `int`.
 
@@ -205,7 +207,7 @@ Source: [tesselator.h:229](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Tessellator state holding input contours, generated vertices/elements, options and operation status. † |
 
 **LMX result type:** `@const_TESSindex`.
 
@@ -237,7 +239,7 @@ Source: [tesselator.h:235](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Tessellator state holding input contours, generated vertices/elements, options and operation status. † |
 
 **LMX result type:** `@const_TESSreal`.
 
@@ -306,7 +308,7 @@ Source: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@TESStesselator` | — |
+| `tess` | `@TESStesselator` | Tessellator state holding input contours, generated vertices/elements, options and operation status. † |
 | `option` | `int` | one of TessOption |
 | `value` | `int` | 1 if enabled, 0 if disabled. |
 

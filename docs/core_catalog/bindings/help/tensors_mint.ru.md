@@ -16,8 +16,8 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `x` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `out_h` | `int` | — |
-| `out_w` | `int` | — |
+| `out_h` | `int` | Требуемая высота выхода в пространственных элементах. † |
+| `out_w` | `int` | Требуемая ширина выхода в пространственных элементах. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -132,9 +132,9 @@ tensor\mint\mt_affine(input_x input_w input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `x` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `kernel_size` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `@int` | — |
+| `kernel_size` | `int` | Длина стороны квадратного окна усреднения. † |
+| `stride` | `int` | Пространственный шаг между соседними окнами усреднения или свёртки. † |
+| `pad` | `@int` | Размеры пространственных дополнений вокруг входа перед усреднением или свёрткой. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -173,7 +173,7 @@ tensor\mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
 |---|---|---|
 | `inputs` | `@@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
 | `num_inputs` | `int` | Количество элементов `inputs`. † |
-| `axis` | `int` | — |
+| `axis` | `int` | Измерение тензора, вдоль которого выполняется объединение, свёртка значений, нормализация или разделение. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -213,10 +213,10 @@ tensor\mint\mt_concat(input_inputs input_num_inputs input_axis)
 | `x` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
 | `w` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
 | `b` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `stride` | `int` | — |
-| `pads` | `@int` | — |
-| `dilations` | `@int` | — |
-| `group` | `int` | — |
+| `stride` | `int` | Пространственный шаг между соседними окнами усреднения или свёртки. † |
+| `pads` | `@int` | Размеры пространственных дополнений вокруг входа перед усреднением или свёрткой. † |
+| `dilations` | `@int` | Коэффициенты разрежения отсчётов ядра по двум пространственным измерениям. † |
+| `group` | `int` | Число независимых групп входных и выходных каналов групповой свёртки. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -366,8 +366,8 @@ tensor\mint\mt_global_avg_pool_2d(input_x)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `target_height` | `int` | — |
-| `target_width` | `int` | — |
+| `target_height` | `int` | Требуемая высота изображения в пикселях. † |
+| `target_width` | `int` | Требуемая ширина изображения в пикселях. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -405,8 +405,8 @@ tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `mu` | `@float` | — |
-| `std` | `@float` | — |
+| `mu` | `@float` | Три средних значения каналов RGB, вычитаемые из значений изображения. † |
+| `std` | `@float` | Три стандартных отклонения каналов RGB, используемые как делители. † |
 
 ```c
 static inline void mt_image_standardize ( mt_tensor * t , float * mu , float * std )
@@ -444,7 +444,7 @@ tensor\mint\mt_image_standardize(input_t input_mu input_std)
 | `t` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
 | `scale` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
 | `b` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `epsilon` | `float` | — |
+| `epsilon` | `float` | Малая величина, добавляемая к дисперсии перед извлечением корня при нормализации. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -481,7 +481,7 @@ tensor\mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@mt_layer` | — |
+| `l` | `@mt_layer` | Запись слоя, для которой рассматриваются вид операции, связи, индексы тензоров и параметры. † |
 
 ```c
 static inline void mt_layer_debug_info ( mt_layer * l )
@@ -499,8 +499,6 @@ tensor\mint\mt_layer_debug_info(input_l)
 
 Источник: [mint.h:392](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L392)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: mint: mt_layer_debug_info](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L392)
 
 
@@ -511,7 +509,7 @@ tensor\mint\mt_layer_debug_info(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kind` | `mt_layer_kind` | — |
+| `kind` | `mt_layer_kind` | Перечисление вида операции слоя для получения текстового имени. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -531,8 +529,6 @@ tensor\mint\mt_layer_kind_to_string(input_kind)
 
 Источник: [mint.h:391](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L391)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: mint: mt_layer_kind_to_string](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L391)
 
 
@@ -544,7 +540,7 @@ tensor\mint\mt_layer_kind_to_string(input_kind)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `alpha` | `float` | — |
+| `alpha` | `float` | Наклон для умножения отрицательных входных значений. † |
 
 ```c
 static inline void mt_leaky_relu_inplace ( mt_tensor * t , float alpha )
@@ -580,10 +576,10 @@ tensor\mint\mt_leaky_relu_inplace(input_t input_alpha)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `size` | `int` | — |
-| `alpha` | `float` | — |
-| `beta` | `float` | — |
-| `k` | `float` | — |
+| `size` | `int` | Число соседних каналов, учитываемых при локальной нормализации отклика. † |
+| `alpha` | `float` | Множитель суммы квадратов соседних значений в знаменателе нормализации. † |
+| `beta` | `float` | Степень, в которую возводится знаменатель нормализации. † |
+| `k` | `float` | Постоянное слагаемое знаменателя нормализации до возведения в степень. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -659,8 +655,8 @@ tensor\mint\mt_matmul(input_a input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `axis` | `int` | — |
-| `keep_dims` | `int` | — |
+| `axis` | `int` | Измерение тензора, вдоль которого выполняется объединение, свёртка значений, нормализация или разделение. † |
+| `keep_dims` | `int` | Сохранить сокращённое измерение длины один вместо удаления. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -738,8 +734,8 @@ tensor\mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `axis` | `int` | — |
-| `keep_dims` | `int` | — |
+| `axis` | `int` | Измерение тензора, вдоль которого выполняется объединение, свёртка значений, нормализация или разделение. † |
+| `keep_dims` | `int` | Сохранить сокращённое измерение длины один вместо удаления. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -777,8 +773,8 @@ tensor\mint\mt_mean(input_input input_axis input_keep_dims)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `axis` | `int` | — |
-| `keep_dims` | `int` | — |
+| `axis` | `int` | Измерение тензора, вдоль которого выполняется объединение, свёртка значений, нормализация или разделение. † |
+| `keep_dims` | `int` | Сохранить сокращённое измерение длины один вместо удаления. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -815,7 +811,7 @@ tensor\mint\mt_min(input_input input_axis input_keep_dims)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model` | `@mt_model` | — |
+| `model` | `@mt_model` | Загруженная модель с графом слоёв, хранилищем тензоров и именованными входами/выходами. † |
 
 ```c
 static inline void mt_model_free ( mt_model * model )
@@ -833,8 +829,6 @@ tensor\mint\mt_model_free(input_model)
 
 Источник: [mint.h:382](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L382)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: mint: mt_model_free](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L382)
 
 
@@ -845,8 +839,8 @@ tensor\mint\mt_model_free(input_model)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model` | `@mt_model` | — |
-| `name` | `const_char_ptr` | — |
+| `model` | `@mt_model` | Загруженная модель с графом слоёв, хранилищем тензоров и именованными входами/выходами. † |
+| `name` | `const_char_ptr` | Имя выхода модели, выбирающее возвращаемый тензор результата. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -865,8 +859,6 @@ tensor\mint\mt_model_get_output(input_model input_name)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mint.h:383](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L383)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: mint: mt_model_get_output](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L383)
 
@@ -908,9 +900,9 @@ tensor\mint\mt_model_load(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model` | `@mt_model` | — |
-| `callbak` | `mt_model_run_callbak_callback` | — |
-| `data` | `@` | — |
+| `model` | `@mt_model` | Загруженная модель с графом слоёв, хранилищем тензоров и именованными входами/выходами. † |
+| `callbak` | `mt_model_run_callbak_callback` | Обработчик выполнения, получающий индекс текущего слоя, число слоёв и данные приложения. † |
+| `data` | `@` | Данные приложения для обработчика выполнения слоёв. † |
 
 ```c
 static inline void mt_model_run ( mt_model * model , void ( * callbak ) ( int layer_index , int layer_count , void * data ) , void * data )
@@ -928,8 +920,6 @@ tensor\mint\mt_model_run(input_model input_callbak input_data)
 
 Источник: [mint.h:384](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L384)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: mint: mt_model_run](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L384)
 
 
@@ -940,8 +930,8 @@ tensor\mint\mt_model_run(input_model input_callbak input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model` | `@mt_model` | — |
-| `name` | `const_char_ptr` | — |
+| `model` | `@mt_model` | Загруженная модель с графом слоёв, хранилищем тензоров и именованными входами/выходами. † |
+| `name` | `const_char_ptr` | Имя входа модели, выбирающее назначаемый входной тензор. † |
 | `t` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
 
 ```c
@@ -1009,10 +999,10 @@ tensor\mint\mt_mul(input_a input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `axis` | `int` | — |
-| `reduce_op` | `mt_reduce_func` | — |
-| `init_val` | `float` | — |
-| `keep_dims` | `int` | — |
+| `axis` | `int` | Измерение тензора, вдоль которого выполняется объединение, свёртка значений, нормализация или разделение. † |
+| `reduce_op` | `mt_reduce_func` | Бинарная скалярная функция объединения накопленного результата со следующим значением тензора. † |
+| `init_val` | `float` | Начальное скалярное значение накопителя для каждого сокращения. † |
+| `keep_dims` | `int` | Сохранить сокращённое измерение длины один вместо удаления. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -1120,7 +1110,7 @@ tensor\mint\mt_sigmoid_inplace(input_t)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `axis` | `int` | — |
+| `axis` | `int` | Измерение тензора, вдоль которого выполняется объединение, свёртка значений, нормализация или разделение. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -1196,8 +1186,8 @@ tensor\mint\mt_sub(input_a input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `axis` | `int` | — |
-| `keep_dims` | `int` | — |
+| `axis` | `int` | Измерение тензора, вдоль которого выполняется объединение, свёртка значений, нормализация или разделение. † |
+| `keep_dims` | `int` | Сохранить сокращённое измерение длины один вместо удаления. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -1234,8 +1224,8 @@ tensor\mint\mt_sum(input_input input_axis input_keep_dims)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shape` | `@int` | — |
-| `ndim` | `int` | — |
+| `shape` | `@int` | Массив длин измерений тензора в порядке хранения. † |
+| `ndim` | `int` | Число измерений тензора, перечисленных в shape. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -1272,9 +1262,9 @@ tensor\mint\mt_tensor_alloc(input_shape input_ndim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shape` | `@int` | — |
-| `ndim` | `int` | — |
-| `value` | `float` | — |
+| `shape` | `@int` | Массив длин измерений тензора в порядке хранения. † |
+| `ndim` | `int` | Число измерений тензора, перечисленных в shape. † |
+| `value` | `float` | Скаляр для начального заполнения каждого элемента тензора. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -1311,8 +1301,8 @@ tensor\mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shape` | `@int` | — |
-| `ndim` | `int` | — |
+| `shape` | `@int` | Массив длин измерений тензора в порядке хранения. † |
+| `ndim` | `int` | Число измерений тензора, перечисленных в shape. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -1349,9 +1339,9 @@ tensor\mint\mt_tensor_alloc_random(input_shape input_ndim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shape` | `@int` | — |
-| `ndim` | `int` | — |
-| `values` | `@float` | — |
+| `shape` | `@int` | Массив длин измерений тензора в порядке хранения. † |
+| `ndim` | `int` | Число измерений тензора, перечисленных в shape. † |
+| `values` | `@float` | Входной массив значений для инициализации данных тензора. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -1611,7 +1601,7 @@ tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `dims` | `@int` | — |
+| `dims` | `@int` | Массив, задающий исходный индекс каждого нового измерения. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 
@@ -1684,8 +1674,8 @@ tensor\mint\mt_tensor_print(input_t)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `new_shape` | `@int` | — |
-| `new_ndim` | `int` | — |
+| `new_shape` | `@int` | Новые длины измерений, описывающие те же элементы тензора. † |
+| `new_ndim` | `int` | Число измерений в new_shape. † |
 
 ```c
 static inline void mt_tensor_reshape_inplace ( mt_tensor * t , int * new_shape , int new_ndim )
@@ -1721,10 +1711,10 @@ tensor\mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `starts` | `@int` | — |
-| `ends` | `@int` | — |
-| `axes` | `@int` | — |
-| `steps` | `@int` | — |
+| `starts` | `@int` | Начальные индексы срезов вдоль выбранных осей. † |
+| `ends` | `@int` | Исключающие конечные индексы срезов вдоль выбранных осей. † |
+| `axes` | `@int` | Измерения тензора для получения срезов. † |
+| `steps` | `@int` | Приращения индексов соответствующих срезов. † |
 | `num_axes` | `int` | Количество элементов `axes`. † |
 
 **Тип результата LMX:** `@mt_tensor`.
@@ -1763,8 +1753,8 @@ tensor\mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_ste
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `axis` | `int` | — |
-| `splits` | `@int` | — |
+| `axis` | `int` | Измерение тензора, вдоль которого выполняется объединение, свёртка значений, нормализация или разделение. † |
+| `splits` | `@int` | Длина каждой выходной части вдоль оси разделения. † |
 | `n_split` | `int` | Количество элементов `splits`. † |
 | `out` | `@@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
 
@@ -1837,7 +1827,7 @@ tensor\mint\mt_tensor_squeeze_inplace(input_t)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `axis` | `int` | — |
+| `axis` | `int` | Позиция вставки нового измерения длины один. † |
 
 ```c
 static inline void mt_tensor_unsqueeze_inplace ( mt_tensor * t , int axis )
@@ -1873,9 +1863,9 @@ tensor\mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@mt_tensor` | Объект тензора с хранимыми значениями и их размерами. † |
-| `x_scale` | `float` | — |
-| `y_scale` | `float` | — |
-| `mode` | `int` | — |
+| `x_scale` | `float` | Коэффициент масштабирования ширины изображения. † |
+| `y_scale` | `float` | Коэффициент масштабирования высоты изображения. † |
+| `mode` | `int` | Выбор интерполяции: 1 — билинейная; 0 предусмотрен для пока не реализованного режима ближайшего соседа. † |
 
 **Тип результата LMX:** `@mt_tensor`.
 

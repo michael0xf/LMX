@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_e17f29fd21dfb122"></a>
 ## `rtree_clone`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
+| `tr` | `@struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
 
 **LMX result type:** `@struct_rtree`.
 
@@ -47,7 +49,7 @@ Source: [rtree.h:25](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@const_struct_rtree` | — |
+| `tr` | `@const_struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
 
 **LMX result type:** `size_t`.
 
@@ -79,10 +81,10 @@ Source: [rtree.h:77](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
-| `min` | `const_double_ptr` | — |
-| `max` | `const_double_ptr` | — |
-| `data` | `const_void_ptr` | — |
+| `tr` | `@struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
+| `min` | `const_double_ptr` | Minimum coordinate on each axis of the item or search rectangle. † |
+| `max` | `const_double_ptr` | Maximum coordinate on each axis of the item or search rectangle. † |
+| `data` | `const_void_ptr` | Application item used to identify the entry to remove, by pointer identity or the supplied comparator. † |
 
 **LMX result type:** `native_bool`.
 
@@ -120,12 +122,12 @@ Source: [rtree.h:80](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
-| `min` | `const_double_ptr` | — |
-| `max` | `const_double_ptr` | — |
-| `data` | `const_void_ptr` | — |
-| `compare` | `rtree_delete_with_comparator_compare_callback` | — |
-| `udata` | `@` | — |
+| `tr` | `@struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
+| `min` | `const_double_ptr` | Minimum coordinate on each axis of the item or search rectangle. † |
+| `max` | `const_double_ptr` | Maximum coordinate on each axis of the item or search rectangle. † |
+| `data` | `const_void_ptr` | Application item used to identify the entry to remove, by pointer identity or the supplied comparator. † |
+| `compare` | `rtree_delete_with_comparator_compare_callback` | Callback comparing a candidate stored item with the requested deletion item. † |
+| `udata` | `@` | Application context passed to the iteration or comparison callback. † |
 
 **LMX result type:** `native_bool`.
 
@@ -159,7 +161,7 @@ Source: [rtree.h:89](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
+| `tr` | `@struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
 
 ```c
 void rtree_free ( struct rtree * tr )
@@ -189,10 +191,10 @@ Source: [rtree.h:22](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
-| `min` | `const_double_ptr` | — |
-| `max` | `const_double_ptr` | — |
-| `data` | `const_void_ptr` | — |
+| `tr` | `@struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
+| `min` | `const_double_ptr` | Minimum coordinate on each axis of the item or search rectangle. † |
+| `max` | `const_double_ptr` | Maximum coordinate on each axis of the item or search rectangle. † |
+| `data` | `const_void_ptr` | Application item pointer associated with the inserted bounding rectangle. † |
 
 **LMX result type:** `native_bool`.
 
@@ -266,8 +268,8 @@ Source: [rtree.h:11](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `malloc` | `allocator` | — |
-| `free` | `rtree_new_with_allocator_free_callback` | — |
+| `malloc` | `allocator` | Allocation callback creating dynamic storage for the tree and its nodes. † |
+| `free` | `rtree_new_with_allocator_free_callback` | Deallocation callback paired with the tree's allocation callback. † |
 
 **LMX result type:** `@struct_rtree`.
 
@@ -301,7 +303,7 @@ Source: [rtree.h:17](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
+| `tr` | `@struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
 
 ```c
 void rtree_opt_relaxed_atomics ( struct rtree * tr )
@@ -331,9 +333,9 @@ Source: [rtree.c:808](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
-| `min` | `@double` | — |
-| `max` | `@double` | — |
+| `tr` | `@struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
+| `min` | `@double` | Receives the minimum coordinate on each axis of the tree's overall bounding rectangle. † |
+| `max` | `@double` | Receives the maximum coordinate on each axis of the tree's overall bounding rectangle. † |
 
 ```c
 void rtree_rect ( struct rtree * tr , double * min , double * max )
@@ -363,9 +365,9 @@ Source: [rtree.h:101](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@const_struct_rtree` | — |
-| `iter` | `rtree_scan_iter_callback` | — |
-| `udata` | `@` | — |
+| `tr` | `@const_struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
+| `iter` | `rtree_scan_iter_callback` | Callback receiving each selected rectangle and item; false stops iteration. † |
+| `udata` | `@` | Application context passed to the iteration or comparison callback. † |
 
 ```c
 void rtree_scan ( const struct rtree * tr , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )
@@ -397,11 +399,11 @@ Source: [rtree.h:70](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@const_struct_rtree` | — |
-| `min` | `const_double_ptr` | — |
-| `max` | `const_double_ptr` | — |
-| `iter` | `rtree_search_iter_callback` | — |
-| `udata` | `@` | — |
+| `tr` | `@const_struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
+| `min` | `const_double_ptr` | Minimum coordinate on each axis of the item or search rectangle. † |
+| `max` | `const_double_ptr` | Maximum coordinate on each axis of the item or search rectangle. † |
+| `iter` | `rtree_search_iter_callback` | Callback receiving each selected rectangle and item; false stops iteration. † |
+| `udata` | `@` | Application context passed to the iteration or comparison callback. † |
 
 ```c
 void rtree_search ( const struct rtree * tr , const double * min , const double * max , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )
@@ -433,9 +435,9 @@ Source: [rtree.h:62](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
-| `clone` | `rtree_set_item_callbacks_clone_callback` | — |
-| `free` | `rtree_set_item_callbacks_free_callback` | — |
+| `tr` | `@struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
+| `clone` | `rtree_set_item_callbacks_clone_callback` | Callback copying an item into tree-owned storage and reporting whether the copy succeeded. † |
+| `free` | `rtree_set_item_callbacks_free_callback` | Callback releasing an item when the tree no longer retains it. † |
 
 ```c
 void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const void * item , void * * into , void * udata ) , void ( * free ) ( const void * item , void * udata ) )
@@ -471,8 +473,8 @@ Source: [rtree.h:30](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@struct_rtree` | — |
-| `udata` | `@` | — |
+| `tr` | `@struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
+| `udata` | `@` | Application context retained for the tree's item-clone and item-free callbacks. † |
 
 ```c
 void rtree_set_udata ( struct rtree * tr , void * udata )

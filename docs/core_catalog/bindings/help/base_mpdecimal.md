@@ -294,7 +294,7 @@ Source: [mpdecimal.h.in:604](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `flags` | `uint32_t` | — |
+| `flags` | `uint32_t` | Decimal condition bits to record and, for the signaling entry point, test against enabled traps. † |
 
 ```c
 void mpd_addstatus_raise ( mpd_context_t * ctx , uint32_t flags )
@@ -354,8 +354,8 @@ Source: [mpdecimal.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmemb` | `mpd_size_t` | — |
-| `size` | `mpd_size_t` | — |
+| `nmemb` | `mpd_size_t` | Number of allocation elements. † |
+| `size` | `mpd_size_t` | Size of each allocation element in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -508,8 +508,8 @@ Source: [mpdecimal.h.in:273](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmemb` | `mpd_size_t` | — |
-| `size` | `mpd_size_t` | — |
+| `nmemb` | `mpd_size_t` | Number of allocation elements. † |
+| `size` | `mpd_size_t` | Size of each allocation element in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -541,8 +541,8 @@ Source: [mpalloc.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmemb` | `size_t` | — |
-| `size` | `size_t` | — |
+| `nmemb` | `size_t` | Number of allocation elements. † |
+| `size` | `size_t` | Size of each allocation element in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -1232,7 +1232,7 @@ Source: [mpdecimal.h.in:266](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `digits` | `mpd_ssize_t` | — |
+| `digits` | `mpd_ssize_t` | Number of decimal coefficient digits to convert to a storage-word count. † |
 
 **LMX result type:** `mpd_ssize_t`.
 
@@ -1640,7 +1640,7 @@ Source: [mpdecimal.h.in:618](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `exp` | `mpd_ssize_t` | — |
+| `exp` | `mpd_ssize_t` | Decimal exponent whose textual digit count is requested. † |
 
 **LMX result type:** `int`.
 
@@ -1674,9 +1674,9 @@ Source: [mpdecimal.c:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rdata` | `@@uint16_t` | — |
-| `rlen` | `size_t` | — |
-| `base` | `uint32_t` | — |
+| `rdata` | `@@uint16_t` | Address of the output digit-array pointer; export fills the array with digits in the selected radix. † |
+| `rlen` | `size_t` | Available output array length measured in uint16_t or uint32_t digits. † |
+| `base` | `uint32_t` | Radix used for the external unsigned-digit representation. † |
 | `src` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
 
@@ -1708,9 +1708,9 @@ Source: [mpdecimal.h.in:553](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rdata` | `@@uint32_t` | — |
-| `rlen` | `size_t` | — |
-| `base` | `uint32_t` | — |
+| `rdata` | `@@uint32_t` | Address of the output digit-array pointer; export fills the array with digits in the selected radix. † |
+| `rlen` | `size_t` | Available output array length measured in uint16_t or uint32_t digits. † |
+| `base` | `uint32_t` | Radix used for the external unsigned-digit representation. † |
 | `src` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
 
@@ -1901,8 +1901,8 @@ Source: [io.c:1581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `triple` | `@const_mpd_uint128_triple_t` | — |
-| `status` | `@uint32_t` | — |
+| `triple` | `@const_mpd_uint128_triple_t` | Structured sign, 128-bit coefficient and decimal exponent representation to import. † |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `int`.
 
@@ -2361,7 +2361,7 @@ Source: [mpdecimal.h.in:280](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `bits` | `int` | — |
+| `bits` | `int` | Requested IEEE decimal interchange format width in bits. † |
 
 **LMX result type:** `int`.
 
@@ -2392,10 +2392,10 @@ Source: [mpdecimal.h.in:274](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `srcdata` | `const_uint16_t_ptr` | — |
-| `srclen` | `size_t` | — |
-| `srcsign` | `uint8_t` | — |
-| `base` | `uint32_t` | — |
+| `srcdata` | `const_uint16_t_ptr` | Source array of unsigned digits in the supplied radix, least significant first. † |
+| `srclen` | `size_t` | Number of source radix digits in srcdata. † |
+| `srcsign` | `uint8_t` | Sign to attach to the imported magnitude. † |
+| `base` | `uint32_t` | Radix used for the external unsigned-digit representation. † |
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
 
 ```c
@@ -2425,10 +2425,10 @@ Source: [mpdecimal.h.in:551](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `srcdata` | `const_uint32_t_ptr` | — |
-| `srclen` | `size_t` | — |
-| `srcsign` | `uint8_t` | — |
-| `base` | `uint32_t` | — |
+| `srcdata` | `const_uint32_t_ptr` | Source array of unsigned digits in the supplied radix, least significant first. † |
+| `srclen` | `size_t` | Number of source radix digits in srcdata. † |
+| `srcsign` | `uint8_t` | Sign to attach to the imported magnitude. † |
+| `base` | `uint32_t` | Radix used for the external unsigned-digit representation. † |
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
 
 ```c
@@ -2969,7 +2969,7 @@ Source: [mpdecimal.c:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `word` | `mpd_uint_t` | — |
+| `word` | `mpd_uint_t` | Internal coefficient word inspected for parity, extreme decimal digit or decimal digit count. † |
 
 **LMX result type:** `int`.
 
@@ -3448,7 +3448,7 @@ Source: [mpdecimal.h.in:588](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `word` | `mpd_uint_t` | — |
+| `word` | `mpd_uint_t` | Internal coefficient word inspected for parity, extreme decimal digit or decimal digit count. † |
 
 **LMX result type:** `mpd_uint_t`.
 
@@ -3482,10 +3482,10 @@ Source: [mpdecimal.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@char` | — |
-| `nmemb` | `int` | — |
-| `flags` | `uint32_t` | — |
-| `flag_string` | `const_char_ptr_array_parameter` | — |
+| `dest` | `@char` | Destination buffer for the textual list of decimal condition names. † |
+| `nmemb` | `int` | Capacity of the status-description destination buffer in characters. † |
+| `flags` | `uint32_t` | Condition-bit mask whose enabled names are formatted. † |
+| `flag_string` | `const_char_ptr_array_parameter` | Lookup table supplying names for decimal condition bits or signals. † |
 
 **LMX result type:** `int`.
 
@@ -3517,10 +3517,10 @@ Source: [io.c:1501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@char` | — |
-| `nmemb` | `int` | — |
-| `flags` | `uint32_t` | — |
-| `signal_string` | `const_char_ptr_array_parameter` | — |
+| `dest` | `@char` | Destination buffer for the textual list of decimal condition names. † |
+| `nmemb` | `int` | Capacity of the status-description destination buffer in characters. † |
+| `flags` | `uint32_t` | Condition-bit mask whose enabled names are formatted. † |
+| `signal_string` | `const_char_ptr_array_parameter` | Lookup table supplying names for decimal condition bits or signals. † |
 
 **LMX result type:** `int`.
 
@@ -3793,7 +3793,7 @@ Source: [mpdecimal.h.in:626](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `word` | `mpd_uint_t` | — |
+| `word` | `mpd_uint_t` | Internal coefficient word inspected for parity, extreme decimal digit or decimal digit count. † |
 
 **LMX result type:** `mpd_uint_t`.
 
@@ -4231,8 +4231,8 @@ Source: [mpdecimal.h.in:589](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `spec` | `@mpd_spec_t` | Decimal formatting settings: field width, precision, numeric notation, alignment, sign and digit separators. |
-| `fmt` | `const_char_ptr` | — |
-| `caps` | `int` | — |
+| `fmt` | `const_char_ptr` | Format specification parsed into the decimal formatting descriptor. † |
+| `caps` | `int` | Default uppercase/lowercase preference for formatting. † |
 
 **LMX result type:** `int`.
 
@@ -4417,7 +4417,7 @@ Source: [mpdecimal.c:3285](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dec` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `mpd_uint_t`.
 
@@ -4755,7 +4755,7 @@ Source: [mpdecimal.h.in:472](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | `nanresult` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `a` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `ctx` | `@const_mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `int`.
 
@@ -4795,7 +4795,7 @@ Source: [mpdecimal.c:1616](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `a` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `b` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `ctx` | `@const_mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `int`.
 
@@ -4829,7 +4829,7 @@ Source: [mpdecimal.c:1635](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `a` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `b` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `int`.
 
@@ -4865,7 +4865,7 @@ Source: [mpdecimal.c:2324](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `a` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `b` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `ctx` | `@const_mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `int`.
 
@@ -4901,7 +4901,7 @@ Source: [mpdecimal.c:2338](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `a` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `b` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `ctx` | `@const_mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `int`.
 
@@ -5441,11 +5441,11 @@ Source: [mpdecimal.c:4492](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rdata` | `@@uint16_t` | — |
-| `rlen` | `size_t` | — |
-| `base` | `uint32_t` | — |
+| `rdata` | `@@uint16_t` | Address of the output digit-array pointer; export fills the array with digits in the selected radix. † |
+| `rlen` | `size_t` | Available output array length measured in uint16_t or uint32_t digits. † |
+| `base` | `uint32_t` | Radix used for the external unsigned-digit representation. † |
 | `src` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `size_t`.
 
@@ -5486,11 +5486,11 @@ Source: [mpdecimal.c:8506](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rdata` | `@@uint32_t` | — |
-| `rlen` | `size_t` | — |
-| `base` | `uint32_t` | — |
+| `rdata` | `@@uint32_t` | Address of the output digit-array pointer; export fills the array with digits in the selected radix. † |
+| `rlen` | `size_t` | Available output array length measured in uint16_t or uint32_t digits. † |
+| `base` | `uint32_t` | Radix used for the external unsigned-digit representation. † |
 | `src` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `size_t`.
 
@@ -5632,7 +5632,7 @@ Source: [mpdecimal.c:4633](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `dec` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `ctx` | `@const_mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `@char`.
 
@@ -5665,7 +5665,7 @@ Source: [mpdecimal.h.in:375](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | `dec` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `spec` | `@const_mpd_spec_t` | Decimal formatting settings: field width, precision, numeric notation, alignment, sign and digit separators. |
 | `ctx` | `@const_mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `@char`.
 
@@ -5698,7 +5698,7 @@ Source: [io.c:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dec` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `int32_t`.
 
@@ -5731,7 +5731,7 @@ Source: [mpdecimal.c:1555](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dec` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `int64_t`.
 
@@ -5764,7 +5764,7 @@ Source: [mpdecimal.c:1529](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dec` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `mpd_ssize_t`.
 
@@ -5799,7 +5799,7 @@ Source: [mpdecimal.c:1410](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dec` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -5832,7 +5832,7 @@ Source: [mpdecimal.c:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dec` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -5865,7 +5865,7 @@ Source: [mpdecimal.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dec` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `mpd_uint_t`.
 
@@ -5898,12 +5898,12 @@ Source: [mpdecimal.c:1390](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `srcdata` | `const_uint16_t_ptr` | — |
-| `srclen` | `size_t` | — |
-| `srcsign` | `uint8_t` | — |
-| `srcbase` | `uint32_t` | — |
+| `srcdata` | `const_uint16_t_ptr` | Source array of unsigned digits in the supplied radix, least significant first. † |
+| `srclen` | `size_t` | Number of source radix digits in srcdata. † |
+| `srcsign` | `uint8_t` | Sign to attach to the imported magnitude. † |
+| `srcbase` | `uint32_t` | Radix used for the external unsigned-digit representation. † |
 | `ctx` | `@const_mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 ```c
 void mpd_qimport_u16 ( mpd_t * result , const uint16_t * srcdata , size_t srclen , uint8_t srcsign , uint32_t srcbase , const mpd_context_t * ctx , uint32_t * status )
@@ -5934,12 +5934,12 @@ Source: [mpdecimal.c:8679](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `srcdata` | `const_uint32_t_ptr` | — |
-| `srclen` | `size_t` | — |
-| `srcsign` | `uint8_t` | — |
-| `srcbase` | `uint32_t` | — |
+| `srcdata` | `const_uint32_t_ptr` | Source array of unsigned digits in the supplied radix, least significant first. † |
+| `srclen` | `size_t` | Number of source radix digits in srcdata. † |
+| `srcsign` | `uint8_t` | Sign to attach to the imported magnitude. † |
+| `srcbase` | `uint32_t` | Radix used for the external unsigned-digit representation. † |
 | `ctx` | `@const_mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 ```c
 void mpd_qimport_u32 ( mpd_t * result , const uint32_t * srcdata , size_t srclen , uint8_t srcsign , uint32_t srcbase , const mpd_context_t * ctx , uint32_t * status )
@@ -6068,7 +6068,7 @@ Source: [mpdecimal.c:5057](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `prec` | `mpd_ssize_t` | Requested arithmetic precision for the operation. † |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 ```c
 void mpd_qln10 ( mpd_t * result , mpd_ssize_t prec , uint32_t * status )
@@ -6237,7 +6237,7 @@ Source: [mpdecimal.c:5447](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `ctx` | `@const_mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 ```c
 void mpd_qmaxcoeff ( mpd_t * result , const mpd_context_t * ctx , uint32_t * status )
@@ -6664,7 +6664,7 @@ Source: [mpalloc.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nwords` | `mpd_ssize_t` | — |
+| `nwords` | `mpd_ssize_t` | Requested coefficient-storage capacity in mpd_uint_t words. † |
 
 **LMX result type:** `@mpd_t`.
 
@@ -7134,8 +7134,8 @@ Source: [mpdecimal.c:7414](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `nwords` | `mpd_ssize_t` | — |
-| `status` | `@uint32_t` | — |
+| `nwords` | `mpd_ssize_t` | Requested coefficient-storage capacity in mpd_uint_t words. † |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `int`.
 
@@ -7187,8 +7187,8 @@ Source: [mpdecimal.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `nwords` | `mpd_ssize_t` | — |
-| `status` | `@uint32_t` | — |
+| `nwords` | `mpd_ssize_t` | Requested coefficient-storage capacity in mpd_uint_t words. † |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `int`.
 
@@ -7417,8 +7417,8 @@ Source: [mpdecimal.c:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `a` | `int64_t` | — |
-| `status` | `@uint32_t` | — |
+| `a` | `int64_t` | Native 64-bit integer assigned exactly to the decimal destination. † |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 ```c
 void mpd_qset_i64_exact ( mpd_t * result , int64_t a , uint32_t * status )
@@ -7617,8 +7617,8 @@ Source: [mpdecimal.c:1293](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `a` | `uint64_t` | — |
-| `status` | `@uint32_t` | — |
+| `a` | `uint64_t` | Native 64-bit integer assigned exactly to the decimal destination. † |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 ```c
 void mpd_qset_u64_exact ( mpd_t * result , uint64_t a , uint32_t * status )
@@ -7682,7 +7682,7 @@ Source: [mpdecimal.c:1172](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `c` | `int` | — |
+| `c` | `int` | Boolean 0/1 setting for IEEE exponent clamping. † |
 
 **LMX result type:** `int`.
 
@@ -7713,7 +7713,7 @@ Source: [mpdecimal.h.in:291](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `c` | `int` | — |
+| `c` | `int` | Boolean 0/1 allcr setting requesting correctly rounded transcendental results. † |
 
 **LMX result type:** `int`.
 
@@ -7744,7 +7744,7 @@ Source: [mpdecimal.h.in:292](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `emax` | `mpd_ssize_t` | — |
+| `emax` | `mpd_ssize_t` | Maximum permitted adjusted decimal exponent in the arithmetic context. † |
 
 **LMX result type:** `int`.
 
@@ -7775,7 +7775,7 @@ Source: [mpdecimal.h.in:286](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `emin` | `mpd_ssize_t` | — |
+| `emin` | `mpd_ssize_t` | Minimum permitted adjusted decimal exponent in the arithmetic context. † |
 
 **LMX result type:** `int`.
 
@@ -7837,7 +7837,7 @@ Source: [mpdecimal.h.in:285](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `newround` | `int` | — |
+| `newround` | `int` | New decimal rounding-mode selector. † |
 
 **LMX result type:** `int`.
 
@@ -7899,7 +7899,7 @@ Source: [mpdecimal.h.in:290](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `flags` | `uint32_t` | — |
+| `flags` | `uint32_t` | Bit mask of decimal conditions that should trigger traps. † |
 
 **LMX result type:** `int`.
 
@@ -7965,8 +7965,8 @@ Source: [mpdecimal.c:3139](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `a` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `n` | `mpd_ssize_t` | — |
-| `status` | `@uint32_t` | — |
+| `n` | `mpd_ssize_t` | Number of decimal coefficient digits to shift left or right. † |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `int`.
 
@@ -8000,9 +8000,9 @@ Source: [mpdecimal.c:2497](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `a` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `n` | `mpd_ssize_t` | — |
+| `n` | `mpd_ssize_t` | Signed decimal digit shift; the sign selects left versus right. † |
 | `ctx` | `@const_mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
-| `status` | `@uint32_t` | — |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 ```c
 void mpd_qshiftn ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , const mpd_context_t * ctx , uint32_t * status )
@@ -8034,8 +8034,8 @@ Source: [mpdecimal.c:3106](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `a` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `n` | `mpd_ssize_t` | — |
-| `status` | `@uint32_t` | — |
+| `n` | `mpd_ssize_t` | Number of decimal coefficient digits to shift left or right. † |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 **LMX result type:** `mpd_uint_t`.
 
@@ -8068,7 +8068,7 @@ Source: [mpdecimal.c:2622](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `n` | `mpd_ssize_t` | — |
+| `n` | `mpd_ssize_t` | Number of decimal coefficient digits to shift left or right. † |
 
 **LMX result type:** `mpd_uint_t`.
 
@@ -8695,10 +8695,10 @@ Source: [mpdecimal.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `@` | — |
-| `nmemb` | `mpd_size_t` | — |
-| `size` | `mpd_size_t` | — |
-| `err` | `@uint8_t` | — |
+| `ptr` | `@` | Existing allocation to resize. † |
+| `nmemb` | `mpd_size_t` | Number of allocation elements. † |
+| `size` | `mpd_size_t` | Size of each allocation element in bytes. † |
+| `err` | `@uint8_t` | Error flag set if size arithmetic overflows or reallocation fails. † |
 
 **LMX result type:** `@`.
 
@@ -8854,7 +8854,7 @@ Source: [mpdecimal.h.in:639](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `nwords` | `mpd_ssize_t` | — |
+| `nwords` | `mpd_ssize_t` | Requested coefficient-storage capacity in mpd_uint_t words. † |
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
 
 **LMX result type:** `int`.
@@ -8886,7 +8886,7 @@ Source: [mpdecimal.h.in:795](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `nwords` | `mpd_ssize_t` | — |
+| `nwords` | `mpd_ssize_t` | Requested coefficient-storage capacity in mpd_uint_t words. † |
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
 
 **LMX result type:** `int`.
@@ -9161,7 +9161,7 @@ Source: [mpdecimal.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `flags` | `uint8_t` | — |
+| `flags` | `uint8_t` | Representation flags stored on the decimal object, distinct from arithmetic status flags. † |
 
 ```c
 void mpd_set_flags ( mpd_t * result , uint8_t flags )
@@ -9402,7 +9402,7 @@ Source: [mpdecimal.c:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `sign` | `uint8_t` | — |
+| `sign` | `uint8_t` | Sign bit to apply to the decimal value. † |
 
 ```c
 void mpd_set_sign ( mpd_t * result , uint8_t sign )
@@ -9709,8 +9709,8 @@ Source: [mpdecimal.c:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `flags` | `uint32_t` | — |
-| `status` | `@uint32_t` | — |
+| `flags` | `uint32_t` | Decimal condition bits to record and, for the signaling entry point, test against enabled traps. † |
+| `status` | `@uint32_t` | Bit-mask accumulator receiving arithmetic, conversion or allocation conditions via bitwise OR. † |
 
 ```c
 void mpd_seterror ( mpd_t * result , uint32_t flags , uint32_t * status )
@@ -9742,7 +9742,7 @@ Source: [mpdecimal.c:1084](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `mpd_ssize_t` | — |
+| `n` | `mpd_ssize_t` | Minimum coefficient allocation measured in mpd_uint_t words. † |
 
 ```c
 void mpd_setminalloc ( mpd_ssize_t n )
@@ -9773,8 +9773,8 @@ Source: [context.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `sign` | `uint8_t` | — |
-| `type` | `uint8_t` | — |
+| `sign` | `uint8_t` | Sign bit to apply to the decimal value. † |
+| `type` | `uint8_t` | Special-value category such as infinity or NaN. † |
 
 ```c
 void mpd_setspecial ( mpd_t * result , uint8_t sign , uint8_t type )
@@ -9806,9 +9806,9 @@ Source: [mpdecimal.c:1074](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `struct_size` | `mpd_size_t` | — |
-| `nmemb` | `mpd_size_t` | — |
-| `size` | `mpd_size_t` | — |
+| `struct_size` | `mpd_size_t` | Additional leading structure storage, in bytes, allocated with the element array. † |
+| `nmemb` | `mpd_size_t` | Number of allocation elements. † |
+| `size` | `mpd_size_t` | Size of each allocation element in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -9873,7 +9873,7 @@ Source: [mpdecimal.h.in:595](https://github.com/michael0xf/LMX/blob/43981fc237f5
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `a` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `n` | `mpd_ssize_t` | — |
+| `n` | `mpd_ssize_t` | Number of decimal coefficient digits to shift left or right. † |
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
 
 ```c
@@ -9904,7 +9904,7 @@ Source: [mpdecimal.h.in:592](https://github.com/michael0xf/LMX/blob/43981fc237f5
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `a` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `n` | `mpd_ssize_t` | — |
+| `n` | `mpd_ssize_t` | Signed decimal digit shift; the sign selects left versus right. † |
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
 
 ```c
@@ -9935,7 +9935,7 @@ Source: [mpdecimal.h.in:594](https://github.com/michael0xf/LMX/blob/43981fc237f5
 |---|---|---|
 | `result` | `@mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
 | `a` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `n` | `mpd_ssize_t` | — |
+| `n` | `mpd_ssize_t` | Number of decimal coefficient digits to shift left or right. † |
 | `ctx` | `@mpd_context_t` | Decimal arithmetic context: precision, exponent limits, rounding mode, traps and status flags. |
 
 **LMX result type:** `mpd_uint_t`.
@@ -10032,7 +10032,7 @@ Source: [mpdecimal.c:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `base` | `uint32_t` | — |
+| `base` | `uint32_t` | Radix used for the external unsigned-digit representation. † |
 
 **LMX result type:** `size_t`.
 
@@ -10064,9 +10064,9 @@ Source: [mpdecimal.c:8223](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@char` | — |
-| `nmemb` | `int` | — |
-| `flags` | `uint32_t` | — |
+| `dest` | `@char` | Destination buffer for the textual list of decimal condition names. † |
+| `nmemb` | `int` | Capacity of the status-description destination buffer in characters. † |
+| `flags` | `uint32_t` | Condition-bit mask whose enabled names are formatted. † |
 
 **LMX result type:** `int`.
 
@@ -10530,7 +10530,7 @@ Source: [mpdecimal.h.in:609](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dec` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `fmt` | `int` | — |
+| `fmt` | `int` | Nonzero selects uppercase letters in the formatted number; zero selects lowercase. † |
 
 **LMX result type:** `@char`.
 
@@ -10560,9 +10560,9 @@ Source: [mpdecimal.h.in:369](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `@@char` | — |
+| `res` | `@@char` | Destination for the pointer to the generated numeric string. † |
 | `dec` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `fmt` | `int` | — |
+| `fmt` | `int` | Nonzero selects uppercase letters in the formatted number; zero selects lowercase. † |
 
 **LMX result type:** `mpd_ssize_t`.
 
@@ -10593,7 +10593,7 @@ Source: [mpdecimal.h.in:371](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dec` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `fmt` | `int` | — |
+| `fmt` | `int` | Nonzero selects uppercase letters in the formatted number; zero selects lowercase. † |
 
 **LMX result type:** `@char`.
 
@@ -10625,9 +10625,9 @@ Source: [mpdecimal.h.in:367](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `@@char` | — |
+| `res` | `@@char` | Destination for the pointer to the generated numeric string. † |
 | `dec` | `@const_mpd_t` | Decimal arithmetic value containing sign/special-value flags, an exponent and a stored decimal coefficient. † |
-| `fmt` | `int` | — |
+| `fmt` | `int` | Nonzero selects uppercase letters in the formatted number; zero selects lowercase. † |
 
 **LMX result type:** `mpd_ssize_t`.
 
@@ -10719,8 +10719,8 @@ Source: [mpdecimal.h.in:645](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mpd_uint_t` | — |
-| `len` | `mpd_size_t` | — |
+| `dest` | `@mpd_uint_t` | Coefficient-word array to fill with zeros. † |
+| `len` | `mpd_size_t` | Number of coefficient words to clear. † |
 
 ```c
 void mpd_uint_zero ( mpd_uint_t * dest , mpd_size_t len )
@@ -10810,7 +10810,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `word` | `mpd_uint_t` | — |
+| `word` | `mpd_uint_t` | Internal coefficient word inspected for parity, extreme decimal digit or decimal digit count. † |
 
 **LMX result type:** `int`.
 

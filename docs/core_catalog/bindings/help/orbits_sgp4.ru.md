@@ -15,41 +15,41 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e3` | `double` | — |
-| `ee2` | `double` | — |
-| `peo` | `double` | — |
-| `pgho` | `double` | — |
-| `pho` | `double` | — |
-| `pinco` | `double` | — |
-| `plo` | `double` | — |
-| `se2` | `double` | — |
-| `se3` | `double` | — |
-| `sgh2` | `double` | — |
-| `sgh3` | `double` | — |
-| `sgh4` | `double` | — |
-| `sh2` | `double` | — |
-| `sh3` | `double` | — |
-| `si2` | `double` | — |
-| `si3` | `double` | — |
-| `sl2` | `double` | — |
-| `sl3` | `double` | — |
-| `sl4` | `double` | — |
-| `t` | `double` | — |
-| `xgh2` | `double` | — |
-| `xgh3` | `double` | — |
-| `xgh4` | `double` | — |
-| `xh2` | `double` | — |
-| `xh3` | `double` | — |
-| `xi2` | `double` | — |
-| `xi3` | `double` | — |
-| `xl2` | `double` | — |
-| `xl3` | `double` | — |
-| `xl4` | `double` | — |
-| `zmol` | `double` | — |
-| `zmos` | `double` | — |
-| `init` | `char` | — |
-| `rec` | `@ElsetRec` | — |
-| `opsmode` | `char` | — |
+| `e3` | `double` | Лунные периодические коэффициенты поправки эксцентриситета. † |
+| `ee2` | `double` | Лунные периодические коэффициенты поправки эксцентриситета. † |
+| `peo` | `double` | Значение в эпоху, вычитаемое из суммарного солнечно-лунного периодического члена эксцентриситета. † |
+| `pgho` | `double` | Значение в эпоху, вычитаемое из суммарного солнечно-лунного периодического члена аргумента перигея. † |
+| `pho` | `double` | Значение в эпоху, вычитаемое из суммарного солнечно-лунного периодического члена восходящего узла. † |
+| `pinco` | `double` | Значение в эпоху, вычитаемое из суммарного солнечно-лунного периодического члена наклонения. † |
+| `plo` | `double` | Значение в эпоху, вычитаемое из суммарного солнечно-лунного периодического члена средней аномалии. † |
+| `se2` | `double` | Солнечные периодические коэффициенты поправки эксцентриситета. † |
+| `se3` | `double` | Солнечные периодические коэффициенты поправки эксцентриситета. † |
+| `sgh2` | `double` | Солнечные периодические коэффициенты поправки аргумента перигея. † |
+| `sgh3` | `double` | Солнечные периодические коэффициенты поправки аргумента перигея. † |
+| `sgh4` | `double` | Солнечные периодические коэффициенты поправки аргумента перигея. † |
+| `sh2` | `double` | Солнечные периодические коэффициенты поправки восходящего узла. † |
+| `sh3` | `double` | Солнечные периодические коэффициенты поправки восходящего узла. † |
+| `si2` | `double` | Солнечные периодические коэффициенты поправки наклонения. † |
+| `si3` | `double` | Солнечные периодические коэффициенты поправки наклонения. † |
+| `sl2` | `double` | Солнечные периодические коэффициенты поправки средней аномалии. † |
+| `sl3` | `double` | Солнечные периодические коэффициенты поправки средней аномалии. † |
+| `sl4` | `double` | Солнечные периодические коэффициенты поправки средней аномалии. † |
+| `t` | `double` | Минуты от эпохи для вычисления солнечных и лунных долгопериодических поправок. † |
+| `xgh2` | `double` | Лунные периодические коэффициенты поправки аргумента перигея. † |
+| `xgh3` | `double` | Лунные периодические коэффициенты поправки аргумента перигея. † |
+| `xgh4` | `double` | Лунные периодические коэффициенты поправки аргумента перигея. † |
+| `xh2` | `double` | Лунные периодические коэффициенты поправки восходящего узла. † |
+| `xh3` | `double` | Лунные периодические коэффициенты поправки восходящего узла. † |
+| `xi2` | `double` | Лунные периодические коэффициенты поправки наклонения. † |
+| `xi3` | `double` | Лунные периодические коэффициенты поправки наклонения. † |
+| `xl2` | `double` | Лунные периодические коэффициенты поправки средней аномалии. † |
+| `xl3` | `double` | Лунные периодические коэффициенты поправки средней аномалии. † |
+| `xl4` | `double` | Лунные периодические коэффициенты поправки средней аномалии. † |
+| `zmol` | `double` | Лунный фазовый угол в эпоху для модели периодических поправок. † |
+| `zmos` | `double` | Солнечный фазовый угол в эпоху для модели периодических поправок. † |
+| `init` | `char` | Выбирает инициализацию в эпоху (y) либо применение зависящих от времени периодических поправок (n). † |
+| `rec` | `@ElsetRec` | Запись спутника с эпохой, элементами орбиты, гравитационными константами и сохранёнными коэффициентами распространения SGP4. † |
+| `opsmode` | `char` | Режим работы: a выбирает историческую обработку углов AFSPC, i — улучшенный режим. † |
 
 ```c
 void dpper ( double e3 , double ee2 , double peo , double pgho , double pho , double pinco , double plo , double se2 , double se3 , double sgh2 , double sgh3 , double sgh4 , double sh2 , double sh3 , double si2 , double si3 , double sl2 , double sl3 , double sl4 , double t , double xgh2 , double xgh3 , double xgh4 , double xh2 , double xh3 , double xi2 , double xi3 , double xl2 , double xl3 , double xl4 , double zmol , double zmos , char init , ElsetRec * rec , char opsmode )
@@ -106,14 +106,14 @@ orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `epoch` | `double` | — |
+| `epoch` | `double` | Эпоха в днях от 0 января 1950 года (31 декабря 1949 года), согласно соглашению SGP4. † |
 | `ep` | `double` | Eccentricity орбиты. |
 | `argpp` | `double` | Аргумент перигея. |
-| `tc` | `double` | — |
+| `tc` | `double` | Смещение времени в минутах для вычисления фазовых и звёздно-временных членов глубокого космоса. † |
 | `inclp` | `double` | Inclination орбиты. |
 | `nodep` | `double` | Right ascension восходящего узла. |
 | `np` | `double` | Mean motion. |
-| `rec` | `@ElsetRec` | — |
+| `rec` | `@ElsetRec` | Запись спутника с эпохой, элементами орбиты, гравитационными константами и сохранёнными коэффициентами распространения SGP4. † |
 
 ```c
 void dscom ( double epoch , double ep , double argpp , double tc , double inclp , double nodep , double np , ElsetRec * rec )
@@ -206,9 +206,9 @@ orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tc` | `double` | — |
-| `xpidot` | `double` | — |
-| `rec` | `@ElsetRec` | — |
+| `tc` | `double` | Смещение времени в минутах для вычисления фазовых и звёздно-временных членов глубокого космоса. † |
+| `xpidot` | `double` | Сумма вековых скоростей аргумента перигея и восходящего узла: argpdot + nodedot. † |
+| `rec` | `@ElsetRec` | Запись спутника с эпохой, элементами орбиты, гравитационными константами и сохранёнными коэффициентами распространения SGP4. † |
 
 ```c
 void dsinit ( double tc , double xpidot , ElsetRec * rec )
@@ -261,8 +261,8 @@ orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tc` | `double` | — |
-| `rec` | `@ElsetRec` | — |
+| `tc` | `double` | Смещение времени в минутах для вычисления фазовых и звёздно-временных членов глубокого космоса. † |
+| `rec` | `@ElsetRec` | Запись спутника с эпохой, элементами орбиты, гравитационными константами и сохранёнными коэффициентами распространения SGP4. † |
 
 ```c
 void dspace ( double tc , ElsetRec * rec )
@@ -317,10 +317,10 @@ orbit\sgp4\dspace(input_tc input_rec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tle` | `@TLE` | — |
-| `minutesAfterEpoch` | `double` | — |
-| `r` | `double_array_3_parameter` | — |
-| `v` | `double_array_3_parameter` | — |
+| `tle` | `@TLE` | Данные двухстрочного набора орбитальных элементов вместе с инициализированной записью SGP4 и статусом расчёта. † |
+| `minutesAfterEpoch` | `double` | Время расчёта в минутах относительно эпохи TLE. † |
+| `r` | `double_array_3_parameter` | Выходной трёхкомпонентный вектор положения спутника в километрах из расчёта SGP4. † |
+| `v` | `double_array_3_parameter` | Выходной трёхкомпонентный вектор скорости спутника в километрах в секунду. † |
 
 ```c
 void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 3 ] )
@@ -338,8 +338,6 @@ orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
 
 Источник: [TLE.h:34](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L34)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: getRV](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L34)
 
 
@@ -350,10 +348,10 @@ orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tle` | `@TLE` | — |
-| `millisSince1970` | `long` | — |
-| `r` | `double_array_3_parameter` | — |
-| `v` | `double_array_3_parameter` | — |
+| `tle` | `@TLE` | Данные двухстрочного набора орбитальных элементов вместе с инициализированной записью SGP4 и статусом расчёта. † |
+| `millisSince1970` | `long` | Запрашиваемая дата расчёта в миллисекундах от эпохи Unix. † |
+| `r` | `double_array_3_parameter` | Выходной трёхкомпонентный вектор положения спутника в километрах из расчёта SGP4. † |
+| `v` | `double_array_3_parameter` | Выходной трёхкомпонентный вектор скорости спутника в километрах в секунду. † |
 
 ```c
 void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v [ 3 ] )
@@ -371,8 +369,6 @@ orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
 
 Источник: [TLE.h:32](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: getRVForDate](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L32)
 
 
@@ -384,7 +380,7 @@ orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `whichconst` | `int` | Набор констант: wgs72old, wgs72 или wgs84. |
-| `rec` | `@ElsetRec` | — |
+| `rec` | `@ElsetRec` | Запись спутника с эпохой, элементами орбиты, гравитационными константами и сохранёнными коэффициентами распространения SGP4. † |
 
 ```c
 void getgravconst ( int whichconst , ElsetRec * rec )
@@ -497,7 +493,7 @@ orbit\sgp4\gstime(input_jdut1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `epoch` | `double` | Epoch time, в днях от 0 января 1950 года, 00:00. |
-| `rec` | `@ElsetRec` | — |
+| `rec` | `@ElsetRec` | Запись спутника с эпохой, элементами орбиты, гравитационными константами и сохранёнными коэффициентами распространения SGP4. † |
 
 ```c
 void initl ( double epoch , ElsetRec * rec )
@@ -557,7 +553,7 @@ orbit\sgp4\initl(input_epoch input_rec)
 | `mon` | `int` | Месяц: от 1 до 12. |
 | `day` | `int` | День месяца: от 1 до 28, 29, 30 или 31. |
 | `hr` | `int` | Час universal time: от 0 до 23. |
-| `minute` | `int` | — |
+| `minute` | `int` | Минутная составляющая календарного времени, переводимого в юлианскую дату. † |
 | `sec` | `double` | Секунды universal time: от 0.0 до 59.999. |
 | `jd` | `@double` | Целая часть Julian Date, в днях от начала Julian calendar epoch в 4713 году до н. э. |
 | `jdfrac` | `@double` | Дробная часть суток Julian Date, отсчитываемой от epoch в 4713 году до н. э. |
@@ -619,7 +615,7 @@ orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rec` | `@ElsetRec` | — |
+| `rec` | `@ElsetRec` | Запись спутника с эпохой, элементами орбиты, гравитационными константами и сохранёнными коэффициентами распространения SGP4. † |
 | `str` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `long`.
@@ -650,9 +646,9 @@ orbit\sgp4\parseEpoch(input_rec input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tle` | `@TLE` | — |
-| `line1` | `@char` | — |
-| `line2` | `@char` | — |
+| `tle` | `@TLE` | Данные двухстрочного набора орбитальных элементов вместе с инициализированной записью SGP4 и статусом расчёта. † |
+| `line1` | `@char` | Первая текстовая строка TLE с идентификатором спутника, эпохой и параметрами сопротивления. † |
+| `line2` | `@char` | Вторая текстовая строка TLE с наклонением, узлом, эксцентриситетом, перигеем, средней аномалией и средним движением. † |
 
 ```c
 void parseLines ( TLE * tle , char * line1 , char * line2 )
@@ -669,8 +665,6 @@ orbit\sgp4\parseLines(input_tle input_line1 input_line2)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [TLE.h:28](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L28)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: parseLines](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L28)
 

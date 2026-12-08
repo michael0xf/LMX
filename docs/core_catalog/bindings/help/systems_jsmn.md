@@ -46,8 +46,8 @@ Source: [jsmn.h:89](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `@jsmn_parser` | Incremental JSON tokenizer state. † |
-| `js` | `const_char_ptr` | — |
-| `len` | `const_size_t` | — |
+| `js` | `const_char_ptr` | JSON source bytes whose token boundaries are extracted. † |
+| `len` | `const_size_t` | Number of accessible bytes in the JSON source. † |
 | `tokens` | `@jsmntok_t` | JSON token describing a value and its position in the input text. † |
 | `num_tokens` | `const_uint` | Number of entries in `tokens`. † |
 

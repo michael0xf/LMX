@@ -198,10 +198,10 @@ hash\xxhash_modern\XXH128_isEqual(input_h1 input_h2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `XXH128_hash_t` | — |
-| `input_1` | `@const_xxh_u8` | — |
-| `input_2` | `@const_xxh_u8` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `acc` | `XXH128_hash_t` | Текущий двухсловный 128-битный накопитель для объединения со следующими 32 входными байтами. † |
+| `input_1` | `@const_xxh_u8` | Одна из двух 16-байтных входных областей, объединяемых с накопителем. † |
+| `input_2` | `@const_xxh_u8` | Одна из двух 16-байтных входных областей, объединяемых с накопителем. † |
+| `secret` | `@const_xxh_u8` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH128_hash_t`.
@@ -309,10 +309,10 @@ hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `xxh_u32_ptr_XXH_RESTRICT` | — |
+| `acc` | `xxh_u32_ptr_XXH_RESTRICT` | Входные и выходные элементы накопителя, обновляемые при обработке длинных входных блоков. † |
 | `input` | `xxh_u8_const_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `align` | `XXH_alignment` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `align` | `XXH_alignment` | Признак соответствия входного адреса требованиям выравнивания машинной загрузки. † |
 
 **Тип результата LMX:** `@const_xxh_u8`.
 
@@ -455,9 +455,9 @@ hash\xxhash_modern\XXH32_digest(input_statePtr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
 | `seed` | `xxh_u32` | Начальное значение, примешиваемое к вычислению хеша. † |
-| `align` | `XXH_alignment` | — |
+| `align` | `XXH_alignment` | Признак соответствия входного адреса требованиям выравнивания машинной загрузки. † |
 
 **Тип результата LMX:** `XXH_PUREF_xxh_u32`.
 
@@ -560,7 +560,7 @@ hash\xxhash_modern\XXH32_hashFromCanonical(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `@xxh_u32` | — |
+| `acc` | `@xxh_u32` | Выходной массив для инициализированных элементов накопителя хеша. † |
 | `seed` | `xxh_u32` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 ```c
@@ -591,7 +591,7 @@ hash\xxhash_modern\XXH32_initAccs(input_acc input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `@const_xxh_u32` | — |
+| `acc` | `@const_xxh_u32` | Входные элементы накопителя, сворачиваемые в итоговое объединённое состояние хеша. † |
 
 **Тип результата LMX:** `XXH_PUREF_xxh_u32`.
 
@@ -788,11 +788,11 @@ hash\xxhash_modern\XXH3_128bits_digest(input_statePtr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `seed64` | `XXH64_hash_t` | 64-битное начальное значение, выбирающее исходные величины смешивания хеша. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `secretLen` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
-| `f_hl128` | `XXH3_hashLong128_f` | — |
+| `f_hl128` | `XXH3_hashLong128_f` | Обработчик реализации хеширования длинного входа в 128-битный результат. † |
 
 **Тип результата LMX:** `XXH128_hash_t`.
 
@@ -1254,11 +1254,11 @@ hash\xxhash_modern\XXH3_64bits_digest(input_statePtr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `seed64` | `XXH64_hash_t` | 64-битное начальное значение, выбирающее исходные величины смешивания хеша. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `secretLen` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
-| `f_hashLong` | `XXH3_hashLong64_f` | — |
+| `f_hashLong` | `XXH3_hashLong64_f` | Обработчик реализации хеширования длинного входа в 64-битный результат. † |
 
 **Тип результата LMX:** `XXH64_hash_t`.
 
@@ -1637,9 +1637,9 @@ hash\xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 **Тип результата LMX:** `XXH_TARGET_AVX2_void`.
 
@@ -1669,9 +1669,9 @@ hash\xxhash_modern\XXH3_accumulate_512_avx2(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 **Тип результата LMX:** `XXH_TARGET_AVX512_void`.
 
@@ -1701,9 +1701,9 @@ hash\xxhash_modern\XXH3_accumulate_512_avx512(input_acc input_input input_secret
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1731,9 +1731,9 @@ hash\xxhash_modern\XXH3_accumulate_512_lasx(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1761,9 +1761,9 @@ hash\xxhash_modern\XXH3_accumulate_512_lsx(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1805,9 +1805,9 @@ hash\xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1835,9 +1835,9 @@ hash\xxhash_modern\XXH3_accumulate_512_rvv(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1867,9 +1867,9 @@ hash\xxhash_modern\XXH3_accumulate_512_scalar(input_acc input_input input_secret
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 **Тип результата LMX:** `XXH_TARGET_SSE2_void`.
 
@@ -1899,9 +1899,9 @@ hash\xxhash_modern\XXH3_accumulate_512_sse2(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_sve ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1929,9 +1929,9 @@ hash\xxhash_modern\XXH3_accumulate_512_sve(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1959,10 +1959,10 @@ hash\xxhash_modern\XXH3_accumulate_512_vsx(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
-| `nbStripes` | `size_t` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
+| `nbStripes` | `size_t` | Число входных полос по 64 байта для накопления. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_sve ( xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT input , const xxh_u8 * XXH_RESTRICT secret , size_t nbStripes )
@@ -1990,8 +1990,8 @@ hash\xxhash_modern\XXH3_accumulate_sve(input_acc input_input input_secret input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `@` | — |
-| `h128` | `XXH128_hash_t` | — |
+| `dst` | `@` | Входная и выходная 16-байтная область таблицы смешивания для объединения с переданным 128-битным хешем. † |
+| `h128` | `XXH128_hash_t` | Двухсловный 128-битный хеш, смешиваемый с целевой областью таблицы. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_combine16 ( void * dst , XXH128_hash_t h128 )
@@ -2008,8 +2008,6 @@ hash\xxhash_modern\XXH3_combine16(input_dst input_h128)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xxhash.h:7451](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7451)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_combine16](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7451)
 
@@ -2128,9 +2126,9 @@ hash\xxhash_modern\XXH3_createState()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `@XXH64_hash_t` | — |
-| `state` | `@const_XXH3_state_t` | — |
-| `secret` | `const_uchar_ptr` | — |
+| `acc` | `@XXH64_hash_t` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
+| `state` | `@const_XXH3_state_t` | Состояние потокового XXH3 с накопителями, буфером входа, общим числом байтов и выбором таблицы смешивания. † |
+| `secret` | `const_uchar_ptr` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_digest_long ( XXH64_hash_t * acc , const XXH3_state_t * state , const unsigned char * secret )
@@ -2147,8 +2145,6 @@ hash\xxhash_modern\XXH3_digest_long(input_acc input_state input_secret)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xxhash.h:6840](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6840)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_digest_long](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6840)
 
@@ -2334,9 +2330,9 @@ hash\xxhash_modern\XXH3_generateSecret_fromSeed(input_secretBuffer input_seed)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `seed64` | `XXH64_hash_t` | Аргумент совместимости, игнорируемый этим вариантом, который использует встроенную таблицу смешивания. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Аргумент совместимости, игнорируемый этим вариантом, который использует встроенную таблицу смешивания. † |
 | `secretLen` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
 
 **Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
@@ -2370,11 +2366,11 @@ hash\xxhash_modern\XXH3_hashLong_128b_default(input_input input_len input_seed64
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `secretSize` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
-| `f_acc` | `XXH3_f_accumulate` | — |
-| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | Выбранная скалярная либо векторная реализация накопления входных полос. † |
+| `f_scramble` | `XXH3_f_scrambleAcc` | Выбранная реализация перемешивания элементов накопителя между блоками. † |
 
 **Тип результата LMX:** `XXH128_hash_t`.
 
@@ -2405,9 +2401,9 @@ hash\xxhash_modern\XXH3_hashLong_128b_internal(input_input input_len input_secre
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `seed64` | `XXH64_hash_t` | Начальное значение для совместимости, игнорируемое этим вариантом с пользовательской таблицей смешивания. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `secretLen` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
 
 **Тип результата LMX:** `XXH128_hash_t`.
@@ -2443,9 +2439,9 @@ hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_see
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `seed64` | `XXH64_hash_t` | 64-битное начальное значение, выбирающее исходные величины смешивания хеша. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Аргумент совместимости, игнорируемый потому, что этот вариант получает таблицу смешивания из начального значения. † |
 | `secretLen` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
 
 **Тип результата LMX:** `XXH128_hash_t`.
@@ -2479,11 +2475,11 @@ hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input_input input_len input_seed6
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `f_acc` | `XXH3_f_accumulate` | — |
-| `f_scramble` | `XXH3_f_scrambleAcc` | — |
-| `f_initSec` | `XXH3_f_initCustomSecret` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `seed64` | `XXH64_hash_t` | 64-битное начальное значение, выбирающее исходные величины смешивания хеша. † |
+| `f_acc` | `XXH3_f_accumulate` | Выбранная скалярная либо векторная реализация накопления входных полос. † |
+| `f_scramble` | `XXH3_f_scrambleAcc` | Выбранная реализация перемешивания элементов накопителя между блоками. † |
+| `f_initSec` | `XXH3_f_initCustomSecret` | Выбранная реализация получения пользовательской таблицы смешивания из начального значения. † |
 
 **Тип результата LMX:** `XXH128_hash_t`.
 
@@ -2514,9 +2510,9 @@ hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input_input input_len in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `seed64` | `XXH64_hash_t` | Аргумент совместимости, игнорируемый этим вариантом, который использует встроенную таблицу смешивания. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Аргумент совместимости, игнорируемый этим вариантом, который использует встроенную таблицу смешивания. † |
 | `secretLen` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
 
 **Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
@@ -2550,11 +2546,11 @@ hash\xxhash_modern\XXH3_hashLong_64b_default(input_input input_len input_seed64 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `secretSize` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
-| `f_acc` | `XXH3_f_accumulate` | — |
-| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | Выбранная скалярная либо векторная реализация накопления входных полос. † |
+| `f_scramble` | `XXH3_f_scrambleAcc` | Выбранная реализация перемешивания элементов накопителя между блоками. † |
 
 **Тип результата LMX:** `XXH64_hash_t`.
 
@@ -2585,9 +2581,9 @@ hash\xxhash_modern\XXH3_hashLong_64b_internal(input_input input_len input_secret
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `seed64` | `XXH64_hash_t` | Начальное значение для совместимости, игнорируемое этим вариантом с пользовательской таблицей смешивания. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `secretLen` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
 
 **Тип результата LMX:** `XXH64_hash_t`.
@@ -2621,9 +2617,9 @@ hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input_input input_len input_seed
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Аргумент совместимости, игнорируемый потому, что этот вариант получает таблицу смешивания из начального значения. † |
 | `secretLen` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
 
 **Тип результата LMX:** `XXH64_hash_t`.
@@ -2657,11 +2653,11 @@ hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input_input input_len input_seed i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
-| `f_acc` | `XXH3_f_accumulate` | — |
-| `f_scramble` | `XXH3_f_scrambleAcc` | — |
-| `f_initSec` | `XXH3_f_initCustomSecret` | — |
+| `f_acc` | `XXH3_f_accumulate` | Выбранная скалярная либо векторная реализация накопления входных полос. † |
+| `f_scramble` | `XXH3_f_scrambleAcc` | Выбранная реализация перемешивания элементов накопителя между блоками. † |
+| `f_initSec` | `XXH3_f_initCustomSecret` | Выбранная реализация получения пользовательской таблицы смешивания из начального значения. † |
 
 **Тип результата LMX:** `XXH64_hash_t`.
 
@@ -2698,13 +2694,13 @@ hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input_input input_len inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `secretSize` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
-| `f_acc` | `XXH3_f_accumulate` | — |
-| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | Выбранная скалярная либо векторная реализация накопления входных полос. † |
+| `f_scramble` | `XXH3_f_scrambleAcc` | Выбранная реализация перемешивания элементов накопителя между блоками. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_hashLong_internal_loop ( xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -2732,8 +2728,8 @@ hash\xxhash_modern\XXH3_hashLong_internal_loop(input_acc input_input input_len i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
-| `seed64` | `xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | Буфер для полученных из начального значения байтов таблицы смешивания XXH3. † |
+| `seed64` | `xxh_u64` | 64-битное начальное значение, выбирающее исходные величины смешивания хеша. † |
 
 **Тип результата LMX:** `XXH_TARGET_AVX2_void`.
 
@@ -2753,8 +2749,6 @@ hash\xxhash_modern\XXH3_initCustomSecret_avx2(input_customSecret input_seed64)
 
 Источник: [xxhash.h:5205](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5205)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_initCustomSecret_avx2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5205)
 
 
@@ -2765,8 +2759,8 @@ hash\xxhash_modern\XXH3_initCustomSecret_avx2(input_customSecret input_seed64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
-| `seed64` | `xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | Буфер для полученных из начального значения байтов таблицы смешивания XXH3. † |
+| `seed64` | `xxh_u64` | 64-битное начальное значение, выбирающее исходные величины смешивания хеша. † |
 
 **Тип результата LMX:** `XXH_TARGET_AVX512_void`.
 
@@ -2786,8 +2780,6 @@ hash\xxhash_modern\XXH3_initCustomSecret_avx512(input_customSecret input_seed64)
 
 Источник: [xxhash.h:5112](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5112)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_initCustomSecret_avx512](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5112)
 
 
@@ -2798,8 +2790,8 @@ hash\xxhash_modern\XXH3_initCustomSecret_avx512(input_customSecret input_seed64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
-| `seed64` | `xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | Буфер для полученных из начального значения байтов таблицы смешивания XXH3. † |
+| `seed64` | `xxh_u64` | 64-битное начальное значение, выбирающее исходные величины смешивания хеша. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_initCustomSecret_rvv ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2817,8 +2809,6 @@ hash\xxhash_modern\XXH3_initCustomSecret_rvv(input_customSecret input_seed64)
 
 Источник: [xxhash.h:5969](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5969)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_initCustomSecret_rvv](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5969)
 
 
@@ -2829,8 +2819,8 @@ hash\xxhash_modern\XXH3_initCustomSecret_rvv(input_customSecret input_seed64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
-| `seed64` | `xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | Буфер для полученных из начального значения байтов таблицы смешивания XXH3. † |
+| `seed64` | `xxh_u64` | 64-битное начальное значение, выбирающее исходные величины смешивания хеша. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_initCustomSecret_scalar ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2848,8 +2838,6 @@ hash\xxhash_modern\XXH3_initCustomSecret_scalar(input_customSecret input_seed64)
 
 Источник: [xxhash.h:6131](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6131)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_initCustomSecret_scalar](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6131)
 
 
@@ -2860,8 +2848,8 @@ hash\xxhash_modern\XXH3_initCustomSecret_scalar(input_customSecret input_seed64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
-| `seed64` | `xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | Буфер для полученных из начального значения байтов таблицы смешивания XXH3. † |
+| `seed64` | `xxh_u64` | 64-битное начальное значение, выбирающее исходные величины смешивания хеша. † |
 
 **Тип результата LMX:** `XXH_TARGET_SSE2_void`.
 
@@ -2881,8 +2869,6 @@ hash\xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
 
 Источник: [xxhash.h:5312](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5312)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_initCustomSecret_sse2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5312)
 
 
@@ -2894,8 +2880,8 @@ hash\xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `@const_xxh_u8` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
@@ -2929,8 +2915,8 @@ hash\xxhash_modern\XXH3_len_0to16_128b(input_input input_len input_secret input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `@const_xxh_u8` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
@@ -2962,8 +2948,8 @@ hash\xxhash_modern\XXH3_len_0to16_64b(input_input input_len input_secret input_s
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `secretSize` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
@@ -2996,8 +2982,8 @@ hash\xxhash_modern\XXH3_len_129to240_128b(input_input input_len input_secret inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `secretSize` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
@@ -3030,8 +3016,8 @@ hash\xxhash_modern\XXH3_len_129to240_64b(input_input input_len input_secret inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `secretSize` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
@@ -3064,8 +3050,8 @@ hash\xxhash_modern\XXH3_len_17to128_128b(input_input input_len input_secret inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `secretSize` | `size_t` | Длина или размер данных, на которые ссылается `secret`. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
@@ -3100,8 +3086,8 @@ hash\xxhash_modern\XXH3_len_17to128_64b(input_input input_len input_secret input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `@const_xxh_u8` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
@@ -3141,8 +3127,8 @@ hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_s
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `@const_xxh_u8` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
@@ -3184,8 +3170,8 @@ hash\xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_se
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `@const_xxh_u8` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
@@ -3217,8 +3203,8 @@ hash\xxhash_modern\XXH3_len_4to8_128b(input_input input_len input_secret input_s
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `@const_xxh_u8` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
@@ -3250,8 +3236,8 @@ hash\xxhash_modern\XXH3_len_4to8_64b(input_input input_len input_secret input_se
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `@const_xxh_u8` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
@@ -3283,8 +3269,8 @@ hash\xxhash_modern\XXH3_len_9to16_128b(input_input input_len input_secret input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `secret` | `@const_xxh_u8` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 | `seed` | `XXH64_hash_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
@@ -3316,8 +3302,8 @@ hash\xxhash_modern\XXH3_len_9to16_64b(input_input input_len input_secret input_s
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
-| `seed64` | `xxh_u64` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
+| `seed64` | `xxh_u64` | 64-битное начальное значение, выбирающее исходные величины смешивания хеша. † |
 
 **Тип результата LMX:** `xxh_u64`.
 
@@ -3369,8 +3355,8 @@ hash\xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `const_xxh_u64_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `acc` | `const_xxh_u64_ptr_XXH_RESTRICT` | Пара элементов накопителя, объединяемая с байтами таблицы смешивания. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 **Тип результата LMX:** `xxh_u64`.
 
@@ -3390,8 +3376,6 @@ hash\xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
 
 Источник: [xxhash.h:6305](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6305)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_mix2Accs](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6305)
 
 
@@ -3402,10 +3386,10 @@ hash\xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
 | `input` | `void_const_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `secret` | `void_const_ptr_XXH_RESTRICT` | — |
-| `lane` | `size_t` | — |
+| `secret` | `void_const_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
+| `lane` | `size_t` | Индекс элемента накопителя, начиная с нуля, обрабатываемого этим скалярным раундом. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scalarRound ( void * XXH_RESTRICT acc , void const * XXH_RESTRICT input , void const * XXH_RESTRICT secret , size_t lane )
@@ -3437,9 +3421,9 @@ hash\xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `void_const_ptr_XXH_RESTRICT` | — |
-| `lane` | `size_t` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
+| `secret` | `void_const_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
+| `lane` | `size_t` | Индекс элемента накопителя, начиная с нуля, обрабатываемого этим скалярным раундом. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scalarScrambleRound ( void * XXH_RESTRICT acc , void const * XXH_RESTRICT secret , size_t lane )
@@ -3457,8 +3441,6 @@ hash\xxhash_modern\XXH3_scalarScrambleRound(input_acc input_secret input_lane)
 
 Источник: [xxhash.h:5363](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5363)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_scalarScrambleRound](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5363)
 
 
@@ -3469,8 +3451,8 @@ hash\xxhash_modern\XXH3_scalarScrambleRound(input_acc input_secret input_lane)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_scrambleAcc_avx2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3482,8 +3464,6 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INL
 
 Источник: [xxhash.h:5177](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5177)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_scrambleAcc_avx2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5177)
 
 
@@ -3494,8 +3474,8 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_scrambleAcc_avx512 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3532,8 +3512,8 @@ XXH3_scrambleAcc: шифрует аккумуляторы для улучшен�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3545,8 +3525,6 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_sc
 
 Источник: [xxhash.h:5856](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5856)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_scrambleAcc_lasx](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5856)
 
 
@@ -3557,8 +3535,8 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_sc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3570,8 +3548,6 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scr
 
 Источник: [xxhash.h:5792](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5792)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_scrambleAcc_lsx](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5792)
 
 
@@ -3582,8 +3558,8 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_scrambleAcc_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3595,8 +3571,6 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_sc
 
 Источник: [xxhash.h:5519](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5519)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_scrambleAcc_neon](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5519)
 
 
@@ -3607,8 +3581,8 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_sc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scrambleAcc_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3620,8 +3594,6 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scr
 
 Источник: [xxhash.h:5939](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5939)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_scrambleAcc_rvv](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5939)
 
 
@@ -3632,8 +3604,8 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scrambleAcc_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3663,8 +3635,8 @@ hash\xxhash_modern\XXH3_scrambleAcc_scalar(input_acc input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_scrambleAcc_sse2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3676,8 +3648,6 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INL
 
 Источник: [xxhash.h:5284](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5284)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_scrambleAcc_sse2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5284)
 
 
@@ -3688,8 +3658,8 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | Входной и выходной массив 64-битных элементов накопителя хеша для смешивания полос либо итоговой свёртки. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Байты некриптографической таблицы смешивания, объединяемые со входом для изменения хеша. † |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3701,8 +3671,6 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scr
 
 Источник: [xxhash.h:5614](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5614)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH3_scrambleAcc_vsx](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5614)
 
 
@@ -3713,11 +3681,11 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `XXH3_state_t_ptr_XXH_RESTRICT_const` | — |
+| `state` | `XXH3_state_t_ptr_XXH_RESTRICT_const` | Состояние потокового XXH3 с накопителями, буфером входа, общим числом байтов и выбором таблицы смешивания. † |
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `f_acc` | `XXH3_f_accumulate` | — |
-| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `f_acc` | `XXH3_f_accumulate` | Выбранная скалярная либо векторная реализация накопления входных полос. † |
+| `f_scramble` | `XXH3_f_scrambleAcc` | Выбранная реализация перемешивания элементов накопителя между блоками. † |
 
 **Тип результата LMX:** `XXH_errorcode`.
 
@@ -3749,9 +3717,9 @@ hash\xxhash_modern\XXH3_update(input_state input_input input_len input_f_acc inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@XXH_NOESCAPE_XXH3_state_t` | — |
+| `state` | `@XXH_NOESCAPE_XXH3_state_t` | Состояние потокового XXH3 с накопителями, буфером входа, общим числом байтов и выбором таблицы смешивания. † |
 | `input` | `@XXH_NOESCAPE_const_void` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
 
 **Тип результата LMX:** `XXH_errorcode`.
 
@@ -3858,10 +3826,10 @@ hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | Входные и выходные элементы накопителя, обновляемые при обработке длинных входных блоков. † |
 | `input` | `xxh_u8_const_ptr_XXH_RESTRICT` | Входные данные, используемые операцией. † |
-| `len` | `size_t` | — |
-| `align` | `XXH_alignment` | — |
+| `len` | `size_t` | Длина входной области в байтах. † |
+| `align` | `XXH_alignment` | Признак соответствия входного адреса требованиям выравнивания машинной загрузки. † |
 
 **Тип результата LMX:** `@const_xxh_u8`.
 
@@ -4151,7 +4119,7 @@ hash\xxhash_modern\XXH64_hashFromCanonical(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `@xxh_u64` | — |
+| `acc` | `@xxh_u64` | Выходной массив для инициализированных элементов накопителя хеша. † |
 | `seed` | `xxh_u64` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 ```c
@@ -4182,7 +4150,7 @@ hash\xxhash_modern\XXH64_initAccs(input_acc input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `@const_xxh_u64` | — |
+| `acc` | `@const_xxh_u64` | Входные элементы накопителя, сворачиваемые в итоговое объединённое состояние хеша. † |
 
 **Тип результата LMX:** `XXH_PUREF_xxh_u64`.
 
@@ -4339,9 +4307,9 @@ hash\xxhash_modern\XXH_mult32to64(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lhs` | `xxh_u64` | — |
-| `rhs` | `xxh_u64` | — |
-| `acc` | `xxh_u64` | — |
+| `lhs` | `xxh_u64` | Целочисленный операнд, младшие 32 бита которого участвуют в произведении. † |
+| `rhs` | `xxh_u64` | Целочисленный операнд, младшие 32 бита которого участвуют в произведении. † |
+| `acc` | `xxh_u64` | 64-битное слагаемое для объединения с произведением двух 32-битных чисел. † |
 
 **Тип результата LMX:** `xxh_u64`.
 
@@ -4379,7 +4347,7 @@ hash\xxhash_modern\XXH_mult32to64_add64(input_lhs input_rhs input_acc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memPtr` | `const_void_ptr` | — |
+| `memPtr` | `const_void_ptr` | Входной адрес байтов целого фиксированной разрядности для загрузки в заданном порядке байтов. † |
 
 **Тип результата LMX:** `xxh_u32`.
 
@@ -4399,8 +4367,6 @@ hash\xxhash_modern\XXH_readBE32(input_memPtr)
 
 Источник: [xxhash.h:2871](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2871)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH_readBE32](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2871)
 
 
@@ -4411,7 +4377,7 @@ hash\xxhash_modern\XXH_readBE32(input_memPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memPtr` | `const_void_ptr` | — |
+| `memPtr` | `const_void_ptr` | Входной адрес байтов целого фиксированной разрядности для загрузки в заданном порядке байтов. † |
 
 **Тип результата LMX:** `xxh_u64`.
 
@@ -4431,8 +4397,6 @@ hash\xxhash_modern\XXH_readBE64(input_memPtr)
 
 Источник: [xxhash.h:3436](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3436)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH_readBE64](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3436)
 
 
@@ -4443,7 +4407,7 @@ hash\xxhash_modern\XXH_readBE64(input_memPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memPtr` | `const_void_ptr` | — |
+| `memPtr` | `const_void_ptr` | Входной адрес байтов целого фиксированной разрядности для загрузки в заданном порядке байтов. † |
 
 **Тип результата LMX:** `xxh_u32`.
 
@@ -4477,8 +4441,8 @@ hash\xxhash_modern\XXH_readLE32(input_memPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `const_void_ptr` | — |
-| `align` | `XXH_alignment` | — |
+| `ptr` | `const_void_ptr` | Входной адрес байтов целого фиксированной разрядности для загрузки в заданном порядке байтов. † |
+| `align` | `XXH_alignment` | Признак соответствия входного адреса требованиям выравнивания машинной загрузки. † |
 
 **Тип результата LMX:** `xxh_u32`.
 
@@ -4498,8 +4462,6 @@ hash\xxhash_modern\XXH_readLE32_align(input_ptr input_align)
 
 Источник: [xxhash.h:2893](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2893)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH_readLE32_align](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2893)
 
 
@@ -4510,7 +4472,7 @@ hash\xxhash_modern\XXH_readLE32_align(input_ptr input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memPtr` | `const_void_ptr` | — |
+| `memPtr` | `const_void_ptr` | Входной адрес байтов целого фиксированной разрядности для загрузки в заданном порядке байтов. † |
 
 **Тип результата LMX:** `xxh_u64`.
 
@@ -4542,8 +4504,8 @@ hash\xxhash_modern\XXH_readLE64(input_memPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `const_void_ptr` | — |
-| `align` | `XXH_alignment` | — |
+| `ptr` | `const_void_ptr` | Входной адрес байтов целого фиксированной разрядности для загрузки в заданном порядке байтов. † |
+| `align` | `XXH_alignment` | Признак соответствия входного адреса требованиям выравнивания машинной загрузки. † |
 
 **Тип результата LMX:** `xxh_u64`.
 
@@ -4563,8 +4525,6 @@ hash\xxhash_modern\XXH_readLE64_align(input_ptr input_align)
 
 Источник: [xxhash.h:3462](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3462)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH_readLE64_align](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3462)
 
 
@@ -4575,7 +4535,7 @@ hash\xxhash_modern\XXH_readLE64_align(input_ptr input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `const_void_ptr` | — |
+| `ptr` | `const_void_ptr` | Адрес входной памяти, из которой загружаются элементы вектора. † |
 
 **Тип результата LMX:** `xxh_u64x2`.
 
@@ -4607,8 +4567,8 @@ hash\xxhash_modern\XXH_vec_loadu(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `xxh_u32x4` | — |
-| `b` | `xxh_u32x4` | — |
+| `a` | `xxh_u32x4` | Входной вектор с чётными либо нечётными 32-битными элементами, выбранными этим умножением. † |
+| `b` | `xxh_u32x4` | Входной вектор с чётными либо нечётными 32-битными элементами, выбранными этим умножением. † |
 
 **Тип результата LMX:** `xxh_u64x2`.
 
@@ -4628,8 +4588,6 @@ hash\xxhash_modern\XXH_vec_mule(input_a input_b)
 
 Источник: [xxhash.h:4355](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4355)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH_vec_mule](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4355)
 
 
@@ -4640,8 +4598,8 @@ hash\xxhash_modern\XXH_vec_mule(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `xxh_u32x4` | — |
-| `b` | `xxh_u32x4` | — |
+| `a` | `xxh_u32x4` | Входной вектор с чётными либо нечётными 32-битными элементами, выбранными этим умножением. † |
+| `b` | `xxh_u32x4` | Входной вектор с чётными либо нечётными 32-битными элементами, выбранными этим умножением. † |
 
 **Тип результата LMX:** `xxh_u64x2`.
 
@@ -4673,7 +4631,7 @@ hash\xxhash_modern\XXH_vec_mulo(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `val` | `xxh_u64x2` | — |
+| `val` | `xxh_u64x2` | Вектор, порядок байтов элементов которого обращается. † |
 
 **Тип результата LMX:** `xxh_u64x2`.
 
@@ -4737,7 +4695,7 @@ hash\xxhash_modern\XXH_versionNumber()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `const_void_ptr` | — |
+| `ptr` | `const_void_ptr` | Адрес входной памяти, из которой загружаются элементы вектора. † |
 
 **Тип результата LMX:** `uint64x2_t`.
 
@@ -4776,9 +4734,9 @@ hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `uint64x2_t` | — |
-| `lhs` | `uint32x4_t` | — |
-| `rhs` | `uint32x4_t` | — |
+| `acc` | `uint64x2_t` | 64-битный векторный накопитель для добавления произведений выбранных 32-битных элементов. † |
+| `lhs` | `uint32x4_t` | Входной вектор с верхними либо нижними элементами, используемыми как множители. † |
+| `rhs` | `uint32x4_t` | Входной вектор с верхними либо нижними элементами, используемыми как множители. † |
 
 **Тип результата LMX:** `uint64x2_t`.
 
@@ -4810,9 +4768,9 @@ hash\xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `uint64x2_t` | — |
-| `lhs` | `uint32x4_t` | — |
-| `rhs` | `uint32x4_t` | — |
+| `acc` | `uint64x2_t` | 64-битный векторный накопитель для добавления произведений выбранных 32-битных элементов. † |
+| `lhs` | `uint32x4_t` | Входной вектор с верхними либо нижними элементами, используемыми как множители. † |
+| `rhs` | `uint32x4_t` | Входной вектор с верхними либо нижними элементами, используемыми как множители. † |
 
 **Тип результата LMX:** `uint64x2_t`.
 
@@ -4847,7 +4805,7 @@ hash\xxhash_modern\XXH_vmlal_low_u32(input_acc input_lhs input_rhs)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dst` | `@` | Целевое хранилище результата операции. † |
-| `v64` | `xxh_u64` | — |
+| `v64` | `xxh_u64` | 64-битное значение для записи в память младшими байтами вперёд. † |
 
 ```c
 XXH_FORCE_INLINE void XXH_writeLE64 ( void * dst , xxh_u64 v64 )
@@ -4875,8 +4833,8 @@ hash\xxhash_modern\XXH_writeLE64(input_dst input_v64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v64` | `xxh_u64` | — |
-| `shift` | `int` | — |
+| `v64` | `xxh_u64` | Входное слово для объединения исключающим ИЛИ со своей сдвинутой копией. † |
+| `shift` | `int` | Число битов сдвига входного слова перед исключающим ИЛИ. † |
 
 **Тип результата LMX:** `XXH_CONSTF_xxh_u64`.
 

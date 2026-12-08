@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_6517eaa0e95eb228"></a>
 ## `canard_destroy`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
 
 ```c
 void canard_destroy ( canard_t * const self )
@@ -31,7 +33,7 @@ net\can\libcanard\canard_destroy(input_self)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:399](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L399) · [canard.h:402](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L402)
+Источник: [canard.h:399](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L399) · [canard.h:402](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L402) · [canard.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L399)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_destroy](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L402)
 
@@ -43,9 +45,9 @@ net\can\libcanard\canard_destroy(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `const_canard_t_ptr_const` | — |
-| `kind` | `const_canard_kind_t` | — |
-| `port_id` | `const_uint16_t` | — |
+| `self` | `const_canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `kind` | `const_canard_kind_t` | Вид передачи и поколение протокола: сообщение, запрос или ответ сервиса в выбранном пространстве Cyphal/UAVCAN. † |
+| `port_id` | `const_uint16_t` | Идентификатор темы сообщения или сервиса в пространстве, выбранном параметром kind. † |
 
 **Тип результата LMX:** `@canard_subscription_t`.
 
@@ -65,7 +67,7 @@ net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:540](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L540) · [canard.h:542](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L542)
+Источник: [canard.h:540](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L540) · [canard.h:542](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L542) · [canard.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L540)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_find_subscription](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L542)
 
@@ -77,11 +79,11 @@ net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `timestamp` | `const_canard_us_t` | — |
-| `iface_index` | `const_uint_least8_t` | — |
-| `extended_can_id` | `const_uint32_t` | — |
-| `can_data` | `const_canard_bytes_t` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `timestamp` | `const_canard_us_t` | Время приёма переданного кадра CAN по монотонным часам, в микросекундах. † |
+| `iface_index` | `const_uint_least8_t` | Индекс интерфейса CAN, на котором принят кадр. † |
+| `extended_can_id` | `const_uint32_t` | Расширенный идентификатор арбитража CAN принятого кадра. † |
+| `can_data` | `const_canard_bytes_t` | Участок байтов с полезными данными принятого кадра CAN. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -101,7 +103,7 @@ net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_ind
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:422](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L422) · [canard.h:429](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L429)
+Источник: [canard.h:422](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L422) · [canard.h:429](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L429) · [canard.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L422)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_ingest_frame](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L429)
 
@@ -113,7 +115,7 @@ net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_ind
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kind` | `const_canard_kind_t` | — |
+| `kind` | `const_canard_kind_t` | Вид передачи и поколение протокола: сообщение, запрос или ответ сервиса в выбранном пространстве Cyphal/UAVCAN. † |
 
 **Тип результата LMX:** `uint_least8_t`.
 
@@ -133,8 +135,6 @@ net\can\libcanard\canard_kind_version(input_kind)
 
 Источник: [canard.h:107](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L107)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_kind_version](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L107)
 
 
@@ -145,13 +145,13 @@ net\can\libcanard\canard_kind_version(input_kind)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `vtable` | `const_canard_vtable_t_ptr_const` | — |
-| `memory` | `const_canard_mem_set_t` | — |
-| `iface_bitmap` | `const_uint_least8_t` | — |
-| `tx_queue_capacity` | `const_size_t` | — |
-| `prng_seed` | `const_uint64_t` | — |
-| `filter_count` | `const_size_t` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `vtable` | `const_canard_vtable_t_ptr_const` | Обработчики транспорта для получения времени, передачи кадров и настройки фильтров приёма CAN. † |
+| `memory` | `const_canard_mem_set_t` | Набор ресурсов памяти для очередей транспорта, сеансов приёма и хранения полезных данных. † |
+| `iface_bitmap` | `const_uint_least8_t` | Битовая маска выбираемых интерфейсов CAN, ограниченная интерфейсами, включёнными у экземпляра транспорта. † |
+| `tx_queue_capacity` | `const_size_t` | Предельный объём очереди передачи, измеренный в кадрах CAN суммарно для всех интерфейсов. † |
+| `prng_seed` | `const_uint64_t` | Начальное значение псевдослучайного состояния для автоматического выбора ID узла; разным узлам следует задавать разные значения. † |
+| `filter_count` | `const_size_t` | Число аппаратных фильтров приёма CAN, доступных транспорту для подписок. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -192,7 +192,7 @@ net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bi
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:363](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L363) · [canard.h:391](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L391)
+Источник: [canard.h:363](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L363) · [canard.h:391](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L391) · [canard.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L363)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_new](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L391)
 
@@ -204,7 +204,7 @@ net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `const_canard_t_ptr_const` | — |
+| `self` | `const_canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
 
 **Тип результата LMX:** `uint_least8_t`.
 
@@ -224,7 +224,7 @@ net\can\libcanard\canard_pending_ifaces(input_self)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:419](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L419) · [canard.h:420](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L420)
+Источник: [canard.h:419](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L419) · [canard.h:420](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L420) · [canard.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L419)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_pending_ifaces](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L420)
 
@@ -236,8 +236,8 @@ net\can\libcanard\canard_pending_ifaces(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `tx_ready_iface_bitmap` | `const_uint_least8_t` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `tx_ready_iface_bitmap` | `const_uint_least8_t` | Битовая маска интерфейсов CAN, готовых сейчас принять кадры для отправки. † |
 
 ```c
 void canard_poll ( canard_t * const self , const uint_least8_t tx_ready_iface_bitmap )
@@ -255,7 +255,7 @@ net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:411](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L411) · [canard.h:417](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L417)
+Источник: [canard.h:411](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L411) · [canard.h:417](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L417) · [canard.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L411)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_poll](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L417)
 
@@ -267,14 +267,14 @@ net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `deadline` | `const_canard_us_t` | — |
-| `iface_bitmap` | `const_uint_least8_t` | — |
-| `priority` | `const_canard_prio_t` | — |
-| `subject_id` | `const_uint16_t` | — |
-| `transfer_id` | `const_uint_least8_t` | — |
-| `payload` | `const_canard_bytes_chain_t` | — |
-| `user_context` | `void_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `deadline` | `const_canard_us_t` | Абсолютный срок передачи по монотонным часам в микросекундах; после него кадры в очереди считаются просроченными. † |
+| `iface_bitmap` | `const_uint_least8_t` | Битовая маска выбираемых интерфейсов CAN, ограниченная интерфейсами, включёнными у экземпляра транспорта. † |
+| `priority` | `const_canard_prio_t` | Приоритет арбитража исходящей передачи CAN, заданный значением canard_prio_t. † |
+| `subject_id` | `const_uint16_t` | Идентификатор темы сообщения Cyphal в 13- или 16-битном пространстве, выбранном этой операцией. † |
+| `transfer_id` | `const_uint_least8_t` | Порядковый идентификатор передачи, используемый для распознавания её кадров и отбрасывания повторных передач. † |
+| `payload` | `const_canard_bytes_chain_t` | Цепочка участков байтов с сериализованными прикладными данными для передачи. † |
+| `user_context` | `void_ptr_const` | Контекст приложения, связанный с исходящей передачей и передаваемый обработчику tx транспорта. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -294,8 +294,6 @@ net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitma
 
 Источник: [canard.h:465](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L465)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_publish_13b](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L465)
 
 
@@ -306,14 +304,14 @@ net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitma
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `deadline` | `const_canard_us_t` | — |
-| `iface_bitmap` | `const_uint_least8_t` | — |
-| `priority` | `const_canard_prio_t` | — |
-| `subject_id` | `const_uint16_t` | — |
-| `transfer_id` | `const_uint_least8_t` | — |
-| `payload` | `const_canard_bytes_chain_t` | — |
-| `user_context` | `void_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `deadline` | `const_canard_us_t` | Абсолютный срок передачи по монотонным часам в микросекундах; после него кадры в очереди считаются просроченными. † |
+| `iface_bitmap` | `const_uint_least8_t` | Битовая маска выбираемых интерфейсов CAN, ограниченная интерфейсами, включёнными у экземпляра транспорта. † |
+| `priority` | `const_canard_prio_t` | Приоритет арбитража исходящей передачи CAN, заданный значением canard_prio_t. † |
+| `subject_id` | `const_uint16_t` | Идентификатор темы сообщения Cyphal в 13- или 16-битном пространстве, выбранном этой операцией. † |
+| `transfer_id` | `const_uint_least8_t` | Порядковый идентификатор передачи, используемый для распознавания её кадров и отбрасывания повторных передач. † |
+| `payload` | `const_canard_bytes_chain_t` | Цепочка участков байтов с сериализованными прикладными данными для передачи. † |
+| `user_context` | `void_ptr_const` | Контекст приложения, связанный с исходящей передачей и передаваемый обработчику tx транспорта. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -339,7 +337,7 @@ net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitma
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:444](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L444) · [canard.h:457](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L457)
+Источник: [canard.h:444](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L444) · [canard.h:457](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L457) · [canard.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L444)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_publish_16b](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L457)
 
@@ -351,8 +349,8 @@ net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitma
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `obj` | `const_canard_bytes_t` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `obj` | `const_canard_bytes_t` | Представление исходящего кадра CAN со счётчиком ссылок, сохраняемое за пределами обработчика tx. † |
 
 ```c
 void canard_refcount_dec ( canard_t * const self , const canard_bytes_t obj )
@@ -370,7 +368,7 @@ net\can\libcanard\canard_refcount_dec(input_self input_obj)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:440](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L440) · [canard.h:442](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L442)
+Источник: [canard.h:440](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L440) · [canard.h:442](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L442) · [canard.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L440)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_refcount_dec](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L442)
 
@@ -382,7 +380,7 @@ net\can\libcanard\canard_refcount_dec(input_self input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `const_canard_bytes_t` | — |
+| `obj` | `const_canard_bytes_t` | Представление исходящего кадра CAN со счётчиком ссылок, сохраняемое за пределами обработчика tx. † |
 
 ```c
 void canard_refcount_inc ( const canard_bytes_t obj )
@@ -400,7 +398,7 @@ net\can\libcanard\canard_refcount_inc(input_obj)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:435](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L435) · [canard.h:438](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L438)
+Источник: [canard.h:435](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L435) · [canard.h:438](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L438) · [canard.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L435)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_refcount_inc](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L438)
 
@@ -412,14 +410,14 @@ net\can\libcanard\canard_refcount_inc(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `deadline` | `const_canard_us_t` | — |
-| `priority` | `const_canard_prio_t` | — |
-| `service_id` | `const_uint16_t` | — |
-| `server_node_id` | `const_uint_least8_t` | — |
-| `transfer_id` | `const_uint_least8_t` | — |
-| `payload` | `const_canard_bytes_chain_t` | — |
-| `user_context` | `void_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `deadline` | `const_canard_us_t` | Абсолютный срок передачи по монотонным часам в микросекундах; после него кадры в очереди считаются просроченными. † |
+| `priority` | `const_canard_prio_t` | Приоритет арбитража исходящей передачи CAN, заданный значением canard_prio_t. † |
+| `service_id` | `const_uint16_t` | Идентификатор сервиса Cyphal, запрос или ответ которого передаётся либо принимается по подписке. † |
+| `server_node_id` | `const_uint_least8_t` | ID узла сервера, которому адресован запрос сервиса. † |
+| `transfer_id` | `const_uint_least8_t` | Порядковый идентификатор передачи, используемый для распознавания её кадров и отбрасывания повторных передач. † |
+| `payload` | `const_canard_bytes_chain_t` | Цепочка участков байтов с сериализованными прикладными данными для передачи. † |
+| `user_context` | `void_ptr_const` | Контекст приложения, связанный с исходящей передачей и передаваемый обработчику tx транспорта. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -439,7 +437,7 @@ net\can\libcanard\canard_request(input_self input_deadline input_priority input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:474](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L474) · [canard.h:475](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L475)
+Источник: [canard.h:474](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L474) · [canard.h:475](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L475) · [canard.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L474)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_request](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L475)
 
@@ -451,14 +449,14 @@ net\can\libcanard\canard_request(input_self input_deadline input_priority input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `deadline` | `const_canard_us_t` | — |
-| `priority` | `const_canard_prio_t` | — |
-| `service_id` | `const_uint16_t` | — |
-| `client_node_id` | `const_uint_least8_t` | — |
-| `transfer_id` | `const_uint_least8_t` | — |
-| `payload` | `const_canard_bytes_chain_t` | — |
-| `user_context` | `void_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `deadline` | `const_canard_us_t` | Абсолютный срок передачи по монотонным часам в микросекундах; после него кадры в очереди считаются просроченными. † |
+| `priority` | `const_canard_prio_t` | Приоритет арбитража исходящей передачи CAN, заданный значением canard_prio_t. † |
+| `service_id` | `const_uint16_t` | Идентификатор сервиса Cyphal, запрос или ответ которого передаётся либо принимается по подписке. † |
+| `client_node_id` | `const_uint_least8_t` | ID узла клиента, которому адресован ответ сервиса. † |
+| `transfer_id` | `const_uint_least8_t` | Порядковый идентификатор передачи, используемый для распознавания её кадров и отбрасывания повторных передач. † |
+| `payload` | `const_canard_bytes_chain_t` | Цепочка участков байтов с сериализованными прикладными данными для передачи. † |
+| `user_context` | `void_ptr_const` | Контекст приложения, связанный с исходящей передачей и передаваемый обработчику tx транспорта. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -478,7 +476,7 @@ net\can\libcanard\canard_respond(input_self input_deadline input_priority input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:484](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L484) · [canard.h:485](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L485)
+Источник: [canard.h:484](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L484) · [canard.h:485](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L485) · [canard.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L484)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_respond](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L485)
 
@@ -490,8 +488,8 @@ net\can\libcanard\canard_respond(input_self input_deadline input_priority input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `node_id` | `const_uint_least8_t` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `node_id` | `const_uint_least8_t` | Идентификатор узла, назначаемый локальному экземпляру транспорта CAN. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -511,7 +509,7 @@ net\can\libcanard\canard_set_node_id(input_self input_node_id)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:404](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L404) · [canard.h:409](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L409)
+Источник: [canard.h:404](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L404) · [canard.h:409](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L409) · [canard.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L404)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_set_node_id](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L409)
 
@@ -523,12 +521,12 @@ net\can\libcanard\canard_set_node_id(input_self input_node_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `subscription` | `canard_subscription_t_ptr_const` | — |
-| `subject_id` | `const_uint16_t` | — |
-| `extent` | `const_size_t` | — |
-| `transfer_id_timeout` | `const_canard_us_t` | — |
-| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `subscription` | `canard_subscription_t_ptr_const` | Подписка приёма с видом и портом передачи, пределом размера, обработчиками и сеансами сборки для удалённых узлов. † |
+| `subject_id` | `const_uint16_t` | Идентификатор темы сообщения Cyphal в 13- или 16-битном пространстве, выбранном этой операцией. † |
+| `extent` | `const_size_t` | Максимальный размер принимаемых прикладных данных в байтах для подписки; более длинные данные усекаются согласно договору транспорта. † |
+| `transfer_id_timeout` | `const_canard_us_t` | Интервал истечения transfer-ID в микросекундах, используемый для обнаружения повторов в сеансе приёма. † |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | Обработчики подписки, вызываемые при получении передач и обработке связанных с ними полезных данных. † |
 
 **Тип результата LMX:** `@canard_subscription_t`.
 
@@ -548,8 +546,6 @@ net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subje
 
 Источник: [canard.h:510](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L510)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_subscribe_13b](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L510)
 
 
@@ -560,12 +556,12 @@ net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subje
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `subscription` | `canard_subscription_t_ptr_const` | — |
-| `subject_id` | `const_uint16_t` | — |
-| `extent` | `const_size_t` | — |
-| `transfer_id_timeout` | `const_canard_us_t` | — |
-| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `subscription` | `canard_subscription_t_ptr_const` | Подписка приёма с видом и портом передачи, пределом размера, обработчиками и сеансами сборки для удалённых узлов. † |
+| `subject_id` | `const_uint16_t` | Идентификатор темы сообщения Cyphal в 13- или 16-битном пространстве, выбранном этой операцией. † |
+| `extent` | `const_size_t` | Максимальный размер принимаемых прикладных данных в байтах для подписки; более длинные данные усекаются согласно договору транспорта. † |
+| `transfer_id_timeout` | `const_canard_us_t` | Интервал истечения transfer-ID в микросекундах, используемый для обнаружения повторов в сеансе приёма. † |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | Обработчики подписки, вызываемые при получении передач и обработке связанных с ними полезных данных. † |
 
 **Тип результата LMX:** `@canard_subscription_t`.
 
@@ -590,7 +586,7 @@ net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subje
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:494](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L494) · [canard.h:504](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L504)
+Источник: [canard.h:494](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L494) · [canard.h:504](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L504) · [canard.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L494)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_subscribe_16b](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L504)
 
@@ -602,12 +598,12 @@ net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subje
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `subscription` | `canard_subscription_t_ptr_const` | — |
-| `service_id` | `const_uint16_t` | — |
-| `extent` | `const_size_t` | — |
-| `transfer_id_timeout` | `const_canard_us_t` | — |
-| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `subscription` | `canard_subscription_t_ptr_const` | Подписка приёма с видом и портом передачи, пределом размера, обработчиками и сеансами сборки для удалённых узлов. † |
+| `service_id` | `const_uint16_t` | Идентификатор сервиса Cyphal, запрос или ответ которого передаётся либо принимается по подписке. † |
+| `extent` | `const_size_t` | Максимальный размер принимаемых прикладных данных в байтах для подписки; более длинные данные усекаются согласно договору транспорта. † |
+| `transfer_id_timeout` | `const_canard_us_t` | Интервал истечения transfer-ID в микросекундах, используемый для обнаружения повторов в сеансе приёма. † |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | Обработчики подписки, вызываемые при получении передач и обработке связанных с ними полезных данных. † |
 
 **Тип результата LMX:** `@canard_subscription_t`.
 
@@ -627,7 +623,7 @@ net\can\libcanard\canard_subscribe_request(input_self input_subscription input_s
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:517](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L517) · [canard.h:523](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L523)
+Источник: [canard.h:517](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L517) · [canard.h:523](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L523) · [canard.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L517)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_subscribe_request](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L523)
 
@@ -639,11 +635,11 @@ net\can\libcanard\canard_subscribe_request(input_self input_subscription input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `subscription` | `canard_subscription_t_ptr_const` | — |
-| `service_id` | `const_uint16_t` | — |
-| `extent` | `const_size_t` | — |
-| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `subscription` | `canard_subscription_t_ptr_const` | Подписка приёма с видом и портом передачи, пределом размера, обработчиками и сеансами сборки для удалённых узлов. † |
+| `service_id` | `const_uint16_t` | Идентификатор сервиса Cyphal, запрос или ответ которого передаётся либо принимается по подписке. † |
+| `extent` | `const_size_t` | Максимальный размер принимаемых прикладных данных в байтах для подписки; более длинные данные усекаются согласно договору транспорта. † |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | Обработчики подписки, вызываемые при получении передач и обработке связанных с ними полезных данных. † |
 
 **Тип результата LMX:** `@canard_subscription_t`.
 
@@ -663,7 +659,7 @@ net\can\libcanard\canard_subscribe_response(input_self input_subscription input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:530](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L530) · [canard.h:534](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L534)
+Источник: [canard.h:530](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L530) · [canard.h:534](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L534) · [canard.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L530)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_subscribe_response](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L534)
 
@@ -675,8 +671,8 @@ net\can\libcanard\canard_subscribe_response(input_self input_subscription input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `subscription` | `canard_subscription_t_ptr_const` | Подписка приёма с видом и портом передачи, пределом размера, обработчиками и сеансами сборки для удалённых узлов. † |
 
 ```c
 void canard_unsubscribe ( canard_t * const self , canard_subscription_t * const subscription )
@@ -694,7 +690,7 @@ net\can\libcanard\canard_unsubscribe(input_self input_subscription)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:546](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L546) · [canard.h:548](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L548)
+Источник: [canard.h:546](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L546) · [canard.h:548](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L548) · [canard.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L546)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_unsubscribe](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L548)
 
@@ -706,7 +702,7 @@ net\can\libcanard\canard_unsubscribe(input_self input_subscription)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data_type_signature` | `const_uint64_t` | — |
+| `data_type_signature` | `const_uint64_t` | 64-битная сигнатура старого типа данных, из которой получается начальное значение CRC передачи. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -726,7 +722,7 @@ net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_si
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:655](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L655) · [canard.h:657](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L657)
+Источник: [canard.h:655](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L655) · [canard.h:657](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L657) · [canard.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L655)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_crc_seed_from_data_type_signature](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L657)
 
@@ -738,15 +734,15 @@ net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_si
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `deadline` | `const_canard_us_t` | — |
-| `iface_bitmap` | `const_uint_least8_t` | — |
-| `priority` | `const_canard_prio_t` | — |
-| `data_type_id` | `const_uint16_t` | — |
-| `crc_seed` | `const_uint16_t` | — |
-| `transfer_id` | `const_uint_least8_t` | — |
-| `payload` | `const_canard_bytes_chain_t` | — |
-| `user_context` | `void_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `deadline` | `const_canard_us_t` | Абсолютный срок передачи по монотонным часам в микросекундах; после него кадры в очереди считаются просроченными. † |
+| `iface_bitmap` | `const_uint_least8_t` | Битовая маска выбираемых интерфейсов CAN, ограниченная интерфейсами, включёнными у экземпляра транспорта. † |
+| `priority` | `const_canard_prio_t` | Приоритет арбитража исходящей передачи CAN, заданный значением canard_prio_t. † |
+| `data_type_id` | `const_uint16_t` | Идентификатор типа данных сообщения или сервиса в старом протоколе UAVCAN v0/DroneCAN. † |
+| `crc_seed` | `const_uint16_t` | Начальное значение CRC передачи, полученное из сигнатуры типа данных UAVCAN v0/DroneCAN. † |
+| `transfer_id` | `const_uint_least8_t` | Порядковый идентификатор передачи, используемый для распознавания её кадров и отбрасывания повторных передач. † |
+| `payload` | `const_canard_bytes_chain_t` | Цепочка участков байтов с сериализованными прикладными данными для передачи. † |
+| `user_context` | `void_ptr_const` | Контекст приложения, связанный с исходящей передачей и передаваемый обработчику tx транспорта. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -791,7 +787,7 @@ net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:550](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L550) · [canard.h:587](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L587)
+Источник: [canard.h:550](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L550) · [canard.h:587](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L587) · [canard.h:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L550)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_publish](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L587)
 
@@ -803,15 +799,15 @@ net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `deadline` | `const_canard_us_t` | — |
-| `priority` | `const_canard_prio_t` | — |
-| `data_type_id` | `const_uint_least8_t` | — |
-| `crc_seed` | `const_uint16_t` | — |
-| `server_node_id` | `const_uint_least8_t` | — |
-| `transfer_id` | `const_uint_least8_t` | — |
-| `payload` | `const_canard_bytes_chain_t` | — |
-| `user_context` | `void_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `deadline` | `const_canard_us_t` | Абсолютный срок передачи по монотонным часам в микросекундах; после него кадры в очереди считаются просроченными. † |
+| `priority` | `const_canard_prio_t` | Приоритет арбитража исходящей передачи CAN, заданный значением canard_prio_t. † |
+| `data_type_id` | `const_uint_least8_t` | Идентификатор типа данных сообщения или сервиса в старом протоколе UAVCAN v0/DroneCAN. † |
+| `crc_seed` | `const_uint16_t` | Начальное значение CRC передачи, полученное из сигнатуры типа данных UAVCAN v0/DroneCAN. † |
+| `server_node_id` | `const_uint_least8_t` | ID узла сервера, которому адресован запрос сервиса. † |
+| `transfer_id` | `const_uint_least8_t` | Порядковый идентификатор передачи, используемый для распознавания её кадров и отбрасывания повторных передач. † |
+| `payload` | `const_canard_bytes_chain_t` | Цепочка участков байтов с сериализованными прикладными данными для передачи. † |
+| `user_context` | `void_ptr_const` | Контекст приложения, связанный с исходящей передачей и передаваемый обработчику tx транспорта. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -831,7 +827,7 @@ net\can\libcanard\canard_v0_request(input_self input_deadline input_priority inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:597](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L597) · [canard.h:599](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L599)
+Источник: [canard.h:597](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L597) · [canard.h:599](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L599) · [canard.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L597)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_request](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L599)
 
@@ -843,15 +839,15 @@ net\can\libcanard\canard_v0_request(input_self input_deadline input_priority inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `deadline` | `const_canard_us_t` | — |
-| `priority` | `const_canard_prio_t` | — |
-| `data_type_id` | `const_uint_least8_t` | — |
-| `crc_seed` | `const_uint16_t` | — |
-| `client_node_id` | `const_uint_least8_t` | — |
-| `transfer_id` | `const_uint_least8_t` | — |
-| `payload` | `const_canard_bytes_chain_t` | — |
-| `user_context` | `void_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `deadline` | `const_canard_us_t` | Абсолютный срок передачи по монотонным часам в микросекундах; после него кадры в очереди считаются просроченными. † |
+| `priority` | `const_canard_prio_t` | Приоритет арбитража исходящей передачи CAN, заданный значением canard_prio_t. † |
+| `data_type_id` | `const_uint_least8_t` | Идентификатор типа данных сообщения или сервиса в старом протоколе UAVCAN v0/DroneCAN. † |
+| `crc_seed` | `const_uint16_t` | Начальное значение CRC передачи, полученное из сигнатуры типа данных UAVCAN v0/DroneCAN. † |
+| `client_node_id` | `const_uint_least8_t` | ID узла клиента, которому адресован ответ сервиса. † |
+| `transfer_id` | `const_uint_least8_t` | Порядковый идентификатор передачи, используемый для распознавания её кадров и отбрасывания повторных передач. † |
+| `payload` | `const_canard_bytes_chain_t` | Цепочка участков байтов с сериализованными прикладными данными для передачи. † |
+| `user_context` | `void_ptr_const` | Контекст приложения, связанный с исходящей передачей и передаваемый обработчику tx транспорта. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -871,7 +867,7 @@ net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:609](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L609) · [canard.h:611](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L611)
+Источник: [canard.h:609](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L609) · [canard.h:611](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L611) · [canard.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L609)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_respond](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L611)
 
@@ -883,13 +879,13 @@ net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `subscription` | `canard_subscription_t_ptr_const` | — |
-| `data_type_id` | `const_uint16_t` | — |
-| `crc_seed` | `const_uint16_t` | — |
-| `extent` | `const_size_t` | — |
-| `transfer_id_timeout` | `const_canard_us_t` | — |
-| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `subscription` | `canard_subscription_t_ptr_const` | Подписка приёма с видом и портом передачи, пределом размера, обработчиками и сеансами сборки для удалённых узлов. † |
+| `data_type_id` | `const_uint16_t` | Идентификатор типа данных сообщения или сервиса в старом протоколе UAVCAN v0/DroneCAN. † |
+| `crc_seed` | `const_uint16_t` | Начальное значение CRC передачи, полученное из сигнатуры типа данных UAVCAN v0/DroneCAN. † |
+| `extent` | `const_size_t` | Максимальный размер принимаемых прикладных данных в байтах для подписки; более длинные данные усекаются согласно договору транспорта. † |
+| `transfer_id_timeout` | `const_canard_us_t` | Интервал истечения transfer-ID в микросекундах, используемый для обнаружения повторов в сеансе приёма. † |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | Обработчики подписки, вызываемые при получении передач и обработке связанных с ними полезных данных. † |
 
 **Тип результата LMX:** `@canard_subscription_t`.
 
@@ -909,7 +905,7 @@ net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_t
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:621](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L621) · [canard.h:625](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L625)
+Источник: [canard.h:621](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L621) · [canard.h:625](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L625) · [canard.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L621)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_subscribe](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L625)
 
@@ -921,13 +917,13 @@ net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `subscription` | `canard_subscription_t_ptr_const` | — |
-| `data_type_id` | `const_uint_least8_t` | — |
-| `crc_seed` | `const_uint16_t` | — |
-| `extent` | `const_size_t` | — |
-| `transfer_id_timeout` | `const_canard_us_t` | — |
-| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `subscription` | `canard_subscription_t_ptr_const` | Подписка приёма с видом и портом передачи, пределом размера, обработчиками и сеансами сборки для удалённых узлов. † |
+| `data_type_id` | `const_uint_least8_t` | Идентификатор типа данных сообщения или сервиса в старом протоколе UAVCAN v0/DroneCAN. † |
+| `crc_seed` | `const_uint16_t` | Начальное значение CRC передачи, полученное из сигнатуры типа данных UAVCAN v0/DroneCAN. † |
+| `extent` | `const_size_t` | Максимальный размер принимаемых прикладных данных в байтах для подписки; более длинные данные усекаются согласно договору транспорта. † |
+| `transfer_id_timeout` | `const_canard_us_t` | Интервал истечения transfer-ID в микросекундах, используемый для обнаружения повторов в сеансе приёма. † |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | Обработчики подписки, вызываемые при получении передач и обработке связанных с ними полезных данных. † |
 
 **Тип результата LMX:** `@canard_subscription_t`.
 
@@ -947,7 +943,7 @@ net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:633](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L633) · [canard.h:636](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L636)
+Источник: [canard.h:633](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L633) · [canard.h:636](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L636) · [canard.h:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L633)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_subscribe_request](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L636)
 
@@ -959,12 +955,12 @@ net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `canard_t_ptr_const` | — |
-| `subscription` | `canard_subscription_t_ptr_const` | — |
-| `data_type_id` | `const_uint_least8_t` | — |
-| `crc_seed` | `const_uint16_t` | — |
-| `extent` | `const_size_t` | — |
-| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+| `self` | `canard_t_ptr_const` | Локальный экземпляр транспорта CAN: ID узла, включённые интерфейсы, очереди передачи, подписки приёма и настройки памяти и обработчиков. † |
+| `subscription` | `canard_subscription_t_ptr_const` | Подписка приёма с видом и портом передачи, пределом размера, обработчиками и сеансами сборки для удалённых узлов. † |
+| `data_type_id` | `const_uint_least8_t` | Идентификатор типа данных сообщения или сервиса в старом протоколе UAVCAN v0/DroneCAN. † |
+| `crc_seed` | `const_uint16_t` | Начальное значение CRC передачи, полученное из сигнатуры типа данных UAVCAN v0/DroneCAN. † |
+| `extent` | `const_size_t` | Максимальный размер принимаемых прикладных данных в байтах для подписки; более длинные данные усекаются согласно договору транспорта. † |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | Обработчики подписки, вызываемые при получении передач и обработке связанных с ними полезных данных. † |
 
 **Тип результата LMX:** `@canard_subscription_t`.
 
@@ -984,6 +980,6 @@ net\can\libcanard\canard_v0_subscribe_response(input_self input_subscription inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [canard.h:644](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L644) · [canard.h:648](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L648)
+Источник: [canard.h:644](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L644) · [canard.h:648](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L648) · [canard.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L644)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_subscribe_response](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L648)

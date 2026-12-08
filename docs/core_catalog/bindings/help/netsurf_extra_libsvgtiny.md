@@ -45,7 +45,7 @@ Source: [svgtiny.c:1297](https://github.com/netsurf-browser/libsvgtiny/blob/8484
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `svg` | `@struct_svgtiny_diagram` | — |
+| `svg` | `@struct_svgtiny_diagram` | Parsed SVG diagram containing its shapes, paths, text and allocated storage to release. † |
 
 ```c
 void svgtiny_free ( struct svgtiny_diagram * svg )
@@ -63,7 +63,7 @@ image\svg\libsvgtiny\svgtiny_free(input_svg)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1353) · [svgtiny.h:70](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L70)
+Source: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1353) · [svgtiny.h:70](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L70) · [svgtiny.c:1353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsvgtiny/src/svgtiny.c#L1353)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: SVG](https://en.wikipedia.org/wiki/SVG) · [Repository: libsvgtiny: svgtiny_free](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L70)
 
@@ -75,12 +75,12 @@ Source: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/8484
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `diagram` | `@struct_svgtiny_diagram` | — |
-| `buffer` | `const_char_ptr` | — |
-| `size` | `size_t` | — |
+| `diagram` | `@struct_svgtiny_diagram` | Diagram object receiving the parsed SVG shapes and geometry. † |
+| `buffer` | `const_char_ptr` | Input bytes of the SVG document. † |
+| `size` | `size_t` | Length of the SVG input in bytes. † |
 | `url` | `const_char_ptr` | URI or URL identifying the resource used by the operation. † |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Available viewport width used to resolve SVG lengths. † |
+| `height` | `int` | Available viewport height used to resolve SVG lengths. † |
 
 **LMX result type:** `svgtiny_code`.
 
@@ -100,6 +100,6 @@ image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_u
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [svgtiny.c:1310](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1310) · [svgtiny.h:67](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)
+Source: [svgtiny.c:1310](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1310) · [svgtiny.h:67](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67) · [svgtiny.c:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsvgtiny/src/svgtiny.c#L1310)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: SVG](https://en.wikipedia.org/wiki/SVG) · [Repository: libsvgtiny: svgtiny_parse](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)

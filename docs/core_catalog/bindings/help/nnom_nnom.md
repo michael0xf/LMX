@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `act` | `@nnom_activation_t` | — |
+| `act` | `@nnom_activation_t` | Activation object containing its run function, tensor reference, and activation kind. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -47,7 +47,7 @@ Source: [nnom_layers.h:90](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oshift` | `int16_t` | — |
+| `oshift` | `int16_t` | Bit shift used to requantize the arithmetic layer's output. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -67,8 +67,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_matrix.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 
@@ -79,9 +77,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `alpha` | `float` | — |
-| `max` | `float` | — |
-| `threshold` | `float` | — |
+| `alpha` | `float` | Slope of the negative-input branch of the rectifier. † |
+| `max` | `float` | Upper clipping value for the rectifier output. † |
+| `threshold` | `float` | Input threshold separating the rectifier branches. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -101,8 +99,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_activation.h:76](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L76)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: AdvReLU](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L76)
 
 
@@ -115,7 +111,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `k` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `s` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
-| `pad_type` | `nnom_padding_t` | — |
+| `pad_type` | `nnom_padding_t` | Padding policy such as SAME or VALID for spatial output dimensions. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -175,7 +171,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `axis` | `int8_t` | — |
+| `axis` | `int8_t` | Tensor dimension along which input tensors are concatenated. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -207,13 +203,13 @@ Source: [nnom_concat.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filters` | `uint32_t` | — |
+| `filters` | `uint32_t` | Number of convolution output filters/channels. † |
 | `k` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `s` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `d` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
-| `pad_type` | `nnom_padding_t` | — |
-| `w` | `@const_nnom_weight_t` | — |
-| `b` | `@const_nnom_bias_t` | — |
+| `pad_type` | `nnom_padding_t` | Padding policy such as SAME or VALID for spatial output dimensions. † |
+| `w` | `@const_nnom_weight_t` | Quantized weight descriptor containing the weight-data pointer and scaling shift. † |
+| `b` | `@const_nnom_bias_t` | Quantized bias descriptor containing the bias-data pointer and scaling shift. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -249,13 +245,13 @@ Source: [nnom_conv2d.c:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filters` | `uint32_t` | — |
+| `filters` | `uint32_t` | Number of convolution output filters/channels. † |
 | `k` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `s` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `d` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
-| `pad_type` | `nnom_padding_t` | — |
-| `w` | `@const_nnom_weight_t` | — |
-| `b` | `@const_nnom_bias_t` | — |
+| `pad_type` | `nnom_padding_t` | Padding policy such as SAME or VALID for spatial output dimensions. † |
+| `w` | `@const_nnom_weight_t` | Quantized weight descriptor containing the weight-data pointer and scaling shift. † |
+| `b` | `@const_nnom_bias_t` | Quantized bias descriptor containing the bias-data pointer and scaling shift. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -287,7 +283,7 @@ Source: [nnom_layers.h:110](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pad` | `nnom_border_t` | — |
+| `pad` | `nnom_border_t` | Top, bottom, left, and right extents removed from the input. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -319,13 +315,13 @@ Source: [nnom_cropping.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `multiplier` | `uint32_t` | — |
+| `multiplier` | `uint32_t` | Number of depthwise output filters per input channel. † |
 | `k` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `s` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `d` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
-| `pad_type` | `nnom_padding_t` | — |
-| `w` | `@const_nnom_weight_t` | — |
-| `b` | `@const_nnom_bias_t` | — |
+| `pad_type` | `nnom_padding_t` | Padding policy such as SAME or VALID for spatial output dimensions. † |
+| `w` | `@const_nnom_weight_t` | Quantized weight descriptor containing the weight-data pointer and scaling shift. † |
+| `b` | `@const_nnom_bias_t` | Quantized bias descriptor containing the bias-data pointer and scaling shift. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -357,9 +353,9 @@ Source: [nnom_layers.h:114](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `output_unit` | `size_t` | — |
-| `w` | `@const_nnom_weight_t` | — |
-| `b` | `@const_nnom_bias_t` | — |
+| `output_unit` | `size_t` | Number of output units of the fully connected layer. † |
+| `w` | `@const_nnom_weight_t` | Quantized weight descriptor containing the weight-data pointer and scaling shift. † |
+| `b` | `@const_nnom_bias_t` | Quantized bias descriptor containing the bias-data pointer and scaling shift. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -512,7 +508,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input_shape` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
-| `p_buf` | `@` | — |
+| `p_buf` | `@` | Application buffer supplying the model's input tensor values. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -549,7 +545,7 @@ Source: [nnom_layers.h:70](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `run` | `Lambda_run_callback` | run method, required |
 | `build` | `Lambda_build_callback` | optional, call default_build() if left null |
 | `free` | `Lambda_free_callback` | not required if no resources needs to be deleted, can be left null. |
-| `parameters` | `@` | — |
+| `parameters` | `@` | Application-defined parameter block stored in the custom layer for its callbacks. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -583,7 +579,7 @@ Source: [nnom_lambda.c:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `alpha` | `float` | — |
+| `alpha` | `float` | Slope of the negative-input branch of the rectifier. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -603,8 +599,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_activation.h:75](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L75)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: LeakyReLU](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L75)
 
 
@@ -617,7 +611,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `k` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `s` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
-| `pad_type` | `nnom_padding_t` | — |
+| `pad_type` | `nnom_padding_t` | Padding policy such as SAME or VALID for spatial output dimensions. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -649,7 +643,7 @@ Source: [nnom_layers.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oshift` | `int16_t` | — |
+| `oshift` | `int16_t` | Bit shift used to requantize the arithmetic layer's output. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -669,8 +663,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_matrix.h:57](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 
@@ -682,7 +674,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `output_shape` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
-| `p_buf` | `@` | — |
+| `p_buf` | `@` | Application buffer receiving the model's output tensor values. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -742,7 +734,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `int32_t` | — |
+| `dec_bit` | `int32_t` | Number of fractional bits in the quantized activation input format. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -761,8 +753,6 @@ ml\nnom\Sigmoid(input_dec_bit)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [nnom_activation.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L77)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: Sigmoid](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L77)
 
@@ -804,7 +794,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oshift` | `int16_t` | — |
+| `oshift` | `int16_t` | Bit shift used to requantize the arithmetic layer's output. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -824,8 +814,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_matrix.h:56](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 
@@ -838,7 +826,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `k` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `s` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
-| `pad_type` | `nnom_padding_t` | — |
+| `pad_type` | `nnom_padding_t` | Padding policy such as SAME or VALID for spatial output dimensions. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -868,7 +856,7 @@ Source: [nnom_sumpool.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `int32_t` | — |
+| `dec_bit` | `int32_t` | Number of fractional bits in the quantized activation input format. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -887,8 +875,6 @@ ml\nnom\TanH(input_dec_bit)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [nnom_activation.h:78](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L78)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: TanH](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L78)
 
@@ -934,7 +920,7 @@ Source: [nnom_upsample.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pad` | `nnom_border_t` | — |
+| `pad` | `nnom_border_t` | Top, bottom, left, and right extents filled with zeros. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -966,9 +952,9 @@ Source: [nnom_zero_padding.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `negative_slope` | `float` | — |
-| `max` | `float` | — |
-| `threshold` | `float` | — |
+| `negative_slope` | `float` | Slope of the negative-input branch of the rectifier. † |
+| `max` | `float` | Upper clipping value for the rectifier output. † |
+| `threshold` | `float` | Input threshold separating the rectifier branches. † |
 
 **LMX result type:** `@nnom_activation_t`.
 
@@ -988,8 +974,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_activation.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L83)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: act_adv_relu](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L83)
 
 
@@ -1000,7 +984,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `act` | `@nnom_activation_t` | — |
+| `act` | `@nnom_activation_t` | Activation object containing its run function, tensor reference, and activation kind. † |
 
 ```c
 void act_delete ( nnom_activation_t * act )
@@ -1030,8 +1014,8 @@ Source: [nnom_activation.h:65](https://github.com/majianjia/nnom/blob/4d1d8fc059
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `nnom_activation_type_t` | — |
-| `dec_bit` | `int32_t` | — |
+| `type` | `nnom_activation_type_t` | Activation kind used to determine its output quantization format. † |
+| `dec_bit` | `int32_t` | Number of fractional bits in the quantized activation input format. † |
 
 **LMX result type:** `int32_t`.
 
@@ -1065,7 +1049,7 @@ Source: [nnom_activation.c:363](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `int32_t` | — |
+| `dec_bit` | `int32_t` | Number of fractional bits in the quantized activation input format. † |
 
 **LMX result type:** `@nnom_activation_t`.
 
@@ -1085,8 +1069,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_activation.h:87](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L87)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_hard_sigmoid](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L87)
 
 
@@ -1097,7 +1079,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `int32_t` | — |
+| `dec_bit` | `int32_t` | Number of fractional bits in the quantized activation input format. † |
 
 **LMX result type:** `@nnom_activation_t`.
 
@@ -1117,8 +1099,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_activation.h:86](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L86)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_hard_tanh](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L86)
 
 
@@ -1129,7 +1109,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `alpha` | `float` | — |
+| `alpha` | `float` | Slope of the negative-input branch of the rectifier. † |
 
 **LMX result type:** `@nnom_activation_t`.
 
@@ -1148,8 +1128,6 @@ ml\nnom\act_leaky_relu(input_alpha)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [nnom_activation.h:82](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L82)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: act_leaky_relu](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L82)
 
@@ -1191,7 +1169,7 @@ Source: [nnom_layers.h:180](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `int32_t` | — |
+| `dec_bit` | `int32_t` | Number of fractional bits in the quantized activation input format. † |
 
 **LMX result type:** `@nnom_activation_t`.
 
@@ -1211,8 +1189,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_activation.h:85](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L85)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_sigmoid](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L85)
 
 
@@ -1223,7 +1199,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `int32_t` | — |
+| `dec_bit` | `int32_t` | Number of fractional bits in the quantized activation input format. † |
 
 **LMX result type:** `@nnom_activation_t`.
 
@@ -1243,8 +1219,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_activation.h:84](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L84)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_tanh](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L84)
 
 
@@ -1255,7 +1229,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `act` | `@nnom_activation_t` | — |
+| `act` | `@nnom_activation_t` | Activation object containing its run function, tensor reference, and activation kind. † |
 | `tensor` | `@nnom_tensor_t` | Neural-network tensor with shape and data representation. † |
 
 **LMX result type:** `nnom_status_t`.
@@ -1568,10 +1542,10 @@ Source: [nnom_baselayer.c:22](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `top` | `size_t` | — |
-| `bottom` | `size_t` | — |
-| `left` | `size_t` | — |
-| `right` | `size_t` | — |
+| `top` | `size_t` | Extent of the top border in spatial elements. † |
+| `bottom` | `size_t` | Extent of the bottom border in spatial elements. † |
+| `left` | `size_t` | Extent of the left border in spatial elements. † |
+| `right` | `size_t` | Extent of the right border in spatial elements. † |
 
 **LMX result type:** `nnom_border_t`.
 
@@ -1591,8 +1565,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_layers.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 
@@ -1603,7 +1575,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `model_version` | `ulong` | — |
+| `model_version` | `ulong` | Version encoded by the generated model, checked against the runtime. † |
 
 **LMX result type:** `nnom_status_t`.
 
@@ -1636,8 +1608,8 @@ Source: [nnom.h:401](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `shape` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
-| `p_in` | `@q7_t` | — |
-| `p_out` | `@q7_t` | — |
+| `p_in` | `@q7_t` | Quantized input tensor in channel-height-width order. † |
+| `p_out` | `@q7_t` | Destination tensor in height-width-channel order. † |
 
 ```c
 void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
@@ -1853,7 +1825,7 @@ Source: [nnom_conv2d.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_conv2d_config_t` | — |
+| `config` | `@const_nnom_conv2d_config_t` | Convolution configuration containing quantization kind, weight/bias tensors, shifts, channels, kernel, stride, padding, and dilation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -1949,7 +1921,7 @@ Source: [nnom_conv2d_trans.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_conv2d_config_t` | — |
+| `config` | `@const_nnom_conv2d_config_t` | Convolution configuration containing quantization kind, weight/bias tensors, shifts, channels, kernel, stride, padding, and dilation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -1981,11 +1953,11 @@ Source: [nnom_conv2d_trans.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_length` | `uint32_t` | — |
-| `filter_size` | `uint32_t` | — |
-| `padding` | `nnom_padding_t` | — |
-| `stride` | `uint32_t` | — |
-| `dilation` | `uint32_t` | — |
+| `input_length` | `uint32_t` | Input extent along the spatial dimension. † |
+| `filter_size` | `uint32_t` | Undilated kernel extent along the spatial dimension. † |
+| `padding` | `nnom_padding_t` | SAME/VALID padding policy used to calculate output extent. † |
+| `stride` | `uint32_t` | Distance between neighboring kernel positions. † |
+| `dilation` | `uint32_t` | Spacing between neighboring kernel taps. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -2020,11 +1992,11 @@ Source: [nnom_conv2d.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_length` | `uint32_t` | — |
-| `filter_size` | `uint32_t` | — |
-| `padding` | `nnom_padding_t` | — |
-| `stride` | `uint32_t` | — |
-| `dilation` | `uint32_t` | — |
+| `input_length` | `uint32_t` | Input extent along the spatial dimension. † |
+| `filter_size` | `uint32_t` | Undilated kernel extent along the spatial dimension. † |
+| `padding` | `nnom_padding_t` | SAME/VALID padding policy used to calculate output extent. † |
+| `stride` | `uint32_t` | Distance between neighboring kernel positions. † |
+| `dilation` | `uint32_t` | Spacing between neighboring kernel taps. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -2374,8 +2346,8 @@ Source: [nnom_dense.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `size_t` | — |
-| `w` | `size_t` | — |
+| `h` | `size_t` | Vertical component of the kernel dilation. † |
+| `w` | `size_t` | Horizontal component of the kernel dilation. † |
 
 **LMX result type:** `nnom_3d_shape_t`.
 
@@ -2394,8 +2366,6 @@ ml\nnom\dilation(input_h input_w)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [nnom_layers.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L31)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2469,7 +2439,7 @@ Source: [nnom_dw_conv2d.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_conv2d_config_t` | — |
+| `config` | `@const_nnom_conv2d_config_t` | Convolution configuration containing quantization kind, weight/bias tensors, shifts, channels, kernel, stride, padding, and dilation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -2844,8 +2814,8 @@ Source: [nnom_gru_cell.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 | Name | LMX type | Meaning |
 |---|---|---|
 | `shape` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
-| `p_in` | `@q7_t` | — |
-| `p_out` | `@q7_t` | — |
+| `p_in` | `@q7_t` | Quantized input tensor in height-width-channel order. † |
+| `p_out` | `@q7_t` | Destination tensor in channel-height-width order. † |
 
 ```c
 void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
@@ -2975,7 +2945,7 @@ Source: [nnom_input.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `targeted_io` | `@nnom_layer_io_t` | — |
+| `targeted_io` | `@nnom_layer_io_t` | Input/output connection chain used to append or count auxiliary connections. † |
 
 **LMX result type:** `@nnom_layer_io_t`.
 
@@ -3007,8 +2977,8 @@ Source: [nnom_layers.c:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `owner_layer` | `@` | — |
-| `io` | `@nnom_layer_io_t` | — |
+| `owner_layer` | `@` | Layer recorded as the owner of the initialized input/output connection. † |
+| `io` | `@nnom_layer_io_t` | Input/output connection record to initialize, including tensor, owner, hook, and auxiliary links. † |
 
 **LMX result type:** `@nnom_layer_io_t`.
 
@@ -3040,8 +3010,8 @@ Source: [nnom_layers.c:59](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `size_t` | — |
-| `w` | `size_t` | — |
+| `h` | `size_t` | Vertical component of the kernel. † |
+| `w` | `size_t` | Horizontal component of the kernel. † |
 
 **LMX result type:** `nnom_3d_shape_t`.
 
@@ -3061,8 +3031,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_layers.h:29](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 
@@ -3073,10 +3041,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@q15_t` | — |
-| `des` | `@q15_t` | — |
-| `dec_bit` | `uint16_t` | — |
-| `size` | `uint32_t` | — |
+| `src` | `@q15_t` | Input fixed-point values x for the elementwise result 1 − x. † |
+| `des` | `@q15_t` | Destination for the fixed-point values 1 − x. † |
+| `dec_bit` | `uint16_t` | Number of fractional bits used to interpret fixed-point values and constants. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_1_minor_z_q15 ( q15_t * src , q15_t * des , uint16_t dec_bit , uint32_t size )
@@ -3106,11 +3074,11 @@ Source: [nnom_local_q15.c:1581](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `@q15_t` | — |
-| `pSrcB` | `@q15_t` | — |
-| `pDst` | `@q15_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `blockSize` | `uint32_t` | — |
+| `pSrcA` | `@q15_t` | First fixed-point input vector; subtraction computes pSrcA minus pSrcB. † |
+| `pSrcB` | `@q15_t` | Second fixed-point input vector, used element by element with pSrcA. † |
+| `pDst` | `@q15_t` | Destination for the shifted and saturated elementwise arithmetic result. † |
+| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `blockSize` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_add_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -3140,11 +3108,11 @@ Source: [nnom_local.h:873](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `@q7_t` | — |
-| `pSrcB` | `@q7_t` | — |
-| `pDst` | `@q7_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `blockSize` | `uint32_t` | — |
+| `pSrcA` | `@q7_t` | First fixed-point input vector; subtraction computes pSrcA minus pSrcB. † |
+| `pSrcB` | `@q7_t` | Second fixed-point input vector, used element by element with pSrcA. † |
+| `pDst` | `@q7_t` | Destination for the shifted and saturated elementwise arithmetic result. † |
+| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `blockSize` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_add_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -3174,11 +3142,11 @@ Source: [nnom_local.h:424](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `negative_slope` | `q7_t` | — |
-| `max` | `q15_t` | — |
-| `threshold` | `q15_t` | — |
-| `size` | `uint32_t` | — |
+| `data` | `@q15_t` | Activation vector transformed in place. † |
+| `negative_slope` | `q7_t` | Negative-branch slope encoded with seven fractional bits. † |
+| `max` | `q15_t` | Upper clipping value in the same fixed-point format as data. † |
+| `threshold` | `q15_t` | Branch threshold in the same fixed-point format as data. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_adv_relu_q15 ( q15_t * data , q7_t negative_slope , q15_t max , q15_t threshold , uint32_t size )
@@ -3208,11 +3176,11 @@ Source: [nnom_local_q15.c:1422](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `alpha` | `q7_t` | — |
-| `max` | `q7_t` | — |
-| `threshold` | `q7_t` | — |
-| `size` | `uint32_t` | — |
+| `data` | `@q7_t` | Activation vector transformed in place. † |
+| `alpha` | `q7_t` | Negative-branch slope encoded with seven fractional bits. † |
+| `max` | `q7_t` | Upper clipping value in the same fixed-point format as data. † |
+| `threshold` | `q7_t` | Branch threshold in the same fixed-point format as data. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_adv_relu_q7 ( q7_t * data , q7_t alpha , q7_t max , q7_t threshold , uint32_t size )
@@ -3256,7 +3224,7 @@ Source: [nnom_local.c:1518](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `output_shift` | `const_uint16_t` | output right shift |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_avepool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -3298,7 +3266,7 @@ Source: [nnom_local.h:543](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `output_shift` | `const_uint16_t` | output right shift |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_avepool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -3340,7 +3308,7 @@ Source: [nnom_local.h:527](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `output_shift` | `const_uint16_t` | output right shift |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_avepool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
@@ -3382,7 +3350,7 @@ Source: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `output_shift` | `const_uint16_t` | output right shift |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_avepool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
@@ -3412,7 +3380,7 @@ Source: [nnom_local.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const_int8_t_ptr` | — |
+| `Im_in` | `const_int8_t_ptr` | Quantized input feature-map data for the transposed convolution. † |
 | `dim_im_in_x` | `const_uint16_t` | input image dimention x |
 | `dim_im_in_y` | `const_uint16_t` | input image dimention y |
 | `ch_im_in` | `const_uint16_t` | number of input image channels |
@@ -3426,9 +3394,9 @@ Source: [nnom_local.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 | `stride_y` | `const_uint16_t` | stride y |
 | `dilation_x` | `const_uint16_t` | dilation x |
 | `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | — |
-| `bias_shift` | `const_uint16_t` | — |
-| `out_shift` | `const_uint16_t` | — |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `bias_shift` | `const_uint16_t` | Left-shift bit count applied to bias before accumulation. † |
+| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `Im_out` | `@q15_t` | output image |
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x |
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y |
@@ -3461,7 +3429,7 @@ Source: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const_int8_t_ptr` | — |
+| `Im_in` | `const_int8_t_ptr` | Quantized input feature-map data for the transposed convolution. † |
 | `dim_im_in_x` | `const_uint16_t` | input image dimention x |
 | `dim_im_in_y` | `const_uint16_t` | input image dimention y |
 | `ch_im_in` | `const_uint16_t` | number of input image channels |
@@ -3475,9 +3443,9 @@ Source: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `stride_y` | `const_uint16_t` | stride y |
 | `dilation_x` | `const_uint16_t` | dilation x |
 | `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | — |
-| `bias_shift` | `const_uint16_t` | — |
-| `out_shift` | `const_uint16_t` | — |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `bias_shift` | `const_uint16_t` | Left-shift bit count applied to bias before accumulation. † |
+| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `Im_out` | `@q7_t` | output image |
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x |
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y |
@@ -3524,7 +3492,7 @@ Source: [nnom_local.h:233](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `stride_y` | `const_uint16_t` | stride y |
 | `dilation_x` | `const_uint16_t` | dilation x |
 | `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
 | `out_shift` | `@const_nnom_qformat_param_t` | output shift |
 | `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
@@ -3574,7 +3542,7 @@ Source: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `stride_y` | `const_uint16_t` | stride y |
 | `dilation_x` | `const_uint16_t` | dilation x |
 | `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
 | `out_shift` | `@const_nnom_qformat_param_t` | output shift |
 | `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
@@ -3624,7 +3592,7 @@ Source: [nnom_local.h:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `stride_y` | `const_uint16_t` | stride y |
 | `dilation_x` | `const_uint16_t` | dilation x |
 | `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
 | `out_shift` | `@const_nnom_qformat_param_t` | output shift |
 | `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
@@ -3674,7 +3642,7 @@ Source: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `stride_y` | `const_uint16_t` | stride y |
 | `dilation_x` | `const_uint16_t` | dilation x |
 | `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
 | `out_shift` | `@const_nnom_qformat_param_t` | output shift |
 | `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
@@ -3720,7 +3688,7 @@ Source: [nnom_local.h:183](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `padding_right` | `const_uint16_t` | padding sizes x |
 | `Im_out` | `@q15_t` | output image |
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_cropping_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3758,7 +3726,7 @@ Source: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `padding_right` | `const_uint16_t` | padding sizes x |
 | `Im_out` | `@q7_t` | output image |
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_cropping_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3796,7 +3764,7 @@ Source: [nnom_local.h:341](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `padding_right` | `const_uint16_t` | padding sizes x |
 | `Im_out` | `@q15_t` | output image |
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_cropping_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3834,7 +3802,7 @@ Source: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `padding_right` | `const_uint16_t` | padding sizes x |
 | `Im_out` | `@q7_t` | output image |
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_cropping_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3876,7 +3844,7 @@ Source: [nnom_local.h:329](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `stride_y` | `const_uint16_t` | stride y |
 | `dilation_x` | `const_uint16_t` | dilation x |
 | `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
 | `out_shift` | `@const_nnom_qformat_param_t` | output shift |
 | `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
@@ -3926,7 +3894,7 @@ Source: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `stride_y` | `const_uint16_t` | stride y |
 | `dilation_x` | `const_uint16_t` | dilation x |
 | `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
 | `out_shift` | `@const_nnom_qformat_param_t` | output shift |
 | `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
@@ -3976,7 +3944,7 @@ Source: [nnom_local.h:280](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `stride_y` | `const_uint16_t` | stride y |
 | `dilation_x` | `const_uint16_t` | dilation x |
 | `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
 | `out_shift` | `@const_nnom_qformat_param_t` | output shift |
 | `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
@@ -4026,7 +3994,7 @@ Source: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `stride_y` | `const_uint16_t` | stride y |
 | `dilation_x` | `const_uint16_t` | dilation x |
 | `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
 | `out_shift` | `@const_nnom_qformat_param_t` | output shift |
 | `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
@@ -4067,7 +4035,7 @@ Source: [nnom_local.h:255](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_vec` | `const_uint16_t` | length of the vector |
 | `num_of_rows` | `const_uint16_t` | numCol of A |
 | `out_shift` | `const_uint16_t` | amount of right-shift for output |
-| `pOut` | `@q15_t` | — |
+| `pOut` | `@q15_t` | Output vector receiving quantized matrix-vector products. † |
 
 ```c
 void local_dot_q15 ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )
@@ -4095,12 +4063,12 @@ Source: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `@const_q15_t` | — |
-| `pM` | `@const_q15_t` | — |
-| `dim_vec` | `const_uint16_t` | — |
-| `num_of_rows` | `const_uint16_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `pOut` | `@q15_t` | — |
+| `pV` | `@const_q15_t` | Input feature vector multiplied by the weight matrix. † |
+| `pM` | `@const_q15_t` | Weight-matrix coefficients producing one result per output row. † |
+| `dim_vec` | `const_uint16_t` | Length of the input vector and each matrix row. † |
+| `num_of_rows` | `const_uint16_t` | Number of weight-matrix rows and output vector elements. † |
+| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `pOut` | `@q15_t` | Output vector receiving quantized matrix-vector products. † |
 
 ```c
 void local_dot_q15_opt ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )
@@ -4118,8 +4086,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_local.h:820](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L820)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_dot_q15_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L820)
 
 
@@ -4135,7 +4101,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `dim_vec` | `const_uint16_t` | length of the vector |
 | `num_of_rows` | `const_uint16_t` | numCol of A |
 | `out_shift` | `const_uint16_t` | amount of right-shift for output |
-| `pOut` | `@q7_t` | — |
+| `pOut` | `@q7_t` | Output vector receiving quantized matrix-vector products. † |
 
 ```c
 void local_dot_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
@@ -4168,7 +4134,7 @@ Source: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_vec` | `const_uint16_t` | length of the vector |
 | `num_of_rows` | `const_uint16_t` | numCol of A |
 | `out_shift` | `const_uint16_t` | amount of right-shift for output |
-| `pOut` | `@q7_t` | — |
+| `pOut` | `@q7_t` | Output vector receiving quantized matrix-vector products. † |
 
 ```c
 void local_dot_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
@@ -4204,9 +4170,9 @@ Source: [nnom_local.h:372](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `num_of_rows` | `const_uint16_t` | numCol of A |
 | `bias_shift` | `const_uint16_t` | amount of left-shift for bias |
 | `out_shift` | `const_uint16_t` | amount of right-shift for output |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `pOut` | `@q15_t` | output |
-| `vec_buffer` | `@q15_t` | — |
+| `vec_buffer` | `@q15_t` | Compatibility workspace parameter; the retained local C implementations do not use this buffer. † |
 
 ```c
 void local_fully_connected_mat_q7_vec_q15 ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
@@ -4224,7 +4190,7 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L827) · [nnom_local.h:830](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830) · [nnom_local.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L834) · [nnom_local.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L832) · [nnom_local.h:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L833) · [nnom_local.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L835) · [nnom_local.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L831) · [nnom_local.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L837) · [nnom_local.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L830)
+Source: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L827) · [nnom_local.h:830](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830) · [nnom_local.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L834) · [nnom_local.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L832) · [nnom_local.h:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L833) · [nnom_local.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L835) · [nnom_local.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L831) · [nnom_local.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L837) · [nnom_local.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L830) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_mat_q7_vec_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830)
 
@@ -4236,15 +4202,15 @@ Source: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `@const_q15_t` | — |
-| `pM` | `@const_q7_t` | — |
-| `dim_vec` | `const_uint16_t` | — |
-| `num_of_rows` | `const_uint16_t` | — |
-| `bias_shift` | `const_uint16_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `bias` | `@const_q7_t` | — |
-| `pOut` | `@q15_t` | — |
-| `vec_buffer` | `@q15_t` | — |
+| `pV` | `@const_q15_t` | Input feature vector multiplied by the weight matrix. † |
+| `pM` | `@const_q7_t` | Weight-matrix coefficients producing one result per output row. † |
+| `dim_vec` | `const_uint16_t` | Length of the input vector and each matrix row. † |
+| `num_of_rows` | `const_uint16_t` | Number of weight-matrix rows and output vector elements. † |
+| `bias_shift` | `const_uint16_t` | Left-shift bit count applied to bias before accumulation. † |
+| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `pOut` | `@q15_t` | Output vector receiving quantized matrix-vector products. † |
+| `vec_buffer` | `@q15_t` | Compatibility workspace parameter; the retained local C implementations do not use this buffer. † |
 
 ```c
 void local_fully_connected_mat_q7_vec_q15_opt ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
@@ -4260,9 +4226,7 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:842](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L842)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [nnom_local.h:842](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L842) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_mat_q7_vec_q15_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L842)
 
@@ -4280,9 +4244,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `num_of_rows` | `const_uint16_t` | numCol of A |
 | `bias_shift` | `const_uint16_t` | amount of left-shift for bias |
 | `out_shift` | `const_uint16_t` | amount of right-shift for output |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `pOut` | `@q7_t` | output operand |
-| `vec_buffer` | `@q15_t` | — |
+| `vec_buffer` | `@q15_t` | Compatibility workspace parameter; the retained local C implementations do not use this buffer. † |
 
 ```c
 void local_fully_connected_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )
@@ -4298,7 +4262,7 @@ ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_ro
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363) · [nnom_local.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L367) · [nnom_local.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L365) · [nnom_local.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L366) · [nnom_local.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L368) · [nnom_local.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L364) · [nnom_local.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L369) · [nnom_local.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L363)
+Source: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363) · [nnom_local.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L367) · [nnom_local.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L365) · [nnom_local.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L366) · [nnom_local.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L368) · [nnom_local.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L364) · [nnom_local.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L369) · [nnom_local.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L363) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363)
 
@@ -4316,9 +4280,9 @@ Source: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `num_of_rows` | `const_uint16_t` | numCol of A |
 | `bias_shift` | `const_uint16_t` | amount of left-shift for bias |
 | `out_shift` | `const_uint16_t` | amount of right-shift for output |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `pOut` | `@q7_t` | output operand |
-| `vec_buffer` | `@q15_t` | — |
+| `vec_buffer` | `@q15_t` | Compatibility workspace parameter; the retained local C implementations do not use this buffer. † |
 
 ```c
 void local_fully_connected_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )
@@ -4334,7 +4298,7 @@ ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_o
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353) · [nnom_local.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L357) · [nnom_local.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L355) · [nnom_local.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L356) · [nnom_local.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L358) · [nnom_local.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L354) · [nnom_local.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L359) · [nnom_local.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L353)
+Source: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353) · [nnom_local.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L357) · [nnom_local.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L355) · [nnom_local.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L356) · [nnom_local.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L358) · [nnom_local.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L354) · [nnom_local.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L359) · [nnom_local.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L353) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_q7_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353)
 
@@ -4346,9 +4310,9 @@ Source: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
-| `dec_bit` | `int16_t` | — |
+| `data` | `@q15_t` | Activation vector transformed in place. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
+| `dec_bit` | `int16_t` | Number of fractional bits used to interpret fixed-point values and constants. † |
 
 ```c
 void local_hard_sigmoid_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
@@ -4378,9 +4342,9 @@ Source: [nnom_local_q15.c:1333](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `size` | `uint32_t` | — |
-| `dec_bit` | `int16_t` | — |
+| `data` | `@q7_t` | Activation vector transformed in place. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
+| `dec_bit` | `int16_t` | Number of fractional bits used to interpret fixed-point values and constants. † |
 
 ```c
 void local_hard_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
@@ -4410,9 +4374,9 @@ Source: [nnom_local.c:1359](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
-| `dec_bit` | `int16_t` | — |
+| `data` | `@q15_t` | Activation vector transformed in place. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
+| `dec_bit` | `int16_t` | Number of fractional bits used to interpret fixed-point values and constants. † |
 
 ```c
 void local_hard_tanh_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
@@ -4442,9 +4406,9 @@ Source: [nnom_local_q15.c:1357](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `size` | `uint32_t` | — |
-| `dec_bit` | `int16_t` | — |
+| `data` | `@q7_t` | Activation vector transformed in place. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
+| `dec_bit` | `int16_t` | Number of fractional bits used to interpret fixed-point values and constants. † |
 
 ```c
 void local_hard_tanh_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
@@ -4474,9 +4438,9 @@ Source: [nnom_local.c:1383](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `alpha` | `q7_t` | — |
-| `size` | `uint32_t` | — |
+| `data` | `@q15_t` | Activation vector transformed in place. † |
+| `alpha` | `q7_t` | Negative-branch slope encoded with seven fractional bits. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_leaky_relu_q15 ( q15_t * data , q7_t alpha , uint32_t size )
@@ -4506,9 +4470,9 @@ Source: [nnom_local_q15.c:1408](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `alpha` | `q7_t` | — |
-| `size` | `uint32_t` | — |
+| `data` | `@q7_t` | Activation vector transformed in place. † |
+| `alpha` | `q7_t` | Negative-branch slope encoded with seven fractional bits. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )
@@ -4553,7 +4517,7 @@ Source: [nnom_local.c:1504](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_maxpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -4594,7 +4558,7 @@ Source: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_maxpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -4635,7 +4599,7 @@ Source: [nnom_local.h:559](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_maxpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -4676,7 +4640,7 @@ Source: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_maxpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -4706,11 +4670,11 @@ Source: [nnom_local.h:99](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `@q15_t` | — |
-| `pSrcB` | `@q15_t` | — |
-| `pDst` | `@q15_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `blockSize` | `uint32_t` | — |
+| `pSrcA` | `@q15_t` | First fixed-point input vector; subtraction computes pSrcA minus pSrcB. † |
+| `pSrcB` | `@q15_t` | Second fixed-point input vector, used element by element with pSrcA. † |
+| `pDst` | `@q15_t` | Destination for the shifted and saturated elementwise arithmetic result. † |
+| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `blockSize` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_mult_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4740,11 +4704,11 @@ Source: [nnom_local_q15.c:1480](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `@q7_t` | — |
-| `pSrcB` | `@q7_t` | — |
-| `pDst` | `@q7_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `blockSize` | `uint32_t` | — |
+| `pSrcA` | `@q7_t` | First fixed-point input vector; subtraction computes pSrcA minus pSrcB. † |
+| `pSrcB` | `@q7_t` | Second fixed-point input vector, used element by element with pSrcA. † |
+| `pDst` | `@q7_t` | Destination for the shifted and saturated elementwise arithmetic result. † |
+| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `blockSize` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_mult_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4774,11 +4738,11 @@ Source: [nnom_local.c:1536](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `@q15_t` | — |
-| `out_shift` | `const_int16_t` | — |
-| `block_size` | `uint32_t` | — |
-| `num_block` | `uint32_t` | — |
-| `p_src` | `@@q15_t` | — |
+| `p_dst` | `@q15_t` | Destination vector for the elementwise combination of all input blocks. † |
+| `out_shift` | `const_int16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `block_size` | `uint32_t` | Number of fixed-point elements in each input/output block. † |
+| `num_block` | `uint32_t` | Number of input blocks combined elementwise. † |
+| `p_src` | `@@q15_t` | Array of input-block pointers; subtraction starts from the first block and subtracts subsequent blocks. † |
 
 ```c
 void local_multiple_add_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4808,11 +4772,11 @@ Source: [nnom_local.h:852](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `@q7_t` | — |
-| `out_shift` | `const_int16_t` | — |
-| `block_size` | `uint32_t` | — |
-| `num_block` | `uint32_t` | — |
-| `p_src` | `@@q7_t` | — |
+| `p_dst` | `@q7_t` | Destination vector for the elementwise combination of all input blocks. † |
+| `out_shift` | `const_int16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `block_size` | `uint32_t` | Number of fixed-point elements in each input/output block. † |
+| `num_block` | `uint32_t` | Number of input blocks combined elementwise. † |
+| `p_src` | `@@q7_t` | Array of input-block pointers; subtraction starts from the first block and subtracts subsequent blocks. † |
 
 ```c
 void local_multiple_add_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4842,11 +4806,11 @@ Source: [nnom_local.h:430](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `@q15_t` | — |
-| `out_shift` | `const_int16_t` | — |
-| `block_size` | `uint32_t` | — |
-| `num_block` | `uint32_t` | — |
-| `p_src` | `@@q15_t` | — |
+| `p_dst` | `@q15_t` | Destination vector for the elementwise combination of all input blocks. † |
+| `out_shift` | `const_int16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `block_size` | `uint32_t` | Number of fixed-point elements in each input/output block. † |
+| `num_block` | `uint32_t` | Number of input blocks combined elementwise. † |
+| `p_src` | `@@q15_t` | Array of input-block pointers; subtraction starts from the first block and subtracts subsequent blocks. † |
 
 ```c
 void local_multiple_mult_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4864,8 +4828,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_local.h:859](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L859)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_mult_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L859)
 
 
@@ -4876,11 +4838,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `@q7_t` | — |
-| `out_shift` | `const_int16_t` | — |
-| `block_size` | `uint32_t` | — |
-| `num_block` | `uint32_t` | — |
-| `p_src` | `@@q7_t` | — |
+| `p_dst` | `@q7_t` | Destination vector for the elementwise combination of all input blocks. † |
+| `out_shift` | `const_int16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `block_size` | `uint32_t` | Number of fixed-point elements in each input/output block. † |
+| `num_block` | `uint32_t` | Number of input blocks combined elementwise. † |
+| `p_src` | `@@q7_t` | Array of input-block pointers; subtraction starts from the first block and subtracts subsequent blocks. † |
 
 ```c
 void local_multiple_mult_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4898,8 +4860,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_local.h:437](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L437)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_mult_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L437)
 
 
@@ -4910,11 +4870,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `@q15_t` | — |
-| `out_shift` | `const_int16_t` | — |
-| `block_size` | `uint32_t` | — |
-| `num_block` | `uint32_t` | — |
-| `p_src` | `@@q15_t` | — |
+| `p_dst` | `@q15_t` | Destination vector for the elementwise combination of all input blocks. † |
+| `out_shift` | `const_int16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `block_size` | `uint32_t` | Number of fixed-point elements in each input/output block. † |
+| `num_block` | `uint32_t` | Number of input blocks combined elementwise. † |
+| `p_src` | `@@q15_t` | Array of input-block pointers; subtraction starts from the first block and subtracts subsequent blocks. † |
 
 ```c
 void local_multiple_sub_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4932,8 +4892,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_local.h:865](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L865)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_sub_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L865)
 
 
@@ -4944,11 +4902,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `@q7_t` | — |
-| `out_shift` | `const_int16_t` | — |
-| `block_size` | `uint32_t` | — |
-| `num_block` | `uint32_t` | — |
-| `p_src` | `@@q7_t` | — |
+| `p_dst` | `@q7_t` | Destination vector for the elementwise combination of all input blocks. † |
+| `out_shift` | `const_int16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `block_size` | `uint32_t` | Number of fixed-point elements in each input/output block. † |
+| `num_block` | `uint32_t` | Number of input blocks combined elementwise. † |
+| `p_src` | `@@q7_t` | Array of input-block pointers; subtraction starts from the first block and subtracts subsequent blocks. † |
 
 ```c
 void local_multiple_sub_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4966,8 +4924,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_local.h:443](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L443)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_sub_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L443)
 
 
@@ -4978,10 +4934,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_q15_t` | — |
-| `des` | `@q7_t` | — |
-| `shift` | `uint32_t` | — |
-| `size` | `uint32_t` | — |
+| `src` | `@const_q15_t` | Source fixed-point vector to convert to the other storage width. † |
+| `des` | `@q7_t` | Destination vector for the converted fixed-point values. † |
+| `shift` | `uint32_t` | Right-shift bit count before narrowing each value to q7. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_q15_to_q7 ( const q15_t * src , q7_t * des , uint32_t shift , uint32_t size )
@@ -5013,9 +4969,9 @@ Source: [nnom_local.c:1679](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_q7_t` | — |
-| `des` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
+| `src` | `@const_q7_t` | Source fixed-point vector to convert to the other storage width. † |
+| `des` | `@q15_t` | Destination vector for the converted fixed-point values. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_q7_to_q15 ( const q7_t * src , q15_t * des , uint32_t size )
@@ -5033,8 +4989,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_local.h:881](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L881)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_q7_to_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L881)
 
 
@@ -5045,9 +4999,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_q7_t` | — |
-| `des` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
+| `src` | `@const_q7_t` | Source fixed-point vector to convert to the other storage width. † |
+| `des` | `@q15_t` | Destination vector for the converted fixed-point values. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_q7_to_q15_no_shift ( const q7_t * src , q15_t * des , uint32_t size )
@@ -5077,8 +5031,8 @@ Source: [nnom_local.h:879](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
+| `data` | `@q15_t` | Activation vector transformed in place. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_relu_q15 ( q15_t * data , uint32_t size )
@@ -5096,8 +5050,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_local.h:892](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L892)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: local_relu_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L892)
 
 
@@ -5108,8 +5060,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `size` | `uint32_t` | — |
+| `data` | `@q7_t` | Activation vector transformed in place. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_relu_q7 ( q7_t * data , uint32_t size )
@@ -5139,9 +5091,9 @@ Source: [nnom_local.h:399](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
-| `int_width` | `uint16_t` | — |
+| `data` | `@q15_t` | Activation vector transformed in place. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
+| `int_width` | `uint16_t` | Integer-bit width of the activation input used to scale the lookup-table index. † |
 
 ```c
 void local_sigmoid_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
@@ -5159,8 +5111,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_local.h:895](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L895)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sigmoid_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L895)
 
 
@@ -5171,9 +5121,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `size` | `uint32_t` | — |
-| `int_width` | `int16_t` | — |
+| `data` | `@q7_t` | Activation vector transformed in place. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
+| `int_width` | `int16_t` | Integer-bit width of the activation input used to scale the lookup-table index. † |
 
 ```c
 void local_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t int_width )
@@ -5203,9 +5153,9 @@ Source: [nnom_local.h:393](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vec_in` | `@const_q15_t` | — |
-| `dim_vec` | `const_uint16_t` | — |
-| `p_out` | `@q15_t` | — |
+| `vec_in` | `@const_q15_t` | Input score vector for fixed-point softmax. † |
+| `dim_vec` | `const_uint16_t` | Number of scores and output classes in the vector. † |
+| `p_out` | `@q15_t` | Destination for quantized softmax output values. † |
 
 ```c
 void local_softmax_q15 ( const q15_t * vec_in , const uint16_t dim_vec , q15_t * p_out )
@@ -5235,9 +5185,9 @@ Source: [nnom_local_q15.c:1275](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vec_in` | `@const_q7_t` | — |
-| `dim_vec` | `const_uint32_t` | — |
-| `p_out` | `@q7_t` | — |
+| `vec_in` | `@const_q7_t` | Input score vector for fixed-point softmax. † |
+| `dim_vec` | `const_uint32_t` | Number of scores and output classes in the vector. † |
+| `p_out` | `@q7_t` | Destination for quantized softmax output values. † |
 
 ```c
 void local_softmax_q7 ( const q7_t * vec_in , const uint32_t dim_vec , q7_t * p_out )
@@ -5255,8 +5205,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_local.h:391](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L391)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_softmax_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L391)
 
 
@@ -5267,11 +5215,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `@q15_t` | — |
-| `pSrcB` | `@q15_t` | — |
-| `pDst` | `@q15_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `blockSize` | `uint32_t` | — |
+| `pSrcA` | `@q15_t` | First fixed-point input vector; subtraction computes pSrcA minus pSrcB. † |
+| `pSrcB` | `@q15_t` | Second fixed-point input vector, used element by element with pSrcA. † |
+| `pDst` | `@q15_t` | Destination for the shifted and saturated elementwise arithmetic result. † |
+| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `blockSize` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_sub_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -5301,11 +5249,11 @@ Source: [nnom_local.h:876](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `@q7_t` | — |
-| `pSrcB` | `@q7_t` | — |
-| `pDst` | `@q7_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `blockSize` | `uint32_t` | — |
+| `pSrcA` | `@q7_t` | First fixed-point input vector; subtraction computes pSrcA minus pSrcB. † |
+| `pSrcB` | `@q7_t` | Second fixed-point input vector, used element by element with pSrcA. † |
+| `pDst` | `@q7_t` | Destination for the shifted and saturated elementwise arithmetic result. † |
+| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `blockSize` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
 void local_sub_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -5349,7 +5297,7 @@ Source: [nnom_local.h:427](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `output_shift` | `const_uint16_t` | output right shift |
 | `bufferA` | `@q7_t` | a buffer for local storage, size = 4*output_size |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_sumpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -5391,7 +5339,7 @@ Source: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `output_shift` | `const_uint16_t` | output right shift |
 | `bufferA` | `@q7_t` | a buffer for local storage, size = 4*output_size |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_sumpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -5432,7 +5380,7 @@ Source: [nnom_local.h:589](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, size = 4*output_size |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_sumpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5473,7 +5421,7 @@ Source: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, size = 4*output_size |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_sumpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5501,9 +5449,9 @@ Source: [nnom_local.h:130](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
-| `int_width` | `uint16_t` | — |
+| `data` | `@q15_t` | Activation vector transformed in place. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
+| `int_width` | `uint16_t` | Integer-bit width of the activation input used to scale the lookup-table index. † |
 
 ```c
 void local_tanh_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
@@ -5521,8 +5469,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom_local.h:896](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L896)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_tanh_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L896)
 
 
@@ -5533,9 +5479,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `size` | `uint32_t` | — |
-| `int_width` | `int16_t` | — |
+| `data` | `@q7_t` | Activation vector transformed in place. † |
+| `size` | `uint32_t` | Number of fixed-point elements to process. † |
+| `int_width` | `int16_t` | Integer-bit width of the activation input used to scale the lookup-table index. † |
 
 ```c
 void local_tanh_q7 ( q7_t * data , uint32_t size , int16_t int_width )
@@ -5574,7 +5520,7 @@ Source: [nnom_local.h:396](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_up_sampling_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -5611,7 +5557,7 @@ Source: [nnom_local.h:632](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_up_sampling_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -5648,7 +5594,7 @@ Source: [nnom_local.h:621](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_up_sampling_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5685,7 +5631,7 @@ Source: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
 | `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
 ```c
 void local_up_sampling_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5725,7 +5671,7 @@ Source: [nnom_local.h:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `padding_right` | `const_uint16_t` | padding sizes x |
 | `Im_out` | `@q15_t` | output image |
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_zero_padding_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5763,7 +5709,7 @@ Source: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `padding_right` | `const_uint16_t` | padding sizes x |
 | `Im_out` | `@q7_t` | output image |
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_zero_padding_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5801,7 +5747,7 @@ Source: [nnom_local.h:317](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `padding_right` | `const_uint16_t` | padding sizes x |
 | `Im_out` | `@q15_t` | output image |
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_zero_padding_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5839,7 +5785,7 @@ Source: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `padding_right` | `const_uint16_t` | padding sizes x |
 | `Im_out` | `@q7_t` | output image |
 | `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_zero_padding_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -6252,7 +6198,7 @@ Source: [nnom.c:1069](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@nnom_model_t` | Neural-network model and its execution state. † |
-| `layer_callback` | `model_set_callback_layer_callback_callback` | — |
+| `layer_callback` | `model_set_callback_layer_callback_callback` | Callback invoked with the model and current layer during model execution. † |
 
 **LMX result type:** `nnom_status_t`.
 
@@ -6408,9 +6354,9 @@ Source: [nnom.c:270](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `nnom_qtype_t` | — |
-| `num_dim` | `uint32_t` | — |
-| `num_channel` | `uint32_t` | — |
+| `type` | `nnom_qtype_t` | Per-tensor or per-axis quantization mode controlling the scale/offset arrays. † |
+| `num_dim` | `uint32_t` | Number of dimensions allocated in the tensor shape. † |
+| `num_channel` | `uint32_t` | Number of channels used to size per-axis quantization metadata. † |
 
 **LMX result type:** `@nnom_tensor_t`.
 
@@ -6442,8 +6388,8 @@ Source: [nnom_tensor.c:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `size_t` | — |
-| `alignment` | `uint32_t` | — |
+| `value` | `size_t` | Size or offset rounded up to the requested alignment boundary. † |
+| `alignment` | `uint32_t` | Alignment boundary used when rounding the value upward. † |
 
 **LMX result type:** `size_t`.
 
@@ -6475,7 +6421,7 @@ Source: [nnom.h:379](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@` | — |
+| `p` | `@` | Allocation previously obtained through NNoM memory management. † |
 
 ```c
 void nnom_free ( void * p )
@@ -6493,8 +6439,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom.h:337](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L337)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_free](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L337)
 
 
@@ -6505,7 +6449,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hook` | `@nnom_layer_hook_t` | — |
+| `hook` | `@nnom_layer_hook_t` | Linked layer-hook list whose connections are counted. † |
 
 **LMX result type:** `size_t`.
 
@@ -6537,7 +6481,7 @@ Source: [nnom.c:470](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `io` | `@nnom_layer_io_t` | — |
+| `io` | `@nnom_layer_io_t` | Input/output connection chain used to append or count auxiliary connections. † |
 
 **LMX result type:** `size_t`.
 
@@ -6569,7 +6513,7 @@ Source: [nnom.c:456](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Number of bytes requested or provided for the NNoM memory arena. † |
 
 **LMX result type:** `@`.
 
@@ -6589,8 +6533,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nnom.h:336](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L336)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_malloc](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L336)
 
 
@@ -6601,7 +6543,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Number of bytes requested or provided for the NNoM memory arena. † |
 
 **LMX result type:** `@`.
 
@@ -6664,8 +6606,8 @@ Source: [nnom.h:387](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@nnom_model_t` | Neural-network model and its execution state. † |
-| `label` | `@uint32_t` | — |
-| `prob` | `@float` | — |
+| `label` | `@uint32_t` | Receives the class index selected by the network output. † |
+| `prob` | `@float` | Receives the selected output score converted to floating-point probability. † |
 
 **LMX result type:** `nnom_status_t`.
 
@@ -6705,8 +6647,8 @@ Source: [nnom_utils.c:256](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@` | — |
-| `size` | `size_t` | — |
+| `buf` | `@` | Caller-provided memory arena used by the static allocator. † |
+| `size` | `size_t` | Number of bytes requested or provided for the NNoM memory arena. † |
 
 ```c
 void nnom_set_static_buf ( void * buf , size_t size )
@@ -6825,9 +6767,9 @@ Source: [nnom_output.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@nnom_model_t` | Neural-network model and its execution state. † |
-| `buf_prediction` | `@int8_t` | — |
-| `label_num` | `size_t` | — |
-| `top_k_size` | `size_t` | — |
+| `buf_prediction` | `@int8_t` | Model output buffer containing the quantized class scores, normally the final softmax output. † |
+| `label_num` | `size_t` | Number of classification labels and output scores. † |
+| `top_k_size` | `size_t` | Number of top-k ranks to accumulate in evaluation statistics. † |
 
 **LMX result type:** `@nnom_predict_t`.
 
@@ -6859,7 +6801,7 @@ Source: [nnom_utils.c:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `@nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | Prediction-evaluation state containing model/output references, confusion matrix, top-k counts, and timing totals. † |
 
 ```c
 void prediction_delete ( nnom_predict_t * pre )
@@ -6889,7 +6831,7 @@ Source: [nnom_utils.h:63](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `@nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | Prediction-evaluation state containing model/output references, confusion matrix, top-k counts, and timing totals. † |
 
 ```c
 void prediction_end ( nnom_predict_t * pre )
@@ -6919,7 +6861,7 @@ Source: [nnom_utils.h:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `@nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | Prediction-evaluation state containing model/output references, confusion matrix, top-k counts, and timing totals. † |
 
 ```c
 void prediction_matrix ( nnom_predict_t * pre )
@@ -6949,10 +6891,10 @@ Source: [nnom_utils.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `@nnom_predict_t` | — |
-| `true_label` | `uint32_t` | — |
-| `predict_label` | `@uint32_t` | — |
-| `prob` | `@float` | — |
+| `pre` | `@nnom_predict_t` | Prediction-evaluation state containing model/output references, confusion matrix, top-k counts, and timing totals. † |
+| `true_label` | `uint32_t` | Known class index of the current sample used to update accuracy statistics. † |
+| `predict_label` | `@uint32_t` | Receives the class index selected by the network output. † |
+| `prob` | `@float` | Receives the selected output score converted to floating-point probability. † |
 
 **LMX result type:** `nnom_status_t`.
 
@@ -6984,7 +6926,7 @@ Source: [nnom_utils.c:84](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `@nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | Prediction-evaluation state containing model/output references, confusion matrix, top-k counts, and timing totals. † |
 
 ```c
 void prediction_summary ( nnom_predict_t * pre )
@@ -7014,7 +6956,7 @@ Source: [nnom_utils.c:226](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `@nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | Prediction-evaluation state containing model/output references, confusion matrix, top-k counts, and timing totals. † |
 
 ```c
 void prediction_top_k ( nnom_predict_t * pre )
@@ -7324,9 +7266,9 @@ Source: [nnom.c:997](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `size_t` | — |
-| `w` | `size_t` | — |
-| `c` | `size_t` | — |
+| `h` | `size_t` | Vertical component of the tensor shape. † |
+| `w` | `size_t` | Horizontal component of the tensor shape. † |
+| `c` | `size_t` | Number of tensor channels. † |
 
 **LMX result type:** `nnom_3d_shape_t`.
 
@@ -7626,8 +7568,8 @@ Source: [nnom_softmax.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `size_t` | — |
-| `w` | `size_t` | — |
+| `h` | `size_t` | Vertical component of the window step. † |
+| `w` | `size_t` | Horizontal component of the window step. † |
 
 **LMX result type:** `nnom_3d_shape_t`.
 
@@ -7646,8 +7588,6 @@ ml\nnom\stride(input_h input_w)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [nnom_layers.h:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L30)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7947,11 +7887,11 @@ Source: [nnom_tensor.c:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@nnom_tensor_t` | Neural-network tensor with shape and data representation. † |
-| `dec_bit` | `@nnom_qformat_param_t` | — |
-| `offset` | `@nnom_qformat_param_t` | — |
-| `dim` | `@nnom_shape_data_t` | — |
+| `dec_bit` | `@nnom_qformat_param_t` | Per-tensor or per-axis fractional-bit counts defining quantization scales. † |
+| `offset` | `@nnom_qformat_param_t` | Per-tensor or per-axis zero-point offsets for quantized values. † |
+| `dim` | `@nnom_shape_data_t` | Array of dimension lengths copied into the tensor shape. † |
 | `num_dim` | `uint32_t` | Number of entries in `dim`. † |
-| `bitwidth` | `uint8_t` | — |
+| `bitwidth` | `uint8_t` | Storage bit width of each quantized tensor element. † |
 
 **LMX result type:** `@nnom_tensor_t`.
 
@@ -7984,11 +7924,11 @@ Source: [nnom_tensor.c:109](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@nnom_tensor_t` | Neural-network tensor with shape and data representation. † |
-| `dec_bit` | `nnom_qformat_param_t` | — |
-| `offset` | `nnom_qformat_param_t` | — |
-| `dim` | `@nnom_shape_data_t` | — |
+| `dec_bit` | `nnom_qformat_param_t` | Shared fractional-bit count for per-tensor quantization. † |
+| `offset` | `nnom_qformat_param_t` | Shared zero-point offset for per-tensor quantization. † |
+| `dim` | `@nnom_shape_data_t` | Array of dimension lengths copied into the tensor shape. † |
 | `num_dim` | `uint32_t` | Number of entries in `dim`. † |
-| `bitwidth` | `uint8_t` | — |
+| `bitwidth` | `uint8_t` | Storage bit width of each quantized tensor element. † |
 
 **LMX result type:** `@nnom_tensor_t`.
 

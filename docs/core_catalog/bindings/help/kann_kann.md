@@ -80,7 +80,7 @@ Source: [kautodiff.h:147](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of operand nodes supplied to this multi-input graph operation. † |
 | `x` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
@@ -114,9 +114,9 @@ Source: [kautodiff.h:187](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `kernel_size` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
+| `kernel_size` | `int` | Spatial length of the one-dimensional kernel or pooling window. † |
+| `stride` | `int` | Step between neighboring one-dimensional convolution or pooling windows. † |
+| `pad` | `int` | Padding specification for the corresponding spatial dimension, including the library's supported automatic modes. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -279,9 +279,9 @@ Source: [kautodiff.h:160](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of nodes in the compiled computation graph. † |
 | `a` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `from` | `int` | — |
+| `from` | `int` | Graph-node index of the scalar result whose analytical gradient is checked numerically. † |
 
 ```c
 void kad_check_grad ( int n , kad_node_t * * a , int from )
@@ -309,9 +309,9 @@ Source: [kautodiff.h:224](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of nodes in the compiled computation graph. † |
 | `v` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `batch_size` | `int` | — |
+| `batch_size` | `int` | Batch dimension to apply to the graph; synchronization also supports its documented query mode. † |
 
 **LMX result type:** `@@kad_node_t`.
 
@@ -374,8 +374,8 @@ Source: [kautodiff.h:153](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n_node` | `@int` | — |
-| `n_roots` | `int` | — |
+| `n_node` | `@int` | Receives the number of nodes in the compiled graph. † |
+| `n_roots` | `int` | Number of root nodes from which the computation graph is collected. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -440,8 +440,8 @@ Source: [kautodiff.c:431](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `axis` | `int` | — |
-| `n` | `int` | — |
+| `axis` | `int` | Tensor dimension along which the selected graph operation acts. † |
+| `n` | `int` | Number of operand nodes supplied to this multi-input graph operation. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -470,8 +470,8 @@ Source: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `axis` | `int` | — |
-| `n` | `int` | — |
+| `axis` | `int` | Tensor dimension along which the selected graph operation acts. † |
+| `n` | `int` | Number of operand nodes supplied to this multi-input graph operation. † |
 | `p` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
@@ -504,8 +504,8 @@ Source: [kautodiff.h:200](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@float` | — |
-| `n_d` | `int` | — |
+| `x` | `@float` | Storage for the leaf node's constant or trainable tensor values. † |
+| `n_d` | `int` | Number of tensor dimensions; zero denotes a scalar. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -536,8 +536,8 @@ Source: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e4
 |---|---|---|
 | `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `w` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
+| `stride` | `int` | Step between neighboring one-dimensional convolution or pooling windows. † |
+| `pad` | `int` | Padding specification for the corresponding spatial dimension, including the library's supported automatic modes. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -571,10 +571,10 @@ Source: [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e4
 |---|---|---|
 | `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `w` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `r_stride` | `int` | — |
-| `c_stride` | `int` | — |
-| `r_pad` | `int` | — |
-| `c_pad` | `int` | — |
+| `r_stride` | `int` | Vertical step between neighboring windows. † |
+| `c_stride` | `int` | Horizontal step between neighboring windows. † |
+| `r_pad` | `int` | Padding specification for the corresponding spatial dimension, including the library's supported automatic modes. † |
+| `c_pad` | `int` | Padding specification for the corresponding spatial dimension, including the library's supported automatic modes. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -606,7 +606,7 @@ Source: [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of nodes in the compiled computation graph. † |
 | `a` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 ```c
@@ -641,7 +641,7 @@ Source: [kautodiff.c:496](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@` | — |
+| `d` | `@` | Optional RNG state; null selects the library's shared xoroshiro generator state. † |
 
 **LMX result type:** `double`.
 
@@ -661,8 +661,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:217](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L217)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_drand](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L217)
 
 
@@ -673,7 +671,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@` | — |
+| `d` | `@` | Optional RNG state; null selects the library's shared xoroshiro generator state. † |
 
 **LMX result type:** `double`.
 
@@ -692,8 +690,6 @@ ml\kann\kad_drand_normal(input_d)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [kautodiff.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L218)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_drand_normal](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L218)
 
@@ -775,7 +771,7 @@ Source: [kautodiff.h:103](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of nodes in the compiled computation graph. † |
 | `a` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 ```c
@@ -836,7 +832,7 @@ Source: [kautodiff.h:181](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n_d` | `int` | — |
+| `n_d` | `int` | Number of tensor dimensions; zero denotes a scalar. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -928,7 +924,7 @@ Source: [kautodiff.h:239](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fp` | `@FILE` | C file stream used by the operation. † |
-| `_n_node` | `@int` | — |
+| `_n_node` | `@int` | Receives the number of graph nodes read from the file. † |
 
 **LMX result type:** `@@kad_node_t`.
 
@@ -1023,7 +1019,7 @@ Source: [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of operand nodes supplied to this multi-input graph operation. † |
 | `x` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
@@ -1057,9 +1053,9 @@ Source: [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `kernel_size` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
+| `kernel_size` | `int` | Spatial length of the one-dimensional kernel or pooling window. † |
+| `stride` | `int` | Step between neighboring one-dimensional convolution or pooling windows. † |
+| `pad` | `int` | Padding specification for the corresponding spatial dimension, including the library's supported automatic modes. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1092,12 +1088,12 @@ Source: [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `kernel_h` | `int` | — |
-| `kernel_w` | `int` | — |
-| `r_stride` | `int` | — |
-| `c_stride` | `int` | — |
-| `r_pad` | `int` | — |
-| `c_pad` | `int` | — |
+| `kernel_h` | `int` | Kernel or pooling-window height in spatial elements. † |
+| `kernel_w` | `int` | Kernel or pooling-window width in spatial elements. † |
+| `r_stride` | `int` | Vertical step between neighboring windows. † |
+| `c_stride` | `int` | Horizontal step between neighboring windows. † |
+| `r_pad` | `int` | Padding specification for the corresponding spatial dimension, including the library's supported automatic modes. † |
+| `c_pad` | `int` | Padding specification for the corresponding spatial dimension, including the library's supported automatic modes. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1195,7 +1191,7 @@ Source: [kautodiff.h:150](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n_v` | `int` | — |
+| `n_v` | `int` | Number of graph nodes inspected for recurrent unrolling pivots. † |
 | `v` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `int`.
@@ -1227,7 +1223,7 @@ Source: [kautodiff.h:138](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fp` | `@FILE` | C file stream used by the operation. † |
-| `n` | `int` | — |
+| `n` | `int` | Number of nodes in the compiled computation graph. † |
 | `v` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 ```c
@@ -1256,7 +1252,7 @@ Source: [kautodiff.h:223](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@` | — |
+| `d` | `@` | Optional RNG state; null selects the library's shared xoroshiro generator state. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -1276,8 +1272,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:216](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L216)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_rand](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L216)
 
 
@@ -1289,7 +1283,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `axis` | `int` | — |
+| `axis` | `int` | Tensor dimension along which the selected graph operation acts. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1322,7 +1316,7 @@ Source: [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `axis` | `int` | — |
+| `axis` | `int` | Tensor dimension along which the selected graph operation acts. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1387,8 +1381,8 @@ Source: [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `n_d` | `int` | — |
-| `d` | `@int` | — |
+| `n_d` | `int` | Number of tensor dimensions; zero denotes a scalar. † |
+| `d` | `@int` | New dimension lengths for the graph node's tensor. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1421,7 +1415,7 @@ Source: [kautodiff.h:201](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `axis` | `int` | — |
+| `axis` | `int` | Tensor dimension along which the selected graph operation acts. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1547,10 +1541,10 @@ Source: [kautodiff.h:209](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
-| `a` | `float` | — |
-| `x` | `const_float_ptr` | — |
-| `y` | `@float` | — |
+| `n` | `int` | Number of vector elements in y += a*x. † |
+| `a` | `float` | Scalar multiplier of x in y += a*x. † |
+| `x` | `const_float_ptr` | Input vector added after multiplication by a. † |
+| `y` | `@float` | Vector updated in place by adding a*x. † |
 
 ```c
 void kad_saxpy ( int n , float a , const float * x , float * y )
@@ -1568,8 +1562,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:219](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L219)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_saxpy](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L219)
 
 
@@ -1580,9 +1572,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of operand nodes supplied to this multi-input graph operation. † |
 | `x` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `which` | `int` | — |
+| `which` | `int` | Zero-based operand index selected by this graph node. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1678,7 +1670,7 @@ Source: [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of nodes in the compiled computation graph. † |
 | `v` | `@kad_node_t_ptr_const` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `int`.
@@ -1711,7 +1703,7 @@ Source: [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of nodes in the compiled computation graph. † |
 | `v` | `@kad_node_t_ptr_const` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `int`.
@@ -1745,9 +1737,9 @@ Source: [kautodiff.h:205](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `axis` | `int` | — |
-| `start` | `int` | — |
-| `end` | `int` | — |
+| `axis` | `int` | Tensor dimension along which the selected graph operation acts. † |
+| `start` | `int` | First index included in the slice along axis. † |
+| `end` | `int` | Exclusive end index of the slice along axis. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1845,7 +1837,7 @@ Source: [kautodiff.h:174](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@` | — |
+| `d` | `@` | Optional RNG state; null selects the library's shared xoroshiro generator state. † |
 | `seed` | `uint64_t` | Seed used to initialize the pseudorandom-number state. † |
 
 ```c
@@ -1874,7 +1866,7 @@ Source: [kautodiff.h:215](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of operand nodes supplied to this multi-input graph operation. † |
 | `x` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
@@ -1972,7 +1964,7 @@ Source: [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of operand nodes supplied to this multi-input graph operation. † |
 | `p` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
@@ -2005,9 +1997,9 @@ Source: [kautodiff.h:203](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of nodes in the compiled computation graph. † |
 | `v` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `batch_size` | `int` | — |
+| `batch_size` | `int` | Batch dimension to apply to the graph; synchronization also supports its documented query mode. † |
 
 **LMX result type:** `int`.
 
@@ -2136,9 +2128,9 @@ Source: [kautodiff.h:127](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@float` | — |
-| `g` | `@float` | — |
-| `n_d` | `int` | — |
+| `x` | `@float` | Storage for the leaf node's constant or trainable tensor values. † |
+| `g` | `@float` | Gradient storage associated with the trainable leaf values. † |
+| `n_d` | `int` | Number of tensor dimensions; zero denotes a scalar. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2208,7 +2200,7 @@ Source: [kann.c:795](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@kann_t` | Neural-network model managed by KANN. † |
-| `x` | `@float` | — |
+| `x` | `@float` | Input feature vector for one sample. † |
 
 **LMX result type:** `const_float_ptr`.
 
@@ -2239,9 +2231,9 @@ Source: [kann.h:237](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@kann_t` | Neural-network model managed by KANN. † |
-| `x` | `@float` | — |
-| `ext_flag` | `int` | — |
-| `ext_label` | `int` | — |
+| `x` | `@float` | Input feature vector for one sample. † |
+| `ext_flag` | `int` | External node flags selecting which graph outputs to evaluate. † |
+| `ext_label` | `int` | External node label selecting the requested output. † |
 
 **LMX result type:** `const_float_ptr`.
 
@@ -2272,7 +2264,7 @@ Source: [kann.h:236](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ann` | `@const_kann_t` | Neural-network model managed by KANN. † |
-| `base` | `@int` | — |
+| `base` | `@int` | Receives the number of classification decisions counted when calculating the error total. † |
 
 **LMX result type:** `int`.
 
@@ -2303,7 +2295,7 @@ Source: [kann.h:137](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@kann_t` | Neural-network model managed by KANN. † |
-| `batch_size` | `int` | — |
+| `batch_size` | `int` | Batch dimension to apply to the graph; synchronization also supports its documented query mode. † |
 
 **LMX result type:** `@kann_t`.
 
@@ -2403,9 +2395,9 @@ Source: [kann.h:124](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@kann_t` | Neural-network model managed by KANN. † |
-| `n` | `int` | — |
-| `x` | `@@float` | — |
-| `y` | `@@float` | — |
+| `n` | `int` | Number of input/target samples in the supplied dataset. † |
+| `x` | `@@float` | Array of pointers to per-sample input feature vectors. † |
+| `y` | `@@float` | Array of pointers to per-sample target-output vectors. † |
 
 **LMX result type:** `float`.
 
@@ -2435,7 +2427,7 @@ Source: [kann.h:235](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@kann_data_t` | — |
+| `d` | `@kann_data_t` | Dataset object containing sample rows, column information, and associated data storage. † |
 
 ```c
 void kann_data_free ( kann_data_t * d )
@@ -2453,8 +2445,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann_data.h:16](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann_extra/kann_data.h#L16)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_data_free](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann_extra/kann_data.h#L16)
 
 
@@ -2465,7 +2455,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `const_char_ptr` | — |
+| `fn` | `const_char_ptr` | Dataset filename read by the tabular-data loader. † |
 
 **LMX result type:** `@kann_data_t`.
 
@@ -2484,8 +2474,6 @@ ml\kann\kann_data_read(input_fn)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [kann_data.h:15](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann_extra/kann_data.h#L15)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_data_read](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann_extra/kann_data.h#L15)
 
@@ -2558,8 +2546,8 @@ Source: [kann.h:97](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@kann_t` | Neural-network model managed by KANN. † |
-| `ext_flag` | `uint32_t` | — |
-| `ext_label` | `int` | — |
+| `ext_flag` | `uint32_t` | External node flags selecting which graph outputs to evaluate. † |
+| `ext_label` | `int` | External node label selecting the requested output. † |
 
 **LMX result type:** `int`.
 
@@ -2722,9 +2710,9 @@ Source: [kann.h:151](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thres` | `float` | — |
-| `n` | `int` | — |
-| `g` | `@float` | — |
+| `thres` | `float` | Euclidean-norm threshold triggering unit-norm rescaling in this implementation. † |
+| `n` | `int` | Number of gradient components included in the norm and rescaling. † |
+| `g` | `@float` | Gradient vector modified in place when its norm exceeds the threshold. † |
 
 **LMX result type:** `float`.
 
@@ -2742,9 +2730,7 @@ ml\kann\kann_grad_clip(input_thres input_n input_g)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kann.h:204](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L204)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [kann.h:204](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L204) · [kann.c:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kann/kann.c#L837)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_grad_clip](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L204)
 
@@ -2757,10 +2743,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `n_flt` | `int` | — |
-| `k_size` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
+| `n_flt` | `int` | Number of convolution filters and output channels. † |
+| `k_size` | `int` | Spatial length of the one-dimensional kernel or pooling window. † |
+| `stride` | `int` | Step between neighboring one-dimensional convolution or pooling windows. † |
+| `pad` | `int` | Padding specification for the corresponding spatial dimension, including the library's supported automatic modes. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -2791,13 +2777,13 @@ Source: [kann.h:215](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `n_flt` | `int` | — |
-| `k_rows` | `int` | — |
-| `k_cols` | `int` | — |
-| `stride_r` | `int` | — |
-| `stride_c` | `int` | — |
-| `pad_r` | `int` | — |
-| `pad_c` | `int` | — |
+| `n_flt` | `int` | Number of convolution filters and output channels. † |
+| `k_rows` | `int` | Kernel or pooling-window height in spatial elements. † |
+| `k_cols` | `int` | Kernel or pooling-window width in spatial elements. † |
+| `stride_r` | `int` | Vertical step between neighboring windows. † |
+| `stride_c` | `int` | Horizontal step between neighboring windows. † |
+| `pad_r` | `int` | Padding specification for the corresponding spatial dimension, including the library's supported automatic modes. † |
+| `pad_c` | `int` | Padding specification for the corresponding spatial dimension, including the library's supported automatic modes. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -2828,8 +2814,8 @@ Source: [kann.h:214](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `n_out` | `int` | — |
-| `cost_type` | `int` | — |
+| `n_out` | `int` | Number of prediction outputs compared with target values. † |
+| `cost_type` | `int` | KANN_C_* loss selector, such as binary/multiclass cross-entropy or mean squared error. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -2860,7 +2846,7 @@ Source: [kann.h:216](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `n1` | `int` | — |
+| `n1` | `int` | Number of units in the created input, dense, or recurrent layer. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -2890,10 +2876,10 @@ Source: [kann.h:208](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `offset` | `@int` | — |
-| `par` | `@kad_node_p` | — |
+| `offset` | `@int` | Current index in the reusable parameter-node array; incremented as leaf nodes are reused or created. † |
+| `par` | `@kad_node_p` | Array holding leaf parameter nodes for reuse across constructed layers. † |
 | `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `n1` | `int` | — |
+| `n1` | `int` | Number of units in the created input, dense, or recurrent layer. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -2924,7 +2910,7 @@ Source: [kann.h:226](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `r` | `float` | — |
+| `r` | `float` | Probability that a unit is dropped in the training branch. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -2954,10 +2940,10 @@ Source: [kann.h:209](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `offset` | `@int` | — |
-| `par` | `@kad_node_p` | — |
+| `offset` | `@int` | Current index in the reusable parameter-node array; incremented as leaf nodes are reused or created. † |
+| `par` | `@kad_node_p` | Array holding leaf parameter nodes for reuse across constructed layers. † |
 | `t` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `r` | `float` | — |
+| `r` | `float` | Probability that a unit is dropped in the training branch. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -2988,8 +2974,8 @@ Source: [kann.h:227](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `n1` | `int` | — |
-| `rnn_flag` | `int` | — |
+| `n1` | `int` | Number of units in the created input, dense, or recurrent layer. † |
+| `rnn_flag` | `int` | KANN_RNN_* options for trainable initial hidden state and layer normalization. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -3019,11 +3005,11 @@ Source: [kann.h:213](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `offset` | `@int` | — |
+| `offset` | `@int` | Current index in the reusable parameter-node array; incremented as leaf nodes are reused or created. † |
 | `par` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `h0` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `rnn_flag` | `int` | — |
+| `rnn_flag` | `int` | KANN_RNN_* options for trainable initial hidden state and layer normalization. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -3053,7 +3039,7 @@ Source: [kann.h:230](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n1` | `int` | — |
+| `n1` | `int` | Number of units in the created input, dense, or recurrent layer. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -3115,7 +3101,7 @@ Source: [kann.h:210](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `offset` | `@int` | — |
+| `offset` | `@int` | Current index in the reusable parameter-node array; incremented as leaf nodes are reused or created. † |
 | `par` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
@@ -3148,8 +3134,8 @@ Source: [kann.h:228](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `n1` | `int` | — |
-| `rnn_flag` | `int` | — |
+| `n1` | `int` | Number of units in the created input, dense, or recurrent layer. † |
+| `rnn_flag` | `int` | KANN_RNN_* options for trainable initial hidden state and layer normalization. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -3180,8 +3166,8 @@ Source: [kann.h:212](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `n1` | `int` | — |
-| `rnn_flag` | `int` | — |
+| `n1` | `int` | Number of units in the created input, dense, or recurrent layer. † |
+| `rnn_flag` | `int` | KANN_RNN_* options for trainable initial hidden state and layer normalization. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -3211,11 +3197,11 @@ Source: [kann.h:211](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `offset` | `@int` | — |
+| `offset` | `@int` | Current index in the reusable parameter-node array; incremented as leaf nodes are reused or created. † |
 | `par` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `h0` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
-| `rnn_flag` | `int` | — |
+| `rnn_flag` | `int` | KANN_RNN_* options for trainable initial hidden state and layer normalization. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -3245,7 +3231,7 @@ Source: [kann.h:229](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `const_char_ptr` | — |
+| `fn` | `const_char_ptr` | Serialized model filename; null or a single dash selects standard input. † |
 
 **LMX result type:** `@kann_t`.
 
@@ -3264,8 +3250,6 @@ ml\kann\kann_load(input_fn)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [kann.h:243](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L243)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_load](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L243)
 
@@ -3379,7 +3363,7 @@ Source: [kann.h:69](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of entries in the zero-initialized bias vector. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -3399,8 +3383,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:221](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L221)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_bias](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L221)
 
 
@@ -3411,9 +3393,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flag` | `uint8_t` | — |
-| `x0_01` | `float` | — |
-| `n_d` | `int` | — |
+| `flag` | `uint8_t` | Leaf-node flags selecting trainable variable, constant, or feed behavior. † |
+| `x0_01` | `float` | Initial fill value for scalar/vector leaves; higher-dimensional weights use the implementation's scaled random initialization. † |
+| `n_d` | `int` | Number of tensor dimensions; zero denotes a scalar. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -3442,11 +3424,11 @@ Source: [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `offset` | `@int` | — |
-| `par` | `@kad_node_p` | — |
-| `flag` | `uint8_t` | — |
-| `x0_01` | `float` | — |
-| `n_d` | `int` | — |
+| `offset` | `@int` | Current index in the reusable parameter-node array; incremented as leaf nodes are reused or created. † |
+| `par` | `@kad_node_p` | Array holding leaf parameter nodes for reuse across constructed layers. † |
+| `flag` | `uint8_t` | Leaf-node flags selecting trainable variable, constant, or feed behavior. † |
+| `x0_01` | `float` | Initial fill value for scalar/vector leaves; higher-dimensional weights use the implementation's scaled random initialization. † |
+| `n_d` | `int` | Number of tensor dimensions; zero denotes a scalar. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -3473,8 +3455,8 @@ Source: [kann.h:225](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flag` | `uint8_t` | — |
-| `x` | `float` | — |
+| `flag` | `uint8_t` | Leaf-node flags selecting trainable variable, constant, or feed behavior. † |
+| `x` | `float` | Initial numeric value of the scalar leaf. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -3494,8 +3476,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:219](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L219)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_scalar](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L219)
 
 
@@ -3506,8 +3486,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n_row` | `int` | — |
-| `n_col` | `int` | — |
+| `n_row` | `int` | Number of rows in the weight matrix. † |
+| `n_col` | `int` | Number of columns in the weight matrix. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -3527,8 +3507,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:220](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L220)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_weight](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L220)
 
 
@@ -3539,9 +3517,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n_out` | `int` | — |
-| `n_in` | `int` | — |
-| `kernel_len` | `int` | — |
+| `n_out` | `int` | Number of output channels in the convolution weights. † |
+| `n_in` | `int` | Number of input channels in the convolution weights. † |
+| `kernel_len` | `int` | Length of the one-dimensional convolution kernel. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -3561,8 +3539,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:223](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L223)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_weight_conv1d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L223)
 
 
@@ -3573,10 +3549,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n_out` | `int` | — |
-| `n_in` | `int` | — |
-| `k_row` | `int` | — |
-| `k_col` | `int` | — |
+| `n_out` | `int` | Number of output channels in the convolution weights. † |
+| `n_in` | `int` | Number of input channels in the convolution weights. † |
+| `k_row` | `int` | Height of the two-dimensional convolution kernel. † |
+| `k_col` | `int` | Width of the two-dimensional convolution kernel. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -3595,8 +3571,6 @@ ml\kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [kann.h:222](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L222)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_weight_conv2d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L222)
 
@@ -3666,7 +3640,7 @@ Source: [kann.h:173](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `const_char_ptr` | — |
+| `fn` | `const_char_ptr` | Destination filename for the serialized network. † |
 | `ann` | `@kann_t` | Neural-network model managed by KANN. † |
 
 ```c
@@ -3730,8 +3704,8 @@ Source: [kann.c:473](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
-| `s` | `@int` | — |
+| `n` | `int` | Number of integer entries to permute. † |
+| `s` | `@int` | Integer index array shuffled in place. † |
 
 ```c
 void kann_shuffle ( int n , int * s )
@@ -3748,8 +3722,6 @@ ml\kann\kann_shuffle(input_n input_s)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [kann.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L203)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_shuffle](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L203)
 
@@ -3793,14 +3765,14 @@ Source: [kann.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ann` | `@kann_t` | Neural-network model managed by KANN. † |
-| `lr` | `float` | — |
-| `mini_size` | `int` | — |
-| `max_epoch` | `int` | — |
-| `max_drop_streak` | `int` | — |
-| `frac_val` | `float` | — |
-| `n` | `int` | — |
-| `_x` | `@@float` | — |
-| `_y` | `@@float` | — |
+| `lr` | `float` | Learning rate supplied to the training optimizer. † |
+| `mini_size` | `int` | Maximum number of samples in one optimizer mini-batch. † |
+| `max_epoch` | `int` | Maximum number of full passes through the training data. † |
+| `max_drop_streak` | `int` | Number of consecutive non-improving validation epochs allowed before early stopping. † |
+| `frac_val` | `float` | Fraction of samples reserved for validation rather than optimizer updates. † |
+| `n` | `int` | Number of input/target samples in the supplied dataset. † |
+| `_x` | `@@float` | Array of pointers to per-sample input feature vectors. † |
+| `_y` | `@@float` | Array of pointers to per-sample target-output vectors. † |
 
 **LMX result type:** `int`.
 
@@ -3831,15 +3803,15 @@ Source: [kann.h:234](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ann` | `@kann_t` | Neural-network model managed by KANN. † |
-| `lr` | `float` | — |
-| `mini_size` | `int` | — |
-| `max_epoch` | `int` | — |
-| `min_epoch` | `int` | — |
-| `max_drop_streak` | `int` | — |
-| `frac_val` | `float` | — |
-| `n` | `int` | — |
-| `_x` | `@@float` | — |
-| `_y` | `@@float` | — |
+| `lr` | `float` | Learning rate supplied to the training optimizer. † |
+| `mini_size` | `int` | Maximum number of samples in one optimizer mini-batch. † |
+| `max_epoch` | `int` | Maximum number of full passes through the training data. † |
+| `min_epoch` | `int` | Epoch threshold before validation-based early stopping is considered. † |
+| `max_drop_streak` | `int` | Number of consecutive non-improving validation epochs allowed before early stopping. † |
+| `frac_val` | `float` | Fraction of samples reserved for validation rather than optimizer updates. † |
+| `n` | `int` | Number of input/target samples in the supplied dataset. † |
+| `_x` | `@@float` | Array of pointers to per-sample input feature vectors. † |
+| `_y` | `@@float` | Array of pointers to per-sample target-output vectors. † |
 
 **LMX result type:** `int`.
 
@@ -3905,7 +3877,7 @@ Source: [kann.h:84](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@kann_t` | Neural-network model managed by KANN. † |
-| `len` | `@int` | — |
+| `len` | `@int` | Unroll count for each recurrent pivot in the computation graph. † |
 
 **LMX result type:** `@kann_t`.
 

@@ -15,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `const_char_ptr` | — |
-| `strict` | `native_bool` | — |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `strict` | `native_bool` | Истина требует контрольную сумму; ложь допускает её отсутствие, сохраняя проверку присутствующей суммы. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -48,7 +48,7 @@ geo\minmea\minmea_check(input_sentence input_strict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `const_char_ptr` | — |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -80,9 +80,9 @@ geo\minmea\minmea_checksum(input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@tm` | — |
-| `date` | `@const_struct_minmea_date` | — |
-| `time_` | `@const_struct_minmea_time` | — |
+| `tm` | `@tm` | Принимает календарные дату и время UTC в структуре календарного времени C. † |
+| `date` | `@const_struct_minmea_date` | Календарная дата GPS в UTC с днём, месяцем и двузначным годом. † |
+| `time_` | `@const_struct_minmea_time` | Время GPS в UTC с часами, минутами, секундами и долями секунды. † |
 
 **Тип результата LMX:** `int`.
 
@@ -114,9 +114,9 @@ geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ts` | `@timespec` | — |
-| `date` | `@const_struct_minmea_date` | — |
-| `time_` | `@const_struct_minmea_time` | — |
+| `ts` | `@timespec` | Принимает время Unix в секундах и наносекундах, полученное из даты и времени GPS. † |
+| `date` | `@const_struct_minmea_date` | Календарная дата GPS в UTC с днём, месяцем и двузначным годом. † |
+| `time_` | `@const_struct_minmea_time` | Время GPS в UTC с часами, минутами, секундами и долями секунды. † |
 
 **Тип результата LMX:** `int`.
 
@@ -148,7 +148,7 @@ geo\minmea\minmea_gettime(input_ts input_date input_time_)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `char` | — |
+| `c` | `char` | Входной символ, проверяемый на принадлежность допустимым символам поля данных NMEA. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -180,8 +180,8 @@ geo\minmea\minmea_isfield(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_gbs` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_gbs` | Целевая запись, принимающая оценки обнаружения сбоев GPS для широты, долготы и высоты, а также сведения об ошибках спутников. † |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -213,8 +213,8 @@ geo\minmea\minmea_parse_gbs(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_gga` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_gga` | Целевая запись, принимающая время UTC, положение, качество фиксации, число спутников, снижение точности и высоту. † |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -254,8 +254,6 @@ geo\minmea\minmea_parse_gga(input_frame input_sentence)
 
 Источник: [minmea.h:245](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L245) · [example.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_gga](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L245)
 
 
@@ -266,8 +264,8 @@ geo\minmea\minmea_parse_gga(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_gll` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_gll` | Целевая запись, принимающая широту, долготу, время UTC и признаки достоверности и режима. † |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -287,8 +285,6 @@ geo\minmea\minmea_parse_gll(input_frame input_sentence)
 
 Источник: [minmea.h:247](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L247)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_gll](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L247)
 
 
@@ -299,8 +295,8 @@ geo\minmea\minmea_parse_gll(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_gsa` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_gsa` | Целевая запись, принимающая режим фиксации, идентификаторы активных спутников и значения геометрического снижения точности. † |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -320,8 +316,6 @@ geo\minmea\minmea_parse_gsa(input_frame input_sentence)
 
 Источник: [minmea.h:246](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L246)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_gsa](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L246)
 
 
@@ -332,8 +326,8 @@ geo\minmea\minmea_parse_gsa(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_gst` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_gst` | Целевая запись, принимающая статистику шума псевдодальности и эллипса ошибки положения. † |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -373,8 +367,6 @@ geo\minmea\minmea_parse_gst(input_frame input_sentence)
 
 Источник: [minmea.h:248](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L248) · [example.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_gst](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L248)
 
 
@@ -385,8 +377,8 @@ geo\minmea\minmea_parse_gst(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_gsv` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_gsv` | Целевая запись, принимающая идентификаторы видимых спутников, высоту над горизонтом, азимут и отношения сигнала к шуму. † |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -426,8 +418,6 @@ geo\minmea\minmea_parse_gsv(input_frame input_sentence)
 
 Источник: [minmea.h:249](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L249) · [example.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L77)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_gsv](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L249)
 
 
@@ -438,8 +428,8 @@ geo\minmea\minmea_parse_gsv(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_rmc` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_rmc` | Целевая запись, принимающая дату и время UTC, достоверность, положение, путевую скорость, курс и магнитное склонение. † |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -479,8 +469,6 @@ geo\minmea\minmea_parse_rmc(input_frame input_sentence)
 
 Источник: [minmea.h:244](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244) · [example.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_rmc](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244)
 
 
@@ -491,8 +479,8 @@ geo\minmea\minmea_parse_rmc(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_vtg` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_vtg` | Целевая запись, принимающая истинный и магнитный путевой курс, путевые скорости и режим определения положения. † |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -532,8 +520,6 @@ geo\minmea\minmea_parse_vtg(input_frame input_sentence)
 
 Источник: [minmea.h:250](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L250) · [example.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L94)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_vtg](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L250)
 
 
@@ -544,8 +530,8 @@ geo\minmea\minmea_parse_vtg(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@struct_minmea_sentence_zda` | — |
-| `sentence` | `const_char_ptr` | — |
+| `frame` | `@struct_minmea_sentence_zda` | Целевая запись, принимающая время UTC, календарную дату и смещения местного часового пояса. † |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -585,8 +571,6 @@ geo\minmea\minmea_parse_zda(input_frame input_sentence)
 
 Источник: [minmea.h:251](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L251) · [example.c:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L111)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_zda](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L251)
 
 
@@ -597,8 +581,8 @@ geo\minmea\minmea_parse_zda(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@const_struct_minmea_float` | — |
-| `new_scale` | `int_least32_t` | — |
+| `f` | `@const_struct_minmea_float` | Число с фиксированной точкой, представленное целым числителем и делителем масштаба. † |
+| `new_scale` | `int_least32_t` | Новый делитель для представления того же числа с фиксированной точкой с усечением к нулю. † |
 
 **Тип результата LMX:** `int_least32_t`.
 
@@ -650,8 +634,8 @@ geo\minmea\minmea_rescale(input_f input_new_scale)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `const_char_ptr` | — |
-| `format` | `const_char_ptr` | — |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `format` | `const_char_ptr` | Шаблон декодирования полей, выбирающий символы, числа, строки, поля даты и времени и необязательные поля. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -680,7 +664,7 @@ Scanf-подобный процессор для предложений NMEA. П
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `id` | `enum_minmea_sentence_id` | — |
+| `id` | `enum_minmea_sentence_id` | Перечисление вида предложения NMEA, для которого запрашивается текстовый идентификатор. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -712,8 +696,8 @@ geo\minmea\minmea_sentence(input_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `const_char_ptr` | — |
-| `strict` | `native_bool` | — |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `strict` | `native_bool` | Истина требует контрольную сумму; ложь допускает её отсутствие, сохраняя проверку присутствующей суммы. † |
 
 **Тип результата LMX:** `enum_minmea_sentence_id`.
 
@@ -765,8 +749,8 @@ geo\minmea\minmea_sentence_id(input_sentence input_strict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `talker` | `char_array_3_parameter` | — |
-| `sentence` | `const_char_ptr` | — |
+| `talker` | `char_array_3_parameter` | Трёхбайтовый целевой буфер для двухсимвольного идентификатора отправителя и завершающего нуля. † |
+| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -798,7 +782,7 @@ geo\minmea\minmea_talker_id(input_talker input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@const_struct_minmea_float` | — |
+| `f` | `@const_struct_minmea_float` | Широта либо долгота NMEA в градусах и минутах с фиксированной точкой для преобразования в десятичные градусы. † |
 
 **Тип результата LMX:** `float`.
 
@@ -850,7 +834,7 @@ geo\minmea\minmea_tocoord(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@const_struct_minmea_float` | — |
+| `f` | `@const_struct_minmea_float` | Число с фиксированной точкой, представленное целым числителем и делителем масштаба. † |
 
 **Тип результата LMX:** `float`.
 

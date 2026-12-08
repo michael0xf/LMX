@@ -45,7 +45,7 @@ image\svg\libsvgtiny\svgtiny_create()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `svg` | `@struct_svgtiny_diagram` | — |
+| `svg` | `@struct_svgtiny_diagram` | Разобранная диаграмма SVG с фигурами, путями, текстом и выделенной памятью для освобождения. † |
 
 ```c
 void svgtiny_free ( struct svgtiny_diagram * svg )
@@ -63,7 +63,7 @@ image\svg\libsvgtiny\svgtiny_free(input_svg)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1353) · [svgtiny.h:70](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L70)
+Источник: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1353) · [svgtiny.h:70](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L70) · [svgtiny.c:1353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsvgtiny/src/svgtiny.c#L1353)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SVG](https://ru.wikipedia.org/wiki/SVG) · [Репозиторий: libsvgtiny: svgtiny_free](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L70)
 
@@ -75,12 +75,12 @@ image\svg\libsvgtiny\svgtiny_free(input_svg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `diagram` | `@struct_svgtiny_diagram` | — |
-| `buffer` | `const_char_ptr` | — |
-| `size` | `size_t` | — |
+| `diagram` | `@struct_svgtiny_diagram` | Объект диаграммы, принимающий разобранные фигуры и геометрию SVG. † |
+| `buffer` | `const_char_ptr` | Входные байты документа SVG. † |
+| `size` | `size_t` | Длина входа SVG в байтах. † |
 | `url` | `const_char_ptr` | URI или URL ресурса, используемого операцией. † |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Доступная ширина области отображения для разрешения размеров SVG. † |
+| `height` | `int` | Доступная высота области отображения для разрешения размеров SVG. † |
 
 **Тип результата LMX:** `svgtiny_code`.
 
@@ -100,6 +100,6 @@ image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_u
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [svgtiny.c:1310](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1310) · [svgtiny.h:67](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)
+Источник: [svgtiny.c:1310](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1310) · [svgtiny.h:67](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67) · [svgtiny.c:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsvgtiny/src/svgtiny.c#L1310)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: SVG](https://ru.wikipedia.org/wiki/SVG) · [Репозиторий: libsvgtiny: svgtiny_parse](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)

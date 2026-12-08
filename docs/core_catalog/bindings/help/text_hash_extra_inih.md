@@ -16,8 +16,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `handler` | `ini_handler` | — |
-| `user` | `@` | — |
+| `handler` | `ini_handler` | Callback consuming each parsed section, property name and value; zero reports a processing error. † |
+| `user` | `@` | Application context passed to the property handler. † |
 
 **LMX result type:** `int`.
 
@@ -60,8 +60,8 @@ Source: [ini.c:279](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@FILE` | C file stream used by the operation. † |
-| `handler` | `ini_handler` | — |
-| `user` | `@` | — |
+| `handler` | `ini_handler` | Callback consuming each parsed section, property name and value; zero reports a processing error. † |
+| `user` | `@` | Application context passed to the property handler. † |
 
 **LMX result type:** `int`.
 
@@ -95,10 +95,10 @@ Source: [ini.c:272](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `ini_reader` | — |
-| `stream` | `@` | — |
-| `handler` | `ini_handler` | — |
-| `user` | `@` | — |
+| `reader` | `ini_reader` | Callback reading the next text line from the supplied input stream. † |
+| `stream` | `@` | Application input-stream context passed to the custom line reader. † |
+| `handler` | `ini_handler` | Callback consuming each parsed section, property name and value; zero reports a processing error. † |
+| `user` | `@` | Application context passed to the property handler. † |
 
 **LMX result type:** `int`.
 
@@ -133,8 +133,8 @@ Source: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176
 | Name | LMX type | Meaning |
 |---|---|---|
 | `string` | `const_char_ptr` | Character data processed by this text operation. † |
-| `handler` | `ini_handler` | — |
-| `user` | `@` | — |
+| `handler` | `ini_handler` | Callback consuming each parsed section, property name and value; zero reports a processing error. † |
+| `user` | `@` | Application context passed to the property handler. † |
 
 **LMX result type:** `int`.
 
@@ -169,9 +169,9 @@ Source: [ini.c:320](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 | Name | LMX type | Meaning |
 |---|---|---|
 | `string` | `const_char_ptr` | Character data processed by this text operation. † |
-| `length` | `size_t` | — |
-| `handler` | `ini_handler` | — |
-| `user` | `@` | — |
+| `length` | `size_t` | Number of available INI input bytes in the supplied string. † |
+| `handler` | `ini_handler` | Callback consuming each parsed section, property name and value; zero reports a processing error. † |
+| `user` | `@` | Application context passed to the property handler. † |
 
 **LMX result type:** `int`.
 

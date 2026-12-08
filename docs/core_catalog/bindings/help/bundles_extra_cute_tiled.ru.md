@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tileset` | `@cute_tiled_tileset_t` | — |
+| `tileset` | `@cute_tiled_tileset_t` | Разобранный внешний набор тайлов с определениями тайлов, сведениями об изображении и свойствами для освобождения. † |
 
 ```c
 void cute_tiled_free_external_tileset ( cute_tiled_tileset_t * tileset )
@@ -45,7 +45,7 @@ document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `@cute_tiled_map_t` | — |
+| `map` | `@cute_tiled_map_t` | Разобранная карта с размерами, наборами тайлов, слоями и данными объектов и свойств. † |
 
 ```c
 void cute_tiled_free_map ( cute_tiled_map_t * map )
@@ -75,10 +75,10 @@ document\map\cute_tiled\cute_tiled_free_map(input_map)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tile_data_gid` | `int` | — |
-| `flip_horizontal` | `@int` | — |
-| `flip_vertical` | `@int` | — |
-| `flip_diagonal` | `@int` | — |
+| `tile_data_gid` | `int` | Упакованный глобальный идентификатор тайла с номером тайла и битами отражения. † |
+| `flip_horizontal` | `@int` | Принимает признак горизонтального отражения тайла. † |
+| `flip_vertical` | `@int` | Принимает признак вертикального отражения тайла. † |
+| `flip_diagonal` | `@int` | Принимает признак диагонального отражения тайла. † |
 
 ```c
 static CUTE_TILED_INLINE void cute_tiled_get_flags ( int tile_data_gid , int * flip_horizontal , int * flip_vertical , int * flip_diagonal )
@@ -109,7 +109,7 @@ document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_hori
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `mem_ctx` | `@` | — |
+| `mem_ctx` | `@` | Контекст приложения, передаваемый обработчикам выделения памяти загрузчика тайлов. † |
 
 **Тип результата LMX:** `@cute_tiled_tileset_t`.
 
@@ -143,9 +143,9 @@ document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ct
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memory` | `const_void_ptr` | — |
-| `size_in_bytes` | `int` | — |
-| `mem_ctx` | `@` | — |
+| `memory` | `const_void_ptr` | Байты JSON карты либо внешнего набора тайлов для разбора. † |
+| `size_in_bytes` | `int` | Число доступных входных байтов JSON. † |
+| `mem_ctx` | `@` | Контекст приложения, передаваемый обработчикам выделения памяти загрузчика тайлов. † |
 
 **Тип результата LMX:** `@cute_tiled_tileset_t`.
 
@@ -180,7 +180,7 @@ document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memor
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `mem_ctx` | `@` | — |
+| `mem_ctx` | `@` | Контекст приложения, передаваемый обработчикам выделения памяти загрузчика тайлов. † |
 
 **Тип результата LMX:** `@cute_tiled_map_t`.
 
@@ -212,9 +212,9 @@ document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memory` | `const_void_ptr` | — |
-| `size_in_bytes` | `int` | — |
-| `mem_ctx` | `@` | — |
+| `memory` | `const_void_ptr` | Байты JSON карты либо внешнего набора тайлов для разбора. † |
+| `size_in_bytes` | `int` | Число доступных входных байтов JSON. † |
+| `mem_ctx` | `@` | Контекст приложения, передаваемый обработчикам выделения памяти загрузчика тайлов. † |
 
 **Тип результата LMX:** `@cute_tiled_map_t`.
 
@@ -246,7 +246,7 @@ document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `@cute_tiled_map_t` | — |
+| `map` | `@cute_tiled_map_t` | Разобранная карта с размерами, наборами тайлов, слоями и данными объектов и свойств. † |
 
 ```c
 void cute_tiled_reverse_layers ( cute_tiled_map_t * map )
@@ -276,7 +276,7 @@ document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tile_data_gid` | `int` | — |
+| `tile_data_gid` | `int` | Упакованный глобальный идентификатор тайла с номером тайла и битами отражения. † |
 
 **Тип результата LMX:** `int`.
 

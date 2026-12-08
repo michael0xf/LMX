@@ -16,8 +16,8 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `select` | `@dom_html_select_element` | Объект DOM, представляющий HTML-элемент select. † |
-| `ele` | `@struct_dom_html_element` | — |
-| `before` | `@struct_dom_html_element` | — |
+| `ele` | `@struct_dom_html_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
+| `before` | `@struct_dom_html_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -37,7 +37,7 @@ document\dom\libdom\dom__html_select_element_add(input_select input_ele input_be
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [html_select_element.c:636](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L636) · [html_select_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L75) · [html_select_element.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L76)
+Источник: [html_select_element.c:636](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L636) · [html_select_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L75) · [html_select_element.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L76) · [html_select_element.c:636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_select_element.c#L636) · [html_select_element.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/include/dom/html/html_select_element.h#L75)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -148,7 +148,7 @@ document\dom\libdom\dom_attr_get_integer(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | Узел атрибута DOM с именем, пространством имён, значением и связью с элементом-владельцем. † |
 | `result` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -179,7 +179,7 @@ document\dom\libdom\dom_attr_get_name(input_attr input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | Узел атрибута DOM с именем, пространством имён, значением и связью с элементом-владельцем. † |
 | `result` | `@@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
 
 **Тип результата LMX:** `dom_exception`.
@@ -210,7 +210,7 @@ document\dom\libdom\dom_attr_get_owner_element(input_attr input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | Узел атрибута DOM с именем, пространством имён, значением и связью с элементом-владельцем. † |
 | `result` | `@@struct_dom_type_info` | Значение свойства DOM `schema_type_info`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -274,7 +274,7 @@ document\dom\libdom\dom_attr_get_short(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | Узел атрибута DOM с именем, пространством имён, значением и связью с элементом-владельцем. † |
 | `result` | `@native_bool` | Значение свойства DOM `specified`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -352,7 +352,7 @@ document\dom\libdom\dom_attr_get_type(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | Узел атрибута DOM с именем, пространством имён, значением и связью с элементом-владельцем. † |
 | `result` | `@@dom_string` | Значение свойства DOM `value`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -383,8 +383,8 @@ document\dom\libdom\dom_attr_get_value(input_attr input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
-| `result` | `@native_bool` | — |
+| `attr` | `@struct_dom_attr` | Узел атрибута DOM с именем, пространством имён, значением и связью с элементом-владельцем. † |
+| `result` | `@native_bool` | Принимает результат логической проверки DOM, указанной именем этой операции. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -403,8 +403,6 @@ document\dom\libdom\dom_attr_is_id(input_attr input_result)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [attr.h:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L104)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -547,7 +545,7 @@ document\dom\libdom\dom_attr_set_short(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | Узел атрибута DOM с именем, пространством имён, значением и связью с элементом-владельцем. † |
 | `value` | `@dom_string` | Значение, присваиваемое свойству DOM `value`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -578,7 +576,7 @@ document\dom\libdom\dom_attr_set_value(input_attr input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
+| `cdata` | `@struct_dom_characterdata` | Узел символьных данных DOM, текст которого читается или изменяется этой операцией. † |
 | `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -609,9 +607,9 @@ document\dom\libdom\dom_characterdata_append_data(input_cdata input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
-| `offset` | `uint32_t` | — |
-| `count` | `uint32_t` | — |
+| `cdata` | `@struct_dom_characterdata` | Узел символьных данных DOM, текст которого читается или изменяется этой операцией. † |
+| `offset` | `uint32_t` | Позиция в символьных данных DOM, с которой начинается текстовая операция. † |
+| `count` | `uint32_t` | Число символов от выбранной позиции для извлечения, удаления или замены. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -631,8 +629,6 @@ document\dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input
 
 Источник: [characterdata.h:107](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L107)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
@@ -643,7 +639,7 @@ document\dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
+| `cdata` | `@struct_dom_characterdata` | Узел символьных данных DOM, текст которого читается или изменяется этой операцией. † |
 | `data` | `@@dom_string` | Значение свойства DOM `data`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -674,7 +670,7 @@ document\dom\libdom\dom_characterdata_get_data(input_cdata input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
+| `cdata` | `@struct_dom_characterdata` | Узел символьных данных DOM, текст которого читается или изменяется этой операцией. † |
 | `length` | `@dom_ulong` | Значение свойства DOM `length`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -705,8 +701,8 @@ document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
-| `offset` | `uint32_t` | — |
+| `cdata` | `@struct_dom_characterdata` | Узел символьных данных DOM, текст которого читается или изменяется этой операцией. † |
+| `offset` | `uint32_t` | Позиция в символьных данных DOM, с которой начинается текстовая операция. † |
 | `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -737,9 +733,9 @@ document\dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
-| `offset` | `uint32_t` | — |
-| `count` | `uint32_t` | — |
+| `cdata` | `@struct_dom_characterdata` | Узел символьных данных DOM, текст которого читается или изменяется этой операцией. † |
+| `offset` | `uint32_t` | Позиция в символьных данных DOM, с которой начинается текстовая операция. † |
+| `count` | `uint32_t` | Число символов от выбранной позиции для извлечения, удаления или замены. † |
 | `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -770,7 +766,7 @@ document\dom\libdom\dom_characterdata_replace_data(input_cdata input_offset inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
+| `cdata` | `@struct_dom_characterdata` | Узел символьных данных DOM, текст которого читается или изменяется этой операцией. † |
 | `data` | `@dom_string` | Значение, присваиваемое свойству DOM `data`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -801,9 +797,9 @@ document\dom\libdom\dom_characterdata_set_data(input_cdata input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
-| `offset` | `uint32_t` | — |
-| `count` | `uint32_t` | — |
+| `cdata` | `@struct_dom_characterdata` | Узел символьных данных DOM, текст которого читается или изменяется этой операцией. † |
+| `offset` | `uint32_t` | Позиция в символьных данных DOM, с которой начинается текстовая операция. † |
+| `count` | `uint32_t` | Число символов от выбранной позиции для извлечения, удаления или замены. † |
 | `data` | `@@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -868,7 +864,7 @@ document\dom\libdom\dom_document_adopt_node(input_doc input_node input_result)
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
 | `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@@struct_dom_attr` | — |
+| `result` | `@@struct_dom_attr` | Принимает новый узел DOM того вида, который создаёт эта операция. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -901,7 +897,7 @@ document\dom\libdom\dom_document_create_attribute(input_doc input_name input_res
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
 | `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `qname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@@struct_dom_attr` | — |
+| `result` | `@@struct_dom_attr` | Принимает новый узел DOM того вида, который создаёт эта операция. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -933,7 +929,7 @@ document\dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace i
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
 | `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@@struct_dom_cdata_section` | — |
+| `result` | `@@struct_dom_cdata_section` | Принимает новый узел DOM того вида, который создаёт эта операция. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -965,7 +961,7 @@ document\dom\libdom\dom_document_create_cdata_section(input_doc input_data input
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
 | `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@@struct_dom_comment` | — |
+| `result` | `@@struct_dom_comment` | Принимает новый узел DOM того вида, который создаёт эта операция. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -996,7 +992,7 @@ document\dom\libdom\dom_document_create_comment(input_doc input_data input_resul
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `result` | `@@struct_dom_document_fragment` | — |
+| `result` | `@@struct_dom_document_fragment` | Принимает новый узел DOM того вида, который создаёт эта операция. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1093,7 +1089,7 @@ document\dom\libdom\dom_document_create_element_ns(input_doc input_namespace inp
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
 | `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@@struct_dom_entity_reference` | — |
+| `result` | `@@struct_dom_entity_reference` | Принимает новый узел DOM того вида, который создаёт эта операция. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1126,7 +1122,7 @@ document\dom\libdom\dom_document_create_entity_reference(input_doc input_name in
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
 | `target` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@@struct_dom_processing_instruction` | — |
+| `result` | `@@struct_dom_processing_instruction` | Принимает новый узел DOM того вида, который создаёт эта операция. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1158,7 +1154,7 @@ document\dom\libdom\dom_document_create_processing_instruction(input_doc input_t
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
 | `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@@struct_dom_text` | — |
+| `result` | `@@struct_dom_text` | Принимает новый узел DOM того вида, который создаёт эта операция. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1628,7 +1624,7 @@ document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `deep` | `native_bool` | — |
+| `deep` | `native_bool` | Признак включения дочерних узлов в клонируемое или импортируемое поддерево. † |
 | `result` | `@@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
 
 **Тип результата LMX:** `dom_exception`.
@@ -1878,7 +1874,7 @@ document\dom\libdom\dom_document_set_xml_version(input_doc input_version)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc_type` | `@struct_dom_document_type` | — |
+| `doc_type` | `@struct_dom_document_type` | Узел типа документа с именем типа, публичным и системным идентификаторами, сущностями и нотациями. † |
 | `result` | `@@struct_dom_namednodemap` | Значение свойства DOM `entities`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -1909,7 +1905,7 @@ document\dom\libdom\dom_document_type_get_entities(input_doc_type input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc_type` | `@struct_dom_document_type` | — |
+| `doc_type` | `@struct_dom_document_type` | Узел типа документа с именем типа, публичным и системным идентификаторами, сущностями и нотациями. † |
 | `result` | `@@dom_string` | Значение свойства DOM `internal_subset`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -1940,7 +1936,7 @@ document\dom\libdom\dom_document_type_get_internal_subset(input_doc_type input_r
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc_type` | `@struct_dom_document_type` | — |
+| `doc_type` | `@struct_dom_document_type` | Узел типа документа с именем типа, публичным и системным идентификаторами, сущностями и нотациями. † |
 | `result` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -1971,7 +1967,7 @@ document\dom\libdom\dom_document_type_get_name(input_doc_type input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc_type` | `@struct_dom_document_type` | — |
+| `doc_type` | `@struct_dom_document_type` | Узел типа документа с именем типа, публичным и системным идентификаторами, сущностями и нотациями. † |
 | `result` | `@@struct_dom_namednodemap` | Значение свойства DOM `notations`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -2002,7 +1998,7 @@ document\dom\libdom\dom_document_type_get_notations(input_doc_type input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc_type` | `@struct_dom_document_type` | — |
+| `doc_type` | `@struct_dom_document_type` | Узел типа документа с именем типа, публичным и системным идентификаторами, сущностями и нотациями. † |
 | `result` | `@@dom_string` | Значение свойства DOM `public_id`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -2033,7 +2029,7 @@ document\dom\libdom\dom_document_type_get_public_id(input_doc_type input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc_type` | `@struct_dom_document_type` | — |
+| `doc_type` | `@struct_dom_document_type` | Узел типа документа с именем типа, публичным и системным идентификаторами, сущностями и нотациями. † |
 | `result` | `@@dom_string` | Значение свойства DOM `system_id`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -2098,7 +2094,7 @@ document\dom\libdom\dom_element_get_attribute(input_element input_name input_val
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
 | `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@@struct_dom_attr` | — |
+| `result` | `@@struct_dom_attr` | Принимает узел атрибута, найденный по запрошенному имени и пространству имён. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2131,7 +2127,7 @@ document\dom\libdom\dom_element_get_attribute_node(input_element input_name inpu
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
 | `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `localname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@@struct_dom_attr` | — |
+| `result` | `@@struct_dom_attr` | Принимает узел атрибута, найденный по запрошенному имени и пространству имён. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2195,7 +2191,7 @@ document\dom\libdom\dom_element_get_attribute_ns(input_element input_namespace i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `classes` | `@@@lwc_string` | — |
+| `classes` | `@@@lwc_string` | Принимает список имён классов элемента для сопоставления классов CSS. † |
 | `n_classes` | `@uint32_t` | Количество элементов `classes`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -2355,7 +2351,7 @@ document\dom\libdom\dom_element_get_tag_name(input_element input_name)
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
 | `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Принимает результат логической проверки DOM, указанной именем этой операции. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2388,7 +2384,7 @@ document\dom\libdom\dom_element_has_attribute(input_element input_name input_res
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
 | `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `localname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Принимает результат логической проверки DOM, указанной именем этой операции. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2419,8 +2415,8 @@ document\dom\libdom\dom_element_has_attribute_ns(input_element input_namespace i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `name` | `@lwc_string` | — |
-| `match` | `@native_bool` | — |
+| `name` | `@lwc_string` | Имя класса CSS, наличие которого проверяется у элемента. † |
+| `match` | `@native_bool` | Принимает признак наличия у элемента запрошенного класса CSS. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2591,8 +2587,8 @@ document\dom\libdom\dom_element_remove_attribute(input_element input_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `attr` | `@struct_dom_attr` | — |
-| `result` | `@@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | Узел атрибута DOM с именем, пространством имён, значением и связью с элементом-владельцем. † |
+| `result` | `@@struct_dom_attr` | Принимает узел атрибута, удалённый из элемента. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2687,8 +2683,8 @@ document\dom\libdom\dom_element_set_attribute(input_element input_name input_val
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `attr` | `@struct_dom_attr` | — |
-| `result` | `@@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | Узел атрибута DOM с именем, пространством имён, значением и связью с элементом-владельцем. † |
+| `result` | `@@struct_dom_attr` | Принимает прежний узел атрибута, заменённый переданным атрибутом, если он существовал. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2719,8 +2715,8 @@ document\dom\libdom\dom_element_set_attribute_node(input_element input_attr inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `attr` | `@struct_dom_attr` | — |
-| `result` | `@@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | Узел атрибута DOM с именем, пространством имён, значением и связью с элементом-владельцем. † |
+| `result` | `@@struct_dom_attr` | Принимает прежний узел атрибута, заменённый переданным атрибутом, если он существовал. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2785,7 +2781,7 @@ document\dom\libdom\dom_element_set_attribute_ns(input_element input_namespace i
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
 | `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `is_id` | `native_bool` | — |
+| `is_id` | `native_bool` | Признак трактовки атрибута как ID для поиска элемента. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2816,8 +2812,8 @@ document\dom\libdom\dom_element_set_id_attribute(input_element input_name input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `id_attr` | `@struct_dom_attr` | — |
-| `is_id` | `native_bool` | — |
+| `id_attr` | `@struct_dom_attr` | Узел атрибута DOM с именем, пространством имён, значением и связью с элементом-владельцем. † |
+| `is_id` | `native_bool` | Признак трактовки атрибута как ID для поиска элемента. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2850,7 +2846,7 @@ document\dom\libdom\dom_element_set_id_attribute_node(input_element input_id_att
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
 | `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `localname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `is_id` | `native_bool` | — |
+| `is_id` | `native_bool` | Признак трактовки атрибута как ID для поиска элемента. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2974,10 +2970,10 @@ document\dom\libdom\dom_event_listener_unref(input_listener)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `et` | `@dom_event_target` | — |
+| `et` | `@dom_event_target` | Цель событий DOM, на которой регистрируются обработчики или распространяется событие. † |
 | `type` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `listener` | `@struct_dom_event_listener` | — |
-| `capture` | `native_bool` | — |
+| `listener` | `@struct_dom_event_listener` | Объект обработчика с функцией и связанными данными для доставки события DOM. † |
+| `capture` | `native_bool` | Признак регистрации обработчика на фазе захвата при распространении события DOM. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3007,11 +3003,11 @@ document\dom\libdom\dom_event_target_add_event_listener(input_et input_type inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `et` | `@dom_event_target` | — |
+| `et` | `@dom_event_target` | Цель событий DOM, на которой регистрируются обработчики или распространяется событие. † |
 | `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `type` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `listener` | `@struct_dom_event_listener` | — |
-| `capture` | `native_bool` | — |
+| `listener` | `@struct_dom_event_listener` | Объект обработчика с функцией и связанными данными для доставки события DOM. † |
+| `capture` | `native_bool` | Признак регистрации обработчика на фазе захвата при распространении события DOM. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3041,9 +3037,9 @@ document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namesp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `et` | `@dom_event_target` | — |
+| `et` | `@dom_event_target` | Цель событий DOM, на которой регистрируются обработчики или распространяется событие. † |
 | `evt` | `@struct_dom_event` | Объект события DOM для доставки события обработчикам. † |
-| `success` | `@native_bool` | — |
+| `success` | `@native_bool` | Принимает признак завершения распространения события без отмены через preventDefault. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3073,10 +3069,10 @@ document\dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_suc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `et` | `@dom_event_target` | — |
+| `et` | `@dom_event_target` | Цель событий DOM, на которой регистрируются обработчики или распространяется событие. † |
 | `type` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `listener` | `@struct_dom_event_listener` | — |
-| `capture` | `native_bool` | — |
+| `listener` | `@struct_dom_event_listener` | Объект обработчика с функцией и связанными данными для доставки события DOM. † |
+| `capture` | `native_bool` | Признак регистрации обработчика на фазе захвата при распространении события DOM. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3106,11 +3102,11 @@ document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `et` | `@dom_event_target` | — |
+| `et` | `@dom_event_target` | Цель событий DOM, на которой регистрируются обработчики или распространяется событие. † |
 | `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `type` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `listener` | `@struct_dom_event_listener` | — |
-| `capture` | `native_bool` | — |
+| `listener` | `@struct_dom_event_listener` | Объект обработчика с функцией и связанными данными для доставки события DOM. † |
+| `capture` | `native_bool` | Признак регистрации обработчика на фазе захвата при распространении события DOM. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5258,7 +5254,7 @@ document\dom\libdom\dom_html_base_element_set_target(input_element input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_base_font_element` | — |
+| `element` | `@dom_html_base_font_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `color` | `@@dom_string` | Значение свойства DOM `color`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -5289,7 +5285,7 @@ document\dom\libdom\dom_html_base_font_element_get_color(input_element input_col
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_base_font_element` | — |
+| `element` | `@dom_html_base_font_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `face` | `@@dom_string` | Значение свойства DOM `face`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -5353,7 +5349,7 @@ document\dom\libdom\dom_html_base_font_element_get_size(input_element input_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_base_font_element` | — |
+| `element` | `@dom_html_base_font_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `color` | `@dom_string` | Значение, присваиваемое свойству DOM `color`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -5384,7 +5380,7 @@ document\dom\libdom\dom_html_base_font_element_set_color(input_element input_col
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_base_font_element` | — |
+| `element` | `@dom_html_base_font_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `face` | `@dom_string` | Значение, присваиваемое свойству DOM `face`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -7327,7 +7323,7 @@ document\dom\libdom\dom_html_document_writeln(input_doc input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `class_name` | `@@dom_string` | Значение свойства DOM `class_name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -7358,7 +7354,7 @@ document\dom\libdom\dom_html_element_get_class_name(input_element input_class_na
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `dir` | `@@dom_string` | Значение свойства DOM `dir`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -7389,7 +7385,7 @@ document\dom\libdom\dom_html_element_get_dir(input_element input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `id` | `@@dom_string` | Значение свойства DOM `id`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -7420,7 +7416,7 @@ document\dom\libdom\dom_html_element_get_id(input_element input_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `lang` | `@@dom_string` | Значение свойства DOM `lang`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -7451,7 +7447,7 @@ document\dom\libdom\dom_html_element_get_lang(input_element input_lang)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@const_struct_dom_html_element` | — |
+| `element` | `@const_struct_dom_html_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `type` | `@dom_html_element_type` | Значение свойства DOM `tag_type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -7482,7 +7478,7 @@ document\dom\libdom\dom_html_element_get_tag_type(input_element input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `title` | `@@dom_string` | Значение свойства DOM `title`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -7513,7 +7509,7 @@ document\dom\libdom\dom_html_element_get_title(input_element input_title)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `class_name` | `@dom_string` | Значение, присваиваемое свойству DOM `class_name`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -7544,7 +7540,7 @@ document\dom\libdom\dom_html_element_set_class_name(input_element input_class_na
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `dir` | `@dom_string` | Значение, присваиваемое свойству DOM `dir`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -7575,7 +7571,7 @@ document\dom\libdom\dom_html_element_set_dir(input_element input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `id` | `@dom_string` | Значение, присваиваемое свойству DOM `id`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -7606,7 +7602,7 @@ document\dom\libdom\dom_html_element_set_id(input_element input_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `lang` | `@dom_string` | Значение, присваиваемое свойству DOM `lang`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -7637,7 +7633,7 @@ document\dom\libdom\dom_html_element_set_lang(input_element input_lang)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `title` | `@dom_string` | Значение, присваиваемое свойству DOM `title`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -8858,7 +8854,7 @@ document\dom\libdom\dom_html_frame_element_set_src(input_element input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_frame_set_element` | — |
+| `ele` | `@dom_html_frame_set_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `cols` | `@@dom_string` | Значение, присваиваемое свойству DOM `element_get_cols`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -8889,7 +8885,7 @@ document\dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_set_element` | — |
+| `element` | `@dom_html_frame_set_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `rows` | `@@dom_string` | Значение, присваиваемое свойству DOM `element_get_rows`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -8920,7 +8916,7 @@ document\dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_frame_set_element` | — |
+| `ele` | `@dom_html_frame_set_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `cols` | `@dom_string` | Значение, присваиваемое свойству DOM `element_set_cols`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -8951,7 +8947,7 @@ document\dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_set_element` | — |
+| `element` | `@dom_html_frame_set_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `rows` | `@dom_string` | Значение, присваиваемое свойству DOM `element_set_rows`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -15648,7 +15644,7 @@ document\dom\libdom\dom_html_options_collection_named_item(input_col input_name 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@dom_html_options_collection` | — |
+| `col` | `@dom_html_options_collection` | Актуальная коллекция элементов option, принадлежащих HTML-элементу select. † |
 
 ```c
 void dom_html_options_collection_ref ( dom_html_options_collection * col )
@@ -15668,7 +15664,7 @@ document\dom\libdom\dom_html_options_collection_ref(input_col)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [html_options_collection.c:214](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L214) · [html_options_collection.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L29)
+Источник: [html_options_collection.c:214](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L214) · [html_options_collection.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L29) · [html_options_collection.c:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_options_collection.c#L214)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -15713,7 +15709,7 @@ document\dom\libdom\dom_html_options_collection_set_length(input_col input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@dom_html_options_collection` | — |
+| `col` | `@dom_html_options_collection` | Актуальная коллекция элементов option, принадлежащих HTML-элементу select. † |
 
 ```c
 void dom_html_options_collection_unref ( dom_html_options_collection * col )
@@ -15733,7 +15729,7 @@ document\dom\libdom\dom_html_options_collection_unref(input_col)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [html_options_collection.c:227](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L227) · [html_options_collection.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L30)
+Источник: [html_options_collection.c:227](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L227) · [html_options_collection.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L30) · [html_options_collection.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_options_collection.c#L227)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -17152,7 +17148,7 @@ document\dom\libdom\dom_html_select_element_get_value(input_ele input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@dom_html_select_element` | Объект DOM, представляющий HTML-элемент select. † |
-| `index` | `int32_t` | — |
+| `index` | `int32_t` | Индекс удаляемого элемента option в select. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19121,7 +19117,7 @@ document\dom\libdom\dom_html_table_element_delete_caption(input_element)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_table_element` | object dom_html_table_element |
-| `index` | `int32_t` | — |
+| `index` | `int32_t` | Индекс удаляемой строки таблицы; допускается специальный индекс последней строки из API. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19141,7 +19137,7 @@ document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [html_table_element.c:903](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L903) · [html_table_element.h:125](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L125)
+Источник: [html_table_element.c:903](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L903) · [html_table_element.h:125](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L125) · [html_table_element.c:903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_table_element.c#L903)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -19663,7 +19659,7 @@ document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
 |---|---|---|
 | `element` | `@dom_html_table_element` | object dom_html_table_element |
 | `index` | `int32_t` | index для вставки строки |
-| `row_out` | `@@dom_html_element` | — |
+| `row_out` | `@@dom_html_element` | Принимает строку или ячейку таблицы, вставленную этой операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19683,7 +19679,7 @@ document\dom\libdom\dom_html_table_element_insert_row(input_element input_index 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [html_table_element.c:730](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L730) · [html_table_element.h:121](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L121)
+Источник: [html_table_element.c:730](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L730) · [html_table_element.h:121](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L121) · [html_table_element.c:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_table_element.c#L730)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -20362,7 +20358,7 @@ document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_a
 |---|---|---|
 | `element` | `@dom_html_table_row_element` | object dom_html_table_row_element |
 | `index` | `int32_t` | index узла ячейки, который необходимо вставить. |
-| `cell` | `@@dom_html_element` | — |
+| `cell` | `@@dom_html_element` | Принимает строку или ячейку таблицы, вставленную этой операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20382,7 +20378,7 @@ document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [html_tablerow_element.c:359](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L359) · [html_tablerow_element.h:64](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L64)
+Источник: [html_tablerow_element.c:359](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L359) · [html_tablerow_element.h:64](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L64) · [html_tablerow_element.c:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_tablerow_element.c#L359)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -20741,7 +20737,7 @@ document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_secti
 |---|---|---|
 | `element` | `@dom_html_table_section_element` | object dom_html_table_section_element |
 | `index` | `int32_t` | index узла строки, который необходимо вставить. |
-| `new_row` | `@@dom_html_element` | — |
+| `new_row` | `@@dom_html_element` | Принимает строку или ячейку таблицы, вставленную этой операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20761,7 +20757,7 @@ document\dom\libdom\dom_html_table_section_element_insert_row(input_element inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [html_tablesection_element.c:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablesection_element.c#L223) · [html_tablesection_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L50)
+Источник: [html_tablesection_element.c:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablesection_element.c#L223) · [html_tablesection_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L50) · [html_tablesection_element.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_tablesection_element.c#L223)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -21728,7 +21724,7 @@ document\dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_u_list_element` | — |
+| `ele` | `@dom_html_u_list_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `type` | `@@dom_string` | Значение свойства DOM `type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -21792,7 +21788,7 @@ document\dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_u_list_element` | — |
+| `ele` | `@dom_html_u_list_element` | HTML-элемент DOM с его атрибутами и положением в дереве документа. † |
 | `type` | `@dom_string` | Значение, присваиваемое свойству DOM `type`. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -21826,7 +21822,7 @@ document\dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
 | `params` | `@dom_hubbub_parser_params` | parameter создания binding |
 | `document` | `@dom_document` | pointer на место получения документа. |
 | `parser` | `@@dom_hubbub_parser` | pointer на местоположение для получения instance. |
-| `fragment` | `@@dom_document_fragment` | — |
+| `fragment` | `@@dom_document_fragment` | Принимает фрагмент документа, создаваемый разборщиком фрагментов. † |
 
 **Тип результата LMX:** `dom_hubbub_error`.
 
@@ -21848,7 +21844,7 @@ document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_documen
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [parser.c:868](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L868) · [parser.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L73) · [parser.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L74)
+Источник: [parser.c:868](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L868) · [parser.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L73) · [parser.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L74) · [parser.c:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/bindings/hubbub/parser.c#L868) · [parser.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/bindings/hubbub/parser.h#L73)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -21993,9 +21989,9 @@ document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@dom_hubbub_parser` | — |
-| `data` | `const_uint8_t_ptr` | — |
-| `length` | `size_t` | — |
+| `parser` | `@dom_hubbub_parser` | Пошаговый разборщик HTML, строящий дерево DOM из поступающих байтов документа. † |
+| `data` | `const_uint8_t_ptr` | Байты исходного HTML, вставляемые в текущий ввод разборщика. † |
+| `length` | `size_t` | Длина вставляемой части HTML-ввода в байтах. † |
 
 **Тип результата LMX:** `dom_hubbub_error`.
 
@@ -22015,7 +22011,7 @@ document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [parser.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L86) · [parser.h:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L87)
+Источник: [parser.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L86) · [parser.h:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L87) · [parser.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/bindings/hubbub/parser.h#L86)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -22100,8 +22096,8 @@ document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
 | `namespace` | `const_char_ptr` | namespace URI элемента документа. |
 | `qname` | `const_char_ptr` | Полное имя элемента документа |
 | `doctype` | `@struct_dom_document_type` | type документа, который нужно создать |
-| `daf` | `dom_events_default_action_fetcher` | — |
-| `daf_ctx` | `@` | — |
+| `daf` | `dom_events_default_action_fetcher` | Обработчик получения действия по умолчанию для события документа. † |
+| `daf_ctx` | `@` | Контекст приложения для обработчика поиска действия события по умолчанию. † |
 | `doc` | `@@struct_dom_document` | pointer на местоположение для получения результата |
 
 **Тип результата LMX:** `dom_exception`.
@@ -22125,7 +22121,7 @@ document\dom\libdom\dom_implementation_create_document(input_impl_type input_nam
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [implementation.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/implementation.c#L123) · [implementation.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/implementation.h#L41)
+Источник: [implementation.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/implementation.c#L123) · [implementation.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/implementation.h#L41) · [implementation.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/implementation.c#L123)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -22396,7 +22392,7 @@ document\dom\libdom\dom_node_append_child(input_node input_new_child input_resul
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `deep` | `native_bool` | — |
+| `deep` | `native_bool` | Признак включения дочерних узлов в клонируемое или импортируемое поддерево. † |
 | `result` | `@@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
 
 **Тип результата LMX:** `dom_exception`.
@@ -22429,7 +22425,7 @@ document\dom\libdom\dom_node_clone_node(input_node input_deep input_result)
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
 | `other` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@uint16_t` | — |
+| `result` | `@uint16_t` | Принимает битовую маску взаимного порядка двух узлов и их вложенности в дереве документа. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -23023,7 +23019,7 @@ document\dom\libdom\dom_node_get_user_data(input_node input_key input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Принимает результат логической проверки DOM, указанной именем этой операции. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -23054,7 +23050,7 @@ document\dom\libdom\dom_node_has_attributes(input_node input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Принимает результат логической проверки DOM, указанной именем этой операции. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -23119,7 +23115,7 @@ document\dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
 | `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Принимает результат логической проверки DOM, указанной именем этой операции. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -23151,7 +23147,7 @@ document\dom\libdom\dom_node_is_default_namespace(input_node input_namespace inp
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
 | `other` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Принимает результат логической проверки DOM, указанной именем этой операции. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -23183,7 +23179,7 @@ document\dom\libdom\dom_node_is_equal(input_node input_other input_result)
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
 | `other` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Принимает результат логической проверки DOM, указанной именем этой операции. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -23216,7 +23212,7 @@ document\dom\libdom\dom_node_is_same(input_node input_other input_result)
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
 | `feature` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `version` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Принимает результат логической проверки DOM, указанной именем этой операции. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -23532,9 +23528,9 @@ document\dom\libdom\dom_node_set_text_content(input_node input_content)
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
 | `key` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `data` | `@` | — |
-| `handler` | `dom_user_data_handler` | — |
-| `result` | `@@` | — |
+| `data` | `@` | Данные приложения, связываемые с этим узлом DOM по переданному ключу. † |
+| `handler` | `dom_user_data_handler` | Обработчик уведомлений об операциях с узлом, затрагивающих связанные данные приложения. † |
+| `result` | `@@` | Принимает значение данных приложения, ранее связанное с этим узлом и ключом. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -24506,7 +24502,7 @@ document\dom\libdom\dom_string_unref(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `@struct_dom_text` | — |
+| `text` | `@struct_dom_text` | Текстовый узел DOM с символьными данными и связями с соседними узлами дерева документа. † |
 | `result` | `@native_bool` | Значение свойства DOM `is_element_content_whitespace`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -24537,7 +24533,7 @@ document\dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `@struct_dom_text` | — |
+| `text` | `@struct_dom_text` | Текстовый узел DOM с символьными данными и связями с соседними узлами дерева документа. † |
 | `result` | `@@dom_string` | Значение свойства DOM `whole_text`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
@@ -24568,9 +24564,9 @@ document\dom\libdom\dom_text_get_whole_text(input_text input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `@struct_dom_text` | — |
+| `text` | `@struct_dom_text` | Текстовый узел DOM с символьными данными и связями с соседними узлами дерева документа. † |
 | `content` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `result` | `@@struct_dom_text` | — |
+| `result` | `@@struct_dom_text` | Принимает текстовый узел, полученный после замены группы смежных текстовых узлов. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -24600,9 +24596,9 @@ document\dom\libdom\dom_text_replace_whole_text(input_text input_content input_r
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `@struct_dom_text` | — |
-| `offset` | `uint32_t` | — |
-| `result` | `@@struct_dom_text` | — |
+| `text` | `@struct_dom_text` | Текстовый узел DOM с символьными данными и связями с соседними узлами дерева документа. † |
+| `offset` | `uint32_t` | Позиция в символьных данных DOM, с которой начинается текстовая операция. † |
+| `result` | `@@struct_dom_text` | Принимает новый текстовый узел с частью после позиции разделения. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -24621,8 +24617,6 @@ document\dom\libdom\dom_text_split_text(input_text input_offset input_result)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [text.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/text.h#L33)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -24667,7 +24661,7 @@ document\dom\libdom\dom_tokenlist_add(input_list input_value)
 |---|---|---|
 | `list` | `@struct_dom_tokenlist` | Список токенов атрибута DOM. † |
 | `value` | `@struct_dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
-| `contains` | `@native_bool` | — |
+| `contains` | `@native_bool` | Принимает признак наличия запрошенного токена в списке. † |
 
 **Тип результата LMX:** `dom_exception`.
 

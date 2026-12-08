@@ -16,7 +16,7 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `array` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `operation` | `const_char_ptr_const` | — |
+| `operation` | `const_char_ptr_const` | Имя операции JSON Patch, например add, remove либо replace. † |
 | `path` | `const_char_ptr_const` | JSON Pointer, указывающий место изменения операцией исправления. † |
 | `value` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
@@ -274,7 +274,7 @@ document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `pointer` | `const_char_ptr` | — |
+| `pointer` | `const_char_ptr` | Путь JSON Pointer, определяющий значение внутри документа. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -307,7 +307,7 @@ document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `pointer` | `const_char_ptr` | — |
+| `pointer` | `const_char_ptr` | Путь JSON Pointer, определяющий значение внутри документа. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -460,7 +460,7 @@ document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -491,8 +491,8 @@ document\json\cjson\AddArrayToObject(input_object input_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | — |
-| `boolean` | `const_cJSON_bool` | — |
+| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
+| `boolean` | `const_cJSON_bool` | Логическое значение, представляемое создаваемым узлом JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -523,7 +523,7 @@ document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -778,7 +778,7 @@ document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -811,8 +811,8 @@ document\json\cjson\AddNullToObject(input_object input_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | — |
-| `number` | `const_double` | — |
+| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
+| `number` | `const_double` | Числовое значение, сохраняемое в числовом узле JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -863,7 +863,7 @@ document\json\cjson\AddNumberToObject(input_object input_name input_number)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -894,8 +894,8 @@ document\json\cjson\AddObjectToObject(input_object input_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | — |
-| `raw` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
+| `raw` | `const_char_ptr_const` | Уже сериализованный фрагмент JSON, сохраняемый без разбора и экранирования. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -926,7 +926,7 @@ document\json\cjson\AddRawToObject(input_object input_name input_raw)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
 | `string` | `const_char_ptr_const` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
@@ -978,7 +978,7 @@ document\json\cjson\AddStringToObject(input_object input_name input_string)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | — |
+| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1010,7 +1010,7 @@ document\json\cjson\AddTrueToObject(input_object input_name)
 |---|---|---|
 | `a` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `b` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `case_sensitive` | `const_cJSON_bool` | — |
+| `case_sensitive` | `const_cJSON_bool` | Ненулевое значение сравнивает имена полей объектов с учётом регистра. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -1122,7 +1122,7 @@ document\json\cjson\CreateArrayReference(input_child)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `boolean` | `cJSON_bool` | — |
+| `boolean` | `cJSON_bool` | Логическое значение, представляемое создаваемым узлом JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1142,8 +1142,6 @@ document\json\cjson\CreateBool(input_boolean)
 
 Источник: [cJSON.h:204](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L204)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateBool](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L204)
 
 
@@ -1154,8 +1152,8 @@ document\json\cjson\CreateBool(input_boolean)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numbers` | `const_double_ptr` | — |
-| `count` | `int` | — |
+| `numbers` | `const_double_ptr` | Входной числовой массив для копирования в числовые элементы JSON. † |
+| `count` | `int` | Число входных элементов для включения в массив JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1174,8 +1172,6 @@ document\json\cjson\CreateDoubleArray(input_numbers input_count)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cJSON.h:224](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L224)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateDoubleArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L224)
 
@@ -1217,8 +1213,8 @@ document\json\cjson\CreateFalse()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numbers` | `const_float_ptr` | — |
-| `count` | `int` | — |
+| `numbers` | `const_float_ptr` | Входной числовой массив для копирования в числовые элементы JSON. † |
+| `count` | `int` | Число входных элементов для включения в массив JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1238,8 +1234,6 @@ document\json\cjson\CreateFloatArray(input_numbers input_count)
 
 Источник: [cJSON.h:223](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L223)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateFloatArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L223)
 
 
@@ -1250,8 +1244,8 @@ document\json\cjson\CreateFloatArray(input_numbers input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numbers` | `const_int_ptr` | — |
-| `count` | `int` | — |
+| `numbers` | `const_int_ptr` | Входной числовой массив для копирования в числовые элементы JSON. † |
+| `count` | `int` | Число входных элементов для включения в массив JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1333,7 +1327,7 @@ document\json\cjson\CreateNull()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num` | `double` | — |
+| `num` | `double` | Числовое значение, сохраняемое в числовом узле JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1352,8 +1346,6 @@ document\json\cjson\CreateNumber(input_num)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cJSON.h:205](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L205)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateNumber](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L205)
 
@@ -1447,7 +1439,7 @@ document\json\cjson\CreateObjectReference(input_child)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `raw` | `const_char_ptr` | — |
+| `raw` | `const_char_ptr` | Уже сериализованный фрагмент JSON, сохраняемый без разбора и экранирования. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1529,8 +1521,8 @@ document\json\cjson\CreateString(input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strings` | `const_char_ptr_const_ptr` | — |
-| `count` | `int` | — |
+| `strings` | `const_char_ptr_const_ptr` | Входной массив строк для копирования в строковые элементы JSON. † |
+| `count` | `int` | Число входных элементов для включения в массив JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1569,8 +1561,6 @@ document\json\cjson\CreateStringArray(input_strings input_count)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cJSON.h:225](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L225) · [test.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L185)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateStringArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L225)
 
@@ -1695,7 +1685,7 @@ document\json\cjson\Delete(input_item)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `array` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `which` | `int` | — |
+| `which` | `int` | Позиция элемента массива JSON для доступа либо изменения, начиная с нуля. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromArray ( cJSON * array , int which )
@@ -1782,7 +1772,7 @@ document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `array` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `which` | `int` | — |
+| `which` | `int` | Позиция элемента массива JSON для доступа либо изменения, начиная с нуля. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1908,7 +1898,7 @@ document\json\cjson\DetachItemViaPointer(input_parent input_item)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `item` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `recurse` | `cJSON_bool` | — |
+| `recurse` | `cJSON_bool` | Ненулевое значение рекурсивно копирует дочерние узлы вместе с выбранным узлом. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1941,7 +1931,7 @@ document\json\cjson\Duplicate(input_item input_recurse)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `array` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `index` | `int` | — |
+| `index` | `int` | Позиция элемента массива JSON для доступа либо изменения, начиная с нуля. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -2192,7 +2182,7 @@ document\json\cjson\HasObjectItem(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hooks` | `@cJSON_Hooks` | — |
+| `hooks` | `@cJSON_Hooks` | Пара обработчиков выделения и освобождения памяти cJSON. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )
@@ -2223,7 +2213,7 @@ document\json\cjson\InitHooks(input_hooks)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `array` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `which` | `int` | — |
+| `which` | `int` | Позиция элемента массива JSON для доступа либо изменения, начиная с нуля. † |
 | `newitem` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
@@ -2558,7 +2548,7 @@ document\json\cjson\IsTrue(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@char` | — |
+| `json` | `@char` | Изменяемый текст JSON, из которого на месте удаляются незначащие пробелы и поддерживаемые комментарии. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_Minify ( char * json )
@@ -2588,7 +2578,7 @@ document\json\cjson\Minify(input_json)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Входной текст JSON для разбора в дерево значений. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -2620,8 +2610,8 @@ document\json\cjson\Parse(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
-| `buffer_length` | `size_t` | — |
+| `value` | `const_char_ptr` | Входной текст JSON для разбора в дерево значений. † |
+| `buffer_length` | `size_t` | Число доступных байтов входного буфера JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -2641,8 +2631,6 @@ document\json\cjson\ParseWithLength(input_value input_buffer_length)
 
 Источник: [cJSON.h:155](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L155)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ParseWithLength](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L155)
 
 
@@ -2653,10 +2641,10 @@ document\json\cjson\ParseWithLength(input_value input_buffer_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
-| `buffer_length` | `size_t` | — |
-| `return_parse_end` | `const_char_ptr_ptr` | — |
-| `require_null_terminated` | `cJSON_bool` | — |
+| `value` | `const_char_ptr` | Входной текст JSON для разбора в дерево значений. † |
+| `buffer_length` | `size_t` | Число доступных байтов входного буфера JSON. † |
+| `return_parse_end` | `const_char_ptr_ptr` | Принимает позицию после разобранного значения либо позицию ошибки при неудаче. † |
+| `require_null_terminated` | `cJSON_bool` | Ненулевое значение требует завершающего нуля после разобранного значения JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -2676,8 +2664,6 @@ document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_re
 
 Источник: [cJSON.h:159](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L159)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ParseWithLengthOpts](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L159)
 
 
@@ -2688,9 +2674,9 @@ document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_re
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
-| `return_parse_end` | `const_char_ptr_ptr` | — |
-| `require_null_terminated` | `cJSON_bool` | — |
+| `value` | `const_char_ptr` | Входной текст JSON для разбора в дерево значений. † |
+| `return_parse_end` | `const_char_ptr_ptr` | Принимает позицию после разобранного значения либо позицию ошибки при неудаче. † |
+| `require_null_terminated` | `cJSON_bool` | Ненулевое значение требует завершающего нуля после разобранного значения JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -2775,8 +2761,8 @@ document\json\cjson\Print(input_item)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `item` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `prebuffer` | `int` | — |
-| `fmt` | `cJSON_bool` | — |
+| `prebuffer` | `int` | Начальная оценка вместимости выходного буфера в байтах до автоматического расширения. † |
+| `fmt` | `cJSON_bool` | Ненулевое значение запрашивает форматированный вывод с отступами и пробелами. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2809,9 +2795,9 @@ document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `item` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `buffer` | `@char` | — |
-| `length` | `const_int` | — |
-| `format` | `const_cJSON_bool` | — |
+| `buffer` | `@char` | Предоставленный вызывающим кодом буфер для сериализованного текста JSON. † |
+| `length` | `const_int` | Вместимость предоставленного выходного буфера в байтах. † |
+| `format` | `const_cJSON_bool` | Ненулевое значение запрашивает читаемый вывод с отступами. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2896,7 +2882,7 @@ document\json\cjson\PrintUnformatted(input_item)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `array` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `which` | `int` | — |
+| `which` | `int` | Позиция элемента массива JSON для доступа либо изменения, начиная с нуля. † |
 | `newitem` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
@@ -3024,7 +3010,7 @@ document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacem
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `number` | `double` | — |
+| `number` | `double` | Числовое значение, сохраняемое в числовом узле JSON. † |
 
 **Тип результата LMX:** `double`.
 
@@ -3057,7 +3043,7 @@ document\json\cjson\SetNumberHelper(input_object input_number)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `valuestring` | `const_char_ptr` | — |
+| `valuestring` | `const_char_ptr` | Новое строковое значение для копирования в существующий строковый узел JSON. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -3138,7 +3124,7 @@ document\json\cjson\Version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@` | — |
+| `object` | `@` | Память настроенного выделителя cJSON для освобождения. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_free ( void * object )
@@ -3156,8 +3142,6 @@ document\json\cjson\free(input_object)
 
 Источник: [cJSON.h:300](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L300)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_free](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L300)
 
 
@@ -3168,7 +3152,7 @@ document\json\cjson\free(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Число байтов, запрашиваемых у настроенного выделителя cJSON. † |
 
 **Тип результата LMX:** `@`.
 

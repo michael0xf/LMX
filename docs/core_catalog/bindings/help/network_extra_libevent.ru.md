@@ -16,7 +16,7 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Соединение с буферизованным вводом-выводом, буферами чтения и записи и обработчиками. † |
-| `g` | `@struct_bufferevent_rate_limit_group` | — |
+| `g` | `@struct_bufferevent_rate_limit_group` | Общая группа пропускной способности с бюджетами токенов чтения и записи и суммарными счётчиками буферизованных соединений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -127,7 +127,7 @@ net\event\libevent\bufferevent_decref(input_bufev)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Соединение с буферизованным вводом-выводом, буферами чтения и записи и обработчиками. † |
-| `decr` | `ev_ssize_t` | — |
+| `decr` | `ev_ssize_t` | Число байтов, вычитаемых из выбранного бюджета токенов чтения или записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -158,7 +158,7 @@ net\event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Соединение с буферизованным вводом-выводом, буферами чтения и записи и обработчиками. † |
-| `decr` | `ev_ssize_t` | — |
+| `decr` | `ev_ssize_t` | Число байтов, вычитаемых из выбранного бюджета токенов чтения или записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1136,7 +1136,7 @@ net\event\libevent\bufferevent_openssl_get_ssl(input_bufev)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Соединение с буферизованным вводом-выводом, буферами чтения и записи и обработчиками. † |
-| `allow_dirty_shutdown` | `int` | — |
+| `allow_dirty_shutdown` | `int` | Признак трактовки закрытия TLS без close-notify как обычного завершения. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_openssl_set_allow_dirty_shutdown ( struct bufferevent * bev , int allow_dirty_shutdown )
@@ -1303,8 +1303,8 @@ net\event\libevent\bufferevent_priority_set(input_bufev input_pri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
-| `arg2` | `ev_ssize_t` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Общая группа пропускной способности с бюджетами токенов чтения и записи и суммарными счётчиками буферизованных соединений. † |
+| `arg2` | `ev_ssize_t` | Число байтов, вычитаемых из выбранного бюджета токенов чтения или записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1322,9 +1322,7 @@ net\event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bufferevent.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L977) · [bufferevent.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L991)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [bufferevent.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L977) · [bufferevent.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L991) · [bufferevent_ratelim.c:1025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L1025)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -1336,8 +1334,8 @@ net\event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
-| `arg2` | `ev_ssize_t` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Общая группа пропускной способности с бюджетами токенов чтения и записи и суммарными счётчиками буферизованных соединений. † |
+| `arg2` | `ev_ssize_t` | Число байтов, вычитаемых из выбранного бюджета токенов чтения или записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1355,9 +1353,7 @@ net\event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bufferevent.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L994)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [bufferevent.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L994) · [bufferevent_ratelim.c:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L1045)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -1369,7 +1365,7 @@ net\event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Общая группа пропускной способности с бюджетами токенов чтения и записи и суммарными счётчиками буферизованных соединений. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_free ( struct bufferevent_rate_limit_group * )
@@ -1387,7 +1383,7 @@ net\event\libevent\bufferevent_rate_limit_group_free(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bufferevent.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L862) · [bufferevent.h:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L867)
+Источник: [bufferevent.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L862) · [bufferevent.h:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L867) · [bufferevent_ratelim.c:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L724)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -1399,7 +1395,7 @@ net\event\libevent\bufferevent_rate_limit_group_free(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Общая группа пропускной способности с бюджетами токенов чтения и записи и суммарными счётчиками буферизованных соединений. † |
 
 **Тип результата LMX:** `ev_ssize_t`.
 
@@ -1419,7 +1415,7 @@ net\event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bufferevent_ratelim.c:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L942) · [bufferevent.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L940) · [bufferevent.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L950)
+Источник: [bufferevent_ratelim.c:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L942) · [bufferevent.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L940) · [bufferevent.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L950) · [bufferevent_ratelim.c:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L945)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -1431,9 +1427,9 @@ net\event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `grp` | `@struct_bufferevent_rate_limit_group` | — |
-| `total_read_out` | `@ev_uint64_t` | — |
-| `total_written_out` | `@ev_uint64_t` | — |
+| `grp` | `@struct_bufferevent_rate_limit_group` | Общая группа пропускной способности с бюджетами токенов чтения и записи и суммарными счётчиками буферизованных соединений. † |
+| `total_read_out` | `@ev_uint64_t` | Принимает суммарное число байтов, прочитанных группой ограничения скорости. † |
+| `total_written_out` | `@ev_uint64_t` | Принимает суммарное число байтов, записанных группой ограничения скорости. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_get_totals ( struct bufferevent_rate_limit_group * grp , ev_uint64_t * total_read_out , ev_uint64_t * total_written_out )
@@ -1465,7 +1461,7 @@ net\event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Общая группа пропускной способности с бюджетами токенов чтения и записи и суммарными счётчиками буферизованных соединений. † |
 
 **Тип результата LMX:** `ev_ssize_t`.
 
@@ -1485,7 +1481,7 @@ net\event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bufferevent_ratelim.c:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L955) · [bufferevent.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L953)
+Источник: [bufferevent_ratelim.c:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L955) · [bufferevent.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L953) · [bufferevent_ratelim.c:958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L958)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -1530,7 +1526,7 @@ net\event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `grp` | `@struct_bufferevent_rate_limit_group` | — |
+| `grp` | `@struct_bufferevent_rate_limit_group` | Общая группа пропускной способности с бюджетами токенов чтения и записи и суммарными счётчиками буферизованных соединений. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_reset_totals ( struct bufferevent_rate_limit_group * grp )
@@ -1562,8 +1558,8 @@ net\event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
-| `arg2` | `@const_struct_ev_token_bucket_cfg` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Общая группа пропускной способности с бюджетами токенов чтения и записи и суммарными счётчиками буферизованных соединений. † |
+| `arg2` | `@const_struct_ev_token_bucket_cfg` | Настройки token bucket со скоростями чтения и записи, пределами всплесков и интервалом пополнения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1585,7 +1581,7 @@ net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bufferevent.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L832) · [bufferevent.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L838)
+Источник: [bufferevent.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L832) · [bufferevent.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L838) · [bufferevent_ratelim.c:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L672)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -1597,8 +1593,8 @@ net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
-| `arg2` | `size_t` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Общая группа пропускной способности с бюджетами токенов чтения и записи и суммарными счётчиками буферизованных соединений. † |
+| `arg2` | `size_t` | Минимальная доля пропускной способности на соединение в группе ограничения, в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1624,7 +1620,7 @@ net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_a
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [bufferevent.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L842) · [bufferevent.h:859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L859)
+Источник: [bufferevent.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L842) · [bufferevent.h:859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L859) · [bufferevent_ratelim.c:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L703)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -1738,7 +1734,7 @@ net\event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Соединение с буферизованным вводом-выводом, буферами чтения и записи и обработчиками. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Максимальное число байтов одной базовой операции чтения или записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1775,7 +1771,7 @@ net\event\libevent\bufferevent_set_max_single_read(input_bev input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Соединение с буферизованным вводом-выводом, буферами чтения и записи и обработчиками. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Максимальное число байтов одной базовой операции чтения или записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1812,7 +1808,7 @@ net\event\libevent\bufferevent_set_max_single_write(input_bev input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Соединение с буферизованным вводом-выводом, буферами чтения и записи и обработчиками. † |
-| `cfg` | `@struct_ev_token_bucket_cfg` | — |
+| `cfg` | `@struct_ev_token_bucket_cfg` | Настройки token bucket со скоростями чтения и записи, пределами всплесков и интервалом пополнения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2035,8 +2031,8 @@ net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowma
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@struct_bufferevent` | Соединение с буферизованным вводом-выводом, буферами чтения и записи и обработчиками. † |
-| `arg2` | `@const_struct_sockaddr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `@const_struct_sockaddr` | Удалённый адрес сокета буферизованного соединения. † |
+| `arg3` | `int` | Размер переданной структуры адреса сокета в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2076,7 +2072,7 @@ net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
 |---|---|---|
 | `arg1` | `@struct_bufferevent` | Соединение с буферизованным вводом-выводом, буферами чтения и записи и обработчиками. † |
 | `arg2` | `@struct_evdns_base` | Контекст асинхронного разрешения DNS-имён. † |
-| `arg3` | `int` | — |
+| `arg3` | `int` | Семейство адресов для разрешения имени узла. † |
 | `arg4` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
 | `arg5` | `int` | Номер сетевого порта конечной точки. † |
 
@@ -2223,7 +2219,7 @@ net\event\libevent\bufferevent_ssl_renegotiate(input_bev)
 |---|---|---|
 | `bufev` | `@struct_bufferevent` | object буферного события |
 | `iotype` | `short` | либо EV_READ, либо EV_WRITE, либо оба. |
-| `options` | `int` | — |
+| `options` | `int` | Параметры вызова обработчика, включая отложенный вызов, если он выбран. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_trigger ( struct bufferevent * bufev , short iotype , int options )
@@ -2257,7 +2253,7 @@ net\event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
 |---|---|---|
 | `bufev` | `@struct_bufferevent` | object буферного события |
 | `what` | `short` | flag для передачи в callback события |
-| `options` | `int` | — |
+| `options` | `int` | Параметры вызова обработчика, включая отложенный вызов, если он выбран. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_trigger_event ( struct bufferevent * bufev , short what , int options )
@@ -2392,7 +2388,7 @@ net\event\libevent\bufferevent_write_buffer(input_bufev input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `@struct_ev_token_bucket_cfg` | — |
+| `cfg` | `@struct_ev_token_bucket_cfg` | Настройки token bucket со скоростями чтения и записи, пределами всплесков и интервалом пополнения. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void ev_token_bucket_cfg_free ( struct ev_token_bucket_cfg * cfg )
@@ -3186,9 +3182,9 @@ net\event\libevent\evbuffer_expand(input_buf input_datlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seg` | `@struct_evbuffer_file_segment` | — |
-| `cb` | `evbuffer_file_segment_cleanup_cb` | — |
-| `arg` | `@` | — |
+| `seg` | `@struct_evbuffer_file_segment` | Область файла, на которую ссылается буфер событий, со смещением, длиной и состоянием очистки. † |
+| `cb` | `evbuffer_file_segment_cleanup_cb` | Обработчик, вызываемый, когда указанный участок файла больше не нужен. † |
+| `arg` | `@` | Контекст приложения для обработчика очистки участка файла. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_add_cleanup_cb ( struct evbuffer_file_segment * seg , evbuffer_file_segment_cleanup_cb cb , void * arg )
@@ -3220,7 +3216,7 @@ net\event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seg` | `@struct_evbuffer_file_segment` | — |
+| `seg` | `@struct_evbuffer_file_segment` | Область файла, на которую ссылается буфер событий, со смещением, длиной и состоянием очистки. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_free ( struct evbuffer_file_segment * seg )
@@ -3889,8 +3885,8 @@ net\event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buffer` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `cb` | `evbuffer_cb_func` | — |
-| `cbarg` | `@` | — |
+| `cb` | `evbuffer_cb_func` | Ранее зарегистрированный обработчик изменения буфера для удаления. † |
+| `cbarg` | `@` | Зарегистрированный контекст обработчика, используемый вместе с функцией для поиска записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3923,7 +3919,7 @@ net\event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buffer` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `ent` | `@struct_evbuffer_cb_entry` | — |
+| `ent` | `@struct_evbuffer_cb_entry` | Запись зарегистрированного обработчика изменения буфера событий. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4520,7 +4516,7 @@ net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags 
 | `ptr` | `@` | Предоставленный пользователем pointer для callback. |
 | `flags` | `uint` | Любое количество flag LEV_OPT_*. |
 | `backlog` | `int` | Передается в вызов Listen() для определения длины допустимого отставания соединения.  Установите значение -1 для разумного значения по умолчанию. |
-| `sa` | `@const_struct_sockaddr` | — |
+| `sa` | `@const_struct_sockaddr` | Локальный адрес сокета для приёма входящих соединений. † |
 | `socklen` | `int` | Длина адреса. |
 
 **Тип результата LMX:** `@struct_evconnlistener`.
@@ -4554,8 +4550,8 @@ net\event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_f
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `lev` | `@struct_evconnlistener` | Объект прослушивания и приёма входящих сетевых соединений. † |
-| `cb` | `evconnlistener_cb` | — |
-| `arg` | `@` | — |
+| `cb` | `evconnlistener_cb` | Обработчик каждого вновь принятого соединения. † |
+| `arg` | `@` | Контекст приложения для обработчика приёма соединения. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evconnlistener_set_cb ( struct evconnlistener * lev , evconnlistener_cb cb , void * arg )
@@ -4586,7 +4582,7 @@ net\event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `lev` | `@struct_evconnlistener` | Объект прослушивания и приёма входящих сетевых соединений. † |
-| `errorcb` | `evconnlistener_errorcb` | — |
+| `errorcb` | `evconnlistener_errorcb` | Обработчик уведомления об ошибках слушателя соединений. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evconnlistener_set_error_cb ( struct evconnlistener * lev , evconnlistener_errorcb errorcb )
@@ -4616,9 +4612,9 @@ net\event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `socket` | `evutil_socket_t` | — |
-| `flags` | `int` | — |
-| `callback` | `evdns_request_callback_fn_type` | — |
+| `socket` | `evutil_socket_t` | Сокет UDP, на котором DNS-сервер принимает запросы. † |
+| `flags` | `int` | Флаги настройки DNS-сервера или записи, определённые для этой операции DNS в libevent. † |
+| `callback` | `evdns_request_callback_fn_type` | Обработчик DNS-запросов, полученных серверным сокетом. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `@struct_evdns_server_port`.
@@ -4904,7 +4900,7 @@ net\event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `base` | `@struct_evdns_base` | Контекст асинхронного разрешения DNS-имён. † |
-| `hosts_fname` | `const_char_ptr` | — |
+| `hosts_fname` | `const_char_ptr` | Путь локального файла hosts для загрузки соответствий имён и адресов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4985,7 +4981,7 @@ net\event\libevent\evdns_base_nameserver_add(input_base input_address)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `base` | `@struct_evdns_base` | evdns_base, к которому можно применить эту операцию |
-| `ip_as_string` | `const_char_ptr` | — |
+| `ip_as_string` | `const_char_ptr` | Текстовый IP-адрес DNS-сервера с необязательным явным портом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5031,9 +5027,9 @@ net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `base` | `@struct_evdns_base` | Контекст асинхронного разрешения DNS-имён. † |
-| `sa` | `@const_struct_sockaddr` | — |
-| `len` | `ev_socklen_t` | — |
-| `flags` | `uint` | — |
+| `sa` | `@const_struct_sockaddr` | Адрес сокета DNS-сервера для добавления в резолвер. † |
+| `len` | `ev_socklen_t` | Размер структуры адреса сокета DNS-сервера в байтах. † |
+| `flags` | `uint` | Флаги настройки DNS-сервера или записи, определённые для этой операции DNS в libevent. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5066,7 +5062,7 @@ net\event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `event_base` | `@struct_event_base` | база событий для связи DNS-клиента с |
-| `initialize_nameservers` | `int` | — |
+| `initialize_nameservers` | `int` | Признак загрузки системных настроек DNS-серверов при создании базы DNS. † |
 
 **Тип результата LMX:** `@struct_evdns_base`.
 
@@ -5553,7 +5549,7 @@ net\event\libevent\evdns_clear_nameservers_and_suspend()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `port` | `@struct_evdns_server_port` | — |
+| `port` | `@struct_evdns_server_port` | Слушающий конец DNS-сервера с сокетом и обработчиком запросов. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_close_server_port ( struct evdns_server_port * port )
@@ -5716,11 +5712,11 @@ net\event\libevent\evdns_get_global_base()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dns_base` | `@struct_evdns_base` | Контекст асинхронного разрешения DNS-имён. † |
-| `nodename` | `const_char_ptr` | — |
-| `servname` | `const_char_ptr` | — |
-| `hints_in` | `@const_struct_evutil_addrinfo` | — |
-| `cb` | `evdns_getaddrinfo_cb` | — |
-| `arg` | `@` | — |
+| `nodename` | `const_char_ptr` | Имя узла либо числовой адрес узла для разрешения. † |
+| `servname` | `const_char_ptr` | Имя сервиса либо текстовый номер порта для разрешения у запрошенного узла. † |
+| `hints_in` | `@const_struct_evutil_addrinfo` | Ограничения разрешения адресов: семейство адресов, тип сокета, протокол и флаги разрешения. † |
+| `cb` | `evdns_getaddrinfo_cb` | Обработчик завершённого асинхронного результата разрешения адресов. † |
+| `arg` | `@` | Контекст приложения для обработчика разрешения адресов. † |
 
 **Тип результата LMX:** `@struct_evdns_getaddrinfo_request`.
 
@@ -5762,7 +5758,7 @@ net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servnam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `@struct_evdns_getaddrinfo_request` | — |
+| `req` | `@struct_evdns_getaddrinfo_request` | Ожидающий асинхронный запрос разрешения имени узла и сервиса. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_getaddrinfo_cancel ( struct evdns_getaddrinfo_request * req )
@@ -5867,7 +5863,7 @@ net\event\libevent\evdns_nameserver_add(input_address)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip_as_string` | `const_char_ptr` | — |
+| `ip_as_string` | `const_char_ptr` | Текстовый IP-адрес DNS-сервера с необязательным явным портом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6235,10 +6231,10 @@ net\event\libevent\evdns_search_ndots_set(input_ndots)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Входящий DNS-запрос, обрабатываемый серверным обработчиком. † |
-| `name` | `const_char_ptr` | — |
-| `n` | `int` | — |
-| `addrs` | `const_void_ptr` | — |
-| `ttl` | `int` | — |
+| `name` | `const_char_ptr` | DNS-имя владельца записи ответа. † |
+| `n` | `int` | Число IP-адресов в DNS-ответе. † |
+| `addrs` | `const_void_ptr` | Массив двоичных адресов IPv4/IPv6, возвращаемых в DNS-ответе. † |
+| `ttl` | `int` | Время жизни в секундах, присоединяемое к записи DNS-ответа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6271,10 +6267,10 @@ net\event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Входящий DNS-запрос, обрабатываемый серверным обработчиком. † |
-| `name` | `const_char_ptr` | — |
-| `n` | `int` | — |
-| `addrs` | `const_void_ptr` | — |
-| `ttl` | `int` | — |
+| `name` | `const_char_ptr` | DNS-имя владельца записи ответа. † |
+| `n` | `int` | Число IP-адресов в DNS-ответе. † |
+| `addrs` | `const_void_ptr` | Массив двоичных адресов IPv4/IPv6, возвращаемых в DNS-ответе. † |
+| `ttl` | `int` | Время жизни в секундах, присоединяемое к записи DNS-ответа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6307,9 +6303,9 @@ net\event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Входящий DNS-запрос, обрабатываемый серверным обработчиком. † |
-| `name` | `const_char_ptr` | — |
-| `cname` | `const_char_ptr` | — |
-| `ttl` | `int` | — |
+| `name` | `const_char_ptr` | DNS-имя владельца записи ответа. † |
+| `cname` | `const_char_ptr` | Каноническое DNS-имя цели записи CNAME. † |
+| `ttl` | `int` | Время жизни в секундах, присоединяемое к записи DNS-ответа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6342,10 +6338,10 @@ net\event\libevent\evdns_server_request_add_cname_reply(input_req input_name inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Входящий DNS-запрос, обрабатываемый серверным обработчиком. † |
-| `in` | `@struct_in_addr` | — |
-| `inaddr_name` | `const_char_ptr` | — |
+| `in` | `@struct_in_addr` | IPv4-адрес, для которого строится обратный ответ PTR. † |
+| `inaddr_name` | `const_char_ptr` | Имя обратного DNS, переданное для ответа PTR. † |
 | `hostname` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
-| `ttl` | `int` | — |
+| `ttl` | `int` | Время жизни в секундах, присоединяемое к записи DNS-ответа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6378,14 +6374,14 @@ net\event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Входящий DNS-запрос, обрабатываемый серверным обработчиком. † |
-| `section` | `int` | — |
-| `name` | `const_char_ptr` | — |
-| `type` | `int` | — |
-| `dns_class` | `int` | — |
-| `ttl` | `int` | — |
+| `section` | `int` | Раздел DNS-ответа, в который вставляется запись. † |
+| `name` | `const_char_ptr` | DNS-имя владельца записи ответа. † |
+| `type` | `int` | Тип ресурсной записи DNS вставляемого ответа. † |
+| `dns_class` | `int` | Класс DNS вставляемого ответа. † |
+| `ttl` | `int` | Время жизни в секундах, присоединяемое к записи DNS-ответа. † |
 | `datalen` | `int` | Длина или размер данных, на которые ссылается `data`. † |
-| `is_name` | `int` | — |
-| `data` | `const_char_ptr` | — |
+| `is_name` | `int` | Признак кодирования полезных данных записи как DNS-имени. † |
+| `data` | `const_char_ptr` | Полезные данные выбранного типа DNS-записи для включения в ответ. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6454,8 +6450,8 @@ net\event\libevent\evdns_server_request_drop(input_req)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Входящий DNS-запрос, обрабатываемый серверным обработчиком. † |
-| `sa` | `@struct_sockaddr` | — |
-| `addr_len` | `int` | — |
+| `sa` | `@struct_sockaddr` | Место записи адреса сокета отправителя DNS-запроса. † |
+| `addr_len` | `int` | Вместимость целевого буфера адреса сокета в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6490,7 +6486,7 @@ net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Входящий DNS-запрос, обрабатываемый серверным обработчиком. † |
-| `err` | `int` | — |
+| `err` | `int` | Код ошибки или состояния DNS-ответа для отправки запрашивающему. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6525,7 +6521,7 @@ net\event\libevent\evdns_server_request_respond(input_req input_err)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Входящий DNS-запрос, обрабатываемый серверным обработчиком. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Флаги настройки DNS-сервера или записи, определённые для этой операции DNS в libevent. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_server_request_set_flags ( struct evdns_server_request * req , int flags )
@@ -6627,7 +6623,7 @@ net\event\libevent\evdns_set_option(input_option input_val input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `evdns_set_random_bytes_fn_fn_callback` | — |
+| `fn` | `evdns_set_random_bytes_fn_fn_callback` | Генератор случайных байтов для рандомизации DNS-запросов. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_set_random_bytes_fn ( void ( * fn ) ( char * , size_t ) )
@@ -6802,10 +6798,10 @@ net\event\libevent\add(input_ev input_timeout)
 |---|---|---|
 | `arg1` | `@struct_event` | Зарегистрированное событие с условиями срабатывания и состоянием обработчика. † |
 | `arg2` | `@struct_event_base` | Экземпляр цикла обработки зарегистрированных событий. † |
-| `arg3` | `evutil_socket_t` | — |
-| `arg4` | `short` | — |
-| `arg5` | `event_callback_fn` | — |
-| `arg6` | `@` | — |
+| `arg3` | `evutil_socket_t` | Дескриптор сокета или номер сигнала, связанный с событием. † |
+| `arg4` | `short` | Регистрируемые флаги чтения, записи, сигнала и постоянства события. † |
+| `arg5` | `event_callback_fn` | Обработчик, вызываемый при активации назначенного события. † |
+| `arg6` | `@` | Контекст приложения для обработчика назначенного события. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6886,7 +6882,7 @@ net\event\libevent\base_active_by_fd(input_base input_fd input_events)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `base` | `@struct_event_base` | event_base, на котором активируются события. |
-| `sig` | `int` | — |
+| `sig` | `int` | Номер сигнала, зарегистрированные события которого следует активировать. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_base_active_by_signal ( struct event_base * base , int sig )
@@ -7128,8 +7124,8 @@ net\event\libevent\base_get_features(input_base)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Экземпляр цикла обработки зарегистрированных событий. † |
-| `arg2` | `uint` | — |
-| `arg3` | `int` | — |
+| `arg2` | `uint` | Маска категорий зарегистрированных, активных или виртуальных событий для подсчёта. † |
+| `arg3` | `int` | Признак сброса записанного максимума после запроса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7228,7 +7224,7 @@ net\event\libevent\base_get_npriorities(input_eb)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Экземпляр цикла обработки зарегистрированных событий. † |
-| `arg2` | `uint` | — |
+| `arg2` | `uint` | Маска категорий зарегистрированных, активных или виртуальных событий для подсчёта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7299,7 +7295,7 @@ net\event\libevent\base_get_running_event(input_base)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `base` | `@struct_event_base` | Экземпляр цикла обработки зарегистрированных событий. † |
-| `tv` | `@struct_timeval` | — |
+| `tv` | `@struct_timeval` | Принимает кэшированное время часов реального времени цикла событий. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7410,7 +7406,7 @@ net\event\libevent\base_got_exit(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `base` | `@struct_event_base` | Экземпляр цикла обработки зарегистрированных событий. † |
-| `duration` | `@const_struct_timeval` | — |
+| `duration` | `@const_struct_timeval` | Интервал тайм-аута для эффективного совместного использования многими событиями. † |
 
 **Тип результата LMX:** `@const_struct_timeval`.
 
@@ -7449,7 +7445,7 @@ net\event\libevent\base_init_common_timeout(input_base input_duration)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Экземпляр цикла обработки зарегистрированных событий. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Флаги запуска цикла событий, например одна итерация или неблокирующая диспетчеризация. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7569,7 +7565,7 @@ net\event\libevent\base_loopcontinue(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Экземпляр цикла обработки зарегистрированных событий. † |
-| `arg2` | `@const_struct_timeval` | — |
+| `arg2` | `@const_struct_timeval` | Задержка до выхода из цикла событий; отсутствие интервала запрашивает выход после текущих обработчиков. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7639,7 +7635,7 @@ net\event\libevent\base_new()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_struct_event_config` | — |
+| `arg1` | `@const_struct_event_config` | Настройки цикла событий: возможности бэкенда, пределы диспетчеризации и поведение цикла. † |
 
 **Тип результата LMX:** `@struct_event_base`.
 
@@ -7663,7 +7659,7 @@ net\event\libevent\base_new_with_config(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [event.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L665) · [event.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L678)
+Источник: [event.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L665) · [event.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L678) · [event.c:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L605)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -7676,11 +7672,11 @@ net\event\libevent\base_new_with_config(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Экземпляр цикла обработки зарегистрированных событий. † |
-| `arg2` | `evutil_socket_t` | — |
-| `arg3` | `short` | — |
-| `arg4` | `event_callback_fn` | — |
-| `arg5` | `@` | — |
-| `arg6` | `@const_struct_timeval` | — |
+| `arg2` | `evutil_socket_t` | Дескриптор сокета или номер сигнала, наблюдаемый новым событием. † |
+| `arg3` | `short` | Маска события для выбора чтения, записи, сигнала, постоянства и других флагов регистрации. † |
+| `arg4` | `event_callback_fn` | Обработчик, вызываемый при активации события. † |
+| `arg5` | `@` | Контекст приложения для обработчика события. † |
+| `arg6` | `@const_struct_timeval` | Интервал тайм-аута, после которого активируется однократное событие. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7717,7 +7713,7 @@ net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_a
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Экземпляр цикла обработки зарегистрированных событий. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Число настраиваемых очередей приоритета событий. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7968,8 +7964,8 @@ net\event\libevent\config_require_features(input_cfg input_feature)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `@struct_event_config` | — |
-| `flag` | `int` | — |
+| `cfg` | `@struct_event_config` | Настройки цикла событий: возможности бэкенда, пределы диспетчеризации и поведение цикла. † |
+| `flag` | `int` | Включаемый флаг настройки базы событий. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8314,9 +8310,9 @@ net\event\libevent\enable_debug_mode()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint` | — |
+| `arg1` | `uint` | Флаги режима завершения, определённые API libevent. † |
 | `arg2` | `@struct_event` | Зарегистрированное событие с условиями срабатывания и состоянием обработчика. † |
-| `arg3` | `event_finalize_callback_fn` | — |
+| `arg3` | `event_finalize_callback_fn` | Обработчик, вызываемый после безопасного завершения события. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8378,9 +8374,9 @@ net\event\libevent\free(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint` | — |
+| `arg1` | `uint` | Флаги режима завершения, определённые API libevent. † |
 | `arg2` | `@struct_event` | Зарегистрированное событие с условиями срабатывания и состоянием обработчика. † |
-| `arg3` | `event_finalize_callback_fn` | — |
+| `arg3` | `event_finalize_callback_fn` | Обработчик, вызываемый после безопасного завершения события. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8412,10 +8408,10 @@ net\event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
 |---|---|---|
 | `event` | `@const_struct_event` | Зарегистрированное событие с условиями срабатывания и состоянием обработчика. † |
 | `base_out` | `@@struct_event_base` | Экземпляр цикла обработки зарегистрированных событий. † |
-| `fd_out` | `@evutil_socket_t` | — |
-| `events_out` | `@short` | — |
-| `callback_out` | `@event_callback_fn` | — |
-| `arg_out` | `@@` | — |
+| `fd_out` | `@evutil_socket_t` | Принимает дескриптор сокета или сигнала, назначенный событию. † |
+| `events_out` | `@short` | Принимает флаги регистрации события. † |
+| `callback_out` | `@event_callback_fn` | Принимает обработчик, зарегистрированный для события. † |
+| `arg_out` | `@@` | Принимает контекст приложения, зарегистрированный с обработчиком. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_get_assignment ( const struct event * event , struct event_base * * base_out , evutil_socket_t * fd_out , short * events_out , event_callback_fn * callback_out , void * * arg_out )
@@ -8814,7 +8810,7 @@ net\event\libevent\get_version_number()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `base` | `@struct_event_base` | Экземпляр цикла обработки зарегистрированных событий. † |
-| `tp` | `@struct_timeval` | — |
+| `tp` | `@struct_timeval` | Принимает текущее монотонное время в виде timeval. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8921,7 +8917,7 @@ net\event\libevent\initialized(input_ev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Флаги запуска цикла событий, например одна итерация или неблокирующая диспетчеризация. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8949,7 +8945,7 @@ net\event\libevent\loop(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [event.c:1928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1928) · [event_compat.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L91) · [event_compat.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L103)
+Источник: [event.c:1928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1928) · [event_compat.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L91) · [event_compat.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L103) · [event.c:1931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1931)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -8997,7 +8993,7 @@ net\event\libevent\loopbreak()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_struct_timeval` | — |
+| `arg1` | `@const_struct_timeval` | Задержка до выхода из цикла событий; отсутствие интервала запрашивает выход после текущих обработчиков. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9023,7 +9019,7 @@ net\event\libevent\loopexit(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [event_compat.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L106) · [event_compat.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L119)
+Источник: [event_compat.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L106) · [event_compat.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L119) · [event.c:1851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1851)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -9036,10 +9032,10 @@ net\event\libevent\loopexit(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Экземпляр цикла обработки зарегистрированных событий. † |
-| `arg2` | `evutil_socket_t` | — |
-| `arg3` | `short` | — |
-| `arg4` | `event_callback_fn` | — |
-| `arg5` | `@` | — |
+| `arg2` | `evutil_socket_t` | Дескриптор сокета или номер сигнала, наблюдаемый новым событием. † |
+| `arg3` | `short` | Маска события для выбора чтения, записи, сигнала, постоянства и других флагов регистрации. † |
+| `arg4` | `event_callback_fn` | Обработчик, вызываемый при активации события. † |
+| `arg5` | `@` | Контекст приложения для обработчика события. † |
 
 **Тип результата LMX:** `@struct_event`.
 
@@ -9088,11 +9084,11 @@ net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `evutil_socket_t` | — |
-| `arg2` | `short` | — |
-| `arg3` | `event_once_arg3_callback` | — |
-| `arg4` | `@` | — |
-| `arg5` | `@const_struct_timeval` | — |
+| `arg1` | `evutil_socket_t` | Дескриптор сокета или номер сигнала, наблюдаемый событием. † |
+| `arg2` | `short` | Регистрируемые флаги чтения, записи, сигнала и постоянства события. † |
+| `arg3` | `event_once_arg3_callback` | Обработчик, вызываемый при активности зарегистрированного события. † |
+| `arg4` | `@` | Контекст приложения для зарегистрированного обработчика события. † |
+| `arg5` | `@const_struct_timeval` | Интервал тайм-аута однократного события. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9118,7 +9114,7 @@ net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [event.c:2054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2054) · [event_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L137) · [event_compat.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L147)
+Источник: [event.c:2054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2054) · [event_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L137) · [event_compat.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L147) · [event.c:2056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2056)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -9164,7 +9160,7 @@ net\event\libevent\pending(input_ev input_events input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Число настраиваемых очередей приоритета событий. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9188,7 +9184,7 @@ net\event\libevent\priority_init(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [event_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L164) · [event_compat.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L174)
+Источник: [event_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L164) · [event_compat.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L174) · [event.c:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1234)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -9201,7 +9197,7 @@ net\event\libevent\priority_init(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@struct_event` | Зарегистрированное событие с условиями срабатывания и состоянием обработчика. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Индекс очереди приоритета, назначаемой событию. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9350,10 +9346,10 @@ net\event\libevent\self_cbarg()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@struct_event` | Зарегистрированное событие с условиями срабатывания и состоянием обработчика. † |
-| `arg2` | `evutil_socket_t` | — |
-| `arg3` | `short` | — |
-| `arg4` | `event_set_arg4_callback` | — |
-| `arg5` | `@` | — |
+| `arg2` | `evutil_socket_t` | Дескриптор сокета или номер сигнала, наблюдаемый событием. † |
+| `arg3` | `short` | Регистрируемые флаги чтения, записи, сигнала и постоянства события. † |
+| `arg4` | `event_set_arg4_callback` | Обработчик, вызываемый при активности зарегистрированного события. † |
+| `arg5` | `@` | Контекст приложения для зарегистрированного обработчика события. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_set ( struct event * , evutil_socket_t , short , void ( * ) ( evutil_socket_t , short , void * ) , void * )
@@ -9386,7 +9382,7 @@ net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `event_fatal_cb` | — |
+| `cb` | `event_fatal_cb` | Обработчик уведомления о фатальных ошибках libevent. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_set_fatal_callback ( event_fatal_cb cb )
@@ -9821,7 +9817,7 @@ net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bound` | `@struct_evhttp_bound_socket` | — |
+| `bound` | `@struct_evhttp_bound_socket` | Привязка HTTP-слушателя с привязанным сокетом и обработчиком соединений. † |
 
 **Тип результата LMX:** `@struct_evconnlistener`.
 
@@ -10149,8 +10145,8 @@ net\event\libevent\evhttp_connection_get_bufferevent(input_evcon)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP-соединение под управлением libevent. † |
-| `address` | `@@char` | — |
-| `port` | `@ev_uint16_t` | — |
+| `address` | `@@char` | Принимает строку адреса собеседника HTTP-соединения. † |
+| `port` | `@ev_uint16_t` | Принимает TCP-порт собеседника HTTP-соединения. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_get_peer ( struct evhttp_connection * evcon , char * * address , ev_uint16_t * port )
@@ -10212,7 +10208,7 @@ net\event\libevent\evhttp_connection_get_server(input_evcon)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `const_char_ptr` | — |
+| `address` | `const_char_ptr` | Удалённый узел или адрес HTTP-соединения. † |
 | `port` | `ev_uint16_t` | Номер сетевого порта конечной точки. † |
 
 **Тип результата LMX:** `@struct_evhttp_connection`.
@@ -10285,8 +10281,8 @@ net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP-соединение под управлением libevent. † |
-| `arg2` | `evhttp_connection_set_closecb_arg2_callback` | — |
-| `arg3` | `@` | — |
+| `arg2` | `evhttp_connection_set_closecb_arg2_callback` | Обработчик уведомления о закрытии HTTP-соединения. † |
+| `arg3` | `@` | Контекст приложения для обработчика закрытия HTTP-соединения. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_closecb ( struct evhttp_connection * evcon , void ( * ) ( struct evhttp_connection * , void * ) , void * )
@@ -10304,7 +10300,7 @@ net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_ar
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [http.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L758) · [http.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L760)
+Источник: [http.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L758) · [http.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L760) · [http.c:2708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2708)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -10317,7 +10313,7 @@ net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP-соединение под управлением libevent. † |
-| `family` | `int` | — |
+| `family` | `int` | Семейство адресов для разрешения HTTP-соединения. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_family ( struct evhttp_connection * evcon , int family )
@@ -10348,7 +10344,7 @@ net\event\libevent\evhttp_connection_set_family(input_evcon input_family)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP-соединение под управлением libevent. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Флаги режима HTTP-сервера, соединения или URI для выбранной операции API. † |
 
 **Тип результата LMX:** `int`.
 
@@ -10383,7 +10379,7 @@ net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP-соединение под управлением libevent. † |
-| `tv` | `@const_struct_timeval` | — |
+| `tv` | `@const_struct_timeval` | Интервал timeval для тайм-аута соединения или начальной задержки повтора согласно этой операции. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_initial_retry_tv ( struct evhttp_connection * evcon , const struct timeval * tv )
@@ -10414,7 +10410,7 @@ net\event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP-соединение под управлением libevent. † |
-| `address` | `const_char_ptr` | — |
+| `address` | `const_char_ptr` | Локальный адрес источника при открытии HTTP-соединения. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_address ( struct evhttp_connection * evcon , const char * address )
@@ -10476,7 +10472,7 @@ net\event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP-соединение под управлением libevent. † |
-| `new_max_body_size` | `ev_ssize_t` | — |
+| `new_max_body_size` | `ev_ssize_t` | Максимальный принимаемый размер тела HTTP-сообщения в байтах. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_body_size ( struct evhttp_connection * evcon , ev_ssize_t new_max_body_size )
@@ -10505,7 +10501,7 @@ net\event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP-соединение под управлением libevent. † |
-| `new_max_headers_size` | `ev_ssize_t` | — |
+| `new_max_headers_size` | `ev_ssize_t` | Максимальный принимаемый размер блока HTTP-заголовков в байтах. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_headers_size ( struct evhttp_connection * evcon , ev_ssize_t new_max_headers_size )
@@ -10534,7 +10530,7 @@ net\event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP-соединение под управлением libevent. † |
-| `retry_max` | `int` | — |
+| `retry_max` | `int` | Максимальное число повторных попыток HTTP-соединения. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_retries ( struct evhttp_connection * evcon , int retry_max )
@@ -10565,7 +10561,7 @@ net\event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP-соединение под управлением libevent. † |
-| `timeout_in_secs` | `int` | — |
+| `timeout_in_secs` | `int` | Тайм-аут HTTP-соединения в секундах. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout ( struct evhttp_connection * evcon , int timeout_in_secs )
@@ -10596,7 +10592,7 @@ net\event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_se
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP-соединение под управлением libevent. † |
-| `tv` | `@const_struct_timeval` | — |
+| `tv` | `@const_struct_timeval` | Интервал timeval для тайм-аута соединения или начальной задержки повтора согласно этой операции. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout_tv ( struct evhttp_connection * evcon , const struct timeval * tv )
@@ -11594,8 +11590,8 @@ net\event\libevent\evhttp_request_is_owned(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `evhttp_request_new_cb_callback` | — |
-| `arg` | `@` | — |
+| `cb` | `evhttp_request_new_cb_callback` | Обработчик завершения HTTP-запроса. † |
+| `arg` | `@` | Контекст приложения для обработчика HTTP-запроса. † |
 
 **Тип результата LMX:** `@struct_evhttp_request`.
 
@@ -11693,7 +11689,7 @@ net\event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@struct_evhttp_request` | Объект обмена HTTP-запросом и ответом в libevent. † |
-| `arg2` | `evhttp_request_set_error_cb_arg2_callback` | — |
+| `arg2` | `evhttp_request_set_error_cb_arg2_callback` | Обработчик причины ошибки HTTP-запроса. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_set_error_cb ( struct evhttp_request * , void ( * ) ( enum evhttp_request_error , void * ) )
@@ -11897,7 +11893,7 @@ net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
 | `arg1` | `@struct_evhttp_request` | Объект обмена HTTP-запросом и ответом в libevent. † |
 | `arg2` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
 | `cb` | `evhttp_send_reply_chunk_with_cb_cb_callback` | callback |
-| `arg` | `@` | — |
+| `arg` | `@` | Контекст приложения, передаваемый после отправки поставленной в очередь части HTTP-ответа. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk_with_cb ( struct evhttp_request * , struct evbuffer * , void ( * cb ) ( struct evhttp_connection * , void * ) , void * arg )
@@ -12133,7 +12129,7 @@ net\event\libevent\evhttp_set_default_content_type(input_http input_content_type
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `http` | `@struct_evhttp` | Экземпляр HTTP-сервера под управлением libevent. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Флаги режима HTTP-сервера, соединения или URI для выбранной операции API. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12202,7 +12198,7 @@ net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `http` | `@struct_evhttp` | Экземпляр HTTP-сервера под управлением libevent. † |
-| `max_body_size` | `ev_ssize_t` | — |
+| `max_body_size` | `ev_ssize_t` | Максимальный принимаемый размер тела HTTP-сообщения в байтах. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_max_body_size ( struct evhttp * http , ev_ssize_t max_body_size )
@@ -12233,7 +12229,7 @@ net\event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `http` | `@struct_evhttp` | Экземпляр HTTP-сервера под управлением libevent. † |
-| `max_headers_size` | `ev_ssize_t` | — |
+| `max_headers_size` | `ev_ssize_t` | Максимальный принимаемый размер блока HTTP-заголовков в байтах. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_max_headers_size ( struct evhttp * http , ev_ssize_t max_headers_size )
@@ -12688,7 +12684,7 @@ net\event\libevent\evhttp_uri_new()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source_uri` | `const_char_ptr` | — |
+| `source_uri` | `const_char_ptr` | Текст URI для разбора на компоненты. † |
 
 **Тип результата LMX:** `@struct_evhttp_uri`.
 
@@ -12773,7 +12769,7 @@ net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Разобранный URI с полями его составных частей. † |
-| `flags` | `uint` | — |
+| `flags` | `uint` | Флаги режима HTTP-сервера, соединения или URI для выбранной операции API. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_uri_set_flags ( struct evhttp_uri * uri , unsigned flags )
@@ -12804,7 +12800,7 @@ net\event\libevent\evhttp_uri_set_flags(input_uri input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Разобранный URI с полями его составных частей. † |
-| `fragment` | `const_char_ptr` | — |
+| `fragment` | `const_char_ptr` | Компонент фрагмента для сохранения в URI. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12936,7 +12932,7 @@ net\event\libevent\evhttp_uri_set_port(input_uri input_port)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Разобранный URI с полями его составных частей. † |
-| `query` | `const_char_ptr` | — |
+| `query` | `const_char_ptr` | Компонент запроса для сохранения в URI, без отделяющего вопросительного знака. † |
 
 **Тип результата LMX:** `int`.
 
@@ -12969,7 +12965,7 @@ net\event\libevent\evhttp_uri_set_query(input_uri input_query)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Разобранный URI с полями его составных частей. † |
-| `scheme` | `const_char_ptr` | — |
+| `scheme` | `const_char_ptr` | Имя схемы URI, например http или https. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13002,7 +12998,7 @@ net\event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Разобранный URI с полями его составных частей. † |
-| `userinfo` | `const_char_ptr` | — |
+| `userinfo` | `const_char_ptr` | Компонент сведений о пользователе в authority URI. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13186,7 +13182,7 @@ net\event\libevent\evrpc_free(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `@struct_evrpc_req_generic` | — |
+| `req` | `@struct_evrpc_req_generic` | Объект активного RPC-запроса с декодированными данными запроса и состоянием ответа. † |
 
 **Тип результата LMX:** `@`.
 
@@ -13206,8 +13202,6 @@ net\event\libevent\evrpc_get_reply(input_req)
 
 Источник: [rpc.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L273)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
 
@@ -13218,7 +13212,7 @@ net\event\libevent\evrpc_get_reply(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `@struct_evrpc_req_generic` | — |
+| `req` | `@struct_evrpc_req_generic` | Объект активного RPC-запроса с декодированными данными запроса и состоянием ответа. † |
 
 **Тип результата LMX:** `@`.
 
@@ -13426,15 +13420,15 @@ net\event\libevent\evrpc_make_request(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@struct_evrpc_pool` | — |
-| `request` | `@` | — |
-| `reply` | `@` | — |
-| `rpcname` | `const_char_ptr` | — |
-| `req_marshal` | `evrpc_make_request_ctx_req_marshal_callback` | — |
-| `rpl_clear` | `evrpc_make_request_ctx_rpl_clear_callback` | — |
-| `rpl_unmarshal` | `evrpc_make_request_ctx_rpl_unmarshal_callback` | — |
-| `cb` | `evrpc_make_request_ctx_cb_callback` | — |
-| `cbarg` | `@` | — |
+| `pool` | `@struct_evrpc_pool` | Пул клиентских RPC-соединений для планирования и отправки исходящих запросов. † |
+| `request` | `@` | Объект прикладного сообщения запроса для сериализации RPC-вызова. † |
+| `reply` | `@` | Объект прикладного сообщения ответа, заполняемый декодером RPC-ответа. † |
+| `rpcname` | `const_char_ptr` | Имя RPC-метода для диспетчеризации или регистрации. † |
+| `req_marshal` | `evrpc_make_request_ctx_req_marshal_callback` | Обработчик сериализации объекта запроса в буфер событий. † |
+| `rpl_clear` | `evrpc_make_request_ctx_rpl_clear_callback` | Обработчик сброса объекта ответа перед декодированием или после него. † |
+| `rpl_unmarshal` | `evrpc_make_request_ctx_rpl_unmarshal_callback` | Обработчик декодирования байтов ответа в прикладной объект ответа. † |
+| `cb` | `evrpc_make_request_ctx_cb_callback` | Обработчик RPC либо завершения, связанный с зарегистрированным или запрошенным методом. † |
+| `cbarg` | `@` | Контекст приложения для обработчика RPC или завершения. † |
 
 **Тип результата LMX:** `@struct_evrpc_request_wrapper`.
 
@@ -13636,19 +13630,19 @@ net\event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `@struct_evrpc_base` | — |
-| `name` | `const_char_ptr` | — |
-| `callback` | `evrpc_register_generic_callback_callback` | — |
-| `cbarg` | `@` | — |
-| `req_new` | `evrpc_register_generic_req_new_callback` | — |
-| `req_new_arg` | `@` | — |
-| `req_free` | `evrpc_register_generic_req_free_callback` | — |
-| `req_unmarshal` | `evrpc_register_generic_req_unmarshal_callback` | — |
-| `rpl_new` | `evrpc_register_generic_rpl_new_callback` | — |
-| `rpl_new_arg` | `@` | — |
-| `rpl_free` | `evrpc_register_generic_rpl_free_callback` | — |
-| `rpl_complete` | `evrpc_register_generic_rpl_complete_callback` | — |
-| `rpl_marshal` | `evrpc_register_generic_rpl_marshal_callback` | — |
+| `base` | `@struct_evrpc_base` | Реестр RPC-сервера, сопоставляющий имена методов обработчикам запросов и сериализации. † |
+| `name` | `const_char_ptr` | Имя RPC-метода для диспетчеризации или регистрации. † |
+| `callback` | `evrpc_register_generic_callback_callback` | Обработчик RPC либо завершения, связанный с зарегистрированным или запрошенным методом. † |
+| `cbarg` | `@` | Контекст приложения для обработчика RPC или завершения. † |
+| `req_new` | `evrpc_register_generic_req_new_callback` | Обработчик выделения объекта сообщения запроса. † |
+| `req_new_arg` | `@` | Контекст приложения для конструктора объекта запроса. † |
+| `req_free` | `evrpc_register_generic_req_free_callback` | Обработчик освобождения объекта сообщения запроса. † |
+| `req_unmarshal` | `evrpc_register_generic_req_unmarshal_callback` | Обработчик декодирования байтов запроса из буфера событий в объект запроса. † |
+| `rpl_new` | `evrpc_register_generic_rpl_new_callback` | Обработчик выделения объекта сообщения ответа. † |
+| `rpl_new_arg` | `@` | Контекст приложения для конструктора объекта ответа. † |
+| `rpl_free` | `evrpc_register_generic_rpl_free_callback` | Обработчик освобождения объекта сообщения ответа. † |
+| `rpl_complete` | `evrpc_register_generic_rpl_complete_callback` | Обработчик проверки наличия всех обязательных полей объекта ответа. † |
+| `rpl_marshal` | `evrpc_register_generic_rpl_marshal_callback` | Обработчик сериализации объекта ответа в буфер событий. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13684,10 +13678,10 @@ net\event\libevent\evrpc_register_generic(input_base input_name input_callback i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@struct_evrpc_base` | — |
-| `arg2` | `@struct_evrpc` | — |
-| `arg3` | `evrpc_register_rpc_arg3_callback` | — |
-| `arg4` | `@` | — |
+| `arg1` | `@struct_evrpc_base` | Реестр RPC-сервера, сопоставляющий имена методов обработчикам запросов и сериализации. † |
+| `arg2` | `@struct_evrpc` | Регистрация RPC-метода с сериализаторами запросов и ответов и обработчиком. † |
+| `arg3` | `evrpc_register_rpc_arg3_callback` | Обработчик RPC либо завершения, связанный с зарегистрированным или запрошенным методом. † |
+| `arg4` | `@` | Контекст приложения для обработчика RPC или завершения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13711,7 +13705,7 @@ net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [rpc.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L341) · [rpc.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L349)
+Источник: [rpc.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L341) · [rpc.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L349) · [evrpc.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evrpc.c#L228)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -13761,7 +13755,7 @@ net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `@struct_evrpc_req_generic` | — |
+| `req` | `@struct_evrpc_req_generic` | Объект активного RPC-запроса с декодированными данными запроса и состоянием ответа. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_request_done ( struct evrpc_req_generic * req )
@@ -13791,7 +13785,7 @@ net\event\libevent\evrpc_request_done(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@struct_evrpc_request_wrapper` | — |
+| `ctx` | `@struct_evrpc_request_wrapper` | Контекст клиентского RPC-запроса с пулом соединений и обработчиком завершения. † |
 
 **Тип результата LMX:** `@struct_evrpc_pool`.
 
@@ -13823,9 +13817,9 @@ net\event\libevent\evrpc_request_get_pool(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@struct_evrpc_request_wrapper` | — |
-| `cb` | `evrpc_request_set_cb_cb_callback` | — |
-| `cb_arg` | `@` | — |
+| `ctx` | `@struct_evrpc_request_wrapper` | Контекст клиентского RPC-запроса с пулом соединений и обработчиком завершения. † |
+| `cb` | `evrpc_request_set_cb_cb_callback` | Обработчик RPC либо завершения, связанный с зарегистрированным или запрошенным методом. † |
+| `cb_arg` | `@` | Контекст приложения для обработчика RPC или завершения. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_request_set_cb ( struct evrpc_request_wrapper * ctx , void ( * cb ) ( struct evrpc_status * , void * request , void * reply , void * arg ) , void * cb_arg )
@@ -13843,8 +13837,6 @@ net\event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
 
 Источник: [rpc.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L618)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
 
@@ -13855,8 +13847,8 @@ net\event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@struct_evrpc_request_wrapper` | — |
-| `pool` | `@struct_evrpc_pool` | — |
+| `ctx` | `@struct_evrpc_request_wrapper` | Контекст клиентского RPC-запроса с пулом соединений и обработчиком завершения. † |
+| `pool` | `@struct_evrpc_pool` | Пул клиентских RPC-соединений для планирования и отправки исходящих запросов. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_request_set_pool ( struct evrpc_request_wrapper * ctx , struct evrpc_pool * pool )
@@ -13874,8 +13866,6 @@ net\event\libevent\evrpc_request_set_pool(input_ctx input_pool)
 
 Источник: [rpc.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L615)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
 
@@ -13888,7 +13878,7 @@ net\event\libevent\evrpc_request_set_pool(input_ctx input_pool)
 |---|---|---|
 | `vbase` | `@` | pointer на структуру evrpc_base или структуру evrpc_pool |
 | `ctx` | `@` | pointer context, предоставленный исходному вызову перехватчика |
-| `res` | `enum_EVRPC_HOOK_RESULT` | — |
+| `res` | `enum_EVRPC_HOOK_RESULT` | Результат перехватчика, выбирающий продолжение приостановленного RPC-запроса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13920,15 +13910,15 @@ net\event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@struct_evrpc_pool` | — |
-| `request` | `@` | — |
-| `reply` | `@` | — |
-| `cb` | `evrpc_send_request_generic_cb_callback` | — |
-| `cb_arg` | `@` | — |
-| `rpcname` | `const_char_ptr` | — |
-| `req_marshal` | `evrpc_send_request_generic_req_marshal_callback` | — |
-| `rpl_clear` | `evrpc_send_request_generic_rpl_clear_callback` | — |
-| `rpl_unmarshal` | `evrpc_send_request_generic_rpl_unmarshal_callback` | — |
+| `pool` | `@struct_evrpc_pool` | Пул клиентских RPC-соединений для планирования и отправки исходящих запросов. † |
+| `request` | `@` | Объект прикладного сообщения запроса для сериализации RPC-вызова. † |
+| `reply` | `@` | Объект прикладного сообщения ответа, заполняемый декодером RPC-ответа. † |
+| `cb` | `evrpc_send_request_generic_cb_callback` | Обработчик RPC либо завершения, связанный с зарегистрированным или запрошенным методом. † |
+| `cb_arg` | `@` | Контекст приложения для обработчика RPC или завершения. † |
+| `rpcname` | `const_char_ptr` | Имя RPC-метода для диспетчеризации или регистрации. † |
+| `req_marshal` | `evrpc_send_request_generic_req_marshal_callback` | Обработчик сериализации объекта запроса в буфер событий. † |
+| `rpl_clear` | `evrpc_send_request_generic_rpl_clear_callback` | Обработчик сброса объекта ответа перед декодированием или после него. † |
+| `rpl_unmarshal` | `evrpc_send_request_generic_rpl_unmarshal_callback` | Обработчик декодирования байтов ответа в прикладной объект ответа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14063,7 +14053,7 @@ net\event\libevent\evtag_encode_int(input_evbuf input_number)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `number` | `ev_uint64_t` | — |
+| `number` | `ev_uint64_t` | Беззнаковое целочисленное значение для кодирования. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_encode_int64 ( struct evbuffer * evbuf , ev_uint64_t number )
@@ -14120,9 +14110,9 @@ net\event\libevent\evtag_init()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `tag` | `ev_uint32_t` | — |
-| `data` | `const_void_ptr` | — |
-| `len` | `ev_uint32_t` | — |
+| `tag` | `ev_uint32_t` | Номер тега поля, записываемый перед сериализованным значением. † |
+| `data` | `const_void_ptr` | Исходные байты полезных данных помеченного поля. † |
+| `len` | `ev_uint32_t` | Длина кодируемых полезных данных в байтах. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal ( struct evbuffer * evbuf , ev_uint32_t tag , const void * data , ev_uint32_t len )
@@ -14155,7 +14145,7 @@ net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `tag` | `ev_uint32_t` | — |
+| `tag` | `ev_uint32_t` | Номер тега поля, записываемый перед сериализованным значением. † |
 | `data` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
 
 ```c
@@ -14185,8 +14175,8 @@ net\event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `tag` | `ev_uint32_t` | — |
-| `integer` | `ev_uint32_t` | — |
+| `tag` | `ev_uint32_t` | Номер тега поля, записываемый перед сериализованным значением. † |
+| `integer` | `ev_uint32_t` | Беззнаковое целочисленное значение для кодирования. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_int ( struct evbuffer * evbuf , ev_uint32_t tag , ev_uint32_t integer )
@@ -14217,8 +14207,8 @@ net\event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `tag` | `ev_uint32_t` | — |
-| `integer` | `ev_uint64_t` | — |
+| `tag` | `ev_uint32_t` | Номер тега поля, записываемый перед сериализованным значением. † |
+| `integer` | `ev_uint64_t` | Беззнаковое целочисленное значение для кодирования. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_int64 ( struct evbuffer * evbuf , ev_uint32_t tag , ev_uint64_t integer )
@@ -14247,7 +14237,7 @@ net\event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `tag` | `ev_uint32_t` | — |
+| `tag` | `ev_uint32_t` | Номер тега поля, записываемый перед сериализованным значением. † |
 | `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 ```c
@@ -14277,8 +14267,8 @@ net\event\libevent\evtag_marshal_string(input_buf input_tag input_string)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `tag` | `ev_uint32_t` | — |
-| `tv` | `@struct_timeval` | — |
+| `tag` | `ev_uint32_t` | Номер тега поля, записываемый перед сериализованным значением. † |
+| `tv` | `@struct_timeval` | Пара секунд и микросекунд timeval для кодирования. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_timeval ( struct evbuffer * evbuf , ev_uint32_t tag , struct timeval * tv )
@@ -14307,7 +14297,7 @@ net\event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `plength` | `@ev_uint32_t` | — |
+| `plength` | `@ev_uint32_t` | Принимает длину закодированного поля или полезных данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14338,7 +14328,7 @@ net\event\libevent\evtag_payload_length(input_evbuf input_plength)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `ptag` | `@ev_uint32_t` | — |
+| `ptag` | `@ev_uint32_t` | Принимает номер тега поля, прочитанный из сериализованного буфера. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14369,7 +14359,7 @@ net\event\libevent\evtag_peek(input_evbuf input_ptag)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `plength` | `@ev_uint32_t` | — |
+| `plength` | `@ev_uint32_t` | Принимает длину закодированного поля или полезных данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14400,7 +14390,7 @@ net\event\libevent\evtag_peek_length(input_evbuf input_plength)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `src` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `ptag` | `@ev_uint32_t` | — |
+| `ptag` | `@ev_uint32_t` | Принимает номер тега поля, прочитанный из сериализованного буфера. † |
 | `dst` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
 
 **Тип результата LMX:** `int`.
@@ -14434,9 +14424,9 @@ net\event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `src` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `need_tag` | `ev_uint32_t` | — |
-| `data` | `@` | — |
-| `len` | `size_t` | — |
+| `need_tag` | `ev_uint32_t` | Ожидаемый номер тега поля для проверки декодируемого значения. † |
+| `data` | `@` | Место записи декодированного поля фиксированного размера. † |
+| `len` | `size_t` | Требуемая длина декодируемого фиксированного поля в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14506,8 +14496,8 @@ net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `need_tag` | `ev_uint32_t` | — |
-| `pinteger` | `@ev_uint32_t` | — |
+| `need_tag` | `ev_uint32_t` | Ожидаемый номер тега поля для проверки декодируемого значения. † |
+| `pinteger` | `@ev_uint32_t` | Принимает декодированное беззнаковое целое. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14540,8 +14530,8 @@ net\event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `need_tag` | `ev_uint32_t` | — |
-| `pinteger` | `@ev_uint64_t` | — |
+| `need_tag` | `ev_uint32_t` | Ожидаемый номер тега поля для проверки декодируемого значения. † |
+| `pinteger` | `@ev_uint64_t` | Принимает декодированное беззнаковое целое. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14572,8 +14562,8 @@ net\event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `need_tag` | `ev_uint32_t` | — |
-| `pstring` | `@@char` | — |
+| `need_tag` | `ev_uint32_t` | Ожидаемый номер тега поля для проверки декодируемого значения. † |
+| `pstring` | `@@char` | Принимает декодированное строковое значение. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14604,8 +14594,8 @@ net\event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstri
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Расширяемый байтовый буфер для сетевого ввода-вывода. † |
-| `need_tag` | `ev_uint32_t` | — |
-| `ptv` | `@struct_timeval` | — |
+| `need_tag` | `ev_uint32_t` | Ожидаемый номер тега поля для проверки декодируемого значения. † |
+| `ptv` | `@struct_timeval` | Принимает декодированную пару секунд и микросекунд timeval. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14729,7 +14719,7 @@ net\event\libevent\evthread_make_base_notifiable(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_struct_evthread_condition_callbacks` | — |
+| `arg1` | `@const_struct_evthread_condition_callbacks` | Обработчики потокового бэкенда для выделения условных переменных, ожидания и сигнализации. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14751,7 +14741,7 @@ net\event\libevent\evthread_set_condition_callbacks(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [thread.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L172) · [thread.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L181)
+Источник: [thread.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L172) · [thread.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L181) · [evthread.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evthread.c#L136)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -14793,7 +14783,7 @@ net\event\libevent\evthread_set_id_callback(input_id_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_struct_evthread_lock_callbacks` | — |
+| `arg1` | `@const_struct_evthread_lock_callbacks` | Обработчики потокового бэкенда для выделения, захвата, отпускания и очистки блокировок. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14815,7 +14805,7 @@ net\event\libevent\evthread_set_lock_callbacks(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [thread.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L121) · [thread.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L130)
+Источник: [thread.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L121) · [thread.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L130) · [evthread.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evthread.c#L93)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
@@ -14887,8 +14877,8 @@ net\event\libevent\evthread_use_windows_threads()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `const_char_ptr` | — |
-| `str2` | `const_char_ptr` | — |
+| `str1` | `const_char_ptr` | Одна из строк ASCII для сравнения без различия регистра. † |
+| `str2` | `const_char_ptr` | Одна из строк ASCII для сравнения без различия регистра. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14920,9 +14910,9 @@ net\event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `const_char_ptr` | — |
-| `str2` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `str1` | `const_char_ptr` | Одна из строк ASCII для сравнения без различия регистра. † |
+| `str2` | `const_char_ptr` | Одна из строк ASCII для сравнения без различия регистра. † |
+| `n` | `size_t` | Максимальное число сравниваемых байтов строк. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14986,8 +14976,8 @@ net\event\libevent\evutil_closesocket(input_sock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `@struct_evutil_monotonic_timer` | — |
-| `flags` | `int` | — |
+| `timer` | `@struct_evutil_monotonic_timer` | Состояние преобразования часов для получения монотонных временных меток цикла событий. † |
+| `flags` | `int` | Флаги выбора реализации монотонных часов и правила точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15021,9 +15011,9 @@ net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `date` | `@char` | — |
+| `date` | `@char` | Место записи строки даты в формате RFC 1123. † |
 | `datelen` | `const_size_t` | Длина или размер данных, на которые ссылается `date`. † |
-| `tm` | `@const_struct_tm` | — |
+| `tm` | `@const_struct_tm` | Разложенные на компоненты дата и время UTC для форматирования. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15055,7 +15045,7 @@ net\event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ai` | `@struct_evutil_addrinfo` | — |
+| `ai` | `@struct_evutil_addrinfo` | Освобождаемый список разрешённых адресов сокетов. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evutil_freeaddrinfo ( struct evutil_addrinfo * ai )
@@ -15085,7 +15075,7 @@ net\event\libevent\evutil_freeaddrinfo(input_ai)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `int` | — |
+| `err` | `int` | Код ошибки разрешения адресов или сокета, сообщение которой запрашивается. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -15105,8 +15095,6 @@ net\event\libevent\evutil_gai_strerror(input_err)
 
 Источник: [util.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L816)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
 
@@ -15117,10 +15105,10 @@ net\event\libevent\evutil_gai_strerror(input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nodename` | `const_char_ptr` | — |
-| `servname` | `const_char_ptr` | — |
-| `hints_in` | `@const_struct_evutil_addrinfo` | — |
-| `res` | `@@struct_evutil_addrinfo` | — |
+| `nodename` | `const_char_ptr` | Имя узла или текстовый адрес для разрешения. † |
+| `servname` | `const_char_ptr` | Имя сервиса или текстовый номер порта для сочетания с разрешённым адресом. † |
+| `hints_in` | `@const_struct_evutil_addrinfo` | Ограничения возвращаемых адресов: семейство, тип сокета, протокол и флаги поиска. † |
+| `res` | `@@struct_evutil_addrinfo` | Принимает связанный список подходящих адресов сокетов и сведений о протоколе. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15158,8 +15146,8 @@ net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `@struct_evutil_monotonic_timer` | — |
-| `tp` | `@struct_timeval` | — |
+| `timer` | `@struct_evutil_monotonic_timer` | Состояние преобразования часов для получения монотонных временных меток цикла событий. † |
+| `tp` | `@struct_timeval` | Принимает текущее монотонное время в виде timeval. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15195,8 +15183,8 @@ net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tv` | `@struct_timeval` | — |
-| `tz` | `@struct_timezone` | — |
+| `tv` | `@struct_timeval` | Принимает текущее время часов реального времени в секундах и микросекундах. † |
+| `tz` | `@struct_timezone` | Устаревшее поле часового пояса интерфейса совместимости gettimeofday. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15216,8 +15204,6 @@ net\event\libevent\evutil_gettimeofday(input_tv input_tz)
 
 Источник: [util.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L590)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
 
@@ -15228,10 +15214,10 @@ net\event\libevent\evutil_gettimeofday(input_tv input_tz)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_void_ptr` | — |
-| `dst` | `@char` | — |
-| `len` | `size_t` | — |
+| `af` | `int` | Семейство адресов, определяющее представление IPv4 или IPv6. † |
+| `src` | `const_void_ptr` | Двоичный сетевой адрес для текстового форматирования. † |
+| `dst` | `@char` | Целевой буфер для текстового сетевого адреса. † |
+| `len` | `size_t` | Вместимость целевого буфера текстового адреса в байтах. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -15263,9 +15249,9 @@ net\event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@` | — |
+| `af` | `int` | Семейство адресов, определяющее представление IPv4 или IPv6. † |
+| `src` | `const_char_ptr` | Текстовый адрес IPv4/IPv6 для разбора. † |
+| `dst` | `@` | Место записи разобранного двоичного IP-адреса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15297,10 +15283,10 @@ net\event\libevent\evutil_inet_pton(input_af input_src input_dst)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@` | — |
-| `indexp` | `@uint` | — |
+| `af` | `int` | Семейство адресов, определяющее представление IPv4 или IPv6. † |
+| `src` | `const_char_ptr` | Текстовый адрес IPv4/IPv6 для разбора. † |
+| `dst` | `@` | Место записи разобранного двоичного IP-адреса. † |
+| `indexp` | `@uint` | Принимает индекс интерфейса или области, разобранный из IPv6-адреса с областью. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15536,7 +15522,7 @@ net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `@struct_evutil_monotonic_timer` | — |
+| `timer` | `@struct_evutil_monotonic_timer` | Состояние преобразования часов для получения монотонных временных меток цикла событий. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evutil_monotonic_timer_free ( struct evutil_monotonic_timer * timer )
@@ -15678,8 +15664,8 @@ net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@` | — |
-| `n` | `size_t` | — |
+| `buf` | `@` | Место записи криптографически стойких случайных байтов. † |
+| `n` | `size_t` | Число создаваемых случайных байтов. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evutil_secure_rng_get_bytes ( void * buf , size_t n )
@@ -15745,7 +15731,7 @@ net\event\libevent\evutil_secure_rng_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fname` | `@char` | — |
+| `fname` | `@char` | Путь устройства случайных данных, используемого как источник энтропии. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15785,7 +15771,7 @@ net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@char` | — |
+| `buf` | `@char` | Целевой буфер форматированного текста. † |
 | `buflen` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
@@ -15816,9 +15802,9 @@ EVENT2_EXPORT_SYMBOL int evutil_snprintf ( char * buf , size_t buflen , const ch
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sa1` | `@const_struct_sockaddr` | — |
-| `sa2` | `@const_struct_sockaddr` | — |
-| `include_port` | `int` | — |
+| `sa1` | `@const_struct_sockaddr` | Один из сравниваемых адресов сокетов. † |
+| `sa2` | `@const_struct_sockaddr` | Один из сравниваемых адресов сокетов. † |
+| `include_port` | `int` | Признак участия портов сокетов в сравнении адресов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15850,7 +15836,7 @@ net\event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `errcode` | `int` | — |
+| `errcode` | `int` | Код ошибки разрешения адресов или сокета, сообщение которой запрашивается. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -15884,7 +15870,7 @@ net\event\libevent\evutil_socket_error_to_string(input_errcode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `evutil_socket_t` | — |
+| `sock` | `evutil_socket_t` | Дескриптор сокета, над которым выполняется сетевая операция. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15916,10 +15902,10 @@ net\event\libevent\evutil_socket_geterror(input_sock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `int` | — |
-| `type` | `int` | — |
-| `protocol` | `int` | — |
-| `sv` | `evutil_socket_t_array_2` | — |
+| `d` | `int` | Семейство адресов соединённой пары сокетов. † |
+| `type` | `int` | Запрошенный тип обмена пары сокетов. † |
+| `protocol` | `int` | Номер протокола соединённой пары сокетов. † |
+| `sv` | `evutil_socket_t_array_2` | Целевой массив из двух элементов для дескрипторов соединённых сокетов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15957,9 +15943,9 @@ net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `endptr` | `@@char` | — |
-| `base` | `int` | — |
+| `s` | `const_char_ptr` | Текстовое целое для разбора. † |
+| `endptr` | `@@char` | Принимает позицию после разобранного текста целого. † |
+| `base` | `int` | Основание системы счисления текстового целого. † |
 
 **Тип результата LMX:** `ev_int64_t`.
 
@@ -15991,7 +15977,7 @@ net\event\libevent\evutil_strtoll(input_s input_endptr input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@char` | — |
+| `buf` | `@char` | Целевой буфер форматированного текста. † |
 | `buflen` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `ap` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |

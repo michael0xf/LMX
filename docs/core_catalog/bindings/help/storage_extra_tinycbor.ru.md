@@ -16,7 +16,7 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `value` | `native_bool` | — |
+| `value` | `native_bool` | Скалярное значение для сериализации в тип CBOR, выбранный этой операцией кодировщика. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -47,8 +47,8 @@ document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `string` | `const_uint8_t_ptr` | — |
-| `length` | `size_t` | — |
+| `string` | `const_uint8_t_ptr` | Исходные байты для кодирования в байтовую строку CBOR. † |
+| `length` | `size_t` | Длина переданной строки или закодированных данных в байтах. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -70,7 +70,7 @@ document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L457) · [cbor.h:251](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251)
+Источник: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L457) · [cbor.h:251](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251) · [cborencoder.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L457)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encode_byte_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251)
 
@@ -83,7 +83,7 @@ document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `value` | `double` | — |
+| `value` | `double` | Скалярное значение для сериализации в тип CBOR, выбранный этой операцией кодировщика. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -114,7 +114,7 @@ document\binary\tinycbor\cbor_encode_double(input_encoder input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `value` | `float` | — |
+| `value` | `float` | Скалярное значение для сериализации в тип CBOR, выбранный этой операцией кодировщика. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -145,7 +145,7 @@ document\binary\tinycbor\cbor_encode_float(input_encoder input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `value` | `float` | — |
+| `value` | `float` | Скалярное значение для сериализации в тип CBOR, выбранный этой операцией кодировщика. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -176,8 +176,8 @@ document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_val
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `fpType` | `CborType` | — |
-| `value` | `const_void_ptr` | — |
+| `fpType` | `CborType` | Ширина и тип числа CBOR с плавающей точкой для трактовки и кодирования переданных байтов. † |
+| `value` | `const_void_ptr` | Адрес представления числа с плавающей точкой для кодирования с шириной, выбранной этой операцией. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -201,7 +201,7 @@ document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L398) · [cbor.h:252](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252)
+Источник: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L398) · [cbor.h:252](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252) · [cborencoder.c:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L398)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encode_floating_point](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252)
 
@@ -214,7 +214,7 @@ document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `value` | `const_void_ptr` | — |
+| `value` | `const_void_ptr` | Адрес представления числа с плавающей точкой для кодирования с шириной, выбранной этой операцией. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -245,7 +245,7 @@ document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `value` | `int64_t` | — |
+| `value` | `int64_t` | Скалярное значение для сериализации в тип CBOR, выбранный этой операцией кодировщика. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -267,7 +267,7 @@ document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L366) · [cbor.h:244](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244)
+Источник: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L366) · [cbor.h:244](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244) · [cborencoder.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L366)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encode_int](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244)
 
@@ -280,7 +280,7 @@ document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `absolute_value` | `uint64_t` | — |
+| `absolute_value` | `uint64_t` | Модуль кодируемого отрицательного целого; ноль обозначает специальный модуль 2^64. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -304,7 +304,7 @@ document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_v
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L353) · [cbor.h:245](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245)
+Источник: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L353) · [cbor.h:245](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245) · [cborencoder.c:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L353)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encode_negative_int](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245)
 
@@ -347,8 +347,8 @@ document\binary\tinycbor\cbor_encode_null(input_encoder)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `raw` | `const_uint8_t_ptr` | — |
-| `length` | `size_t` | — |
+| `raw` | `const_uint8_t_ptr` | Уже закодированные байты CBOR для добавления в выходной поток. † |
+| `length` | `size_t` | Длина переданной строки или закодированных данных в байтах. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -370,7 +370,7 @@ document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L480) · [cbor.h:253](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253)
+Источник: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L480) · [cbor.h:253](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253) · [cborencoder.c:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L480)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encode_raw](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253)
 
@@ -383,7 +383,7 @@ document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `value` | `uint8_t` | — |
+| `value` | `uint8_t` | Скалярное значение для сериализации в тип CBOR, выбранный этой операцией кодировщика. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -405,7 +405,7 @@ document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L381) · [cbor.h:246](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246)
+Источник: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L381) · [cbor.h:246](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246) · [cborencoder.c:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L381)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encode_simple_value](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246)
 
@@ -418,7 +418,7 @@ document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `tag` | `CborTag` | — |
+| `tag` | `CborTag` | Номер семантического тега CBOR, записываемого перед помеченным элементом. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -440,7 +440,7 @@ document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L427) · [cbor.h:247](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247)
+Источник: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L427) · [cbor.h:247](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247) · [cborencoder.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L427)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encode_tag](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247)
 
@@ -454,7 +454,7 @@ document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
 | `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Длина переданной строки или закодированных данных в байтах. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -476,7 +476,7 @@ document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborencoder.c:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L468) · [cbor.h:248](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L248)
+Источник: [cborencoder.c:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L468) · [cbor.h:248](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L248) · [cborencoder.c:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L468)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encode_text_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L248)
 
@@ -520,7 +520,7 @@ document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `value` | `uint64_t` | — |
+| `value` | `uint64_t` | Скалярное значение для сериализации в тип CBOR, выбранный этой операцией кодировщика. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -542,7 +542,7 @@ document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborencoder.c:342](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L342) · [cbor.h:243](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L243)
+Источник: [cborencoder.c:342](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L342) · [cbor.h:243](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L243) · [cborencoder.c:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L342)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encode_uint](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L243)
 
@@ -662,7 +662,7 @@ document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncode
 |---|---|---|
 | `parentEncoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
 | `arrayEncoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Число элементов кодируемого массива либо маркер неопределённой длины API. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -686,7 +686,7 @@ document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arr
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L523) · [cbor.h:270](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
+Источник: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L523) · [cbor.h:270](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270) · [cborencoder.c:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L523)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encoder_create_array](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
 
@@ -700,7 +700,7 @@ document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arr
 |---|---|---|
 | `parentEncoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
 | `mapEncoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Число кодируемых пар ключ/значение либо маркер неопределённой длины API. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -727,7 +727,7 @@ document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEn
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L542) · [cbor.h:271](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L271)
+Источник: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L542) · [cbor.h:271](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L271) · [cborencoder.c:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L542)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encoder_create_map](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L271)
 
@@ -740,7 +740,7 @@ document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEn
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@const_CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `buffer` | `const_uint8_t_ptr` | — |
+| `buffer` | `const_uint8_t_ptr` | Начало целевого буфера кодирования CBOR. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -801,9 +801,9 @@ document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `buffer` | `@uint8_t` | — |
-| `size` | `size_t` | — |
-| `flags` | `int` | — |
+| `buffer` | `@uint8_t` | Начало целевого буфера кодирования CBOR. † |
+| `size` | `size_t` | Вместимость целевого буфера кодирования в байтах. † |
+| `flags` | `int` | Зарезервированные флаги инициализации кодировщика; документированное значение — ноль. † |
 
 ```c
 CBOR_API void cbor_encoder_init ( CborEncoder * encoder , uint8_t * buffer , size_t size , int flags )
@@ -821,7 +821,7 @@ document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborencoder.c:190](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L190) · [cbor.h:241](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L241)
+Источник: [cborencoder.c:190](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L190) · [cbor.h:241](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L241) · [cborencoder.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L190)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encoder_init](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L241)
 
@@ -834,8 +834,8 @@ document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `encoder` | `@CborEncoder` | Состояние кодера CBOR для записи значений и контейнеров. † |
-| `writer` | `CborEncoderWriteFunction` | — |
-| `arg3` | `@` | — |
+| `writer` | `CborEncoderWriteFunction` | Обработчик, получающий закодированные байты CBOR для пользовательского места вывода. † |
+| `arg3` | `@` | Контекст приложения, передаваемый пользовательскому обработчику чтения, записи или вывода CBOR этой операции. † |
 
 ```c
 CBOR_API void cbor_encoder_init_writer ( CborEncoder * encoder , CborEncoderWriteFunction writer , void * )
@@ -851,7 +851,7 @@ document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cbor.h:242](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L242)
+Источник: [cbor.h:242](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L242) · [cborencoder.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L203)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encoder_init_writer](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L242)
 
@@ -863,7 +863,7 @@ document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `CborError` | — |
+| `error` | `CborError` | Код ошибки CBOR, поясняющий текст которого запрашивается. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -883,8 +883,6 @@ document\binary\tinycbor\cbor_error_string(input_error)
 
 Источник: [cbor.h:206](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L206)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_error_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L206)
 
 
@@ -895,9 +893,9 @@ document\binary\tinycbor\cbor_error_string(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_uint8_t_ptr` | — |
-| `size` | `size_t` | — |
-| `flags` | `uint32_t` | — |
+| `buffer` | `const_uint8_t_ptr` | Закодированный поток байтов CBOR для разбора. † |
+| `size` | `size_t` | Число доступных закодированных байтов CBOR. † |
+| `flags` | `uint32_t` | Глобальные флаги анализатора CBOR, управляющие декодированием. † |
 | `parser` | `@CborParser` | Состояние разбора закодированного документа CBOR. † |
 | `it` | `@CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
 
@@ -921,7 +919,7 @@ document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L326) · [cbor.h:355](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355)
+Источник: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L326) · [cbor.h:355](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355) · [cborparser.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborparser.c#L326)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_parser_init](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355)
 
@@ -933,10 +931,10 @@ document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ops` | `@const_struct_CborParserOperations` | — |
+| `ops` | `@const_struct_CborParserOperations` | Таблица пользовательских операций ввода, из которой разборщик CBOR получает закодированные байты. † |
 | `parser` | `@CborParser` | Состояние разбора закодированного документа CBOR. † |
 | `it` | `@CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `token` | `@` | — |
+| `token` | `@` | Контекст приложения, передаваемый пользовательскому обработчику чтения, записи или вывода CBOR этой операции. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -1101,7 +1099,7 @@ document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Принимает длину декодированной строки или её текущей части в байтах. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -1127,7 +1125,7 @@ document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_le
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborparser.c:936](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L936) · [cbor.h:491](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L491)
+Источник: [cborparser.c:936](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L936) · [cbor.h:491](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L491) · [cborparser.c:936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborparser.c#L936)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_value_calculate_string_length](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L491)
 
@@ -1140,8 +1138,8 @@ document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_le
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `buffer` | `@uint8_t` | — |
-| `buflen` | `@size_t` | — |
+| `buffer` | `@uint8_t` | Целевой буфер для записи содержимого декодированной строки. † |
+| `buflen` | `@size_t` | На входе — вместимость целевого буфера в байтах; принимает длину строки, требуемую или скопированную операцией. † |
 | `next` | `@CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
 
 **Тип результата LMX:** `CborError`.
@@ -1173,8 +1171,8 @@ document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `buffer` | `@char` | — |
-| `buflen` | `@size_t` | — |
+| `buffer` | `@char` | Целевой буфер для записи содержимого декодированной строки. † |
+| `buflen` | `@size_t` | На входе — вместимость целевого буфера в байтах; принимает длину строки, требуемую или скопированную операцией. † |
 | `next` | `@CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
 
 **Тип результата LMX:** `CborError`.
@@ -1206,8 +1204,8 @@ document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `buffer` | `@@uint8_t` | — |
-| `buflen` | `@size_t` | — |
+| `buffer` | `@@uint8_t` | Принимает выделенную копию декодированной строки. † |
+| `buflen` | `@size_t` | Принимает длину скопированной строки в байтах. † |
 | `next` | `@CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
 
 **Тип результата LMX:** `CborError`.
@@ -1239,8 +1237,8 @@ document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `buffer` | `@@char` | — |
-| `buflen` | `@size_t` | — |
+| `buffer` | `@@char` | Принимает выделенную копию декодированной строки. † |
+| `buflen` | `@size_t` | Принимает длину скопированной строки в байтах. † |
 | `next` | `@CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
 
 **Тип результата LMX:** `CborError`.
@@ -1339,7 +1337,7 @@ document\binary\tinycbor\cbor_value_finish_string_iteration(input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Принимает число элементов массива CBOR. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -1370,7 +1368,7 @@ document\binary\tinycbor\cbor_value_get_array_length(input_value input_length)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Принимает декодированное логическое значение. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -1401,8 +1399,8 @@ document\binary\tinycbor\cbor_value_get_boolean(input_value input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `bufferptr` | `const_uint8_t_ptr_ptr` | — |
-| `len` | `@size_t` | — |
+| `bufferptr` | `const_uint8_t_ptr_ptr` | Принимает адрес текущей части декодируемой строки во входных закодированных данных. † |
+| `len` | `@size_t` | Принимает размер текущей части строки в байтах. † |
 | `next` | `@CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
 
 **Тип результата LMX:** `CborError`.
@@ -1699,7 +1697,7 @@ document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Принимает число пар ключ/значение в карте CBOR. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -1822,7 +1820,7 @@ document\binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `len` | `@size_t` | — |
+| `len` | `@size_t` | Принимает длину декодированной строки или её текущей части в байтах. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -1853,7 +1851,7 @@ document\binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Принимает длину декодированной строки или её текущей части в байтах. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -1884,7 +1882,7 @@ document\binary\tinycbor\cbor_value_get_string_length(input_value input_length)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `result` | `@CborTag` | — |
+| `result` | `@CborTag` | Принимает номер текущего семантического тега CBOR. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -1915,8 +1913,8 @@ document\binary\tinycbor\cbor_value_get_tag(input_value input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `bufferptr` | `const_char_ptr_ptr` | — |
-| `len` | `@size_t` | — |
+| `bufferptr` | `const_char_ptr_ptr` | Принимает адрес текущей части декодируемой строки во входных закодированных данных. † |
+| `len` | `@size_t` | Принимает размер текущей части строки в байтах. † |
 | `next` | `@CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
 
 **Тип результата LMX:** `CborError`.
@@ -2752,7 +2750,7 @@ document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
 |---|---|---|
 | `value` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
 | `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Принимает признак равенства декодированной текстовой строки и строки сравнения. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -2780,7 +2778,7 @@ document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L1296) · [cbor.h:562](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562)
+Источник: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L1296) · [cbor.h:562](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562) · [cborparser.c:1296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborparser.c#L1296)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_value_text_string_equals](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562)
 
@@ -2863,7 +2861,7 @@ document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
 |---|---|---|
 | `out` | `@FILE` | Файловый поток C, используемый операцией. † |
 | `value` | `@CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Параметры форматирования читаемого текстового представления CBOR. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -2892,7 +2890,7 @@ document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_valu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborpretty_stdio.c:68](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty_stdio.c#L68) · [cbor.h:708](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L708) · [cbor.h:710](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L710)
+Источник: [cborpretty_stdio.c:68](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty_stdio.c#L68) · [cbor.h:708](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L708) · [cbor.h:710](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L710) · [cborpretty_stdio.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborpretty_stdio.c#L68) · [cbor.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h#L708)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_value_to_pretty_advance_flags](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L710)
 
@@ -2904,10 +2902,10 @@ document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_valu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamFunction` | `CborStreamFunction` | — |
-| `token` | `@` | — |
+| `streamFunction` | `CborStreamFunction` | Обработчик вывода фрагментов читаемого текстового представления CBOR. † |
+| `token` | `@` | Контекст приложения, передаваемый пользовательскому обработчику чтения, записи или вывода CBOR этой операции. † |
 | `value` | `@CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Параметры форматирования читаемого текстового представления CBOR. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -2936,7 +2934,7 @@ document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty.c#L558) · [cbor.h:706](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L706)
+Источник: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty.c#L558) · [cbor.h:706](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L706) · [cborpretty.c:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborpretty.c#L558)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_value_to_pretty_stream](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L706)
 
@@ -2949,7 +2947,7 @@ document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `it` | `@const_CborValue` | Итератор, указывающий на значение в закодированных входных данных CBOR. † |
-| `flags` | `uint32_t` | — |
+| `flags` | `uint32_t` | Проверки и ограничения CBOR, применяемые к закодированному элементу. † |
 
 **Тип результата LMX:** `CborError`.
 
@@ -2975,7 +2973,7 @@ document\binary\tinycbor\cbor_value_validate(input_it input_flags)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborvalidation.c#L626) · [cbor.h:680](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L680)
+Источник: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborvalidation.c#L626) · [cbor.h:680](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L680) · [cborvalidation.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborvalidation.c#L626)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_value_validate](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L680)
 

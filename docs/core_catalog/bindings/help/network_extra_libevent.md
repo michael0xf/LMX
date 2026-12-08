@@ -16,7 +16,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
-| `g` | `@struct_bufferevent_rate_limit_group` | — |
+| `g` | `@struct_bufferevent_rate_limit_group` | Shared bandwidth group tracking read/write token budgets and totals across its buffered connections. † |
 
 **LMX result type:** `int`.
 
@@ -130,7 +130,7 @@ Source: [bufferevent.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
-| `decr` | `ev_ssize_t` | — |
+| `decr` | `ev_ssize_t` | Number of bytes to deduct from the selected read/write token budget. † |
 
 **LMX result type:** `int`.
 
@@ -161,7 +161,7 @@ Source: [bufferevent.h:957](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
-| `decr` | `ev_ssize_t` | — |
+| `decr` | `ev_ssize_t` | Number of bytes to deduct from the selected read/write token budget. † |
 
 **LMX result type:** `int`.
 
@@ -1159,7 +1159,7 @@ Source: [bufferevent_ssl.h:115](https://github.com/michael0xf/LMX/blob/43981fc23
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
-| `allow_dirty_shutdown` | `int` | — |
+| `allow_dirty_shutdown` | `int` | Whether to treat TLS closure without close-notify as an ordinary shutdown. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_openssl_set_allow_dirty_shutdown ( struct bufferevent * bev , int allow_dirty_shutdown )
@@ -1326,8 +1326,8 @@ Source: [bufferevent_sock.c:652](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
-| `arg2` | `ev_ssize_t` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Shared bandwidth group tracking read/write token budgets and totals across its buffered connections. † |
+| `arg2` | `ev_ssize_t` | Number of bytes to deduct from the selected read/write token budget. † |
 
 **LMX result type:** `int`.
 
@@ -1345,9 +1345,7 @@ net\event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bufferevent.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L977) · [bufferevent.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L991)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [bufferevent.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L977) · [bufferevent.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L991) · [bufferevent_ratelim.c:1025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L1025)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1359,8 +1357,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
-| `arg2` | `ev_ssize_t` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Shared bandwidth group tracking read/write token budgets and totals across its buffered connections. † |
+| `arg2` | `ev_ssize_t` | Number of bytes to deduct from the selected read/write token budget. † |
 
 **LMX result type:** `int`.
 
@@ -1378,9 +1376,7 @@ net\event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bufferevent.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L994)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [bufferevent.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L994) · [bufferevent_ratelim.c:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L1045)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1392,7 +1388,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Shared bandwidth group tracking read/write token budgets and totals across its buffered connections. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_free ( struct bufferevent_rate_limit_group * )
@@ -1410,7 +1406,7 @@ net\event\libevent\bufferevent_rate_limit_group_free(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bufferevent.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L862) · [bufferevent.h:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L867)
+Source: [bufferevent.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L862) · [bufferevent.h:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L867) · [bufferevent_ratelim.c:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L724)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1422,7 +1418,7 @@ Source: [bufferevent.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Shared bandwidth group tracking read/write token budgets and totals across its buffered connections. † |
 
 **LMX result type:** `ev_ssize_t`.
 
@@ -1442,7 +1438,7 @@ net\event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bufferevent_ratelim.c:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L942) · [bufferevent.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L940) · [bufferevent.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L950)
+Source: [bufferevent_ratelim.c:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L942) · [bufferevent.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L940) · [bufferevent.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L950) · [bufferevent_ratelim.c:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L945)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1454,9 +1450,9 @@ Source: [bufferevent_ratelim.c:942](https://github.com/michael0xf/LMX/blob/43981
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `grp` | `@struct_bufferevent_rate_limit_group` | — |
-| `total_read_out` | `@ev_uint64_t` | — |
-| `total_written_out` | `@ev_uint64_t` | — |
+| `grp` | `@struct_bufferevent_rate_limit_group` | Shared bandwidth group tracking read/write token budgets and totals across its buffered connections. † |
+| `total_read_out` | `@ev_uint64_t` | Receives the cumulative number of bytes read by the rate-limit group. † |
+| `total_written_out` | `@ev_uint64_t` | Receives the cumulative number of bytes written by the rate-limit group. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_get_totals ( struct bufferevent_rate_limit_group * grp , ev_uint64_t * total_read_out , ev_uint64_t * total_written_out )
@@ -1490,7 +1486,7 @@ Source: [bufferevent.h:999](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Shared bandwidth group tracking read/write token budgets and totals across its buffered connections. † |
 
 **LMX result type:** `ev_ssize_t`.
 
@@ -1510,7 +1506,7 @@ net\event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bufferevent_ratelim.c:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L955) · [bufferevent.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L953)
+Source: [bufferevent_ratelim.c:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L955) · [bufferevent.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L953) · [bufferevent_ratelim.c:958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L958)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1555,7 +1551,7 @@ Source: [bufferevent.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `grp` | `@struct_bufferevent_rate_limit_group` | — |
+| `grp` | `@struct_bufferevent_rate_limit_group` | Shared bandwidth group tracking read/write token budgets and totals across its buffered connections. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_reset_totals ( struct bufferevent_rate_limit_group * grp )
@@ -1588,8 +1584,8 @@ Source: [bufferevent.h:1010](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
-| `arg2` | `@const_struct_ev_token_bucket_cfg` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Shared bandwidth group tracking read/write token budgets and totals across its buffered connections. † |
+| `arg2` | `@const_struct_ev_token_bucket_cfg` | Token-bucket configuration with read/write rates, burst limits and replenishment interval. † |
 
 **LMX result type:** `int`.
 
@@ -1611,7 +1607,7 @@ net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bufferevent.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L832) · [bufferevent.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L838)
+Source: [bufferevent.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L832) · [bufferevent.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L838) · [bufferevent_ratelim.c:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L672)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1623,8 +1619,8 @@ Source: [bufferevent.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
-| `arg2` | `size_t` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | Shared bandwidth group tracking read/write token budgets and totals across its buffered connections. † |
+| `arg2` | `size_t` | Minimum per-connection bandwidth share within the rate-limit group, in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -1656,7 +1652,7 @@ net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_a
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [bufferevent.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L842) · [bufferevent.h:859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L859)
+Source: [bufferevent.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L842) · [bufferevent.h:859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L859) · [bufferevent_ratelim.c:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L703)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1770,7 +1766,7 @@ Source: [bufferevent.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Maximum bytes handled by one underlying read/write operation. † |
 
 **LMX result type:** `int`.
 
@@ -1807,7 +1803,7 @@ Source: [bufferevent.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Maximum bytes handled by one underlying read/write operation. † |
 
 **LMX result type:** `int`.
 
@@ -1844,7 +1840,7 @@ Source: [bufferevent.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bev` | `@struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
-| `cfg` | `@struct_ev_token_bucket_cfg` | — |
+| `cfg` | `@struct_ev_token_bucket_cfg` | Token-bucket configuration with read/write rates, burst limits and replenishment interval. † |
 
 **LMX result type:** `int`.
 
@@ -2086,8 +2082,8 @@ Source: [bufferevent.c:589](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
-| `arg2` | `@const_struct_sockaddr` | — |
-| `arg3` | `int` | — |
+| `arg2` | `@const_struct_sockaddr` | Remote socket address for the buffered connection. † |
+| `arg3` | `int` | Size of the supplied socket-address structure in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -2131,7 +2127,7 @@ Source: [bufferevent.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54
 |---|---|---|
 | `arg1` | `@struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
 | `arg2` | `@struct_evdns_base` | Asynchronous DNS resolver context. † |
-| `arg3` | `int` | — |
+| `arg3` | `int` | Address family requested for hostname resolution. † |
 | `arg4` | `const_char_ptr` | Host name or network address of the peer. † |
 | `arg5` | `int` | Network port number for the endpoint. † |
 
@@ -2281,7 +2277,7 @@ Source: [bufferevent_ssl.h:120](https://github.com/michael0xf/LMX/blob/43981fc23
 |---|---|---|
 | `bufev` | `@struct_bufferevent` | the bufferevent object |
 | `iotype` | `short` | either EV_READ or EV_WRITE or both. |
-| `options` | `int` | — |
+| `options` | `int` | Callback-trigger options, including deferred invocation where selected. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_trigger ( struct bufferevent * bufev , short iotype , int options )
@@ -2317,7 +2313,7 @@ Source: [bufferevent.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54
 |---|---|---|
 | `bufev` | `@struct_bufferevent` | the bufferevent object |
 | `what` | `short` | the flags to pass onto the event callback |
-| `options` | `int` | — |
+| `options` | `int` | Callback-trigger options, including deferred invocation where selected. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_trigger_event ( struct bufferevent * bufev , short what , int options )
@@ -2454,7 +2450,7 @@ Source: [bufferevent.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `@struct_ev_token_bucket_cfg` | — |
+| `cfg` | `@struct_ev_token_bucket_cfg` | Token-bucket configuration with read/write rates, burst limits and replenishment interval. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void ev_token_bucket_cfg_free ( struct ev_token_bucket_cfg * cfg )
@@ -3284,9 +3280,9 @@ Source: [buffer.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seg` | `@struct_evbuffer_file_segment` | — |
-| `cb` | `evbuffer_file_segment_cleanup_cb` | — |
-| `arg` | `@` | — |
+| `seg` | `@struct_evbuffer_file_segment` | File region referenced by an event buffer, with its offset, length and cleanup state. † |
+| `cb` | `evbuffer_file_segment_cleanup_cb` | Callback invoked when the referenced file segment is no longer needed. † |
+| `arg` | `@` | Application context passed to the file-segment cleanup callback. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_add_cleanup_cb ( struct evbuffer_file_segment * seg , evbuffer_file_segment_cleanup_cb cb , void * arg )
@@ -3319,7 +3315,7 @@ Source: [buffer.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seg` | `@struct_evbuffer_file_segment` | — |
+| `seg` | `@struct_evbuffer_file_segment` | File region referenced by an event buffer, with its offset, length and cleanup state. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_free ( struct evbuffer_file_segment * seg )
@@ -4025,8 +4021,8 @@ Source: [buffer.c:1263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buffer` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `cb` | `evbuffer_cb_func` | — |
-| `cbarg` | `@` | — |
+| `cb` | `evbuffer_cb_func` | Previously registered buffer-change callback to remove. † |
+| `cbarg` | `@` | Registered callback context used together with the function to identify the entry. † |
 
 **LMX result type:** `int`.
 
@@ -4060,7 +4056,7 @@ Source: [buffer.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buffer` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `ent` | `@struct_evbuffer_cb_entry` | — |
+| `ent` | `@struct_evbuffer_cb_entry` | Registered event-buffer change callback entry. † |
 
 **LMX result type:** `int`.
 
@@ -4678,7 +4674,7 @@ Source: [listener.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | `ptr` | `@` | A user-supplied pointer to give to the callback. |
 | `flags` | `uint` | Any number of LEV_OPT_* flags |
 | `backlog` | `int` | Passed to the listen() call to determine the length of the acceptable connection backlog.  Set to -1 for a reasonable default. |
-| `sa` | `@const_struct_sockaddr` | — |
+| `sa` | `@const_struct_sockaddr` | Local socket address on which incoming connections are accepted. † |
 | `socklen` | `int` | The length of the address. |
 
 **LMX result type:** `@struct_evconnlistener`.
@@ -4712,8 +4708,8 @@ Source: [listener.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `lev` | `@struct_evconnlistener` | Listener that accepts incoming network connections. † |
-| `cb` | `evconnlistener_cb` | — |
-| `arg` | `@` | — |
+| `cb` | `evconnlistener_cb` | Callback handling each newly accepted connection. † |
+| `arg` | `@` | Application context passed to the accept callback. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evconnlistener_set_cb ( struct evconnlistener * lev , evconnlistener_cb cb , void * arg )
@@ -4744,7 +4740,7 @@ Source: [listener.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `lev` | `@struct_evconnlistener` | Listener that accepts incoming network connections. † |
-| `errorcb` | `evconnlistener_errorcb` | — |
+| `errorcb` | `evconnlistener_errorcb` | Callback notified of errors on the connection listener. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evconnlistener_set_error_cb ( struct evconnlistener * lev , evconnlistener_errorcb errorcb )
@@ -4774,9 +4770,9 @@ Source: [listener.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `socket` | `evutil_socket_t` | — |
-| `flags` | `int` | — |
-| `callback` | `evdns_request_callback_fn_type` | — |
+| `socket` | `evutil_socket_t` | UDP socket on which the DNS server listens for requests. † |
+| `flags` | `int` | DNS server/record setup flags defined for this particular libevent DNS operation. † |
+| `callback` | `evdns_request_callback_fn_type` | Callback handling DNS requests received on the server socket. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `@struct_evdns_server_port`.
@@ -5074,7 +5070,7 @@ Source: [dns.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evdns_base` | Asynchronous DNS resolver context. † |
-| `hosts_fname` | `const_char_ptr` | — |
+| `hosts_fname` | `const_char_ptr` | Local hosts-file path whose name/address mappings are loaded. † |
 
 **LMX result type:** `int`.
 
@@ -5157,7 +5153,7 @@ Source: [evdns.c:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evdns_base` | the evdns_base to which to apply this operation |
-| `ip_as_string` | `const_char_ptr` | — |
+| `ip_as_string` | `const_char_ptr` | DNS nameserver IP address, optionally with an explicit port, in textual form. † |
 
 **LMX result type:** `int`.
 
@@ -5204,9 +5200,9 @@ Source: [evdns.c:2648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evdns_base` | Asynchronous DNS resolver context. † |
-| `sa` | `@const_struct_sockaddr` | — |
-| `len` | `ev_socklen_t` | — |
-| `flags` | `uint` | — |
+| `sa` | `@const_struct_sockaddr` | DNS nameserver socket address to add to the resolver. † |
+| `len` | `ev_socklen_t` | Size of the nameserver socket-address structure in bytes. † |
+| `flags` | `uint` | DNS server/record setup flags defined for this particular libevent DNS operation. † |
 
 **LMX result type:** `int`.
 
@@ -5239,7 +5235,7 @@ Source: [dns.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `event_base` | `@struct_event_base` | the event base to associate the dns client with |
-| `initialize_nameservers` | `int` | — |
+| `initialize_nameservers` | `int` | Whether to load the system nameserver configuration when creating the DNS base. † |
 
 **LMX result type:** `@struct_evdns_base`.
 
@@ -5741,7 +5737,7 @@ Source: [dns_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `port` | `@struct_evdns_server_port` | — |
+| `port` | `@struct_evdns_server_port` | Listening DNS server endpoint with its socket and request callback. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_close_server_port ( struct evdns_server_port * port )
@@ -5910,11 +5906,11 @@ Source: [dns_compat.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dns_base` | `@struct_evdns_base` | Asynchronous DNS resolver context. † |
-| `nodename` | `const_char_ptr` | — |
-| `servname` | `const_char_ptr` | — |
-| `hints_in` | `@const_struct_evutil_addrinfo` | — |
-| `cb` | `evdns_getaddrinfo_cb` | — |
-| `arg` | `@` | — |
+| `nodename` | `const_char_ptr` | Host name or numeric host address to resolve. † |
+| `servname` | `const_char_ptr` | Service name or numeric port text to resolve for the requested host. † |
+| `hints_in` | `@const_struct_evutil_addrinfo` | Address-resolution constraints: address family, socket type, protocol and resolution flags. † |
+| `cb` | `evdns_getaddrinfo_cb` | Callback receiving the completed asynchronous address-resolution result. † |
+| `arg` | `@` | Application context passed to the address-resolution callback. † |
 
 **LMX result type:** `@struct_evdns_getaddrinfo_request`.
 
@@ -5961,7 +5957,7 @@ Source: [dns.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `req` | `@struct_evdns_getaddrinfo_request` | — |
+| `req` | `@struct_evdns_getaddrinfo_request` | Pending asynchronous hostname/service-resolution request. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_getaddrinfo_cancel ( struct evdns_getaddrinfo_request * req )
@@ -6074,7 +6070,7 @@ Source: [dns_compat.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip_as_string` | `const_char_ptr` | — |
+| `ip_as_string` | `const_char_ptr` | DNS nameserver IP address, optionally with an explicit port, in textual form. † |
 
 **LMX result type:** `int`.
 
@@ -6469,10 +6465,10 @@ Source: [dns_compat.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Incoming DNS query handled by the DNS server callback. † |
-| `name` | `const_char_ptr` | — |
-| `n` | `int` | — |
-| `addrs` | `const_void_ptr` | — |
-| `ttl` | `int` | — |
+| `name` | `const_char_ptr` | DNS owner name of the reply record. † |
+| `n` | `int` | Number of IP addresses included in the DNS reply. † |
+| `addrs` | `const_void_ptr` | Array of binary IPv4/IPv6 addresses returned in the DNS answer. † |
+| `ttl` | `int` | Time to live in seconds attached to the DNS reply record. † |
 
 **LMX result type:** `int`.
 
@@ -6505,10 +6501,10 @@ Source: [evdns.c:1849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Incoming DNS query handled by the DNS server callback. † |
-| `name` | `const_char_ptr` | — |
-| `n` | `int` | — |
-| `addrs` | `const_void_ptr` | — |
-| `ttl` | `int` | — |
+| `name` | `const_char_ptr` | DNS owner name of the reply record. † |
+| `n` | `int` | Number of IP addresses included in the DNS reply. † |
+| `addrs` | `const_void_ptr` | Array of binary IPv4/IPv6 addresses returned in the DNS answer. † |
+| `ttl` | `int` | Time to live in seconds attached to the DNS reply record. † |
 
 **LMX result type:** `int`.
 
@@ -6541,9 +6537,9 @@ Source: [evdns.c:1858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Incoming DNS query handled by the DNS server callback. † |
-| `name` | `const_char_ptr` | — |
-| `cname` | `const_char_ptr` | — |
-| `ttl` | `int` | — |
+| `name` | `const_char_ptr` | DNS owner name of the reply record. † |
+| `cname` | `const_char_ptr` | Canonical DNS name used as the CNAME record target. † |
+| `ttl` | `int` | Time to live in seconds attached to the DNS reply record. † |
 
 **LMX result type:** `int`.
 
@@ -6576,10 +6572,10 @@ Source: [evdns.c:1891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Incoming DNS query handled by the DNS server callback. † |
-| `in` | `@struct_in_addr` | — |
-| `inaddr_name` | `const_char_ptr` | — |
+| `in` | `@struct_in_addr` | IPv4 address for which the reverse PTR answer is constructed. † |
+| `inaddr_name` | `const_char_ptr` | Reverse-DNS name supplied for the PTR answer. † |
 | `hostname` | `const_char_ptr` | Host name or network address of the peer. † |
-| `ttl` | `int` | — |
+| `ttl` | `int` | Time to live in seconds attached to the DNS reply record. † |
 
 **LMX result type:** `int`.
 
@@ -6612,14 +6608,14 @@ Source: [evdns.c:1867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Incoming DNS query handled by the DNS server callback. † |
-| `section` | `int` | — |
-| `name` | `const_char_ptr` | — |
-| `type` | `int` | — |
-| `dns_class` | `int` | — |
-| `ttl` | `int` | — |
+| `section` | `int` | DNS reply section into which the record is inserted. † |
+| `name` | `const_char_ptr` | DNS owner name of the reply record. † |
+| `type` | `int` | DNS resource-record type of the inserted answer. † |
+| `dns_class` | `int` | DNS class of the inserted answer. † |
+| `ttl` | `int` | Time to live in seconds attached to the DNS reply record. † |
 | `datalen` | `int` | Length or extent of the data referenced by `data`. † |
-| `is_name` | `int` | — |
-| `data` | `const_char_ptr` | — |
+| `is_name` | `int` | Whether the record payload should be encoded as a DNS name. † |
+| `data` | `const_char_ptr` | Type-specific DNS record payload to include in the answer. † |
 
 **LMX result type:** `int`.
 
@@ -6688,8 +6684,8 @@ Source: [evdns.c:2154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Incoming DNS query handled by the DNS server callback. † |
-| `sa` | `@struct_sockaddr` | — |
-| `addr_len` | `int` | — |
+| `sa` | `@struct_sockaddr` | Destination for the DNS requester socket address. † |
+| `addr_len` | `int` | Capacity of the destination socket-address buffer in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -6724,7 +6720,7 @@ Source: [evdns.c:2163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Incoming DNS query handled by the DNS server callback. † |
-| `err` | `int` | — |
+| `err` | `int` | DNS response error/status code to send to the requester. † |
 
 **LMX result type:** `int`.
 
@@ -6759,7 +6755,7 @@ Source: [evdns.c:2006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Incoming DNS query handled by the DNS server callback. † |
-| `flags` | `int` | — |
+| `flags` | `int` | DNS server/record setup flags defined for this particular libevent DNS operation. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_server_request_set_flags ( struct evdns_server_request * req , int flags )
@@ -6863,7 +6859,7 @@ Source: [dns_compat.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `evdns_set_random_bytes_fn_fn_callback` | — |
+| `fn` | `evdns_set_random_bytes_fn_fn_callback` | Random-byte generator used for DNS request randomization. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_set_random_bytes_fn ( void ( * fn ) ( char * , size_t ) )
@@ -7054,10 +7050,10 @@ Source: [event.h:1211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `arg1` | `@struct_event` | Registered event containing its trigger and callback state. † |
 | `arg2` | `@struct_event_base` | Event-loop instance managing registered events. † |
-| `arg3` | `evutil_socket_t` | — |
-| `arg4` | `short` | — |
-| `arg5` | `event_callback_fn` | — |
-| `arg6` | `@` | — |
+| `arg3` | `evutil_socket_t` | Socket descriptor or signal number associated with the event. † |
+| `arg4` | `short` | Read/write/signal/persistence event flags to register. † |
+| `arg5` | `event_callback_fn` | Callback invoked when the assigned event becomes active. † |
+| `arg6` | `@` | Application context passed to the assigned event callback. † |
 
 **LMX result type:** `int`.
 
@@ -7151,7 +7147,7 @@ Source: [event.h:1562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_event_base` | the event_base on which to activate the events. |
-| `sig` | `int` | — |
+| `sig` | `int` | Signal number whose registered events should be activated. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_base_active_by_signal ( struct event_base * base , int sig )
@@ -7408,8 +7404,8 @@ Source: [event.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Event-loop instance managing registered events. † |
-| `arg2` | `uint` | — |
-| `arg3` | `int` | — |
+| `arg2` | `uint` | Mask selecting which registered/active/virtual event categories to count. † |
+| `arg3` | `int` | Whether to reset the recorded maximum after querying it. † |
 
 **LMX result type:** `int`.
 
@@ -7508,7 +7504,7 @@ Source: [event.h:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Event-loop instance managing registered events. † |
-| `arg2` | `uint` | — |
+| `arg2` | `uint` | Mask selecting which registered/active/virtual event categories to count. † |
 
 **LMX result type:** `int`.
 
@@ -7586,7 +7582,7 @@ Source: [event.h:1309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_event_base` | Event-loop instance managing registered events. † |
-| `tv` | `@struct_timeval` | — |
+| `tv` | `@struct_timeval` | Receives the event loop cached wall-clock time. † |
 
 **LMX result type:** `int`.
 
@@ -7703,7 +7699,7 @@ Source: [event.h:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_event_base` | Event-loop instance managing registered events. † |
-| `duration` | `@const_struct_timeval` | — |
+| `duration` | `@const_struct_timeval` | Timeout interval to share efficiently among many events. † |
 
 **LMX result type:** `@const_struct_timeval`.
 
@@ -7751,7 +7747,7 @@ Source: [event.h:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Event-loop instance managing registered events. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Event-loop run flags such as a single iteration or nonblocking dispatch. † |
 
 **LMX result type:** `int`.
 
@@ -7879,7 +7875,7 @@ Source: [event.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Event-loop instance managing registered events. † |
-| `arg2` | `@const_struct_timeval` | — |
+| `arg2` | `@const_struct_timeval` | Delay after which the event loop should exit; a missing interval requests exit after the current callbacks. † |
 
 **LMX result type:** `int`.
 
@@ -7951,7 +7947,7 @@ Source: [event.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_struct_event_config` | — |
+| `arg1` | `@const_struct_event_config` | Event-loop configuration selecting backend features, dispatch limits and loop behaviour. † |
 
 **LMX result type:** `@struct_event_base`.
 
@@ -7978,7 +7974,7 @@ net\event\libevent\base_new_with_config(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [event.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L665) · [event.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L678)
+Source: [event.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L665) · [event.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L678) · [event.c:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L605)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7991,11 +7987,11 @@ Source: [event.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Event-loop instance managing registered events. † |
-| `arg2` | `evutil_socket_t` | — |
-| `arg3` | `short` | — |
-| `arg4` | `event_callback_fn` | — |
-| `arg5` | `@` | — |
-| `arg6` | `@const_struct_timeval` | — |
+| `arg2` | `evutil_socket_t` | Socket descriptor or signal number observed by the new event. † |
+| `arg3` | `short` | Event mask selecting read, write, signal, persistence and other registration flags. † |
+| `arg4` | `event_callback_fn` | Callback invoked when this event becomes active. † |
+| `arg5` | `@` | Application context passed to the event callback. † |
+| `arg6` | `@const_struct_timeval` | Timeout interval after which the one-shot event is activated. † |
 
 **LMX result type:** `int`.
 
@@ -8038,7 +8034,7 @@ Source: [event.h:1184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Event-loop instance managing registered events. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Number of event priority queues to configure. † |
 
 **LMX result type:** `int`.
 
@@ -8317,8 +8313,8 @@ Source: [event.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cfg` | `@struct_event_config` | — |
-| `flag` | `int` | — |
+| `cfg` | `@struct_event_config` | Event-loop configuration selecting backend features, dispatch limits and loop behaviour. † |
+| `flag` | `int` | Event-base configuration flag to enable. † |
 
 **LMX result type:** `int`.
 
@@ -8678,9 +8674,9 @@ Source: [event.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint` | — |
+| `arg1` | `uint` | Finalization mode flags defined by the libevent API. † |
 | `arg2` | `@struct_event` | Registered event containing its trigger and callback state. † |
-| `arg3` | `event_finalize_callback_fn` | — |
+| `arg3` | `event_finalize_callback_fn` | Callback invoked after the event is safely finalized. † |
 
 **LMX result type:** `int`.
 
@@ -8743,9 +8739,9 @@ Source: [event.h:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint` | — |
+| `arg1` | `uint` | Finalization mode flags defined by the libevent API. † |
 | `arg2` | `@struct_event` | Registered event containing its trigger and callback state. † |
-| `arg3` | `event_finalize_callback_fn` | — |
+| `arg3` | `event_finalize_callback_fn` | Callback invoked after the event is safely finalized. † |
 
 **LMX result type:** `int`.
 
@@ -8777,10 +8773,10 @@ Source: [event.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `event` | `@const_struct_event` | Registered event containing its trigger and callback state. † |
 | `base_out` | `@@struct_event_base` | Event-loop instance managing registered events. † |
-| `fd_out` | `@evutil_socket_t` | — |
-| `events_out` | `@short` | — |
-| `callback_out` | `@event_callback_fn` | — |
-| `arg_out` | `@@` | — |
+| `fd_out` | `@evutil_socket_t` | Receives the socket/signal descriptor assigned to the event. † |
+| `events_out` | `@short` | Receives the event registration flags. † |
+| `callback_out` | `@event_callback_fn` | Receives the callback registered for the event. † |
+| `arg_out` | `@@` | Receives the application context registered with the callback. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_get_assignment ( const struct event * event , struct event_base * * base_out , evutil_socket_t * fd_out , short * events_out , event_callback_fn * callback_out , void * * arg_out )
@@ -9196,7 +9192,7 @@ Source: [event.h:1419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_event_base` | Event-loop instance managing registered events. † |
-| `tp` | `@struct_timeval` | — |
+| `tp` | `@struct_timeval` | Receives the current monotonic time as a timeval. † |
 
 **LMX result type:** `int`.
 
@@ -9311,7 +9307,7 @@ Source: [event.h:1318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Event-loop run flags such as a single iteration or nonblocking dispatch. † |
 
 **LMX result type:** `int`.
 
@@ -9341,7 +9337,7 @@ net\event\libevent\loop(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [event.c:1928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1928) · [event_compat.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L91) · [event_compat.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L103)
+Source: [event.c:1928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1928) · [event_compat.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L91) · [event_compat.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L103) · [event.c:1931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1931)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9392,7 +9388,7 @@ Source: [event_compat.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_struct_timeval` | — |
+| `arg1` | `@const_struct_timeval` | Delay after which the event loop should exit; a missing interval requests exit after the current callbacks. † |
 
 **LMX result type:** `int`.
 
@@ -9421,7 +9417,7 @@ net\event\libevent\loopexit(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [event_compat.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L106) · [event_compat.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L119)
+Source: [event_compat.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L106) · [event_compat.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L119) · [event.c:1851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1851)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9434,10 +9430,10 @@ Source: [event_compat.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Event-loop instance managing registered events. † |
-| `arg2` | `evutil_socket_t` | — |
-| `arg3` | `short` | — |
-| `arg4` | `event_callback_fn` | — |
-| `arg5` | `@` | — |
+| `arg2` | `evutil_socket_t` | Socket descriptor or signal number observed by the new event. † |
+| `arg3` | `short` | Event mask selecting read, write, signal, persistence and other registration flags. † |
+| `arg4` | `event_callback_fn` | Callback invoked when this event becomes active. † |
+| `arg5` | `@` | Application context passed to the event callback. † |
 
 **LMX result type:** `@struct_event`.
 
@@ -9506,11 +9502,11 @@ Source: [event.h:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `evutil_socket_t` | — |
-| `arg2` | `short` | — |
-| `arg3` | `event_once_arg3_callback` | — |
-| `arg4` | `@` | — |
-| `arg5` | `@const_struct_timeval` | — |
+| `arg1` | `evutil_socket_t` | Socket descriptor or signal number monitored by the event. † |
+| `arg2` | `short` | Read/write/signal/persistence event flags to register. † |
+| `arg3` | `event_once_arg3_callback` | Callback invoked when the registered event is active. † |
+| `arg4` | `@` | Application context passed to the registered event callback. † |
+| `arg5` | `@const_struct_timeval` | Timeout interval for the one-shot event. † |
 
 **LMX result type:** `int`.
 
@@ -9538,7 +9534,7 @@ net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [event.c:2054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2054) · [event_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L137) · [event_compat.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L147)
+Source: [event.c:2054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2054) · [event_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L137) · [event_compat.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L147) · [event.c:2056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2056)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9585,7 +9581,7 @@ Source: [event.h:1293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Number of event priority queues to configure. † |
 
 **LMX result type:** `int`.
 
@@ -9611,7 +9607,7 @@ net\event\libevent\priority_init(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [event_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L164) · [event_compat.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L174)
+Source: [event_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L164) · [event_compat.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L174) · [event.c:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1234)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9624,7 +9620,7 @@ Source: [event_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_event` | Registered event containing its trigger and callback state. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Priority-queue index assigned to the event. † |
 
 **LMX result type:** `int`.
 
@@ -9783,10 +9779,10 @@ Source: [event.h:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_event` | Registered event containing its trigger and callback state. † |
-| `arg2` | `evutil_socket_t` | — |
-| `arg3` | `short` | — |
-| `arg4` | `event_set_arg4_callback` | — |
-| `arg5` | `@` | — |
+| `arg2` | `evutil_socket_t` | Socket descriptor or signal number monitored by the event. † |
+| `arg3` | `short` | Read/write/signal/persistence event flags to register. † |
+| `arg4` | `event_set_arg4_callback` | Callback invoked when the registered event is active. † |
+| `arg5` | `@` | Application context passed to the registered event callback. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_set ( struct event * , evutil_socket_t , short , void ( * ) ( evutil_socket_t , short , void * ) , void * )
@@ -9820,7 +9816,7 @@ Source: [event_compat.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `event_fatal_cb` | — |
+| `cb` | `event_fatal_cb` | Callback notified of fatal libevent errors. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_set_fatal_callback ( event_fatal_cb cb )
@@ -10278,7 +10274,7 @@ Source: [http.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bound` | `@struct_evhttp_bound_socket` | — |
+| `bound` | `@struct_evhttp_bound_socket` | HTTP listener binding holding the bound socket and connection listener. † |
 
 **LMX result type:** `@struct_evconnlistener`.
 
@@ -10615,8 +10611,8 @@ Source: [http.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `address` | `@@char` | — |
-| `port` | `@ev_uint16_t` | — |
+| `address` | `@@char` | Receives the peer address string for the HTTP connection. † |
+| `port` | `@ev_uint16_t` | Receives the peer TCP port for the HTTP connection. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_get_peer ( struct evhttp_connection * evcon , char * * address , ev_uint16_t * port )
@@ -10678,7 +10674,7 @@ Source: [http.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `const_char_ptr` | — |
+| `address` | `const_char_ptr` | Remote host/address for the HTTP connection. † |
 | `port` | `ev_uint16_t` | Network port number for the endpoint. † |
 
 **LMX result type:** `@struct_evhttp_connection`.
@@ -10755,8 +10751,8 @@ Source: [http_compat.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `arg2` | `evhttp_connection_set_closecb_arg2_callback` | — |
-| `arg3` | `@` | — |
+| `arg2` | `evhttp_connection_set_closecb_arg2_callback` | Callback notified when the HTTP connection closes. † |
+| `arg3` | `@` | Application context passed to the HTTP connection-close callback. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_closecb ( struct evhttp_connection * evcon , void ( * ) ( struct evhttp_connection * , void * ) , void * )
@@ -10774,7 +10770,7 @@ net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_ar
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [http.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L758) · [http.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L760)
+Source: [http.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L758) · [http.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L760) · [http.c:2708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2708)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10787,7 +10783,7 @@ Source: [http.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `family` | `int` | — |
+| `family` | `int` | Address family used for HTTP connection resolution. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_family ( struct evhttp_connection * evcon , int family )
@@ -10818,7 +10814,7 @@ Source: [http.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `flags` | `int` | — |
+| `flags` | `int` | HTTP server/connection/URI mode flags defined for the selected API operation. † |
 
 **LMX result type:** `int`.
 
@@ -10854,7 +10850,7 @@ Source: [http.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `tv` | `@const_struct_timeval` | — |
+| `tv` | `@const_struct_timeval` | Timeval interval for the connection timeout or initial retry delay selected by this operation. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_initial_retry_tv ( struct evhttp_connection * evcon , const struct timeval * tv )
@@ -10885,7 +10881,7 @@ Source: [http.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `address` | `const_char_ptr` | — |
+| `address` | `const_char_ptr` | Local source address used when opening the HTTP connection. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_address ( struct evhttp_connection * evcon , const char * address )
@@ -10947,7 +10943,7 @@ Source: [http.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `new_max_body_size` | `ev_ssize_t` | — |
+| `new_max_body_size` | `ev_ssize_t` | Maximum accepted HTTP message-body size in bytes. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_body_size ( struct evhttp_connection * evcon , ev_ssize_t new_max_body_size )
@@ -10976,7 +10972,7 @@ Source: [http.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `new_max_headers_size` | `ev_ssize_t` | — |
+| `new_max_headers_size` | `ev_ssize_t` | Maximum accepted HTTP header-block size in bytes. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_headers_size ( struct evhttp_connection * evcon , ev_ssize_t new_max_headers_size )
@@ -11005,7 +11001,7 @@ Source: [http.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `retry_max` | `int` | — |
+| `retry_max` | `int` | Maximum number of HTTP connection retry attempts. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_retries ( struct evhttp_connection * evcon , int retry_max )
@@ -11036,7 +11032,7 @@ Source: [http.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `timeout_in_secs` | `int` | — |
+| `timeout_in_secs` | `int` | HTTP connection timeout in seconds. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout ( struct evhttp_connection * evcon , int timeout_in_secs )
@@ -11067,7 +11063,7 @@ Source: [http.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `tv` | `@const_struct_timeval` | — |
+| `tv` | `@const_struct_timeval` | Timeval interval for the connection timeout or initial retry delay selected by this operation. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout_tv ( struct evhttp_connection * evcon , const struct timeval * tv )
@@ -12079,8 +12075,8 @@ Source: [http.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `evhttp_request_new_cb_callback` | — |
-| `arg` | `@` | — |
+| `cb` | `evhttp_request_new_cb_callback` | Callback receiving completion of the HTTP request. † |
+| `arg` | `@` | Application context passed to the HTTP request callback. † |
 
 **LMX result type:** `@struct_evhttp_request`.
 
@@ -12179,7 +12175,7 @@ Source: [http.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_evhttp_request` | HTTP request or response exchange handled by libevent. † |
-| `arg2` | `evhttp_request_set_error_cb_arg2_callback` | — |
+| `arg2` | `evhttp_request_set_error_cb_arg2_callback` | Callback receiving the HTTP request failure reason. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_set_error_cb ( struct evhttp_request * , void ( * ) ( enum evhttp_request_error , void * ) )
@@ -12393,7 +12389,7 @@ Source: [http.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `arg1` | `@struct_evhttp_request` | HTTP request or response exchange handled by libevent. † |
 | `arg2` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
 | `cb` | `evhttp_send_reply_chunk_with_cb_cb_callback` | callback funcion |
-| `arg` | `@` | — |
+| `arg` | `@` | Application context passed when the queued HTTP reply chunk has been sent. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk_with_cb ( struct evhttp_request * , struct evbuffer * , void ( * cb ) ( struct evhttp_connection * , void * ) , void * arg )
@@ -12637,7 +12633,7 @@ Source: [http.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `http` | `@struct_evhttp` | HTTP server instance managed by libevent. † |
-| `flags` | `int` | — |
+| `flags` | `int` | HTTP server/connection/URI mode flags defined for the selected API operation. † |
 
 **LMX result type:** `int`.
 
@@ -12709,7 +12705,7 @@ Source: [http.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `http` | `@struct_evhttp` | HTTP server instance managed by libevent. † |
-| `max_body_size` | `ev_ssize_t` | — |
+| `max_body_size` | `ev_ssize_t` | Maximum accepted HTTP message-body size in bytes. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_max_body_size ( struct evhttp * http , ev_ssize_t max_body_size )
@@ -12740,7 +12736,7 @@ Source: [http.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `http` | `@struct_evhttp` | HTTP server instance managed by libevent. † |
-| `max_headers_size` | `ev_ssize_t` | — |
+| `max_headers_size` | `ev_ssize_t` | Maximum accepted HTTP header-block size in bytes. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_max_headers_size ( struct evhttp * http , ev_ssize_t max_headers_size )
@@ -13202,7 +13198,7 @@ Source: [http.h:1023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source_uri` | `const_char_ptr` | — |
+| `source_uri` | `const_char_ptr` | URI text to parse into components. † |
 
 **LMX result type:** `@struct_evhttp_uri`.
 
@@ -13295,7 +13291,7 @@ Source: [http.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Parsed URI with its component fields. † |
-| `flags` | `uint` | — |
+| `flags` | `uint` | HTTP server/connection/URI mode flags defined for the selected API operation. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_uri_set_flags ( struct evhttp_uri * uri , unsigned flags )
@@ -13326,7 +13322,7 @@ Source: [http.h:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Parsed URI with its component fields. † |
-| `fragment` | `const_char_ptr` | — |
+| `fragment` | `const_char_ptr` | Fragment component to store in the URI. † |
 
 **LMX result type:** `int`.
 
@@ -13458,7 +13454,7 @@ Source: [http.h:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Parsed URI with its component fields. † |
-| `query` | `const_char_ptr` | — |
+| `query` | `const_char_ptr` | Query component to store in the URI, without the separating question mark. † |
 
 **LMX result type:** `int`.
 
@@ -13491,7 +13487,7 @@ Source: [http.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Parsed URI with its component fields. † |
-| `scheme` | `const_char_ptr` | — |
+| `scheme` | `const_char_ptr` | URI scheme name, such as http or https. † |
 
 **LMX result type:** `int`.
 
@@ -13524,7 +13520,7 @@ Source: [http.h:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Parsed URI with its component fields. † |
-| `userinfo` | `const_char_ptr` | — |
+| `userinfo` | `const_char_ptr` | User-information component of the URI authority. † |
 
 **LMX result type:** `int`.
 
@@ -13713,7 +13709,7 @@ Source: [rpc.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `req` | `@struct_evrpc_req_generic` | — |
+| `req` | `@struct_evrpc_req_generic` | Active RPC request object containing its decoded request and reply state. † |
 
 **LMX result type:** `@`.
 
@@ -13733,8 +13729,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [rpc.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L273)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 
@@ -13745,7 +13739,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `req` | `@struct_evrpc_req_generic` | — |
+| `req` | `@struct_evrpc_req_generic` | Active RPC request object containing its decoded request and reply state. † |
 
 **LMX result type:** `@`.
 
@@ -13959,15 +13953,15 @@ Source: [rpc.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@struct_evrpc_pool` | — |
-| `request` | `@` | — |
-| `reply` | `@` | — |
-| `rpcname` | `const_char_ptr` | — |
-| `req_marshal` | `evrpc_make_request_ctx_req_marshal_callback` | — |
-| `rpl_clear` | `evrpc_make_request_ctx_rpl_clear_callback` | — |
-| `rpl_unmarshal` | `evrpc_make_request_ctx_rpl_unmarshal_callback` | — |
-| `cb` | `evrpc_make_request_ctx_cb_callback` | — |
-| `cbarg` | `@` | — |
+| `pool` | `@struct_evrpc_pool` | RPC client connection pool used to schedule and dispatch outgoing requests. † |
+| `request` | `@` | Application request-message object to serialize for the RPC call. † |
+| `reply` | `@` | Application reply-message object filled by the RPC response decoder. † |
+| `rpcname` | `const_char_ptr` | RPC method name used for dispatch or registration. † |
+| `req_marshal` | `evrpc_make_request_ctx_req_marshal_callback` | Callback serializing the request object into the event buffer. † |
+| `rpl_clear` | `evrpc_make_request_ctx_rpl_clear_callback` | Callback resetting the reply object before or after decoding. † |
+| `rpl_unmarshal` | `evrpc_make_request_ctx_rpl_unmarshal_callback` | Callback decoding response bytes into the application reply object. † |
+| `cb` | `evrpc_make_request_ctx_cb_callback` | RPC handler or completion callback associated with the registered/requested method. † |
+| `cbarg` | `@` | Application context passed to the RPC handler/completion callback. † |
 
 **LMX result type:** `@struct_evrpc_request_wrapper`.
 
@@ -14174,19 +14168,19 @@ Source: [rpc.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `@struct_evrpc_base` | — |
-| `name` | `const_char_ptr` | — |
-| `callback` | `evrpc_register_generic_callback_callback` | — |
-| `cbarg` | `@` | — |
-| `req_new` | `evrpc_register_generic_req_new_callback` | — |
-| `req_new_arg` | `@` | — |
-| `req_free` | `evrpc_register_generic_req_free_callback` | — |
-| `req_unmarshal` | `evrpc_register_generic_req_unmarshal_callback` | — |
-| `rpl_new` | `evrpc_register_generic_rpl_new_callback` | — |
-| `rpl_new_arg` | `@` | — |
-| `rpl_free` | `evrpc_register_generic_rpl_free_callback` | — |
-| `rpl_complete` | `evrpc_register_generic_rpl_complete_callback` | — |
-| `rpl_marshal` | `evrpc_register_generic_rpl_marshal_callback` | — |
+| `base` | `@struct_evrpc_base` | RPC server registry mapping method names to request handlers and serialization callbacks. † |
+| `name` | `const_char_ptr` | RPC method name used for dispatch or registration. † |
+| `callback` | `evrpc_register_generic_callback_callback` | RPC handler or completion callback associated with the registered/requested method. † |
+| `cbarg` | `@` | Application context passed to the RPC handler/completion callback. † |
+| `req_new` | `evrpc_register_generic_req_new_callback` | Callback allocating a request-message object. † |
+| `req_new_arg` | `@` | Application context passed to the request-object constructor. † |
+| `req_free` | `evrpc_register_generic_req_free_callback` | Callback releasing a request-message object. † |
+| `req_unmarshal` | `evrpc_register_generic_req_unmarshal_callback` | Callback decoding request bytes from the event buffer into a request object. † |
+| `rpl_new` | `evrpc_register_generic_rpl_new_callback` | Callback allocating a reply-message object. † |
+| `rpl_new_arg` | `@` | Application context passed to the reply-object constructor. † |
+| `rpl_free` | `evrpc_register_generic_rpl_free_callback` | Callback releasing a reply-message object. † |
+| `rpl_complete` | `evrpc_register_generic_rpl_complete_callback` | Callback checking whether the reply object contains all required fields. † |
+| `rpl_marshal` | `evrpc_register_generic_rpl_marshal_callback` | Callback serializing the reply object into the event buffer. † |
 
 **LMX result type:** `int`.
 
@@ -14222,10 +14216,10 @@ Source: [rpc.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@struct_evrpc_base` | — |
-| `arg2` | `@struct_evrpc` | — |
-| `arg3` | `evrpc_register_rpc_arg3_callback` | — |
-| `arg4` | `@` | — |
+| `arg1` | `@struct_evrpc_base` | RPC server registry mapping method names to request handlers and serialization callbacks. † |
+| `arg2` | `@struct_evrpc` | RPC method registration containing its request/reply serializers and handler. † |
+| `arg3` | `evrpc_register_rpc_arg3_callback` | RPC handler or completion callback associated with the registered/requested method. † |
+| `arg4` | `@` | Application context passed to the RPC handler/completion callback. † |
 
 **LMX result type:** `int`.
 
@@ -14249,7 +14243,7 @@ net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [rpc.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L341) · [rpc.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L349)
+Source: [rpc.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L341) · [rpc.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L349) · [evrpc.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evrpc.c#L228)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14299,7 +14293,7 @@ Source: [evrpc.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `req` | `@struct_evrpc_req_generic` | — |
+| `req` | `@struct_evrpc_req_generic` | Active RPC request object containing its decoded request and reply state. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_request_done ( struct evrpc_req_generic * req )
@@ -14329,7 +14323,7 @@ Source: [rpc.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@struct_evrpc_request_wrapper` | — |
+| `ctx` | `@struct_evrpc_request_wrapper` | Client RPC request context with its connection-pool association and completion callback. † |
 
 **LMX result type:** `@struct_evrpc_pool`.
 
@@ -14361,9 +14355,9 @@ Source: [evrpc.c:1150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@struct_evrpc_request_wrapper` | — |
-| `cb` | `evrpc_request_set_cb_cb_callback` | — |
-| `cb_arg` | `@` | — |
+| `ctx` | `@struct_evrpc_request_wrapper` | Client RPC request context with its connection-pool association and completion callback. † |
+| `cb` | `evrpc_request_set_cb_cb_callback` | RPC handler or completion callback associated with the registered/requested method. † |
+| `cb_arg` | `@` | Application context passed to the RPC handler/completion callback. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_request_set_cb ( struct evrpc_request_wrapper * ctx , void ( * cb ) ( struct evrpc_status * , void * request , void * reply , void * arg ) , void * cb_arg )
@@ -14381,8 +14375,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [rpc.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L618)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 
@@ -14393,8 +14385,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@struct_evrpc_request_wrapper` | — |
-| `pool` | `@struct_evrpc_pool` | — |
+| `ctx` | `@struct_evrpc_request_wrapper` | Client RPC request context with its connection-pool association and completion callback. † |
+| `pool` | `@struct_evrpc_pool` | RPC client connection pool used to schedule and dispatch outgoing requests. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_request_set_pool ( struct evrpc_request_wrapper * ctx , struct evrpc_pool * pool )
@@ -14412,8 +14404,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [rpc.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L615)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 
@@ -14426,7 +14416,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `vbase` | `@` | a pointer to either struct evrpc_base or struct evrpc_pool |
 | `ctx` | `@` | the context pointer provided to the original hook call |
-| `res` | `enum_EVRPC_HOOK_RESULT` | — |
+| `res` | `enum_EVRPC_HOOK_RESULT` | Hook outcome selecting how the paused RPC request should resume. † |
 
 **LMX result type:** `int`.
 
@@ -14458,15 +14448,15 @@ Source: [rpc.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@struct_evrpc_pool` | — |
-| `request` | `@` | — |
-| `reply` | `@` | — |
-| `cb` | `evrpc_send_request_generic_cb_callback` | — |
-| `cb_arg` | `@` | — |
-| `rpcname` | `const_char_ptr` | — |
-| `req_marshal` | `evrpc_send_request_generic_req_marshal_callback` | — |
-| `rpl_clear` | `evrpc_send_request_generic_rpl_clear_callback` | — |
-| `rpl_unmarshal` | `evrpc_send_request_generic_rpl_unmarshal_callback` | — |
+| `pool` | `@struct_evrpc_pool` | RPC client connection pool used to schedule and dispatch outgoing requests. † |
+| `request` | `@` | Application request-message object to serialize for the RPC call. † |
+| `reply` | `@` | Application reply-message object filled by the RPC response decoder. † |
+| `cb` | `evrpc_send_request_generic_cb_callback` | RPC handler or completion callback associated with the registered/requested method. † |
+| `cb_arg` | `@` | Application context passed to the RPC handler/completion callback. † |
+| `rpcname` | `const_char_ptr` | RPC method name used for dispatch or registration. † |
+| `req_marshal` | `evrpc_send_request_generic_req_marshal_callback` | Callback serializing the request object into the event buffer. † |
+| `rpl_clear` | `evrpc_send_request_generic_rpl_clear_callback` | Callback resetting the reply object before or after decoding. † |
+| `rpl_unmarshal` | `evrpc_send_request_generic_rpl_unmarshal_callback` | Callback decoding response bytes into the application reply object. † |
 
 **LMX result type:** `int`.
 
@@ -14603,7 +14593,7 @@ Source: [tag.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `number` | `ev_uint64_t` | — |
+| `number` | `ev_uint64_t` | Unsigned integer value to encode. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_encode_int64 ( struct evbuffer * evbuf , ev_uint64_t number )
@@ -14660,9 +14650,9 @@ Source: [tag.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `tag` | `ev_uint32_t` | — |
-| `data` | `const_void_ptr` | — |
-| `len` | `ev_uint32_t` | — |
+| `tag` | `ev_uint32_t` | Field tag number written before this serialized value. † |
+| `data` | `const_void_ptr` | Source payload bytes for the tagged field. † |
+| `len` | `ev_uint32_t` | Payload byte length to encode. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal ( struct evbuffer * evbuf , ev_uint32_t tag , const void * data , ev_uint32_t len )
@@ -14695,7 +14685,7 @@ Source: [event_tagging.c:255](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `tag` | `ev_uint32_t` | — |
+| `tag` | `ev_uint32_t` | Field tag number written before this serialized value. † |
 | `data` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
 
 ```c
@@ -14725,8 +14715,8 @@ Source: [tag.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `tag` | `ev_uint32_t` | — |
-| `integer` | `ev_uint32_t` | — |
+| `tag` | `ev_uint32_t` | Field tag number written before this serialized value. † |
+| `integer` | `ev_uint32_t` | Unsigned integer value to encode. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_int ( struct evbuffer * evbuf , ev_uint32_t tag , ev_uint32_t integer )
@@ -14757,8 +14747,8 @@ Source: [event_tagging.c:280](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `tag` | `ev_uint32_t` | — |
-| `integer` | `ev_uint64_t` | — |
+| `tag` | `ev_uint32_t` | Field tag number written before this serialized value. † |
+| `integer` | `ev_uint64_t` | Unsigned integer value to encode. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_int64 ( struct evbuffer * evbuf , ev_uint32_t tag , ev_uint64_t integer )
@@ -14787,7 +14777,7 @@ Source: [tag.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `tag` | `ev_uint32_t` | — |
+| `tag` | `ev_uint32_t` | Field tag number written before this serialized value. † |
 | `string` | `const_char_ptr` | Character data processed by this text operation. † |
 
 ```c
@@ -14817,8 +14807,8 @@ Source: [tag.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `tag` | `ev_uint32_t` | — |
-| `tv` | `@struct_timeval` | — |
+| `tag` | `ev_uint32_t` | Field tag number written before this serialized value. † |
+| `tv` | `@struct_timeval` | Timeval seconds/microseconds pair to encode. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_timeval ( struct evbuffer * evbuf , ev_uint32_t tag , struct timeval * tv )
@@ -14847,7 +14837,7 @@ Source: [tag.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `plength` | `@ev_uint32_t` | — |
+| `plength` | `@ev_uint32_t` | Receives the encoded field/payload length. † |
 
 **LMX result type:** `int`.
 
@@ -14878,7 +14868,7 @@ Source: [tag.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `ptag` | `@ev_uint32_t` | — |
+| `ptag` | `@ev_uint32_t` | Receives the field tag number read from the serialized buffer. † |
 
 **LMX result type:** `int`.
 
@@ -14909,7 +14899,7 @@ Source: [tag.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `plength` | `@ev_uint32_t` | — |
+| `plength` | `@ev_uint32_t` | Receives the encoded field/payload length. † |
 
 **LMX result type:** `int`.
 
@@ -14940,7 +14930,7 @@ Source: [tag.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `src` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `ptag` | `@ev_uint32_t` | — |
+| `ptag` | `@ev_uint32_t` | Receives the field tag number read from the serialized buffer. † |
 | `dst` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
 
 **LMX result type:** `int`.
@@ -14974,9 +14964,9 @@ Source: [event_tagging.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `src` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `need_tag` | `ev_uint32_t` | — |
-| `data` | `@` | — |
-| `len` | `size_t` | — |
+| `need_tag` | `ev_uint32_t` | Expected field tag number used to validate the decoded value. † |
+| `data` | `@` | Destination for the fixed-size decoded field. † |
+| `len` | `size_t` | Required byte length of the fixed-size decoded field. † |
 
 **LMX result type:** `int`.
 
@@ -15046,8 +15036,8 @@ Source: [event_tagging.c:440](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `need_tag` | `ev_uint32_t` | — |
-| `pinteger` | `@ev_uint32_t` | — |
+| `need_tag` | `ev_uint32_t` | Expected field tag number used to validate the decoded value. † |
+| `pinteger` | `@ev_uint32_t` | Receives the decoded unsigned integer value. † |
 
 **LMX result type:** `int`.
 
@@ -15080,8 +15070,8 @@ Source: [event_tagging.c:487](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `need_tag` | `ev_uint32_t` | — |
-| `pinteger` | `@ev_uint64_t` | — |
+| `need_tag` | `ev_uint32_t` | Expected field tag number used to validate the decoded value. † |
+| `pinteger` | `@ev_uint64_t` | Receives the decoded unsigned integer value. † |
 
 **LMX result type:** `int`.
 
@@ -15112,8 +15102,8 @@ Source: [tag.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `need_tag` | `ev_uint32_t` | — |
-| `pstring` | `@@char` | — |
+| `need_tag` | `ev_uint32_t` | Expected field tag number used to validate the decoded value. † |
+| `pstring` | `@@char` | Receives the decoded string value. † |
 
 **LMX result type:** `int`.
 
@@ -15144,8 +15134,8 @@ Source: [tag.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
-| `need_tag` | `ev_uint32_t` | — |
-| `ptv` | `@struct_timeval` | — |
+| `need_tag` | `ev_uint32_t` | Expected field tag number used to validate the decoded value. † |
+| `ptv` | `@struct_timeval` | Receives the decoded timeval seconds/microseconds pair. † |
 
 **LMX result type:** `int`.
 
@@ -15271,7 +15261,7 @@ Source: [thread.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_struct_evthread_condition_callbacks` | — |
+| `arg1` | `@const_struct_evthread_condition_callbacks` | Threading backend callbacks for condition-variable allocation, waiting and signaling. † |
 
 **LMX result type:** `int`.
 
@@ -15295,7 +15285,7 @@ net\event\libevent\evthread_set_condition_callbacks(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [thread.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L172) · [thread.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L181)
+Source: [thread.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L172) · [thread.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L181) · [evthread.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evthread.c#L136)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15337,7 +15327,7 @@ Source: [thread.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_struct_evthread_lock_callbacks` | — |
+| `arg1` | `@const_struct_evthread_lock_callbacks` | Threading backend callbacks for lock allocation, acquisition, release and cleanup. † |
 
 **LMX result type:** `int`.
 
@@ -15361,7 +15351,7 @@ net\event\libevent\evthread_set_lock_callbacks(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [thread.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L121) · [thread.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L130)
+Source: [thread.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L121) · [thread.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L130) · [evthread.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evthread.c#L93)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15433,8 +15423,8 @@ Source: [thread.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `const_char_ptr` | — |
-| `str2` | `const_char_ptr` | — |
+| `str1` | `const_char_ptr` | One of the ASCII strings compared without case distinctions. † |
+| `str2` | `const_char_ptr` | One of the ASCII strings compared without case distinctions. † |
 
 **LMX result type:** `int`.
 
@@ -15466,9 +15456,9 @@ Source: [util.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `const_char_ptr` | — |
-| `str2` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `str1` | `const_char_ptr` | One of the ASCII strings compared without case distinctions. † |
+| `str2` | `const_char_ptr` | One of the ASCII strings compared without case distinctions. † |
+| `n` | `size_t` | Maximum number of string bytes to compare. † |
 
 **LMX result type:** `int`.
 
@@ -15533,8 +15523,8 @@ Source: [util.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `timer` | `@struct_evutil_monotonic_timer` | — |
-| `flags` | `int` | — |
+| `timer` | `@struct_evutil_monotonic_timer` | Clock-conversion state used to obtain monotonic event-loop timestamps. † |
+| `flags` | `int` | Flags selecting the monotonic clock implementation and precision policy. † |
 
 **LMX result type:** `int`.
 
@@ -15568,9 +15558,9 @@ Source: [evutil_time.c:275](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `date` | `@char` | — |
+| `date` | `@char` | Destination for the RFC 1123-formatted date string. † |
 | `datelen` | `const_size_t` | Length or extent of the data referenced by `date`. † |
-| `tm` | `@const_struct_tm` | — |
+| `tm` | `@const_struct_tm` | Broken-down UTC date/time to format. † |
 
 **LMX result type:** `int`.
 
@@ -15602,7 +15592,7 @@ Source: [util.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ai` | `@struct_evutil_addrinfo` | — |
+| `ai` | `@struct_evutil_addrinfo` | Resolved socket-address list to release. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evutil_freeaddrinfo ( struct evutil_addrinfo * ai )
@@ -15632,7 +15622,7 @@ Source: [util.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `int` | — |
+| `err` | `int` | Address-resolution/socket error code whose message is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -15652,8 +15642,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [util.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L816)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 
@@ -15664,10 +15652,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nodename` | `const_char_ptr` | — |
-| `servname` | `const_char_ptr` | — |
-| `hints_in` | `@const_struct_evutil_addrinfo` | — |
-| `res` | `@@struct_evutil_addrinfo` | — |
+| `nodename` | `const_char_ptr` | Host name or textual address to resolve. † |
+| `servname` | `const_char_ptr` | Service name or numeric port text to combine with the resolved address. † |
+| `hints_in` | `@const_struct_evutil_addrinfo` | Constraints on returned addresses: family, socket type, protocol and lookup flags. † |
+| `res` | `@@struct_evutil_addrinfo` | Receives the linked list of matching socket addresses and protocol information. † |
 
 **LMX result type:** `int`.
 
@@ -15706,8 +15694,8 @@ Source: [util.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `timer` | `@struct_evutil_monotonic_timer` | — |
-| `tp` | `@struct_timeval` | — |
+| `timer` | `@struct_evutil_monotonic_timer` | Clock-conversion state used to obtain monotonic event-loop timestamps. † |
+| `tp` | `@struct_timeval` | Receives the current monotonic time as a timeval. † |
 
 **LMX result type:** `int`.
 
@@ -15744,8 +15732,8 @@ Source: [evutil_time.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tv` | `@struct_timeval` | — |
-| `tz` | `@struct_timezone` | — |
+| `tv` | `@struct_timeval` | Receives current wall-clock time as seconds and microseconds. † |
+| `tz` | `@struct_timezone` | Legacy timezone output/context slot of the gettimeofday compatibility interface. † |
 
 **LMX result type:** `int`.
 
@@ -15765,8 +15753,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [util.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L590)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 
@@ -15777,10 +15763,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_void_ptr` | — |
-| `dst` | `@char` | — |
-| `len` | `size_t` | — |
+| `af` | `int` | Address family determining the IPv4 or IPv6 representation. † |
+| `src` | `const_void_ptr` | Binary network address to format as text. † |
+| `dst` | `@char` | Destination buffer for the textual network address. † |
+| `len` | `size_t` | Capacity of the destination address-text buffer in bytes. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -15812,9 +15798,9 @@ Source: [util.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@` | — |
+| `af` | `int` | Address family determining the IPv4 or IPv6 representation. † |
+| `src` | `const_char_ptr` | Textual IPv4/IPv6 address to parse. † |
+| `dst` | `@` | Destination for the parsed binary IP address. † |
 
 **LMX result type:** `int`.
 
@@ -15846,10 +15832,10 @@ Source: [util.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `af` | `int` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@` | — |
-| `indexp` | `@uint` | — |
+| `af` | `int` | Address family determining the IPv4 or IPv6 representation. † |
+| `src` | `const_char_ptr` | Textual IPv4/IPv6 address to parse. † |
+| `dst` | `@` | Destination for the parsed binary IP address. † |
+| `indexp` | `@uint` | Receives the interface/scope index parsed from a scoped IPv6 address. † |
 
 **LMX result type:** `int`.
 
@@ -16093,7 +16079,7 @@ Source: [util.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `timer` | `@struct_evutil_monotonic_timer` | — |
+| `timer` | `@struct_evutil_monotonic_timer` | Clock-conversion state used to obtain monotonic event-loop timestamps. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evutil_monotonic_timer_free ( struct evutil_monotonic_timer * timer )
@@ -16242,8 +16228,8 @@ Source: [util.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@` | — |
-| `n` | `size_t` | — |
+| `buf` | `@` | Destination for cryptographically secure random bytes. † |
+| `n` | `size_t` | Number of random bytes to produce. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evutil_secure_rng_get_bytes ( void * buf , size_t n )
@@ -16322,7 +16308,7 @@ Source: [util.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `@char` | — |
+| `fname` | `@char` | Random-device path used as an entropy source. † |
 
 **LMX result type:** `int`.
 
@@ -16370,7 +16356,7 @@ Source: [evutil_rand.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@char` | — |
+| `buf` | `@char` | Destination buffer for formatted text. † |
 | `buflen` | `size_t` | Length or extent of the data referenced by `buf`. † |
 | `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
@@ -16401,9 +16387,9 @@ Source: [util.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sa1` | `@const_struct_sockaddr` | — |
-| `sa2` | `@const_struct_sockaddr` | — |
-| `include_port` | `int` | — |
+| `sa1` | `@const_struct_sockaddr` | One of the socket addresses to compare. † |
+| `sa2` | `@const_struct_sockaddr` | One of the socket addresses to compare. † |
+| `include_port` | `int` | Whether socket ports participate in address comparison. † |
 
 **LMX result type:** `int`.
 
@@ -16435,7 +16421,7 @@ Source: [util.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `errcode` | `int` | — |
+| `errcode` | `int` | Address-resolution/socket error code whose message is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -16469,7 +16455,7 @@ Source: [evutil.c:1756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `evutil_socket_t` | — |
+| `sock` | `evutil_socket_t` | Socket descriptor on which the network operation is performed. † |
 
 **LMX result type:** `int`.
 
@@ -16501,10 +16487,10 @@ Source: [util.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `int` | — |
-| `type` | `int` | — |
-| `protocol` | `int` | — |
-| `sv` | `evutil_socket_t_array_2` | — |
+| `d` | `int` | Address family of the connected socket pair. † |
+| `type` | `int` | Socket communication type requested for the pair. † |
+| `protocol` | `int` | Protocol number for the connected socket pair. † |
+| `sv` | `evutil_socket_t_array_2` | Two-element destination array receiving the connected socket descriptors. † |
 
 **LMX result type:** `int`.
 
@@ -16545,9 +16531,9 @@ Source: [util.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `endptr` | `@@char` | — |
-| `base` | `int` | — |
+| `s` | `const_char_ptr` | Textual integer to parse. † |
+| `endptr` | `@@char` | Receives the position after the parsed integer text. † |
+| `base` | `int` | Radix of the textual integer. † |
 
 **LMX result type:** `ev_int64_t`.
 
@@ -16579,7 +16565,7 @@ Source: [util.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@char` | — |
+| `buf` | `@char` | Destination buffer for formatted text. † |
 | `buflen` | `size_t` | Length or extent of the data referenced by `buf`. † |
 | `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |

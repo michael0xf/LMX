@@ -15,9 +15,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@float` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@float` | Целевой массив для записи преобразованных 32-битных отсчётов с плавающей точкой. † |
+| `pIn` | `@const_drwav_uint8` | Входной массив отсчётов, закодированных по A-закону для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_alaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -47,9 +47,9 @@ audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Целевой массив для записи преобразованных знаковых 16-битных PCM-отсчётов. † |
+| `pIn` | `@const_drwav_uint8` | Входной массив отсчётов, закодированных по A-закону для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_alaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -79,9 +79,9 @@ audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Целевой массив для записи преобразованных знаковых 32-битных PCM-отсчётов. † |
+| `pIn` | `@const_drwav_uint8` | Входной массив отсчётов, закодированных по A-закону для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_alaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -111,7 +111,7 @@ audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Исходная последовательность из 4 байт WAV-потока, представляющая декодируемое значение. † |
 
 **Тип результата LMX:** `float`.
 
@@ -129,9 +129,7 @@ audio\dr_wav\drwav_bytes_to_f32(input_data)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1337](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1337)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [dr_wav.h:1337](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1337) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1337)
 
@@ -143,7 +141,7 @@ audio\dr_wav\drwav_bytes_to_f32(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Исходная последовательность из 2 байт WAV-потока, представляющая декодируемое значение. † |
 
 **Тип результата LMX:** `drwav_int16`.
 
@@ -161,9 +159,7 @@ audio\dr_wav\drwav_bytes_to_s16(input_data)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1332](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1332)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [dr_wav.h:1332](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1332) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1332)
 
@@ -175,7 +171,7 @@ audio\dr_wav\drwav_bytes_to_s16(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Исходная последовательность из 4 байт WAV-потока, представляющая декодируемое значение. † |
 
 **Тип результата LMX:** `drwav_int32`.
 
@@ -193,9 +189,7 @@ audio\dr_wav\drwav_bytes_to_s32(input_data)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1334](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1334)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [dr_wav.h:1334](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1334) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1334)
 
@@ -207,7 +201,7 @@ audio\dr_wav\drwav_bytes_to_s32(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Исходная последовательность из 8 байт WAV-потока, представляющая декодируемое значение. † |
 
 **Тип результата LMX:** `drwav_int64`.
 
@@ -225,9 +219,7 @@ audio\dr_wav\drwav_bytes_to_s64(input_data)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1336](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1336)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [dr_wav.h:1336](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1336) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_s64](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1336)
 
@@ -239,7 +231,7 @@ audio\dr_wav\drwav_bytes_to_s64(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Исходная последовательность из 2 байт WAV-потока, представляющая декодируемое значение. † |
 
 **Тип результата LMX:** `drwav_uint16`.
 
@@ -259,7 +251,7 @@ audio\dr_wav\drwav_bytes_to_u16(input_data)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1330](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1330) · [dr_wav.h:1331](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1331)
+Источник: [dr_wav.h:1330](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1330) · [dr_wav.h:1331](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1331) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_u16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1331)
 
@@ -271,7 +263,7 @@ audio\dr_wav\drwav_bytes_to_u16(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Исходная последовательность из 4 байт WAV-потока, представляющая декодируемое значение. † |
 
 **Тип результата LMX:** `drwav_uint32`.
 
@@ -289,9 +281,7 @@ audio\dr_wav\drwav_bytes_to_u32(input_data)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1333](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1333)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [dr_wav.h:1333](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1333) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_u32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1333)
 
@@ -303,7 +293,7 @@ audio\dr_wav\drwav_bytes_to_u32(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Исходная последовательность из 8 байт WAV-потока, представляющая декодируемое значение. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -321,9 +311,7 @@ audio\dr_wav\drwav_bytes_to_u64(input_data)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1335](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1335)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [dr_wav.h:1335](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1335) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_u64](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1335)
 
@@ -335,9 +323,9 @@ audio\dr_wav\drwav_bytes_to_u64(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `const_float_ptr` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Целевой массив для записи преобразованных знаковых 16-битных PCM-отсчётов. † |
+| `pIn` | `const_float_ptr` | Входной массив 32-битных отсчётов с плавающей точкой для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_f32_to_s16 ( drwav_int16 * pOut , const float * pIn , size_t sampleCount )
@@ -367,9 +355,9 @@ audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `const_float_ptr` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Целевой массив для записи преобразованных знаковых 32-битных PCM-отсчётов. † |
+| `pIn` | `const_float_ptr` | Входной массив 32-битных отсчётов с плавающей точкой для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_f32_to_s32 ( drwav_int32 * pOut , const float * pIn , size_t sampleCount )
@@ -399,9 +387,9 @@ audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@float` | — |
-| `pIn` | `const_double_ptr` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@float` | Целевой массив для записи преобразованных 32-битных отсчётов с плавающей точкой. † |
+| `pIn` | `const_double_ptr` | Входной массив 64-битных отсчётов с плавающей точкой для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_f64_to_f32 ( float * pOut , const double * pIn , size_t sampleCount )
@@ -431,9 +419,9 @@ audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `const_double_ptr` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Целевой массив для записи преобразованных знаковых 16-битных PCM-отсчётов. † |
+| `pIn` | `const_double_ptr` | Входной массив 64-битных отсчётов с плавающей точкой для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_f64_to_s16 ( drwav_int16 * pOut , const double * pIn , size_t sampleCount )
@@ -463,9 +451,9 @@ audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `const_double_ptr` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Целевой массив для записи преобразованных знаковых 32-битных PCM-отсчётов. † |
+| `pIn` | `const_double_ptr` | Входной массив 64-битных отсчётов с плавающей точкой для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_f64_to_s32 ( drwav_int32 * pOut , const double * pIn , size_t sampleCount )
@@ -495,7 +483,7 @@ audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFMT` | `@const_drwav_fmt` | — |
+| `pFMT` | `@const_drwav_fmt` | Разобранный блок формата WAV: тег формата и расширенный подформат, по которым определяется кодирование звука. † |
 
 **Тип результата LMX:** `drwav_uint16`.
 
@@ -513,9 +501,7 @@ audio\dr_wav\drwav_fmt_get_format(input_pFMT)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:381](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L381)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [dr_wav.h:381](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L381) · [dr_wav.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L381)
 
 **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_fmt_get_format](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L381)
 
@@ -527,8 +513,8 @@ audio\dr_wav\drwav_fmt_get_format(input_pFMT)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_drwav_uint8` | — |
-| `b` | `const_char_ptr` | — |
+| `a` | `@const_drwav_uint8` | Один из двух сравниваемых четырёхбайтных идентификаторов блока RIFF. † |
+| `b` | `const_char_ptr` | Один из двух сравниваемых четырёхбайтных идентификаторов блока RIFF. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -548,7 +534,7 @@ audio\dr_wav\drwav_fourcc_equal(input_a input_b)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1342](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1342) · [dr_wav.h:1343](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1343)
+Источник: [dr_wav.h:1342](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1342) · [dr_wav.h:1343](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1343) · [dr_wav.h:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1342)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_fourcc_equal](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1343)
 
@@ -560,7 +546,7 @@ audio\dr_wav\drwav_fourcc_equal(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@` | — |
+| `p` | `@` | Освобождаемый блок памяти, выделенный dr_wav: например буфер декодированного звука или отделённые метаданные. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 ```c
@@ -579,7 +565,7 @@ audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1327](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1327) · [dr_wav.h:1328](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1328)
+Источник: [dr_wav.h:1327](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1327) · [dr_wav.h:1328](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1328) · [dr_wav.h:1327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1327)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_free](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1328)
 
@@ -592,7 +578,7 @@ audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `pCursor` | `@drwav_uint64` | — |
+| `pCursor` | `@drwav_uint64` | Принимает текущую позицию чтения в PCM-кадрах от начала звука. † |
 
 **Тип результата LMX:** `drwav_result`.
 
@@ -625,7 +611,7 @@ audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `pLength` | `@drwav_uint64` | — |
+| `pLength` | `@drwav_uint64` | Принимает полную длину звука, измеренную в PCM-кадрах. † |
 
 **Тип результата LMX:** `drwav_result`.
 
@@ -657,8 +643,8 @@ audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_drwav_uint8_array_16` | — |
-| `b` | `const_drwav_uint8_array_16` | — |
+| `a` | `const_drwav_uint8_array_16` | Один из двух сравниваемых 16-байтных идентификаторов блока Wave64. † |
+| `b` | `const_drwav_uint8_array_16` | Один из двух сравниваемых 16-байтных идентификаторов блока Wave64. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -678,7 +664,7 @@ audio\dr_wav\drwav_guid_equal(input_a input_b)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1339](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1339) · [dr_wav.h:1340](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1340)
+Источник: [dr_wav.h:1339](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1339) · [dr_wav.h:1340](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1340) · [dr_wav.h:1339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1339)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_guid_equal](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1340)
 
@@ -691,9 +677,9 @@ audio\dr_wav\drwav_guid_equal(input_a input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `onRead` | `drwav_read_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
-| `onTell` | `drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | Обработчик чтения байтов из входного потока; возвращает число фактически прочитанных байтов. † |
+| `onSeek` | `drwav_seek_proc` | Обработчик перемещения позиции в исходном потоке относительно указанной точки отсчёта. † |
+| `onTell` | `drwav_tell_proc` | Обработчик, сообщающий текущую позицию в исходном потоке в байтах. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
@@ -751,13 +737,13 @@ audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `onRead` | `drwav_read_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
-| `onTell` | `drwav_tell_proc` | — |
-| `onChunk` | `drwav_chunk_proc` | — |
-| `pReadSeekTellUserData` | `@` | — |
-| `pChunkUserData` | `@` | — |
-| `flags` | `drwav_uint32` | — |
+| `onRead` | `drwav_read_proc` | Обработчик чтения байтов из входного потока; возвращает число фактически прочитанных байтов. † |
+| `onSeek` | `drwav_seek_proc` | Обработчик перемещения позиции в исходном потоке относительно указанной точки отсчёта. † |
+| `onTell` | `drwav_tell_proc` | Обработчик, сообщающий текущую позицию в исходном потоке в байтах. † |
+| `onChunk` | `drwav_chunk_proc` | Обработчик дополнительных блоков, обнаруженных при открытии аудиоконтейнера. † |
+| `pReadSeekTellUserData` | `@` | Контекст приложения, передаваемый обработчикам чтения, перемещения и получения позиции. † |
+| `pChunkUserData` | `@` | Контекст приложения, передаваемый обработчику перечисления блоков. † |
+| `flags` | `drwav_uint32` | Битовая маска параметров загрузки: последовательное чтение исключает перемещения назад; DRWAV_WITH_METADATA выбирает сбор метаданных. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -776,7 +762,7 @@ audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:997](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L997)
+Источник: [dr_wav.h:997](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L997) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_ex](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L997)
 
@@ -826,9 +812,9 @@ audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallback
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `onChunk` | `drwav_chunk_proc` | — |
-| `pChunkUserData` | `@` | — |
-| `flags` | `drwav_uint32` | — |
+| `onChunk` | `drwav_chunk_proc` | Обработчик дополнительных блоков, обнаруженных при открытии аудиоконтейнера. † |
+| `pChunkUserData` | `@` | Контекст приложения, передаваемый обработчику перечисления блоков. † |
+| `flags` | `drwav_uint32` | Битовая маска параметров загрузки: последовательное чтение исключает перемещения назад; DRWAV_WITH_METADATA выбирает сбор метаданных. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -847,7 +833,7 @@ audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pC
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1248](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1248)
+Источник: [dr_wav.h:1248](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1248) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_ex](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1248)
 
@@ -860,10 +846,10 @@ audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pC
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `filename` | `const_wchar_t_ptr` | — |
-| `onChunk` | `drwav_chunk_proc` | — |
-| `pChunkUserData` | `@` | — |
-| `flags` | `drwav_uint32` | — |
+| `filename` | `const_wchar_t_ptr` | Путь к звуковому файлу в виде строки из широких символов. † |
+| `onChunk` | `drwav_chunk_proc` | Обработчик дополнительных блоков, обнаруженных при открытии аудиоконтейнера. † |
+| `pChunkUserData` | `@` | Контекст приложения, передаваемый обработчику перечисления блоков. † |
+| `flags` | `drwav_uint32` | Битовая маска параметров загрузки: последовательное чтение исключает перемещения назад; DRWAV_WITH_METADATA выбирает сбор метаданных. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -882,7 +868,7 @@ audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1250](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1250)
+Источник: [dr_wav.h:1250](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1250) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_ex_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1250)
 
@@ -895,7 +881,7 @@ audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `filename` | `const_wchar_t_ptr` | — |
+| `filename` | `const_wchar_t_ptr` | Путь к звуковому файлу в виде строки из широких символов. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -928,7 +914,7 @@ audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallba
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `flags` | `drwav_uint32` | — |
+| `flags` | `drwav_uint32` | Битовая маска параметров загрузки: последовательное чтение исключает перемещения назад; DRWAV_WITH_METADATA выбирает сбор метаданных. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -947,7 +933,7 @@ audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1251](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1251)
+Источник: [dr_wav.h:1251](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1251) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1251)
 
@@ -960,8 +946,8 @@ audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `filename` | `const_wchar_t_ptr` | — |
-| `flags` | `drwav_uint32` | — |
+| `filename` | `const_wchar_t_ptr` | Путь к звуковому файлу в виде строки из широких символов. † |
+| `flags` | `drwav_uint32` | Битовая маска параметров загрузки: последовательное чтение исключает перемещения назад; DRWAV_WITH_METADATA выбирает сбор метаданных. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -980,7 +966,7 @@ audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_fla
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1252](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1252)
+Источник: [dr_wav.h:1252](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1252) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_with_metadata_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1252)
 
@@ -994,7 +980,7 @@ audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_fla
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `pFormat` | `@const_drwav_data_format` | — |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -1031,8 +1017,8 @@ audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalSampleCount` | `drwav_uint64` | — |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
+| `totalSampleCount` | `drwav_uint64` | Полное число записываемых отдельных отсчётов всех каналов; используется для расчёта заголовка при последовательной записи. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -1065,8 +1051,8 @@ audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pF
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
+| `totalPCMFrameCount` | `drwav_uint64` | Полное число записываемых PCM-кадров; каждый кадр содержит по одному отсчёту каждого канала. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -1098,9 +1084,9 @@ audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filena
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `filename` | `const_wchar_t_ptr` | — |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `filename` | `const_wchar_t_ptr` | Путь к звуковому файлу в виде строки из широких символов. † |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
+| `totalPCMFrameCount` | `drwav_uint64` | Полное число записываемых PCM-кадров; каждый кадр содержит по одному отсчёту каждого канала. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -1132,9 +1118,9 @@ audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_file
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `filename` | `const_wchar_t_ptr` | — |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalSampleCount` | `drwav_uint64` | — |
+| `filename` | `const_wchar_t_ptr` | Путь к звуковому файлу в виде строки из широких символов. † |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
+| `totalSampleCount` | `drwav_uint64` | Полное число записываемых отдельных отсчётов всех каналов; используется для расчёта заголовка при последовательной записи. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -1166,8 +1152,8 @@ audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `filename` | `const_wchar_t_ptr` | — |
-| `pFormat` | `@const_drwav_data_format` | — |
+| `filename` | `const_wchar_t_ptr` | Путь к звуковому файлу в виде строки из широких символов. † |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -1199,7 +1185,7 @@ audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Буфер памяти с закодированным файлом WAV или поддерживаемым аудиоконтейнером для открытия и декодирования. † |
 | `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
@@ -1238,11 +1224,11 @@ audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAlloc
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Буфер памяти с закодированным файлом WAV или поддерживаемым аудиоконтейнером для открытия и декодирования. † |
 | `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `onChunk` | `drwav_chunk_proc` | — |
-| `pChunkUserData` | `@` | — |
-| `flags` | `drwav_uint32` | — |
+| `onChunk` | `drwav_chunk_proc` | Обработчик дополнительных блоков, обнаруженных при открытии аудиоконтейнера. † |
+| `pChunkUserData` | `@` | Контекст приложения, передаваемый обработчику перечисления блоков. † |
+| `flags` | `drwav_uint32` | Битовая маска параметров загрузки: последовательное чтение исключает перемещения назад; DRWAV_WITH_METADATA выбирает сбор метаданных. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -1261,7 +1247,7 @@ audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onC
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1279](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1279)
+Источник: [dr_wav.h:1279](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1279) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_memory_ex](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1279)
 
@@ -1274,9 +1260,9 @@ audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onC
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Буфер памяти с закодированным файлом WAV или поддерживаемым аудиоконтейнером для открытия и декодирования. † |
 | `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `flags` | `drwav_uint32` | — |
+| `flags` | `drwav_uint32` | Битовая маска параметров загрузки: последовательное чтение исключает перемещения назад; DRWAV_WITH_METADATA выбирает сбор метаданных. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -1295,7 +1281,7 @@ audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSiz
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1280](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1280)
+Источник: [dr_wav.h:1280](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1280) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_memory_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1280)
 
@@ -1308,9 +1294,9 @@ audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSiz
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `ppData` | `@@` | — |
-| `pDataSize` | `@size_t` | — |
-| `pFormat` | `@const_drwav_data_format` | — |
+| `ppData` | `@@` | Принимает адрес выделенного буфера выходного файла; готовый буфер используется после drwav_uninit и освобождается через drwav_free. † |
+| `pDataSize` | `@size_t` | Принимает текущий размер буфера закодированного выходного файла в байтах. † |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -1335,7 +1321,7 @@ audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1282](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1282) · [dr_wav.h:1290](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290)
+Источник: [dr_wav.h:1282](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1282) · [dr_wav.h:1290](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290) · [dr_wav.h:1287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1287)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_memory_write](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290)
 
@@ -1348,10 +1334,10 @@ audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `ppData` | `@@` | — |
-| `pDataSize` | `@size_t` | — |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalSampleCount` | `drwav_uint64` | — |
+| `ppData` | `@@` | Принимает адрес выделенного буфера выходного файла; готовый буфер используется после drwav_uninit и освобождается через drwav_free. † |
+| `pDataSize` | `@size_t` | Принимает текущий размер буфера закодированного выходного файла в байтах. † |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
+| `totalSampleCount` | `drwav_uint64` | Полное число записываемых отдельных отсчётов всех каналов; используется для расчёта заголовка при последовательной записи. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -1370,7 +1356,7 @@ audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pD
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1291](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1291)
+Источник: [dr_wav.h:1291](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1291) · [dr_wav.h:1287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1287)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_memory_write_sequential](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1291)
 
@@ -1383,10 +1369,10 @@ audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pD
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `ppData` | `@@` | — |
-| `pDataSize` | `@size_t` | — |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `ppData` | `@@` | Принимает адрес выделенного буфера выходного файла; готовый буфер используется после drwav_uninit и освобождается через drwav_free. † |
+| `pDataSize` | `@size_t` | Принимает текущий размер буфера закодированного выходного файла в байтах. † |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
+| `totalPCMFrameCount` | `drwav_uint64` | Полное число записываемых PCM-кадров; каждый кадр содержит по одному отсчёту каждого канала. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -1405,7 +1391,7 @@ audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppDa
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1292](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1292)
+Источник: [dr_wav.h:1292](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1292) · [dr_wav.h:1287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1287)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_memory_write_sequential_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1292)
 
@@ -1418,11 +1404,11 @@ audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppDa
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `onRead` | `drwav_read_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
-| `onTell` | `drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | Обработчик чтения байтов из входного потока; возвращает число фактически прочитанных байтов. † |
+| `onSeek` | `drwav_seek_proc` | Обработчик перемещения позиции в исходном потоке относительно указанной точки отсчёта. † |
+| `onTell` | `drwav_tell_proc` | Обработчик, сообщающий текущую позицию в исходном потоке в байтах. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `flags` | `drwav_uint32` | — |
+| `flags` | `drwav_uint32` | Битовая маска параметров загрузки: последовательное чтение исключает перемещения назад; DRWAV_WITH_METADATA выбирает сбор метаданных. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -1441,7 +1427,7 @@ audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:998](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L998)
+Источник: [dr_wav.h:998](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L998) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L998)
 
@@ -1454,9 +1440,9 @@ audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `onWrite` | `drwav_write_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
+| `onWrite` | `drwav_write_proc` | Обработчик записи переданных байтов в выходной поток; возвращает число фактически записанных байтов. † |
+| `onSeek` | `drwav_seek_proc` | Обработчик перемещения позиции в исходном потоке относительно указанной точки отсчёта. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
@@ -1506,9 +1492,9 @@ audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSee
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalSampleCount` | `drwav_uint64` | — |
-| `onWrite` | `drwav_write_proc` | — |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
+| `totalSampleCount` | `drwav_uint64` | Полное число записываемых отдельных отсчётов всех каналов; используется для расчёта заголовка при последовательной записи. † |
+| `onWrite` | `drwav_write_proc` | Обработчик записи переданных байтов в выходной поток; возвращает число фактически записанных байтов. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
@@ -1541,9 +1527,9 @@ audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSam
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalPCMFrameCount` | `drwav_uint64` | — |
-| `onWrite` | `drwav_write_proc` | — |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
+| `totalPCMFrameCount` | `drwav_uint64` | Полное число записываемых PCM-кадров; каждый кадр содержит по одному отсчёту каждого канала. † |
+| `onWrite` | `drwav_write_proc` | Обработчик записи переданных байтов в выходной поток; возвращает число фактически записанных байтов. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
@@ -1576,13 +1562,13 @@ audio\dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `onWrite` | `drwav_write_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
+| `onWrite` | `drwav_write_proc` | Обработчик записи переданных байтов в выходной поток; возвращает число фактически записанных байтов. † |
+| `onSeek` | `drwav_seek_proc` | Обработчик перемещения позиции в исходном потоке относительно указанной точки отсчёта. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
-| `pMetadata` | `@drwav_metadata` | — |
-| `metadataCount` | `drwav_uint32` | — |
+| `pMetadata` | `@drwav_metadata` | Массив дополнительных метаданных контейнера для записи или учёта при оценке размера. † |
+| `metadataCount` | `drwav_uint32` | Число записей метаданных в массиве pMetadata. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1613,8 +1599,8 @@ audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWri
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pOut` | `@float` | Место для результата операции. † |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pIn` | `@const_drwav_uint8` | Входной массив отсчётов, закодированных по мю-закону для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_mulaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -1644,9 +1630,9 @@ audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Целевой массив для записи преобразованных знаковых 16-битных PCM-отсчётов. † |
+| `pIn` | `@const_drwav_uint8` | Входной массив отсчётов, закодированных по мю-закону для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_mulaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -1676,9 +1662,9 @@ audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Целевой массив для записи преобразованных знаковых 32-битных PCM-отсчётов. † |
+| `pIn` | `@const_drwav_uint8` | Входной массив отсчётов, закодированных по мю-закону для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_mulaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -1708,13 +1694,13 @@ audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drwav_read_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
-| `onTell` | `drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | Обработчик чтения байтов из входного потока; возвращает число фактически прочитанных байтов. † |
+| `onSeek` | `drwav_seek_proc` | Обработчик перемещения позиции в исходном потоке относительно указанной точки отсчёта. † |
+| `onTell` | `drwav_tell_proc` | Обработчик, сообщающий текущую позицию в исходном потоке в байтах. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Принимает число каналов декодированного звука. † |
+| `sampleRateOut` | `@uint` | Принимает частоту дискретизации звука в герцах. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Принимает число PCM-кадров в возвращённом буфере декодированного звука. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@float`.
@@ -1745,13 +1731,13 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drwav_read_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
-| `onTell` | `drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | Обработчик чтения байтов из входного потока; возвращает число фактически прочитанных байтов. † |
+| `onSeek` | `drwav_seek_proc` | Обработчик перемещения позиции в исходном потоке относительно указанной точки отсчёта. † |
+| `onTell` | `drwav_tell_proc` | Обработчик, сообщающий текущую позицию в исходном потоке в байтах. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Принимает число каналов декодированного звука. † |
+| `sampleRateOut` | `@uint` | Принимает частоту дискретизации звука в герцах. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Принимает число PCM-кадров в возвращённом буфере декодированного звука. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int16`.
@@ -1786,13 +1772,13 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drwav_read_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
-| `onTell` | `drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | Обработчик чтения байтов из входного потока; возвращает число фактически прочитанных байтов. † |
+| `onSeek` | `drwav_seek_proc` | Обработчик перемещения позиции в исходном потоке относительно указанной точки отсчёта. † |
+| `onTell` | `drwav_tell_proc` | Обработчик, сообщающий текущую позицию в исходном потоке в байтах. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Принимает число каналов декодированного звука. † |
+| `sampleRateOut` | `@uint` | Принимает частоту дискретизации звука в герцах. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Принимает число PCM-кадров в возвращённом буфере декодированного звука. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int32`.
@@ -1824,9 +1810,9 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Принимает число каналов декодированного звука. † |
+| `sampleRateOut` | `@uint` | Принимает частоту дискретизации звука в герцах. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Принимает число PCM-кадров в возвращённом буфере декодированного звука. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@float`.
@@ -1857,10 +1843,10 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_wchar_t_ptr` | — |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `filename` | `const_wchar_t_ptr` | Путь к звуковому файлу в виде строки из широких символов. † |
+| `channelsOut` | `@uint` | Принимает число каналов декодированного звука. † |
+| `sampleRateOut` | `@uint` | Принимает частоту дискретизации звука в герцах. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Принимает число PCM-кадров в возвращённом буфере декодированного звука. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@float`.
@@ -1892,9 +1878,9 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_chan
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Принимает число каналов декодированного звука. † |
+| `sampleRateOut` | `@uint` | Принимает частоту дискретизации звука в герцах. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Принимает число PCM-кадров в возвращённом буфере декодированного звука. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int16`.
@@ -1929,10 +1915,10 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_wchar_t_ptr` | — |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `filename` | `const_wchar_t_ptr` | Путь к звуковому файлу в виде строки из широких символов. † |
+| `channelsOut` | `@uint` | Принимает число каналов декодированного звука. † |
+| `sampleRateOut` | `@uint` | Принимает частоту дискретизации звука в герцах. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Принимает число PCM-кадров в возвращённом буфере декодированного звука. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int16`.
@@ -1964,9 +1950,9 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_chan
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Принимает число каналов декодированного звука. † |
+| `sampleRateOut` | `@uint` | Принимает частоту дискретизации звука в герцах. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Принимает число PCM-кадров в возвращённом буфере декодированного звука. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int32`.
@@ -1997,10 +1983,10 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_wchar_t_ptr` | — |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `filename` | `const_wchar_t_ptr` | Путь к звуковому файлу в виде строки из широких символов. † |
+| `channelsOut` | `@uint` | Принимает число каналов декодированного звука. † |
+| `sampleRateOut` | `@uint` | Принимает частоту дискретизации звука в герцах. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Принимает число PCM-кадров в возвращённом буфере декодированного звука. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int32`.
@@ -2031,11 +2017,11 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_chan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Буфер памяти с закодированным файлом WAV или поддерживаемым аудиоконтейнером для открытия и декодирования. † |
 | `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Принимает число каналов декодированного звука. † |
+| `sampleRateOut` | `@uint` | Принимает частоту дискретизации звука в герцах. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Принимает число PCM-кадров в возвращённом буфере декодированного звука. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@float`.
@@ -2066,11 +2052,11 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Буфер памяти с закодированным файлом WAV или поддерживаемым аудиоконтейнером для открытия и декодирования. † |
 | `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Принимает число каналов декодированного звука. † |
+| `sampleRateOut` | `@uint` | Принимает частоту дискретизации звука в герцах. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Принимает число PCM-кадров в возвращённом буфере декодированного звука. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int16`.
@@ -2105,11 +2091,11 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Буфер памяти с закодированным файлом WAV или поддерживаемым аудиоконтейнером для открытия и декодирования. † |
 | `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Принимает число каналов декодированного звука. † |
+| `sampleRateOut` | `@uint` | Принимает частоту дискретизации звука в герцах. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Принимает число PCM-кадров в возвращённом буфере декодированного звука. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int32`.
@@ -2141,8 +2127,8 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@` | — |
+| `framesToRead` | `drwav_uint64` | Максимальное число читаемых PCM-кадров; кадр содержит по одному отсчёту каждого аудиоканала. † |
+| `pBufferOut` | `@` | Буфер для записи прочитанных PCM-кадров в формате отсчётов и порядке байтов, выбранных этой операцией чтения. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -2183,8 +2169,8 @@ audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@` | — |
+| `framesToRead` | `drwav_uint64` | Максимальное число читаемых PCM-кадров; кадр содержит по одному отсчёту каждого аудиоканала. † |
+| `pBufferOut` | `@` | Буфер для записи прочитанных PCM-кадров в формате отсчётов и порядке байтов, выбранных этой операцией чтения. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -2215,8 +2201,8 @@ audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBuffe
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@float` | — |
+| `framesToRead` | `drwav_uint64` | Максимальное число читаемых PCM-кадров; кадр содержит по одному отсчёту каждого аудиоканала. † |
+| `pBufferOut` | `@float` | Буфер для записи прочитанных PCM-кадров в формате отсчётов и порядке байтов, выбранных этой операцией чтения. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -2255,8 +2241,8 @@ audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBuff
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@float` | — |
+| `framesToRead` | `drwav_uint64` | Максимальное число читаемых PCM-кадров; кадр содержит по одному отсчёту каждого аудиоканала. † |
+| `pBufferOut` | `@float` | Буфер для записи прочитанных PCM-кадров в формате отсчётов и порядке байтов, выбранных этой операцией чтения. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -2287,8 +2273,8 @@ audio\dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@float` | — |
+| `framesToRead` | `drwav_uint64` | Максимальное число читаемых PCM-кадров; кадр содержит по одному отсчёту каждого аудиоканала. † |
+| `pBufferOut` | `@float` | Буфер для записи прочитанных PCM-кадров в формате отсчётов и порядке байтов, выбранных этой операцией чтения. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -2319,8 +2305,8 @@ audio\dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@` | — |
+| `framesToRead` | `drwav_uint64` | Максимальное число читаемых PCM-кадров; кадр содержит по одному отсчёту каждого аудиоканала. † |
+| `pBufferOut` | `@` | Буфер для записи прочитанных PCM-кадров в формате отсчётов и порядке байтов, выбранных этой операцией чтения. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -2351,8 +2337,8 @@ audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBuffe
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@drwav_int16` | — |
+| `framesToRead` | `drwav_uint64` | Максимальное число читаемых PCM-кадров; кадр содержит по одному отсчёту каждого аудиоканала. † |
+| `pBufferOut` | `@drwav_int16` | Буфер для записи прочитанных PCM-кадров в формате отсчётов и порядке байтов, выбранных этой операцией чтения. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -2391,8 +2377,8 @@ audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBuff
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@drwav_int16` | — |
+| `framesToRead` | `drwav_uint64` | Максимальное число читаемых PCM-кадров; кадр содержит по одному отсчёту каждого аудиоканала. † |
+| `pBufferOut` | `@drwav_int16` | Буфер для записи прочитанных PCM-кадров в формате отсчётов и порядке байтов, выбранных этой операцией чтения. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -2423,8 +2409,8 @@ audio\dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@drwav_int16` | — |
+| `framesToRead` | `drwav_uint64` | Максимальное число читаемых PCM-кадров; кадр содержит по одному отсчёту каждого аудиоканала. † |
+| `pBufferOut` | `@drwav_int16` | Буфер для записи прочитанных PCM-кадров в формате отсчётов и порядке байтов, выбранных этой операцией чтения. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -2455,8 +2441,8 @@ audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@drwav_int32` | — |
+| `framesToRead` | `drwav_uint64` | Максимальное число читаемых PCM-кадров; кадр содержит по одному отсчёту каждого аудиоканала. † |
+| `pBufferOut` | `@drwav_int32` | Буфер для записи прочитанных PCM-кадров в формате отсчётов и порядке байтов, выбранных этой операцией чтения. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -2495,8 +2481,8 @@ audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBuff
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@drwav_int32` | — |
+| `framesToRead` | `drwav_uint64` | Максимальное число читаемых PCM-кадров; кадр содержит по одному отсчёту каждого аудиоканала. † |
+| `pBufferOut` | `@drwav_int32` | Буфер для записи прочитанных PCM-кадров в формате отсчётов и порядке байтов, выбранных этой операцией чтения. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -2527,8 +2513,8 @@ audio\dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@drwav_int32` | — |
+| `framesToRead` | `drwav_uint64` | Максимальное число читаемых PCM-кадров; кадр содержит по одному отсчёту каждого аудиоканала. † |
+| `pBufferOut` | `@drwav_int32` | Буфер для записи прочитанных PCM-кадров в формате отсчётов и порядке байтов, выбранных этой операцией чтения. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -2559,8 +2545,8 @@ audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `bytesToRead` | `size_t` | — |
-| `pBufferOut` | `@` | — |
+| `bytesToRead` | `size_t` | Максимальное число читаемых байтов звуковых данных в их внутреннем кодировании. † |
+| `pBufferOut` | `@` | Буфер для прочитанных байтов звуковых данных; нулевой адрес перемещает позицию без копирования байтов. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2588,7 +2574,7 @@ audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dr_wav.h:1057](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1057) · [dr_wav.h:1070](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1070)
+Источник: [dr_wav.h:1057](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1057) · [dr_wav.h:1070](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1070) · [dr_wav.h:1066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1066)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_raw](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1070)
 
@@ -2600,9 +2586,9 @@ audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@float` | — |
-| `pIn` | `@const_drwav_int16` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@float` | Целевой массив для записи преобразованных 32-битных отсчётов с плавающей точкой. † |
+| `pIn` | `@const_drwav_int16` | Входной массив знаковых 16-битных PCM-отсчётов для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_s16_to_f32 ( float * pOut , const drwav_int16 * pIn , size_t sampleCount )
@@ -2632,9 +2618,9 @@ audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `@const_drwav_int16` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Целевой массив для записи преобразованных знаковых 32-битных PCM-отсчётов. † |
+| `pIn` | `@const_drwav_int16` | Входной массив знаковых 16-битных PCM-отсчётов для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_s16_to_s32 ( drwav_int32 * pOut , const drwav_int16 * pIn , size_t sampleCount )
@@ -2664,9 +2650,9 @@ audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@float` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@float` | Целевой массив для записи преобразованных 32-битных отсчётов с плавающей точкой. † |
+| `pIn` | `@const_drwav_uint8` | Входной массив упакованных знаковых 24-битных PCM-отсчётов для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_s24_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2696,9 +2682,9 @@ audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Целевой массив для записи преобразованных знаковых 16-битных PCM-отсчётов. † |
+| `pIn` | `@const_drwav_uint8` | Входной массив упакованных знаковых 24-битных PCM-отсчётов для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_s24_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2728,9 +2714,9 @@ audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Целевой массив для записи преобразованных знаковых 32-битных PCM-отсчётов. † |
+| `pIn` | `@const_drwav_uint8` | Входной массив упакованных знаковых 24-битных PCM-отсчётов для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_s24_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2760,9 +2746,9 @@ audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@float` | — |
-| `pIn` | `@const_drwav_int32` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@float` | Целевой массив для записи преобразованных 32-битных отсчётов с плавающей точкой. † |
+| `pIn` | `@const_drwav_int32` | Входной массив знаковых 32-битных PCM-отсчётов для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_s32_to_f32 ( float * pOut , const drwav_int32 * pIn , size_t sampleCount )
@@ -2792,9 +2778,9 @@ audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `@const_drwav_int32` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Целевой массив для записи преобразованных знаковых 16-битных PCM-отсчётов. † |
+| `pIn` | `@const_drwav_int32` | Входной массив знаковых 32-битных PCM-отсчётов для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_s32_to_s16 ( drwav_int16 * pOut , const drwav_int32 * pIn , size_t sampleCount )
@@ -2825,7 +2811,7 @@ audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `targetFrameIndex` | `drwav_uint64` | — |
+| `targetFrameIndex` | `drwav_uint64` | Индекс PCM-кадра, к которому нужно перейти, считая от начала аудиопотока. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -2895,10 +2881,10 @@ audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalFrameCount` | `drwav_uint64` | — |
-| `pMetadata` | `@drwav_metadata` | — |
-| `metadataCount` | `drwav_uint32` | — |
+| `pFormat` | `@const_drwav_data_format` | Описание выходного звука: контейнер, кодирование, число каналов, частота дискретизации и разрядность отсчёта. † |
+| `totalFrameCount` | `drwav_uint64` | Число PCM-кадров, для которых оценивается размер звуковых данных вместе с блоками контейнера. † |
+| `pMetadata` | `@drwav_metadata` | Массив дополнительных метаданных контейнера для записи или учёта при оценке размера. † |
+| `metadataCount` | `drwav_uint32` | Число записей метаданных в массиве pMetadata. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -2940,9 +2926,9 @@ audio\dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@float` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@float` | Целевой массив для записи преобразованных 32-битных отсчётов с плавающей точкой. † |
+| `pIn` | `@const_drwav_uint8` | Входной массив беззнаковых 8-битных PCM-отсчётов для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_u8_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2972,9 +2958,9 @@ audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Целевой массив для записи преобразованных знаковых 16-битных PCM-отсчётов. † |
+| `pIn` | `@const_drwav_uint8` | Входной массив беззнаковых 8-битных PCM-отсчётов для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_u8_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -3004,9 +2990,9 @@ audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Целевой массив для записи преобразованных знаковых 32-битных PCM-отсчётов. † |
+| `pIn` | `@const_drwav_uint8` | Входной массив беззнаковых 8-битных PCM-отсчётов для преобразования. † |
+| `sampleCount` | `size_t` | Число преобразуемых отдельных отсчётов; это не число многоканальных кадров. † |
 
 ```c
 DRWAV_API void drwav_u8_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -3070,9 +3056,9 @@ audio\dr_wav\drwav_uninit(input_pWav)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMajor` | `@drwav_uint32` | — |
-| `pMinor` | `@drwav_uint32` | — |
-| `pRevision` | `@drwav_uint32` | — |
+| `pMajor` | `@drwav_uint32` | Принимает основной номер в версии библиотеки dr_wav. † |
+| `pMinor` | `@drwav_uint32` | Принимает дополнительный номер в версии библиотеки dr_wav. † |
+| `pRevision` | `@drwav_uint32` | Принимает исправляющий номер в версии библиотеки dr_wav. † |
 
 ```c
 DRWAV_API void drwav_version ( drwav_uint32 * pMajor , drwav_uint32 * pMinor , drwav_uint32 * pRevision )
@@ -3133,8 +3119,8 @@ audio\dr_wav\drwav_version_string()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToWrite` | `drwav_uint64` | — |
-| `pData` | `const_void_ptr` | — |
+| `framesToWrite` | `drwav_uint64` | Число PCM-кадров, переданных для записи; каждый кадр включает отсчёт каждого канала. † |
+| `pData` | `const_void_ptr` | Входные PCM-кадры для записи в настроенном представлении отсчётов и порядке байтов выбранного варианта записи. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -3171,8 +3157,8 @@ audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToWrite` | `drwav_uint64` | — |
-| `pData` | `const_void_ptr` | — |
+| `framesToWrite` | `drwav_uint64` | Число PCM-кадров, переданных для записи; каждый кадр включает отсчёт каждого канала. † |
+| `pData` | `const_void_ptr` | Входные PCM-кадры для записи в настроенном представлении отсчётов и порядке байтов выбранного варианта записи. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -3203,8 +3189,8 @@ audio\dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pDat
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `framesToWrite` | `drwav_uint64` | — |
-| `pData` | `const_void_ptr` | — |
+| `framesToWrite` | `drwav_uint64` | Число PCM-кадров, переданных для записи; каждый кадр включает отсчёт каждого канала. † |
+| `pData` | `const_void_ptr` | Входные PCM-кадры для записи в настроенном представлении отсчётов и порядке байтов выбранного варианта записи. † |
 
 **Тип результата LMX:** `drwav_uint64`.
 
@@ -3235,8 +3221,8 @@ audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pDat
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
-| `bytesToWrite` | `size_t` | — |
-| `pData` | `const_void_ptr` | — |
+| `bytesToWrite` | `size_t` | Число байтов звуковых данных, переданных для записи без преобразования. † |
+| `pData` | `const_void_ptr` | Байты звуковых данных, добавляемые в выходной блок звука без преобразования. † |
 
 **Тип результата LMX:** `size_t`.
 

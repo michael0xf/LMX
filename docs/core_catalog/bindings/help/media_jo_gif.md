@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@jo_gif_t` | — |
+| `gif` | `@jo_gif_t` | GIF output state holding the file, shared palette and animation dimensions. † |
 
 ```c
 extern void jo_gif_end ( jo_gif_t * gif )
@@ -45,10 +45,10 @@ Source: [jo_gif.cpp:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@jo_gif_t` | — |
-| `rgba` | `@uchar` | — |
-| `delayCsec` | `short` | — |
-| `localPalette` | `native_bool` | — |
+| `gif` | `@jo_gif_t` | GIF output state holding the file, shared palette and animation dimensions. † |
+| `rgba` | `@uchar` | Frame pixel array in interleaved red, green, blue and alpha byte order. † |
+| `delayCsec` | `short` | Display delay for this frame in hundredths of a second. † |
+| `localPalette` | `native_bool` | True generates a palette specific to this frame without replacing palettes used by later frames. † |
 
 ```c
 extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCsec , bool localPalette )
@@ -79,10 +79,10 @@ Source: [jo_gif.cpp:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `width` | `short` | — |
-| `height` | `short` | — |
-| `repeat` | `short` | — |
-| `palSize` | `int` | — |
+| `width` | `short` | Width in pixels shared by all animation frames. † |
+| `height` | `short` | Height in pixels shared by all animation frames. † |
+| `repeat` | `short` | Animation repeat count; zero requests indefinite looping. † |
+| `palSize` | `int` | Palette size parameter encoded as a power of two minus one, such as 255 for 256 colors. † |
 
 **LMX result type:** `jo_gif_t`.
 

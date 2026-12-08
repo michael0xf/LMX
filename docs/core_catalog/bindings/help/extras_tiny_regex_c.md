@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const_char_ptr` | — |
+| `pattern` | `const_char_ptr` | Regular-expression source text to compile or match against the input. † |
 
 **LMX result type:** `re_t`.
 
@@ -47,9 +47,9 @@ Source: [re.h:49](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const_char_ptr` | — |
+| `pattern` | `const_char_ptr` | Regular-expression source text to compile or match against the input. † |
 | `text` | `const_char_ptr` | Character data processed by this text operation. † |
-| `matchlength` | `@int` | — |
+| `matchlength` | `@int` | Receives the length in bytes of the matched input substring. † |
 
 **LMX result type:** `int`.
 
@@ -83,9 +83,9 @@ Source: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `re_t` | — |
+| `pattern` | `re_t` | Previously compiled regular-expression instruction array to execute. † |
 | `text` | `const_char_ptr` | Character data processed by this text operation. † |
-| `matchlength` | `@int` | — |
+| `matchlength` | `@int` | Receives the length in bytes of the matched input substring. † |
 
 **LMX result type:** `int`.
 

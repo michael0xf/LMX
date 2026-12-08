@@ -15,10 +15,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `event` | `int` | — |
-| `callback` | `dyad_Callback` | — |
-| `udata` | `@` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
+| `event` | `int` | Вид события DYAD_EVENT_*, регистрация обработчика которого добавляется или удаляется. † |
+| `callback` | `dyad_Callback` | Функция-обработчик выбранного события потока. † |
+| `udata` | `@` | Данные приложения, сохраняемые вместе с обработчиком и передаваемые в его событии dyad. † |
 
 ```c
 void dyad_addListener ( dyad_Stream * stream , int event , dyad_Callback callback , void * udata )
@@ -56,8 +56,6 @@ net\dyad\dyad_addListener(input_stream input_event input_callback input_udata)
 
 Источник: [dyad.h:83](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L83) · [echoserv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L13)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_addListener](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L83)
 
 
@@ -68,7 +66,7 @@ net\dyad\dyad_addListener(input_stream input_event input_callback input_udata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `dyad_PanicCallback` | — |
+| `func` | `dyad_PanicCallback` | Обработчик, вызываемый при фатальной ошибке panic в dyad. † |
 
 **Тип результата LMX:** `dyad_PanicCallback`.
 
@@ -88,8 +86,6 @@ net\dyad\dyad_atPanic(input_func)
 
 Источник: [dyad.h:76](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L76)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_atPanic](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L76)
 
 
@@ -100,7 +96,7 @@ net\dyad\dyad_atPanic(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
 
 ```c
 void dyad_close ( dyad_Stream * stream )
@@ -118,8 +114,6 @@ net\dyad\dyad_close(input_stream)
 
 Источник: [dyad.h:89](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L89)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_close](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L89)
 
 
@@ -130,7 +124,7 @@ net\dyad\dyad_close(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
 | `host` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
 | `port` | `int` | Номер сетевого порта конечной точки. † |
 
@@ -162,7 +156,7 @@ net\dyad\dyad_connect(input_stream input_host input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
 
 ```c
 void dyad_end ( dyad_Stream * stream )
@@ -200,8 +194,6 @@ net\dyad\dyad_end(input_stream)
 
 Источник: [dyad.h:88](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L88) · [httpserv.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/httpserv.c#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_end](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L88)
 
 
@@ -212,7 +204,7 @@ net\dyad\dyad_end(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -252,8 +244,6 @@ net\dyad\dyad_getAddress(input_stream)
 
 Источник: [dyad.h:96](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L96) · [httpserv.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/httpserv.c#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_getAddress](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L96)
 
 
@@ -264,7 +254,7 @@ net\dyad\dyad_getAddress(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
 
 **Тип результата LMX:** `int`.
 
@@ -284,8 +274,6 @@ net\dyad\dyad_getBytesReceived(input_stream)
 
 Источник: [dyad.h:99](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L99)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_getBytesReceived](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L99)
 
 
@@ -296,7 +284,7 @@ net\dyad\dyad_getBytesReceived(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
 
 **Тип результата LMX:** `int`.
 
@@ -316,8 +304,6 @@ net\dyad\dyad_getBytesSent(input_stream)
 
 Источник: [dyad.h:98](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L98)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_getBytesSent](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L98)
 
 
@@ -328,7 +314,7 @@ net\dyad\dyad_getBytesSent(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
 
 **Тип результата LMX:** `int`.
 
@@ -368,8 +354,6 @@ net\dyad\dyad_getPort(input_stream)
 
 Источник: [dyad.h:97](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L97) · [httpserv.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/httpserv.c#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_getPort](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L97)
 
 
@@ -380,7 +364,7 @@ net\dyad\dyad_getPort(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
 
 **Тип результата LMX:** `dyad_Socket`.
 
@@ -400,8 +384,6 @@ net\dyad\dyad_getSocket(input_stream)
 
 Источник: [dyad.h:100](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L100)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_getSocket](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L100)
 
 
@@ -412,7 +394,7 @@ net\dyad\dyad_getSocket(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
 
 **Тип результата LMX:** `int`.
 
@@ -431,8 +413,6 @@ net\dyad\dyad_getState(input_stream)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dyad.h:95](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L95)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_getState](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L95)
 
@@ -600,7 +580,7 @@ net\dyad\dyad_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
 | `port` | `int` | Номер сетевого порта конечной точки. † |
 
 **Тип результата LMX:** `int`.
@@ -651,10 +631,10 @@ net\dyad\dyad_listen(input_stream input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
 | `host` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
 | `port` | `int` | Номер сетевого порта конечной точки. † |
-| `backlog` | `int` | — |
+| `backlog` | `int` | Запрошенная максимальная длина очереди ожидающих соединений слушающего сокета. † |
 
 **Тип результата LMX:** `int`.
 
@@ -734,8 +714,8 @@ net\dyad\dyad_newStream()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `event` | `int` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
+| `event` | `int` | Вид события DYAD_EVENT_*, регистрация обработчика которого добавляется или удаляется. † |
 
 ```c
 void dyad_removeAllListeners ( dyad_Stream * stream , int event )
@@ -753,8 +733,6 @@ net\dyad\dyad_removeAllListeners(input_stream input_event)
 
 Источник: [dyad.h:87](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L87)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_removeAllListeners](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L87)
 
 
@@ -765,10 +743,10 @@ net\dyad\dyad_removeAllListeners(input_stream input_event)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `event` | `int` | — |
-| `callback` | `dyad_Callback` | — |
-| `udata` | `@` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
+| `event` | `int` | Вид события DYAD_EVENT_*, регистрация обработчика которого добавляется или удаляется. † |
+| `callback` | `dyad_Callback` | Функция-обработчик выбранного события потока. † |
+| `udata` | `@` | Данные приложения, сохраняемые вместе с обработчиком и передаваемые в его событии dyad. † |
 
 ```c
 void dyad_removeListener ( dyad_Stream * stream , int event , dyad_Callback callback , void * udata )
@@ -786,8 +764,6 @@ net\dyad\dyad_removeListener(input_stream input_event input_callback input_udata
 
 Источник: [dyad.h:85](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L85)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_removeListener](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L85)
 
 
@@ -798,8 +774,8 @@ net\dyad\dyad_removeListener(input_stream input_event input_callback input_udata
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `opt` | `int` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
+| `opt` | `int` | Признак включения TCP_NODELAY и отключения буферизации Нейгла для этого потока. † |
 
 ```c
 void dyad_setNoDelay ( dyad_Stream * stream , int opt )
@@ -817,8 +793,6 @@ net\dyad\dyad_setNoDelay(input_stream input_opt)
 
 Источник: [dyad.h:94](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L94)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_setNoDelay](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L94)
 
 
@@ -829,7 +803,7 @@ net\dyad\dyad_setNoDelay(input_stream input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seconds` | `double` | — |
+| `seconds` | `double` | Интервал между периодическими событиями tick в секундах. † |
 
 ```c
 void dyad_setTickInterval ( double seconds )
@@ -847,8 +821,6 @@ net\dyad\dyad_setTickInterval(input_seconds)
 
 Источник: [dyad.h:74](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L74)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_setTickInterval](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L74)
 
 
@@ -859,8 +831,8 @@ net\dyad\dyad_setTickInterval(input_seconds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `seconds` | `double` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
+| `seconds` | `double` | Тайм-аут бездействия потока в секундах. † |
 
 ```c
 void dyad_setTimeout ( dyad_Stream * stream , double seconds )
@@ -878,8 +850,6 @@ net\dyad\dyad_setTimeout(input_stream input_seconds)
 
 Источник: [dyad.h:93](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L93)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_setTimeout](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L93)
 
 
@@ -890,7 +860,7 @@ net\dyad\dyad_setTimeout(input_stream input_seconds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seconds` | `double` | — |
+| `seconds` | `double` | Максимальная длительность ожидания в цикле update, в секундах. † |
 
 ```c
 void dyad_setUpdateTimeout ( double seconds )
@@ -907,8 +877,6 @@ net\dyad\dyad_setUpdateTimeout(input_seconds)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dyad.h:75](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L75)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_setUpdateTimeout](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L75)
 
@@ -993,8 +961,8 @@ net\dyad\dyad_update()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `fmt` | `const_char_ptr` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
+| `fmt` | `const_char_ptr` | Формат в стиле printf для формирования текста, помещаемого в очередь сетевой передачи. † |
 | `args` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 ```c
@@ -1023,9 +991,9 @@ net\dyad\dyad_vwritef(input_stream input_fmt input_args)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `data` | `const_void_ptr` | — |
-| `size` | `int` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
+| `data` | `const_void_ptr` | Исходные байты, помещаемые в очередь передачи потока. † |
+| `size` | `int` | Число исходных байтов, помещаемых в очередь передачи. † |
 
 ```c
 void dyad_write ( dyad_Stream * stream , const void * data , int size )
@@ -1063,8 +1031,6 @@ net\dyad\dyad_write(input_stream input_data input_size)
 
 Источник: [dyad.h:90](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L90) · [echoserv.c:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L9)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_write](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L90)
 
 
@@ -1075,8 +1041,8 @@ net\dyad\dyad_write(input_stream input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@dyad_Stream` | — |
-| `fmt` | `const_char_ptr` | — |
+| `stream` | `@dyad_Stream` | Состояние сетевого потока: сокет, состояние соединения, буферы ввода и вывода и зарегистрированные обработчики событий. † |
+| `fmt` | `const_char_ptr` | Формат в стиле printf для формирования текста, помещаемого в очередь сетевой передачи. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).

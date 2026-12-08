@@ -43,9 +43,9 @@ math\transform\kissfft\kfc_cleanup()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nfft` | `int` | — |
-| `fin` | `@const_kiss_fft_cpx` | — |
-| `fout` | `@kiss_fft_cpx` | — |
+| `nfft` | `int` | Число отсчётов одномерного преобразования Фурье. † |
+| `fin` | `@const_kiss_fft_cpx` | Входной массив комплексных отсчётов преобразования Фурье. † |
+| `fout` | `@kiss_fft_cpx` | Массив для записи преобразованных комплексных отсчётов. † |
 
 ```c
 void KISS_FFT_API kfc_fft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -75,9 +75,9 @@ math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nfft` | `int` | — |
-| `fin` | `@const_kiss_fft_cpx` | — |
-| `fout` | `@kiss_fft_cpx` | — |
+| `nfft` | `int` | Число отсчётов одномерного преобразования Фурье. † |
+| `fin` | `@const_kiss_fft_cpx` | Входной массив комплексных отсчётов преобразования Фурье. † |
+| `fout` | `@kiss_fft_cpx` | Массив для записи преобразованных комплексных отсчётов. † |
 
 ```c
 void KISS_FFT_API kfc_ifft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -107,9 +107,9 @@ math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fft_cfg` | — |
-| `fin` | `@const_kiss_fft_cpx` | — |
-| `fout` | `@kiss_fft_cpx` | — |
+| `cfg` | `kiss_fft_cfg` | Подготовленная конфигурация FFT с размерами, направлением и заранее вычисленными фазовыми множителями. † |
+| `fin` | `@const_kiss_fft_cpx` | Входной массив комплексных отсчётов преобразования Фурье. † |
+| `fout` | `@kiss_fft_cpx` | Массив для записи преобразованных комплексных отсчётов. † |
 
 ```c
 void KISS_FFT_API kiss_fft ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -142,10 +142,10 @@ math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nfft` | `int` | — |
-| `inverse_fft` | `int` | — |
-| `mem` | `@` | — |
-| `lenmem` | `@size_t` | — |
+| `nfft` | `int` | Число отсчётов одномерного преобразования Фурье. † |
+| `inverse_fft` | `int` | Ненулевое значение выбирает обратное преобразование Фурье, нуль — прямое. † |
+| `mem` | `@` | Необязательная память вызывающего кода для конфигурации преобразования, используемая вместе с lenmem. † |
+| `lenmem` | `@size_t` | Необязательный входной/выходной размер буфера конфигурации в байтах: вместимость на входе и требуемый/использованный размер на выходе. † |
 
 **Тип результата LMX:** `kiss_fft_cfg`.
 
@@ -223,7 +223,7 @@ math\transform\kissfft\kiss_fft_cleanup()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Минимальная длина преобразования; результат — ближайшая допустимая длина с простыми множителями только 2, 3 и 5. † |
 
 **Тип результата LMX:** `int`.
 
@@ -263,10 +263,10 @@ math\transform\kissfft\kiss_fft_next_fast_size(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fft_cfg` | — |
-| `fin` | `@const_kiss_fft_cpx` | — |
-| `fout` | `@kiss_fft_cpx` | — |
-| `fin_stride` | `int` | — |
+| `cfg` | `kiss_fft_cfg` | Подготовленная конфигурация FFT с размерами, направлением и заранее вычисленными фазовыми множителями. † |
+| `fin` | `@const_kiss_fft_cpx` | Входной массив комплексных отсчётов преобразования Фурье. † |
+| `fout` | `@kiss_fft_cpx` | Массив для записи преобразованных комплексных отсчётов. † |
+| `fin_stride` | `int` | Расстояние между последовательными входными отсчётами в комплексных элементах. † |
 
 ```c
 void KISS_FFT_API kiss_fft_stride ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout , int fin_stride )
@@ -296,9 +296,9 @@ math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fftnd_cfg` | — |
-| `fin` | `@const_kiss_fft_cpx` | — |
-| `fout` | `@kiss_fft_cpx` | — |
+| `cfg` | `kiss_fftnd_cfg` | Подготовленная конфигурация FFT с размерами, направлением и заранее вычисленными фазовыми множителями. † |
+| `fin` | `@const_kiss_fft_cpx` | Входной массив комплексных отсчётов преобразования Фурье. † |
+| `fout` | `@kiss_fft_cpx` | Массив для записи преобразованных комплексных отсчётов. † |
 
 ```c
 void KISS_FFT_API kiss_fftnd ( kiss_fftnd_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -359,11 +359,11 @@ math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dims` | `const_int_ptr` | — |
+| `dims` | `const_int_ptr` | Массив размеров преобразования, по одному размеру для каждой из ndims осей. † |
 | `ndims` | `int` | Количество элементов `dims`. † |
-| `inverse_fft` | `int` | — |
-| `mem` | `@` | — |
-| `lenmem` | `@size_t` | — |
+| `inverse_fft` | `int` | Ненулевое значение выбирает обратное преобразование Фурье, нуль — прямое. † |
+| `mem` | `@` | Необязательная память вызывающего кода для конфигурации преобразования, используемая вместе с lenmem. † |
+| `lenmem` | `@size_t` | Необязательный входной/выходной размер буфера конфигурации в байтах: вместимость на входе и требуемый/использованный размер на выходе. † |
 
 **Тип результата LMX:** `kiss_fftnd_cfg`.
 
@@ -393,9 +393,9 @@ math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fftndr_cfg` | — |
-| `timedata` | `@const_kiss_fft_scalar` | — |
-| `freqdata` | `@kiss_fft_cpx` | — |
+| `cfg` | `kiss_fftndr_cfg` | Подготовленная конфигурация FFT с размерами, направлением и заранее вычисленными фазовыми множителями. † |
+| `timedata` | `@const_kiss_fft_scalar` | Входные вещественные отсчёты во временной или пространственной области. † |
+| `freqdata` | `@kiss_fft_cpx` | Выходной комплексный спектр преобразования вещественных отсчётов. † |
 
 ```c
 void KISS_FFT_API kiss_fftndr ( kiss_fftndr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )
@@ -427,11 +427,11 @@ math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dims` | `const_int_ptr` | — |
+| `dims` | `const_int_ptr` | Массив размеров преобразования, по одному размеру для каждой из ndims осей. † |
 | `ndims` | `int` | Количество элементов `dims`. † |
-| `inverse_fft` | `int` | — |
-| `mem` | `@` | — |
-| `lenmem` | `@size_t` | — |
+| `inverse_fft` | `int` | Ненулевое значение выбирает обратное преобразование Фурье, нуль — прямое. † |
+| `mem` | `@` | Необязательная память вызывающего кода для конфигурации преобразования, используемая вместе с lenmem. † |
+| `lenmem` | `@size_t` | Необязательный входной/выходной размер буфера конфигурации в байтах: вместимость на входе и требуемый/использованный размер на выходе. † |
 
 **Тип результата LMX:** `kiss_fftndr_cfg`.
 
@@ -461,9 +461,9 @@ math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_ff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fftndr_cfg` | — |
-| `freqdata` | `@const_kiss_fft_cpx` | — |
-| `timedata` | `@kiss_fft_scalar` | — |
+| `cfg` | `kiss_fftndr_cfg` | Подготовленная конфигурация FFT с размерами, направлением и заранее вычисленными фазовыми множителями. † |
+| `freqdata` | `@const_kiss_fft_cpx` | Входной комплексный спектр для обратного вещественного преобразования. † |
+| `timedata` | `@kiss_fft_scalar` | Массив вещественных отсчётов, восстанавливаемых обратным преобразованием. † |
 
 ```c
 void KISS_FFT_API kiss_fftndri ( kiss_fftndr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )
@@ -493,9 +493,9 @@ math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fftr_cfg` | — |
-| `timedata` | `@const_kiss_fft_scalar` | — |
-| `freqdata` | `@kiss_fft_cpx` | — |
+| `cfg` | `kiss_fftr_cfg` | Подготовленная конфигурация FFT с размерами, направлением и заранее вычисленными фазовыми множителями. † |
+| `timedata` | `@const_kiss_fft_scalar` | Входные вещественные отсчёты во временной или пространственной области. † |
+| `freqdata` | `@kiss_fft_cpx` | Выходной комплексный спектр преобразования вещественных отсчётов. † |
 
 ```c
 void KISS_FFT_API kiss_fftr ( kiss_fftr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )
@@ -527,10 +527,10 @@ math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nfft` | `int` | — |
-| `inverse_fft` | `int` | — |
-| `mem` | `@` | — |
-| `lenmem` | `@size_t` | — |
+| `nfft` | `int` | Число отсчётов одномерного преобразования Фурье. † |
+| `inverse_fft` | `int` | Ненулевое значение выбирает обратное преобразование Фурье, нуль — прямое. † |
+| `mem` | `@` | Необязательная память вызывающего кода для конфигурации преобразования, используемая вместе с lenmem. † |
+| `lenmem` | `@size_t` | Необязательный входной/выходной размер буфера конфигурации в байтах: вместимость на входе и требуемый/использованный размер на выходе. † |
 
 **Тип результата LMX:** `kiss_fftr_cfg`.
 
@@ -550,8 +550,6 @@ math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem in
 
 Источник: [kiss_fftr.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
 
@@ -562,9 +560,9 @@ math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fftr_cfg` | — |
-| `freqdata` | `@const_kiss_fft_cpx` | — |
-| `timedata` | `@kiss_fft_scalar` | — |
+| `cfg` | `kiss_fftr_cfg` | Подготовленная конфигурация FFT с размерами, направлением и заранее вычисленными фазовыми множителями. † |
+| `freqdata` | `@const_kiss_fft_cpx` | Входной комплексный спектр для обратного вещественного преобразования. † |
+| `timedata` | `@kiss_fft_scalar` | Массив вещественных отсчётов, восстанавливаемых обратным преобразованием. † |
 
 ```c
 void KISS_FFT_API kiss_fftri ( kiss_fftr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )

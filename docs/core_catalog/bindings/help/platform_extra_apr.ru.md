@@ -300,8 +300,8 @@ os\memory\apr\allocator_owner_get(input_allocator)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `allocator` | `@apr_allocator_t` | — |
-| `pool` | `@apr_pool_t` | — |
+| `allocator` | `@apr_allocator_t` | Аллокатор APR, управляющий повторно используемыми блоками памяти пула-владельца. † |
+| `pool` | `@apr_pool_t` | Пул памяти APR, владеющий выделениями и зарегистрированными действиями очистки этой операции. † |
 
 ```c
 APR_DECLARE ( void ) apr_allocator_owner_set ( apr_allocator_t * allocator , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -1409,7 +1409,7 @@ random\apr\crypto_sha256_new(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `@int` | — |
+| `n` | `@int` | Принимает целое, разобранное из входной строки после проверки диапазона. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `apr_status_t`.
@@ -1446,7 +1446,7 @@ text\apr\cstr_atoi(input_n input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `@apr_int64_t` | — |
+| `n` | `@apr_int64_t` | Принимает целое, разобранное из входной строки после проверки диапазона. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `apr_status_t`.
@@ -1483,7 +1483,7 @@ text\apr\cstr_atoi64(input_n input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `@uint` | — |
+| `n` | `@uint` | Принимает целое, разобранное из входной строки после проверки диапазона. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `apr_status_t`.
@@ -1520,7 +1520,7 @@ text\apr\cstr_atoui(input_n input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `@apr_uint64_t` | — |
+| `n` | `@apr_uint64_t` | Принимает целое, разобранное из входной строки после проверки диапазона. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `apr_status_t`.
@@ -1557,8 +1557,8 @@ text\apr\cstr_atoui64(input_n input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `const_char_ptr` | — |
-| `str2` | `const_char_ptr` | — |
+| `str1` | `const_char_ptr` | Одна из двух строк, сравниваемых без учёта регистра букв. † |
+| `str2` | `const_char_ptr` | Одна из двух строк, сравниваемых без учёта регистра букв. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1594,9 +1594,9 @@ text\apr\cstr_casecmp(input_str1 input_str2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `const_char_ptr` | — |
-| `str2` | `const_char_ptr` | — |
-| `n` | `apr_size_t` | — |
+| `str1` | `const_char_ptr` | Одна из двух строк, сравниваемых без учёта регистра букв. † |
+| `str2` | `const_char_ptr` | Одна из двух строк, сравниваемых без учёта регистра букв. † |
+| `n` | `apr_size_t` | Максимальное число сравниваемых байтов строк. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1632,7 +1632,7 @@ text\apr\cstr_casecmpn(input_str1 input_str2 input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msg` | `const_char_ptr` | — |
+| `msg` | `const_char_ptr` | Текст, в котором подсчитываются последовательности перевода строки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1667,7 +1667,7 @@ text\apr\cstr_count_newlines(input_msg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `list` | `@const_apr_array_header_t` | — |
+| `list` | `@const_apr_array_header_t` | Массив строк-кандидатов либо шаблонов glob, с которыми проверяется входное значение. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1702,7 +1702,7 @@ text\apr\cstr_match_glob_list(input_str input_list)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `list` | `@const_apr_array_header_t` | — |
+| `list` | `@const_apr_array_header_t` | Массив строк-кандидатов либо шаблонов glob, с которыми проверяется входное значение. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1737,7 +1737,7 @@ text\apr\cstr_match_list(input_str input_list)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `prefix` | `const_char_ptr` | — |
+| `prefix` | `const_char_ptr` | Строковый префикс для проверки и пропуска в начале входа. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -1771,10 +1771,10 @@ text\apr\cstr_skip_prefix(input_str input_prefix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const_char_ptr` | — |
-| `sep_chars` | `const_char_ptr` | — |
-| `chop_whitespace` | `int` | — |
-| `pool` | `@apr_pool_t` | — |
+| `input` | `const_char_ptr` | Входной текст для разбиения на строковые поля. † |
+| `sep_chars` | `const_char_ptr` | Набор символов-разделителей, разграничивающих поля. † |
+| `chop_whitespace` | `int` | Признак удаления начальных и конечных пробельных символов каждого поля. † |
+| `pool` | `@apr_pool_t` | Пул памяти APR, владеющий выделениями и зарегистрированными действиями очистки этой операции. † |
 
 **Тип результата LMX:** `@apr_array_header_t`.
 
@@ -1814,11 +1814,11 @@ text\apr\cstr_split(input_input input_sep_chars input_chop_whitespace input_pool
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@apr_array_header_t` | — |
-| `input` | `const_char_ptr` | — |
-| `sep_chars` | `const_char_ptr` | — |
-| `chop_whitespace` | `int` | — |
-| `pool` | `@apr_pool_t` | — |
+| `array` | `@apr_array_header_t` | Существующий массив строк APR, к которому добавляются полученные поля. † |
+| `input` | `const_char_ptr` | Входной текст для разбиения на строковые поля. † |
+| `sep_chars` | `const_char_ptr` | Набор символов-разделителей, разграничивающих поля. † |
+| `chop_whitespace` | `int` | Признак удаления начальных и конечных пробельных символов каждого поля. † |
+| `pool` | `@apr_pool_t` | Пул памяти APR, владеющий выделениями и зарегистрированными действиями очистки этой операции. † |
 
 ```c
 APR_DECLARE ( void ) apr_cstr_split_append ( apr_array_header_t * array , const char * input , const char * sep_chars , int chop_whitespace , apr_pool_t * pool )
@@ -1850,11 +1850,11 @@ text\apr\cstr_split_append(input_array input_input input_sep_chars input_chop_wh
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `@apr_int64_t` | — |
+| `n` | `@apr_int64_t` | Принимает целое, разобранное из входной строки после проверки диапазона. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `minval` | `apr_int64_t` | — |
-| `maxval` | `apr_int64_t` | — |
-| `base` | `int` | — |
+| `minval` | `apr_int64_t` | Минимальное допустимое значение разобранного целого. † |
+| `maxval` | `apr_int64_t` | Максимальное допустимое значение разобранного целого. † |
+| `base` | `int` | Основание системы счисления для интерпретации входного текста целого. † |
 
 **Тип результата LMX:** `apr_status_t`.
 
@@ -1894,11 +1894,11 @@ text\apr\cstr_strtoi64(input_n input_str input_minval input_maxval input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `@apr_uint64_t` | — |
+| `n` | `@apr_uint64_t` | Принимает целое, разобранное из входной строки после проверки диапазона. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `minval` | `apr_uint64_t` | — |
-| `maxval` | `apr_uint64_t` | — |
-| `base` | `int` | — |
+| `minval` | `apr_uint64_t` | Минимальное допустимое значение разобранного целого. † |
+| `maxval` | `apr_uint64_t` | Максимальное допустимое значение разобранного целого. † |
+| `base` | `int` | Основание системы счисления для интерпретации входного текста целого. † |
 
 **Тип результата LMX:** `apr_status_t`.
 
@@ -1940,8 +1940,8 @@ text\apr\cstr_strtoui64(input_n input_str input_minval input_maxval input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sep` | `const_char_ptr` | — |
-| `str` | `@@char` | — |
+| `sep` | `const_char_ptr` | Набор символов-разделителей для поиска последовательных токенов. † |
+| `str` | `@@char` | Адрес изменяемого указателя текста, продвигаемого при выделении токенов на месте. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -3616,7 +3616,7 @@ fs\apr\file_eof(input_fptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@apr_file_t` | — |
+| `f` | `@apr_file_t` | Открытый файловый объект APR с нативным дескриптором, флагами доступа, буферизацией и связью с пулом. † |
 
 **Тип результата LMX:** `apr_int32_t`.
 
@@ -5878,7 +5878,7 @@ os\thread\apr\global_mutex_lock(input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@apr_global_mutex_t` | — |
+| `mutex` | `@apr_global_mutex_t` | Объект межпроцессного или глобального мьютекса APR, нативная блокировка либо файл блокировки которого запрашивается. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -6620,8 +6620,8 @@ seq\apr\hash_this_val(input_hi)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
-| `klen` | `@apr_ssize_t` | — |
+| `key` | `const_char_ptr` | Байты ключа для вычисления стандартного хеша APR. † |
+| `klen` | `@apr_ssize_t` | Длина ключа в байтах; APR_HASH_KEY_STRING запрашивает определение длины строки и заменяется найденной длиной. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -7555,8 +7555,8 @@ os\apr\os_file_put(input_file input_thefile input_flags input_cont)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ospmutex` | `@apr_os_global_mutex_t` | — |
-| `pmutex` | `@apr_global_mutex_t` | — |
+| `ospmutex` | `@apr_os_global_mutex_t` | Принимает нативное представление глобального мьютекса APR в ОС. † |
+| `pmutex` | `@apr_global_mutex_t` | Объект межпроцессного или глобального мьютекса APR, нативная блокировка либо файл блокировки которого запрашивается. † |
 
 **Тип результата LMX:** `apr_status_t`.
 
@@ -7575,8 +7575,6 @@ os\apr\os_global_mutex_get(input_ospmutex input_pmutex)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [apr_portable.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L219)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
@@ -8258,7 +8256,7 @@ os\apr\os_threadkey_put(input_key input_thekey input_cont)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uuid_data` | `@uchar` | — |
+| `uuid_data` | `@uchar` | Место записи 16-байтового UUID, полученного от операционной системы. † |
 
 **Тип результата LMX:** `apr_status_t`.
 
@@ -9853,8 +9851,8 @@ os\memory\apr\pool_abort_get(input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abortfunc` | `apr_abortfunc_t` | — |
-| `pool` | `@apr_pool_t` | — |
+| `abortfunc` | `apr_abortfunc_t` | Обработчик, вызываемый при неудачном выделении памяти из пула. † |
+| `pool` | `@apr_pool_t` | Пул памяти APR, владеющий выделениями и зарегистрированными действиями очистки этой операции. † |
 
 ```c
 APR_DECLARE ( void ) apr_pool_abort_set ( apr_abortfunc_t abortfunc , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 2 ) ) )
@@ -10390,7 +10388,7 @@ os\memory\apr\pool_create_ex_debug(input_newpool input_parent input_abort_fn inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `newpool` | `@@apr_pool_t` | — |
+| `newpool` | `@@apr_pool_t` | Принимает заново созданный неуправляемый пул APR. † |
 
 **Тип результата LMX:** `apr_status_t`.
 
@@ -10409,8 +10407,6 @@ os\memory\apr\pool_create_unmanaged(input_newpool)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [apr_pools.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L333)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
@@ -11352,7 +11348,7 @@ os\thread\apr\proc_mutex_lock(input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@apr_proc_mutex_t` | — |
+| `mutex` | `@apr_proc_mutex_t` | Объект межпроцессного или глобального мьютекса APR, нативная блокировка либо файл блокировки которого запрашивается. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -14732,7 +14728,7 @@ net\apr\sockaddr_ip_get(input_addr input_sockaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@char` | — |
+| `buf` | `@char` | Место записи печатного IP-адреса из адреса сокета. † |
 | `buflen` | `apr_size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 | `sockaddr` | `@apr_sockaddr_t` | Адрес socket для ссылки. |
 
@@ -18852,9 +18848,9 @@ net\event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_void_ptr` | — |
-| `c` | `int` | — |
-| `n` | `size_t` | — |
+| `s` | `const_void_ptr` | Область памяти для поиска заданного байта. † |
+| `c` | `int` | Искомое значение байта после преобразования в unsigned char. † |
+| `n` | `size_t` | Число байтов области памяти для поиска. † |
 
 **Тип результата LMX:** `@`.
 
@@ -18886,8 +18882,8 @@ os\apr\memchr(input_s input_c input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_char_ptr` | — |
-| `b` | `const_char_ptr` | — |
+| `a` | `const_char_ptr` | Одна из двух строк, сравниваемых без учёта регистра букв. † |
+| `b` | `const_char_ptr` | Одна из двух строк, сравниваемых без учёта регистра букв. † |
 
 **Тип результата LMX:** `int`.
 
@@ -18921,9 +18917,9 @@ os\apr\strcasecmp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_char_ptr` | — |
-| `b` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `a` | `const_char_ptr` | Одна из двух строк, сравниваемых без учёта регистра букв. † |
+| `b` | `const_char_ptr` | Одна из двух строк, сравниваемых без учёта регистра букв. † |
+| `n` | `size_t` | Максимальное число сравниваемых байтов строк. † |
 
 **Тип результата LMX:** `int`.
 
@@ -18942,7 +18938,5 @@ os\apr\strncasecmp(input_a input_b input_n)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [apr_general.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L133)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)

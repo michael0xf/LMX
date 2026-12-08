@@ -112,7 +112,7 @@ Source: [bgzf.h:69](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@BGZF` | — |
+| `fp` | `@BGZF` | Blocked-gzip stream state containing the file handle and compressed/uncompressed block buffers. † |
 
 **LMX result type:** `int`.
 
@@ -144,8 +144,8 @@ Source: [bgzf.h:114](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@BGZF` | — |
-| `size` | `native_ssize_t` | — |
+| `fp` | `@BGZF` | Blocked-gzip stream state containing the file handle and compressed/uncompressed block buffers. † |
+| `size` | `native_ssize_t` | Number of additional uncompressed bytes whose fit is checked before flushing the block. † |
 
 **LMX result type:** `int`.
 
@@ -276,7 +276,7 @@ Source: [bgzf.h:145](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `mode` | `const_char_ptr` | — |
+| `mode` | `const_char_ptr` | File access and compression mode string for the BGZF stream. † |
 
 **LMX result type:** `@BGZF`.
 
@@ -342,7 +342,7 @@ Source: [bgzf.h:94](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@BGZF` | — |
+| `fp` | `@BGZF` | Blocked-gzip stream state containing the file handle and compressed/uncompressed block buffers. † |
 
 **LMX result type:** `int`.
 
@@ -473,9 +473,9 @@ Source: [bgzf.h:104](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n_row` | `int` | — |
-| `n_col` | `int` | — |
-| `size` | `int` | — |
+| `n_row` | `int` | Number of separately allocated rows in the two-dimensional array. † |
+| `n_col` | `int` | Number of zero-initialized elements in each row. † |
+| `size` | `int` | Size in bytes of one array element. † |
 
 **LMX result type:** `@@`.
 
@@ -495,8 +495,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [khmm.h:97](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L97)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: calloc2](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L97)
 
 
@@ -507,8 +505,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | — |
-| `he` | `@const_hmm_exp_t` | — |
+| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `he` | `@const_hmm_exp_t` | Expected transition and emission counts, together with the cached EM objective contribution. † |
 
 **LMX result type:** `FLOAT`.
 
@@ -542,8 +540,8 @@ Source: [khmm.c:361](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | — |
-| `he` | `@hmm_exp_t` | — |
+| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `he` | `@hmm_exp_t` | Expected transition and emission counts, together with the cached EM objective contribution. † |
 
 **LMX result type:** `FLOAT`.
 
@@ -563,8 +561,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [khmm.h:90](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L90)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_Q0](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L90)
 
 
@@ -575,8 +571,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | — |
-| `hd` | `@hmm_data_t` | — |
+| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hd` | `@hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 
 **LMX result type:** `FLOAT`.
 
@@ -610,8 +606,8 @@ Source: [khmm.c:81](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `he0` | `@const_hmm_exp_t` | — |
-| `he1` | `@hmm_exp_t` | — |
+| `he0` | `@const_hmm_exp_t` | Source expected counts added to the destination statistics. † |
+| `he1` | `@hmm_exp_t` | In/out expected counts accumulating the source statistics. † |
 
 ```c
 void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )
@@ -643,8 +639,8 @@ Source: [khmm.c:344](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | — |
-| `hd` | `@hmm_data_t` | — |
+| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hd` | `@hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 
 ```c
 void hmm_backward ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -674,7 +670,7 @@ Source: [khmm.c:208](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hd` | `@hmm_data_t` | — |
+| `hd` | `@hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 
 ```c
 void hmm_delete_data ( hmm_data_t * hd )
@@ -692,8 +688,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [khmm.h:69](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L69)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_delete_data](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L69)
 
 
@@ -704,7 +698,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `he` | `@hmm_exp_t` | — |
+| `he` | `@hmm_exp_t` | Expected transition and emission counts, together with the cached EM objective contribution. † |
 
 ```c
 void hmm_delete_exp ( hmm_exp_t * he )
@@ -722,8 +716,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [khmm.h:72](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L72)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_delete_exp](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L72)
 
 
@@ -734,7 +726,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@hmm_par_t` | — |
+| `hp` | `@hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
 
 ```c
 void hmm_delete_par ( hmm_par_t * hp )
@@ -752,8 +744,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [khmm.h:66](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_delete_par](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L66)
 
 
@@ -764,8 +754,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | — |
-| `hd` | `@const_hmm_data_t` | — |
+| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hd` | `@const_hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 
 **LMX result type:** `@hmm_exp_t`.
 
@@ -799,8 +789,8 @@ Source: [khmm.c:295](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | — |
-| `hd` | `@hmm_data_t` | — |
+| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hd` | `@hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 
 ```c
 void hmm_forward ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -830,7 +820,7 @@ Source: [khmm.c:143](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hd` | `@const_hmm_data_t` | — |
+| `hd` | `@const_hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 
 **LMX result type:** `FLOAT`.
 
@@ -864,9 +854,9 @@ Source: [khmm.c:243](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `L` | `int` | — |
-| `seq` | `const_char_ptr` | — |
-| `hp` | `@const_hmm_par_t` | — |
+| `L` | `int` | Number of observed or simulated symbols in the sequence. † |
+| `seq` | `const_char_ptr` | Encoded observation symbols whose likelihood and state path will be analysed. † |
+| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
 
 **LMX result type:** `@hmm_data_t`.
 
@@ -900,7 +890,7 @@ Source: [khmm.c:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | — |
+| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
 
 **LMX result type:** `@hmm_exp_t`.
 
@@ -934,8 +924,8 @@ Source: [khmm.c:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
+| `m` | `int` | Number of possible observation symbols in the model alphabet. † |
+| `n` | `int` | Number of hidden states in the model. † |
 
 **LMX result type:** `@hmm_par_t`.
 
@@ -969,8 +959,8 @@ Source: [khmm.c:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | — |
-| `hd` | `@hmm_data_t` | — |
+| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hd` | `@hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 
 ```c
 void hmm_post_decode ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -1000,10 +990,10 @@ Source: [khmm.c:262](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | — |
-| `hd` | `@const_hmm_data_t` | — |
-| `u` | `int` | — |
-| `prob` | `@FLOAT` | — |
+| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hd` | `@const_hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
+| `u` | `int` | One-based position in the observation sequence for which posterior state probabilities are calculated. † |
+| `prob` | `@FLOAT` | Output array receiving one posterior probability per hidden state. † |
 
 **LMX result type:** `FLOAT`.
 
@@ -1037,7 +1027,7 @@ Source: [khmm.c:284](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@hmm_par_t` | — |
+| `hp` | `@hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
 
 ```c
 void hmm_pre_backward ( hmm_par_t * hp )
@@ -1067,8 +1057,8 @@ Source: [khmm.c:192](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | — |
-| `L` | `int` | — |
+| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `L` | `int` | Number of observed or simulated symbols in the sequence. † |
 
 **LMX result type:** `@char`.
 
@@ -1102,7 +1092,7 @@ Source: [khmm.c:384](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kba` | `@` | — |
+| `kba` | `@` | Block-arena allocator state containing allocated chunks and the saved allocation checkpoint. † |
 | `len` | `uint` | size of the memory to allocate |
 | `aln` | `uint` | alignment; must be power of 2 |
 
@@ -1137,7 +1127,7 @@ Source: [kbarena.h:22](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ba_` | `const_void_ptr` | — |
+| `ba_` | `const_void_ptr` | Block-arena allocator state containing allocated chunks and the saved allocation checkpoint. † |
 
 **LMX result type:** `size_t`.
 
@@ -1169,7 +1159,7 @@ Source: [kbarena.h:39](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kba` | `@` | — |
+| `kba` | `@` | Block-arena allocator state containing allocated chunks and the saved allocation checkpoint. † |
 
 ```c
 void kba_destroy ( void * kba )
@@ -1231,7 +1221,7 @@ Source: [kbarena.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kba` | `@` | — |
+| `kba` | `@` | Block-arena allocator state containing allocated chunks and the saved allocation checkpoint. † |
 
 **LMX result type:** `int`.
 
@@ -1263,7 +1253,7 @@ Source: [kbarena.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kba` | `@` | — |
+| `kba` | `@` | Block-arena allocator state containing allocated chunks and the saved allocation checkpoint. † |
 
 **LMX result type:** `int`.
 
@@ -1295,8 +1285,8 @@ Source: [kbarena.h:33](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `y` | `uint64_t` | — |
-| `c` | `int` | — |
+| `y` | `uint64_t` | Packed DNA symbols encoded with two bits per nucleotide. † |
+| `c` | `int` | Two-bit nucleotide code whose occurrences are counted. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -1316,8 +1306,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kbit.h:13](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbit.h#L13)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -1328,7 +1316,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `y` | `uint64_t` | — |
+| `y` | `uint64_t` | 64-bit word whose one bits are counted. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -1348,8 +1336,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kbit.h:6](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbit.h#L6)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -1360,9 +1346,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `@` | — |
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
+| `km` | `@` | Memory-pool allocator state, or null for the standard allocation path where supported. † |
+| `count` | `size_t` | Number of zero-initialized elements to allocate. † |
+| `size` | `size_t` | Size of one allocated element in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -1382,8 +1368,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kalloc.h:17](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -1394,7 +1378,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@` | — |
+| `handle` | `@` | Opaque opened-input handle whose associated resources are released. † |
 
 **LMX result type:** `int`.
 
@@ -1413,8 +1397,6 @@ seq\klib\kclose(input_handle)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [kopen.h:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/lmx/kopen.h#L8)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1497,7 +1479,7 @@ Source: [keigen.h:24](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@kexpr_t` | — |
+| `ke` | `@kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
 
 ```c
 void ke_destroy ( kexpr_t * ke )
@@ -1532,7 +1514,7 @@ Source: [kexpr.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 | `v` | `@double` | eigenvalues ([n]; out) |
 | `cal_ev` | `int` | compute eigenvectos or not (faster without vectors) |
 | `eps` | `double` | precision (<=0 for default) |
-| `max_iter` | `int` | — |
+| `max_iter` | `int` | Maximum number of iterations allowed by the eigenvalue solver. † |
 
 **LMX result type:** `int`.
 
@@ -1564,11 +1546,11 @@ Source: [keigen.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@const_kexpr_t` | — |
-| `_i` | `@int64_t` | — |
-| `_r` | `@double` | — |
-| `_s` | `const_char_ptr_ptr` | — |
-| `ret_type` | `@int` | — |
+| `ke` | `@const_kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
+| `_i` | `@int64_t` | Receives the evaluated value when the expression result is an integer. † |
+| `_r` | `@double` | Receives the evaluated value when the expression result is real. † |
+| `_s` | `const_char_ptr_ptr` | Receives the string pointer when the expression result is textual. † |
+| `ret_type` | `@int` | Receives the evaluated result's type discriminator. † |
 
 **LMX result type:** `int`.
 
@@ -1600,8 +1582,8 @@ Source: [kexpr.h:56](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@const_kexpr_t` | — |
-| `err` | `@int` | — |
+| `ke` | `@const_kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
+| `err` | `@int` | Receives parsing or evaluation error information. † |
 
 **LMX result type:** `int64_t`.
 
@@ -1621,8 +1603,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kexpr.h:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L58)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -1633,8 +1613,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@const_kexpr_t` | — |
-| `err` | `@int` | — |
+| `ke` | `@const_kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
+| `err` | `@int` | Receives parsing or evaluation error information. † |
 
 **LMX result type:** `double`.
 
@@ -1654,8 +1634,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kexpr.h:59](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -1666,8 +1644,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_s` | `const_char_ptr` | — |
-| `err` | `@int` | — |
+| `_s` | `const_char_ptr` | Expression text to parse into the internal expression representation. † |
+| `err` | `@int` | Receives parsing or evaluation error information. † |
 
 **LMX result type:** `@kexpr_t`.
 
@@ -1699,7 +1677,7 @@ Source: [kexpr.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@const_kexpr_t` | — |
+| `ke` | `@const_kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
 
 ```c
 void ke_print ( const kexpr_t * ke )
@@ -1729,7 +1707,7 @@ Source: [kexpr.h:61](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@kexpr_t` | — |
+| `ke` | `@kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
 
 **LMX result type:** `int`.
 
@@ -1761,9 +1739,9 @@ Source: [kexpr.h:50](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@kexpr_t` | — |
-| `var` | `const_char_ptr` | — |
-| `x` | `int64_t` | — |
+| `ke` | `@kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
+| `var` | `const_char_ptr` | Name of the expression variable whose value is assigned. † |
+| `x` | `int64_t` | Integer, real or string value assigned to the selected expression variable. † |
 
 **LMX result type:** `int`.
 
@@ -1795,9 +1773,9 @@ Source: [kexpr.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@kexpr_t` | — |
-| `var` | `const_char_ptr` | — |
-| `x` | `double` | — |
+| `ke` | `@kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
+| `var` | `const_char_ptr` | Name of the expression variable whose value is assigned. † |
+| `x` | `double` | Integer, real or string value assigned to the selected expression variable. † |
 
 **LMX result type:** `int`.
 
@@ -1829,9 +1807,9 @@ Source: [kexpr.h:40](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@kexpr_t` | — |
-| `name` | `const_char_ptr` | — |
-| `func` | `ke_set_real_func1_func_callback` | — |
+| `ke` | `@kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
+| `name` | `const_char_ptr` | Function name made callable inside parsed expressions. † |
+| `func` | `ke_set_real_func1_func_callback` | Native real-valued callback with the function's declared arity. † |
 
 **LMX result type:** `int`.
 
@@ -1863,9 +1841,9 @@ Source: [kexpr.h:46](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@kexpr_t` | — |
-| `name` | `const_char_ptr` | — |
-| `func` | `ke_set_real_func2_func_callback` | — |
+| `ke` | `@kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
+| `name` | `const_char_ptr` | Function name made callable inside parsed expressions. † |
+| `func` | `ke_set_real_func2_func_callback` | Native real-valued callback with the function's declared arity. † |
 
 **LMX result type:** `int`.
 
@@ -1885,8 +1863,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kexpr.h:48](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -1897,9 +1873,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@kexpr_t` | — |
-| `var` | `const_char_ptr` | — |
-| `x` | `const_char_ptr` | — |
+| `ke` | `@kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
+| `var` | `const_char_ptr` | Name of the expression variable whose value is assigned. † |
+| `x` | `const_char_ptr` | Integer, real or string value assigned to the selected expression variable. † |
 
 **LMX result type:** `int`.
 
@@ -1931,7 +1907,7 @@ Source: [kexpr.h:43](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@kexpr_t` | — |
+| `e` | `@kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
 
 ```c
 void ke_unset ( kexpr_t * e )
@@ -2006,9 +1982,9 @@ Source: [ketopt.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `argv` | `char_ptr_array_parameter` | — |
-| `j` | `int` | — |
-| `n` | `int` | — |
+| `argv` | `char_ptr_array_parameter` | Argument-pointer array rearranged by moving one entry left. † |
+| `j` | `int` | Index of the argument entry to move. † |
+| `n` | `int` | Number of positions by which the selected entry moves left. † |
 
 ```c
 static void ketopt_permute ( char * argv [ ] , int j , int n )
@@ -2026,8 +2002,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ketopt.h:27](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/ketopt.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2038,9 +2012,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `x` | `double` | — |
+| `a` | `double` | Shape parameter of the regularized incomplete beta function. † |
+| `b` | `double` | Shape parameter of the regularized incomplete beta function. † |
+| `x` | `double` | Upper integration limit of the regularized incomplete beta function. † |
 
 **LMX result type:** `double`.
 
@@ -2060,8 +2034,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kmath.h:32](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2072,7 +2044,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `double` | — |
+| `x` | `double` | Real argument of the complementary error function. † |
 
 **LMX result type:** `double`.
 
@@ -2112,8 +2084,8 @@ Source: [kmath.c:283](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `double` | — |
-| `z` | `double` | — |
+| `s` | `double` | Shape parameter of the regularized incomplete gamma function. † |
+| `z` | `double` | Integration-boundary argument of the incomplete gamma function. † |
 
 **LMX result type:** `double`.
 
@@ -2133,8 +2105,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kmath.h:30](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2145,8 +2115,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `double` | — |
-| `z` | `double` | — |
+| `s` | `double` | Shape parameter of the regularized incomplete gamma function. † |
+| `z` | `double` | Integration-boundary argument of the incomplete gamma function. † |
 
 **LMX result type:** `double`.
 
@@ -2166,8 +2136,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kmath.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L31)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2178,7 +2146,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `double` | — |
+| `z` | `double` | Argument whose gamma function's logarithm is calculated. † |
 
 **LMX result type:** `double`.
 
@@ -2214,8 +2182,8 @@ Source: [kmath.c:264](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `@` | — |
-| `ptr` | `@` | — |
+| `km` | `@` | Memory-pool allocator state, or null for the standard allocation path where supported. † |
+| `ptr` | `@` | Existing memory-pool allocation to release or resize. † |
 
 ```c
 void kfree ( void * km , void * ptr )
@@ -2233,8 +2201,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kalloc.h:18](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2245,9 +2211,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@kstring_t` | — |
-| `fgets` | `@kgets_func` | — |
-| `fp` | `@` | — |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
+| `fgets` | `@kgets_func` | Line-read callback supplying text from the custom input stream. † |
+| `fp` | `@` | Custom input-stream context passed to the line-read callback. † |
 
 **LMX result type:** `int`.
 
@@ -2267,8 +2233,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kstring.h:90](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L90)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kgetline](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L90)
 
 
@@ -2279,8 +2243,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `int` | — |
-| `s` | `const_uchar_ptr` | — |
+| `len` | `int` | Number of bytes in the hashed key. † |
+| `s` | `const_uchar_ptr` | Byte sequence used as the hash-table key. † |
 
 **LMX result type:** `kh_inline_khint_t`.
 
@@ -2300,8 +2264,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [khashl.h:474](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khashl.h#L474)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2312,7 +2274,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `kh_cstr_t` | — |
+| `s` | `kh_cstr_t` | Zero-terminated string whose key hash is calculated. † |
 
 **LMX result type:** `kh_inline_khint_t`.
 
@@ -2332,8 +2294,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [khashl.h:466](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khashl.h#L466)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2344,7 +2304,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `khint_t` | — |
+| `x` | `khint_t` | Unsigned integer key whose hash is calculated. † |
 
 **LMX result type:** `kh_inline_khint_t`.
 
@@ -2376,7 +2336,7 @@ Source: [khashl.h:440](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `khint64_t` | — |
+| `x` | `khint64_t` | Unsigned integer key whose hash is calculated. † |
 
 **LMX result type:** `kh_inline_khint_t`.
 
@@ -2396,8 +2356,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [khashl.h:457](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khashl.h#L457)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2408,7 +2366,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `@` | — |
+| `km` | `@` | Memory-pool allocator state, or null for the standard allocation path where supported. † |
 
 ```c
 void km_destroy ( void * km )
@@ -2425,8 +2383,6 @@ seq\klib\km_destroy(input_km)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [kalloc.h:22](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L22)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2468,8 +2424,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `km_par` | `@` | — |
-| `min_core_size` | `size_t` | — |
+| `km_par` | `@` | Optional parent memory pool supplying backing allocations. † |
+| `min_core_size` | `size_t` | Minimum backing-block size for the new memory pool, in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -2489,8 +2445,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kalloc.h:21](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2501,8 +2455,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_km` | `const_void_ptr` | — |
-| `s` | `@km_stat_t` | — |
+| `_km` | `const_void_ptr` | Memory pool whose allocation statistics are inspected. † |
+| `s` | `@km_stat_t` | Destination for pool statistics such as available bytes, block count and core count. † |
 
 ```c
 void km_stat ( const void * _km , km_stat_t * s )
@@ -2520,8 +2474,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kalloc.h:23](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2532,7 +2484,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `const_void_ptr` | — |
+| `km` | `const_void_ptr` | Memory-pool allocator state, or null for the standard allocation path where supported. † |
 
 ```c
 void km_stat_print ( const void * km )
@@ -2550,8 +2502,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kalloc.h:24](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2562,8 +2512,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `@` | — |
-| `size` | `size_t` | — |
+| `km` | `@` | Memory-pool allocator state, or null for the standard allocation path where supported. † |
+| `size` | `size_t` | Requested allocation size in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -2583,8 +2533,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kalloc.h:14](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L14)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2595,11 +2543,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_str` | `const_void_ptr` | — |
-| `n` | `int` | — |
-| `_pat` | `const_void_ptr` | — |
-| `m` | `int` | — |
-| `_prep` | `@@int` | — |
+| `_str` | `const_void_ptr` | Bounded input byte sequence in which the pattern is sought. † |
+| `n` | `int` | Maximum number of input bytes searched. † |
+| `_pat` | `const_void_ptr` | Byte pattern to locate in the input. † |
+| `m` | `int` | Pattern length in bytes. † |
+| `_prep` | `@@int` | In/out pointer to reusable pattern-preprocessing data for repeated substring searches. † |
 
 **LMX result type:** `@`.
 
@@ -2619,8 +2567,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kstring.h:77](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kmemmem](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L77)
 
 
@@ -2631,12 +2577,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `kmin1_f` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `data` | `@` | — |
-| `tol` | `double` | — |
-| `xmin` | `@double` | — |
+| `func` | `kmin1_f` | Objective-function callback whose minimum is sought. † |
+| `a` | `double` | Lower endpoint of the one-dimensional search interval. † |
+| `b` | `double` | Upper endpoint of the one-dimensional search interval. † |
+| `data` | `@` | Application context passed to objective-function evaluations. † |
+| `tol` | `double` | Convergence tolerance for the one-dimensional minimization. † |
+| `xmin` | `@double` | Receives the argument at the located function minimum. † |
 
 **LMX result type:** `double`.
 
@@ -2668,13 +2614,13 @@ Source: [kmath.c:87](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `kmin_f` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `data` | `@` | — |
-| `r` | `double` | — |
-| `eps` | `double` | — |
-| `max_calls` | `int` | — |
+| `func` | `kmin_f` | Objective-function callback whose minimum is sought. † |
+| `n` | `int` | Number of coordinates in the optimization vector. † |
+| `x` | `@double` | In/out coordinate vector containing the initial guess and updated minimizer. † |
+| `data` | `@` | Application context passed to objective-function evaluations. † |
+| `r` | `double` | Initial relative search-step factor, also used to shrink the search radius. † |
+| `eps` | `double` | Search-radius threshold for terminating the minimization. † |
+| `max_calls` | `int` | Upper limit used to stop further objective-function evaluations. † |
 
 **LMX result type:** `double`.
 
@@ -2694,8 +2640,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kmath.h:21](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2706,7 +2650,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mp` | `@` | — |
+| `mp` | `@` | Fixed-size object-pool state managing allocated and reusable slots. † |
 
 **LMX result type:** `@`.
 
@@ -2726,8 +2670,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kmempool.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmempool.h#L10)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2738,7 +2680,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mp` | `@` | — |
+| `mp` | `@` | Fixed-size object-pool state managing allocated and reusable slots. † |
 
 ```c
 void kmp_destroy ( void * mp )
@@ -2756,8 +2698,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kmempool.h:9](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmempool.h#L9)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2768,8 +2708,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mp` | `@` | — |
-| `p` | `@` | — |
+| `mp` | `@` | Fixed-size object-pool state managing allocated and reusable slots. † |
+| `p` | `@` | Object slot returned to the pool for reuse. † |
 
 ```c
 void kmp_free ( void * mp , void * p )
@@ -2787,8 +2727,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kmempool.h:11](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmempool.h#L11)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2799,7 +2737,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sz` | `uint` | — |
+| `sz` | `uint` | Size of one pooled object in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -2819,8 +2757,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kmempool.h:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmempool.h#L8)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2831,9 +2767,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `@const_knhx1_t` | — |
-| `root` | `int` | — |
-| `s` | `@kstring_t` | — |
+| `node` | `@const_knhx1_t` | Parsed Newick/NHX tree-node array whose subtree is formatted. † |
+| `root` | `int` | Index of the root node of the subtree to format. † |
+| `s` | `@kstring_t` | Dynamic string receiving the serialized tree text. † |
 
 ```c
 void kn_format ( const knhx1_t * node , int root , kstring_t * s )
@@ -2851,8 +2787,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [knhx.h:29](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knhx.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2863,9 +2797,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nhx` | `const_char_ptr` | — |
-| `_n` | `@int` | — |
-| `_error` | `@int` | — |
+| `nhx` | `const_char_ptr` | Newick/NHX tree text to parse. † |
+| `_n` | `@int` | Receives the number of parsed tree nodes. † |
+| `_error` | `@int` | Receives tree-parser error information. † |
 
 **LMX result type:** `@knhx1_t`.
 
@@ -2885,8 +2819,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [knhx.h:28](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knhx.h#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2897,7 +2829,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@knetFile` | — |
+| `fp` | `@knetFile` | Network-file state wrapping a local file, HTTP or FTP input and its current position. † |
 
 **LMX result type:** `int`.
 
@@ -2917,8 +2849,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [knetfile.h:69](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L69)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -2929,8 +2859,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `int` | — |
-| `mode` | `const_char_ptr` | — |
+| `fd` | `int` | Existing native file descriptor wrapped by the stream. † |
+| `mode` | `const_char_ptr` | Stream access-mode string used when opening the source. † |
 
 **LMX result type:** `@knetFile`.
 
@@ -2962,8 +2892,8 @@ Source: [knetfile.h:53](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `const_char_ptr` | — |
-| `mode` | `const_char_ptr` | — |
+| `fn` | `const_char_ptr` | Local path or supported network URL of the input file. † |
+| `mode` | `const_char_ptr` | Stream access-mode string used when opening the source. † |
 
 **LMX result type:** `@knetFile`.
 
@@ -2995,9 +2925,9 @@ Source: [knetfile.c:447](https://github.com/attractivechaos/klib/blob/97a0fcb790
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@knetFile` | — |
-| `buf` | `@` | — |
-| `len` | `off_t` | — |
+| `fp` | `@knetFile` | Network-file state wrapping a local file, HTTP or FTP input and its current position. † |
+| `buf` | `@` | Destination buffer receiving input bytes. † |
+| `len` | `off_t` | Maximum number of bytes requested from the stream. † |
 
 **LMX result type:** `off_t`.
 
@@ -3029,9 +2959,9 @@ Source: [knetfile.h:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@knetFile` | — |
-| `off` | `int64_t` | — |
-| `whence` | `int` | — |
+| `fp` | `@knetFile` | Network-file state wrapping a local file, HTTP or FTP input and its current position. † |
+| `off` | `int64_t` | Byte displacement used to reposition the stream. † |
+| `whence` | `int` | Origin for the displacement: beginning, current position or end where supported. † |
 
 **LMX result type:** `off_t`.
 
@@ -3110,7 +3040,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `fd` | `@int` | — |
+| `fd` | `@int` | Receives the native descriptor of the opened input. † |
 
 **LMX result type:** `@`.
 
@@ -3140,8 +3070,8 @@ Source: [kopen.h:7](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `int` | — |
-| `s` | `@kstring_t` | — |
+| `c` | `int` | Character byte appended to the dynamic string. † |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
 **LMX result type:** `int`.
 
@@ -3161,8 +3091,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kstring.h:154](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L154)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputc](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L154)
 
 
@@ -3173,8 +3101,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `int` | — |
-| `s` | `@kstring_t` | — |
+| `c` | `int` | Character byte appended to the dynamic string. † |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
 **LMX result type:** `int`.
 
@@ -3194,8 +3122,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kstring.h:170](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L170)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputc_](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L170)
 
 
@@ -3206,8 +3132,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `long` | — |
-| `s` | `@kstring_t` | — |
+| `c` | `long` | Integer formatted in decimal and appended to the dynamic string. † |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
 **LMX result type:** `int`.
 
@@ -3227,8 +3153,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kstring.h:244](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L244)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputl](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L244)
 
 
@@ -3239,8 +3163,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
-| `s` | `@kstring_t` | — |
+| `p` | `const_char_ptr` | Source string or byte sequence appended to the dynamic string. † |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
 **LMX result type:** `int`.
 
@@ -3260,8 +3184,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kstring.h:149](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L149)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputs](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L149)
 
 
@@ -3272,9 +3194,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
-| `l` | `int` | — |
-| `s` | `@kstring_t` | — |
+| `p` | `const_char_ptr` | Source string or byte sequence appended to the dynamic string. † |
+| `l` | `int` | Number of source bytes appended. † |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
 **LMX result type:** `int`.
 
@@ -3294,8 +3216,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kstring.h:132](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L132)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputsn](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L132)
 
 
@@ -3306,9 +3226,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_void_ptr` | — |
-| `l` | `int` | — |
-| `s` | `@kstring_t` | — |
+| `p` | `const_void_ptr` | Source string or byte sequence appended to the dynamic string. † |
+| `l` | `int` | Number of source bytes appended. † |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
 **LMX result type:** `int`.
 
@@ -3328,8 +3248,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kstring.h:185](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L185)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputsn_](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L185)
 
 
@@ -3340,8 +3258,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `uint` | — |
-| `s` | `@kstring_t` | — |
+| `c` | `uint` | Integer formatted in decimal and appended to the dynamic string. † |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
 **LMX result type:** `int`.
 
@@ -3361,8 +3279,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kstring.h:223](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L223)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputuw](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L223)
 
 
@@ -3373,8 +3289,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `int` | — |
-| `s` | `@kstring_t` | — |
+| `c` | `int` | Integer formatted in decimal and appended to the dynamic string. † |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
 **LMX result type:** `int`.
 
@@ -3394,8 +3310,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kstring.h:201](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L201)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputw](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L201)
 
 
@@ -3406,7 +3320,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@krng_t` | — |
+| `r` | `@krng_t` | Mutable pseudorandom-generator state retaining its internal words. † |
 
 **LMX result type:** `double`.
 
@@ -3426,8 +3340,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [krng.h:47](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/krng.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -3438,7 +3350,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@krng_t` | — |
+| `r` | `@krng_t` | Mutable pseudorandom-generator state retaining its internal words. † |
 
 ```c
 static inline void kr_jump_r ( krng_t * r )
@@ -3456,8 +3368,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [krng.h:27](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/krng.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -3468,7 +3378,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@krng_t` | — |
+| `r` | `@krng_t` | Mutable pseudorandom-generator state retaining its internal words. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -3488,8 +3398,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [krng.h:16](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/krng.h#L16)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -3500,7 +3408,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `uint64_t` | — |
+| `x` | `uint64_t` | Input word mixed into a pseudorandom 64-bit value. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -3520,8 +3428,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [krng.h:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/krng.h#L8)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -3532,7 +3438,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@krng_t` | — |
+| `r` | `@krng_t` | Mutable pseudorandom-generator state retaining its internal words. † |
 | `seed` | `uint64_t` | Seed used to initialize the pseudorandom-number state. † |
 
 ```c
@@ -3561,9 +3467,9 @@ Source: [krng.h:41](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `@` | — |
-| `ptr` | `@` | — |
-| `size` | `size_t` | — |
+| `km` | `@` | Memory-pool allocator state, or null for the standard allocation path where supported. † |
+| `ptr` | `@` | Existing memory-pool allocation to release or resize. † |
+| `size` | `size_t` | Requested allocation size in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -3583,8 +3489,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kalloc.h:15](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L15)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -3595,9 +3499,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `@` | — |
-| `ap` | `@` | — |
-| `n_bytes` | `size_t` | — |
+| `km` | `@` | Memory-pool allocator state, or null for the standard allocation path where supported. † |
+| `ap` | `@` | Existing allocation copied into a new pool block and then freed. † |
+| `n_bytes` | `size_t` | Number of bytes copied into the replacement allocation. † |
 
 **LMX result type:** `@`.
 
@@ -3617,8 +3521,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kalloc.h:16](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L16)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -3629,7 +3531,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@kstring_t` | — |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
 **LMX result type:** `size_t`.
 
@@ -3649,8 +3551,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kstring.h:115](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L115)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: ks_len](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L115)
 
 
@@ -3661,7 +3561,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@kstring_t` | — |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
 **LMX result type:** `@char`.
 
@@ -3693,8 +3593,8 @@ Source: [kstring.h:120](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@kstring_t` | — |
-| `size` | `size_t` | — |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
+| `size` | `size_t` | Required dynamic-string capacity in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -3714,8 +3614,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kstring.h:96](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L96)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: ks_resize](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L96)
 
 
@@ -3726,7 +3624,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@kstring_t` | — |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
 **LMX result type:** `@char`.
 
@@ -3746,8 +3644,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kstring.h:110](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L110)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: ks_str](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L110)
 
 
@@ -3759,8 +3655,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text` | `@uchar` | Character data processed by this text operation. † |
-| `n` | `int` | — |
-| `k` | `int` | — |
+| `n` | `int` | Number of symbols in the sequence being suffix-sorted or transformed. † |
+| `k` | `int` | Size of the encoded input alphabet. † |
 
 **LMX result type:** `int`.
 
@@ -3791,8 +3687,8 @@ Source: [ksa.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text` | `@uchar` | Character data processed by this text operation. † |
-| `n` | `int64_t` | — |
-| `k` | `int` | — |
+| `n` | `int64_t` | Number of symbols in the sequence being suffix-sorted or transformed. † |
+| `k` | `int` | Size of the encoded input alphabet. † |
 
 **LMX result type:** `int`.
 
@@ -3823,9 +3719,9 @@ Source: [ksa.h:12](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text` | `const_uchar_ptr` | Character data processed by this text operation. † |
-| `suffix_array` | `@int` | — |
-| `n` | `int` | — |
-| `k` | `int` | — |
+| `suffix_array` | `@int` | Output array receiving starting positions of suffixes in sorted order. † |
+| `n` | `int` | Number of symbols in the sequence being suffix-sorted or transformed. † |
+| `k` | `int` | Size of the encoded input alphabet. † |
 
 **LMX result type:** `int`.
 
@@ -3856,9 +3752,9 @@ Source: [ksa.h:9](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text` | `const_uchar_ptr` | Character data processed by this text operation. † |
-| `suffix_array` | `@int64_t` | — |
-| `n` | `int64_t` | — |
-| `k` | `int` | — |
+| `suffix_array` | `@int64_t` | Output array receiving starting positions of suffixes in sorted order. † |
+| `n` | `int64_t` | Number of symbols in the sequence being suffix-sorted or transformed. † |
+| `k` | `int` | Size of the encoded input alphabet. † |
 
 **LMX result type:** `int`.
 
@@ -3888,8 +3784,8 @@ Source: [ksa.h:11](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_kson_node_t` | — |
-| `i` | `long` | — |
+| `p` | `@const_kson_node_t` | JSON array or object node whose child is looked up. † |
+| `i` | `long` | Zero-based index of the requested JSON array element. † |
 
 **LMX result type:** `@const_kson_node_t`.
 
@@ -3909,8 +3805,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kson.h:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L58)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -3921,8 +3815,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_kson_node_t` | — |
-| `key` | `const_char_ptr` | — |
+| `p` | `@const_kson_node_t` | JSON array or object node whose child is looked up. † |
+| `key` | `const_char_ptr` | JSON object member name to look up. † |
 
 **LMX result type:** `@const_kson_node_t`.
 
@@ -3942,8 +3836,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kson.h:46](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L46)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -3954,8 +3846,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `root` | `@const_kson_node_t` | — |
-| `path_len` | `int` | — |
+| `root` | `@const_kson_node_t` | Root node of the parsed JSON subtree to traverse or serialize. † |
+| `path_len` | `int` | Number of path components used to traverse the JSON tree. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -3982,7 +3874,7 @@ Source: [kson.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kson` | `@kson_t` | — |
+| `kson` | `@kson_t` | Parsed JSON document owning its node and text storage. † |
 
 ```c
 void kson_destroy ( kson_t * kson )
@@ -4000,8 +3892,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kson.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4012,7 +3902,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `root` | `@const_kson_node_t` | — |
+| `root` | `@const_kson_node_t` | Root node of the parsed JSON subtree to traverse or serialize. † |
 
 ```c
 void kson_format ( const kson_node_t * root )
@@ -4030,8 +3920,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kson.h:38](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4042,7 +3930,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `const_char_ptr` | — |
+| `json` | `const_char_ptr` | JSON text to parse into a tree of nodes. † |
 
 **LMX result type:** `@kson_t`.
 
@@ -4062,8 +3950,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kson.h:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4074,9 +3960,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@kstring_t` | — |
-| `delimiter` | `int` | — |
-| `n` | `@int` | — |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
+| `delimiter` | `int` | Delimiter character used to split the text into fields. † |
+| `n` | `@int` | Receives the number of resulting fields. † |
 
 **LMX result type:** `@int`.
 
@@ -4108,10 +3994,10 @@ Source: [kstring.h:266](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@char` | — |
-| `delimiter` | `int` | — |
-| `_max` | `@int` | — |
-| `_offsets` | `@@int` | — |
+| `s` | `@char` | Mutable text split by replacing delimiters with zero bytes. † |
+| `delimiter` | `int` | Delimiter character used to split the text into fields. † |
+| `_max` | `@int` | In/out capacity of the array of field offsets. † |
+| `_offsets` | `@@int` | In/out pointer to the array receiving field-start offsets. † |
 
 **LMX result type:** `int`.
 
@@ -4143,7 +4029,7 @@ Source: [kstring.c:64](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@kstring_t` | — |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 | `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
@@ -4172,9 +4058,9 @@ Source: [kstring.h:73](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `pat` | `const_char_ptr` | — |
-| `n` | `int` | — |
-| `_prep` | `@@int` | — |
+| `pat` | `const_char_ptr` | Zero-terminated substring to locate. † |
+| `n` | `int` | Maximum number of input bytes searched. † |
+| `_prep` | `@@int` | In/out pointer to reusable pattern-preprocessing data for repeated substring searches. † |
 
 **LMX result type:** `@char`.
 
@@ -4205,8 +4091,8 @@ Source: [kstring.h:76](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `pat` | `const_char_ptr` | — |
-| `_prep` | `@@int` | — |
+| `pat` | `const_char_ptr` | Zero-terminated substring to locate. † |
+| `_prep` | `@@int` | In/out pointer to reusable pattern-preprocessing data for repeated substring searches. † |
 
 **LMX result type:** `@char`.
 
@@ -4237,8 +4123,8 @@ Source: [kstring.h:75](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `sep` | `const_char_ptr` | — |
-| `aux` | `@ks_tokaux_t` | — |
+| `sep` | `const_char_ptr` | Set of delimiter characters separating tokens. † |
+| `aux` | `@ks_tokaux_t` | Tokenizer state preserving the current token boundaries and scan position. † |
 
 **LMX result type:** `@char`.
 
@@ -4270,10 +4156,10 @@ Source: [kstring.h:79](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n_threads` | `int` | — |
-| `func` | `kt_for_func_callback` | — |
-| `data` | `@` | — |
-| `n` | `long` | — |
+| `n_threads` | `int` | Number of worker threads requested for parallel processing. † |
+| `func` | `kt_for_func_callback` | Callback processing one indexed work item and receiving the worker-thread index. † |
+| `data` | `@` | Shared application context passed to each work-item callback. † |
+| `n` | `long` | Number of indexed work items to process. † |
 
 ```c
 void kt_for ( int n_threads , void ( * func ) ( void * , long , int ) , void * data , long n )
@@ -4291,8 +4177,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kthread.h:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kthread.h#L8)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4303,10 +4187,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_fp` | `@` | — |
-| `func` | `kt_forpool_func_callback` | — |
-| `data` | `@` | — |
-| `n` | `long` | — |
+| `_fp` | `@` | Reusable worker-pool state used to dispatch indexed parallel tasks. † |
+| `func` | `kt_forpool_func_callback` | Callback processing one indexed work item and receiving the worker-thread index. † |
+| `data` | `@` | Shared application context passed to each work-item callback. † |
+| `n` | `long` | Number of indexed work items to process. † |
 
 ```c
 void kt_forpool ( void * _fp , void ( * func ) ( void * , long , int ) , void * data , long n )
@@ -4324,8 +4208,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kthread.h:13](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kthread.h#L13)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4336,7 +4218,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_fp` | `@` | — |
+| `_fp` | `@` | Reusable worker-pool state used to dispatch indexed parallel tasks. † |
 
 ```c
 void kt_forpool_destroy ( void * _fp )
@@ -4354,8 +4236,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kthread.h:12](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kthread.h#L12)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4366,7 +4246,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n_threads` | `int` | — |
+| `n_threads` | `int` | Number of worker threads requested for parallel processing. † |
 
 **LMX result type:** `@`.
 
@@ -4386,8 +4266,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kthread.h:11](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kthread.h#L11)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4398,10 +4276,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n_threads` | `int` | — |
-| `func` | `kt_pipeline_func_callback` | — |
-| `shared_data` | `@` | — |
-| `n_steps` | `int` | — |
+| `n_threads` | `int` | Number of worker threads requested for parallel processing. † |
+| `func` | `kt_pipeline_func_callback` | Pipeline callback processing a particular stage and its current item. † |
+| `shared_data` | `@` | Shared application context passed to pipeline-stage callbacks. † |
+| `n_steps` | `int` | Number of processing stages in the pipeline. † |
 
 ```c
 void kt_pipeline ( int n_threads , void * ( * func ) ( void * , int , void * ) , void * shared_data , int n_steps )
@@ -4419,8 +4297,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kthread.h:9](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kthread.h#L9)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4431,8 +4307,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `@kurl_t` | — |
-| `len` | `int` | — |
+| `ku` | `@kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
+| `len` | `int` | Requested input-buffer capacity in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -4452,8 +4328,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kurl.h:32](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4464,7 +4338,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `@kurl_t` | — |
+| `ku` | `@kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
 
 **LMX result type:** `int`.
 
@@ -4483,8 +4357,6 @@ seq\klib\kurl_close(input_ku)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [kurl.h:29](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L29)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4524,7 +4396,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `int` | — |
+| `fd` | `int` | Existing native file descriptor wrapped by the stream. † |
 
 **LMX result type:** `@kurl_t`.
 
@@ -4544,8 +4416,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kurl.h:28](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4556,7 +4426,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `@const_kurl_t` | — |
+| `ku` | `@const_kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
 
 **LMX result type:** `int`.
 
@@ -4576,8 +4446,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kurl.h:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4588,7 +4456,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `@const_kurl_t` | — |
+| `ku` | `@const_kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
 
 **LMX result type:** `int`.
 
@@ -4608,8 +4476,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kurl.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4620,7 +4486,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `@const_kurl_t` | — |
+| `ku` | `@const_kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
 
 **LMX result type:** `int`.
 
@@ -4639,8 +4505,6 @@ seq\klib\kurl_fileno(input_ku)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [kurl.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L36)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4683,7 +4547,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `url` | `const_char_ptr` | URI or URL identifying the resource used by the operation. † |
-| `opt` | `@kurl_opt_t` | — |
+| `opt` | `@kurl_opt_t` | URL-stream configuration containing transport and buffering options. † |
 
 **LMX result type:** `@kurl_t`.
 
@@ -4713,8 +4577,8 @@ Source: [kurl.h:27](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `@kurl_t` | — |
-| `buf` | `@` | — |
+| `ku` | `@kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
+| `buf` | `@` | Destination buffer receiving input bytes. † |
 | `nbytes` | `size_t` | Amount of data measured in bytes. † |
 
 **LMX result type:** `native_ssize_t`.
@@ -4745,9 +4609,9 @@ Source: [kurl.h:30](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `@kurl_t` | — |
-| `offset` | `off_t` | — |
-| `whence` | `int` | — |
+| `ku` | `@kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
+| `offset` | `off_t` | Byte displacement used to reposition the stream. † |
+| `whence` | `int` | Origin for the displacement: beginning, current position or end where supported. † |
 
 **LMX result type:** `off_t`.
 
@@ -4767,8 +4631,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kurl.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L31)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4779,7 +4641,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `@const_kurl_t` | — |
+| `ku` | `@const_kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
 
 **LMX result type:** `off_t`.
 
@@ -4799,8 +4661,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kurl.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 
@@ -4811,7 +4671,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@kstring_t` | — |
+| `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 | `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
@@ -4843,7 +4703,7 @@ Source: [kstring.h:72](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Zero-terminated string copied into a newly allocated buffer. † |
 
 **LMX result type:** `@char`.
 

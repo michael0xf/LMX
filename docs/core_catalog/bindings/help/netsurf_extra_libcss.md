@@ -15,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const_css_fixed` | — |
-| `y` | `const_css_fixed` | — |
+| `x` | `const_css_fixed` | Left fixed-point operand of the addition. † |
+| `y` | `const_css_fixed` | Right fixed-point operand of the addition. † |
 
 **LMX result type:** `css_fixed`.
 
@@ -35,8 +35,6 @@ document\css\libcss\css_add_fixed(input_x input_y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [fpmath.h:29](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L29)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -169,7 +167,7 @@ Source: [computed.h:262](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Receives the computed CSS background-color colour value. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -200,7 +198,7 @@ Source: [computed.h:238](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `url` | `@@lwc_string` | — |
+| `url` | `@@lwc_string` | Receives the image URL stored in the computed CSS property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -231,10 +229,10 @@ Source: [computed.h:179](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `hlength` | `@css_fixed` | — |
-| `hunit` | `@css_unit` | — |
-| `vlength` | `@css_fixed` | — |
-| `vunit` | `@css_unit` | — |
+| `hlength` | `@css_fixed` | Receives the horizontal numeric component of computed CSS background-position; its unit is returned separately. † |
+| `hunit` | `@css_unit` | Receives the CSS unit associated with the returned background-position dimension. † |
+| `vlength` | `@css_fixed` | Receives the vertical numeric component of computed CSS background-position; its unit is returned separately. † |
+| `vunit` | `@css_unit` | Receives the CSS unit associated with the returned background-position dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -295,7 +293,7 @@ Source: [computed.h:327](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Receives the computed CSS border-bottom-color colour value. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -356,8 +354,8 @@ Source: [computed.h:449](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS border-bottom-width; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned border-bottom-width dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -418,7 +416,7 @@ Source: [computed.h:265](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Receives the computed CSS border-left-color colour value. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -479,8 +477,8 @@ Source: [computed.h:452](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS border-left-width; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned border-left-width dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -511,7 +509,7 @@ Source: [computed.h:175](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Receives the computed CSS border-right-color colour value. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -572,8 +570,8 @@ Source: [computed.h:446](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS border-right-width; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned border-right-width dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -604,10 +602,10 @@ Source: [computed.h:167](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `hlength` | `@css_fixed` | — |
-| `hunit` | `@css_unit` | — |
-| `vlength` | `@css_fixed` | — |
-| `vunit` | `@css_unit` | — |
+| `hlength` | `@css_fixed` | Receives the horizontal numeric component of computed CSS border-spacing; its unit is returned separately. † |
+| `hunit` | `@css_unit` | Receives the CSS unit associated with the returned border-spacing dimension. † |
+| `vlength` | `@css_fixed` | Receives the vertical numeric component of computed CSS border-spacing; its unit is returned separately. † |
+| `vunit` | `@css_unit` | Receives the CSS unit associated with the returned border-spacing dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -638,7 +636,7 @@ Source: [computed.h:126](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Receives the computed CSS border-top-color colour value. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -699,8 +697,8 @@ Source: [computed.h:443](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS border-top-width; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned border-top-width dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -731,8 +729,8 @@ Source: [computed.h:163](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS bottom; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned bottom dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -943,7 +941,7 @@ Source: [computed.h:330](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `rect` | `@css_computed_clip_rect` | — |
+| `rect` | `@css_computed_clip_rect` | Receives the clipping rectangle sides, units and automatic-side flags. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -974,7 +972,7 @@ Source: [computed.h:147](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Receives the computed CSS color colour value. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1005,7 +1003,7 @@ Source: [computed.h:183](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `column_count` | `@int32_t` | — |
+| `column_count` | `@int32_t` | Receives the numeric value of the computed CSS column-count property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1066,8 +1064,8 @@ Source: [computed.h:398](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS column-gap; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned column-gap dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1098,7 +1096,7 @@ Source: [computed.h:401](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Receives the computed CSS column-rule-color colour value. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1159,8 +1157,8 @@ Source: [computed.h:409](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS column-rule-width; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned column-rule-width dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1221,8 +1219,8 @@ Source: [computed.h:416](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS column-width; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned column-width dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1253,7 +1251,7 @@ Source: [computed.h:419](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `content` | `@@const_css_computed_content_item` | — |
+| `content` | `@@const_css_computed_content_item` | Receives the computed generated-content item list, such as strings, images and counters. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1284,7 +1282,7 @@ Source: [computed.h:151](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `counters` | `@@const_css_computed_counter` | — |
+| `counters` | `@@const_css_computed_counter` | Receives the counter names and numeric adjustments/resets of the computed CSS counter property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1315,7 +1313,7 @@ Source: [computed.h:135](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `counters` | `@@const_css_computed_counter` | — |
+| `counters` | `@@const_css_computed_counter` | Receives the counter names and numeric adjustments/resets of the computed CSS counter property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1346,7 +1344,7 @@ Source: [computed.h:139](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `urls` | `@@@lwc_string` | — |
+| `urls` | `@@@lwc_string` | Receives the cursor-image URL list from the computed CSS cursor property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1407,7 +1405,7 @@ Source: [computed.h:271](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `root` | `native_bool` | — |
+| `root` | `native_bool` | Whether the queried element is the document root, affecting computed display fix-up. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1498,7 +1496,7 @@ Source: [computed.h:307](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `fill_opacity` | `@css_fixed` | — |
+| `fill_opacity` | `@css_fixed` | Receives the numeric value of the computed CSS fill-opacity property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1529,8 +1527,8 @@ Source: [computed.h:362](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS flex-basis; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned flex-basis dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1591,7 +1589,7 @@ Source: [computed.h:510](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `number` | `@css_fixed` | — |
+| `number` | `@css_fixed` | Receives the numeric value of the computed CSS flex-grow property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1622,7 +1620,7 @@ Source: [computed.h:513](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `number` | `@css_fixed` | — |
+| `number` | `@css_fixed` | Receives the numeric value of the computed CSS flex-shrink property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1713,7 +1711,7 @@ Source: [computed.h:310](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `names` | `@@@lwc_string` | — |
+| `names` | `@@@lwc_string` | Receives the ordered font-family names from the computed CSS font-family property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1744,8 +1742,8 @@ Source: [computed.h:439](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS font-size; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned font-size dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1904,8 +1902,8 @@ Source: [format_list_style.c:1191](https://github.com/netsurf-browser/libcss/blo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS height; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned height dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1966,8 +1964,8 @@ Source: [computed.h:524](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS left; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned left dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1998,8 +1996,8 @@ Source: [computed.h:207](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS letter-spacing; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned letter-spacing dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2019,7 +2017,7 @@ document\css\libcss\css_computed_letter_spacing(input_style input_length input_u
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [computed.c:334](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L334) · [computed.h:111](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L111) · [computed.h:115](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115)
+Source: [computed.c:334](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L334) · [computed.h:111](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L111) · [computed.h:115](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115) · [computed.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/computed.c#L334) · [computed.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h#L111)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_letter_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115)
 
@@ -2032,8 +2030,8 @@ Source: [computed.c:334](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS line-height; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned line-height dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2064,7 +2062,7 @@ Source: [computed.h:234](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `url` | `@@lwc_string` | — |
+| `url` | `@@lwc_string` | Receives the image URL stored in the computed CSS property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2155,8 +2153,8 @@ Source: [computed.h:458](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS margin-bottom; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned margin-bottom dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2187,8 +2185,8 @@ Source: [computed.h:254](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS margin-left; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned margin-left dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2219,8 +2217,8 @@ Source: [computed.h:258](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS margin-right; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned margin-right dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2251,8 +2249,8 @@ Source: [computed.h:250](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS margin-top; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned margin-top dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2283,8 +2281,8 @@ Source: [computed.h:246](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS max-height; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned max-height dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2315,8 +2313,8 @@ Source: [computed.h:274](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS max-width; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned max-width dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2347,8 +2345,8 @@ Source: [computed.h:278](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS min-height; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned min-height dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2379,8 +2377,8 @@ Source: [computed.h:319](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS min-width; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned min-width dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2411,7 +2409,7 @@ Source: [computed.h:323](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `opacity` | `@css_fixed` | — |
+| `opacity` | `@css_fixed` | Receives the numeric value of the computed CSS opacity property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2442,7 +2440,7 @@ Source: [computed.h:358](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `order` | `@int32_t` | — |
+| `order` | `@int32_t` | Receives the numeric value of the computed CSS order property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2473,7 +2471,7 @@ Source: [computed.h:527](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `orphans` | `@int32_t` | — |
+| `orphans` | `@int32_t` | Receives the numeric value of the computed CSS orphans property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2504,7 +2502,7 @@ Source: [computed.h:488](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `color` | `@css_color` | — |
+| `color` | `@css_color` | Receives the computed CSS outline-color colour value. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2565,8 +2563,8 @@ Source: [computed.h:461](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS outline-width; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned outline-width dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2657,8 +2655,8 @@ Source: [computed.h:352](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS padding-bottom; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned padding-bottom dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2689,8 +2687,8 @@ Source: [computed.h:341](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS padding-left; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned padding-left dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2721,8 +2719,8 @@ Source: [computed.h:345](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS padding-right; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned padding-right dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2753,8 +2751,8 @@ Source: [computed.h:337](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS padding-top; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned padding-top dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2905,7 +2903,7 @@ Source: [computed.h:355](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `quotes` | `@@@lwc_string` | — |
+| `quotes` | `@@@lwc_string` | Receives the opening/closing quote-string pairs from the computed CSS quotes property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2936,8 +2934,8 @@ Source: [computed.h:191](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS right; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned right dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2968,8 +2966,8 @@ Source: [computed.h:199](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS row-gap; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned row-gap dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3000,7 +2998,7 @@ Source: [computed.h:423](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `stroke_opacity` | `@css_fixed` | — |
+| `stroke_opacity` | `@css_fixed` | Receives the numeric value of the computed CSS stroke-opacity property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3032,7 +3030,7 @@ Source: [computed.h:366](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 |---|---|---|
 | `parent` | `const_css_computed_style_ptr_restrict` | Parent style |
 | `child` | `const_css_computed_style_ptr_restrict` | Child style |
-| `unit_ctx` | `@const_css_unit_ctx` | — |
+| `unit_ctx` | `@const_css_unit_ctx` | Environment used to resolve CSS units, including viewport dimensions and font-size context. † |
 | `result` | `css_computed_style_ptr_ptr_restrict` | Updated to point to new composed style Ownership passed to client. |
 
 **LMX result type:** `css_error`.
@@ -3055,7 +3053,7 @@ document\css\libcss\css_computed_style_compose(input_parent input_child input_un
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L283) · [computed.h:82](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82)
+Source: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L283) · [computed.h:82](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82) · [computed.c:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/computed.c#L283)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_style_compose](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82)
 
@@ -3190,8 +3188,8 @@ Source: [computed.h:436](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS text-indent; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned text-indent dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3252,8 +3250,8 @@ Source: [computed.h:370](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS top; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned top dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3314,8 +3312,8 @@ Source: [computed.h:467](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS vertical-align; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned vertical-align dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3406,7 +3404,7 @@ Source: [computed.h:377](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `widows` | `@int32_t` | — |
+| `widows` | `@int32_t` | Receives the numeric value of the computed CSS widows property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3437,8 +3435,8 @@ Source: [computed.h:492](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS width; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned width dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3510,8 +3508,8 @@ Source: [computed.h:282](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `length` | `@css_fixed` | — |
-| `unit` | `@css_unit` | — |
+| `length` | `@css_fixed` | Receives the numeric component of computed CSS word-spacing; its unit is returned separately. † |
+| `unit` | `@css_unit` | Receives the CSS unit associated with the returned word-spacing dimension. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3572,7 +3570,7 @@ Source: [computed.h:313](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `z_index` | `@int32_t` | — |
+| `z_index` | `@int32_t` | Receives the numeric value of the computed CSS z-index property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3602,8 +3600,8 @@ Source: [computed.h:242](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const_css_fixed` | — |
-| `y` | `const_css_fixed` | — |
+| `x` | `const_css_fixed` | Left fixed-point operand of the division. † |
+| `y` | `const_css_fixed` | Right fixed-point operand of the division. † |
 
 **LMX result type:** `css_fixed`.
 
@@ -3622,8 +3620,6 @@ document\css\libcss\css_divide_fixed(input_x input_y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [fpmath.h:55](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L55)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3669,7 +3665,7 @@ Source: [errors.c:12](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_float` | — |
+| `a` | `const_float` | Numeric value to convert into the CSS fixed-point representation. † |
 
 **LMX result type:** `css_fixed`.
 
@@ -3688,8 +3684,6 @@ document\css\libcss\css_float_to_fixed(input_a)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [fpmath.h:94](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L94)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3735,7 +3729,7 @@ Source: [font_face.c:144](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | — |
+| `font_face` | `@const_css_font_face` | Parsed @font-face descriptor carrying family, style, weight and font source information. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3755,7 +3749,7 @@ document\css\libcss\css_font_face_font_style(input_font_face)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [font_face.c:122](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L122) · [font_face.h:72](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L72)
+Source: [font_face.c:122](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L122) · [font_face.h:72](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L72) · [font_face.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L122)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3767,7 +3761,7 @@ Source: [font_face.c:122](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | — |
+| `font_face` | `@const_css_font_face` | Parsed @font-face descriptor carrying family, style, weight and font source information. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3787,7 +3781,7 @@ document\css\libcss\css_font_face_font_weight(input_font_face)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L133) · [font_face.h:73](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L73)
+Source: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L133) · [font_face.h:73](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L73) · [font_face.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L133)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3800,7 +3794,7 @@ Source: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f519
 | Name | LMX type | Meaning |
 |---|---|---|
 | `font_face` | `@const_css_font_face` | The font-face |
-| `font_family` | `@@lwc_string` | — |
+| `font_family` | `@@lwc_string` | Receives the declared @font-face family name. † |
 
 **LMX result type:** `css_error`.
 
@@ -3821,7 +3815,7 @@ document\css\libcss\css_font_face_get_font_family(input_font_face input_font_fam
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [font_face.c:103](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L103) · [font_face.h:56](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L56)
+Source: [font_face.c:103](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L103) · [font_face.h:56](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L56) · [font_face.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L103)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3900,8 +3894,8 @@ Source: [font_face.c:217](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_css_font_face_src` | — |
-| `location` | `@@lwc_string` | — |
+| `src` | `@const_css_font_face_src` | One @font-face source entry, containing a local font name or URL and its format information. † |
+| `location` | `@@lwc_string` | Receives the font source location, interpreted as a URL or local font name according to its source type. † |
 
 **LMX result type:** `css_error`.
 
@@ -3926,7 +3920,7 @@ document\css\libcss\css_font_face_src_get_location(input_src input_location)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L182) · [font_face.h:65](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L65)
+Source: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L182) · [font_face.h:65](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L65) · [font_face.c:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L182)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3970,7 +3964,7 @@ Source: [font_face.c:205](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_int` | — |
+| `a` | `const_int` | Numeric value to convert into the CSS fixed-point representation. † |
 
 **LMX result type:** `css_fixed`.
 
@@ -3989,8 +3983,6 @@ document\css\libcss\css_int_to_fixed(input_a)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [fpmath.h:81](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L81)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4057,8 +4049,8 @@ Source: [select.c:183](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const_css_fixed` | — |
-| `y` | `const_css_fixed` | — |
+| `x` | `const_css_fixed` | Left fixed-point operand of the multiplication. † |
+| `y` | `const_css_fixed` | Right fixed-point operand of the multiplication. † |
 
 **LMX result type:** `css_fixed`.
 
@@ -4077,8 +4069,6 @@ document\css\libcss\css_multiply_fixed(input_x input_y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [fpmath.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L68)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4857,7 +4847,7 @@ Source: [stylesheet.c:378](https://github.com/netsurf-browser/libcss/blob/0c4f51
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sheet` | `@css_stylesheet` | The stylesheet to consider |
-| `allowed` | `@native_bool` | — |
+| `allowed` | `@native_bool` | Receives whether quirks-mode parsing is allowed for this stylesheet. † |
 
 **LMX result type:** `css_error`.
 
@@ -4877,7 +4867,7 @@ document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [stylesheet.c:515](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L515) · [stylesheet.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155)
+Source: [stylesheet.c:515](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L515) · [stylesheet.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155) · [stylesheet.c:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/stylesheet.c#L515)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_quirks_allowed](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155)
 
@@ -5028,8 +5018,8 @@ Source: [stylesheet.c:533](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const_css_fixed` | — |
-| `y` | `const_css_fixed` | — |
+| `x` | `const_css_fixed` | Left fixed-point operand of the subtraction. † |
+| `y` | `const_css_fixed` | Right fixed-point operand of the subtraction. † |
 
 **LMX result type:** `css_fixed`.
 
@@ -5048,8 +5038,6 @@ document\css\libcss\css_subtract_fixed(input_x input_y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [fpmath.h:42](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L42)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 

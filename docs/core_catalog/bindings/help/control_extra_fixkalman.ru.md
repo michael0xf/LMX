@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_8740c90190cacdde"></a>
 ## `kalman_correct`
 
@@ -14,7 +16,7 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `kf` | `@kalman16_t` | [in] Исправляемая structure фильтра Калмана. |
-| `kfm` | `@kalman16_observation_t` | — |
+| `kfm` | `@kalman16_observation_t` | Модель измерений: вектор наблюдений z, матрица наблюдения H и ковариация шума измерений R. † |
 
 **Тип результата LMX:** `HOT_NONNULL_void`.
 
@@ -47,7 +49,7 @@ math\filter\fixkalman\kalman_correct(input_kf input_kfm)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `kf` | `@kalman16_uc_t` | [in] Исправляемая structure фильтра Калмана. |
-| `kfm` | `@kalman16_observation_t` | — |
+| `kfm` | `@kalman16_observation_t` | Модель измерений: вектор наблюдений z, матрица наблюдения H и ковариация шума измерений R. † |
 
 **Тип результата LMX:** `HOT_NONNULL_STATIC_INLINE_void`.
 
@@ -779,7 +781,7 @@ math\filter\fixkalman\kalman_predict_P(input_kf)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `kf` | `kalman16_t_ptr_const` | [in] structure фильтра Калмана для прогнозирования. |
-| `lambda` | `fix16_t` | — |
+| `lambda` | `fix16_t` | Коэффициент настройки неопределённости в (0, 1]; прогноз делит распространённую ковариацию на квадрат lambda. † |
 
 **Тип результата LMX:** `HOT_NONNULL_void`.
 
@@ -815,7 +817,7 @@ math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `kf` | `kalman16_uc_t_ptr_const` | [in] structure фильтра Калмана для прогнозирования. |
-| `lambda` | `fix16_t` | — |
+| `lambda` | `fix16_t` | Коэффициент настройки неопределённости в (0, 1]; прогноз делит распространённую ковариацию на квадрат lambda. † |
 
 **Тип результата LMX:** `HOT_NONNULL_void`.
 

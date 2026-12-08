@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `status` | `lmx_embedding_status` | — |
+| `status` | `lmx_embedding_status` | Статус операции эмбеддингов для преобразования в диагностическую строку. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -35,8 +35,6 @@ ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
 
 Источник: [lmx_static_embeddings.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Векторное представление слов](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D0%BB%D0%BE%D0%B2) · [Репозиторий: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
 
 
@@ -47,10 +45,10 @@ ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@const_lmx_embedding_table` | — |
-| `ids` | `const_uint32_t_ptr` | — |
-| `token_count` | `size_t` | — |
-| `normalize` | `int` | — |
+| `table` | `@const_lmx_embedding_table` | Неизменяемая построчная таблица эмбеддингов с размером словаря, размерностью вектора и числом доступных элементов. † |
+| `ids` | `const_uint32_t_ptr` | Уже токенизированные индексы строк, векторы которых усредняются; повторные индексы учитываются повторно. † |
+| `token_count` | `size_t` | Число индексов строк для усреднения; ноль даёт нулевой вектор. † |
+| `normalize` | `int` | Ноль сохраняет среднее; единица применяет L2-нормализацию, сохраняя нулевое среднее нулевым. † |
 | `output` | `@float` | Место для результата операции. † |
 | `output_count` | `size_t` | Количество элементов `output`. † |
 

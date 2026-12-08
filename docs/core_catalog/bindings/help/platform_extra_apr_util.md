@@ -214,7 +214,7 @@ Source: [apr_base64.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pw` | `const_char_ptr` | — |
+| `pw` | `const_char_ptr` | Password text from which the bcrypt password hash is generated. † |
 | `count` | `uint` | The cost of the encoding, possible values are 4 to 31 |
 | `salt` | `const_uchar_ptr` | Pointer to binary data to be used as salt for the encoding |
 | `salt_len` | `apr_size_t` | The size of the salt data (must be >= 16) |
@@ -4210,7 +4210,7 @@ Source: [apr_dbd.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `driver` | `@const_apr_dbd_driver_t` | - the driver |
-| `pool` | `@apr_pool_t` | — |
+| `pool` | `@apr_pool_t` | APR pool associated with the database transaction and its cleanup. † |
 | `trans` | `@apr_dbd_transaction_t` | - the transaction. |
 
 **LMX result type:** `int`.
@@ -4790,8 +4790,8 @@ Source: [apr_dbm.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `szName` | `const_char_ptr` | — |
-| `pfn` | `@apr_opt_fn_t` | — |
+| `szName` | `const_char_ptr` | Registry name of the optional function to register or retrieve. † |
+| `pfn` | `@apr_opt_fn_t` | Function implementation to expose under the optional-function registry name. † |
 
 ```c
 APU_DECLARE_NONSTD ( void ) apr_dynamic_fn_register ( const char * szName , apr_opt_fn_t * pfn )
@@ -4809,8 +4809,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [apr_optional.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional.h#L60) · [apr_optional.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional.h#L61)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 
@@ -4821,7 +4819,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `szName` | `const_char_ptr` | — |
+| `szName` | `const_char_ptr` | Registry name of the optional function to register or retrieve. † |
 
 **LMX result type:** `@apr_opt_fn_t`.
 
@@ -6161,9 +6159,9 @@ Source: [apr_memcache.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `baton` | `@` | — |
-| `mc` | `@apr_memcache_t` | — |
-| `hash` | `const_apr_uint32_t` | — |
+| `baton` | `@` | Callback-context slot of the hashing/server-selection interface; the default implementation does not use it. † |
+| `mc` | `@apr_memcache_t` | Cache-client server pool from which the key hash selects a server. † |
+| `hash` | `const_apr_uint32_t` | Hash of the cache key used to select a server. † |
 
 **LMX result type:** `@apr_memcache_server_t`.
 
@@ -6266,8 +6264,8 @@ Source: [apr_memcache.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `baton` | `@` | — |
-| `data` | `const_char_ptr` | — |
+| `baton` | `@` | Callback-context slot of the hashing/server-selection interface; the default implementation does not use it. † |
+| `data` | `const_char_ptr` | Cache-key bytes supplied to the server-distribution hash function. † |
 | `data_len` | `const_apr_size_t` | Length or extent of the data referenced by `data`. † |
 
 **LMX result type:** `apr_uint32_t`.
@@ -6300,8 +6298,8 @@ Source: [apr_memcache.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `baton` | `@` | — |
-| `data` | `const_char_ptr` | — |
+| `baton` | `@` | Callback-context slot of the hashing/server-selection interface; the default implementation does not use it. † |
+| `data` | `const_char_ptr` | Cache-key bytes supplied to the server-distribution hash function. † |
 | `data_len` | `const_apr_size_t` | Length or extent of the data referenced by `data`. † |
 
 **LMX result type:** `apr_uint32_t`.
@@ -7237,9 +7235,9 @@ Source: [apr_redis.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `baton` | `@` | — |
-| `rc` | `@apr_redis_t` | — |
-| `hash` | `const_apr_uint32_t` | — |
+| `baton` | `@` | Callback-context slot of the hashing/server-selection interface; the default implementation does not use it. † |
+| `rc` | `@apr_redis_t` | Cache-client server pool from which the key hash selects a server. † |
+| `hash` | `const_apr_uint32_t` | Hash of the cache key used to select a server. † |
 
 **LMX result type:** `@apr_redis_server_t`.
 
@@ -7342,8 +7340,8 @@ Source: [apr_redis.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `baton` | `@` | — |
-| `data` | `const_char_ptr` | — |
+| `baton` | `@` | Callback-context slot of the hashing/server-selection interface; the default implementation does not use it. † |
+| `data` | `const_char_ptr` | Cache-key bytes supplied to the server-distribution hash function. † |
 | `data_len` | `const_apr_size_t` | Length or extent of the data referenced by `data`. † |
 
 **LMX result type:** `apr_uint32_t`.
@@ -7376,8 +7374,8 @@ Source: [apr_redis.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `baton` | `@` | — |
-| `data` | `const_char_ptr` | — |
+| `baton` | `@` | Callback-context slot of the hashing/server-selection interface; the default implementation does not use it. † |
+| `data` | `const_char_ptr` | Cache-key bytes supplied to the server-distribution hash function. † |
 | `data_len` | `const_apr_size_t` | Length or extent of the data referenced by `data`. † |
 
 **LMX result type:** `apr_uint32_t`.
@@ -9264,7 +9262,7 @@ Source: [apr_thread_pool.h:66](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `@apr_thread_pool_t` | — |
+| `me` | `@apr_thread_pool_t` | Thread pool containing its worker threads and queued tasks to shut down. † |
 
 **LMX result type:** `apr_status_t`.
 
@@ -9909,7 +9907,7 @@ Source: [apr_thread_pool.h:276](https://github.com/michael0xf/LMX/blob/43981fc23
 | Name | LMX type | Meaning |
 |---|---|---|
 | `me` | `@apr_thread_pool_t` | The thread pool |
-| `val` | `apr_size_t` | — |
+| `val` | `apr_size_t` | Queued-task threshold above which the pool may create an additional worker thread. † |
 
 **LMX result type:** `apr_size_t`.
 
@@ -10548,7 +10546,7 @@ Source: [apr_xml.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `p` | `@apr_pool_t` | The pool to allocate out of |
 | `pdoc` | `@apr_xml_doc` | The apr_xml_doc to convert. |
-| `convset` | `@apr_xlate_t` | — |
+| `convset` | `@apr_xlate_t` | Character-set conversion descriptor applied to text in the parsed XML document. † |
 
 **LMX result type:** `apr_status_t`.
 

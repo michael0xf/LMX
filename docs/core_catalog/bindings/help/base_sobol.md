@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_e2f2b23ce8df5e52"></a>
 ## `lmx_sobol_i4_bit_hi1`
 
@@ -81,9 +83,9 @@ Source: [lmx_sobol.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dim_num` | `int` | — |
-| `seed` | `@int` | — |
-| `quasi` | `float_array_parameter` | — |
+| `dim_num` | `int` | Dimension of each point in the Sobol low-discrepancy sequence. † |
+| `seed` | `@int` | Sequence index of the requested Sobol point, updated for the next call; this is not a random-generator seed. † |
+| `quasi` | `float_array_parameter` | Output coordinates of the Sobol point, with dim_num components. † |
 
 ```c
 void lmx_sobol_i4_sobol ( int dim_num , int * seed , float quasi [ ] )
@@ -101,8 +103,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_sobol.h:10](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L10)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -113,9 +113,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `skip` | `int` | — |
+| `m` | `int` | Number of coordinates per generated Sobol point. † |
+| `n` | `int` | Number of Sobol points to generate. † |
+| `skip` | `int` | Number of initial Sobol points to skip before generating the batch. † |
 
 **LMX result type:** `@float`.
 
@@ -134,8 +134,6 @@ random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lmx_sobol.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L11)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -179,7 +177,7 @@ Source: [lmx_sobol.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `longlong` | — |
+| `n` | `longlong` | Integer whose highest set bit or lowest clear bit is located. † |
 
 **LMX result type:** `int`.
 
@@ -199,8 +197,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_sobol.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L14)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -211,7 +207,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `longlong` | — |
+| `n` | `longlong` | Integer whose highest set bit or lowest clear bit is located. † |
 
 **LMX result type:** `int`.
 
@@ -231,8 +227,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_sobol.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L15)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -243,8 +237,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `i1` | `longlong` | — |
-| `i2` | `longlong` | — |
+| `i1` | `longlong` | One of the two integers compared to select the maximum or minimum. † |
+| `i2` | `longlong` | One of the two integers compared to select the maximum or minimum. † |
 
 **LMX result type:** `longlong`.
 
@@ -264,8 +258,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_sobol.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L16)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -276,8 +268,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `i1` | `longlong` | — |
-| `i2` | `longlong` | — |
+| `i1` | `longlong` | One of the two integers compared to select the maximum or minimum. † |
+| `i2` | `longlong` | One of the two integers compared to select the maximum or minimum. † |
 
 **LMX result type:** `longlong`.
 
@@ -297,8 +289,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_sobol.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -309,9 +299,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dim_num` | `int` | — |
-| `seed` | `@longlong` | — |
-| `quasi` | `double_array_parameter` | — |
+| `dim_num` | `int` | Dimension of each point in the Sobol low-discrepancy sequence. † |
+| `seed` | `@longlong` | Sequence index of the requested Sobol point, updated for the next call; this is not a random-generator seed. † |
+| `quasi` | `double_array_parameter` | Output coordinates of the Sobol point, with dim_num components. † |
 
 ```c
 void lmx_sobol_i8_sobol ( int dim_num , long long int * seed , double quasi [ ] )
@@ -329,8 +319,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_sobol.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -341,9 +329,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `skip` | `int` | — |
+| `m` | `int` | Number of coordinates per generated Sobol point. † |
+| `n` | `int` | Number of Sobol points to generate. † |
+| `skip` | `int` | Number of initial Sobol points to skip before generating the batch. † |
 
 **LMX result type:** `@double`.
 
@@ -363,8 +351,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_sobol.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L19)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -375,8 +361,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `longlong` | — |
-| `c` | `longlong` | — |
+| `b` | `longlong` | One endpoint of the inclusive interval for the generated pseudorandom integer; the implementation accepts either endpoint order. † |
+| `c` | `longlong` | One endpoint of the inclusive interval for the generated pseudorandom integer; the implementation accepts either endpoint order. † |
 | `seed` | `@int` | [in,out] the "seed" value, which should NOT be 0. On output, SEED has been updated. |
 
 **LMX result type:** `longlong`.

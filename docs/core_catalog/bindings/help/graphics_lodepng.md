@@ -15,10 +15,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
-| `key` | `const_char_ptr` | — |
-| `langtag` | `const_char_ptr` | — |
-| `transkey` | `const_char_ptr` | — |
+| `info` | `@LodePNGInfo` | PNG metadata structure whose ancillary information is accessed or changed. † |
+| `key` | `const_char_ptr` | Keyword identifying the textual metadata entry. † |
+| `langtag` | `const_char_ptr` | Language tag of the international text entry. † |
+| `transkey` | `const_char_ptr` | Translated keyword for the international text entry. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `uint`.
@@ -39,7 +39,7 @@ image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transke
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:783](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L783)
+Source: [lodepng.h:783](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L783) · [lodepng.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L783)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_add_itext](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L783)
 
@@ -51,8 +51,8 @@ Source: [lodepng.h:783](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
-| `key` | `const_char_ptr` | — |
+| `info` | `@LodePNGInfo` | PNG metadata structure whose ancillary information is accessed or changed. † |
+| `key` | `const_char_ptr` | Keyword identifying the textual metadata entry. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `uint`.
@@ -73,7 +73,7 @@ image\lodepng\lodepng_add_text(input_info input_key input_str)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:780](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L780)
+Source: [lodepng.h:780](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L780) · [lodepng.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L780)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_add_text](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L780)
 
@@ -85,7 +85,7 @@ Source: [lodepng.h:780](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Color-mode description, including sample depth and optional palette. † |
 
 **LMX result type:** `uint`.
 
@@ -105,7 +105,7 @@ image\lodepng\lodepng_can_have_alpha(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:453](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L453) · [lodepng.h:460](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L460)
+Source: [lodepng.h:453](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L453) · [lodepng.h:460](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L460) · [lodepng.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L460)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_can_have_alpha](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L460)
 
@@ -117,7 +117,7 @@ Source: [lodepng.h:453](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | PNG chunk starting at its length field. † |
 
 **LMX result type:** `uchar`.
 
@@ -137,7 +137,7 @@ image\lodepng\lodepng_chunk_ancillary(input_chunk)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1057](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1057) · [lodepng.h:1058](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1058)
+Source: [lodepng.h:1057](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1057) · [lodepng.h:1058](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1058) · [lodepng.h:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1058)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_ancillary](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1058)
 
@@ -149,9 +149,9 @@ Source: [lodepng.h:1057](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@@uchar` | — |
+| `out` | `@@uchar` | PNG output buffer extended with the new chunk. † |
 | `outsize` | `@size_t` | Length or extent of the data referenced by `out`. † |
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | PNG chunk starting at its length field. † |
 
 **LMX result type:** `uint`.
 
@@ -171,7 +171,7 @@ image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1094](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1094) · [lodepng.h:1099](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1099)
+Source: [lodepng.h:1094](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1094) · [lodepng.h:1099](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1099) · [lodepng.h:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1099)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_append](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1099)
 
@@ -183,7 +183,7 @@ Source: [lodepng.h:1094](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | PNG chunk starting at its length field. † |
 
 **LMX result type:** `uint`.
 
@@ -203,7 +203,7 @@ image\lodepng\lodepng_chunk_check_crc(input_chunk)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1070](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1070) · [lodepng.h:1071](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1071)
+Source: [lodepng.h:1070](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1070) · [lodepng.h:1071](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1071) · [lodepng.h:1071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1071)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_check_crc](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1071)
 
@@ -215,11 +215,11 @@ Source: [lodepng.h:1070](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@@uchar` | — |
+| `out` | `@@uchar` | PNG output buffer extended with the new chunk. † |
 | `outsize` | `@size_t` | Length or extent of the data referenced by `out`. † |
-| `length` | `size_t` | — |
-| `type` | `const_char_ptr` | — |
-| `data` | `const_uchar_ptr` | — |
+| `length` | `size_t` | Number of chunk payload bytes. † |
+| `type` | `const_char_ptr` | Four-character PNG chunk type identifier. † |
+| `data` | `const_uchar_ptr` | Payload bytes of the chunk being created. † |
 
 **LMX result type:** `uint`.
 
@@ -239,7 +239,7 @@ image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_ty
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1101](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1101) · [lodepng.h:1107](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1107)
+Source: [lodepng.h:1101](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1101) · [lodepng.h:1107](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1107) · [lodepng.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1107)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_create](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1107)
 
@@ -251,7 +251,7 @@ Source: [lodepng.h:1101](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `@uchar` | — |
+| `chunk` | `@uchar` | PNG chunk starting at its length field. † |
 
 **LMX result type:** `@uchar`.
 
@@ -271,7 +271,7 @@ image\lodepng\lodepng_chunk_data(input_chunk)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1066](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1066) · [lodepng.h:1067](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1067)
+Source: [lodepng.h:1066](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1066) · [lodepng.h:1067](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1067) · [lodepng.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1067)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_data](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1067)
 
@@ -283,7 +283,7 @@ Source: [lodepng.h:1066](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | PNG chunk starting at its length field. † |
 
 **LMX result type:** `const_uchar_ptr`.
 
@@ -301,9 +301,7 @@ image\lodepng\lodepng_chunk_data_const(input_chunk)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1068](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1068)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lodepng.h:1068](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1068) · [lodepng.h:1068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1068)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_data_const](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1068)
 
@@ -315,9 +313,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `@uchar` | — |
-| `end` | `@uchar` | — |
-| `type` | `const_char_array_5_parameter` | — |
+| `chunk` | `@uchar` | PNG chunk starting at its length field. † |
+| `end` | `@uchar` | End of the PNG buffer bounding the chunk scan. † |
+| `type` | `const_char_array_5_parameter` | Four-character PNG chunk type identifier. † |
 
 **LMX result type:** `@uchar`.
 
@@ -337,7 +335,7 @@ image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1090](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1090) · [lodepng.h:1091](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1091)
+Source: [lodepng.h:1090](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1090) · [lodepng.h:1091](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1091) · [lodepng.h:1091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1091)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_find](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1091)
 
@@ -349,9 +347,9 @@ Source: [lodepng.h:1090](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
-| `end` | `const_uchar_ptr` | — |
-| `type` | `const_char_array_5_parameter` | — |
+| `chunk` | `const_uchar_ptr` | PNG chunk starting at its length field. † |
+| `end` | `const_uchar_ptr` | End of the PNG buffer bounding the chunk scan. † |
+| `type` | `const_char_array_5_parameter` | Four-character PNG chunk type identifier. † |
 
 **LMX result type:** `const_uchar_ptr`.
 
@@ -369,9 +367,7 @@ image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1092](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1092)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lodepng.h:1092](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1092) · [lodepng.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1092)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_find_const](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1092)
 
@@ -383,7 +379,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `@uchar` | — |
+| `chunk` | `@uchar` | PNG chunk starting at its length field. † |
 
 ```c
 void lodepng_chunk_generate_crc ( unsigned char * chunk )
@@ -401,7 +397,7 @@ image\lodepng\lodepng_chunk_generate_crc(input_chunk)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1073](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1073) · [lodepng.h:1074](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1074)
+Source: [lodepng.h:1073](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1073) · [lodepng.h:1074](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1074) · [lodepng.h:1074](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1074)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_generate_crc](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1074)
 
@@ -413,7 +409,7 @@ Source: [lodepng.h:1073](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | PNG chunk starting at its length field. † |
 
 **LMX result type:** `uint`.
 
@@ -433,7 +429,7 @@ image\lodepng\lodepng_chunk_length(input_chunk)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1044](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1044) · [lodepng.h:1049](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1049)
+Source: [lodepng.h:1044](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1044) · [lodepng.h:1049](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1049) · [lodepng.h:1049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1049)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_length](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1049)
 
@@ -445,8 +441,8 @@ Source: [lodepng.h:1044](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `@uchar` | — |
-| `end` | `@uchar` | — |
+| `chunk` | `@uchar` | PNG chunk starting at its length field. † |
+| `end` | `@uchar` | End of the PNG buffer bounding the chunk scan. † |
 
 **LMX result type:** `@uchar`.
 
@@ -466,7 +462,7 @@ image\lodepng\lodepng_chunk_next(input_chunk input_end)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1076](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1076) · [lodepng.h:1087](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1087)
+Source: [lodepng.h:1076](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1076) · [lodepng.h:1087](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1087) · [lodepng.h:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1087)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_next](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1087)
 
@@ -478,8 +474,8 @@ Source: [lodepng.h:1076](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
-| `end` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | PNG chunk starting at its length field. † |
+| `end` | `const_uchar_ptr` | End of the PNG buffer bounding the chunk scan. † |
 
 **LMX result type:** `const_uchar_ptr`.
 
@@ -497,9 +493,7 @@ image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1088](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1088)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lodepng.h:1088](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1088) · [lodepng.h:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1088)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_next_const](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1088)
 
@@ -511,7 +505,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | PNG chunk starting at its length field. † |
 
 **LMX result type:** `uchar`.
 
@@ -531,7 +525,7 @@ image\lodepng\lodepng_chunk_private(input_chunk)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1060](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1060) · [lodepng.h:1061](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1061)
+Source: [lodepng.h:1060](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1060) · [lodepng.h:1061](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1061) · [lodepng.h:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1061)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_private](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1061)
 
@@ -543,7 +537,7 @@ Source: [lodepng.h:1060](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
+| `chunk` | `const_uchar_ptr` | PNG chunk starting at its length field. † |
 
 **LMX result type:** `uchar`.
 
@@ -563,7 +557,7 @@ image\lodepng\lodepng_chunk_safetocopy(input_chunk)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1063](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1063) · [lodepng.h:1064](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1064)
+Source: [lodepng.h:1063](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1063) · [lodepng.h:1064](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1064) · [lodepng.h:1064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1064)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_safetocopy](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1064)
 
@@ -575,8 +569,8 @@ Source: [lodepng.h:1063](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `char_array_5_parameter` | — |
-| `chunk` | `const_uchar_ptr` | — |
+| `type` | `char_array_5_parameter` | Output storage for the four-character PNG chunk type and its terminator. † |
+| `chunk` | `const_uchar_ptr` | PNG chunk starting at its length field. † |
 
 ```c
 void lodepng_chunk_type ( char type [ 5 ] , const unsigned char * chunk )
@@ -594,7 +588,7 @@ image\lodepng\lodepng_chunk_type(input_type input_chunk)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1051](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1051) · [lodepng.h:1052](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1052)
+Source: [lodepng.h:1051](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1051) · [lodepng.h:1052](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1052) · [lodepng.h:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1052)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1052)
 
@@ -606,8 +600,8 @@ Source: [lodepng.h:1051](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | — |
-| `type` | `const_char_ptr` | — |
+| `chunk` | `const_uchar_ptr` | PNG chunk starting at its length field. † |
+| `type` | `const_char_ptr` | Four-character PNG chunk type identifier. † |
 
 **LMX result type:** `uchar`.
 
@@ -627,7 +621,7 @@ image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1054](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1054) · [lodepng.h:1055](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1055)
+Source: [lodepng.h:1054](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1054) · [lodepng.h:1055](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1055) · [lodepng.h:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1055)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_chunk_type_equals](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1055)
 
@@ -639,7 +633,7 @@ Source: [lodepng.h:1054](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | PNG metadata structure whose ancillary information is accessed or changed. † |
 
 ```c
 void lodepng_clear_exif ( LodePNGInfo * info )
@@ -657,7 +651,7 @@ image\lodepng\lodepng_clear_exif(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:793](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L793)
+Source: [lodepng.h:793](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L793) · [lodepng.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L793)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_clear_exif](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L793)
 
@@ -669,7 +663,7 @@ Source: [lodepng.h:793](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | PNG metadata structure whose ancillary information is accessed or changed. † |
 
 ```c
 void lodepng_clear_icc ( LodePNGInfo * info )
@@ -687,7 +681,7 @@ image\lodepng\lodepng_clear_icc(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:789](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L789)
+Source: [lodepng.h:789](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L789) · [lodepng.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L789)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_clear_icc](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L789)
 
@@ -699,7 +693,7 @@ Source: [lodepng.h:789](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | PNG metadata structure whose ancillary information is accessed or changed. † |
 
 ```c
 void lodepng_clear_itext ( LodePNGInfo * info )
@@ -717,7 +711,7 @@ image\lodepng\lodepng_clear_itext(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:785](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L785)
+Source: [lodepng.h:785](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L785) · [lodepng.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L785)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_clear_itext](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L785)
 
@@ -729,7 +723,7 @@ Source: [lodepng.h:785](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | PNG metadata structure whose ancillary information is accessed or changed. † |
 
 ```c
 void lodepng_clear_text ( LodePNGInfo * info )
@@ -747,7 +741,7 @@ image\lodepng\lodepng_clear_text(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:781](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L781)
+Source: [lodepng.h:781](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L781) · [lodepng.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L781)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_clear_text](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L781)
 
@@ -759,7 +753,7 @@ Source: [lodepng.h:781](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGColorMode` | — |
+| `info` | `@LodePNGColorMode` | Color-mode description, including sample depth and optional palette. † |
 
 ```c
 void lodepng_color_mode_cleanup ( LodePNGColorMode * info )
@@ -775,9 +769,7 @@ image\lodepng\lodepng_color_mode_cleanup(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:428](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L428)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lodepng.h:428](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L428) · [lodepng.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L428)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_color_mode_cleanup](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L428)
 
@@ -822,7 +814,7 @@ Source: [lodepng.h:429](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGColorMode` | — |
+| `info` | `@LodePNGColorMode` | Color-mode description, including sample depth and optional palette. † |
 
 ```c
 void lodepng_color_mode_init ( LodePNGColorMode * info )
@@ -840,7 +832,7 @@ image\lodepng\lodepng_color_mode_init(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:426](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L426) · [lodepng.h:427](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L427)
+Source: [lodepng.h:426](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L426) · [lodepng.h:427](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L427) · [lodepng.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L427)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_color_mode_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L427)
 
@@ -852,8 +844,8 @@ Source: [lodepng.h:426](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `colortype` | `LodePNGColorType` | — |
-| `bitdepth` | `uint` | — |
+| `colortype` | `LodePNGColorType` | PNG color model, such as grayscale, RGB, palette or RGBA. † |
+| `bitdepth` | `uint` | Number of bits per color sample in the selected color model. † |
 
 **LMX result type:** `LodePNGColorMode`.
 
@@ -873,7 +865,7 @@ image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:431](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L431) · [lodepng.h:432](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L432)
+Source: [lodepng.h:431](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L431) · [lodepng.h:432](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L432) · [lodepng.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L432)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_color_mode_make](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L432)
 
@@ -885,7 +877,7 @@ Source: [lodepng.h:431](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stats` | `@LodePNGColorStats` | — |
+| `stats` | `@LodePNGColorStats` | Image color statistics initialized or accumulated by this operation. † |
 
 ```c
 void lodepng_color_stats_init ( LodePNGColorStats * stats )
@@ -901,9 +893,7 @@ image\lodepng\lodepng_color_stats_init(input_stats)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:897](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L897)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lodepng.h:897](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L897) · [lodepng.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L897)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_color_stats_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L897)
 
@@ -915,7 +905,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `settings` | `@LodePNGCompressSettings` | — |
+| `settings` | `@LodePNGCompressSettings` | Settings structure initialized with the library defaults. † |
 
 ```c
 void lodepng_compress_settings_init ( LodePNGCompressSettings * settings )
@@ -931,9 +921,7 @@ image\lodepng\lodepng_compress_settings_init(input_settings)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:375](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L375)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lodepng.h:375](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L375) · [lodepng.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L375)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_compress_settings_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L375)
 
@@ -945,11 +933,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stats` | `@LodePNGColorStats` | — |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
-| `mode_in` | `@const_LodePNGColorMode` | — |
+| `stats` | `@LodePNGColorStats` | Image color statistics initialized or accumulated by this operation. † |
+| `image` | `const_uchar_ptr` | Raw input pixels described by the image dimensions and color mode. † |
+| `w` | `uint` | Width of the input image. † |
+| `h` | `uint` | Height of the input image. † |
+| `mode_in` | `@const_LodePNGColorMode` | Color mode describing the source pixels. † |
 
 **LMX result type:** `uint`.
 
@@ -969,7 +957,7 @@ image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:899](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L899) · [lodepng.h:901](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L901)
+Source: [lodepng.h:899](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L899) · [lodepng.h:901](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L901) · [lodepng.h:901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L901)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_compute_color_stats](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L901)
 
@@ -982,11 +970,11 @@ Source: [lodepng.h:899](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@uchar` | Storage for the result produced by the operation. † |
-| `in` | `const_uchar_ptr` | — |
-| `mode_out` | `@const_LodePNGColorMode` | — |
-| `mode_in` | `@const_LodePNGColorMode` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
+| `in` | `const_uchar_ptr` | Source pixels in mode_in to convert to mode_out. † |
+| `mode_out` | `@const_LodePNGColorMode` | Color mode required for the converted pixels. † |
+| `mode_in` | `@const_LodePNGColorMode` | Color mode describing the source pixels. † |
+| `w` | `uint` | Width of the input image. † |
+| `h` | `uint` | Height of the input image. † |
 
 **LMX result type:** `uint`.
 
@@ -1006,7 +994,7 @@ image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:796](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L796) · [lodepng.h:807](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L807)
+Source: [lodepng.h:796](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L796) · [lodepng.h:807](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L807) · [lodepng.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L807)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_convert](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L807)
 
@@ -1018,8 +1006,8 @@ Source: [lodepng.h:796](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const_uchar_ptr` | — |
-| `len` | `size_t` | — |
+| `buf` | `const_uchar_ptr` | Input bytes included in the CRC-32 calculation. † |
+| `len` | `size_t` | Number of input bytes included in the CRC-32 calculation. † |
 
 **LMX result type:** `uint`.
 
@@ -1039,7 +1027,7 @@ image\lodepng\lodepng_crc32(input_buf input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1111](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1111) · [lodepng.h:1112](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1112)
+Source: [lodepng.h:1111](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1111) · [lodepng.h:1112](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1112) · [lodepng.h:1112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1112)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_crc32](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1112)
 
@@ -1052,10 +1040,10 @@ Source: [lodepng.h:1111](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@@uchar` | Storage for the result produced by the operation. † |
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
+| `w` | `@uint` | Width of the decoded image. † |
+| `h` | `@uint` | Height of the decoded image. † |
 | `state` | `@LodePNGState` | PNG codec state combining settings and image metadata. † |
-| `in` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Encoded PNG, zlib or DEFLATE bytes consumed by this decoding operation. † |
 | `insize` | `size_t` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `uint`.
@@ -1096,7 +1084,7 @@ image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:980](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L980) · [lodepng.h:984](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L984) · [example_decode.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L90)
+Source: [lodepng.h:980](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L980) · [lodepng.h:984](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L984) · [example_decode.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L90) · [lodepng.h:984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L984)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decode](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L984)
 
@@ -1109,9 +1097,9 @@ Source: [lodepng.h:980](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@@uchar` | Storage for the result produced by the operation. † |
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
-| `in` | `const_uchar_ptr` | — |
+| `w` | `@uint` | Width of the decoded image. † |
+| `h` | `@uint` | Height of the decoded image. † |
+| `in` | `const_uchar_ptr` | Encoded PNG, zlib or DEFLATE bytes consumed by this decoding operation. † |
 | `insize` | `size_t` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `uint`.
@@ -1132,7 +1120,7 @@ image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L159) · [lodepng.h:160](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L160)
+Source: [lodepng.h:159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L159) · [lodepng.h:160](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L160) · [lodepng.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L160)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decode24](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L160)
 
@@ -1145,8 +1133,8 @@ Source: [lodepng.h:159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@@uchar` | Storage for the result produced by the operation. † |
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
+| `w` | `@uint` | Width of the decoded image. † |
+| `h` | `@uint` | Height of the decoded image. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `uint`.
@@ -1170,7 +1158,7 @@ image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L181) · [lodepng.h:185](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L185)
+Source: [lodepng.h:181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L181) · [lodepng.h:185](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L185) · [lodepng.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L185)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decode24_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L185)
 
@@ -1183,9 +1171,9 @@ Source: [lodepng.h:181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@@uchar` | Storage for the result produced by the operation. † |
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
-| `in` | `const_uchar_ptr` | — |
+| `w` | `@uint` | Width of the decoded image. † |
+| `h` | `@uint` | Height of the decoded image. † |
+| `in` | `const_uchar_ptr` | Encoded PNG, zlib or DEFLATE bytes consumed by this decoding operation. † |
 | `insize` | `size_t` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `uint`.
@@ -1226,7 +1214,7 @@ image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:155](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L155) · [lodepng.h:156](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L156) · [example_decode.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L64)
+Source: [lodepng.h:155](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L155) · [lodepng.h:156](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L156) · [example_decode.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L64) · [lodepng.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L156)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decode32](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L156)
 
@@ -1239,8 +1227,8 @@ Source: [lodepng.h:155](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@@uchar` | Storage for the result produced by the operation. † |
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
+| `w` | `@uint` | Width of the decoded image. † |
+| `h` | `@uint` | Height of the decoded image. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `uint`.
@@ -1284,7 +1272,7 @@ image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:174](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L174) · [lodepng.h:178](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L178) · [example_decode.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L44)
+Source: [lodepng.h:174](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L174) · [lodepng.h:178](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L178) · [example_decode.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L44) · [lodepng.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L178)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decode32_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L178)
 
@@ -1297,11 +1285,11 @@ Source: [lodepng.h:174](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@@uchar` | Storage for the result produced by the operation. † |
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
+| `w` | `@uint` | Width of the decoded image. † |
+| `h` | `@uint` | Height of the decoded image. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `colortype` | `LodePNGColorType` | — |
-| `bitdepth` | `uint` | — |
+| `colortype` | `LodePNGColorType` | PNG color model, such as grayscale, RGB, palette or RGBA. † |
+| `bitdepth` | `uint` | Number of bits per color sample in the selected color model. † |
 
 **LMX result type:** `uint`.
 
@@ -1324,7 +1312,7 @@ image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:164](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L164) · [lodepng.h:170](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L170)
+Source: [lodepng.h:164](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L164) · [lodepng.h:170](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L170) · [lodepng.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L170)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decode_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L170)
 
@@ -1374,7 +1362,7 @@ Source: [lodepng.h:136](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `settings` | `@LodePNGDecoderSettings` | — |
+| `settings` | `@LodePNGDecoderSettings` | Settings structure initialized with the library defaults. † |
 
 ```c
 void lodepng_decoder_settings_init ( LodePNGDecoderSettings * settings )
@@ -1390,9 +1378,7 @@ image\lodepng\lodepng_decoder_settings_init(input_settings)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:848](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L848)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lodepng.h:848](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L848) · [lodepng.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decoder_settings_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L848)
 
@@ -1404,7 +1390,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `settings` | `@LodePNGDecompressSettings` | — |
+| `settings` | `@LodePNGDecompressSettings` | Settings structure initialized with the library defaults. † |
 
 ```c
 void lodepng_decompress_settings_init ( LodePNGDecompressSettings * settings )
@@ -1420,9 +1406,7 @@ image\lodepng\lodepng_decompress_settings_init(input_settings)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:342](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L342)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lodepng.h:342](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L342) · [lodepng.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L342)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decompress_settings_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L342)
 
@@ -1436,9 +1420,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `out` | `@@uchar` | Storage for the result produced by the operation. † |
 | `outsize` | `@size_t` | Length or extent of the data referenced by `out`. † |
-| `in` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Input bytes to compress. † |
 | `insize` | `size_t` | Length or extent of the data referenced by `in`. † |
-| `settings` | `@const_LodePNGCompressSettings` | — |
+| `settings` | `@const_LodePNGCompressSettings` | Compression options and optional custom compressor callbacks. † |
 
 **LMX result type:** `uint`.
 
@@ -1458,7 +1442,7 @@ image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1159) · [lodepng.h:1160](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1160)
+Source: [lodepng.h:1159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1159) · [lodepng.h:1160](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1160) · [lodepng.h:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1160)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_deflate](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1160)
 
@@ -1472,9 +1456,9 @@ Source: [lodepng.h:1159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 |---|---|---|
 | `out` | `@@uchar` | Storage for the result produced by the operation. † |
 | `outsize` | `@size_t` | Length or extent of the data referenced by `out`. † |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
+| `image` | `const_uchar_ptr` | Raw input pixels described by the image dimensions and color mode. † |
+| `w` | `uint` | Width of the input image. † |
+| `h` | `uint` | Height of the input image. † |
 | `state` | `@LodePNGState` | PNG codec state combining settings and image metadata. † |
 
 **LMX result type:** `uint`.
@@ -1515,7 +1499,7 @@ image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1014](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1014) · [lodepng.h:1015](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1015) · [example_encode.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L81)
+Source: [lodepng.h:1014](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1014) · [lodepng.h:1015](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1015) · [example_encode.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L81) · [lodepng.h:1015](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1015)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_encode](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1015)
 
@@ -1529,9 +1513,9 @@ Source: [lodepng.h:1014](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 |---|---|---|
 | `out` | `@@uchar` | Storage for the result produced by the operation. † |
 | `outsize` | `@size_t` | Length or extent of the data referenced by `out`. † |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
+| `image` | `const_uchar_ptr` | Raw input pixels described by the image dimensions and color mode. † |
+| `w` | `uint` | Width of the input image. † |
+| `h` | `uint` | Height of the input image. † |
 
 **LMX result type:** `uint`.
 
@@ -1551,7 +1535,7 @@ image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:216](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L216) · [lodepng.h:217](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L217)
+Source: [lodepng.h:216](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L216) · [lodepng.h:217](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L217) · [lodepng.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L217)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_encode24](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L217)
 
@@ -1564,9 +1548,9 @@ Source: [lodepng.h:216](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
+| `image` | `const_uchar_ptr` | Raw input pixels described by the image dimensions and color mode. † |
+| `w` | `uint` | Width of the input image. † |
+| `h` | `uint` | Height of the input image. † |
 
 **LMX result type:** `uint`.
 
@@ -1589,7 +1573,7 @@ image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:240](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L240) · [lodepng.h:244](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L244)
+Source: [lodepng.h:240](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L240) · [lodepng.h:244](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L244) · [lodepng.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L244)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_encode24_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L244)
 
@@ -1603,9 +1587,9 @@ Source: [lodepng.h:240](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 |---|---|---|
 | `out` | `@@uchar` | Storage for the result produced by the operation. † |
 | `outsize` | `@size_t` | Length or extent of the data referenced by `out`. † |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
+| `image` | `const_uchar_ptr` | Raw input pixels described by the image dimensions and color mode. † |
+| `w` | `uint` | Width of the input image. † |
+| `h` | `uint` | Height of the input image. † |
 
 **LMX result type:** `uint`.
 
@@ -1645,7 +1629,7 @@ image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:212](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L212) · [lodepng.h:213](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L213) · [example_encode.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L58)
+Source: [lodepng.h:212](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L212) · [lodepng.h:213](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L213) · [example_encode.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L58) · [lodepng.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L213)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_encode32](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L213)
 
@@ -1658,9 +1642,9 @@ Source: [lodepng.h:212](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
+| `image` | `const_uchar_ptr` | Raw input pixels described by the image dimensions and color mode. † |
+| `w` | `uint` | Width of the input image. † |
+| `h` | `uint` | Height of the input image. † |
 
 **LMX result type:** `uint`.
 
@@ -1703,7 +1687,7 @@ image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L233) · [lodepng.h:237](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L237) · [example_encode.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L43)
+Source: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L233) · [lodepng.h:237](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L237) · [example_encode.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L43) · [lodepng.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L237)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_encode32_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L237)
 
@@ -1716,11 +1700,11 @@ Source: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `image` | `const_uchar_ptr` | — |
-| `w` | `uint` | — |
-| `h` | `uint` | — |
-| `colortype` | `LodePNGColorType` | — |
-| `bitdepth` | `uint` | — |
+| `image` | `const_uchar_ptr` | Raw input pixels described by the image dimensions and color mode. † |
+| `w` | `uint` | Width of the input image. † |
+| `h` | `uint` | Height of the input image. † |
+| `colortype` | `LodePNGColorType` | PNG color model, such as grayscale, RGB, palette or RGBA. † |
+| `bitdepth` | `uint` | Number of bits per color sample in the selected color model. † |
 
 **LMX result type:** `uint`.
 
@@ -1745,7 +1729,7 @@ image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:221](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L221) · [lodepng.h:229](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L229)
+Source: [lodepng.h:221](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L221) · [lodepng.h:229](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L229) · [lodepng.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L229)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_encode_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L229)
 
@@ -1795,7 +1779,7 @@ Source: [lodepng.h:192](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `settings` | `@LodePNGEncoderSettings` | — |
+| `settings` | `@LodePNGEncoderSettings` | Settings structure initialized with the library defaults. † |
 
 ```c
 void lodepng_encoder_settings_init ( LodePNGEncoderSettings * settings )
@@ -1811,9 +1795,7 @@ image\lodepng\lodepng_encoder_settings_init(input_settings)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:943](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L943)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lodepng.h:943](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L943) · [lodepng.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L943)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_encoder_settings_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L943)
 
@@ -1825,7 +1807,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `uint` | — |
+| `code` | `uint` | LodePNG error code to describe. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -1865,7 +1847,7 @@ image\lodepng\lodepng_error_text(input_code)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:307](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L307) · [lodepng.h:308](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L308) · [example_decode.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L45)
+Source: [lodepng.h:307](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L307) · [lodepng.h:308](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L308) · [example_decode.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L45) · [lodepng.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L308)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_error_text](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L308)
 
@@ -1877,7 +1859,7 @@ Source: [lodepng.h:307](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Color-mode description, including sample depth and optional palette. † |
 
 **LMX result type:** `uint`.
 
@@ -1897,7 +1879,7 @@ image\lodepng\lodepng_get_bpp(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:439](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L439) · [lodepng.h:440](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L440)
+Source: [lodepng.h:439](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L439) · [lodepng.h:440](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L440) · [lodepng.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L440)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_get_bpp](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L440)
 
@@ -1909,7 +1891,7 @@ Source: [lodepng.h:439](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Color-mode description, including sample depth and optional palette. † |
 
 **LMX result type:** `uint`.
 
@@ -1929,7 +1911,7 @@ image\lodepng\lodepng_get_channels(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:441](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L441) · [lodepng.h:443](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L443)
+Source: [lodepng.h:441](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L441) · [lodepng.h:443](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L443) · [lodepng.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L443)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_get_channels](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L443)
 
@@ -1941,9 +1923,9 @@ Source: [lodepng.h:441](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `w` | `uint` | — |
-| `h` | `uint` | — |
-| `color` | `@const_LodePNGColorMode` | — |
+| `w` | `uint` | Width of the input image. † |
+| `h` | `uint` | Height of the input image. † |
+| `color` | `@const_LodePNGColorMode` | Color mode used to calculate the raw pixel-storage size. † |
 
 **LMX result type:** `size_t`.
 
@@ -1963,7 +1945,7 @@ image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:461](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L461) · [lodepng.h:462](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L462)
+Source: [lodepng.h:461](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L461) · [lodepng.h:462](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L462) · [lodepng.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L462)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_get_raw_size](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L462)
 
@@ -1975,7 +1957,7 @@ Source: [lodepng.h:461](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Color-mode description, including sample depth and optional palette. † |
 
 **LMX result type:** `uint`.
 
@@ -1995,7 +1977,7 @@ image\lodepng\lodepng_has_palette_alpha(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:450](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L450) · [lodepng.h:452](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L452)
+Source: [lodepng.h:450](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L450) · [lodepng.h:452](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L452) · [lodepng.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L452)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_has_palette_alpha](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L452)
 
@@ -2007,10 +1989,10 @@ Source: [lodepng.h:450](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lengths` | `@uint` | — |
-| `frequencies` | `const_uint_ptr` | — |
-| `numcodes` | `size_t` | — |
-| `maxbitlen` | `uint` | — |
+| `lengths` | `@uint` | Output array receiving the Huffman code length for each symbol. † |
+| `frequencies` | `const_uint_ptr` | Occurrence frequencies of the input symbols. † |
+| `numcodes` | `size_t` | Number of symbols and entries in the frequency/length arrays. † |
+| `maxbitlen` | `uint` | Maximum permitted Huffman code length in bits. † |
 
 **LMX result type:** `uint`.
 
@@ -2030,7 +2012,7 @@ image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1152](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1152) · [lodepng.h:1156](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1156)
+Source: [lodepng.h:1152](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1152) · [lodepng.h:1156](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1156) · [lodepng.h:1156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1156)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_huffman_code_lengths](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1156)
 
@@ -2044,9 +2026,9 @@ Source: [lodepng.h:1152](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 |---|---|---|
 | `out` | `@@uchar` | Storage for the result produced by the operation. † |
 | `outsize` | `@size_t` | Length or extent of the data referenced by `out`. † |
-| `in` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Encoded PNG, zlib or DEFLATE bytes consumed by this decoding operation. † |
 | `insize` | `size_t` | Length or extent of the data referenced by `in`. † |
-| `settings` | `@const_LodePNGDecompressSettings` | — |
+| `settings` | `@const_LodePNGDecompressSettings` | Decompression options and optional custom decompressor callbacks. † |
 
 **LMX result type:** `uint`.
 
@@ -2066,7 +2048,7 @@ image\lodepng\lodepng_inflate(input_out input_outsize input_in input_insize inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1124](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1124) · [lodepng.h:1125](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1125)
+Source: [lodepng.h:1124](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1124) · [lodepng.h:1125](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1125) · [lodepng.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1125)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_inflate](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1125)
 
@@ -2078,7 +2060,7 @@ Source: [lodepng.h:1124](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | PNG metadata structure whose ancillary information is accessed or changed. † |
 
 ```c
 void lodepng_info_cleanup ( LodePNGInfo * info )
@@ -2096,7 +2078,7 @@ image\lodepng\lodepng_info_cleanup(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:774](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L774) · [lodepng.h:775](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L775)
+Source: [lodepng.h:774](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L774) · [lodepng.h:775](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L775) · [lodepng.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L775)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_info_cleanup](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L775)
 
@@ -2141,7 +2123,7 @@ Source: [lodepng.h:776](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | PNG metadata structure whose ancillary information is accessed or changed. † |
 
 ```c
 void lodepng_info_init ( LodePNGInfo * info )
@@ -2159,7 +2141,7 @@ image\lodepng\lodepng_info_init(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:772](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L772) · [lodepng.h:773](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L773)
+Source: [lodepng.h:772](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L772) · [lodepng.h:773](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L773) · [lodepng.h:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L773)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_info_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L773)
 
@@ -2171,10 +2153,10 @@ Source: [lodepng.h:772](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `w` | `@uint` | — |
-| `h` | `@uint` | — |
+| `w` | `@uint` | Width of the decoded image. † |
+| `h` | `@uint` | Height of the decoded image. † |
 | `state` | `@LodePNGState` | PNG codec state combining settings and image metadata. † |
-| `in` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Encoded PNG, zlib or DEFLATE bytes consumed by this decoding operation. † |
 | `insize` | `size_t` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `uint`.
@@ -2195,7 +2177,7 @@ image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:988](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L988) · [lodepng.h:993](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L993)
+Source: [lodepng.h:988](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L988) · [lodepng.h:993](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L993) · [lodepng.h:993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L993)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_inspect](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L993)
 
@@ -2208,8 +2190,8 @@ Source: [lodepng.h:988](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@LodePNGState` | PNG codec state combining settings and image metadata. † |
-| `pos` | `size_t` | — |
-| `in` | `const_uchar_ptr` | — |
+| `pos` | `size_t` | Byte offset of the chunk to inspect in the PNG input. † |
+| `in` | `const_uchar_ptr` | Encoded PNG, zlib or DEFLATE bytes consumed by this decoding operation. † |
 | `insize` | `size_t` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `uint`.
@@ -2230,7 +2212,7 @@ image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:998](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L998) · [lodepng.h:1010](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1010)
+Source: [lodepng.h:998](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L998) · [lodepng.h:1010](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1010) · [lodepng.h:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1010)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_inspect_chunk](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1010)
 
@@ -2242,7 +2224,7 @@ Source: [lodepng.h:998](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Color-mode description, including sample depth and optional palette. † |
 
 **LMX result type:** `uint`.
 
@@ -2262,7 +2244,7 @@ image\lodepng\lodepng_is_alpha_type(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:446](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L446) · [lodepng.h:447](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L447)
+Source: [lodepng.h:446](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L446) · [lodepng.h:447](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L447) · [lodepng.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L447)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_is_alpha_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L447)
 
@@ -2274,7 +2256,7 @@ Source: [lodepng.h:446](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Color-mode description, including sample depth and optional palette. † |
 
 **LMX result type:** `uint`.
 
@@ -2294,7 +2276,7 @@ image\lodepng\lodepng_is_greyscale_type(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:444](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L444) · [lodepng.h:445](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L445)
+Source: [lodepng.h:444](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L444) · [lodepng.h:445](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L445) · [lodepng.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L445)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_is_greyscale_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L445)
 
@@ -2306,7 +2288,7 @@ Source: [lodepng.h:444](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | — |
+| `info` | `@const_LodePNGColorMode` | Color-mode description, including sample depth and optional palette. † |
 
 **LMX result type:** `uint`.
 
@@ -2326,7 +2308,7 @@ image\lodepng\lodepng_is_palette_type(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:448](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L448) · [lodepng.h:449](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L449)
+Source: [lodepng.h:448](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L448) · [lodepng.h:449](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L449) · [lodepng.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L449)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_is_palette_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L449)
 
@@ -2395,11 +2377,11 @@ Source: [lodepng.h:1168](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGColorMode` | — |
-| `r` | `uchar` | — |
-| `g` | `uchar` | — |
-| `b` | `uchar` | — |
-| `a` | `uchar` | — |
+| `info` | `@LodePNGColorMode` | Color-mode description, including sample depth and optional palette. † |
+| `r` | `uchar` | Red component of the palette entry. † |
+| `g` | `uchar` | Green component of the palette entry. † |
+| `b` | `uchar` | Blue component of the palette entry. † |
+| `a` | `uchar` | Alpha component of the palette entry. † |
 
 **LMX result type:** `uint`.
 
@@ -2419,7 +2401,7 @@ image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:435](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L435) · [lodepng.h:436](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L436)
+Source: [lodepng.h:435](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L435) · [lodepng.h:436](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L436) · [lodepng.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L436)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_palette_add](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L436)
 
@@ -2431,7 +2413,7 @@ Source: [lodepng.h:435](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGColorMode` | — |
+| `info` | `@LodePNGColorMode` | Color-mode description, including sample depth and optional palette. † |
 
 ```c
 void lodepng_palette_clear ( LodePNGColorMode * info )
@@ -2447,9 +2429,7 @@ image\lodepng\lodepng_palette_clear(input_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:434](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L434)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lodepng.h:434](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L434) · [lodepng.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L434)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_palette_clear](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L434)
 
@@ -2518,8 +2498,8 @@ Source: [lodepng.h:1181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
-| `exif` | `const_uchar_ptr` | — |
+| `info` | `@LodePNGInfo` | PNG metadata structure whose ancillary information is accessed or changed. † |
+| `exif` | `const_uchar_ptr` | Exif metadata bytes to store in the PNG information structure. † |
 | `exif_size` | `uint` | Length or extent of the data referenced by `exif`. † |
 
 **LMX result type:** `uint`.
@@ -2540,7 +2520,7 @@ image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:791](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L791) · [lodepng.h:792](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L792)
+Source: [lodepng.h:791](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L791) · [lodepng.h:792](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L792) · [lodepng.h:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L792)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_set_exif](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L792)
 
@@ -2552,9 +2532,9 @@ Source: [lodepng.h:791](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@LodePNGInfo` | — |
-| `name` | `const_char_ptr` | — |
-| `profile` | `const_uchar_ptr` | — |
+| `info` | `@LodePNGInfo` | PNG metadata structure whose ancillary information is accessed or changed. † |
+| `name` | `const_char_ptr` | Name identifying the embedded ICC color profile. † |
+| `profile` | `const_uchar_ptr` | Bytes of the ICC color profile to store. † |
 | `profile_size` | `uint` | Length or extent of the data referenced by `profile`. † |
 
 **LMX result type:** `uint`.
@@ -2575,7 +2555,7 @@ image\lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:787](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L787) · [lodepng.h:788](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L788)
+Source: [lodepng.h:787](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L787) · [lodepng.h:788](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L788) · [lodepng.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L788)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_set_icc](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L788)
 
@@ -2722,9 +2702,9 @@ Source: [lodepng.h:971](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 |---|---|---|
 | `out` | `@@uchar` | Storage for the result produced by the operation. † |
 | `outsize` | `@size_t` | Length or extent of the data referenced by `out`. † |
-| `in` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Input bytes to compress. † |
 | `insize` | `size_t` | Length or extent of the data referenced by `in`. † |
-| `settings` | `@const_LodePNGCompressSettings` | — |
+| `settings` | `@const_LodePNGCompressSettings` | Compression options and optional custom compressor callbacks. † |
 
 **LMX result type:** `uint`.
 
@@ -2744,7 +2724,7 @@ image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insiz
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1141](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1141) · [lodepng.h:1148](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1148)
+Source: [lodepng.h:1141](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1141) · [lodepng.h:1148](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1148) · [lodepng.h:1148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1148)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_zlib_compress](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1148)
 
@@ -2758,9 +2738,9 @@ Source: [lodepng.h:1141](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 |---|---|---|
 | `out` | `@@uchar` | Storage for the result produced by the operation. † |
 | `outsize` | `@size_t` | Length or extent of the data referenced by `out`. † |
-| `in` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Encoded PNG, zlib or DEFLATE bytes consumed by this decoding operation. † |
 | `insize` | `size_t` | Length or extent of the data referenced by `in`. † |
-| `settings` | `@const_LodePNGDecompressSettings` | — |
+| `settings` | `@const_LodePNGDecompressSettings` | Decompression options and optional custom decompressor callbacks. † |
 
 **LMX result type:** `uint`.
 
@@ -2780,6 +2760,6 @@ image\lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_ins
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [lodepng.h:1129](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1129) · [lodepng.h:1135](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1135)
+Source: [lodepng.h:1129](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1129) · [lodepng.h:1135](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1135) · [lodepng.h:1135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1135)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_zlib_decompress](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1135)

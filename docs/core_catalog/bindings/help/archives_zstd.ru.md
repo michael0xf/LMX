@@ -16,10 +16,10 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
-| `dictContentSize` | `size_t` | — |
+| `dictContentSize` | `size_t` | Длина исходного необработанного содержимого словаря в байтах до добавления энтропийных таблиц. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
 
 ```c
@@ -42,14 +42,14 @@ ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) ZDICTLIB_STATIC_AP
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dstDictBuffer` | `@` | — |
-| `maxDictSize` | `size_t` | — |
-| `dictContent` | `const_void_ptr` | — |
+| `dstDictBuffer` | `@` | Буфер для готового словаря Zstandard с заголовком и энтропийными таблицами. † |
+| `maxDictSize` | `size_t` | Максимальное число байтов словаря, помещающихся в dstDictBuffer. † |
+| `dictContent` | `const_void_ptr` | Необработанное содержимое словаря для объединения с обученными энтропийными таблицами. † |
 | `dictContentSize` | `size_t` | Длина или размер данных, на которые ссылается `dictContent`. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
-| `parameters` | `ZDICT_params_t` | — |
+| `parameters` | `ZDICT_params_t` | Настройки завершения словаря: уровень сжатия, уровень сообщений и необязательный идентификатор словаря. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -92,7 +92,7 @@ archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dictBuffer` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -125,7 +125,7 @@ archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dictBuffer` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -157,7 +157,7 @@ archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `errorCode` | `size_t` | — |
+| `errorCode` | `size_t` | Результат операции библиотеки, который может кодировать ошибку вместо успешного размера. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -177,8 +177,6 @@ archive\zstd\ZDICT_getErrorName(input_errorCode)
 
 Источник: [zdict.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L272)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_getErrorName](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L272)
 
 
@@ -189,7 +187,7 @@ archive\zstd\ZDICT_getErrorName(input_errorCode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `errorCode` | `size_t` | — |
+| `errorCode` | `size_t` | Результат операции библиотеки, который может кодировать ошибку вместо успешного размера. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -209,8 +207,6 @@ archive\zstd\ZDICT_isError(input_errorCode)
 
 Источник: [zdict.h:271](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L271)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_isError](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L271)
 
 
@@ -223,10 +219,10 @@ archive\zstd\ZDICT_isError(input_errorCode)
 |---|---|---|
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
-| `parameters` | `@ZDICT_cover_params_t` | — |
+| `parameters` | `@ZDICT_cover_params_t` | Параметры поиска обучения на входе; принимает параметры выбранного лучшего словаря. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -265,10 +261,10 @@ archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBuff
 |---|---|---|
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
-| `parameters` | `@ZDICT_fastCover_params_t` | — |
+| `parameters` | `@ZDICT_fastCover_params_t` | Параметры поиска обучения на входе; принимает параметры выбранного лучшего словаря. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -302,8 +298,8 @@ archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dict
 |---|---|---|
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
 
 **Тип результата LMX:** `size_t`.
@@ -338,10 +334,10 @@ archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity inp
 |---|---|---|
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
-| `parameters` | `ZDICT_cover_params_t` | — |
+| `parameters` | `ZDICT_cover_params_t` | Настройки выбранного алгоритма обучения словаря, включая поиск/сегментацию и параметры завершения словаря. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -375,10 +371,10 @@ archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapaci
 |---|---|---|
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
-| `parameters` | `ZDICT_fastCover_params_t` | — |
+| `parameters` | `ZDICT_fastCover_params_t` | Настройки выбранного алгоритма обучения словаря, включая поиск/сегментацию и параметры завершения словаря. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -412,10 +408,10 @@ archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCa
 |---|---|---|
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | — |
-| `samplesSizes` | `const_size_t_ptr` | — |
+| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
-| `parameters` | `ZDICT_legacy_params_t` | — |
+| `parameters` | `ZDICT_legacy_params_t` | Настройки выбранного алгоритма обучения словаря, включая поиск/сегментацию и параметры завершения словаря. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -448,8 +444,8 @@ archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapac
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `params` | `@const_ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
-| `param` | `ZSTD_cParameter` | — |
-| `value` | `@int` | — |
+| `param` | `ZSTD_cParameter` | Значение ZSTD_cParameter, выбирающее параметр сжатия для изменения, чтения или проверки границ. † |
+| `value` | `@int` | Принимает текущее значение настройки, выбранной param. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -567,8 +563,8 @@ archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `params` | `@ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
-| `sequenceProducerState` | `@` | — |
-| `sequenceProducer` | `ZSTD_sequenceProducer_F` | — |
+| `sequenceProducerState` | `@` | Состояние приложения для внешнего обработчика создания последовательностей. † |
+| `sequenceProducer` | `ZSTD_sequenceProducer_F` | Внешний обработчик поиска совпадений, предоставляющий длины литералов, длины совпадений и смещения для сжатия. † |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_params * params , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
@@ -635,8 +631,8 @@ archive\zstd\CCtxParams_reset(input_params)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `params` | `@ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
-| `param` | `ZSTD_cParameter` | — |
-| `value` | `int` | — |
+| `param` | `ZSTD_cParameter` | Значение ZSTD_cParameter, выбирающее параметр сжатия для изменения, чтения или проверки границ. † |
+| `value` | `int` | Новое значение настройки, выбранной param. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -669,8 +665,8 @@ archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@const_ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `param` | `ZSTD_cParameter` | — |
-| `value` | `@int` | — |
+| `param` | `ZSTD_cParameter` | Значение ZSTD_cParameter, выбирающее параметр сжатия для изменения, чтения или проверки границ. † |
+| `value` | `@int` | Принимает текущее значение настройки, выбранной param. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -750,8 +746,8 @@ archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -855,7 +851,7 @@ archive\zstd\CCtx_refCDict(input_cctx input_cdict)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `prefix` | `const_void_ptr` | — |
+| `prefix` | `const_void_ptr` | Предыдущие несжатые байты, используемые как префиксный словарь следующего кадра. † |
 | `prefixSize` | `size_t` | Длина или размер данных, на которые ссылается `prefix`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -898,9 +894,9 @@ archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `prefix` | `const_void_ptr` | — |
+| `prefix` | `const_void_ptr` | Предыдущие несжатые байты, используемые как префиксный словарь следующего кадра. † |
 | `prefixSize` | `size_t` | Длина или размер данных, на которые ссылается `prefix`. † |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -933,7 +929,7 @@ archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `pool` | `@ZSTD_threadPool` | — |
+| `pool` | `@ZSTD_threadPool` | Пул рабочих потоков, совместно используемый контекстами сжатия. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -964,7 +960,7 @@ archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `reset` | `ZSTD_ResetDirective` | — |
+| `reset` | `ZSTD_ResetDirective` | Выбирает сброс сеанса, настроек либо обоих состояний. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1031,7 +1027,7 @@ archive\zstd\CCtx_setCParams(input_cctx input_cparams)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `fparams` | `ZSTD_frameParameters` | — |
+| `fparams` | `ZSTD_frameParameters` | Настройки заголовка кадра: наличие размера данных, контрольной суммы и идентификатора словаря. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1064,8 +1060,8 @@ archive\zstd\CCtx_setFParams(input_cctx input_fparams)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `param` | `ZSTD_cParameter` | — |
-| `value` | `int` | — |
+| `param` | `ZSTD_cParameter` | Значение ZSTD_cParameter, выбирающее параметр сжатия для изменения, чтения или проверки границ. † |
+| `value` | `int` | Новое значение настройки, выбранной param. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1184,7 +1180,7 @@ archive\zstd\CCtx_setParams(input_cctx input_params)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `pledgedSrcSize` | `ulonglong` | — |
+| `pledgedSrcSize` | `ulonglong` | Обещанная полная длина несжатого входа кадра либо предусмотренное значение неизвестного размера. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1329,8 +1325,8 @@ archive\zstd\CStreamOutSize()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `param` | `ZSTD_dParameter` | — |
-| `value` | `@int` | — |
+| `param` | `ZSTD_dParameter` | Значение ZSTD_dParameter, выбирающее параметр распаковки для изменения, чтения или проверки границ. † |
+| `value` | `@int` | Принимает текущее значение настройки, выбранной param. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1405,8 +1401,8 @@ archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
 | `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1516,7 +1512,7 @@ archive\zstd\DCtx_refDDict(input_dctx input_ddict)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `prefix` | `const_void_ptr` | — |
+| `prefix` | `const_void_ptr` | Предыдущие несжатые байты, используемые как префиксный словарь следующего кадра. † |
 | `prefixSize` | `size_t` | Длина или размер данных, на которые ссылается `prefix`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -1560,9 +1556,9 @@ archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `prefix` | `const_void_ptr` | — |
+| `prefix` | `const_void_ptr` | Предыдущие несжатые байты, используемые как префиксный словарь следующего кадра. † |
 | `prefixSize` | `size_t` | Длина или размер данных, на которые ссылается `prefix`. † |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1595,7 +1591,7 @@ archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `reset` | `ZSTD_ResetDirective` | — |
+| `reset` | `ZSTD_ResetDirective` | Выбирает сброс сеанса, настроек либо обоих состояний. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1628,7 +1624,7 @@ archive\zstd\DCtx_reset(input_dctx input_reset)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `format` | `ZSTD_format_e` | — |
+| `format` | `ZSTD_format_e` | Выбор формата кадра: обычный Zstandard либо вариант без сигнатуры. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setFormat ( ZSTD_DCtx * dctx , ZSTD_format_e format )
@@ -1651,7 +1647,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API si
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `maxWindowSize` | `size_t` | — |
+| `maxWindowSize` | `size_t` | Максимальный размер окна истории распаковки в байтах. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1684,8 +1680,8 @@ archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `param` | `ZSTD_dParameter` | — |
-| `value` | `int` | — |
+| `param` | `ZSTD_dParameter` | Значение ZSTD_dParameter, выбирающее параметр распаковки для изменения, чтения или проверки границ. † |
+| `value` | `int` | Новое значение настройки, выбранной param. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1818,8 +1814,8 @@ archive\zstd\DStreamOutSize()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cPar` | `ZSTD_compressionParameters` | Настройки сжатия Zstandard, передаваемые операции. † |
-| `srcSize` | `ulonglong` | — |
-| `dictSize` | `size_t` | — |
+| `srcSize` | `ulonglong` | Длина несжатого входа в байтах для оценки выхода или настройки параметров сжатия. † |
+| `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 
 **Тип результата LMX:** `ZSTD_compressionParameters`.
 
@@ -1851,7 +1847,7 @@ archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cParam` | `ZSTD_cParameter` | — |
+| `cParam` | `ZSTD_cParameter` | Значение ZSTD_cParameter, выбирающее параметр сжатия для изменения, чтения или проверки границ. † |
 
 **Тип результата LMX:** `ZSTD_bounds`.
 
@@ -2036,7 +2032,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 | `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `params` | `ZSTD_parameters` | Настройки сжатия Zstandard, передаваемые операции. † |
-| `pledgedSrcSize` | `ulonglong` | — |
+| `pledgedSrcSize` | `ulonglong` | Обещанная полная длина несжатого входа кадра либо предусмотренное значение неизвестного размера. † |
 
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )
@@ -2087,8 +2083,8 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 |---|---|---|
 | `cctx` | `ZSTD_CCtx_ptr_const` | Контекст или состояние потока сжатия Zstandard. † |
 | `cdict` | `const_ZSTD_CDict_ptr_const` | Подготовленный словарь сжатия Zstandard. † |
-| `fParams` | `ZSTD_frameParameters_const` | — |
-| `pledgedSrcSize` | `const_ulonglong` | — |
+| `fParams` | `ZSTD_frameParameters_const` | Настройки заголовка кадра: наличие размера данных, контрольной суммы и идентификатора словаря. † |
+| `pledgedSrcSize` | `const_ulonglong` | Обещанная полная длина несжатого входа кадра либо предусмотренное значение неизвестного размера. † |
 
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict_advanced ( ZSTD_CCtx * const cctx , const ZSTD_CDict * const cdict , ZSTD_frameParameters const fParams , unsigned long long const pledgedSrcSize )
@@ -2163,7 +2159,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `srcSize` | `size_t` | — |
+| `srcSize` | `size_t` | Длина несжатого входа в байтах для оценки выхода или настройки параметров сжатия. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2307,7 +2303,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `inSeqs` | `@const_ZSTD_Sequence` | — |
+| `inSeqs` | `@const_ZSTD_Sequence` | Входные последовательности с длинами литералов, длинами совпадений, смещениями и необязательными разделителями блоков. † |
 | `inSeqsSize` | `size_t` | Длина или размер данных, на которые ссылается `inSeqs`. † |
 | `src` | `const_void_ptr` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
@@ -2364,12 +2360,12 @@ archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSe
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `inSeqs` | `@const_ZSTD_Sequence` | — |
-| `nbSequences` | `size_t` | — |
-| `literals` | `const_void_ptr` | — |
-| `litSize` | `size_t` | — |
-| `litBufCapacity` | `size_t` | — |
-| `decompressedSize` | `size_t` | — |
+| `inSeqs` | `@const_ZSTD_Sequence` | Входные последовательности с длинами литералов, длинами совпадений, смещениями и необязательными разделителями блоков. † |
+| `nbSequences` | `size_t` | Число записей последовательностей в inSeqs. † |
+| `literals` | `const_void_ptr` | Непрерывный массив байтов всех литералов, указанных входными последовательностями. † |
+| `litSize` | `size_t` | Число байтов литералов, равное сумме их длин в последовательностях. † |
+| `litBufCapacity` | `size_t` | Вместимость буфера литералов, минимум на восемь байтов больше litSize. † |
+| `decompressedSize` | `size_t` | Точное число несжатых байтов, представленных последовательностями. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2438,7 +2434,7 @@ archive\zstd\compressStream(input_zcs input_output input_input)
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `output` | `@ZSTD_outBuffer` | Описание выходного буфера: адрес, вместимость и позиция записи. † |
 | `input` | `@ZSTD_inBuffer` | Описание входного буфера: адрес, размер и позиция потребления данных. † |
-| `endOp` | `ZSTD_EndDirective` | — |
+| `endOp` | `ZSTD_EndDirective` | Указание продолжения, сброса либо завершения кадра при потоковом сжатии. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2493,11 +2489,11 @@ archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `dstPos` | `@size_t` | — |
+| `dstPos` | `@size_t` | Выходная позиция в байтах, обновляемая после записанных данных. † |
 | `src` | `const_void_ptr` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
-| `srcPos` | `@size_t` | — |
-| `endOp` | `ZSTD_EndDirective` | — |
+| `srcPos` | `@size_t` | Входная позиция в байтах, обновляемая до позиции после использованных данных. † |
+| `endOp` | `ZSTD_EndDirective` | Указание продолжения, сброса либо завершения кадра при потоковом сжатии. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2621,7 +2617,7 @@ archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_sr
 | `src` | `const_void_ptr` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 | `cdict` | `@const_ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
-| `fParams` | `ZSTD_frameParameters` | — |
+| `fParams` | `ZSTD_frameParameters` | Настройки заголовка кадра: наличие размера данных, контрольной суммы и идентификатора словаря. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_STATIC_API size_t ZSTD_compress_usingCDict_advanced ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams )
@@ -2795,7 +2791,7 @@ archive\zstd\createCCtx_advanced(input_customMem)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dictBuffer` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 | `compressionLevel` | `int` | Уровень сжатия для настройки Zstandard. † |
 
 **Тип результата LMX:** `@ZSTD_CDict`.
@@ -2850,8 +2846,8 @@ archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
 |---|---|---|
 | `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
 | `cParams` | `ZSTD_compressionParameters` | Настройки сжатия Zstandard, передаваемые операции. † |
 | `customMem` | `ZSTD_customMem` | Пользовательские обработчики выделения и освобождения памяти с контекстом аллокатора. † |
 
@@ -2885,8 +2881,8 @@ archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod
 |---|---|---|
 | `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
 | `cctxParams` | `@const_ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
 | `customMem` | `ZSTD_customMem` | Пользовательские обработчики выделения и освобождения памяти с контекстом аллокатора. † |
 
@@ -2921,7 +2917,7 @@ archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMetho
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dictBuffer` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 | `compressionLevel` | `int` | Уровень сжатия для настройки Zstandard. † |
 
 **Тип результата LMX:** `@ZSTD_CDict`.
@@ -3095,7 +3091,7 @@ archive\zstd\createDCtx_advanced(input_customMem)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dictBuffer` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 
 **Тип результата LMX:** `@ZSTD_DDict`.
 
@@ -3149,8 +3145,8 @@ archive\zstd\createDDict(input_dictBuffer input_dictSize)
 |---|---|---|
 | `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
 | `customMem` | `ZSTD_customMem` | Пользовательские обработчики выделения и освобождения памяти с контекстом аллокатора. † |
 
 **Тип результата LMX:** `@ZSTD_DDict`.
@@ -3182,7 +3178,7 @@ archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dictBuffer` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 
 **Тип результата LMX:** `@ZSTD_DDict`.
 
@@ -3274,7 +3270,7 @@ archive\zstd\createDStream_advanced(input_customMem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numThreads` | `size_t` | — |
+| `numThreads` | `size_t` | Число рабочих потоков в пуле сжатия. † |
 
 **Тип результата LMX:** `@ZSTD_threadPool`.
 
@@ -3294,8 +3290,6 @@ archive\zstd\createThreadPool(input_numThreads)
 
 Источник: [zstd.h:1983](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1983)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createThreadPool](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1983)
 
 
@@ -3306,7 +3300,7 @@ archive\zstd\createThreadPool(input_numThreads)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dParam` | `ZSTD_dParameter` | — |
+| `dParam` | `ZSTD_dParameter` | Значение ZSTD_dParameter, выбирающее параметр распаковки для изменения, чтения или проверки границ. † |
 
 **Тип результата LMX:** `ZSTD_bounds`.
 
@@ -3340,8 +3334,8 @@ archive\zstd\dParam_getBounds(input_dParam)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `windowSize` | `ulonglong` | — |
-| `frameContentSize` | `ulonglong` | — |
+| `windowSize` | `ulonglong` | Размер окна истории в байтах, требуемый сжатым кадром. † |
+| `frameContentSize` | `ulonglong` | Размер несжатого содержимого кадра либо поддерживаемое значение неизвестного размера. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -3376,7 +3370,7 @@ archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
 | `src` | `const_void_ptr` | Исходные данные операции. † |
-| `compressedSize` | `size_t` | — |
+| `compressedSize` | `size_t` | Длина предоставленного сжатого входа в байтах. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -3725,10 +3719,10 @@ archive\zstd\decompressStream(input_zds input_output input_input)
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `dstPos` | `@size_t` | — |
+| `dstPos` | `@size_t` | Выходная позиция в байтах, обновляемая после записанных данных. † |
 | `src` | `const_void_ptr` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
-| `srcPos` | `@size_t` | — |
+| `srcPos` | `@size_t` | Входная позиция в байтах, обновляемая до позиции после использованных данных. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -3964,7 +3958,7 @@ archive\zstd\endStream(input_zcs input_output)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `maxCompressionLevel` | `int` | — |
+| `maxCompressionLevel` | `int` | Наибольший уровень сжатия, который должен поддерживать оцениваемый контекст или поток. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4068,7 +4062,7 @@ archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 | `compressionLevel` | `int` | Уровень сжатия для настройки Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
@@ -4101,9 +4095,9 @@ archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 | `cParams` | `ZSTD_compressionParameters` | Настройки сжатия Zstandard, передаваемые операции. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4133,7 +4127,7 @@ archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `maxCompressionLevel` | `int` | — |
+| `maxCompressionLevel` | `int` | Наибольший уровень сжатия, который должен поддерживать оцениваемый контекст или поток. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4260,8 +4254,8 @@ archive\zstd\estimateDCtxSize()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4281,8 +4275,6 @@ archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
 
 Источник: [zstd.h:1893](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1893)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateDDictSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1893)
 
 
@@ -4293,7 +4285,7 @@ archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `maxWindowSize` | `size_t` | — |
+| `maxWindowSize` | `size_t` | Максимальный размер окна истории распаковки в байтах. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4313,8 +4305,6 @@ archive\zstd\estimateDStreamSize(input_maxWindowSize)
 
 Источник: [zstd.h:1881](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1881)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateDStreamSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1881)
 
 
@@ -4325,7 +4315,7 @@ archive\zstd\estimateDStreamSize(input_maxWindowSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | — |
+| `src` | `const_void_ptr` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -4468,7 +4458,7 @@ archive\zstd\flushStream(input_zcs input_output)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | — |
+| `src` | `const_void_ptr` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -4797,7 +4787,7 @@ archive\zstd\freeDStream(input_zds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@ZSTD_threadPool` | — |
+| `pool` | `@ZSTD_threadPool` | Пул рабочих потоков, совместно используемый контекстами сжатия. † |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )
@@ -4876,8 +4866,8 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `compressionLevel` | `int` | Уровень сжатия для настройки Zstandard. † |
-| `estimatedSrcSize` | `ulonglong` | — |
-| `dictSize` | `size_t` | — |
+| `estimatedSrcSize` | `ulonglong` | Оценка длины несжатого входа для выбора параметров сжатия. † |
+| `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 
 **Тип результата LMX:** `ZSTD_compressionParameters`.
 
@@ -5048,7 +5038,7 @@ archive\zstd\getDictID_fromDict(input_dict input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | — |
+| `src` | `const_void_ptr` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `uint`.
@@ -5101,7 +5091,7 @@ archive\zstd\getDictID_fromFrame(input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `functionResult` | `size_t` | — |
+| `functionResult` | `size_t` | Результат операции библиотеки, который может кодировать ошибку вместо успешного размера. † |
 
 **Тип результата LMX:** `ZSTD_ErrorCode`.
 
@@ -5133,7 +5123,7 @@ archive\zstd\getErrorCode(input_functionResult)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `size_t` | — |
+| `result` | `size_t` | Результат операции библиотеки, который может кодировать ошибку вместо успешного размера. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -5165,7 +5155,7 @@ archive\zstd\getErrorName(input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `ZSTD_ErrorCode` | — |
+| `code` | `ZSTD_ErrorCode` | Значение ZSTD_ErrorCode для преобразования в диагностический текст. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -5262,8 +5252,8 @@ archive\zstd\getFrameContentSize(input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zfhPtr` | `@ZSTD_FrameHeader` | — |
-| `src` | `const_void_ptr` | — |
+| `zfhPtr` | `@ZSTD_FrameHeader` | Принимает свойства кадра: размер содержимого, размер окна, идентификатор словаря и флаг контрольной суммы. † |
+| `src` | `const_void_ptr` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -5297,10 +5287,10 @@ archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zfhPtr` | `@ZSTD_FrameHeader` | — |
-| `src` | `const_void_ptr` | — |
+| `zfhPtr` | `@ZSTD_FrameHeader` | Принимает свойства кадра: размер содержимого, размер окна, идентификатор словаря и флаг контрольной суммы. † |
+| `src` | `const_void_ptr` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
-| `format` | `ZSTD_format_e` | — |
+| `format` | `ZSTD_format_e` | Выбор формата кадра: обычный Zstandard либо вариант без сигнатуры. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -5365,8 +5355,8 @@ archive\zstd\getFrameProgression(input_cctx)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `compressionLevel` | `int` | Уровень сжатия для настройки Zstandard. † |
-| `estimatedSrcSize` | `ulonglong` | — |
-| `dictSize` | `size_t` | — |
+| `estimatedSrcSize` | `ulonglong` | Оценка длины несжатого входа для выбора параметров сжатия. † |
+| `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 
 **Тип результата LMX:** `ZSTD_parameters`.
 
@@ -5440,7 +5430,7 @@ archive\zstd\initCStream(input_zcs input_compressionLevel)
 | `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `params` | `ZSTD_parameters` | Настройки сжатия Zstandard, передаваемые операции. † |
-| `pledgedSrcSize` | `ulonglong` | — |
+| `pledgedSrcSize` | `ulonglong` | Обещанная полная длина несжатого входа кадра либо предусмотренное значение неизвестного размера. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_advanced ( ZSTD_CStream * zcs , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )
@@ -5464,7 +5454,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 |---|---|---|
 | `zcs` | `@ZSTD_CStream` | Контекст или состояние потока сжатия Zstandard. † |
 | `compressionLevel` | `int` | Уровень сжатия для настройки Zstandard. † |
-| `pledgedSrcSize` | `ulonglong` | — |
+| `pledgedSrcSize` | `ulonglong` | Обещанная полная длина несжатого входа кадра либо предусмотренное значение неизвестного размера. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_srcSize ( ZSTD_CStream * zcs , int compressionLevel , unsigned long long pledgedSrcSize )
@@ -5511,8 +5501,8 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 |---|---|---|
 | `zcs` | `@ZSTD_CStream` | Контекст или состояние потока сжатия Zstandard. † |
 | `cdict` | `@const_ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
-| `fParams` | `ZSTD_frameParameters` | — |
-| `pledgedSrcSize` | `ulonglong` | — |
+| `fParams` | `ZSTD_frameParameters` | Настройки заголовка кадра: наличие размера данных, контрольной суммы и идентификатора словаря. † |
+| `pledgedSrcSize` | `ulonglong` | Обещанная полная длина несжатого входа кадра либо предусмотренное значение неизвестного размера. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingCDict_advanced ( ZSTD_CStream * zcs , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams , unsigned long long pledgedSrcSize )
@@ -5689,8 +5679,8 @@ archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
 | `workspaceSize` | `size_t` | Используйте ZSTD_estimateCDictSize(), чтобы определить необходимый размер workspace. |
 | `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
 | `cParams` | `ZSTD_compressionParameters` | Используйте ZSTD_getCParams() для преобразования compression level в соответствующие cParams. |
 
 **Тип результата LMX:** `@const_ZSTD_CDict`.
@@ -5754,7 +5744,7 @@ archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `workspace` | `@` | — |
+| `workspace` | `@` | Предоставленная выровненная рабочая память для статического контекста распаковки или словаря. † |
 | `workspaceSize` | `size_t` | Длина или размер данных, на которые ссылается `workspace`. † |
 
 **Тип результата LMX:** `@ZSTD_DCtx`.
@@ -5785,12 +5775,12 @@ archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `workspace` | `@` | — |
+| `workspace` | `@` | Предоставленная выровненная рабочая память для статического контекста распаковки или словаря. † |
 | `workspaceSize` | `size_t` | Длина или размер данных, на которые ссылается `workspace`. † |
 | `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
+| `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
 
 **Тип результата LMX:** `@const_ZSTD_DDict`.
 
@@ -5820,7 +5810,7 @@ archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `workspace` | `@` | — |
+| `workspace` | `@` | Предоставленная выровненная рабочая память для статического контекста распаковки или словаря. † |
 | `workspaceSize` | `size_t` | Длина или размер данных, на которые ссылается `workspace`. † |
 
 **Тип результата LMX:** `@ZSTD_DStream`.
@@ -5854,8 +5844,8 @@ archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `blockStart` | `const_void_ptr` | — |
-| `blockSize` | `size_t` | — |
+| `blockStart` | `const_void_ptr` | Байты несжатого блока для добавления в историю распаковки. † |
+| `blockSize` | `size_t` | Число байтов несжатого блока, добавляемых в историю. † |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_insertBlock ( ZSTD_DCtx * dctx , const void * blockStart , size_t blockSize )
@@ -5909,7 +5899,7 @@ archive\zstd\isDeterministicBuild()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `size_t` | — |
+| `result` | `size_t` | Результат операции библиотеки, который может кодировать ошибку вместо успешного размера. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -5961,8 +5951,8 @@ archive\zstd\isError(input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `buffer` | `const_void_ptr` | Начало закодированных данных для проверки сигнатуры кадра. † |
+| `size` | `size_t` | Число доступных байтов для проверки сигнатуры кадра. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -5994,8 +5984,8 @@ archive\zstd\isFrame(input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `buffer` | `const_void_ptr` | Начало закодированных данных для проверки сигнатуры кадра. † |
+| `size` | `size_t` | Число доступных байтов для проверки сигнатуры кадра. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -6057,8 +6047,8 @@ archive\zstd\maxCLevel()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sequences` | `@ZSTD_Sequence` | — |
-| `seqsSize` | `size_t` | — |
+| `sequences` | `@ZSTD_Sequence` | Массив последовательностей, изменяемый на месте для слияния литералов разделителей блоков со следующими последовательностями. † |
+| `seqsSize` | `size_t` | Число записей последовательностей до слияния разделителей блоков. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -6187,7 +6177,7 @@ archive\zstd\nextSrcSizeToDecompress(input_dctx)
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
 | `magicVariant` | `@uint` | Получает вариант magicVariant, заданный при записи кадра: magicNumber − ZSTD_MAGIC_SKIPPABLE_START. Допускается NULL, если вызывающей стороне это значение не нужно. |
-| `src` | `const_void_ptr` | — |
+| `src` | `const_void_ptr` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -6226,8 +6216,8 @@ archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `sequenceProducerState` | `@` | — |
-| `sequenceProducer` | `ZSTD_sequenceProducer_F` | — |
+| `sequenceProducerState` | `@` | Состояние приложения для внешнего обработчика создания последовательностей. † |
+| `sequenceProducer` | `ZSTD_sequenceProducer_F` | Внешний обработчик поиска совпадений, предоставляющий длины литералов, длины совпадений и смещения для сжатия. † |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_registerSequenceProducer ( ZSTD_CCtx * cctx , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
@@ -6267,7 +6257,7 @@ archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zcs` | `@ZSTD_CStream` | Контекст или состояние потока сжатия Zstandard. † |
-| `pledgedSrcSize` | `ulonglong` | — |
+| `pledgedSrcSize` | `ulonglong` | Обещанная полная длина несжатого входа кадра либо предусмотренное значение неизвестного размера. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_resetCStream ( ZSTD_CStream * zcs , unsigned long long pledgedSrcSize )
@@ -6311,7 +6301,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `srcSize` | `size_t` | — |
+| `srcSize` | `size_t` | Длина несжатого входа в байтах для оценки выхода или настройки параметров сжатия. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -6633,7 +6623,7 @@ archive\zstd\versionString()
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
 | `src` | `const_void_ptr` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
-| `magicVariant` | `uint` | — |
+| `magicVariant` | `uint` | Вариант сигнатуры пропускаемого кадра от 0 до 15, добавляемый к ZSTD_MAGIC_SKIPPABLE_START. † |
 
 **Тип результата LMX:** `size_t`.
 

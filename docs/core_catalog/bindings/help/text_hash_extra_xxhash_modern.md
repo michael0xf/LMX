@@ -200,10 +200,10 @@ Source: [xxhash.h:1571](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `XXH128_hash_t` | — |
-| `input_1` | `@const_xxh_u8` | — |
-| `input_2` | `@const_xxh_u8` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `acc` | `XXH128_hash_t` | Current two-word 128-bit accumulator combined with the next 32 input bytes. † |
+| `input_1` | `@const_xxh_u8` | One of the two 16-byte input regions combined into the accumulator. † |
+| `input_2` | `@const_xxh_u8` | One of the two 16-byte input regions combined into the accumulator. † |
+| `secret` | `@const_xxh_u8` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH128_hash_t`.
@@ -313,10 +313,10 @@ Source: [xxhash.h:759](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `xxh_u32_ptr_XXH_RESTRICT` | — |
+| `acc` | `xxh_u32_ptr_XXH_RESTRICT` | In/out accumulator lanes updated while consuming long input blocks. † |
 | `input` | `xxh_u8_const_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `align` | `XXH_alignment` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `align` | `XXH_alignment` | Selector indicating whether the input address satisfies the native-load alignment requirement. † |
 
 **LMX result type:** `@const_xxh_u8`.
 
@@ -460,9 +460,9 @@ Source: [xxhash.h:731](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
 | `seed` | `xxh_u32` | Seed mixed into the hash calculation. † |
-| `align` | `XXH_alignment` | — |
+| `align` | `XXH_alignment` | Selector indicating whether the input address satisfies the native-load alignment requirement. † |
 
 **LMX result type:** `XXH_PUREF_xxh_u32`.
 
@@ -565,7 +565,7 @@ Source: [xxhash.h:772](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `@xxh_u32` | — |
+| `acc` | `@xxh_u32` | Destination array for the initialized hash-accumulator lanes. † |
 | `seed` | `xxh_u32` | Seed mixed into the hash calculation. † |
 
 ```c
@@ -596,7 +596,7 @@ Source: [xxhash.h:3016](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `@const_xxh_u32` | — |
+| `acc` | `@const_xxh_u32` | Input accumulator lanes folded into the final combined hash state. † |
 
 **LMX result type:** `XXH_PUREF_xxh_u32`.
 
@@ -799,11 +799,11 @@ Source: [xxhash.h:1549](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `seed64` | `XXH64_hash_t` | 64-bit seed selecting this hash's initial mixing values. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
-| `f_hl128` | `XXH3_hashLong128_f` | — |
+| `f_hl128` | `XXH3_hashLong128_f` | Implementation callback used to hash long inputs into a 128-bit result. † |
 
 **LMX result type:** `XXH128_hash_t`.
 
@@ -1283,11 +1283,11 @@ Source: [xxhash.h:1342](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `seed64` | `XXH64_hash_t` | 64-bit seed selecting this hash's initial mixing values. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
-| `f_hashLong` | `XXH3_hashLong64_f` | — |
+| `f_hashLong` | `XXH3_hashLong64_f` | Implementation callback used to hash long inputs into a 64-bit result. † |
 
 **LMX result type:** `XXH64_hash_t`.
 
@@ -1680,9 +1680,9 @@ Source: [xxhash.h:1151](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 **LMX result type:** `XXH_TARGET_AVX2_void`.
 
@@ -1712,9 +1712,9 @@ Source: [xxhash.h:5142](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 **LMX result type:** `XXH_TARGET_AVX512_void`.
 
@@ -1744,9 +1744,9 @@ Source: [xxhash.h:5039](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1774,9 +1774,9 @@ Source: [xxhash.h:5822](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1804,9 +1804,9 @@ Source: [xxhash.h:5758](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1855,9 +1855,9 @@ Source: [xxhash.h:5366](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1885,9 +1885,9 @@ Source: [xxhash.h:5894](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1917,9 +1917,9 @@ Source: [xxhash.h:6068](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 **LMX result type:** `XXH_TARGET_SSE2_void`.
 
@@ -1949,9 +1949,9 @@ Source: [xxhash.h:5248](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_sve ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1979,9 +1979,9 @@ Source: [xxhash.h:5648](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -2009,10 +2009,10 @@ Source: [xxhash.h:5578](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
-| `nbStripes` | `size_t` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
+| `nbStripes` | `size_t` | Number of 64-byte input stripes to accumulate. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_sve ( xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT input , const xxh_u8 * XXH_RESTRICT secret , size_t nbStripes )
@@ -2040,8 +2040,8 @@ Source: [xxhash.h:5688](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `@` | — |
-| `h128` | `XXH128_hash_t` | — |
+| `dst` | `@` | In/out 16-byte secret region combined with the supplied 128-bit hash. † |
+| `h128` | `XXH128_hash_t` | Two-word 128-bit hash mixed into the destination secret region. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_combine16 ( void * dst , XXH128_hash_t h128 )
@@ -2058,8 +2058,6 @@ hash\xxhash_modern\XXH3_combine16(input_dst input_h128)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:7451](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7451)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_combine16](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7451)
 
@@ -2178,9 +2176,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `@XXH64_hash_t` | — |
-| `state` | `@const_XXH3_state_t` | — |
-| `secret` | `const_uchar_ptr` | — |
+| `acc` | `@XXH64_hash_t` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
+| `state` | `@const_XXH3_state_t` | Streaming XXH3 state containing accumulators, buffered input, total byte count and secret selection. † |
+| `secret` | `const_uchar_ptr` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_digest_long ( XXH64_hash_t * acc , const XXH3_state_t * state , const unsigned char * secret )
@@ -2197,8 +2195,6 @@ hash\xxhash_modern\XXH3_digest_long(input_acc input_state input_secret)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:6840](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6840)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_digest_long](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6840)
 
@@ -2393,9 +2389,9 @@ Source: [xxhash.h:1897](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `seed64` | `XXH64_hash_t` | Compatibility argument ignored by this variant, which uses the built-in default secret. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Compatibility argument ignored by this variant, which uses the built-in default secret. † |
 | `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 
 **LMX result type:** `XXH_PUREF_XXH128_hash_t`.
@@ -2429,11 +2425,11 @@ Source: [xxhash.h:7204](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
-| `f_acc` | `XXH3_f_accumulate` | — |
-| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | Selected scalar or vectorized implementation for accumulating input stripes. † |
+| `f_scramble` | `XXH3_f_scrambleAcc` | Selected implementation for scrambling the accumulator lanes between blocks. † |
 
 **LMX result type:** `XXH128_hash_t`.
 
@@ -2464,9 +2460,9 @@ Source: [xxhash.h:7189](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `seed64` | `XXH64_hash_t` | Compatibility seed argument ignored by this custom-secret variant. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 
 **LMX result type:** `XXH128_hash_t`.
@@ -2503,9 +2499,9 @@ Source: [xxhash.h:7217](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `seed64` | `XXH64_hash_t` | 64-bit seed selecting this hash's initial mixing values. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Compatibility argument ignored because this variant derives a secret from its seed. † |
 | `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 
 **LMX result type:** `XXH128_hash_t`.
@@ -2539,11 +2535,11 @@ Source: [xxhash.h:7252](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `f_acc` | `XXH3_f_accumulate` | — |
-| `f_scramble` | `XXH3_f_scrambleAcc` | — |
-| `f_initSec` | `XXH3_f_initCustomSecret` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `seed64` | `XXH64_hash_t` | 64-bit seed selecting this hash's initial mixing values. † |
+| `f_acc` | `XXH3_f_accumulate` | Selected scalar or vectorized implementation for accumulating input stripes. † |
+| `f_scramble` | `XXH3_f_scrambleAcc` | Selected implementation for scrambling the accumulator lanes between blocks. † |
+| `f_initSec` | `XXH3_f_initCustomSecret` | Selected implementation for deriving a custom secret from the seed. † |
 
 **LMX result type:** `XXH128_hash_t`.
 
@@ -2574,9 +2570,9 @@ Source: [xxhash.h:7235](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `seed64` | `XXH64_hash_t` | Compatibility argument ignored by this variant, which uses the built-in default secret. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Compatibility argument ignored by this variant, which uses the built-in default secret. † |
 | `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 
 **LMX result type:** `XXH_PUREF_XXH64_hash_t`.
@@ -2610,11 +2606,11 @@ Source: [xxhash.h:6382](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
-| `f_acc` | `XXH3_f_accumulate` | — |
-| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | Selected scalar or vectorized implementation for accumulating input stripes. † |
+| `f_scramble` | `XXH3_f_scrambleAcc` | Selected implementation for scrambling the accumulator lanes between blocks. † |
 
 **LMX result type:** `XXH64_hash_t`.
 
@@ -2645,9 +2641,9 @@ Source: [xxhash.h:6352](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `seed64` | `XXH64_hash_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `seed64` | `XXH64_hash_t` | Compatibility seed argument ignored by this custom-secret variant. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 
 **LMX result type:** `XXH64_hash_t`.
@@ -2681,9 +2677,9 @@ Source: [xxhash.h:6367](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Compatibility argument ignored because this variant derives a secret from its seed. † |
 | `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 
 **LMX result type:** `XXH64_hash_t`.
@@ -2717,11 +2713,11 @@ Source: [xxhash.h:6427](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_void_ptr` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
-| `f_acc` | `XXH3_f_accumulate` | — |
-| `f_scramble` | `XXH3_f_scrambleAcc` | — |
-| `f_initSec` | `XXH3_f_initCustomSecret` | — |
+| `f_acc` | `XXH3_f_accumulate` | Selected scalar or vectorized implementation for accumulating input stripes. † |
+| `f_scramble` | `XXH3_f_scrambleAcc` | Selected implementation for scrambling the accumulator lanes between blocks. † |
+| `f_initSec` | `XXH3_f_initCustomSecret` | Selected implementation for deriving a custom secret from the seed. † |
 
 **LMX result type:** `XXH64_hash_t`.
 
@@ -2759,13 +2755,13 @@ Source: [xxhash.h:6396](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
-| `f_acc` | `XXH3_f_accumulate` | — |
-| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | Selected scalar or vectorized implementation for accumulating input stripes. † |
+| `f_scramble` | `XXH3_f_scrambleAcc` | Selected implementation for scrambling the accumulator lanes between blocks. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_hashLong_internal_loop ( xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -2793,8 +2789,8 @@ Source: [xxhash.h:6272](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
-| `seed64` | `xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | Destination for the seed-derived secret bytes used by XXH3. † |
+| `seed64` | `xxh_u64` | 64-bit seed selecting this hash's initial mixing values. † |
 
 **LMX result type:** `XXH_TARGET_AVX2_void`.
 
@@ -2814,8 +2810,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5205](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5205)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_initCustomSecret_avx2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5205)
 
 
@@ -2826,8 +2820,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
-| `seed64` | `xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | Destination for the seed-derived secret bytes used by XXH3. † |
+| `seed64` | `xxh_u64` | 64-bit seed selecting this hash's initial mixing values. † |
 
 **LMX result type:** `XXH_TARGET_AVX512_void`.
 
@@ -2847,8 +2841,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5112](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5112)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_initCustomSecret_avx512](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5112)
 
 
@@ -2859,8 +2851,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
-| `seed64` | `xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | Destination for the seed-derived secret bytes used by XXH3. † |
+| `seed64` | `xxh_u64` | 64-bit seed selecting this hash's initial mixing values. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_initCustomSecret_rvv ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2878,8 +2870,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5969](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5969)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_initCustomSecret_rvv](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5969)
 
 
@@ -2890,8 +2880,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
-| `seed64` | `xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | Destination for the seed-derived secret bytes used by XXH3. † |
+| `seed64` | `xxh_u64` | 64-bit seed selecting this hash's initial mixing values. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_initCustomSecret_scalar ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2909,8 +2899,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6131](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6131)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_initCustomSecret_scalar](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6131)
 
 
@@ -2921,8 +2909,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
-| `seed64` | `xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | Destination for the seed-derived secret bytes used by XXH3. † |
+| `seed64` | `xxh_u64` | 64-bit seed selecting this hash's initial mixing values. † |
 
 **LMX result type:** `XXH_TARGET_SSE2_void`.
 
@@ -2942,8 +2930,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5312](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5312)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_initCustomSecret_sse2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5312)
 
 
@@ -2955,8 +2941,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `@const_xxh_u8` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH128_hash_t`.
@@ -2990,8 +2976,8 @@ Source: [xxhash.h:7041](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `@const_xxh_u8` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH64_hash_t`.
@@ -3023,8 +3009,8 @@ Source: [xxhash.h:4741](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
@@ -3057,8 +3043,8 @@ Source: [xxhash.h:7120](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
@@ -3091,8 +3077,8 @@ Source: [xxhash.h:4876](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
@@ -3125,8 +3111,8 @@ Source: [xxhash.h:7076](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
@@ -3161,8 +3147,8 @@ Source: [xxhash.h:4838](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `@const_xxh_u8` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH128_hash_t`.
@@ -3208,8 +3194,8 @@ Source: [xxhash.h:6894](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `@const_xxh_u8` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH64_hash_t`.
@@ -3255,8 +3241,8 @@ Source: [xxhash.h:4669](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `@const_xxh_u8` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH128_hash_t`.
@@ -3288,8 +3274,8 @@ Source: [xxhash.h:6943](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `@const_xxh_u8` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH64_hash_t`.
@@ -3321,8 +3307,8 @@ Source: [xxhash.h:4708](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `@const_xxh_u8` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH128_hash_t`.
@@ -3354,8 +3340,8 @@ Source: [xxhash.h:6970](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `secret` | `@const_xxh_u8` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `secret` | `@const_xxh_u8` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 | `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH64_hash_t`.
@@ -3387,8 +3373,8 @@ Source: [xxhash.h:4724](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
-| `seed64` | `xxh_u64` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
+| `seed64` | `xxh_u64` | 64-bit seed selecting this hash's initial mixing values. † |
 
 **LMX result type:** `xxh_u64`.
 
@@ -3467,8 +3453,8 @@ Source: [xxhash.h:4751](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `const_xxh_u64_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `acc` | `const_xxh_u64_ptr_XXH_RESTRICT` | Pair of accumulator lanes combined with secret bytes. † |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 **LMX result type:** `xxh_u64`.
 
@@ -3488,8 +3474,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6305](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6305)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_mix2Accs](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6305)
 
 
@@ -3500,10 +3484,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
 | `input` | `void_const_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `secret` | `void_const_ptr_XXH_RESTRICT` | — |
-| `lane` | `size_t` | — |
+| `secret` | `void_const_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
+| `lane` | `size_t` | Zero-based accumulator-lane index processed by this scalar round. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scalarRound ( void * XXH_RESTRICT acc , void const * XXH_RESTRICT input , void const * XXH_RESTRICT secret , size_t lane )
@@ -3536,9 +3520,9 @@ Source: [xxhash.h:6042](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `void_const_ptr_XXH_RESTRICT` | — |
-| `lane` | `size_t` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
+| `secret` | `void_const_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
+| `lane` | `size_t` | Zero-based accumulator-lane index processed by this scalar round. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scalarScrambleRound ( void * XXH_RESTRICT acc , void const * XXH_RESTRICT secret , size_t lane )
@@ -3556,8 +3540,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5363](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5363)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scalarScrambleRound](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5363)
 
 
@@ -3568,8 +3550,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_scrambleAcc_avx2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3581,8 +3563,6 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INL
 
 Source: [xxhash.h:5177](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5177)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_avx2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5177)
 
 
@@ -3593,8 +3573,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_scrambleAcc_avx512 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3635,8 +3615,8 @@ Source: [xxhash.h:5067](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3648,8 +3628,6 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_sc
 
 Source: [xxhash.h:5856](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5856)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_lasx](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5856)
 
 
@@ -3660,8 +3638,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3673,8 +3651,6 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scr
 
 Source: [xxhash.h:5792](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5792)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_lsx](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5792)
 
 
@@ -3685,8 +3661,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_scrambleAcc_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3698,8 +3674,6 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_sc
 
 Source: [xxhash.h:5519](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5519)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_neon](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5519)
 
 
@@ -3710,8 +3684,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scrambleAcc_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3723,8 +3697,6 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scr
 
 Source: [xxhash.h:5939](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5939)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_rvv](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5939)
 
 
@@ -3735,8 +3707,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scrambleAcc_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3766,8 +3738,8 @@ Source: [xxhash.h:6117](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_scrambleAcc_sse2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3779,8 +3751,6 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INL
 
 Source: [xxhash.h:5284](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5284)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_sse2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5284)
 
 
@@ -3791,8 +3761,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction. † |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | Noncryptographic secret/scrambling bytes mixed with input to diversify the hash. † |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3804,8 +3774,6 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scr
 
 Source: [xxhash.h:5614](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5614)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_vsx](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5614)
 
 
@@ -3816,11 +3784,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `XXH3_state_t_ptr_XXH_RESTRICT_const` | — |
+| `state` | `XXH3_state_t_ptr_XXH_RESTRICT_const` | Streaming XXH3 state containing accumulators, buffered input, total byte count and secret selection. † |
 | `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `f_acc` | `XXH3_f_accumulate` | — |
-| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `f_acc` | `XXH3_f_accumulate` | Selected scalar or vectorized implementation for accumulating input stripes. † |
+| `f_scramble` | `XXH3_f_scrambleAcc` | Selected implementation for scrambling the accumulator lanes between blocks. † |
 
 **LMX result type:** `XXH_errorcode`.
 
@@ -3852,9 +3820,9 @@ Source: [xxhash.h:6737](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@XXH_NOESCAPE_XXH3_state_t` | — |
+| `state` | `@XXH_NOESCAPE_XXH3_state_t` | Streaming XXH3 state containing accumulators, buffered input, total byte count and secret selection. † |
 | `input` | `@XXH_NOESCAPE_const_void` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
 
 **LMX result type:** `XXH_errorcode`.
 
@@ -3963,10 +3931,10 @@ Source: [xxhash.h:1022](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | In/out accumulator lanes updated while consuming long input blocks. † |
 | `input` | `xxh_u8_const_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
-| `len` | `size_t` | — |
-| `align` | `XXH_alignment` | — |
+| `len` | `size_t` | Length of the input region in bytes. † |
+| `align` | `XXH_alignment` | Selector indicating whether the input address satisfies the native-load alignment requirement. † |
 
 **LMX result type:** `@const_xxh_u8`.
 
@@ -4258,7 +4226,7 @@ Source: [xxhash.h:1035](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `@xxh_u64` | — |
+| `acc` | `@xxh_u64` | Destination array for the initialized hash-accumulator lanes. † |
 | `seed` | `xxh_u64` | Seed mixed into the hash calculation. † |
 
 ```c
@@ -4289,7 +4257,7 @@ Source: [xxhash.h:3543](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `@const_xxh_u64` | — |
+| `acc` | `@const_xxh_u64` | Input accumulator lanes folded into the final combined hash state. † |
 
 **LMX result type:** `XXH_PUREF_xxh_u64`.
 
@@ -4452,9 +4420,9 @@ Source: [xxhash.h:4433](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lhs` | `xxh_u64` | — |
-| `rhs` | `xxh_u64` | — |
-| `acc` | `xxh_u64` | — |
+| `lhs` | `xxh_u64` | Integer operand whose low 32 bits participate in the product. † |
+| `rhs` | `xxh_u64` | Integer operand whose low 32 bits participate in the product. † |
+| `acc` | `xxh_u64` | 64-bit addend combined with the 32-by-32-bit product. † |
 
 **LMX result type:** `xxh_u64`.
 
@@ -4496,7 +4464,7 @@ Source: [xxhash.h:6012](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memPtr` | `const_void_ptr` | — |
+| `memPtr` | `const_void_ptr` | Input address of the fixed-width integer bytes to load in the specified byte order. † |
 
 **LMX result type:** `xxh_u32`.
 
@@ -4516,8 +4484,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:2871](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2871)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_readBE32](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2871)
 
 
@@ -4528,7 +4494,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memPtr` | `const_void_ptr` | — |
+| `memPtr` | `const_void_ptr` | Input address of the fixed-width integer bytes to load in the specified byte order. † |
 
 **LMX result type:** `xxh_u64`.
 
@@ -4548,8 +4514,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:3436](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3436)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_readBE64](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3436)
 
 
@@ -4560,7 +4524,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memPtr` | `const_void_ptr` | — |
+| `memPtr` | `const_void_ptr` | Input address of the fixed-width integer bytes to load in the specified byte order. † |
 
 **LMX result type:** `xxh_u32`.
 
@@ -4594,8 +4558,8 @@ Source: [xxhash.h:2855](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `const_void_ptr` | — |
-| `align` | `XXH_alignment` | — |
+| `ptr` | `const_void_ptr` | Input address of the fixed-width integer bytes to load in the specified byte order. † |
+| `align` | `XXH_alignment` | Selector indicating whether the input address satisfies the native-load alignment requirement. † |
 
 **LMX result type:** `xxh_u32`.
 
@@ -4615,8 +4579,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:2893](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2893)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_readLE32_align](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2893)
 
 
@@ -4627,7 +4589,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memPtr` | `const_void_ptr` | — |
+| `memPtr` | `const_void_ptr` | Input address of the fixed-width integer bytes to load in the specified byte order. † |
 
 **LMX result type:** `xxh_u64`.
 
@@ -4659,8 +4621,8 @@ Source: [xxhash.h:3420](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `const_void_ptr` | — |
-| `align` | `XXH_alignment` | — |
+| `ptr` | `const_void_ptr` | Input address of the fixed-width integer bytes to load in the specified byte order. † |
+| `align` | `XXH_alignment` | Selector indicating whether the input address satisfies the native-load alignment requirement. † |
 
 **LMX result type:** `xxh_u64`.
 
@@ -4680,8 +4642,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:3462](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3462)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_readLE64_align](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3462)
 
 
@@ -4692,7 +4652,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `const_void_ptr` | — |
+| `ptr` | `const_void_ptr` | Input memory address from which the vector elements are loaded. † |
 
 **LMX result type:** `xxh_u64x2`.
 
@@ -4724,8 +4684,8 @@ Source: [xxhash.h:4318](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `xxh_u32x4` | — |
-| `b` | `xxh_u32x4` | — |
+| `a` | `xxh_u32x4` | Input vector supplying the even or odd 32-bit lanes selected by this multiplication. † |
+| `b` | `xxh_u32x4` | Input vector supplying the even or odd 32-bit lanes selected by this multiplication. † |
 
 **LMX result type:** `xxh_u64x2`.
 
@@ -4745,8 +4705,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:4355](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4355)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_vec_mule](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4355)
 
 
@@ -4757,8 +4715,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `xxh_u32x4` | — |
-| `b` | `xxh_u32x4` | — |
+| `a` | `xxh_u32x4` | Input vector supplying the even or odd 32-bit lanes selected by this multiplication. † |
+| `b` | `xxh_u32x4` | Input vector supplying the even or odd 32-bit lanes selected by this multiplication. † |
 
 **LMX result type:** `xxh_u64x2`.
 
@@ -4790,7 +4748,7 @@ Source: [xxhash.h:4348](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `val` | `xxh_u64x2` | — |
+| `val` | `xxh_u64x2` | Vector whose element byte order is reversed. † |
 
 **LMX result type:** `xxh_u64x2`.
 
@@ -4855,7 +4813,7 @@ Source: [xxhash.h:555](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `const_void_ptr` | — |
+| `ptr` | `const_void_ptr` | Input memory address from which the vector elements are loaded. † |
 
 **LMX result type:** `uint64x2_t`.
 
@@ -4896,9 +4854,9 @@ Source: [xxhash.h:4134](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `uint64x2_t` | — |
-| `lhs` | `uint32x4_t` | — |
-| `rhs` | `uint32x4_t` | — |
+| `acc` | `uint64x2_t` | 64-bit vector accumulator to which selected 32-bit lane products are added. † |
+| `lhs` | `uint32x4_t` | Input vector supplying the high or low lanes used as multiplication factors. † |
+| `rhs` | `uint32x4_t` | Input vector supplying the high or low lanes used as multiplication factors. † |
 
 **LMX result type:** `uint64x2_t`.
 
@@ -4930,9 +4888,9 @@ Source: [xxhash.h:4188](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `uint64x2_t` | — |
-| `lhs` | `uint32x4_t` | — |
-| `rhs` | `uint32x4_t` | — |
+| `acc` | `uint64x2_t` | 64-bit vector accumulator to which selected 32-bit lane products are added. † |
+| `lhs` | `uint32x4_t` | Input vector supplying the high or low lanes used as multiplication factors. † |
+| `rhs` | `uint32x4_t` | Input vector supplying the high or low lanes used as multiplication factors. † |
 
 **LMX result type:** `uint64x2_t`.
 
@@ -4969,7 +4927,7 @@ Source: [xxhash.h:4159](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dst` | `@` | Destination storage for the operation result. † |
-| `v64` | `xxh_u64` | — |
+| `v64` | `xxh_u64` | 64-bit value written to memory in little-endian byte order. † |
 
 ```c
 XXH_FORCE_INLINE void XXH_writeLE64 ( void * dst , xxh_u64 v64 )
@@ -4997,8 +4955,8 @@ Source: [xxhash.h:4987](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v64` | `xxh_u64` | — |
-| `shift` | `int` | — |
+| `v64` | `xxh_u64` | Input word combined by XOR with its shifted copy. † |
+| `shift` | `int` | Number of bits by which the input word is shifted before XOR. † |
 
 **LMX result type:** `XXH_CONSTF_xxh_u64`.
 

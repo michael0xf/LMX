@@ -543,7 +543,7 @@ Source: [aes.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `MBEDTLS_CHECK_RETURN_CRITICAL_int`.
 
@@ -1105,7 +1105,7 @@ Source: [aria.c:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -2718,7 +2718,7 @@ Source: [base64.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -2750,8 +2750,8 @@ Source: [base64.c:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `size_t` | — |
-| `size` | `size_t` | — |
+| `n` | `size_t` | Number of zero-initialized elements to allocate. † |
+| `size` | `size_t` | Size of one allocated element in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -3078,7 +3078,7 @@ Source: [camellia.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -3394,7 +3394,7 @@ Source: [ccm.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -3914,7 +3914,7 @@ Source: [chacha20.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -4321,7 +4321,7 @@ Source: [chachapoly.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -6475,7 +6475,7 @@ Source: [cipher.h:1062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -6911,7 +6911,7 @@ Source: [ctr_drbg.c:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -7899,7 +7899,7 @@ Source: [des.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `MBEDTLS_CHECK_RETURN_CRITICAL_int`.
 
@@ -8498,7 +8498,7 @@ Source: [dhm.c:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -10607,7 +10607,7 @@ Source: [ecjpake.c:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -11431,7 +11431,7 @@ Source: [ecp.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `grp` | `@const_mbedtls_ecp_group` | — |
+| `grp` | `@const_mbedtls_ecp_group` | Elliptic-curve group context holding the curve's domain parameters. † |
 
 **LMX result type:** `mbedtls_ecp_curve_type`.
 
@@ -11571,7 +11571,7 @@ Source: [ecp.c:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `grp` | `@mbedtls_ecp_group` | — |
+| `grp` | `@mbedtls_ecp_group` | Elliptic-curve group context holding the curve's domain parameters. † |
 
 ```c
 void mbedtls_ecp_group_init ( mbedtls_ecp_group * grp )
@@ -12530,7 +12530,7 @@ Source: [ecp.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -13342,7 +13342,7 @@ Source: [entropy.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -13381,7 +13381,7 @@ Source: [entropy.c:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -13612,7 +13612,7 @@ Source: [error.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Previously allocated memory block to release. † |
 
 ```c
 extern void mbedtls_free ( void * ptr )
@@ -13629,8 +13629,6 @@ crypto\mbedtls\mbedtls_free(input_ptr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [platform.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L149)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
@@ -13858,7 +13856,7 @@ Source: [gcm.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -14553,7 +14551,7 @@ Source: [hmac_drbg.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -15744,7 +15742,7 @@ Source: [md5.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -15983,7 +15981,7 @@ Source: [md.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mbedtls_md_context_t` | — |
+| `ctx` | `@mbedtls_md_context_t` | Message-digest context whose algorithm-specific state is initialized or released. † |
 
 ```c
 void mbedtls_md_free ( mbedtls_md_context_t * ctx )
@@ -16596,7 +16594,7 @@ Source: [md.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mbedtls_md_context_t` | — |
+| `ctx` | `@mbedtls_md_context_t` | Message-digest context whose algorithm-specific state is initialized or released. † |
 
 ```c
 void mbedtls_md_init ( mbedtls_md_context_t * ctx )
@@ -17082,7 +17080,7 @@ Source: [memory_buffer_alloc.h:100](https://github.com/michael0xf/LMX/blob/43981
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -18592,7 +18590,7 @@ Source: [bignum.c:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -19734,7 +19732,7 @@ Source: [nist_kw.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -21079,7 +21077,7 @@ Source: [pk.h:930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `const_mbedtls_pk_context` | — |
+| `pk` | `const_mbedtls_pk_context` | Generic public-key container from which the algorithm-specific key context is obtained. † |
 
 **LMX result type:** `@mbedtls_ecp_keypair`.
 
@@ -21852,7 +21850,7 @@ Source: [pk.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `const_mbedtls_pk_context` | — |
+| `pk` | `const_mbedtls_pk_context` | Generic public-key container from which the algorithm-specific key context is obtained. † |
 
 **LMX result type:** `@mbedtls_rsa_context`.
 
@@ -22870,7 +22868,7 @@ Source: [pkcs5.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -23110,10 +23108,10 @@ Source: [pkcs7.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@` | — |
-| `output` | `@uchar` | — |
-| `len` | `size_t` | — |
-| `olen` | `@size_t` | — |
+| `data` | `@` | Callback context slot retained for the entropy-source interface and unused by the standard platform implementation. † |
+| `output` | `@uchar` | Destination for bytes obtained from the platform entropy source. † |
+| `len` | `size_t` | Maximum number of entropy bytes requested. † |
+| `olen` | `@size_t` | Receives the number of entropy bytes actually written. † |
 
 **LMX result type:** `int`.
 
@@ -23532,7 +23530,7 @@ Source: [platform.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@uchar` | — |
+| `buf` | `@uchar` | Destination for random-seed bytes read from persistent storage. † |
 | `buf_len` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `int`.
@@ -23568,7 +23566,7 @@ Source: [platform.c:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@uchar` | — |
+| `buf` | `@uchar` | Random-seed bytes to save in persistent storage. † |
 | `buf_len` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `int`.
@@ -23639,8 +23637,8 @@ Source: [platform.c:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@char` | — |
-| `n` | `size_t` | — |
+| `s` | `@char` | Destination character buffer for the formatted output. † |
+| `n` | `size_t` | Destination capacity in bytes, including room for the terminating zero. † |
 | `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
@@ -23670,8 +23668,8 @@ Source: [platform.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@char` | — |
-| `n` | `size_t` | — |
+| `s` | `@char` | Destination character buffer for the formatted output. † |
+| `n` | `size_t` | Destination capacity in bytes, including room for the terminating zero. † |
 | `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
 | `arg` | `va_list` | Native variable-argument list used by this operation. † |
 
@@ -23913,7 +23911,7 @@ Source: [poly1305.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -24194,7 +24192,7 @@ Source: [psa_util.c:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stats` | `@mbedtls_psa_stats_t` | — |
+| `stats` | `@mbedtls_psa_stats_t` | Receives PSA keystore resource counts, including occupied key slots and persistent or external keys. † |
 
 ```c
 void mbedtls_psa_get_stats ( mbedtls_psa_stats_t * stats )
@@ -24605,7 +24603,7 @@ Source: [ripemd160.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -26221,7 +26219,7 @@ Source: [rsa.c:2582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -26547,7 +26545,7 @@ Source: [sha1.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -26666,7 +26664,7 @@ Source: [sha1.c:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -26890,7 +26888,7 @@ Source: [sha256.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -27045,7 +27043,7 @@ Source: [sha3.c:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -27204,7 +27202,7 @@ Source: [sha3.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -27489,7 +27487,7 @@ Source: [sha512.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verbose` | `int` | — |
+| `verbose` | `int` | Nonzero requests progress and result messages from the self-test. † |
 
 **LMX result type:** `int`.
 
@@ -27999,7 +27997,7 @@ Source: [ssl.h:2596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ciphersuite_id` | `int` | — |
+| `ciphersuite_id` | `int` | Numeric TLS cipher-suite identifier to look up. † |
 
 **LMX result type:** `@const_mbedtls_ssl_ciphersuite_t`.
 
@@ -28019,8 +28017,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ssl_ciphersuites.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L464)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 
@@ -28031,7 +28027,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ciphersuite_name` | `const_char_ptr` | — |
+| `ciphersuite_name` | `const_char_ptr` | Textual TLS cipher-suite name to look up. † |
 
 **LMX result type:** `@const_mbedtls_ssl_ciphersuite_t`.
 
@@ -28051,8 +28047,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ssl_ciphersuites.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L463)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 
@@ -28063,7 +28057,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_mbedtls_ssl_ciphersuite_t` | — |
+| `info` | `@const_mbedtls_ssl_ciphersuite_t` | Cipher-suite descriptor containing its identifier, name and algorithm selection. † |
 
 **LMX result type:** `size_t`.
 
@@ -28083,8 +28077,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ssl_ciphersuites.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L476)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 
@@ -28095,7 +28087,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_mbedtls_ssl_ciphersuite_t` | — |
+| `info` | `@const_mbedtls_ssl_ciphersuite_t` | Cipher-suite descriptor containing its identifier, name and algorithm selection. † |
 
 **LMX result type:** `int`.
 
@@ -28115,8 +28107,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ssl_ciphersuites.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L471)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 
@@ -28127,7 +28117,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_mbedtls_ssl_ciphersuite_t` | — |
+| `info` | `@const_mbedtls_ssl_ciphersuite_t` | Cipher-suite descriptor containing its identifier, name and algorithm selection. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -28146,8 +28136,6 @@ net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ssl_ciphersuites.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L466)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
@@ -31209,7 +31197,7 @@ Source: [ssl_tls.c:5089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mbedtls_ssl_cookie_ctx` | — |
+| `ctx` | `@mbedtls_ssl_cookie_ctx` | DTLS cookie context holding the secret used to create and verify client cookies. † |
 
 ```c
 void mbedtls_ssl_cookie_free ( mbedtls_ssl_cookie_ctx * ctx )
@@ -31239,7 +31227,7 @@ Source: [ssl_cookie.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mbedtls_ssl_cookie_ctx` | — |
+| `ctx` | `@mbedtls_ssl_cookie_ctx` | DTLS cookie context holding the secret used to create and verify client cookies. † |
 
 ```c
 void mbedtls_ssl_cookie_init ( mbedtls_ssl_cookie_ctx * ctx )
@@ -31303,9 +31291,9 @@ Source: [ssl_cookie.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mbedtls_ssl_cookie_ctx` | — |
-| `f_rng` | `@mbedtls_f_rng_t` | — |
-| `p_rng` | `@` | — |
+| `ctx` | `@mbedtls_ssl_cookie_ctx` | DTLS cookie context holding the secret used to create and verify client cookies. † |
+| `f_rng` | `@mbedtls_f_rng_t` | Random-byte callback used to generate the cookie-authentication key. † |
+| `p_rng` | `@` | Application context supplied to the random-byte callback. † |
 
 **LMX result type:** `int`.
 
@@ -32175,7 +32163,7 @@ Source: [ssl.h:5020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `profile` | `mbedtls_ssl_srtp_profile` | — |
+| `profile` | `mbedtls_ssl_srtp_profile` | DTLS-SRTP protection-profile identifier whose textual name is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -32194,8 +32182,6 @@ net\tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ssl.h:4330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4330)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
@@ -36058,7 +36044,7 @@ Source: [x509_crt.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mbedtls_x509_crt_restart_ctx` | — |
+| `ctx` | `@mbedtls_x509_crt_restart_ctx` | Restartable certificate-verification context retaining progress across interrupted elliptic-curve operations. † |
 
 ```c
 void mbedtls_x509_crt_restart_free ( mbedtls_x509_crt_restart_ctx * ctx )
@@ -36088,7 +36074,7 @@ Source: [x509_crt.c:3289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mbedtls_x509_crt_restart_ctx` | — |
+| `ctx` | `@mbedtls_x509_crt_restart_ctx` | Restartable certificate-verification context retaining progress across interrupted elliptic-curve operations. † |
 
 ```c
 void mbedtls_x509_crt_restart_init ( mbedtls_x509_crt_restart_ctx * ctx )
@@ -40859,7 +40845,7 @@ Source: [crypto.h:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `usage_flags` | `@psa_key_usage_t` | — |
+| `usage_flags` | `@psa_key_usage_t` | In/out key-usage mask: hash-signing or hash-verification permission adds the corresponding message permission. † |
 
 ```c
 static inline void psa_extend_key_usage_flags ( psa_key_usage_t * usage_flags )
@@ -40876,8 +40862,6 @@ crypto\mbedtls\psa_extend_key_usage_flags(input_usage_flags)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_struct.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_struct.h#L383)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 

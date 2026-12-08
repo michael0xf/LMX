@@ -65,8 +65,8 @@ Source: [dr_flac.h:877](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `p` | `@` | Memory allocated by this decoder library to release. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 ```c
 DRFLAC_API void drflac_free ( void * p , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -98,9 +98,9 @@ Source: [dr_flac.h:1201](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pIter` | `@drflac_cuesheet_track_iterator` | — |
-| `trackCount` | `drflac_uint32` | — |
-| `pTrackData` | `const_void_ptr` | — |
+| `pIter` | `@drflac_cuesheet_track_iterator` | CUESHEET iterator retaining the current track position and tracks still available. † |
+| `trackCount` | `drflac_uint32` | Number of CUESHEET track records available in the metadata block. † |
+| `pTrackData` | `const_void_ptr` | Encoded CUESHEET track data from the FLAC metadata block. † |
 
 ```c
 DRFLAC_API void drflac_init_cuesheet_track_iterator ( drflac_cuesheet_track_iterator * pIter , drflac_uint32 trackCount , const void * pTrackData )
@@ -130,9 +130,9 @@ Source: [dr_flac.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pIter` | `@drflac_vorbis_comment_iterator` | — |
-| `commentCount` | `drflac_uint32` | — |
-| `pComments` | `const_void_ptr` | — |
+| `pIter` | `@drflac_vorbis_comment_iterator` | Vorbis-comment iterator retaining the next comment position and remaining comment count. † |
+| `commentCount` | `drflac_uint32` | Number of Vorbis-comment records in the supplied metadata. † |
+| `pComments` | `const_void_ptr` | Encoded length-prefixed Vorbis-comment records from the FLAC metadata block. † |
 
 ```c
 DRFLAC_API void drflac_init_vorbis_comment_iterator ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 commentCount , const void * pComments )
@@ -162,8 +162,8 @@ Source: [dr_flac.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pIter` | `@drflac_cuesheet_track_iterator` | — |
-| `pCuesheetTrack` | `@drflac_cuesheet_track` | — |
+| `pIter` | `@drflac_cuesheet_track_iterator` | CUESHEET iterator retaining the current track position and tracks still available. † |
+| `pCuesheetTrack` | `@drflac_cuesheet_track` | Receives the next parsed CUESHEET track record, including its offset and index entries. † |
 
 **LMX result type:** `drflac_bool32`.
 
@@ -195,8 +195,8 @@ Source: [dr_flac.h:1261](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pIter` | `@drflac_vorbis_comment_iterator` | — |
-| `pCommentLengthOut` | `@drflac_uint32` | — |
+| `pIter` | `@drflac_vorbis_comment_iterator` | Vorbis-comment iterator retaining the next comment position and remaining comment count. † |
+| `pCommentLengthOut` | `@drflac_uint32` | Receives the byte length of the returned comment, which has no terminating zero byte. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -308,14 +308,14 @@ Source: [dr_flac.h:710](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | — |
-| `onSeek` | `drflac_seek_proc` | — |
-| `onTell` | `drflac_tell_proc` | — |
+| `onRead` | `drflac_read_proc` | Callback that reads encoded stream bytes and returns the number actually read. † |
+| `onSeek` | `drflac_seek_proc` | Callback that changes the byte position in the underlying stream. † |
+| `onTell` | `drflac_tell_proc` | Callback that reports the current byte position in the underlying stream. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
+| `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@float`.
 
@@ -347,14 +347,14 @@ Source: [dr_flac.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | — |
-| `onSeek` | `drflac_seek_proc` | — |
-| `onTell` | `drflac_tell_proc` | — |
+| `onRead` | `drflac_read_proc` | Callback that reads encoded stream bytes and returns the number actually read. † |
+| `onSeek` | `drflac_seek_proc` | Callback that changes the byte position in the underlying stream. † |
+| `onTell` | `drflac_tell_proc` | Callback that reports the current byte position in the underlying stream. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
+| `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac_int16`.
 
@@ -386,14 +386,14 @@ Source: [dr_flac.h:1175](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | — |
-| `onSeek` | `drflac_seek_proc` | — |
-| `onTell` | `drflac_tell_proc` | — |
+| `onRead` | `drflac_read_proc` | Callback that reads encoded stream bytes and returns the number actually read. † |
+| `onSeek` | `drflac_seek_proc` | Callback that changes the byte position in the underlying stream. † |
+| `onTell` | `drflac_tell_proc` | Callback that reports the current byte position in the underlying stream. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
+| `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac_int32`.
 
@@ -494,10 +494,10 @@ Source: [dr_flac.h:1014](https://github.com/mackron/dr_libs/blob/e381981afa52800
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
+| `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@float`.
 
@@ -530,10 +530,10 @@ Source: [dr_flac.h:1188](https://github.com/mackron/dr_libs/blob/e381981afa52800
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
+| `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac_int16`.
 
@@ -566,10 +566,10 @@ Source: [dr_flac.h:1185](https://github.com/mackron/dr_libs/blob/e381981afa52800
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
+| `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac_int32`.
 
@@ -601,8 +601,8 @@ Source: [dr_flac.h:1182](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFileName` | `const_wchar_t_ptr` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `pFileName` | `const_wchar_t_ptr` | Filesystem path of the encoded audio file as a wide-character string. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac`.
 
@@ -621,8 +621,6 @@ audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_flac.h:1050](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1050)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1050)
 
@@ -696,10 +694,10 @@ Source: [dr_flac.h:1052](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFileName` | `const_wchar_t_ptr` | — |
-| `onMeta` | `drflac_meta_proc` | — |
+| `pFileName` | `const_wchar_t_ptr` | Filesystem path of the encoded audio file as a wide-character string. † |
+| `onMeta` | `drflac_meta_proc` | Callback receiving the metadata records found while opening the stream. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac`.
 
@@ -787,12 +785,12 @@ Source: [dr_flac.h:1089](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Memory buffer containing the complete encoded audio stream to decode. † |
 | `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
+| `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@float`.
 
@@ -824,12 +822,12 @@ Source: [dr_flac.h:1198](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Memory buffer containing the complete encoded audio stream to decode. † |
 | `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
+| `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac_int16`.
 
@@ -861,12 +859,12 @@ Source: [dr_flac.h:1195](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Memory buffer containing the complete encoded audio stream to decode. † |
 | `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
+| `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac_int32`.
 
@@ -1122,13 +1120,13 @@ Source: [dr_flac.h:807](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | — |
-| `onSeek` | `drflac_seek_proc` | — |
-| `onTell` | `drflac_tell_proc` | — |
-| `onMeta` | `drflac_meta_proc` | — |
-| `container` | `drflac_container` | — |
+| `onRead` | `drflac_read_proc` | Callback that reads encoded stream bytes and returns the number actually read. † |
+| `onSeek` | `drflac_seek_proc` | Callback that changes the byte position in the underlying stream. † |
+| `onTell` | `drflac_tell_proc` | Callback that reports the current byte position in the underlying stream. † |
+| `onMeta` | `drflac_meta_proc` | Callback receiving the metadata records found while opening the stream. † |
+| `container` | `drflac_container` | Container format expected for headerless/recoverable FLAC input, such as native FLAC or Ogg encapsulation. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac`.
 
@@ -1373,9 +1371,9 @@ Source: [dr_flac.h:992](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMajor` | `@drflac_uint32` | — |
-| `pMinor` | `@drflac_uint32` | — |
-| `pRevision` | `@drflac_uint32` | — |
+| `pMajor` | `@drflac_uint32` | Receives the major component of the library version. † |
+| `pMinor` | `@drflac_uint32` | Receives the minor component of the library version. † |
+| `pRevision` | `@drflac_uint32` | Receives the revision component of the library version. † |
 
 ```c
 DRFLAC_API void drflac_version ( drflac_uint32 * pMajor , drflac_uint32 * pMinor , drflac_uint32 * pRevision )
@@ -1392,8 +1390,6 @@ audio\dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_flac.h:215](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L215)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_version](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L215)
 

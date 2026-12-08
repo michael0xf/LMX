@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `message` | `const_char_ptr` | — |
+| `message` | `const_char_ptr` | Диагностическое сообщение о неудачной проверке или остановке отладки. † |
 
 ```c
 void mpack_assert_fail ( const char * message )
@@ -51,7 +51,7 @@ document\binary\mpack\mpack_assert_fail(input_message)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `message` | `const_char_ptr` | — |
+| `message` | `const_char_ptr` | Диагностическое сообщение о неудачной проверке или остановке отладки. † |
 
 ```c
 void mpack_break_hit ( const char * message )
@@ -517,7 +517,7 @@ document\binary\mpack\mpack_done_str(input_reader)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | Тип контейнера или данных MessagePack, состояние открытия/закрытия которого отслеживается. † |
 
 ```c
 void mpack_done_type ( mpack_reader_t * reader , mpack_type_t type )
@@ -549,7 +549,7 @@ document\binary\mpack\mpack_done_type(input_reader input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | Код ошибки MPack для описания или записи в состояние ошибки объекта. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -619,10 +619,10 @@ document\binary\mpack\mpack_expect_array(input_reader)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `element_size` | `size_t` | — |
-| `max_count` | `uint32_t` | — |
-| `out_count` | `@uint32_t` | — |
-| `allow_nil` | `native_bool` | — |
+| `element_size` | `size_t` | Размер одного C-элемента выделяемого массива в байтах. † |
+| `max_count` | `uint32_t` | Максимальное допустимое число элементов массива. † |
+| `out_count` | `@uint32_t` | Принимает прочитанное число элементов массива; вариант с nil не содержит элементов контейнера. † |
+| `allow_nil` | `native_bool` | Разрешает MessagePack nil вместо массива. † |
 
 **Тип результата LMX:** `@`.
 
@@ -653,7 +653,7 @@ document\binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_s
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Число элементов массива, объявленное или требуемое для этого контейнера MessagePack. † |
 
 ```c
 void mpack_expect_array_match ( mpack_reader_t * reader , uint32_t count )
@@ -689,7 +689,7 @@ document\binary\mpack\mpack_expect_array_match(input_reader input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `max_count` | `uint32_t` | — |
+| `max_count` | `uint32_t` | Максимальное допустимое число элементов массива. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -729,8 +729,8 @@ document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `max_count` | `uint32_t` | — |
-| `count` | `@uint32_t` | — |
+| `max_count` | `uint32_t` | Максимальное допустимое число элементов массива. † |
+| `count` | `@uint32_t` | Принимает прочитанное число элементов массива; вариант с nil не содержит элементов контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -767,7 +767,7 @@ document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `@uint32_t` | — |
+| `count` | `@uint32_t` | Принимает прочитанное число элементов массива; вариант с nil не содержит элементов контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -806,8 +806,8 @@ document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `min_count` | `uint32_t` | — |
-| `max_count` | `uint32_t` | — |
+| `min_count` | `uint32_t` | Минимальное допустимое число элементов массива. † |
+| `max_count` | `uint32_t` | Максимальное допустимое число элементов массива. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -883,8 +883,8 @@ document\binary\mpack\mpack_expect_bin(input_reader)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `maxsize` | `size_t` | — |
-| `size` | `@size_t` | — |
+| `maxsize` | `size_t` | Предельный размер данных или выделяемой строки в байтах; для C-строки учитывается завершающий ноль. † |
+| `size` | `@size_t` | Принимает длину прочитанных данных в байтах. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -917,8 +917,8 @@ document\binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_si
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `buf` | `@char` | — |
-| `size` | `size_t` | — |
+| `buf` | `@char` | Буфер для прочитанных данных; варианты C-строк добавляют завершающий ноль. † |
+| `size` | `size_t` | Вместимость выходного буфера в байтах; варианты C-строк учитывают место для завершающего нуля. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -953,7 +953,7 @@ document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `maxsize` | `uint32_t` | — |
+| `maxsize` | `uint32_t` | Предельный размер данных или выделяемой строки в байтах; для C-строки учитывается завершающий ноль. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -990,7 +990,7 @@ document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Требуемая точная длина данных в байтах. † |
 
 ```c
 MPACK_INLINE void mpack_expect_bin_size ( mpack_reader_t * reader , uint32_t count )
@@ -1025,8 +1025,8 @@ document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `buf` | `@char` | — |
-| `size` | `uint32_t` | — |
+| `buf` | `@char` | Буфер для прочитанных данных; варианты C-строк добавляют завершающий ноль. † |
+| `size` | `uint32_t` | Требуемая точная длина двоичных данных в байтах; столько байтов записывается в buf. † |
 
 ```c
 void mpack_expect_bin_size_buf ( mpack_reader_t * reader , char * buf , uint32_t size )
@@ -1095,8 +1095,8 @@ document\binary\mpack\mpack_expect_bool(input_reader)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `buf` | `@char` | — |
-| `size` | `size_t` | — |
+| `buf` | `@char` | Буфер для прочитанных данных; варианты C-строк добавляют завершающий ноль. † |
+| `size` | `size_t` | Вместимость выходного буфера в байтах; варианты C-строк учитывают место для завершающего нуля. † |
 
 ```c
 void mpack_expect_cstr ( mpack_reader_t * reader , char * buf , size_t size )
@@ -1130,7 +1130,7 @@ document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `maxsize` | `size_t` | — |
+| `maxsize` | `size_t` | Предельный размер данных или выделяемой строки в байтах; для C-строки учитывается завершающий ноль. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1419,7 +1419,7 @@ document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `type` | `@int8_t` | — |
+| `type` | `@int8_t` | Принимает знаковый идентификатор типа расширения MessagePack. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1464,9 +1464,9 @@ document\binary\mpack\mpack_expect_ext(input_reader input_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `type` | `@int8_t` | — |
-| `maxsize` | `size_t` | — |
-| `size` | `@size_t` | — |
+| `type` | `@int8_t` | Принимает знаковый идентификатор типа расширения MessagePack. † |
+| `maxsize` | `size_t` | Предельный размер данных или выделяемой строки в байтах; для C-строки учитывается завершающий ноль. † |
+| `size` | `@size_t` | Принимает длину прочитанных данных в байтах. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1511,9 +1511,9 @@ document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsi
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `type` | `@int8_t` | — |
-| `buf` | `@char` | — |
-| `size` | `size_t` | — |
+| `type` | `@int8_t` | Принимает знаковый идентификатор типа расширения MessagePack. † |
+| `buf` | `@char` | Буфер для прочитанных данных; варианты C-строк добавляют завершающий ноль. † |
+| `size` | `size_t` | Вместимость выходного буфера в байтах; варианты C-строк учитывают место для завершающего нуля. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1558,8 +1558,8 @@ document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `type` | `@int8_t` | — |
-| `maxsize` | `uint32_t` | — |
+| `type` | `@int8_t` | Принимает знаковый идентификатор типа расширения MessagePack. † |
+| `maxsize` | `uint32_t` | Предельный размер данных или выделяемой строки в байтах; для C-строки учитывается завершающий ноль. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1606,8 +1606,8 @@ document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `type` | `@int8_t` | — |
-| `count` | `uint32_t` | — |
+| `type` | `@int8_t` | Принимает знаковый идентификатор типа расширения MessagePack. † |
+| `count` | `uint32_t` | Требуемая точная длина данных в байтах. † |
 
 ```c
 MPACK_INLINE void mpack_expect_ext_size ( mpack_reader_t * reader , int8_t * type , uint32_t count )
@@ -2507,7 +2507,7 @@ document\binary\mpack\mpack_expect_map(input_reader)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Число пар ключ–значение, объявленное или требуемое для этого контейнера MessagePack. † |
 
 ```c
 void mpack_expect_map_match ( mpack_reader_t * reader , uint32_t count )
@@ -2544,7 +2544,7 @@ document\binary\mpack\mpack_expect_map_match(input_reader input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `max_count` | `uint32_t` | — |
+| `max_count` | `uint32_t` | Максимальное допустимое число пар ключ–значение. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2585,8 +2585,8 @@ document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `max_count` | `uint32_t` | — |
-| `count` | `@uint32_t` | — |
+| `max_count` | `uint32_t` | Максимальное допустимое число пар ключ–значение. † |
+| `count` | `@uint32_t` | Принимает прочитанное число пар ключ–значение; вариант с nil не содержит элементов контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2625,7 +2625,7 @@ document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `@uint32_t` | — |
+| `count` | `@uint32_t` | Принимает прочитанное число пар ключ–значение; вариант с nil не содержит элементов контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2666,8 +2666,8 @@ document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `min_count` | `uint32_t` | — |
-| `max_count` | `uint32_t` | — |
+| `min_count` | `uint32_t` | Минимальное допустимое число пар ключ–значение. † |
+| `max_count` | `uint32_t` | Максимальное допустимое число пар ключ–значение. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2848,7 +2848,7 @@ document\binary\mpack\mpack_expect_str(input_reader)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `buf` | `@char` | — |
+| `buf` | `@char` | Буфер для прочитанных данных; варианты C-строк добавляют завершающий ноль. † |
 | `bufsize` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -2886,7 +2886,7 @@ document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Требуемая точная длина данных в байтах. † |
 
 ```c
 MPACK_INLINE void mpack_expect_str_length ( mpack_reader_t * reader , uint32_t count )
@@ -2922,7 +2922,7 @@ document\binary\mpack\mpack_expect_str_length(input_reader input_count)
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 ```c
 void mpack_expect_str_match ( mpack_reader_t * reader , const char * str , size_t length )
@@ -2955,7 +2955,7 @@ document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `maxsize` | `uint32_t` | — |
+| `maxsize` | `uint32_t` | Предельный размер данных или выделяемой строки в байтах; для C-строки учитывается завершающий ноль. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3725,7 +3725,7 @@ document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `buf` | `@char` | — |
+| `buf` | `@char` | Буфер для прочитанных данных; варианты C-строк добавляют завершающий ноль. † |
 | `bufsize` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -3768,8 +3768,8 @@ document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `buf` | `@char` | — |
-| `size` | `size_t` | — |
+| `buf` | `@char` | Буфер для прочитанных данных; варианты C-строк добавляют завершающий ноль. † |
+| `size` | `size_t` | Вместимость выходного буфера в байтах; варианты C-строк учитывают место для завершающего нуля. † |
 
 ```c
 void mpack_expect_utf8_cstr ( mpack_reader_t * reader , char * buf , size_t size )
@@ -3805,7 +3805,7 @@ document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `maxsize` | `size_t` | — |
+| `maxsize` | `size_t` | Предельный размер данных или выделяемой строки в байтах; для C-строки учитывается завершающий ноль. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -4032,7 +4032,7 @@ document\binary\mpack\mpack_finish_str(input_writer)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | Тип контейнера или данных MessagePack, состояние открытия/закрытия которого отслеживается. † |
 
 ```c
 MPACK_INLINE void mpack_finish_type ( mpack_writer_t * writer , mpack_type_t type )
@@ -4066,7 +4066,7 @@ document\binary\mpack\mpack_finish_type(input_writer input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Байты числового представления MessagePack для чтения. † |
 
 **Тип результата LMX:** `double`.
 
@@ -4086,8 +4086,6 @@ document\binary\mpack\mpack_load_double(input_p)
 
 Источник: [mpack-common.h:961](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L961)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L961)
 
 
@@ -4098,7 +4096,7 @@ document\binary\mpack\mpack_load_double(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Байты числового представления MessagePack для чтения. † |
 
 **Тип результата LMX:** `float`.
 
@@ -4118,8 +4116,6 @@ document\binary\mpack\mpack_load_float(input_p)
 
 Источник: [mpack-common.h:948](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L948)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L948)
 
 
@@ -4130,7 +4126,7 @@ document\binary\mpack\mpack_load_float(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Байты числового представления MessagePack для чтения. † |
 
 **Тип результата LMX:** `int16_t`.
 
@@ -4150,8 +4146,6 @@ document\binary\mpack\mpack_load_i16(input_p)
 
 Источник: [mpack-common.h:939](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L939)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_i16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L939)
 
 
@@ -4162,7 +4156,7 @@ document\binary\mpack\mpack_load_i16(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Байты числового представления MessagePack для чтения. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -4182,8 +4176,6 @@ document\binary\mpack\mpack_load_i32(input_p)
 
 Источник: [mpack-common.h:940](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L940)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_i32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L940)
 
 
@@ -4194,7 +4186,7 @@ document\binary\mpack\mpack_load_i32(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Байты числового представления MessagePack для чтения. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -4214,8 +4206,6 @@ document\binary\mpack\mpack_load_i64(input_p)
 
 Источник: [mpack-common.h:941](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L941)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_i64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L941)
 
 
@@ -4226,7 +4216,7 @@ document\binary\mpack\mpack_load_i64(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Байты числового представления MessagePack для чтения. † |
 
 **Тип результата LMX:** `int8_t`.
 
@@ -4246,8 +4236,6 @@ document\binary\mpack\mpack_load_i8(input_p)
 
 Источник: [mpack-common.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L938)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_i8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L938)
 
 
@@ -4258,7 +4246,7 @@ document\binary\mpack\mpack_load_i8(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Байты числового представления MessagePack для чтения. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -4278,8 +4266,6 @@ document\binary\mpack\mpack_load_u16(input_p)
 
 Источник: [mpack-common.h:851](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L851)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_u16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L851)
 
 
@@ -4290,7 +4276,7 @@ document\binary\mpack\mpack_load_u16(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Байты числового представления MessagePack для чтения. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -4310,8 +4296,6 @@ document\binary\mpack\mpack_load_u32(input_p)
 
 Источник: [mpack-common.h:862](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L862)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_u32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L862)
 
 
@@ -4322,7 +4306,7 @@ document\binary\mpack\mpack_load_u32(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Байты числового представления MessagePack для чтения. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -4342,8 +4326,6 @@ document\binary\mpack\mpack_load_u64(input_p)
 
 Источник: [mpack-common.h:875](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L875)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_u64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L875)
 
 
@@ -4354,7 +4336,7 @@ document\binary\mpack\mpack_load_u64(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Байты числового представления MessagePack для чтения. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -4388,9 +4370,9 @@ document\binary\mpack\mpack_load_u8(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const_void_ptr` | — |
-| `s2` | `const_void_ptr` | — |
-| `n` | `size_t` | — |
+| `s1` | `const_void_ptr` | Одна из двух областей байтов для лексикографического сравнения. † |
+| `s2` | `const_void_ptr` | Одна из двух областей байтов для лексикографического сравнения. † |
+| `n` | `size_t` | Число байтов для сравнения, копирования, перемещения или заполнения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4425,9 +4407,9 @@ document\binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `void_ptr_MPACK_RESTRICT` | — |
-| `s2` | `const_void_ptr_MPACK_RESTRICT` | — |
-| `n` | `size_t` | — |
+| `s1` | `void_ptr_MPACK_RESTRICT` | Область байтов назначения. † |
+| `s2` | `const_void_ptr_MPACK_RESTRICT` | Исходная область байтов. † |
+| `n` | `size_t` | Число байтов для сравнения, копирования, перемещения или заполнения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -4447,8 +4429,6 @@ document\binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
 
 Источник: [mpack-platform.h:1756](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1756)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: memcpy (связанная операция C)](https://devdocs.io/c/string/byte/memcpy) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
@@ -4459,9 +4439,9 @@ document\binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `@` | — |
-| `s2` | `const_void_ptr` | — |
-| `n` | `size_t` | — |
+| `s1` | `@` | Область байтов назначения. † |
+| `s2` | `const_void_ptr` | Исходная область байтов. † |
+| `n` | `size_t` | Число байтов для сравнения, копирования, перемещения или заполнения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -4481,8 +4461,6 @@ document\binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
 
 Источник: [mpack-platform.h:1762](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1762)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: memmove (связанная операция C)](https://devdocs.io/c/string/byte/memmove) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
@@ -4493,9 +4471,9 @@ document\binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@` | — |
-| `c` | `int` | — |
-| `n` | `size_t` | — |
+| `s` | `@` | Область байтов для заполнения. † |
+| `c` | `int` | Значение, преобразуемое в байт и повторяемое во всей области. † |
+| `n` | `size_t` | Число байтов для сравнения, копирования, перемещения или заполнения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -4515,8 +4493,6 @@ document\binary\mpack\mpack_memset(input_s input_c input_n)
 
 Источник: [mpack-platform.h:1768](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1768)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: memset (связанная операция C)](https://devdocs.io/c/string/byte/memset) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
@@ -4528,7 +4504,7 @@ document\binary\mpack\mpack_memset(input_s input_c input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
-| `data` | `@mpack_node_data_t` | — |
+| `data` | `@mpack_node_data_t` | Данные разобранного узла: тип MessagePack и скалярное значение либо ссылки на дочерние узлы. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -4561,7 +4537,7 @@ document\binary\mpack\mpack_node(input_tree input_data)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Индекс элемента массива, начиная с нуля. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -4812,7 +4788,7 @@ document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
-| `child` | `size_t` | — |
+| `child` | `size_t` | Смещение дочернего узла в данных потомков родительского узла. † |
 
 **Тип результата LMX:** `@mpack_node_data_t`.
 
@@ -5410,7 +5386,7 @@ document\binary\mpack\mpack_node_false(input_node)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | Код ошибки MPack для описания или записи в состояние ошибки объекта. † |
 
 ```c
 void mpack_node_flag_error ( mpack_node_t node , mpack_error_t error )
@@ -5786,7 +5762,7 @@ document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
-| `num` | `int64_t` | — |
+| `num` | `int64_t` | Целочисленный ключ для поиска в карте. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -5824,7 +5800,7 @@ document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Длина строкового ключа в байтах, без завершающего нуля. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -5861,7 +5837,7 @@ document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_len
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
-| `num` | `uint64_t` | — |
+| `num` | `uint64_t` | Целочисленный ключ для поиска в карте. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -6008,7 +5984,7 @@ document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
-| `num` | `int64_t` | — |
+| `num` | `int64_t` | Целочисленный ключ для поиска в карте. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -6047,7 +6023,7 @@ document\binary\mpack\mpack_node_map_int(input_node input_num)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
-| `num` | `int64_t` | — |
+| `num` | `int64_t` | Целочисленный ключ для поиска в карте. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -6086,7 +6062,7 @@ document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Индекс пары ключ–значение в карте, начиная с нуля. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -6124,7 +6100,7 @@ document\binary\mpack\mpack_node_map_key_at(input_node input_index)
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Длина строкового ключа в байтах, без завершающего нуля. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -6164,7 +6140,7 @@ document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Длина строкового ключа в байтах, без завершающего нуля. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -6203,7 +6179,7 @@ document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_len
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
-| `num` | `uint64_t` | — |
+| `num` | `uint64_t` | Целочисленный ключ для поиска в карте. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -6242,7 +6218,7 @@ document\binary\mpack\mpack_node_map_uint(input_node input_num)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
-| `num` | `uint64_t` | — |
+| `num` | `uint64_t` | Целочисленный ключ для поиска в карте. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -6281,7 +6257,7 @@ document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Индекс пары ключ–значение в карте, начиная с нуля. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -6414,7 +6390,7 @@ document\binary\mpack\mpack_node_print(input_node)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Буфер для сформированного диагностического текста. † |
 | `buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `buffer`. † |
 
 ```c
@@ -6450,8 +6426,8 @@ document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_b
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
-| `callback` | `mpack_print_callback_t` | — |
-| `context` | `@` | — |
+| `callback` | `mpack_print_callback_t` | Получает последовательные фрагменты сформированного диагностического текста. † |
+| `context` | `@` | Контекст приложения, передаваемый обработчику печати без изменений. † |
 
 ```c
 void mpack_node_print_to_callback ( mpack_node_t node , mpack_print_callback_t callback , void * context )
@@ -7141,8 +7117,8 @@ document\binary\mpack\mpack_peek_tag(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `data` | `const_char_ptr` | Данные MessagePack для разбора и вывода в диагностическом текстовом виде. † |
+| `len` | `size_t` | Длина входных данных MessagePack в байтах. † |
 
 ```c
 MPACK_INLINE void mpack_print ( const char * data , size_t len )
@@ -7174,9 +7150,9 @@ document\binary\mpack\mpack_print(input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `print` | `@mpack_print_t` | — |
-| `data` | `const_char_ptr` | — |
-| `count` | `size_t` | — |
+| `print` | `@mpack_print_t` | Состояние диагностической печати: текстовый буфер, обработчик и его контекст. † |
+| `data` | `const_char_ptr` | Байты диагностического текста для добавления или записи в файл. † |
+| `count` | `size_t` | Число байтов диагностического текста. † |
 
 ```c
 void mpack_print_append ( mpack_print_t * print , const char * data , size_t count )
@@ -7194,8 +7170,6 @@ document\binary\mpack\mpack_print_append(input_print input_data input_count)
 
 Источник: [mpack-common.h:728](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L728)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_print_append](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L728)
 
 
@@ -7206,7 +7180,7 @@ document\binary\mpack\mpack_print_append(input_print input_data input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `print` | `@mpack_print_t` | — |
+| `print` | `@mpack_print_t` | Состояние диагностической печати: текстовый буфер, обработчик и его контекст. † |
 | `cstr` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 ```c
@@ -7235,9 +7209,9 @@ document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_char_ptr` | — |
+| `data` | `const_char_ptr` | Данные MessagePack для разбора и вывода в диагностическом текстовом виде. † |
 | `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Буфер для сформированного диагностического текста. † |
 | `buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `buffer`. † |
 
 ```c
@@ -7272,10 +7246,10 @@ document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_char_ptr` | — |
-| `size` | `size_t` | — |
-| `callback` | `mpack_print_callback_t` | — |
-| `context` | `@` | — |
+| `data` | `const_char_ptr` | Данные MessagePack для разбора и вывода в диагностическом текстовом виде. † |
+| `size` | `size_t` | Длина входных данных MessagePack в байтах. † |
+| `callback` | `mpack_print_callback_t` | Получает последовательные фрагменты сформированного диагностического текста. † |
+| `context` | `@` | Контекст приложения, передаваемый обработчику печати без изменений. † |
 
 ```c
 void mpack_print_data_to_callback ( const char * data , size_t size , mpack_print_callback_t callback , void * context )
@@ -7309,8 +7283,8 @@ document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `data` | `const_char_ptr` | Данные MessagePack для разбора и вывода в диагностическом текстовом виде. † |
+| `len` | `size_t` | Длина входных данных MessagePack в байтах. † |
 | `file` | `@FILE` | Файловый поток C, используемый операцией. † |
 
 ```c
@@ -7341,8 +7315,8 @@ document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `data` | `const_char_ptr` | Данные MessagePack для разбора и вывода в диагностическом текстовом виде. † |
+| `len` | `size_t` | Длина входных данных MessagePack в байтах. † |
 
 ```c
 MPACK_INLINE void mpack_print_data_to_stdout ( const char * data , size_t len )
@@ -7372,9 +7346,9 @@ document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@` | — |
-| `data` | `const_char_ptr` | — |
-| `count` | `size_t` | — |
+| `context` | `@` | Поток FILE, в который записывается диагностический текст. † |
+| `data` | `const_char_ptr` | Байты диагностического текста для добавления или записи в файл. † |
+| `count` | `size_t` | Число байтов диагностического текста. † |
 
 ```c
 void mpack_print_file_callback ( void * context , const char * data , size_t count )
@@ -7392,8 +7366,6 @@ document\binary\mpack\mpack_print_file_callback(input_context input_data input_c
 
 Источник: [mpack-common.h:736](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L736)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_print_file_callback](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L736)
 
 
@@ -7404,7 +7376,7 @@ document\binary\mpack\mpack_print_file_callback(input_context input_data input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `print` | `@mpack_print_t` | — |
+| `print` | `@mpack_print_t` | Состояние диагностической печати: текстовый буфер, обработчик и его контекст. † |
 
 ```c
 void mpack_print_flush ( mpack_print_t * print )
@@ -7422,8 +7394,6 @@ document\binary\mpack\mpack_print_flush(input_print)
 
 Источник: [mpack-common.h:734](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L734)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_print_flush](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L734)
 
 
@@ -7435,8 +7405,8 @@ document\binary\mpack\mpack_print_flush(input_print)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `callback` | `mpack_print_callback_t` | — |
-| `context` | `@` | — |
+| `callback` | `mpack_print_callback_t` | Получает последовательные фрагменты сформированного диагностического текста. † |
+| `context` | `@` | Контекст приложения, передаваемый обработчику печати без изменений. † |
 
 ```c
 void mpack_print_stdfile_to_callback ( FILE * file , mpack_print_callback_t callback , void * context )
@@ -7505,7 +7475,7 @@ document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Число байтов данных для чтения, пропуска или проверки возможности чтения без копирования. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -7542,8 +7512,8 @@ document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `size_t` | — |
-| `null_terminated` | `native_bool` | — |
+| `count` | `size_t` | Число байтов данных для чтения, пропуска или проверки возможности чтения без копирования. † |
+| `null_terminated` | `native_bool` | Нужно ли выделить место и дописать нулевой байт после запрошенных данных. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -7576,7 +7546,7 @@ document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Число байтов данных для чтения, пропуска или проверки возможности чтения без копирования. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -7625,8 +7595,8 @@ document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `buf` | `@char` | — |
-| `buffer_size` | `size_t` | — |
+| `buf` | `@char` | Буфер для прочитанных данных; варианты C-строк добавляют завершающий ноль. † |
+| `buffer_size` | `size_t` | Вместимость выходного буфера в байтах; варианты C-строк учитывают место для завершающего нуля. † |
 | `byte_count` | `size_t` | Объём данных в байтах. † |
 
 ```c
@@ -7673,8 +7643,8 @@ document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `p` | `@char` | — |
-| `count` | `size_t` | — |
+| `p` | `@char` | Буфер для прочитанных данных; варианты C-строк добавляют завершающий ноль. † |
+| `count` | `size_t` | Число байтов данных для чтения, пропуска или проверки возможности чтения без копирования. † |
 
 ```c
 MPACK_INLINE void mpack_read_native ( mpack_reader_t * reader , char * p , size_t count )
@@ -7705,8 +7675,8 @@ document\binary\mpack\mpack_read_native(input_reader input_p input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `p` | `@char` | — |
-| `count` | `size_t` | — |
+| `p` | `@char` | Буфер для прочитанных данных; варианты C-строк добавляют завершающий ноль. † |
+| `count` | `size_t` | Число байтов данных для чтения, пропуска или проверки возможности чтения без копирования. † |
 
 ```c
 void mpack_read_native_straddle ( mpack_reader_t * reader , char * p , size_t count )
@@ -7782,7 +7752,7 @@ document\binary\mpack\mpack_read_tag(input_reader)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Длина в байтах данных расширения timestamp, уже полученная из его тега. † |
 
 **Тип результата LMX:** `mpack_timestamp_t`.
 
@@ -7823,7 +7793,7 @@ document\binary\mpack\mpack_read_timestamp(input_reader input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `p` | `@char` | — |
+| `p` | `@char` | Буфер для прочитанных данных; варианты C-строк добавляют завершающий ноль. † |
 | `byte_count` | `size_t` | Объём данных в байтах. † |
 
 ```c
@@ -7867,8 +7837,8 @@ document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `buf` | `@char` | — |
-| `buffer_size` | `size_t` | — |
+| `buf` | `@char` | Буфер для прочитанных данных; варианты C-строк добавляют завершающий ноль. † |
+| `buffer_size` | `size_t` | Вместимость выходного буфера в байтах; варианты C-строк учитывают место для завершающего нуля. † |
 | `byte_count` | `size_t` | Объём данных в байтах. † |
 
 ```c
@@ -7916,7 +7886,7 @@ document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_s
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Число байтов данных для чтения, пропуска или проверки возможности чтения без копирования. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -8042,7 +8012,7 @@ document\binary\mpack\mpack_reader_destroy(input_reader)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Минимальное число байтов, которое должно быть доступно в буфере чтения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -8075,7 +8045,7 @@ document\binary\mpack\mpack_reader_ensure(input_reader input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Минимальное число байтов, которое должно быть доступно в буфере чтения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -8140,7 +8110,7 @@ document\binary\mpack\mpack_reader_error(input_reader)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | Код ошибки MPack для описания или записи в состояние ошибки объекта. † |
 
 ```c
 void mpack_reader_flag_error ( mpack_reader_t * reader , mpack_error_t error )
@@ -8175,7 +8145,7 @@ document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | Код ошибки MPack для описания или записи в состояние ошибки объекта. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -8277,7 +8247,7 @@ document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | Код ошибки MPack для описания или записи в состояние ошибки объекта. † |
 
 ```c
 void mpack_reader_init_error ( mpack_reader_t * reader , mpack_error_t error )
@@ -8624,7 +8594,7 @@ document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Число байтов данных, прочитанных или записанных внутри открытого значения. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -8715,7 +8685,7 @@ document\binary\mpack\mpack_reader_track_peek_element(input_reader)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Число байтов данных, прочитанных или записанных внутри открытого значения. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -8745,9 +8715,9 @@ document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `old_ptr` | `@` | — |
-| `used_size` | `size_t` | — |
-| `new_size` | `size_t` | — |
+| `old_ptr` | `@` | Существующий блок памяти, используемые байты которого сохраняются при изменении размера. † |
+| `used_size` | `size_t` | Число значащих байтов, сохраняемых из старого блока. † |
+| `new_size` | `size_t` | Требуемый новый размер блока памяти в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -8767,8 +8737,6 @@ document\binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size
 
 Источник: [mpack-platform.h:1822](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1822)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
@@ -8779,7 +8747,7 @@ document\binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `uint64_t` | — |
+| `d` | `uint64_t` | Битовое представление binary64 для преобразования в binary32. † |
 
 **Тип результата LMX:** `float`.
 
@@ -8814,7 +8782,7 @@ document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Число байтов данных для чтения, пропуска или проверки возможности чтения без копирования. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -8853,7 +8821,7 @@ document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Число байтов данных для чтения, пропуска или проверки возможности чтения без копирования. † |
 
 ```c
 void mpack_skip_bytes ( mpack_reader_t * reader , size_t count )
@@ -8884,7 +8852,7 @@ document\binary\mpack\mpack_skip_bytes(input_reader input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Число элементов массива, объявленное или требуемое для этого контейнера MessagePack. † |
 
 ```c
 void mpack_start_array ( mpack_writer_t * writer , uint32_t count )
@@ -8922,7 +8890,7 @@ document\binary\mpack\mpack_start_array(input_writer input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 ```c
 void mpack_start_bin ( mpack_writer_t * writer , uint32_t count )
@@ -8953,8 +8921,8 @@ document\binary\mpack\mpack_start_bin(input_writer input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `exttype` | `int8_t` | — |
-| `count` | `uint32_t` | — |
+| `exttype` | `int8_t` | Знаковый идентификатор типа расширения, записываемый вместе с данными. † |
+| `count` | `uint32_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 ```c
 void mpack_start_ext ( mpack_writer_t * writer , int8_t exttype , uint32_t count )
@@ -8989,7 +8957,7 @@ document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Число пар ключ–значение, объявленное или требуемое для этого контейнера MessagePack. † |
 
 ```c
 void mpack_start_map ( mpack_writer_t * writer , uint32_t count )
@@ -9029,7 +8997,7 @@ document\binary\mpack\mpack_start_map(input_writer input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 ```c
 void mpack_start_str ( mpack_writer_t * writer , uint32_t count )
@@ -9063,8 +9031,8 @@ document\binary\mpack\mpack_start_str(input_writer input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@char` | — |
-| `value` | `double` | — |
+| `p` | `@char` | Буфер для кодируемого числового представления. † |
+| `value` | `double` | Числовое значение для кодирования в выходные байты. † |
 
 ```c
 MPACK_INLINE void mpack_store_double ( char * p , double value )
@@ -9082,8 +9050,6 @@ document\binary\mpack\mpack_store_double(input_p input_value)
 
 Источник: [mpack-common.h:986](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L986)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L986)
 
 
@@ -9094,8 +9060,8 @@ document\binary\mpack\mpack_store_double(input_p input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@char` | — |
-| `value` | `float` | — |
+| `p` | `@char` | Буфер для кодируемого числового представления. † |
+| `value` | `float` | Числовое значение для кодирования в выходные байты. † |
 
 ```c
 MPACK_INLINE void mpack_store_float ( char * p , float value )
@@ -9113,8 +9079,6 @@ document\binary\mpack\mpack_store_float(input_p input_value)
 
 Источник: [mpack-common.h:974](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L974)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L974)
 
 
@@ -9125,8 +9089,8 @@ document\binary\mpack\mpack_store_float(input_p input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `int16_t` | — |
+| `p` | `@char` | Буфер для кодируемого числового представления. † |
+| `val` | `int16_t` | Числовое значение для кодирования в выходные байты. † |
 
 ```c
 MPACK_INLINE void mpack_store_i16 ( char * p , int16_t val )
@@ -9144,8 +9108,6 @@ document\binary\mpack\mpack_store_i16(input_p input_val)
 
 Источник: [mpack-common.h:943](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L943)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_i16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L943)
 
 
@@ -9156,8 +9118,8 @@ document\binary\mpack\mpack_store_i16(input_p input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `int32_t` | — |
+| `p` | `@char` | Буфер для кодируемого числового представления. † |
+| `val` | `int32_t` | Числовое значение для кодирования в выходные байты. † |
 
 ```c
 MPACK_INLINE void mpack_store_i32 ( char * p , int32_t val )
@@ -9175,8 +9137,6 @@ document\binary\mpack\mpack_store_i32(input_p input_val)
 
 Источник: [mpack-common.h:944](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L944)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_i32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L944)
 
 
@@ -9187,8 +9147,8 @@ document\binary\mpack\mpack_store_i32(input_p input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `int64_t` | — |
+| `p` | `@char` | Буфер для кодируемого числового представления. † |
+| `val` | `int64_t` | Числовое значение для кодирования в выходные байты. † |
 
 ```c
 MPACK_INLINE void mpack_store_i64 ( char * p , int64_t val )
@@ -9206,8 +9166,6 @@ document\binary\mpack\mpack_store_i64(input_p input_val)
 
 Источник: [mpack-common.h:945](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L945)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_i64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L945)
 
 
@@ -9218,8 +9176,8 @@ document\binary\mpack\mpack_store_i64(input_p input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `int8_t` | — |
+| `p` | `@char` | Буфер для кодируемого числового представления. † |
+| `val` | `int8_t` | Числовое значение для кодирования в выходные байты. † |
 
 ```c
 MPACK_INLINE void mpack_store_i8 ( char * p , int8_t val )
@@ -9237,8 +9195,6 @@ document\binary\mpack\mpack_store_i8(input_p input_val)
 
 Источник: [mpack-common.h:942](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L942)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_i8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L942)
 
 
@@ -9249,8 +9205,8 @@ document\binary\mpack\mpack_store_i8(input_p input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `uint16_t` | — |
+| `p` | `@char` | Буфер для кодируемого числового представления. † |
+| `val` | `uint16_t` | Числовое значение для кодирования в выходные байты. † |
 
 ```c
 MPACK_INLINE void mpack_store_u16 ( char * p , uint16_t val )
@@ -9268,8 +9224,6 @@ document\binary\mpack\mpack_store_u16(input_p input_val)
 
 Источник: [mpack-common.h:897](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L897)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_u16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L897)
 
 
@@ -9280,8 +9234,8 @@ document\binary\mpack\mpack_store_u16(input_p input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `uint32_t` | — |
+| `p` | `@char` | Буфер для кодируемого числового представления. † |
+| `val` | `uint32_t` | Числовое значение для кодирования в выходные байты. † |
 
 ```c
 MPACK_INLINE void mpack_store_u32 ( char * p , uint32_t val )
@@ -9299,8 +9253,6 @@ document\binary\mpack\mpack_store_u32(input_p input_val)
 
 Источник: [mpack-common.h:908](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L908)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_u32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L908)
 
 
@@ -9311,8 +9263,8 @@ document\binary\mpack\mpack_store_u32(input_p input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `uint64_t` | — |
+| `p` | `@char` | Буфер для кодируемого числового представления. † |
+| `val` | `uint64_t` | Числовое значение для кодирования в выходные байты. † |
 
 ```c
 MPACK_INLINE void mpack_store_u64 ( char * p , uint64_t val )
@@ -9330,8 +9282,6 @@ document\binary\mpack\mpack_store_u64(input_p input_val)
 
 Источник: [mpack-common.h:921](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L921)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_u64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L921)
 
 
@@ -9342,8 +9292,8 @@ document\binary\mpack\mpack_store_u64(input_p input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `uint8_t` | — |
+| `p` | `@char` | Буфер для кодируемого числового представления. † |
+| `val` | `uint8_t` | Числовое значение для кодирования в выходные байты. † |
 
 ```c
 MPACK_INLINE void mpack_store_u8 ( char * p , uint8_t val )
@@ -9360,8 +9310,6 @@ document\binary\mpack\mpack_store_u8(input_p input_val)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:892](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L892)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_u8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L892)
 
@@ -9406,7 +9354,7 @@ document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Строка с завершающим нулём, длина которой измеряется в байтах. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -9426,8 +9374,6 @@ document\binary\mpack\mpack_strlen(input_s)
 
 Источник: [mpack-platform.h:1774](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1774)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: strlen (связанная операция C)](https://devdocs.io/c/string/byte/strlen) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
@@ -9438,7 +9384,7 @@ document\binary\mpack\mpack_strlen(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `int32_t` | — |
+| `count` | `int32_t` | Число элементов массива, объявленное или требуемое для этого контейнера MessagePack. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -9506,7 +9452,7 @@ document\binary\mpack\mpack_tag_array_count(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `int32_t` | — |
+| `length` | `int32_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -9574,7 +9520,7 @@ document\binary\mpack\mpack_tag_bin_length(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `native_bool` | — |
+| `value` | `native_bool` | Скалярное значение, помещаемое в новый тег MessagePack. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -9719,7 +9665,7 @@ document\binary\mpack\mpack_tag_cmp(input_left input_right)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tag` | `mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Буфер для сформированного диагностического текста. † |
 | `buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `buffer`. † |
 
 ```c
@@ -9753,9 +9699,9 @@ document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buff
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tag` | `mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Буфер для сформированного диагностического текста. † |
 | `buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `buffer`. † |
-| `prefix` | `const_char_ptr` | — |
+| `prefix` | `const_char_ptr` | Начальные байты двоичных данных или расширения для диагностического представления. † |
 | `prefix_size` | `size_t` | Длина или размер данных, на которые ссылается `prefix`. † |
 
 ```c
@@ -9790,7 +9736,7 @@ document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `double` | — |
+| `value` | `double` | Скалярное значение, помещаемое в новый тег MessagePack. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -9862,8 +9808,8 @@ document\binary\mpack\mpack_tag_equal(input_left input_right)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `exttype` | `int8_t` | — |
-| `length` | `int32_t` | — |
+| `exttype` | `int8_t` | Знаковый идентификатор типа расширения, записываемый вместе с данными. † |
+| `length` | `int32_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -10001,7 +9947,7 @@ document\binary\mpack\mpack_tag_false()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `float` | — |
+| `value` | `float` | Скалярное значение, помещаемое в новый тег MessagePack. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -10033,7 +9979,7 @@ document\binary\mpack\mpack_tag_float(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `int64_t` | — |
+| `value` | `int64_t` | Скалярное значение, помещаемое в новый тег MessagePack. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -10103,7 +10049,7 @@ document\binary\mpack\mpack_tag_int_value(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Число элементов массива, объявленное или требуемое для этого контейнера MessagePack. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -10135,7 +10081,7 @@ document\binary\mpack\mpack_tag_make_array(input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `uint32_t` | — |
+| `length` | `uint32_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -10199,8 +10145,8 @@ document\binary\mpack\mpack_tag_make_bool(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `exttype` | `int8_t` | — |
-| `length` | `uint32_t` | — |
+| `exttype` | `int8_t` | Знаковый идентификатор типа расширения, записываемый вместе с данными. † |
+| `length` | `uint32_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -10296,7 +10242,7 @@ document\binary\mpack\mpack_tag_make_int(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Число пар ключ–значение, объявленное или требуемое для этого контейнера MessagePack. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -10406,7 +10352,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_float ( float value ) MPACK_INLINE mpack
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `uint32_t` | — |
+| `length` | `uint32_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -10500,7 +10446,7 @@ document\binary\mpack\mpack_tag_make_uint(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `int32_t` | — |
+| `count` | `int32_t` | Число пар ключ–значение, объявленное или требуемое для этого контейнера MessagePack. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -10642,7 +10588,7 @@ MPACK_INLINE float mpack_tag_float_value ( mpack_tag_t * tag ) uint32_t mpack_ta
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `int32_t` | — |
+| `length` | `int32_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -10772,7 +10718,7 @@ document\binary\mpack\mpack_tag_type(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `uint64_t` | — |
+| `value` | `uint64_t` | Скалярное значение, помещаемое в новый тег MessagePack. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -10843,8 +10789,8 @@ document\binary\mpack\mpack_tag_uint_value(input_tag)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
-| `read` | `native_bool` | — |
-| `count` | `size_t` | — |
+| `read` | `native_bool` | True выбирает проверку чтения, false — проверку записи. † |
+| `count` | `size_t` | Число байтов данных, прочитанных или записанных внутри открытого значения. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -10905,7 +10851,7 @@ document\binary\mpack\mpack_track_check_empty(input_track)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
-| `cancel` | `native_bool` | — |
+| `cancel` | `native_bool` | Пропустить проверку незакрытых контейнеров при удалении состояния после отмены или предыдущей ошибки. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -10936,7 +10882,7 @@ document\binary\mpack\mpack_track_destroy(input_track input_cancel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
-| `read` | `native_bool` | — |
+| `read` | `native_bool` | True выбирает проверку чтения, false — проверку записи. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -11029,7 +10975,7 @@ document\binary\mpack\mpack_track_init(input_track)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
-| `read` | `native_bool` | — |
+| `read` | `native_bool` | True выбирает проверку чтения, false — проверку записи. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -11060,7 +11006,7 @@ document\binary\mpack\mpack_track_peek_element(input_track input_read)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | Тип контейнера или данных MessagePack, состояние открытия/закрытия которого отслеживается. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -11091,7 +11037,7 @@ document\binary\mpack\mpack_track_pop(input_track input_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | Тип контейнера или данных MessagePack, состояние открытия/закрытия которого отслеживается. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -11122,8 +11068,8 @@ document\binary\mpack\mpack_track_pop_builder(input_track input_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
-| `type` | `mpack_type_t` | — |
-| `count` | `uint32_t` | — |
+| `type` | `mpack_type_t` | Тип контейнера или данных MessagePack, состояние открытия/закрытия которого отслеживается. † |
+| `count` | `uint32_t` | Объявленное число элементов массива, пар карты или байтов данных в зависимости от type. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -11154,7 +11100,7 @@ document\binary\mpack\mpack_track_push(input_track input_type input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | Тип контейнера или данных MessagePack, состояние открытия/закрытия которого отслеживается. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -11187,8 +11133,8 @@ document\binary\mpack\mpack_track_push_builder(input_track input_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
-| `read` | `native_bool` | — |
-| `count` | `size_t` | — |
+| `read` | `native_bool` | True выбирает проверку чтения, false — проверку записи. † |
+| `count` | `size_t` | Число байтов данных, прочитанных или записанных внутри открытого значения. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -11318,7 +11264,7 @@ document\binary\mpack\mpack_tree_error(input_tree)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | Код ошибки MPack для описания или записи в состояние ошибки объекта. † |
 
 ```c
 void mpack_tree_flag_error ( mpack_tree_t * tree , mpack_error_t error )
@@ -11353,8 +11299,8 @@ document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
-| `data` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
+| `data` | `const_char_ptr` | Байты MessagePack, из которых будет разобрано дерево. † |
+| `length` | `size_t` | Длина входных данных дерева в байтах. † |
 
 ```c
 MPACK_INLINE void mpack_tree_init ( mpack_tree_t * tree , const char * data , size_t length )
@@ -11387,8 +11333,8 @@ document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
-| `data` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
+| `data` | `const_char_ptr` | Байты MessagePack, из которых будет разобрано дерево. † |
+| `length` | `size_t` | Длина входных данных дерева в байтах. † |
 
 ```c
 void mpack_tree_init_data ( mpack_tree_t * tree , const char * data , size_t length )
@@ -11425,7 +11371,7 @@ document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | Код ошибки MPack для описания или записи в состояние ошибки объекта. † |
 
 ```c
 void mpack_tree_init_error ( mpack_tree_t * tree , mpack_error_t error )
@@ -11524,9 +11470,9 @@ document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_m
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
-| `data` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
-| `node_pool` | `@mpack_node_data_t` | — |
+| `data` | `const_char_ptr` | Байты MessagePack, из которых будет разобрано дерево. † |
+| `length` | `size_t` | Длина входных данных дерева в байтах. † |
+| `node_pool` | `@mpack_node_data_t` | Предоставленный вызывающей стороной массив записей узлов для хранения разобранного дерева. † |
 | `node_pool_count` | `size_t` | Количество элементов `node_pool`. † |
 
 ```c
@@ -12003,7 +11949,7 @@ document\binary\mpack\mpack_tree_try_parse(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | Категория значения MessagePack, для которой требуется текстовое имя. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -12135,8 +12081,8 @@ document\binary\mpack\mpack_write(input_writer input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `data` | `const_char_ptr` | — |
-| `count` | `uint32_t` | — |
+| `data` | `const_char_ptr` | Байты данных для записи через writer MessagePack. † |
+| `count` | `uint32_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 ```c
 void mpack_write_bin ( mpack_writer_t * writer , const char * data , uint32_t count )
@@ -12202,8 +12148,8 @@ document\binary\mpack\mpack_write_bool(input_writer input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `data` | `const_char_ptr` | — |
-| `count` | `size_t` | — |
+| `data` | `const_char_ptr` | Байты данных для записи через writer MessagePack. † |
+| `count` | `size_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 ```c
 void mpack_write_bytes ( mpack_writer_t * writer , const char * data , size_t count )
@@ -12350,9 +12296,9 @@ document\binary\mpack\mpack_write_double(input_writer input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `exttype` | `int8_t` | — |
-| `data` | `const_char_ptr` | — |
-| `count` | `uint32_t` | — |
+| `exttype` | `int8_t` | Знаковый идентификатор типа расширения, записываемый вместе с данными. † |
+| `data` | `const_char_ptr` | Байты данных для записи через writer MessagePack. † |
+| `count` | `uint32_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 ```c
 void mpack_write_ext ( mpack_writer_t * writer , int8_t exttype , const char * data , uint32_t count )
@@ -12607,7 +12553,7 @@ document\binary\mpack\mpack_write_int(input_writer input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Строковый ключ с завершающим нулём, записываемый перед соответствующим значением. † |
 | `value` | `int8_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
@@ -12669,7 +12615,7 @@ document\binary\mpack\mpack_write_nil(input_writer)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `data` | `const_char_ptr` | — |
+| `data` | `const_char_ptr` | Готовый объект в кодировке MessagePack для прямого копирования в выходной поток. † |
 | `bytes` | `size_t` | Объём данных в байтах. † |
 
 ```c
@@ -12701,7 +12647,7 @@ document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_byt
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `raw_value` | `uint64_t` | — |
+| `raw_value` | `uint64_t` | Битовое представление числа IEEE для записи без преобразования через C-число с плавающей точкой. † |
 
 ```c
 void mpack_write_raw_double ( mpack_writer_t * writer , uint64_t raw_value )
@@ -12732,7 +12678,7 @@ document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `raw_value` | `uint32_t` | — |
+| `raw_value` | `uint32_t` | Битовое представление числа IEEE для записи без преобразования через C-число с плавающей точкой. † |
 
 ```c
 void mpack_write_raw_float ( mpack_writer_t * writer , uint32_t raw_value )
@@ -12764,7 +12710,7 @@ document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `length` | `uint32_t` | — |
+| `length` | `uint32_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 ```c
 void mpack_write_str ( mpack_writer_t * writer , const char * str , uint32_t length )
@@ -12911,7 +12857,7 @@ document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `timestamp` | `mpack_timestamp_t` | — |
+| `timestamp` | `mpack_timestamp_t` | Временная отметка с секундами и наносекундами для кодирования. † |
 
 ```c
 MPACK_INLINE void mpack_write_timestamp_struct ( mpack_writer_t * writer , mpack_timestamp_t timestamp )
@@ -13130,7 +13076,7 @@ document\binary\mpack\mpack_write_uint(input_writer input_value)
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `length` | `uint32_t` | — |
+| `length` | `uint32_t` | Длина данных или сравниваемой строки в байтах, без завершающего нуля C-строки. † |
 
 ```c
 void mpack_write_utf8 ( mpack_writer_t * writer , const char * str , uint32_t length )
@@ -13450,7 +13396,7 @@ document\binary\mpack\mpack_writer_error(input_writer)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | Код ошибки MPack для описания или записи в состояние ошибки объекта. † |
 
 ```c
 void mpack_writer_flag_error ( mpack_writer_t * writer , mpack_error_t error )
@@ -13560,7 +13506,7 @@ document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | Код ошибки MPack для описания или записи в состояние ошибки объекта. † |
 
 ```c
 void mpack_writer_init_error ( mpack_writer_t * writer , mpack_error_t error )
@@ -13871,7 +13817,7 @@ document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `version` | `mpack_version_t` | — |
+| `version` | `mpack_version_t` | Версия формата MessagePack, определяющая способы кодирования при записи. † |
 
 ```c
 MPACK_INLINE void mpack_writer_set_version ( mpack_writer_t * writer , mpack_version_t version )
@@ -13906,7 +13852,7 @@ document\binary\mpack\mpack_writer_set_version(input_writer input_version)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Число байтов данных, прочитанных или записанных внутри открытого значения. † |
 
 ```c
 void mpack_writer_track_bytes ( mpack_writer_t * writer , size_t count )
@@ -13935,7 +13881,7 @@ document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | Тип контейнера или данных MessagePack, состояние открытия/закрытия которого отслеживается. † |
 
 ```c
 void mpack_writer_track_pop ( mpack_writer_t * writer , mpack_type_t type )
@@ -13964,7 +13910,7 @@ document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | Тип контейнера или данных MessagePack, состояние открытия/закрытия которого отслеживается. † |
 
 ```c
 void mpack_writer_track_pop_builder ( mpack_writer_t * writer , mpack_type_t type )
@@ -13993,8 +13939,8 @@ document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `type` | `mpack_type_t` | — |
-| `count` | `uint32_t` | — |
+| `type` | `mpack_type_t` | Тип контейнера или данных MessagePack, состояние открытия/закрытия которого отслеживается. † |
+| `count` | `uint32_t` | Объявленное число элементов массива, пар карты или байтов данных в зависимости от type. † |
 
 ```c
 void mpack_writer_track_push ( mpack_writer_t * writer , mpack_type_t type , uint32_t count )
@@ -14023,7 +13969,7 @@ document\binary\mpack\mpack_writer_track_push(input_writer input_type input_coun
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | Тип контейнера или данных MessagePack, состояние открытия/закрытия которого отслеживается. † |
 
 ```c
 void mpack_writer_track_push_builder ( mpack_writer_t * writer , mpack_type_t type )

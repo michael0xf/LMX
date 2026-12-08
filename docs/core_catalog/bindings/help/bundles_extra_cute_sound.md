@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `cs_error_t` | — |
+| `error` | `cs_error_t` | Audio-library error code whose explanatory text is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -35,8 +35,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L196)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -47,7 +45,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `@cs_audio_source_t` | — |
+| `audio` | `@cs_audio_source_t` | Loaded PCM audio source containing sample data, channel layout and sample rate. † |
 
 ```c
 void cs_free_audio_source ( cs_audio_source_t * audio )
@@ -65,8 +63,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L241)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -77,7 +73,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `@const_cs_audio_source_t` | — |
+| `audio` | `@const_cs_audio_source_t` | Loaded PCM audio source containing sample data, channel layout and sample rate. † |
 
 **LMX result type:** `int`.
 
@@ -96,8 +92,6 @@ audio\cute_sound\cs_get_channel_count(input_audio)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_sound.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L272)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -181,7 +175,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `@const_cs_audio_source_t` | — |
+| `audio` | `@const_cs_audio_source_t` | Loaded PCM audio source containing sample data, channel layout and sample rate. † |
 
 **LMX result type:** `int`.
 
@@ -201,8 +195,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L271)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -213,7 +205,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `@const_cs_audio_source_t` | — |
+| `audio` | `@const_cs_audio_source_t` | Loaded PCM audio source containing sample data, channel layout and sample rate. † |
 
 **LMX result type:** `int`.
 
@@ -233,8 +225,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L270)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -245,8 +235,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `play_frequency_in_Hz` | `uint` | — |
-| `user_allocator_context` | `@` | — |
+| `play_frequency_in_Hz` | `uint` | Output playback sample rate in hertz. † |
+| `user_allocator_context` | `@` | Custom context forwarded to the application's audio-memory allocator. † |
 
 **LMX result type:** `cs_error_t`.
 
@@ -279,7 +269,7 @@ Source: [cute_sound.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `err` | `@cs_error_t` | — |
+| `err` | `@cs_error_t` | Receives the error code explaining why audio loading failed. † |
 
 **LMX result type:** `@cs_audio_source_t`.
 
@@ -311,8 +301,8 @@ Source: [cute_sound.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `@SDL_RWops` | — |
-| `err` | `@cs_error_t` | — |
+| `rw` | `@SDL_RWops` | SDL input-stream object used to read the encoded audio file. † |
+| `err` | `@cs_error_t` | Receives the error code explaining why audio loading failed. † |
 
 **LMX result type:** `@cs_audio_source_t`.
 
@@ -345,7 +335,7 @@ Source: [cute_sound.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `err` | `@cs_error_t` | — |
+| `err` | `@cs_error_t` | Receives the error code explaining why audio loading failed. † |
 
 **LMX result type:** `@cs_audio_source_t`.
 
@@ -387,8 +377,8 @@ Source: [cute_sound.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@SDL_RWops` | — |
-| `err` | `@cs_error_t` | — |
+| `context` | `@SDL_RWops` | SDL input-stream object used to read the encoded audio file. † |
+| `err` | `@cs_error_t` | Receives the error code explaining why audio loading failed. † |
 
 **LMX result type:** `@cs_audio_source_t`.
 
@@ -420,8 +410,8 @@ Source: [cute_sound.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `@cs_audio_source_t` | — |
-| `cross_fade_time` | `float` | — |
+| `audio` | `@cs_audio_source_t` | Loaded PCM audio source containing sample data, channel layout and sample rate. † |
+| `cross_fade_time` | `float` | Duration in seconds of overlapping fade-out of the old music and fade-in of the new music. † |
 
 ```c
 void cs_music_crossfade ( cs_audio_source_t * audio , float cross_fade_time )
@@ -438,8 +428,6 @@ audio\cute_sound\cs_music_crossfade(input_audio input_cross_fade_time)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_sound.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L285)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -497,8 +485,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `@cs_audio_source_t` | — |
-| `fade_in_time` | `float` | — |
+| `audio` | `@cs_audio_source_t` | Loaded PCM audio source containing sample data, channel layout and sample rate. † |
+| `fade_in_time` | `float` | Duration in seconds of the fade from silence to the music volume. † |
 
 ```c
 void cs_music_play ( cs_audio_source_t * audio , float fade_in_time )
@@ -515,8 +503,6 @@ audio\cute_sound\cs_music_play(input_audio input_fade_in_time)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_sound.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L277)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -550,7 +536,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `true_to_loop` | `native_bool` | — |
+| `true_to_loop` | `native_bool` | True repeats the audio after its end, and false plays it once. † |
 
 ```c
 void cs_music_set_loop ( bool true_to_loop )
@@ -568,8 +554,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L283)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -580,7 +564,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pitch` | `float` | — |
+| `pitch` | `float` | Playback-rate multiplier controlling pitch, with 1 preserving the original rate. † |
 
 ```c
 void cs_music_set_pitch ( float pitch )
@@ -598,8 +582,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L282)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -610,7 +592,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `time_in_seconds` | `double` | — |
+| `time_in_seconds` | `double` | Playback position in seconds from the start of the sound. † |
 
 **LMX result type:** `cs_error_t`.
 
@@ -630,8 +612,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L287)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -642,7 +622,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `volume_0_to_1` | `float` | — |
+| `volume_0_to_1` | `float` | Linear volume level from 0 for silence to 1 for full volume. † |
 
 ```c
 void cs_music_set_volume ( float volume_0_to_1 )
@@ -660,8 +640,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L281)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -672,7 +650,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fade_out_time` | `float` | — |
+| `fade_out_time` | `float` | Duration in seconds of the fade from the current music volume to silence. † |
 
 ```c
 void cs_music_stop ( float fade_out_time )
@@ -690,8 +668,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L278)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -702,9 +678,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `@cs_audio_source_t` | — |
-| `fade_out_time` | `float` | — |
-| `fade_in_time` | `float` | — |
+| `audio` | `@cs_audio_source_t` | Loaded PCM audio source containing sample data, channel layout and sample rate. † |
+| `fade_out_time` | `float` | Duration in seconds of the fade from the current music volume to silence. † |
+| `fade_in_time` | `float` | Duration in seconds of the fade from silence to the music volume. † |
 
 ```c
 void cs_music_switch_to ( cs_audio_source_t * audio , float fade_out_time , float fade_in_time )
@@ -722,8 +698,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L284)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -734,8 +708,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `on_finish` | `cs_on_music_finished_callback_on_finish_callback` | — |
-| `udata` | `@` | — |
+| `on_finish` | `cs_on_music_finished_callback_on_finish_callback` | Callback invoked by the mixer when the current music finishes. † |
+| `udata` | `@` | Application context passed to the sound-completion callback. † |
 
 ```c
 void cs_on_music_finished_callback ( void ( * on_finish ) ( void * ) , void * udata )
@@ -765,8 +739,8 @@ Source: [cute_sound.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `on_finish` | `cs_on_sound_finished_callback_on_finish_callback` | — |
-| `udata` | `@` | — |
+| `on_finish` | `cs_on_sound_finished_callback_on_finish_callback` | Callback invoked by the mixer with the identifier of a sound that has finished. † |
+| `udata` | `@` | Application context passed to the sound-completion callback. † |
 
 ```c
 void cs_on_sound_finished_callback ( void ( * on_finish ) ( cs_playing_sound_t , void * ) , void * udata )
@@ -796,8 +770,8 @@ Source: [cute_sound.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `@cs_audio_source_t` | — |
-| `params` | `cs_sound_params_t` | — |
+| `audio` | `@cs_audio_source_t` | Loaded PCM audio source containing sample data, channel layout and sample rate. † |
+| `params` | `cs_sound_params_t` | Initial sound settings: pause and loop flags, volume, pan, pitch and start time in seconds. † |
 
 **LMX result type:** `cs_playing_sound_t`.
 
@@ -817,8 +791,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L307)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -829,9 +801,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memory` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `err` | `@cs_error_t` | — |
+| `memory` | `const_void_ptr` | Memory containing the encoded Ogg or WAV audio file. † |
+| `size` | `size_t` | Length of the encoded audio buffer in bytes. † |
+| `err` | `@cs_error_t` | Receives the error code explaining why audio loading failed. † |
 
 **LMX result type:** `@cs_audio_source_t`.
 
@@ -863,9 +835,9 @@ Source: [cute_sound.h:1795](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memory` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `err` | `@cs_error_t` | — |
+| `memory` | `const_void_ptr` | Memory containing the encoded Ogg or WAV audio file. † |
+| `size` | `size_t` | Length of the encoded audio buffer in bytes. † |
+| `err` | `@cs_error_t` | Receives the error code explaining why audio loading failed. † |
 
 **LMX result type:** `@cs_audio_source_t`.
 
@@ -885,8 +857,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L240)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -897,7 +867,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@` | — |
+| `ctx` | `@` | Audio-library context containing the active mixer and playback state. † |
 
 ```c
 void cs_set_context_ptr ( void * ctx )
@@ -915,8 +885,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L219)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -927,7 +895,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@` | — |
+| `context` | `@` | Audio-library context containing the active mixer and playback state. † |
 
 ```c
 void cs_set_global_context ( void * context )
@@ -945,8 +913,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L345)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -957,7 +923,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pan_0_to_1` | `float` | — |
+| `pan_0_to_1` | `float` | Stereo position from 0 at the left speaker to 1 at the right, with 0.5 centred. † |
 
 ```c
 void cs_set_global_pan ( float pan_0_to_1 )
@@ -975,8 +941,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L212)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -987,7 +951,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `true_for_paused` | `native_bool` | — |
+| `true_for_paused` | `native_bool` | True pauses playback and false allows it to continue. † |
 
 ```c
 void cs_set_global_pause ( bool true_for_paused )
@@ -1005,8 +969,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L213)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1017,7 +979,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `user_allocator_context` | `@` | — |
+| `user_allocator_context` | `@` | Custom context forwarded to the application's audio-memory allocator. † |
 
 ```c
 void cs_set_global_user_allocator_context ( void * user_allocator_context )
@@ -1035,8 +997,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L348)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1047,7 +1007,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `volume_0_to_1` | `float` | — |
+| `volume_0_to_1` | `float` | Linear volume level from 0 for silence to 1 for full volume. † |
 
 ```c
 void cs_set_global_volume ( float volume_0_to_1 )
@@ -1065,8 +1025,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L211)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1077,7 +1035,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `volume_0_to_1` | `float` | — |
+| `volume_0_to_1` | `float` | Linear volume level from 0 for silence to 1 for full volume. † |
 
 ```c
 void cs_set_playing_sounds_volume ( float volume_0_to_1 )
@@ -1094,8 +1052,6 @@ audio\cute_sound\cs_set_playing_sounds_volume(input_volume_0_to_1)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_sound.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L338)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -1129,7 +1085,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1149,8 +1105,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L325)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1161,7 +1115,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1181,8 +1135,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L324)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1193,7 +1145,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
 
 **LMX result type:** `float`.
 
@@ -1213,8 +1165,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L328)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1225,7 +1175,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
 
 **LMX result type:** `float`.
 
@@ -1245,8 +1195,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L327)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1257,7 +1205,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
 
 **LMX result type:** `double`.
 
@@ -1277,8 +1225,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L329)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1289,7 +1235,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
 
 **LMX result type:** `float`.
 
@@ -1309,8 +1255,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L326)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1321,7 +1265,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1340,8 +1284,6 @@ audio\cute_sound\cs_sound_is_active(input_sound)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_sound.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L323)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -1377,8 +1319,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
-| `true_for_looped` | `native_bool` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
+| `true_for_looped` | `native_bool` | True repeats the audio after its end, and false plays it once. † |
 
 ```c
 void cs_sound_set_is_looped ( cs_playing_sound_t sound , bool true_for_looped )
@@ -1396,8 +1338,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L331)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1408,8 +1348,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
-| `true_for_paused` | `native_bool` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
+| `true_for_paused` | `native_bool` | True pauses playback and false allows it to continue. † |
 
 ```c
 void cs_sound_set_is_paused ( cs_playing_sound_t sound , bool true_for_paused )
@@ -1427,8 +1367,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L330)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1439,8 +1377,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
-| `pan_0_to_1` | `float` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
+| `pan_0_to_1` | `float` | Stereo position from 0 at the left speaker to 1 at the right, with 0.5 centred. † |
 
 ```c
 void cs_sound_set_pan ( cs_playing_sound_t sound , float pan_0_to_1 )
@@ -1458,8 +1396,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L333)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1470,8 +1406,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
-| `pitch` | `float` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
+| `pitch` | `float` | Playback-rate multiplier controlling pitch, with 1 preserving the original rate. † |
 
 ```c
 void cs_sound_set_pitch ( cs_playing_sound_t sound , float pitch )
@@ -1489,8 +1425,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L334)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1501,8 +1435,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
-| `time_in_seconds` | `double` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
+| `time_in_seconds` | `double` | Playback position in seconds from the start of the sound. † |
 
 **LMX result type:** `cs_error_t`.
 
@@ -1522,8 +1456,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L335)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1534,8 +1466,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
-| `volume_0_to_1` | `float` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
+| `volume_0_to_1` | `float` | Linear volume level from 0 for silence to 1 for full volume. † |
 
 ```c
 void cs_sound_set_volume ( cs_playing_sound_t sound , float volume_0_to_1 )
@@ -1553,8 +1485,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sound.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L332)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1565,7 +1495,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | Identifier of a particular playing sound instance, distinct from the reusable audio source. † |
 
 ```c
 void cs_sound_stop ( cs_playing_sound_t sound )
@@ -1582,8 +1512,6 @@ audio\cute_sound\cs_sound_stop(input_sound)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_sound.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L336)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -1617,7 +1545,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dt` | `float` | — |
+| `dt` | `float` | Elapsed time in seconds since the previous update, used to advance music fades and transitions. † |
 
 ```c
 void cs_update ( float dt )

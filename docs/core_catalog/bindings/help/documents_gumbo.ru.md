@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `@const_GumboOptions` | — |
+| `options` | `@const_GumboOptions` | Настройки разборщика HTML, включая согласованные обработчики памяти для создания и уничтожения. † |
 | `output` | `@GumboOutput` | Результат HTML-разборщика с деревом документа и сообщёнными ошибками. † |
 
 ```c
@@ -61,8 +61,8 @@ document\markup\gumbo\gumbo_destroy_output(input_options input_output)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attrs` | `@const_GumboVector` | — |
-| `name` | `const_char_ptr` | — |
+| `attrs` | `@const_GumboVector` | Вектор указателей атрибутов просматриваемого элемента HTML. † |
+| `name` | `const_char_ptr` | Имя искомого атрибута HTML. † |
 
 **Тип результата LMX:** `@GumboAttribute`.
 
@@ -94,7 +94,7 @@ document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tagname` | `@const_GumboStringPiece` | — |
+| `tagname` | `@const_GumboStringPiece` | Исходный ограниченный текст имени тега SVG для приведения к каноническому регистру. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -126,7 +126,7 @@ document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `GumboTag` | — |
+| `tag` | `GumboTag` | Перечисление распознанного тега HTML, каноническое имя которого запрашивается. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -158,7 +158,7 @@ document\markup\gumbo\gumbo_normalized_tagname(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_char_ptr` | — |
+| `buffer` | `const_char_ptr` | Входной текст HTML для разбора в дерево документа. † |
 
 **Тип результата LMX:** `@GumboOutput`.
 
@@ -192,8 +192,8 @@ document\markup\gumbo\gumbo_parse(input_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `@const_GumboOptions` | — |
-| `buffer` | `const_char_ptr` | — |
+| `options` | `@const_GumboOptions` | Настройки разборщика HTML, включая согласованные обработчики памяти для создания и уничтожения. † |
+| `buffer` | `const_char_ptr` | Входной текст HTML для разбора в дерево документа. † |
 | `buffer_length` | `size_t` | Длина или размер данных, на которые ссылается `buffer`. † |
 
 **Тип результата LMX:** `@GumboOutput`.
@@ -245,8 +245,8 @@ document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `@const_GumboStringPiece` | — |
-| `str2` | `@const_GumboStringPiece` | — |
+| `str1` | `@const_GumboStringPiece` | Один из двух ограниченных строковых фрагментов, сравниваемых на равенство. † |
+| `str2` | `@const_GumboStringPiece` | Один из двух ограниченных строковых фрагментов, сравниваемых на равенство. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -278,8 +278,8 @@ document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `@const_GumboStringPiece` | — |
-| `str2` | `@const_GumboStringPiece` | — |
+| `str1` | `@const_GumboStringPiece` | Один из двух ограниченных строковых фрагментов, сравниваемых на равенство. † |
+| `str2` | `@const_GumboStringPiece` | Один из двух ограниченных строковых фрагментов, сравниваемых на равенство. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -311,7 +311,7 @@ document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tagname` | `const_char_ptr` | — |
+| `tagname` | `const_char_ptr` | Текст имени тега для сопоставления перечислению распознанного тега HTML. † |
 
 **Тип результата LMX:** `GumboTag`.
 
@@ -343,7 +343,7 @@ document\markup\gumbo\gumbo_tag_enum(input_tagname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `@GumboStringPiece` | — |
+| `text` | `@GumboStringPiece` | Входной и выходной диапазон источника, сужаемый от исходной разметки до имени тега. † |
 
 ```c
 void gumbo_tag_from_original_text ( GumboStringPiece * text )
@@ -373,8 +373,8 @@ document\markup\gumbo\gumbo_tag_from_original_text(input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tagname` | `const_char_ptr` | — |
-| `length` | `uint` | — |
+| `tagname` | `const_char_ptr` | Текст имени тега для сопоставления перечислению распознанного тега HTML. † |
+| `length` | `uint` | Длина имени тега в байтах. † |
 
 **Тип результата LMX:** `GumboTag`.
 
@@ -394,8 +394,6 @@ document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
 
 Источник: [gumbo.h:205](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L205)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_tagn_enum](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L205)
 
 
@@ -406,8 +404,8 @@ document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `@GumboVector` | — |
-| `element` | `const_void_ptr` | — |
+| `vector` | `@GumboVector` | Вектор указателей, в котором ищется адрес элемента. † |
+| `element` | `const_void_ptr` | Адрес элемента для поиска по равенству указателей. † |
 
 **Тип результата LMX:** `int`.
 

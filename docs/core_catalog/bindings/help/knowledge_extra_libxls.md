@@ -15,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
-| `pWB` | `@xlsWorkBook` | — |
+| `s` | `const_char_ptr` | Encoded source string bytes to convert to the requested output encoding. † |
+| `len` | `size_t` | Number of accessible source bytes, including any string header consumed by get_string. † |
+| `pWB` | `@xlsWorkBook` | Workbook state holding BIFF version, text encodings, shared strings, sheets and formatting tables. † |
 
 **LMX result type:** `@char`.
 
@@ -49,10 +49,10 @@ Source: [xlstool.c:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
-| `is2` | `BYTE` | — |
-| `pWB` | `@xlsWorkBook` | — |
+| `s` | `const_char_ptr` | BIFF string record beginning with its encoded length and format fields. † |
+| `len` | `size_t` | Number of accessible source bytes, including any string header consumed by get_string. † |
+| `is2` | `BYTE` | Nonzero selects a two-byte string-length field; zero selects a one-byte length field. † |
+| `pWB` | `@xlsWorkBook` | Workbook state holding BIFF version, text encodings, shared strings, sheets and formatting tables. † |
 
 **LMX result type:** `@char`.
 
@@ -84,8 +84,8 @@ Source: [xlstool.c:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `s` | `const_char_ptr` | Encoded source string bytes to convert to the requested output encoding. † |
+| `len` | `size_t` | Number of accessible source bytes, including any string header consumed by get_string. † |
 
 **LMX result type:** `@char`.
 
@@ -117,9 +117,9 @@ Source: [xlstool.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
-| `pWB` | `@xlsWorkBook` | — |
+| `s` | `const_char_ptr` | Encoded source string bytes to convert to the requested output encoding. † |
+| `len` | `size_t` | Number of accessible source bytes, including any string header consumed by get_string. † |
+| `pWB` | `@xlsWorkBook` | Workbook state holding BIFF version, text encodings, shared strings, sheets and formatting tables. † |
 
 **LMX result type:** `@char`.
 
@@ -181,7 +181,7 @@ Source: [xlstool.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `debug` | `int` | — |
+| `debug` | `int` | Diagnostic verbosity level assigned to the library's debug output. † |
 
 **LMX result type:** `int`.
 
@@ -201,8 +201,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xls.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L69)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -213,9 +211,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWS` | `@xlsWorkSheet` | — |
-| `cellRow` | `WORD` | — |
-| `cellCol` | `WORD` | — |
+| `pWS` | `@xlsWorkSheet` | Worksheet state containing row, column and cell records linked to its workbook. † |
+| `cellRow` | `WORD` | Zero-based worksheet row index. † |
+| `cellCol` | `WORD` | Zero-based worksheet column index. † |
 
 **LMX result type:** `@xlsCell`.
 
@@ -235,8 +233,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xls.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L94)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -247,7 +243,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | Workbook state holding BIFF version, text encodings, shared strings, sheets and formatting tables. † |
 
 ```c
 void xls_close_WB ( xlsWorkBook * pWB )
@@ -265,8 +261,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xls.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L80)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -277,7 +271,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWS` | `@xlsWorkSheet` | — |
+| `pWS` | `@xlsWorkSheet` | Worksheet state containing row, column and cell records linked to its workbook. † |
 
 ```c
 void xls_close_WS ( xlsWorkSheet * pWS )
@@ -295,8 +289,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xls.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L87)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -307,7 +299,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSI` | `@xlsSummaryInfo` | — |
+| `pSI` | `@xlsSummaryInfo` | Loaded document summary properties, including author, title and related metadata, to release. † |
 
 ```c
 void xls_close_summaryInfo ( xlsSummaryInfo * pSI )
@@ -325,8 +317,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xls.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L90)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -337,7 +327,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | Workbook state holding BIFF version, text encodings, shared strings, sheets and formatting tables. † |
 
 **LMX result type:** `@char`.
 
@@ -357,8 +347,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xlstool.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -369,8 +357,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `color` | `const_WORD` | — |
-| `def` | `WORD` | — |
+| `color` | `const_WORD` | Workbook palette color index to resolve. † |
+| `def` | `WORD` | Default palette index used when the requested index is outside the ordinary palette. † |
 
 **LMX result type:** `DWORD`.
 
@@ -390,8 +378,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xlstool.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L46)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -402,7 +388,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `xls_error_t` | — |
+| `code` | `xls_error_t` | Library error code whose readable explanation is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -421,8 +407,6 @@ document\sheet\libxls\xls_getError(input_code)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xls.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L67)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
@@ -464,8 +448,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
-| `num` | `int` | — |
+| `pWB` | `@xlsWorkBook` | Workbook state holding BIFF version, text encodings, shared strings, sheets and formatting tables. † |
+| `num` | `int` | Zero-based index of the worksheet to open within the workbook. † |
 
 **LMX result type:** `@xlsWorkSheet`.
 
@@ -485,8 +469,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xls.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L86)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -497,9 +479,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
-| `cell` | `@struct_st_cell_data` | — |
-| `label` | `@BYTE` | — |
+| `pWB` | `@xlsWorkBook` | Workbook state holding BIFF version, text encodings, shared strings, sheets and formatting tables. † |
+| `cell` | `@struct_st_cell_data` | Parsed cell record carrying the cell kind, numeric value and formatting index. † |
+| `label` | `@BYTE` | Encoded BIFF label payload or shared-string index used for string-valued cell records. † |
 
 **LMX result type:** `@char`.
 
@@ -519,8 +501,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xlstool.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -531,8 +511,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `const_char_ptr` | — |
-| `charset` | `const_char_ptr` | — |
+| `file` | `const_char_ptr` | Path of the binary XLS workbook to open. † |
+| `charset` | `const_char_ptr` | Requested output character encoding for decoded workbook strings, normally UTF-8. † |
 
 **LMX result type:** `@xlsWorkBook`.
 
@@ -564,10 +544,10 @@ Source: [xls.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uchar_ptr` | — |
+| `data` | `const_uchar_ptr` | In-memory bytes of the binary XLS workbook to open. † |
 | `data_len` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `charset` | `const_char_ptr` | — |
-| `outError` | `@xls_error_t` | — |
+| `charset` | `const_char_ptr` | Requested output character encoding for decoded workbook strings, normally UTF-8. † |
+| `outError` | `@xls_error_t` | Optional destination for the workbook-opening error code. † |
 
 **LMX result type:** `@xlsWorkBook`.
 
@@ -597,9 +577,9 @@ Source: [xls.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `const_char_ptr` | — |
+| `file` | `const_char_ptr` | Path of the binary XLS workbook to open. † |
 | `charset` | `const_char_ptr` | convert 16bit strings within the spread sheet to this 8-bit encoding (UTF-8 default) |
-| `outError` | `@xls_error_t` | — |
+| `outError` | `@xls_error_t` | Optional destination for the workbook-opening error code. † |
 
 **LMX result type:** `@xlsWorkBook`.
 
@@ -631,7 +611,7 @@ Source: [xls.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | Workbook state holding BIFF version, text encodings, shared strings, sheets and formatting tables. † |
 
 **LMX result type:** `xls_error_t`.
 
@@ -651,8 +631,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xls.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L72)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -663,7 +641,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWS` | `@xlsWorkSheet` | — |
+| `pWS` | `@xlsWorkSheet` | Worksheet state containing row, column and cell records linked to its workbook. † |
 
 **LMX result type:** `xls_error_t`.
 
@@ -683,8 +661,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xls.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L73)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -695,8 +671,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWS` | `@xlsWorkSheet` | — |
-| `cellRow` | `WORD` | — |
+| `pWS` | `@xlsWorkSheet` | Worksheet state containing row, column and cell records linked to its workbook. † |
+| `cellRow` | `WORD` | Zero-based worksheet row index. † |
 
 **LMX result type:** `@xlsRow`.
 
@@ -728,7 +704,7 @@ Source: [xls.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handler` | `xls_formula_handler` | — |
+| `handler` | `xls_formula_handler` | Application callback receiving formula records during worksheet parsing. † |
 
 ```c
 void xls_set_formula_hander ( xls_formula_handler handler )
@@ -746,8 +722,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xls.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L70)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -758,7 +732,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bof` | `@BOF` | — |
+| `bof` | `@BOF` | BIFF record header whose identifier and payload size are printed. † |
 
 ```c
 void xls_showBOF ( BOF * bof )
@@ -776,8 +750,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xlstool.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -788,7 +760,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | Workbook state holding BIFF version, text encodings, shared strings, sheets and formatting tables. † |
 
 ```c
 void xls_showBookInfo ( xlsWorkBook * pWB )
@@ -806,8 +778,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xlstool.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -818,7 +788,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `@struct_st_cell_data` | — |
+| `cell` | `@struct_st_cell_data` | Parsed cell record whose coordinates, value and format information are printed. † |
 
 ```c
 void xls_showCell ( struct st_cell_data * cell )
@@ -836,8 +806,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xlstool.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -848,7 +816,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `@struct_st_colinfo_data` | — |
+| `col` | `@struct_st_colinfo_data` | Column-format record whose span, width and formatting information are printed. † |
 
 ```c
 void xls_showColinfo ( struct st_colinfo_data * col )
@@ -866,8 +834,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xlstool.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -878,7 +844,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@struct_st_font_data` | — |
+| `font` | `@struct_st_font_data` | Workbook font record whose name and appearance attributes are printed. † |
 
 ```c
 void xls_showFont ( struct st_font_data * font )
@@ -896,8 +862,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xlstool.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -908,7 +872,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `format` | `@struct_st_format_data` | — |
+| `format` | `@struct_st_format_data` | Number-format record whose identifier and format string are printed. † |
 
 ```c
 void xls_showFormat ( struct st_format_data * format )
@@ -926,8 +890,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xlstool.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -938,7 +900,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `row` | `@struct_st_row_data` | — |
+| `row` | `@struct_st_row_data` | Worksheet row record whose bounds and row attributes are printed. † |
 
 ```c
 void xls_showROW ( struct st_row_data * row )
@@ -956,8 +918,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xlstool.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -968,7 +928,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xf` | `@XF8` | — |
+| `xf` | `@XF8` | BIFF extended-format record containing font, number-format and cell-style attributes to print. † |
 
 ```c
 void xls_showXF ( XF8 * xf )
@@ -986,8 +946,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xlstool.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
@@ -998,7 +956,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | Workbook state holding BIFF version, text encodings, shared strings, sheets and formatting tables. † |
 
 **LMX result type:** `@xlsSummaryInfo`.
 

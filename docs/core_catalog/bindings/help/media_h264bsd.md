@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `i32` | — |
+| `a` | `i32` | Signed integer whose absolute value is requested. † |
 
 **LMX result type:** `i32`.
 
@@ -35,8 +35,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h264bsd_util.h:178](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L178)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: abs (related C operation)](https://devdocs.io/c/numeric/math/abs) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
 
@@ -47,9 +45,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `i32` | — |
-| `y` | `i32` | — |
-| `z` | `i32` | — |
+| `x` | `i32` | Lower bound of the permitted value interval. † |
+| `y` | `i32` | Upper bound of the permitted value interval. † |
+| `z` | `i32` | Value to clamp between the lower and upper bounds. † |
 
 **LMX result type:** `i32`.
 
@@ -69,8 +67,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h264bsd_util.h:179](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L179)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
 
@@ -82,8 +78,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStorage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
-| `ppsId` | `u32` | — |
-| `isIdr` | `u32` | — |
+| `ppsId` | `u32` | Picture-parameter-set identifier selecting the PPS and its associated sequence parameters. † |
+| `isIdr` | `u32` | Flag indicating an instantaneous-decoder-refresh picture that resets reference-picture dependencies. † |
 
 **LMX result type:** `u32`.
 
@@ -208,9 +204,9 @@ Source: [h264bsd_dpb.c:863](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `nuNext` | `@nalUnit_t` | — |
+| `nuNext` | `@nalUnit_t` | Parsed NAL header of the next unit, used to determine whether a new access unit begins. † |
 | `storage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
-| `accessUnitBoundaryFlag` | `@u32` | — |
+| `accessUnitBoundaryFlag` | `@u32` | Receives whether the next NAL unit begins a new access unit. † |
 
 **LMX result type:** `u32`.
 
@@ -274,9 +270,9 @@ Source: [h264bsd_storage.c:591](https://github.com/oneam/h264bsd/blob/42bcb5d753
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
 | `pSeqParamSet` | `@seqParamSet_t` | H.264 sequence parameter set. † |
-| `nalUnitType` | `nalUnitType_e` | — |
-| `picOrderPresentFlag` | `u32` | — |
-| `deltaPicOrderCnt` | `@i32` | — |
+| `nalUnitType` | `nalUnitType_e` | NAL-unit category controlling which slice-header fields are present. † |
+| `picOrderPresentFlag` | `u32` | Picture-parameter-set flag controlling the presence of the second picture-order-count delta. † |
+| `deltaPicOrderCnt` | `@i32` | Receives the picture-order-count delta values peeked from the slice header. † |
 
 **LMX result type:** `u32`.
 
@@ -331,8 +327,8 @@ Source: [h264bsd_slice_header.c:1132](https://github.com/oneam/h264bsd/blob/42bc
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
 | `pSeqParamSet` | `@seqParamSet_t` | H.264 sequence parameter set. † |
-| `nalUnitType` | `nalUnitType_e` | — |
-| `deltaPicOrderCntBottom` | `@i32` | — |
+| `nalUnitType` | `nalUnitType_e` | NAL-unit category controlling which slice-header fields are present. † |
+| `deltaPicOrderCntBottom` | `@i32` | Receives the bottom-field picture-order-count delta from the slice header. † |
 
 **LMX result type:** `u32`.
 
@@ -384,8 +380,8 @@ Source: [h264bsd_slice_header.c:1027](https://github.com/oneam/h264bsd/blob/42bc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `maxFrameNum` | `u32` | — |
-| `frameNum` | `@u32` | — |
+| `maxFrameNum` | `u32` | Frame-number modulus defining the coded frame-number range and wraparound. † |
+| `frameNum` | `@u32` | Receives the frame number peeked from the slice header. † |
 
 **LMX result type:** `u32`.
 
@@ -436,9 +432,9 @@ Source: [h264bsd_slice_header.c:768](https://github.com/oneam/h264bsd/blob/42bcb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dpb` | `@dpbStorage_t` | Decoded-picture buffer holding reference and output pictures. † |
-| `frameNum` | `u32` | — |
-| `isRefPic` | `u32` | — |
-| `gapsAllowed` | `u32` | — |
+| `frameNum` | `u32` | Current frame number checked for a gap relative to prior reference pictures. † |
+| `isRefPic` | `u32` | Flag indicating whether the current picture is used as a reference. † |
+| `gapsAllowed` | `u32` | Sequence-parameter flag permitting missing frame numbers. † |
 
 **LMX result type:** `u32`.
 
@@ -495,9 +491,9 @@ Source: [h264bsd_dpb.c:1216](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `maxFrameNum` | `u32` | — |
-| `nalUnitType` | `nalUnitType_e` | — |
-| `idrPicId` | `@u32` | — |
+| `maxFrameNum` | `u32` | Frame-number modulus defining the coded frame-number range and wraparound. † |
+| `nalUnitType` | `nalUnitType_e` | NAL-unit category controlling which slice-header fields are present. † |
+| `idrPicId` | `@u32` | Receives the instantaneous-decoder-refresh picture identifier from the slice header. † |
 
 **LMX result type:** `u32`.
 
@@ -550,8 +546,8 @@ Source: [h264bsd_slice_header.c:842](https://github.com/oneam/h264bsd/blob/42bcb
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
 | `pSeqParamSet` | `@seqParamSet_t` | H.264 sequence parameter set. † |
-| `nalUnitType` | `nalUnitType_e` | — |
-| `picOrderCntLsb` | `@u32` | — |
+| `nalUnitType` | `nalUnitType_e` | NAL-unit category controlling which slice-header fields are present. † |
+| `picOrderCntLsb` | `@u32` | Receives the coded least-significant part of the picture-order count. † |
 
 **LMX result type:** `u32`.
 
@@ -603,7 +599,7 @@ Source: [h264bsd_slice_header.c:927](https://github.com/oneam/h264bsd/blob/42bcb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `ppsId` | `@u32` | — |
+| `ppsId` | `@u32` | Receives the picture-parameter-set identifier referenced by the slice. † |
 
 **LMX result type:** `u32`.
 
@@ -652,11 +648,11 @@ Source: [h264bsd_slice_header.c:709](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `noOutputOfPriorPicsFlag` | `@u32` | — |
+| `noOutputOfPriorPicsFlag` | `@u32` | Receives the flag suppressing output of pictures preceding the refresh picture. † |
 | `pStrmData` | `@const_strmData_t` | H.264 bitstream reader state and current bit position. † |
 | `pSeqParamSet` | `@const_seqParamSet_t` | H.264 sequence parameter set. † |
 | `pPicParamSet` | `@const_picParamSet_t` | H.264 picture parameter set. † |
-| `nalUnitType` | `nalUnitType_e` | — |
+| `nalUnitType` | `nalUnitType_e` | NAL-unit category controlling which slice-header fields are present. † |
 
 **LMX result type:** `u32`.
 
@@ -691,8 +687,8 @@ Source: [h264bsd_slice_header.c:1399](https://github.com/oneam/h264bsd/blob/42bc
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
 | `pSeqParamSet` | `@seqParamSet_t` | H.264 sequence parameter set. † |
 | `pPicParamSet` | `@picParamSet_t` | H.264 picture parameter set. † |
-| `nalUnitType` | `nalUnitType_e` | — |
-| `redundantPicCnt` | `@u32` | — |
+| `nalUnitType` | `nalUnitType_e` | NAL-unit category controlling which slice-header fields are present. † |
+| `redundantPicCnt` | `@u32` | Receives the redundant-picture count from the slice header. † |
 
 **LMX result type:** `u32`.
 
@@ -787,8 +783,8 @@ Source: [h264bsd_decoder.c:847](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMbLayer` | `@macroblockLayer_t` | — |
-| `size` | `u32` | — |
+| `pMbLayer` | `@macroblockLayer_t` | Macroblock-layer records whose per-block decoding data is cleared. † |
+| `size` | `u32` | Number of bytes in the macroblock-layer memory region to clear. † |
 
 **LMX result type:** `u32`.
 
@@ -807,8 +803,6 @@ video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [h264bsd_macroblock_layer.h:208](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L208)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
@@ -869,7 +863,7 @@ Source: [h264bsd_seq_param_set.c:492](https://github.com/oneam/h264bsd/blob/42bc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStorage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
-| `sliceGroupChangeCycle` | `u32` | — |
+| `sliceGroupChangeCycle` | `u32` | Slice-group change-cycle value controlling the current dynamic slice-group map. † |
 
 ```c
 void h264bsdComputeSliceGroupMap ( storage_t * pStorage , u32 sliceGroupChangeCycle )
@@ -916,7 +910,7 @@ Source: [h264bsd_storage.c:556](https://github.com/oneam/h264bsd/blob/42bcb5d753
 |---|---|---|
 | `pStorage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
 | `currImage` | `@image_t` | Decoded H.264 image planes and dimensions. † |
-| `sliceType` | `u32` | — |
+| `sliceType` | `u32` | Coded slice category selecting intra/inter decoding or concealment behaviour. † |
 
 **LMX result type:** `u32`.
 
@@ -1006,9 +1000,9 @@ Source: [h264bsd_conceal.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `data` | `@u8` | — |
+| `width` | `u32` | Width in pixels of the source YCbCr image. † |
+| `height` | `u32` | Height in pixels of the source YCbCr image. † |
+| `data` | `@u8` | Decoded planar YCbCr 4:2:0 samples to convert to the requested packed colour format. † |
 | `pOutput` | `@u32` | Storage for the result produced by the operation. † |
 
 ```c
@@ -1059,9 +1053,9 @@ Source: [h264bsd_decoder.c:1219](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `data` | `@u8` | — |
+| `width` | `u32` | Width in pixels of the source YCbCr image. † |
+| `height` | `u32` | Height in pixels of the source YCbCr image. † |
+| `data` | `@u8` | Decoded planar YCbCr 4:2:0 samples to convert to the requested packed colour format. † |
 | `pOutput` | `@u32` | Storage for the result produced by the operation. † |
 
 ```c
@@ -1112,9 +1106,9 @@ Source: [h264bsd_decoder.c:1138](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `data` | `@u8` | — |
+| `width` | `u32` | Width in pixels of the source YCbCr image. † |
+| `height` | `u32` | Height in pixels of the source YCbCr image. † |
+| `data` | `@u8` | Decoded planar YCbCr 4:2:0 samples to convert to the requested packed colour format. † |
 | `pOutput` | `@u32` | Storage for the result produced by the operation. † |
 
 ```c
@@ -1164,8 +1158,8 @@ Source: [h264bsd_decoder.c:1300](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `u32` | — |
-| `length` | `u32` | — |
+| `value` | `u32` | Bit pattern whose most significant zero run is counted within the selected width. † |
+| `length` | `u32` | Number of low-order bits forming the inspected bit field, at most 32. † |
 
 **LMX result type:** `u32`.
 
@@ -1213,11 +1207,11 @@ Source: [h264bsd_util.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStorage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
-| `croppingFlag` | `@u32` | — |
-| `left` | `@u32` | — |
-| `width` | `@u32` | — |
-| `top` | `@u32` | — |
-| `height` | `@u32` | — |
+| `croppingFlag` | `@u32` | Receives whether the active sequence parameters specify picture cropping. † |
+| `left` | `@u32` | Receives the left cropping offset in pixels. † |
+| `width` | `@u32` | Receives the cropped image width in pixels. † |
+| `top` | `@u32` | Receives the top cropping offset in pixels. † |
+| `height` | `@u32` | Receives the cropped image height in pixels. † |
 
 ```c
 void h264bsdCroppingParams ( storage_t * pStorage , u32 * croppingFlag , u32 * left , u32 * width , u32 * top , u32 * height )
@@ -1266,10 +1260,10 @@ Source: [h264bsd_decoder.c:947](https://github.com/oneam/h264bsd/blob/42bcb5d753
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStorage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
-| `byteStrm` | `@u8` | — |
-| `len` | `u32` | — |
-| `picId` | `u32` | — |
-| `readBytes` | `@u32` | — |
+| `byteStrm` | `@u8` | Encoded H.264 byte stream containing the NAL unit to read. † |
+| `len` | `u32` | Number of encoded bytes available in the supplied stream buffer. † |
+| `picId` | `u32` | Application-assigned picture identifier retained for later output. † |
+| `readBytes` | `@u32` | Receives the number of input bytes consumed. † |
 
 **LMX result type:** `u32`.
 
@@ -1334,8 +1328,8 @@ Source: [h264bsd_decoder.c:115](https://github.com/oneam/h264bsd/blob/42bcb5d753
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `value` | `@u32` | — |
-| `isIntra` | `u32` | — |
+| `value` | `@u32` | Receives the integer decoded from the selected Exp-Golomb representation. † |
+| `isIntra` | `u32` | Selects the intra-macroblock rather than inter-macroblock coded-block-pattern mapping. † |
 
 **LMX result type:** `u32`.
 
@@ -1387,7 +1381,7 @@ Source: [h264bsd_vlc.c:278](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `value` | `@i32` | — |
+| `value` | `@i32` | Receives the integer decoded from the selected Exp-Golomb representation. † |
 
 **LMX result type:** `u32`.
 
@@ -1444,8 +1438,8 @@ Source: [h264bsd_vlc.c:203](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `value` | `@u32` | — |
-| `greaterThanOne` | `u32` | — |
+| `value` | `@u32` | Receives the integer decoded from the selected Exp-Golomb representation. † |
+| `greaterThanOne` | `u32` | Selects Exp-Golomb decoding when the range exceeds one, or the single-bit special case otherwise. † |
 
 **LMX result type:** `u32`.
 
@@ -1505,7 +1499,7 @@ Source: [h264bsd_vlc.c:333](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `value` | `@u32` | — |
+| `value` | `@u32` | Receives the integer decoded from the selected Exp-Golomb representation. † |
 
 **LMX result type:** `u32`.
 
@@ -1567,13 +1561,13 @@ Source: [h264bsd_vlc.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMb` | `@mbStorage_t` | H.264 macroblock state. † |
-| `pMbLayer` | `@macroblockLayer_t` | — |
+| `pMbLayer` | `@macroblockLayer_t` | Parsed macroblock-layer data containing prediction modes, motion information and residual coefficients. † |
 | `currImage` | `@image_t` | Decoded H.264 image planes and dimensions. † |
 | `dpb` | `@dpbStorage_t` | Decoded-picture buffer holding reference and output pictures. † |
-| `qpY` | `@i32` | — |
-| `mbNum` | `u32` | — |
-| `constrainedIntraPredFlag` | `u32` | — |
-| `data` | `@u8` | — |
+| `qpY` | `@i32` | In/out luma quantization parameter carried from the slice and updated for the macroblock. † |
+| `mbNum` | `u32` | Index of the current macroblock in picture raster order. † |
+| `constrainedIntraPredFlag` | `u32` | Nonzero prevents using inter-predicted neighbouring macroblocks for intra prediction. † |
+| `data` | `@u8` | Macroblock sample buffer receiving reconstructed or predicted luma and chroma values. † |
 
 **LMX result type:** `u32`.
 
@@ -1628,10 +1622,10 @@ Source: [h264bsd_macroblock_layer.c:938](https://github.com/oneam/h264bsd/blob/4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `pMbLayer` | `@macroblockLayer_t` | — |
+| `pMbLayer` | `@macroblockLayer_t` | Destination for decoded macroblock syntax, prediction data and residual coefficients. † |
 | `pMb` | `@mbStorage_t` | H.264 macroblock state. † |
-| `sliceType` | `u32` | — |
-| `numRefIdxActive` | `u32` | — |
+| `sliceType` | `u32` | Coded slice category selecting intra/inter decoding or concealment behaviour. † |
+| `numRefIdxActive` | `u32` | Number of active reference-picture indices available to the slice. † |
 
 **LMX result type:** `u32`.
 
@@ -1681,7 +1675,7 @@ Source: [h264bsd_macroblock_layer.c:112](https://github.com/oneam/h264bsd/blob/4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `pNalUnit` | `@nalUnit_t` | — |
+| `pNalUnit` | `@nalUnit_t` | Receives the parsed NAL header, including unit type and reference-picture priority. † |
 
 **LMX result type:** `u32`.
 
@@ -1727,10 +1721,10 @@ Source: [h264bsd_nal_unit.c:50](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `poc` | `@pocStorage_t` | — |
+| `poc` | `@pocStorage_t` | In/out state retaining prior picture-order calculations for the next picture. † |
 | `sps` | `@seqParamSet_t` | H.264 sequence parameter set. † |
-| `sliceHeader` | `@sliceHeader_t` | — |
-| `pNalUnit` | `@nalUnit_t` | — |
+| `sliceHeader` | `@sliceHeader_t` | Current slice header containing frame number and picture-order-count fields. † |
+| `pNalUnit` | `@nalUnit_t` | Current NAL header specifying the unit type and whether the picture is a reference. † |
 
 **LMX result type:** `i32`.
 
@@ -1846,9 +1840,9 @@ Source: [h264bsd_pic_param_set.c:59](https://github.com/oneam/h264bsd/blob/42bcb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `coeffLevel` | `@i32` | — |
-| `nc` | `i32` | — |
-| `maxNumCoeff` | `u32` | — |
+| `coeffLevel` | `@i32` | Destination for the decoded nonzero transform-coefficient levels. † |
+| `nc` | `i32` | Neighbour-derived nonzero-coefficient context selecting the CAVLC coefficient-token table. † |
+| `maxNumCoeff` | `u32` | Maximum number of coefficients in the residual block being decoded. † |
 
 **LMX result type:** `u32`.
 
@@ -1902,8 +1896,8 @@ Source: [h264bsd_cavlc.c:724](https://github.com/oneam/h264bsd/blob/42bcb5d753ad
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
 | `pSeqParamSet` | `@seqParamSet_t` | H.264 sequence parameter set. † |
-| `pSeiMessage` | `@seiMessage_t` | — |
-| `numSliceGroups` | `u32` | — |
+| `pSeiMessage` | `@seiMessage_t` | Destination structure for supplemental enhancement information decoded from the NAL payload. † |
+| `numSliceGroups` | `u32` | Number of picture slice groups used to interpret supplemental slice-group information. † |
 
 **LMX result type:** `u32`.
 
@@ -2001,7 +1995,7 @@ Source: [h264bsd_seq_param_set.c:60](https://github.com/oneam/h264bsd/blob/42bcb
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
 | `pStorage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
 | `currImage` | `@image_t` | Decoded H.264 image planes and dimensions. † |
-| `pSliceHeader` | `@sliceHeader_t` | — |
+| `pSliceHeader` | `@sliceHeader_t` | Parsed current slice header determining slice type, macroblock range and decoding parameters. † |
 
 **LMX result type:** `u32`.
 
@@ -2058,11 +2052,11 @@ Source: [h264bsd_slice_data.c:56](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `@u32` | — |
+| `map` | `@u32` | Destination array assigning each picture macroblock to a slice group. † |
 | `pps` | `@picParamSet_t` | H.264 picture parameter set. † |
-| `sliceGroupChangeCycle` | `u32` | — |
-| `picWidth` | `u32` | — |
-| `picHeight` | `u32` | — |
+| `sliceGroupChangeCycle` | `u32` | Slice-group change-cycle value controlling the current dynamic slice-group map. † |
+| `picWidth` | `u32` | Picture width measured in macroblocks. † |
+| `picHeight` | `u32` | Picture height measured in macroblocks. † |
 
 ```c
 void h264bsdDecodeSliceGroupMap ( u32 * map , picParamSet_t * pps , u32 sliceGroupChangeCycle , u32 picWidth , u32 picHeight )
@@ -2112,10 +2106,10 @@ Source: [h264bsd_slice_group_map.c:480](https://github.com/oneam/h264bsd/blob/42
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `pSliceHeader` | `@sliceHeader_t` | — |
+| `pSliceHeader` | `@sliceHeader_t` | Destination for parsed slice-header fields and reference-picture instructions. † |
 | `pSeqParamSet` | `@seqParamSet_t` | H.264 sequence parameter set. † |
 | `pPicParamSet` | `@picParamSet_t` | H.264 picture parameter set. † |
-| `pNalUnit` | `@nalUnit_t` | — |
+| `pNalUnit` | `@nalUnit_t` | Current NAL header specifying the unit type and whether the picture is a reference. † |
 
 **LMX result type:** `u32`.
 
@@ -2165,7 +2159,7 @@ Source: [h264bsd_slice_header.c:74](https://github.com/oneam/h264bsd/blob/42bcb5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `pVuiParameters` | `@vuiParameters_t` | — |
+| `pVuiParameters` | `@vuiParameters_t` | Destination for video usability information, including aspect ratio, colour, timing and buffering fields. † |
 
 **LMX result type:** `u32`.
 
@@ -2251,10 +2245,10 @@ Source: [h264bsd_dpb.c:1460](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pByteStream` | `@u8` | — |
-| `len` | `u32` | — |
+| `pByteStream` | `@u8` | Encoded H.264 byte stream containing the NAL unit to read. † |
+| `len` | `u32` | Number of encoded bytes available in the supplied stream buffer. † |
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `readBytes` | `@u32` | — |
+| `readBytes` | `@u32` | Receives the number of input bytes consumed. † |
 
 **LMX result type:** `u32`.
 
@@ -2310,15 +2304,15 @@ Source: [h264bsd_byte_stream.c:52](https://github.com/oneam/h264bsd/blob/42bcb5d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@u8` | — |
-| `fill` | `@u8` | — |
-| `x0` | `i32` | — |
-| `y0` | `i32` | — |
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `blockWidth` | `u32` | — |
-| `blockHeight` | `u32` | — |
-| `fillScanLength` | `u32` | — |
+| `ref` | `@u8` | Reference-picture samples from which prediction or edge-extended pixels are read. † |
+| `fill` | `@u8` | Destination for the reference block, extended by edge pixels where necessary. † |
+| `x0` | `i32` | Integer horizontal coordinate of the requested prediction or reference block. † |
+| `y0` | `i32` | Integer vertical coordinate of the requested prediction or reference block. † |
+| `width` | `u32` | Width of the reference sample plane in pixels. † |
+| `height` | `u32` | Height of the reference sample plane in pixels. † |
+| `blockWidth` | `u32` | Width in pixels of the output reference block. † |
+| `blockHeight` | `u32` | Height in pixels of the output reference block. † |
+| `fillScanLength` | `u32` | Destination row length in pixels, including the distance to the next row. † |
 
 ```c
 void h264bsdFillBlock ( u8 * ref , u8 * fill , i32 x0 , i32 y0 , u32 width , u32 height , u32 blockWidth , u32 blockHeight , u32 fillScanLength )
@@ -2368,11 +2362,11 @@ Source: [h264bsd_reconstruct.c:2222](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@u8` | — |
-| `fill` | `@u8` | — |
-| `left` | `i32` | — |
-| `center` | `i32` | — |
-| `right` | `i32` | — |
+| `ref` | `@u8` | Reference-picture samples from which prediction or edge-extended pixels are read. † |
+| `fill` | `@u8` | Destination row receiving copied samples and replicated edge pixels. † |
+| `left` | `i32` | Number of pixels to fill by repeating the left edge sample. † |
+| `center` | `i32` | Number of central pixels to copy from the reference row. † |
+| `right` | `i32` | Number of pixels to fill by repeating the right edge sample. † |
 
 ```c
 void h264bsdFillRow7 ( u8 * ref , u8 * fill , i32 left , i32 center , i32 right )
@@ -2448,7 +2442,7 @@ Source: [h264bsd_deblocking.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `numBits` | `u32` | — |
+| `numBits` | `u32` | Number of bits to consume from the encoded stream. † |
 
 **LMX result type:** `u32`.
 
@@ -2656,7 +2650,7 @@ Source: [h264bsd_dpb.c:1515](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStrmData` | `@strmData_t` | H.264 bitstream reader state and current bit position. † |
-| `numBits` | `u32` | — |
+| `numBits` | `u32` | Number of bits to consume from the encoded stream. † |
 
 **LMX result type:** `u32`.
 
@@ -2704,7 +2698,7 @@ Source: [h264bsd_stream.c:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMb` | `@mbStorage_t` | H.264 macroblock state. † |
-| `neighbour` | `neighbourMb_e` | — |
+| `neighbour` | `neighbourMb_e` | Relative neighbour position selecting the macroblock to inspect. † |
 
 **LMX result type:** `@mbStorage_t`.
 
@@ -2753,9 +2747,9 @@ Source: [h264bsd_neighbour.c:178](https://github.com/oneam/h264bsd/blob/42bcb5d7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `image` | `@image_t` | Decoded H.264 image planes and dimensions. † |
-| `above` | `@u8` | — |
-| `left` | `@u8` | — |
-| `mbNum` | `u32` | — |
+| `above` | `@u8` | Destination for samples from macroblocks above the current macroblock. † |
+| `left` | `@u8` | Destination for samples from macroblocks to the left of the current macroblock. † |
+| `mbNum` | `u32` | Index of the current macroblock in picture raster order. † |
 
 ```c
 void h264bsdGetNeighbourPels ( image_t * image , u8 * above , u8 * left , u32 mbNum )
@@ -2794,7 +2788,7 @@ Source: [h264bsd_intra_prediction.c:535](https://github.com/oneam/h264bsd/blob/4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dpb` | `@dpbStorage_t` | Decoded-picture buffer holding reference and output pictures. † |
-| `index` | `u32` | — |
+| `index` | `u32` | Index selecting a reference picture from the decoded-picture buffer. † |
 
 **LMX result type:** `@u8`.
 
@@ -2836,7 +2830,7 @@ Source: [h264bsd_dpb.c:833](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStorage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
-| `noOutputReordering` | `u32` | — |
+| `noOutputReordering` | `u32` | Nonzero disables display-order reordering of decoded pictures. † |
 
 **LMX result type:** `u32`.
 
@@ -2883,11 +2877,11 @@ Source: [h264bsd_decoder.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dpb` | `@dpbStorage_t` | Decoded-picture buffer holding reference and output pictures. † |
-| `picSizeInMbs` | `u32` | — |
+| `picSizeInMbs` | `u32` | Total number of macroblocks in one picture. † |
 | `dpbSize` | `u32` | Length or extent of the data referenced by `dpb`. † |
-| `numRefFrames` | `u32` | — |
-| `maxFrameNum` | `u32` | — |
-| `noReordering` | `u32` | — |
+| `numRefFrames` | `u32` | Maximum number of reference pictures retained by the decoded-picture buffer. † |
+| `maxFrameNum` | `u32` | Frame-number modulus defining the coded frame-number range and wraparound. † |
+| `noReordering` | `u32` | Nonzero disables display-order reordering of decoded pictures. † |
 
 **LMX result type:** `u32`.
 
@@ -2945,8 +2939,8 @@ Source: [h264bsd_dpb.c:951](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMbStorage` | `@mbStorage_t` | H.264 macroblock state. † |
-| `picWidth` | `u32` | — |
-| `picSizeInMbs` | `u32` | — |
+| `picWidth` | `u32` | Picture width measured in macroblocks. † |
+| `picSizeInMbs` | `u32` | Total number of macroblocks in one picture. † |
 
 ```c
 void h264bsdInitMbNeighbours ( mbStorage_t * pMbStorage , u32 picWidth , u32 picSizeInMbs )
@@ -3086,11 +3080,11 @@ Source: [h264bsd_storage.c:68](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMb` | `@mbStorage_t` | H.264 macroblock state. † |
-| `pMbLayer` | `@macroblockLayer_t` | — |
+| `pMbLayer` | `@macroblockLayer_t` | Parsed macroblock-layer data containing prediction modes, motion information and residual coefficients. † |
 | `dpb` | `@dpbStorage_t` | Decoded-picture buffer holding reference and output pictures. † |
-| `mbNum` | `u32` | — |
+| `mbNum` | `u32` | Index of the current macroblock in picture raster order. † |
 | `image` | `@image_t` | Decoded H.264 image planes and dimensions. † |
-| `data` | `@u8` | — |
+| `data` | `@u8` | Macroblock sample buffer receiving reconstructed or predicted luma and chroma values. † |
 
 **LMX result type:** `u32`.
 
@@ -3145,15 +3139,15 @@ Source: [h264bsd_inter_prediction.c:171](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pRef` | `@u8` | — |
-| `predPartChroma` | `@u8` | — |
-| `x0` | `i32` | — |
-| `y0` | `i32` | — |
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `xFrac` | `u32` | — |
-| `chromaPartWidth` | `u32` | — |
-| `chromaPartHeight` | `u32` | — |
+| `pRef` | `@u8` | Reference-picture samples from which prediction or edge-extended pixels are read. † |
+| `predPartChroma` | `@u8` | Destination for interpolated chroma samples of the predicted partition. † |
+| `x0` | `i32` | Integer horizontal coordinate of the requested prediction or reference block. † |
+| `y0` | `i32` | Integer vertical coordinate of the requested prediction or reference block. † |
+| `width` | `u32` | Width of the reference sample plane in pixels. † |
+| `height` | `u32` | Height of the reference sample plane in pixels. † |
+| `xFrac` | `u32` | Horizontal fractional motion offset in eighths of a chroma sample. † |
+| `chromaPartWidth` | `u32` | Width in samples of the predicted partition. † |
+| `chromaPartHeight` | `u32` | Height in samples of the predicted partition. † |
 
 ```c
 void h264bsdInterpolateChromaHor ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 chromaPartWidth , u32 chromaPartHeight )
@@ -3204,16 +3198,16 @@ Source: [h264bsd_reconstruct.c:86](https://github.com/oneam/h264bsd/blob/42bcb5d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@u8` | — |
-| `predPartChroma` | `@u8` | — |
-| `x0` | `i32` | — |
-| `y0` | `i32` | — |
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `xFrac` | `u32` | — |
-| `yFrac` | `u32` | — |
-| `chromaPartWidth` | `u32` | — |
-| `chromaPartHeight` | `u32` | — |
+| `ref` | `@u8` | Reference-picture samples from which prediction or edge-extended pixels are read. † |
+| `predPartChroma` | `@u8` | Destination for interpolated chroma samples of the predicted partition. † |
+| `x0` | `i32` | Integer horizontal coordinate of the requested prediction or reference block. † |
+| `y0` | `i32` | Integer vertical coordinate of the requested prediction or reference block. † |
+| `width` | `u32` | Width of the reference sample plane in pixels. † |
+| `height` | `u32` | Height of the reference sample plane in pixels. † |
+| `xFrac` | `u32` | Horizontal fractional motion offset in eighths of a chroma sample. † |
+| `yFrac` | `u32` | Vertical fractional motion offset in eighths of a chroma sample. † |
+| `chromaPartWidth` | `u32` | Width in samples of the predicted partition. † |
+| `chromaPartHeight` | `u32` | Height in samples of the predicted partition. † |
 
 ```c
 void h264bsdInterpolateChromaHorVer ( u8 * ref , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )
@@ -3253,15 +3247,15 @@ Source: [h264bsd_reconstruct.c:289](https://github.com/oneam/h264bsd/blob/42bcb5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pRef` | `@u8` | — |
-| `predPartChroma` | `@u8` | — |
-| `x0` | `i32` | — |
-| `y0` | `i32` | — |
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `yFrac` | `u32` | — |
-| `chromaPartWidth` | `u32` | — |
-| `chromaPartHeight` | `u32` | — |
+| `pRef` | `@u8` | Reference-picture samples from which prediction or edge-extended pixels are read. † |
+| `predPartChroma` | `@u8` | Destination for interpolated chroma samples of the predicted partition. † |
+| `x0` | `i32` | Integer horizontal coordinate of the requested prediction or reference block. † |
+| `y0` | `i32` | Integer vertical coordinate of the requested prediction or reference block. † |
+| `width` | `u32` | Width of the reference sample plane in pixels. † |
+| `height` | `u32` | Height of the reference sample plane in pixels. † |
+| `yFrac` | `u32` | Vertical fractional motion offset in eighths of a chroma sample. † |
+| `chromaPartWidth` | `u32` | Width in samples of the predicted partition. † |
+| `chromaPartHeight` | `u32` | Height in samples of the predicted partition. † |
 
 ```c
 void h264bsdInterpolateChromaVer ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )
@@ -3301,14 +3295,14 @@ Source: [h264bsd_reconstruct.c:193](https://github.com/oneam/h264bsd/blob/42bcb5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@u8` | — |
-| `mb` | `@u8` | — |
-| `x0` | `i32` | — |
-| `y0` | `i32` | — |
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `partWidth` | `u32` | — |
-| `partHeight` | `u32` | — |
+| `ref` | `@u8` | Reference-picture samples from which prediction or edge-extended pixels are read. † |
+| `mb` | `@u8` | Destination macroblock buffer for interpolated luma prediction samples. † |
+| `x0` | `i32` | Integer horizontal coordinate of the requested prediction or reference block. † |
+| `y0` | `i32` | Integer vertical coordinate of the requested prediction or reference block. † |
+| `width` | `u32` | Width of the reference sample plane in pixels. † |
+| `height` | `u32` | Height of the reference sample plane in pixels. † |
+| `partWidth` | `u32` | Width in samples of the predicted partition. † |
+| `partHeight` | `u32` | Height in samples of the predicted partition. † |
 
 ```c
 void h264bsdInterpolateHorHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
@@ -3348,15 +3342,15 @@ Source: [h264bsd_reconstruct.c:730](https://github.com/oneam/h264bsd/blob/42bcb5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@u8` | — |
-| `mb` | `@u8` | — |
-| `x0` | `i32` | — |
-| `y0` | `i32` | — |
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `partWidth` | `u32` | — |
-| `partHeight` | `u32` | — |
-| `horOffset` | `u32` | — |
+| `ref` | `@u8` | Reference-picture samples from which prediction or edge-extended pixels are read. † |
+| `mb` | `@u8` | Destination macroblock buffer for interpolated luma prediction samples. † |
+| `x0` | `i32` | Integer horizontal coordinate of the requested prediction or reference block. † |
+| `y0` | `i32` | Integer vertical coordinate of the requested prediction or reference block. † |
+| `width` | `u32` | Width of the reference sample plane in pixels. † |
+| `height` | `u32` | Height of the reference sample plane in pixels. † |
+| `partWidth` | `u32` | Width in samples of the predicted partition. † |
+| `partHeight` | `u32` | Height in samples of the predicted partition. † |
+| `horOffset` | `u32` | Selects the horizontal quarter-sample position on either side of the half-sample estimate. † |
 
 ```c
 void h264bsdInterpolateHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horOffset )
@@ -3374,8 +3368,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h264bsd_reconstruct.h:148](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L148)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateHorQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L148)
 
 
@@ -3386,15 +3378,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@u8` | — |
-| `mb` | `@u8` | — |
-| `x0` | `i32` | — |
-| `y0` | `i32` | — |
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `partWidth` | `u32` | — |
-| `partHeight` | `u32` | — |
-| `horVerOffset` | `u32` | — |
+| `ref` | `@u8` | Reference-picture samples from which prediction or edge-extended pixels are read. † |
+| `mb` | `@u8` | Destination macroblock buffer for interpolated luma prediction samples. † |
+| `x0` | `i32` | Integer horizontal coordinate of the requested prediction or reference block. † |
+| `y0` | `i32` | Integer vertical coordinate of the requested prediction or reference block. † |
+| `width` | `u32` | Width of the reference sample plane in pixels. † |
+| `height` | `u32` | Height of the reference sample plane in pixels. † |
+| `partWidth` | `u32` | Width in samples of the predicted partition. † |
+| `partHeight` | `u32` | Height in samples of the predicted partition. † |
+| `horVerOffset` | `u32` | Two-bit selector for the horizontal and vertical quarter-sample position. † |
 
 ```c
 void h264bsdInterpolateHorVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horVerOffset )
@@ -3412,8 +3404,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h264bsd_reconstruct.h:159](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L159)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateHorVerQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L159)
 
 
@@ -3424,14 +3414,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@u8` | — |
-| `mb` | `@u8` | — |
-| `x0` | `i32` | — |
-| `y0` | `i32` | — |
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `partWidth` | `u32` | — |
-| `partHeight` | `u32` | — |
+| `ref` | `@u8` | Reference-picture samples from which prediction or edge-extended pixels are read. † |
+| `mb` | `@u8` | Destination macroblock buffer for interpolated luma prediction samples. † |
+| `x0` | `i32` | Integer horizontal coordinate of the requested prediction or reference block. † |
+| `y0` | `i32` | Integer vertical coordinate of the requested prediction or reference block. † |
+| `width` | `u32` | Width of the reference sample plane in pixels. † |
+| `height` | `u32` | Height of the reference sample plane in pixels. † |
+| `partWidth` | `u32` | Width in samples of the predicted partition. † |
+| `partHeight` | `u32` | Height in samples of the predicted partition. † |
 
 ```c
 void h264bsdInterpolateMidHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
@@ -3471,15 +3461,15 @@ Source: [h264bsd_reconstruct.c:1197](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@u8` | — |
-| `mb` | `@u8` | — |
-| `x0` | `i32` | — |
-| `y0` | `i32` | — |
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `partWidth` | `u32` | — |
-| `partHeight` | `u32` | — |
-| `horOffset` | `u32` | — |
+| `ref` | `@u8` | Reference-picture samples from which prediction or edge-extended pixels are read. † |
+| `mb` | `@u8` | Destination macroblock buffer for interpolated luma prediction samples. † |
+| `x0` | `i32` | Integer horizontal coordinate of the requested prediction or reference block. † |
+| `y0` | `i32` | Integer vertical coordinate of the requested prediction or reference block. † |
+| `width` | `u32` | Width of the reference sample plane in pixels. † |
+| `height` | `u32` | Height of the reference sample plane in pixels. † |
+| `partWidth` | `u32` | Width in samples of the predicted partition. † |
+| `partHeight` | `u32` | Height in samples of the predicted partition. † |
+| `horOffset` | `u32` | Selects the horizontal quarter-sample position on either side of the half-sample estimate. † |
 
 ```c
 void h264bsdInterpolateMidHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horOffset )
@@ -3497,8 +3487,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h264bsd_reconstruct.h:191](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L191)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateMidHorQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L191)
 
 
@@ -3509,15 +3497,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@u8` | — |
-| `mb` | `@u8` | — |
-| `x0` | `i32` | — |
-| `y0` | `i32` | — |
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `partWidth` | `u32` | — |
-| `partHeight` | `u32` | — |
-| `verOffset` | `u32` | — |
+| `ref` | `@u8` | Reference-picture samples from which prediction or edge-extended pixels are read. † |
+| `mb` | `@u8` | Destination macroblock buffer for interpolated luma prediction samples. † |
+| `x0` | `i32` | Integer horizontal coordinate of the requested prediction or reference block. † |
+| `y0` | `i32` | Integer vertical coordinate of the requested prediction or reference block. † |
+| `width` | `u32` | Width of the reference sample plane in pixels. † |
+| `height` | `u32` | Height of the reference sample plane in pixels. † |
+| `partWidth` | `u32` | Width in samples of the predicted partition. † |
+| `partHeight` | `u32` | Height in samples of the predicted partition. † |
+| `verOffset` | `u32` | Selects the vertical quarter-sample position on either side of the half-sample estimate. † |
 
 ```c
 void h264bsdInterpolateMidVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 verOffset )
@@ -3535,8 +3523,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h264bsd_reconstruct.h:180](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L180)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateMidVerQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L180)
 
 
@@ -3547,14 +3533,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@u8` | — |
-| `mb` | `@u8` | — |
-| `x0` | `i32` | — |
-| `y0` | `i32` | — |
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `partWidth` | `u32` | — |
-| `partHeight` | `u32` | — |
+| `ref` | `@u8` | Reference-picture samples from which prediction or edge-extended pixels are read. † |
+| `mb` | `@u8` | Destination macroblock buffer for interpolated luma prediction samples. † |
+| `x0` | `i32` | Integer horizontal coordinate of the requested prediction or reference block. † |
+| `y0` | `i32` | Integer vertical coordinate of the requested prediction or reference block. † |
+| `width` | `u32` | Width of the reference sample plane in pixels. † |
+| `height` | `u32` | Height of the reference sample plane in pixels. † |
+| `partWidth` | `u32` | Width in samples of the predicted partition. † |
+| `partHeight` | `u32` | Height in samples of the predicted partition. † |
 
 ```c
 void h264bsdInterpolateVerHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
@@ -3594,15 +3580,15 @@ Source: [h264bsd_reconstruct.c:478](https://github.com/oneam/h264bsd/blob/42bcb5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@u8` | — |
-| `mb` | `@u8` | — |
-| `x0` | `i32` | — |
-| `y0` | `i32` | — |
-| `width` | `u32` | — |
-| `height` | `u32` | — |
-| `partWidth` | `u32` | — |
-| `partHeight` | `u32` | — |
-| `verOffset` | `u32` | — |
+| `ref` | `@u8` | Reference-picture samples from which prediction or edge-extended pixels are read. † |
+| `mb` | `@u8` | Destination macroblock buffer for interpolated luma prediction samples. † |
+| `x0` | `i32` | Integer horizontal coordinate of the requested prediction or reference block. † |
+| `y0` | `i32` | Integer vertical coordinate of the requested prediction or reference block. † |
+| `width` | `u32` | Width of the reference sample plane in pixels. † |
+| `height` | `u32` | Height of the reference sample plane in pixels. † |
+| `partWidth` | `u32` | Width in samples of the predicted partition. † |
+| `partHeight` | `u32` | Height in samples of the predicted partition. † |
+| `verOffset` | `u32` | Selects the vertical quarter-sample position on either side of the half-sample estimate. † |
 
 ```c
 void h264bsdInterpolateVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 verOffset )
@@ -3620,8 +3606,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h264bsd_reconstruct.h:127](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L127)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateVerQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L127)
 
 
@@ -3633,11 +3617,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMb` | `@mbStorage_t` | H.264 macroblock state. † |
-| `data` | `@u8` | — |
-| `residual` | `i32_array_array_16` | — |
-| `above` | `@u8` | — |
-| `left` | `@u8` | — |
-| `constrainedIntraPred` | `u32` | — |
+| `data` | `@u8` | Macroblock sample buffer receiving reconstructed or predicted luma and chroma values. † |
+| `residual` | `i32_array_array_16` | Residual transform blocks added to the predicted sample values. † |
+| `above` | `@u8` | Already reconstructed upper-neighbour samples used for intra prediction. † |
+| `left` | `@u8` | Already reconstructed left-neighbour samples used for intra prediction. † |
+| `constrainedIntraPred` | `u32` | Nonzero prevents using inter-predicted neighbouring macroblocks for intra prediction. † |
 
 **LMX result type:** `u32`.
 
@@ -3679,11 +3663,11 @@ Source: [h264bsd_intra_prediction.c:616](https://github.com/oneam/h264bsd/blob/4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMb` | `@mbStorage_t` | H.264 macroblock state. † |
-| `data` | `@u8` | — |
-| `mbLayer` | `@macroblockLayer_t` | — |
-| `above` | `@u8` | — |
-| `left` | `@u8` | — |
-| `constrainedIntraPred` | `u32` | — |
+| `data` | `@u8` | Macroblock sample buffer receiving reconstructed or predicted luma and chroma values. † |
+| `mbLayer` | `@macroblockLayer_t` | Parsed macroblock-layer data containing prediction modes, motion information and residual coefficients. † |
+| `above` | `@u8` | Already reconstructed upper-neighbour samples used for intra prediction. † |
+| `left` | `@u8` | Already reconstructed left-neighbour samples used for intra prediction. † |
+| `constrainedIntraPred` | `u32` | Nonzero prevents using inter-predicted neighbouring macroblocks for intra prediction. † |
 
 **LMX result type:** `u32`.
 
@@ -3726,12 +3710,12 @@ Source: [h264bsd_intra_prediction.c:689](https://github.com/oneam/h264bsd/blob/4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMb` | `@mbStorage_t` | H.264 macroblock state. † |
-| `data` | `@u8` | — |
-| `residual` | `i32_array_array_16` | — |
-| `above` | `@u8` | — |
-| `left` | `@u8` | — |
-| `predMode` | `u32` | — |
-| `constrainedIntraPred` | `u32` | — |
+| `data` | `@u8` | Macroblock sample buffer receiving reconstructed or predicted luma and chroma values. † |
+| `residual` | `i32_array_array_16` | Residual transform blocks added to the predicted sample values. † |
+| `above` | `@u8` | Already reconstructed upper-neighbour samples used for intra prediction. † |
+| `left` | `@u8` | Already reconstructed left-neighbour samples used for intra prediction. † |
+| `predMode` | `u32` | Chroma intra-prediction mode selecting the directional or DC predictor. † |
+| `constrainedIntraPred` | `u32` | Nonzero prevents using inter-predicted neighbouring macroblocks for intra prediction. † |
 
 **LMX result type:** `u32`.
 
@@ -3772,11 +3756,11 @@ Source: [h264bsd_intra_prediction.c:835](https://github.com/oneam/h264bsd/blob/4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pMb` | `@mbStorage_t` | H.264 macroblock state. † |
-| `mbLayer` | `@macroblockLayer_t` | — |
+| `mbLayer` | `@macroblockLayer_t` | Parsed macroblock-layer data containing prediction modes, motion information and residual coefficients. † |
 | `image` | `@image_t` | Decoded H.264 image planes and dimensions. † |
-| `mbNum` | `u32` | — |
-| `constrainedIntraPred` | `u32` | — |
-| `data` | `@u8` | — |
+| `mbNum` | `u32` | Index of the current macroblock in picture raster order. † |
+| `constrainedIntraPred` | `u32` | Nonzero prevents using inter-predicted neighbouring macroblocks for intra prediction. † |
+| `data` | `@u8` | Macroblock sample buffer receiving reconstructed or predicted luma and chroma values. † |
 
 **LMX result type:** `u32`.
 
@@ -4033,13 +4017,13 @@ Source: [h264bsd_storage.c:463](https://github.com/oneam/h264bsd/blob/42bcb5d753
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dpb` | `@dpbStorage_t` | Decoded-picture buffer holding reference and output pictures. † |
-| `mark` | `@decRefPicMarking_t` | — |
+| `mark` | `@decRefPicMarking_t` | Parsed reference-picture marking instructions controlling short- and long-term reference retention. † |
 | `image` | `@image_t` | Decoded H.264 image planes and dimensions. † |
-| `frameNum` | `u32` | — |
-| `picOrderCnt` | `i32` | — |
-| `isIdr` | `u32` | — |
-| `picId` | `u32` | — |
-| `numErrMbs` | `u32` | — |
+| `frameNum` | `u32` | Coded frame number assigned to the reference picture. † |
+| `picOrderCnt` | `i32` | Picture-order count used to place the picture in display order. † |
+| `isIdr` | `u32` | Flag indicating an instantaneous-decoder-refresh picture that resets reference-picture dependencies. † |
+| `picId` | `u32` | Application-assigned picture identifier retained for later output. † |
+| `numErrMbs` | `u32` | Number of erroneous macroblocks concealed in the picture. † |
 
 **LMX result type:** `u32`.
 
@@ -4100,7 +4084,7 @@ Source: [h264bsd_dpb.c:596](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStorage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
-| `firstMbInSlice` | `u32` | — |
+| `firstMbInSlice` | `u32` | Address of the first macroblock in the slice being marked corrupted. † |
 
 ```c
 void h264bsdMarkSliceCorrupted ( storage_t * pStorage , u32 firstMbInSlice )
@@ -4194,7 +4178,7 @@ Source: [h264bsd_decoder.c:912](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mbType` | `mbType_e` | — |
+| `mbType` | `mbType_e` | Coded macroblock type determining partitioning and prediction mode. † |
 
 **LMX result type:** `mbPartPredMode_e`.
 
@@ -4282,7 +4266,7 @@ Source: [h264bsd_util.c:150](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `blockIndex` | `u32` | — |
+| `blockIndex` | `u32` | Index of the current 4×4 block for locating the requested neighbour. † |
 
 **LMX result type:** `@const_neighbour_t`.
 
@@ -4327,7 +4311,7 @@ Source: [h264bsd_neighbour.c:224](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `blockIndex` | `u32` | — |
+| `blockIndex` | `u32` | Index of the current 4×4 block for locating the requested neighbour. † |
 
 **LMX result type:** `@const_neighbour_t`.
 
@@ -4372,7 +4356,7 @@ Source: [h264bsd_neighbour.c:255](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `blockIndex` | `u32` | — |
+| `blockIndex` | `u32` | Index of the current 4×4 block for locating the requested neighbour. † |
 
 **LMX result type:** `@const_neighbour_t`.
 
@@ -4417,7 +4401,7 @@ Source: [h264bsd_neighbour.c:286](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `blockIndex` | `u32` | — |
+| `blockIndex` | `u32` | Index of the current 4×4 block for locating the requested neighbour. † |
 
 **LMX result type:** `@const_neighbour_t`.
 
@@ -4462,9 +4446,9 @@ Source: [h264bsd_neighbour.c:317](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSliceGroupMap` | `@u32` | — |
-| `picSizeInMbs` | `u32` | — |
-| `currMbAddr` | `u32` | — |
+| `pSliceGroupMap` | `@u32` | Map from macroblock addresses to slice-group identifiers. † |
+| `picSizeInMbs` | `u32` | Total number of macroblocks in one picture. † |
+| `currMbAddr` | `u32` | Current macroblock address after which the next member of the same slice group is sought. † |
 
 **LMX result type:** `u32`.
 
@@ -4514,9 +4498,9 @@ Source: [h264bsd_util.c:197](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStorage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
-| `picId` | `@u32` | — |
-| `isIdrPic` | `@u32` | — |
-| `numErrMbs` | `@u32` | — |
+| `picId` | `@u32` | Receives the application-assigned identifier of the returned picture. † |
+| `isIdrPic` | `@u32` | Receives whether the returned picture is an instantaneous-decoder-refresh picture. † |
+| `numErrMbs` | `@u32` | Receives the number of concealed erroneous macroblocks in the returned picture. † |
 
 **LMX result type:** `@u8`.
 
@@ -4566,9 +4550,9 @@ Source: [h264bsd_decoder.c:577](https://github.com/oneam/h264bsd/blob/42bcb5d753
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStorage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
-| `picId` | `@u32` | — |
-| `isIdrPic` | `@u32` | — |
-| `numErrMbs` | `@u32` | — |
+| `picId` | `@u32` | Receives the application-assigned identifier of the returned picture. † |
+| `isIdrPic` | `@u32` | Receives whether the returned picture is an instantaneous-decoder-refresh picture. † |
+| `numErrMbs` | `@u32` | Receives the number of concealed erroneous macroblocks in the returned picture. † |
 
 **LMX result type:** `@u32`.
 
@@ -4619,9 +4603,9 @@ Source: [h264bsd_decoder.c:668](https://github.com/oneam/h264bsd/blob/42bcb5d753
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStorage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
-| `picId` | `@u32` | — |
-| `isIdrPic` | `@u32` | — |
-| `numErrMbs` | `@u32` | — |
+| `picId` | `@u32` | Receives the application-assigned identifier of the returned picture. † |
+| `isIdrPic` | `@u32` | Receives whether the returned picture is an instantaneous-decoder-refresh picture. † |
+| `numErrMbs` | `@u32` | Receives the number of concealed erroneous macroblocks in the returned picture. † |
 
 **LMX result type:** `@u32`.
 
@@ -4672,9 +4656,9 @@ Source: [h264bsd_decoder.c:626](https://github.com/oneam/h264bsd/blob/42bcb5d753
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStorage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
-| `picId` | `@u32` | — |
-| `isIdrPic` | `@u32` | — |
-| `numErrMbs` | `@u32` | — |
+| `picId` | `@u32` | Receives the application-assigned identifier of the returned picture. † |
+| `isIdrPic` | `@u32` | Receives whether the returned picture is an instantaneous-decoder-refresh picture. † |
+| `numErrMbs` | `@u32` | Receives the number of concealed erroneous macroblocks in the returned picture. † |
 
 **LMX result type:** `@u32`.
 
@@ -4724,7 +4708,7 @@ Source: [h264bsd_decoder.c:710](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mbType` | `mbType_e` | — |
+| `mbType` | `mbType_e` | Coded macroblock type determining partitioning and prediction mode. † |
 
 **LMX result type:** `u32`.
 
@@ -4763,7 +4747,7 @@ Source: [h264bsd_macroblock_layer.c:273](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `subMbType` | `subMbType_e` | — |
+| `subMbType` | `subMbType_e` | Coded sub-macroblock type determining its partitions and prediction mode. † |
 
 **LMX result type:** `u32`.
 
@@ -4894,7 +4878,7 @@ Source: [h264bsd_decoder.c:752](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mbType` | `mbType_e` | — |
+| `mbType` | `mbType_e` | Coded macroblock type determining partitioning and prediction mode. † |
 
 **LMX result type:** `u32`.
 
@@ -4933,15 +4917,15 @@ Source: [h264bsd_macroblock_layer.c:910](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@u8` | — |
-| `mv` | `@mv_t` | — |
+| `data` | `@u8` | Macroblock sample buffer receiving reconstructed or predicted luma and chroma values. † |
+| `mv` | `@mv_t` | Motion vector selecting the reference-sample position for this partition. † |
 | `refPic` | `@image_t` | Decoded H.264 image planes and dimensions. † |
-| `xA` | `u32` | — |
-| `yA` | `u32` | — |
-| `partX` | `u32` | — |
-| `partY` | `u32` | — |
-| `partWidth` | `u32` | — |
-| `partHeight` | `u32` | — |
+| `xA` | `u32` | Horizontal pixel coordinate of the current macroblock. † |
+| `yA` | `u32` | Vertical pixel coordinate of the current macroblock. † |
+| `partX` | `u32` | Horizontal offset of the predicted partition inside the macroblock. † |
+| `partY` | `u32` | Vertical offset of the predicted partition inside the macroblock. † |
+| `partWidth` | `u32` | Width in samples of the predicted partition. † |
+| `partHeight` | `u32` | Height in samples of the predicted partition. † |
 
 ```c
 void h264bsdPredictSamples ( u8 * data , mv_t * mv , image_t * refPic , u32 xA , u32 yA , u32 partX , u32 partY , u32 partWidth , u32 partHeight )
@@ -4994,10 +4978,10 @@ Source: [h264bsd_reconstruct.c:1793](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@i32` | — |
-| `qp` | `u32` | — |
-| `skip` | `u32` | — |
-| `coeffMap` | `u32` | — |
+| `data` | `@i32` | In/out transform coefficients replaced by inverse-scaled and transformed residual data. † |
+| `qp` | `u32` | Quantization parameter used for inverse scaling of the residual coefficients. † |
+| `skip` | `u32` | Nonzero skips coefficient zero when its DC component is processed separately. † |
+| `coeffMap` | `u32` | Low 16 bits mark nonzero coefficients, with bit i corresponding to coefficient i. † |
 
 **LMX result type:** `u32`.
 
@@ -5049,8 +5033,8 @@ Source: [h264bsd_transform.c:73](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@i32` | — |
-| `qp` | `u32` | — |
+| `data` | `@i32` | In/out transform coefficients replaced by inverse-scaled and transformed residual data. † |
+| `qp` | `u32` | Quantization parameter used for inverse scaling of the residual coefficients. † |
 
 ```c
 void h264bsdProcessChromaDc ( i32 * data , u32 qp )
@@ -5095,8 +5079,8 @@ Source: [h264bsd_transform.c:340](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@i32` | — |
-| `qp` | `u32` | — |
+| `data` | `@i32` | In/out transform coefficients replaced by inverse-scaled and transformed residual data. † |
+| `qp` | `u32` | Quantization parameter used for inverse scaling of the residual coefficients. † |
 
 ```c
 void h264bsdProcessLumaDc ( i32 * data , u32 qp )
@@ -5236,9 +5220,9 @@ Source: [h264bsd_util.c:102](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dpb` | `@dpbStorage_t` | Decoded-picture buffer holding reference and output pictures. † |
-| `order` | `@refPicListReordering_t` | — |
-| `currFrameNum` | `u32` | — |
-| `numRefIdxActive` | `u32` | — |
+| `order` | `@refPicListReordering_t` | Slice-header instructions specifying changes to the reference-picture list order. † |
+| `currFrameNum` | `u32` | Current coded frame number used to interpret relative reference-picture numbers. † |
+| `numRefIdxActive` | `u32` | Number of active reference-picture indices available to the slice. † |
 
 **LMX result type:** `u32`.
 
@@ -5292,11 +5276,11 @@ Source: [h264bsd_dpb.c:199](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dpb` | `@dpbStorage_t` | Decoded-picture buffer holding reference and output pictures. † |
-| `picSizeInMbs` | `u32` | — |
+| `picSizeInMbs` | `u32` | Total number of macroblocks in one picture. † |
 | `dpbSize` | `u32` | Length or extent of the data referenced by `dpb`. † |
-| `numRefFrames` | `u32` | — |
-| `maxFrameNum` | `u32` | — |
-| `noReordering` | `u32` | — |
+| `numRefFrames` | `u32` | Maximum number of reference pictures retained by the decoded-picture buffer. † |
+| `maxFrameNum` | `u32` | Frame-number modulus defining the coded frame-number range and wraparound. † |
+| `noReordering` | `u32` | Nonzero disables display-order reordering of decoded pictures. † |
 
 **LMX result type:** `u32`.
 
@@ -5384,8 +5368,8 @@ Source: [h264bsd_storage.c:421](https://github.com/oneam/h264bsd/blob/42bcb5d753
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStorage` | `@storage_t` | H.264 decoder state shared by the current picture and bitstream processing. † |
-| `sarWidth` | `@u32` | — |
-| `sarHeight` | `@u32` | — |
+| `sarWidth` | `@u32` | Receives the horizontal component of the sample-aspect-ratio pair. † |
+| `sarHeight` | `@u32` | Receives the vertical component of the sample-aspect-ratio pair. † |
 
 ```c
 void h264bsdSampleAspectRatio ( storage_t * pStorage , u32 * sarWidth , u32 * sarHeight )
@@ -5430,7 +5414,7 @@ Source: [h264bsd_decoder.c:1003](https://github.com/oneam/h264bsd/blob/42bcb5d75
 | Name | LMX type | Meaning |
 |---|---|---|
 | `image` | `@image_t` | Decoded H.264 image planes and dimensions. † |
-| `mbNum` | `u32` | — |
+| `mbNum` | `u32` | Index of the current macroblock in picture raster order. † |
 
 ```c
 void h264bsdSetCurrImageMbPointers ( image_t * image , u32 mbNum )
@@ -5663,7 +5647,7 @@ Source: [h264bsd_storage.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `subMbType` | `subMbType_e` | — |
+| `subMbType` | `subMbType_e` | Coded sub-macroblock type determining its partitions and prediction mode. † |
 
 **LMX result type:** `subMbPartMode_e`.
 
@@ -5795,7 +5779,7 @@ Source: [h264bsd_decoder.c:877](https://github.com/oneam/h264bsd/blob/42bcb5d753
 | Name | LMX type | Meaning |
 |---|---|---|
 | `image` | `@image_t` | Decoded H.264 image planes and dimensions. † |
-| `data` | `@u8` | — |
+| `data` | `@u8` | Reconstructed macroblock sample array to copy into the output picture. † |
 
 ```c
 void h264bsdWriteMacroblock ( image_t * image , u8 * data )
@@ -5841,9 +5825,9 @@ Source: [h264bsd_image.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 | Name | LMX type | Meaning |
 |---|---|---|
 | `image` | `@image_t` | Decoded H.264 image planes and dimensions. † |
-| `mbNum` | `u32` | — |
-| `data` | `@u8` | — |
-| `residual` | `i32_array_array_16` | — |
+| `mbNum` | `u32` | Index of the current macroblock in picture raster order. † |
+| `data` | `@u8` | Reconstructed macroblock sample array to copy into the output picture. † |
+| `residual` | `i32_array_array_16` | Residual transform blocks added to the predicted sample values. † |
 
 ```c
 void h264bsdWriteOutputBlocks ( image_t * image , u32 mbNum , u8 * data , i32 residual [ ] [ 16 ] )

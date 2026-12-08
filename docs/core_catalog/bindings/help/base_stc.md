@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@struct__FILETIME` | — |
+| `arg1` | `@struct__FILETIME` | Destination for the Windows system time in FILETIME representation. † |
 
 **LMX result type:** `c_LINKC_void`.
 
@@ -35,8 +35,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [coroutine.h:375](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L375)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -47,7 +45,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ulong` | — |
+| `arg1` | `ulong` | Time interval in milliseconds for which the current thread yields execution. † |
 
 **LMX result type:** `c_LINKC_void`.
 
@@ -67,8 +65,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [coroutine.h:376](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L376)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -79,8 +75,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const_void_ptr` | — |
-| `len` | `isize` | — |
+| `key` | `const_void_ptr` | Input bytes whose hash is calculated. † |
+| `len` | `isize` | Number of input bytes included in the hash. † |
 
 **LMX result type:** `size_t`.
 
@@ -112,8 +108,8 @@ Source: [common.h:238](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const_void_ptr` | — |
-| `len` | `isize` | — |
+| `key` | `const_void_ptr` | Input bytes whose hash is calculated. † |
+| `len` | `isize` | Number of input bytes included in the hash. † |
 
 **LMX result type:** `size_t`.
 
@@ -132,8 +128,6 @@ seq\stc\c_hash_n(input_key input_len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [common.h:254](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/common.h#L254)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
@@ -175,7 +169,7 @@ Source: [common.h:263](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `isize` | — |
+| `n` | `isize` | Integer capacity rounded up to a power of two. † |
 
 **LMX result type:** `isize`.
 
@@ -207,7 +201,7 @@ Source: [common.h:284](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `uintptr_t` | — |
+| `x` | `uintptr_t` | Integer word whose set bits are counted. † |
 
 **LMX result type:** `int`.
 
@@ -266,9 +260,9 @@ Source: [cbits.h:23](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a02
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `slen` | `isize` | — |
-| `needle` | `const_char_ptr` | — |
-| `nlen` | `isize` | — |
+| `slen` | `isize` | Length in bytes of the bounded text being searched. † |
+| `needle` | `const_char_ptr` | Byte sequence to locate within the bounded text. † |
+| `nlen` | `isize` | Length in bytes of the searched-for sequence. † |
 
 **LMX result type:** `@char`.
 
@@ -298,7 +292,7 @@ Source: [common.h:296](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `other` | `cbits` | — |
+| `other` | `cbits` | Source bit array whose contents are copied. † |
 
 **LMX result type:** `cbits`.
 
@@ -318,8 +312,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbits.h:169](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L169)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -330,8 +322,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@cbits` | — |
-| `other` | `@const_cbits` | — |
+| `self` | `@cbits` | Dynamic bit-array state containing its allocated words and logical bit count. † |
+| `other` | `@const_cbits` | Source bit array whose contents are copied. † |
 
 **LMX result type:** `@cbits`.
 
@@ -351,8 +343,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbits.h:175](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L175)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -363,7 +353,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@cbits` | — |
+| `self` | `@cbits` | Dynamic bit-array state containing its allocated words and logical bit count. † |
 
 ```c
 STC_INLINE void cbits_drop ( cbits * self )
@@ -381,8 +371,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbits.h:158](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L158)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -393,7 +381,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@cbits` | — |
+| `self` | `@cbits` | Dynamic bit-array state containing its allocated words and logical bit count. † |
 
 **LMX result type:** `cbits`.
 
@@ -413,8 +401,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbits.h:203](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L203)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -425,9 +411,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@cbits` | — |
-| `size` | `const_isize` | — |
-| `value` | `const_native_bool` | — |
+| `self` | `@cbits` | Dynamic bit-array state containing its allocated words and logical bit count. † |
+| `size` | `const_isize` | Logical number of bits in the resulting bit array. † |
+| `value` | `const_native_bool` | Initial value assigned to newly created bits. † |
 
 **LMX result type:** `native_bool`.
 
@@ -447,8 +433,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbits.h:184](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L184)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -459,8 +443,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@cbits` | — |
-| `value` | `const_native_bool` | — |
+| `self` | `@cbits` | Dynamic bit-array state containing its allocated words and logical bit count. † |
+| `value` | `const_native_bool` | Boolean value written to every bit in the array. † |
 
 ```c
 STC_INLINE void cbits_set_all ( cbits * self , const bool value )
@@ -478,8 +462,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbits.h:200](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L200)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -490,8 +472,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@cbits` | — |
-| `pattern` | `const_uintptr_t` | — |
+| `self` | `@cbits` | Dynamic bit-array state containing its allocated words and logical bit count. † |
+| `pattern` | `const_uintptr_t` | Machine-word bit pattern repeated across the bit-array storage. † |
 
 ```c
 STC_INLINE void cbits_set_pattern ( cbits * self , const uintptr_t pattern )
@@ -509,8 +491,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbits.h:201](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L201)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -521,7 +501,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@const_cbits` | — |
+| `self` | `@const_cbits` | Dynamic bit-array state containing its allocated words and logical bit count. † |
 
 **LMX result type:** `isize`.
 
@@ -541,8 +521,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbits.h:159](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L159)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -553,8 +531,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@cbits` | — |
-| `other` | `cbits` | — |
+| `self` | `@cbits` | Dynamic bit-array state containing its allocated words and logical bit count. † |
+| `other` | `cbits` | Bit array whose owned storage is transferred to the destination. † |
 
 **LMX result type:** `@cbits`.
 
@@ -574,8 +552,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbits.h:161](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L161)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -586,8 +562,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `const_isize` | — |
-| `pattern` | `const_uintptr_t` | — |
+| `size` | `const_isize` | Logical number of bits in the resulting bit array. † |
+| `pattern` | `const_uintptr_t` | Machine-word bit pattern repeated across the bit-array storage. † |
 
 **LMX result type:** `cbits`.
 
@@ -607,8 +583,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbits.h:215](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L215)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -619,8 +593,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `const_isize` | — |
-| `value` | `const_native_bool` | — |
+| `size` | `const_isize` | Logical number of bits in the resulting bit array. † |
+| `value` | `const_native_bool` | Initial value assigned to newly created bits. † |
 
 **LMX result type:** `cbits`.
 
@@ -640,8 +614,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbits.h:209](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L209)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -652,7 +624,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sec` | `double` | — |
+| `sec` | `double` | Requested timer or sleep duration in seconds. † |
 
 **LMX result type:** `cco_timer`.
 
@@ -672,8 +644,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [coroutine.h:405](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L405)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -684,7 +654,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@cco_timer` | — |
+| `tm` | `@cco_timer` | Coroutine timer state retaining the start time and requested duration. † |
 
 ```c
 static inline void cco_restart_timer ( cco_timer * tm )
@@ -702,8 +672,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [coroutine.h:415](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L415)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -714,7 +682,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sec` | `double` | — |
+| `sec` | `double` | Requested timer or sleep duration in seconds. † |
 
 ```c
 static inline void cco_sleep_sec ( double sec )
@@ -732,8 +700,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [coroutine.h:384](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L384)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -744,8 +710,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@cco_timer` | — |
-| `sec` | `double` | — |
+| `tm` | `@cco_timer` | Coroutine timer state retaining the start time and requested duration. † |
+| `sec` | `double` | Requested timer or sleep duration in seconds. † |
 
 ```c
 static inline void cco_start_timer_sec ( cco_timer * tm , double sec )
@@ -763,8 +729,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [coroutine.h:410](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L410)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -775,7 +739,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `co` | `@struct_cco_taskrunner` | — |
+| `co` | `@struct_cco_taskrunner` | Coroutine task-runner state retaining the active task and scheduler progress. † |
 
 **LMX result type:** `int`.
 
@@ -794,8 +758,6 @@ seq\stc\cco_taskrunner(input_co)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [coroutine.h:241](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L241)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
@@ -837,7 +799,7 @@ Source: [coroutine.h:378](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@cco_timer` | — |
+| `tm` | `@cco_timer` | Coroutine timer state retaining the start time and requested duration. † |
 
 **LMX result type:** `double`.
 
@@ -857,8 +819,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [coroutine.h:423](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L423)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -869,7 +829,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@cco_timer` | — |
+| `tm` | `@cco_timer` | Coroutine timer state retaining the start time and requested duration. † |
 
 **LMX result type:** `native_bool`.
 
@@ -889,8 +849,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [coroutine.h:419](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L419)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -901,7 +859,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@cco_timer` | — |
+| `tm` | `@cco_timer` | Coroutine timer state retaining the start time and requested duration. † |
 
 **LMX result type:** `double`.
 
@@ -921,8 +879,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [coroutine.h:427](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L427)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -934,10 +890,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opt` | `@coption` | output; must be initialized to coption_init() on first call |
-| `argc` | `int` | — |
-| `argv` | `char_ptr_array_parameter` | — |
-| `shortopts` | `const_char_ptr` | — |
-| `longopts` | `@const_coption_long` | — |
+| `argc` | `int` | Number of command-line entries in argv. † |
+| `argv` | `char_ptr_array_parameter` | Command-line argument strings scanned for options. † |
+| `shortopts` | `const_char_ptr` | Short-option specification, including markers for required or optional option values. † |
+| `longopts` | `@const_coption_long` | Long-option descriptor array containing names, value requirements and returned option codes. † |
 
 **LMX result type:** `int`.
 
@@ -999,9 +955,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `argv` | `char_ptr_array_parameter` | — |
-| `j` | `int` | — |
-| `n` | `int` | — |
+| `argv` | `char_ptr_array_parameter` | In/out argument-pointer array in which one entry is moved left while intervening entries shift right. † |
+| `j` | `int` | Index of the argument entry moved to the left. † |
+| `n` | `int` | Number of positions by which argv[j] is moved to the left. † |
 
 ```c
 static void coption_permute_ ( char * argv [ ] , int j , int n )
@@ -1061,8 +1017,8 @@ Source: [random.h:185](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `low` | `int32_t` | — |
-| `high` | `int32_t` | — |
+| `low` | `int32_t` | Inclusive lower bound of the uniform integer distribution. † |
+| `high` | `int32_t` | Inclusive upper bound of the uniform integer distribution. † |
 
 **LMX result type:** `crand32_uniform_dist`.
 
@@ -1081,8 +1037,6 @@ seq\stc\crand32_make_uniform(input_low input_high)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [random.h:202](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L202)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_make_uniform](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L202)
 
@@ -1124,8 +1078,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@crand32` | — |
-| `stream` | `uint32_t` | — |
+| `rng` | `@crand32` | Mutable random-generator state advanced when values are drawn. † |
+| `stream` | `uint32_t` | Sequence selector distinguishing independent random-generator streams. † |
 
 **LMX result type:** `double`.
 
@@ -1144,8 +1098,6 @@ seq\stc\crand32_real_r(input_rng input_stream)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [random.h:174](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L174)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_real_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L174)
 
@@ -1185,7 +1137,7 @@ Source: [random.h:182](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@crand32` | — |
+| `rng` | `@crand32` | Mutable random-generator state advanced when values are drawn. † |
 | `seed` | `uint32_t` | Seed used to initialize the pseudorandom-number state. † |
 
 ```c
@@ -1244,8 +1196,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@crand32` | — |
-| `stream` | `uint32_t` | — |
+| `rng` | `@crand32` | Mutable random-generator state advanced when values are drawn. † |
+| `stream` | `uint32_t` | Sequence selector distinguishing independent random-generator streams. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1277,7 +1229,7 @@ Source: [random.h:164](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@crand32_uniform_dist` | — |
+| `d` | `@crand32_uniform_dist` | Prepared uniform-distribution parameters containing the integer interval and sampling factors. † |
 
 **LMX result type:** `int64_t`.
 
@@ -1297,8 +1249,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [random.h:217](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L217)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_uniform](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L217)
 
 
@@ -1309,9 +1259,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@crand32` | — |
-| `stream` | `uint32_t` | — |
-| `d` | `@crand32_uniform_dist` | — |
+| `rng` | `@crand32` | Mutable random-generator state advanced when values are drawn. † |
+| `stream` | `uint32_t` | Sequence selector distinguishing independent random-generator streams. † |
+| `d` | `@crand32_uniform_dist` | Prepared uniform-distribution parameters containing the integer interval and sampling factors. † |
 
 **LMX result type:** `int32_t`.
 
@@ -1330,8 +1280,6 @@ seq\stc\crand32_uniform_r(input_rng input_stream input_d)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [random.h:209](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L209)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_uniform_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L209)
 
@@ -1373,8 +1321,8 @@ Source: [random.h:102](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `low` | `int64_t` | — |
-| `high` | `int64_t` | — |
+| `low` | `int64_t` | Inclusive lower bound of the uniform integer distribution. † |
+| `high` | `int64_t` | Inclusive upper bound of the uniform integer distribution. † |
 
 **LMX result type:** `crand64_uniform_dist`.
 
@@ -1394,8 +1342,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [random.h:119](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L119)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_make_uniform](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L119)
 
 
@@ -1406,7 +1352,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@crand64_normal_dist` | — |
+| `d` | `@crand64_normal_dist` | Normal-distribution state containing mean, deviation and any cached sample. † |
 
 **LMX result type:** `double`.
 
@@ -1426,8 +1372,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [random.h:43](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_normal](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L43)
 
 
@@ -1438,9 +1382,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@crand64` | — |
-| `stream` | `uint64_t` | — |
-| `d` | `@crand64_normal_dist` | — |
+| `rng` | `@crand64` | Mutable random-generator state advanced when values are drawn. † |
+| `stream` | `uint64_t` | Sequence selector distinguishing independent random-generator streams. † |
+| `d` | `@crand64_normal_dist` | Normal-distribution state containing mean, deviation and any cached sample. † |
 
 **LMX result type:** `double`.
 
@@ -1459,8 +1403,6 @@ seq\stc\crand64_normal_r(input_rng input_stream input_d)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [random.h:44](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L44)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_normal_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L44)
 
@@ -1502,8 +1444,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@crand64` | — |
-| `stream` | `uint64_t` | — |
+| `rng` | `@crand64` | Mutable random-generator state advanced when values are drawn. † |
+| `stream` | `uint64_t` | Sequence selector distinguishing independent random-generator streams. † |
 
 **LMX result type:** `double`.
 
@@ -1522,8 +1464,6 @@ seq\stc\crand64_real_r(input_rng input_stream)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [random.h:91](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L91)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_real_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L91)
 
@@ -1563,7 +1503,7 @@ Source: [random.h:99](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@crand64` | — |
+| `rng` | `@crand64` | Mutable random-generator state advanced when values are drawn. † |
 | `seed` | `uint64_t` | Seed used to initialize the pseudorandom-number state. † |
 
 ```c
@@ -1622,8 +1562,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@crand64` | — |
-| `stream` | `uint64_t` | — |
+| `rng` | `@crand64` | Mutable random-generator state advanced when values are drawn. † |
+| `stream` | `uint64_t` | Sequence selector distinguishing independent random-generator streams. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -1655,7 +1595,7 @@ Source: [random.h:81](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@crand64_uniform_dist` | — |
+| `d` | `@crand64_uniform_dist` | Prepared uniform-distribution parameters containing the integer interval and sampling factors. † |
 
 **LMX result type:** `int64_t`.
 
@@ -1675,8 +1615,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [random.h:149](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L149)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_uniform](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L149)
 
 
@@ -1687,9 +1625,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@crand64` | — |
-| `stream` | `uint64_t` | — |
-| `d` | `@crand64_uniform_dist` | — |
+| `rng` | `@crand64` | Mutable random-generator state advanced when values are drawn. † |
+| `stream` | `uint64_t` | Sequence selector distinguishing independent random-generator streams. † |
+| `d` | `@crand64_uniform_dist` | Prepared uniform-distribution parameters containing the integer interval and sampling factors. † |
 
 **LMX result type:** `int64_t`.
 
@@ -1709,8 +1647,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [random.h:139](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L139)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_uniform_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L139)
 
 
@@ -1721,7 +1657,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@const_cregex` | — |
+| `re` | `@const_cregex` | Regular-expression object containing the compiled pattern and capture-group metadata. † |
 
 **LMX result type:** `int`.
 
@@ -1753,8 +1689,8 @@ Source: [cregex.h:108](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@cregex` | — |
-| `pattern` | `const_char_ptr` | — |
+| `re` | `@cregex` | Regular-expression object containing the compiled pattern and capture-group metadata. † |
+| `pattern` | `const_char_ptr` | Regular-expression text to compile for matching or replacement. † |
 
 **LMX result type:** `int`.
 
@@ -1774,8 +1710,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cregex.h:95](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L95)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -1786,9 +1720,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@cregex` | — |
-| `pattern` | `const_char_ptr` | — |
-| `cflags` | `int` | — |
+| `re` | `@cregex` | Regular-expression object containing the compiled pattern and capture-group metadata. † |
+| `pattern` | `const_char_ptr` | Regular-expression text to compile for matching or replacement. † |
+| `cflags` | `int` | Pattern-compilation flags such as case-insensitive or dot-matches-newline behaviour. † |
 
 **LMX result type:** `int`.
 
@@ -1823,7 +1757,7 @@ Source: [cregex_prv.c:1271](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@cregex` | — |
+| `re` | `@cregex` | Regular-expression object containing the compiled pattern and capture-group metadata. † |
 
 ```c
 void cregex_drop ( cregex * re )
@@ -1853,7 +1787,7 @@ Source: [cregex.h:162](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const_char_ptr` | — |
+| `pattern` | `const_char_ptr` | Regular-expression text to compile for matching or replacement. † |
 
 **LMX result type:** `cregex`.
 
@@ -1873,8 +1807,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cregex.h:104](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L104)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -1885,8 +1817,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `const_char_ptr` | — |
+| `re` | `@const_cregex` | Regular-expression object containing the compiled pattern and capture-group metadata. † |
+| `input` | `const_char_ptr` | Text or bounded string view searched for regular-expression matches. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1906,8 +1838,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cregex.h:123](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L123)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -1918,8 +1848,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const_char_ptr` | — |
-| `cflags` | `int` | — |
+| `pattern` | `const_char_ptr` | Regular-expression text to compile for matching or replacement. † |
+| `cflags` | `int` | Pattern-compilation flags such as case-insensitive or dot-matches-newline behaviour. † |
 
 **LMX result type:** `cregex`.
 
@@ -1951,9 +1881,9 @@ Source: [cregex.h:98](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `const_char_ptr` | — |
-| `match` | `csview_array` | — |
+| `re` | `@const_cregex` | Regular-expression object containing the compiled pattern and capture-group metadata. † |
+| `input` | `const_char_ptr` | Text or bounded string view searched for regular-expression matches. † |
+| `match` | `csview_array` | Output string-view array for the whole match and captured groups. † |
 
 **LMX result type:** `int`.
 
@@ -1973,8 +1903,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cregex.h:120](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L120)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -1985,9 +1913,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const_char_ptr` | — |
-| `input` | `const_char_ptr` | — |
-| `match` | `csview_array` | — |
+| `pattern` | `const_char_ptr` | Regular-expression text to compile for matching or replacement. † |
+| `input` | `const_char_ptr` | Text or bounded string view searched for regular-expression matches. † |
+| `match` | `csview_array` | Output string-view array for the whole match and captured groups. † |
 
 **LMX result type:** `int`.
 
@@ -2019,9 +1947,9 @@ Source: [cregex.h:138](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `const_char_ptr` | — |
-| `match` | `csview_array` | — |
+| `re` | `@const_cregex` | Regular-expression object containing the compiled pattern and capture-group metadata. † |
+| `input` | `const_char_ptr` | Text or bounded string view searched for regular-expression matches. † |
+| `match` | `csview_array` | In/out match views retaining the previous match and receiving the next match and capture groups. † |
 
 **LMX result type:** `int`.
 
@@ -2041,8 +1969,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cregex.h:134](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L134)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -2053,9 +1979,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `csview` | — |
-| `match` | `csview_array` | — |
+| `re` | `@const_cregex` | Regular-expression object containing the compiled pattern and capture-group metadata. † |
+| `input` | `csview` | Text or bounded string view searched for regular-expression matches. † |
+| `match` | `csview_array` | In/out match views retaining the previous match and receiving the next match and capture groups. † |
 
 **LMX result type:** `int`.
 
@@ -2075,8 +2001,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cregex.h:126](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L126)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -2087,10 +2011,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `const_char_ptr` | — |
-| `match` | `csview_array` | — |
-| `mflags` | `int` | — |
+| `re` | `@const_cregex` | Regular-expression object containing the compiled pattern and capture-group metadata. † |
+| `input` | `const_char_ptr` | Text or bounded string view searched for regular-expression matches. † |
+| `match` | `csview_array` | Output string-view array for the whole match and captured groups. † |
+| `mflags` | `int` | Match-search flags controlling how the compiled expression is applied. † |
 
 **LMX result type:** `int`.
 
@@ -2122,9 +2046,9 @@ Source: [cregex.h:112](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `csview` | — |
-| `match` | `csview_array` | — |
+| `re` | `@const_cregex` | Regular-expression object containing the compiled pattern and capture-group metadata. † |
+| `input` | `csview` | Text or bounded string view searched for regular-expression matches. † |
+| `match` | `csview_array` | Output string-view array for the whole match and captured groups. † |
 
 **LMX result type:** `int`.
 
@@ -2144,8 +2068,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cregex.h:115](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L115)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -2156,9 +2078,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `const_char_ptr` | — |
-| `replace` | `const_char_ptr` | — |
+| `re` | `@const_cregex` | Regular-expression object containing the compiled pattern and capture-group metadata. † |
+| `input` | `const_char_ptr` | Text or bounded string view searched for regular-expression matches. † |
+| `replace` | `const_char_ptr` | Replacement template inserted for a match, including supported capture references. † |
 
 **LMX result type:** `cstr`.
 
@@ -2190,9 +2112,9 @@ Source: [cregex.h:146](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const_char_ptr` | — |
-| `input` | `const_char_ptr` | — |
-| `replace` | `const_char_ptr` | — |
+| `pattern` | `const_char_ptr` | Regular-expression text to compile for matching or replacement. † |
+| `input` | `const_char_ptr` | Text or bounded string view searched for regular-expression matches. † |
+| `replace` | `const_char_ptr` | Replacement template inserted for a match, including supported capture references. † |
 
 **LMX result type:** `cstr`.
 
@@ -2212,8 +2134,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cregex.h:157](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L157)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 
@@ -2224,12 +2144,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const_char_ptr` | — |
-| `input` | `csview` | — |
-| `replace` | `const_char_ptr` | — |
-| `count` | `int` | — |
-| `transform` | `cregex_replace_aio_pro_transform_callback` | — |
-| `crflags` | `int` | — |
+| `pattern` | `const_char_ptr` | Regular-expression text to compile for matching or replacement. † |
+| `input` | `csview` | Text or bounded string view searched for regular-expression matches. † |
+| `replace` | `const_char_ptr` | Replacement template inserted for a match, including supported capture references. † |
+| `count` | `int` | Maximum number of matches to replace. † |
+| `transform` | `cregex_replace_aio_pro_transform_callback` | Optional callback converting a captured group into replacement text in the supplied result string. † |
+| `crflags` | `int` | Combined pattern-compilation and replacement option flags. † |
 
 **LMX result type:** `cstr`.
 
@@ -2261,12 +2181,12 @@ Source: [cregex.h:153](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@const_cregex` | — |
-| `input` | `csview` | — |
-| `replace` | `const_char_ptr` | — |
-| `count` | `int` | — |
-| `transform` | `cregex_replace_pro_transform_callback` | — |
-| `rflags` | `int` | — |
+| `re` | `@const_cregex` | Regular-expression object containing the compiled pattern and capture-group metadata. † |
+| `input` | `csview` | Text or bounded string view searched for regular-expression matches. † |
+| `replace` | `const_char_ptr` | Replacement template inserted for a match, including supported capture references. † |
+| `count` | `int` | Maximum number of matches to replace. † |
+| `transform` | `cregex_replace_pro_transform_callback` | Optional callback converting a captured group into replacement text in the supplied result string. † |
+| `rflags` | `int` | Replacement flags controlling match iteration and output construction. † |
 
 **LMX result type:** `cstr`.
 
@@ -2298,8 +2218,8 @@ Source: [cregex.h:142](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `csview_iter` | — |
-| `u8pos` | `isize` | — |
+| `it` | `csview_iter` | UTF-8 iterator retaining the current character view and end position. † |
+| `u8pos` | `isize` | Signed number of Unicode code points by which to advance the iterator. † |
 
 **LMX result type:** `csview_iter`.
 
@@ -2331,7 +2251,7 @@ Source: [csview.h:23](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@const_csview` | — |
+| `self` | `@const_csview` | String-view descriptor containing a borrowed character pointer and byte length. † |
 
 **LMX result type:** `csview_iter`.
 
@@ -2363,7 +2283,7 @@ Source: [csview.h:108](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@csview` | — |
+| `self` | `@csview` | String-view descriptor containing a borrowed character pointer and byte length. † |
 
 ```c
 STC_INLINE void csview_clear ( csview * self )
@@ -2381,8 +2301,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:48](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_clear](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L48)
 
 
@@ -2393,8 +2311,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@const_csview` | — |
-| `y` | `@const_csview` | — |
+| `x` | `@const_csview` | One of the two borrowed string views being compared. † |
+| `y` | `@const_csview` | One of the two borrowed string views being compared. † |
 
 **LMX result type:** `int`.
 
@@ -2426,7 +2344,7 @@ Source: [csview.h:141](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -2457,7 +2375,7 @@ Source: [csview.h:69](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@const_csview` | — |
+| `self` | `@const_csview` | String-view descriptor containing a borrowed character pointer and byte length. † |
 
 **LMX result type:** `csview_iter`.
 
@@ -2477,8 +2395,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:114](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L114)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_end](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L114)
 
 
@@ -2489,7 +2405,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -2520,8 +2436,8 @@ Source: [csview.h:77](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@const_csview` | — |
-| `y` | `@const_csview` | — |
+| `x` | `@const_csview` | One of the two borrowed string views being compared. † |
+| `y` | `@const_csview` | One of the two borrowed string views being compared. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2541,8 +2457,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:149](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L149)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_eq](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L149)
 
 
@@ -2553,7 +2467,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -2584,8 +2498,8 @@ Source: [csview.h:55](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv1` | `csview` | — |
-| `sv2` | `csview` | — |
+| `sv1` | `csview` | One of the two string views checked for equality. † |
+| `sv2` | `csview` | One of the two string views checked for equality. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2605,8 +2519,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:52](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_equals_sv](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L52)
 
 
@@ -2617,7 +2529,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `isize`.
@@ -2648,8 +2560,8 @@ Source: [csview.h:66](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
-| `search` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `search` | `csview` | Bounded text sequence to locate within the source view. † |
 
 **LMX result type:** `isize`.
 
@@ -2668,8 +2580,6 @@ seq\stc\csview_find_sv(input_sv input_search)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [csview.h:61](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L61)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_find_sv](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L61)
 
@@ -2711,7 +2621,7 @@ Source: [csview.h:43](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@const_csview` | — |
+| `self` | `@const_csview` | String-view descriptor containing a borrowed character pointer and byte length. † |
 
 **LMX result type:** `size_t`.
 
@@ -2731,8 +2641,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:58](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L58)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_hash](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L58)
 
 
@@ -2743,8 +2651,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@const_csview` | — |
-| `y` | `@const_csview` | — |
+| `x` | `@const_csview` | One of the two borrowed string views being compared. † |
+| `y` | `@const_csview` | One of the two borrowed string views being compared. † |
 
 **LMX result type:** `int`.
 
@@ -2764,8 +2672,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:163](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L163)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_icmp](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L163)
 
 
@@ -2776,7 +2682,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -2807,8 +2713,8 @@ Source: [csview.h:171](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@const_csview` | — |
-| `y` | `@const_csview` | — |
+| `x` | `@const_csview` | One of the two borrowed string views being compared. † |
+| `y` | `@const_csview` | One of the two borrowed string views being compared. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2828,8 +2734,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:160](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L160)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_ieq](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L160)
 
 
@@ -2840,7 +2744,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -2871,8 +2775,8 @@ Source: [csview.h:157](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv1` | `csview` | — |
-| `sv2` | `csview` | — |
+| `sv1` | `csview` | One of the two string views checked for equality. † |
+| `sv2` | `csview` | One of the two string views checked for equality. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2904,7 +2808,7 @@ Source: [csview.h:152](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2924,8 +2828,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:50](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_is_empty](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L50)
 
 
@@ -2936,7 +2838,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -2967,7 +2869,7 @@ Source: [csview.h:166](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@csview_iter` | — |
+| `it` | `@csview_iter` | UTF-8 iterator retaining the current character view and end position. † |
 
 ```c
 STC_INLINE void csview_next ( csview_iter * it )
@@ -2985,8 +2887,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:117](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L117)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_next](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L117)
 
 
@@ -2997,7 +2897,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 
 **LMX result type:** `isize`.
 
@@ -3017,8 +2917,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:49](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_size](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L49)
 
 
@@ -3029,9 +2927,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
-| `p1` | `isize` | — |
-| `p2` | `isize` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `p1` | `isize` | Inclusive starting byte offset of the slice. † |
+| `p2` | `isize` | Exclusive ending byte offset of the slice. † |
 
 **LMX result type:** `csview`.
 
@@ -3051,8 +2949,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:89](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L89)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_slice](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L89)
 
 
@@ -3063,7 +2959,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -3094,9 +2990,9 @@ Source: [csview.h:72](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
-| `pos` | `isize` | — |
-| `len` | `isize` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `pos` | `isize` | Starting byte offset of the requested view. † |
+| `len` | `isize` | Length in bytes of the requested text view. † |
 
 **LMX result type:** `csview`.
 
@@ -3116,8 +3012,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:82](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_subview](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L82)
 
 
@@ -3128,9 +3022,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
-| `pos` | `isize` | — |
-| `n` | `isize` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `pos` | `isize` | Starting byte offset of the requested view. † |
+| `n` | `isize` | Length in bytes of the requested text view. † |
 
 **LMX result type:** `csview`.
 
@@ -3150,8 +3044,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:37](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_subview_pro](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L37)
 
 
@@ -3162,8 +3054,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
-| `len` | `isize` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `len` | `isize` | Length in bytes of the requested text view. † |
 
 **LMX result type:** `csview`.
 
@@ -3183,8 +3075,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:105](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L105)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_tail](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L105)
 
 
@@ -3195,9 +3085,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
-| `sep` | `const_char_ptr` | — |
-| `pos` | `@isize` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `sep` | `const_char_ptr` | Text separator delimiting successive tokens. † |
+| `pos` | `@isize` | In/out byte offset indicating where the next token scan begins. † |
 
 **LMX result type:** `csview`.
 
@@ -3217,8 +3107,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:38](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_token](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L38)
 
 
@@ -3229,7 +3117,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 
 **LMX result type:** `csview`.
 
@@ -3249,8 +3137,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:102](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L102)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_trim](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L102)
 
 
@@ -3261,7 +3147,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 
 **LMX result type:** `csview`.
 
@@ -3281,8 +3167,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:99](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L99)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_trim_end](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L99)
 
 
@@ -3293,7 +3177,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 
 **LMX result type:** `csview`.
 
@@ -3313,8 +3197,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:96](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L96)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_trim_start](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L96)
 
 
@@ -3325,8 +3207,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
-| `u8pos` | `isize` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `u8pos` | `isize` | Starting position counted in Unicode code points. † |
 
 **LMX result type:** `csview_iter`.
 
@@ -3346,8 +3228,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:41](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_u8_at](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L41)
 
 
@@ -3359,8 +3239,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `u8pos` | `isize` | — |
-| `u8len` | `isize` | — |
+| `u8pos` | `isize` | Starting position counted in Unicode code points. † |
+| `u8len` | `isize` | Number of Unicode code points to include in the resulting view. † |
 
 **LMX result type:** `csview`.
 
@@ -3392,7 +3272,7 @@ Source: [csview.h:123](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 
 **LMX result type:** `isize`.
 
@@ -3412,8 +3292,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:127](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L127)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_u8_size](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L127)
 
 
@@ -3424,9 +3302,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
-| `u8pos` | `isize` | — |
-| `u8len` | `isize` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `u8pos` | `isize` | Starting position counted in Unicode code points. † |
+| `u8len` | `isize` | Number of Unicode code points to include in the resulting view. † |
 
 **LMX result type:** `csview`.
 
@@ -3446,8 +3324,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:39](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_u8_subview](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L39)
 
 
@@ -3458,8 +3334,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
-| `u8len` | `isize` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `u8len` | `isize` | Number of Unicode code points to include in the resulting view. † |
 
 **LMX result type:** `csview`.
 
@@ -3479,8 +3355,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:40](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_u8_tail](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L40)
 
 
@@ -3491,7 +3365,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `csview` | — |
+| `sv` | `csview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3511,8 +3385,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [csview.h:130](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L130)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_u8_valid](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L130)
 
 
@@ -3524,7 +3396,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `n` | `isize` | — |
+| `n` | `isize` | Length in bytes of the requested text view. † |
 
 **LMX result type:** `csview`.
 
@@ -3554,8 +3426,8 @@ Source: [csview.h:45](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `zsview_iter` | — |
-| `u8pos` | `isize` | — |
+| `it` | `zsview_iter` | UTF-8 iterator retaining the current character view and end position. † |
+| `u8pos` | `isize` | Signed number of Unicode code points by which to advance the iterator. † |
 
 **LMX result type:** `zsview_iter`.
 
@@ -3575,8 +3447,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:132](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L132)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_advance](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L132)
 
 
@@ -3587,7 +3457,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@const_zsview` | — |
+| `self` | `@const_zsview` | String-view descriptor containing a borrowed character pointer and byte length. † |
 
 **LMX result type:** `zsview_iter`.
 
@@ -3619,7 +3489,7 @@ Source: [zsview.h:116](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@zsview` | — |
+| `self` | `@zsview` | String-view descriptor containing a borrowed character pointer and byte length. † |
 
 ```c
 STC_INLINE void zsview_clear ( zsview * self )
@@ -3637,8 +3507,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:40](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_clear](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L40)
 
 
@@ -3649,8 +3517,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@const_zsview` | — |
-| `y` | `@const_zsview` | — |
+| `x` | `@const_zsview` | One of the two borrowed string views being compared. † |
+| `y` | `@const_zsview` | One of the two borrowed string views being compared. † |
 
 **LMX result type:** `int`.
 
@@ -3670,8 +3538,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:144](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L144)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_cmp](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L144)
 
 
@@ -3682,7 +3548,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -3713,7 +3579,7 @@ Source: [zsview.h:56](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@const_zsview` | — |
+| `self` | `@const_zsview` | String-view descriptor containing a borrowed character pointer and byte length. † |
 
 **LMX result type:** `zsview_iter`.
 
@@ -3733,8 +3599,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:122](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L122)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_end](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L122)
 
 
@@ -3745,7 +3609,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -3776,8 +3640,8 @@ Source: [zsview.h:64](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@const_zsview` | — |
-| `y` | `@const_zsview` | — |
+| `x` | `@const_zsview` | One of the two borrowed string views being compared. † |
+| `y` | `@const_zsview` | One of the two borrowed string views being compared. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3797,8 +3661,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:147](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L147)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_eq](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L147)
 
 
@@ -3809,7 +3671,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -3840,8 +3702,8 @@ Source: [zsview.h:46](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `search` | `const_char_ptr` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `search` | `const_char_ptr` | Zero-terminated substring to locate within the source view. † |
 
 **LMX result type:** `isize`.
 
@@ -3860,8 +3722,6 @@ seq\stc\zsview_find(input_zs input_search)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [zsview.h:51](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L51)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_find](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L51)
 
@@ -3905,8 +3765,8 @@ Source: [zsview.h:24](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `pos` | `isize` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `pos` | `isize` | Starting byte offset of the requested view. † |
 
 **LMX result type:** `zsview`.
 
@@ -3926,8 +3786,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:69](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L69)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_from_pos](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L69)
 
 
@@ -3938,7 +3796,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@const_zsview` | — |
+| `self` | `@const_zsview` | String-view descriptor containing a borrowed character pointer and byte length. † |
 
 **LMX result type:** `size_t`.
 
@@ -3970,8 +3828,8 @@ Source: [zsview.h:139](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@const_zsview` | — |
-| `y` | `@const_zsview` | — |
+| `x` | `@const_zsview` | One of the two borrowed string views being compared. † |
+| `y` | `@const_zsview` | One of the two borrowed string views being compared. † |
 
 **LMX result type:** `int`.
 
@@ -3991,8 +3849,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:150](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L150)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_icmp](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L150)
 
 
@@ -4003,7 +3859,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -4034,8 +3890,8 @@ Source: [zsview.h:164](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@const_zsview` | — |
-| `y` | `@const_zsview` | — |
+| `x` | `@const_zsview` | One of the two borrowed string views being compared. † |
+| `y` | `@const_zsview` | One of the two borrowed string views being compared. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4055,8 +3911,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:153](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L153)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_ieq](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L153)
 
 
@@ -4067,7 +3921,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -4100,7 +3954,7 @@ Source: [zsview.h:156](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4120,8 +3974,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:44](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L44)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_is_empty](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L44)
 
 
@@ -4132,7 +3984,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -4163,7 +4015,7 @@ Source: [zsview.h:161](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@zsview_iter` | — |
+| `it` | `@zsview_iter` | UTF-8 iterator retaining the current character view and end position. † |
 
 ```c
 STC_INLINE void zsview_next ( zsview_iter * it )
@@ -4181,8 +4033,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:126](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L126)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_next](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L126)
 
 
@@ -4193,7 +4043,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 
 **LMX result type:** `isize`.
 
@@ -4213,8 +4063,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:43](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_size](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L43)
 
 
@@ -4225,7 +4073,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
@@ -4256,9 +4104,9 @@ Source: [zsview.h:59](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `pos` | `isize` | — |
-| `len` | `isize` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `pos` | `isize` | Starting byte offset of the requested view. † |
+| `len` | `isize` | Length in bytes of the requested text view. † |
 
 **LMX result type:** `csview`.
 
@@ -4278,8 +4126,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:74](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L74)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_subview](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L74)
 
 
@@ -4290,7 +4136,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 
 **LMX result type:** `csview`.
 
@@ -4310,8 +4156,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:41](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_sv](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L41)
 
 
@@ -4322,8 +4166,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `len` | `isize` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `len` | `isize` | Length in bytes of the requested text view. † |
 
 **LMX result type:** `zsview`.
 
@@ -4343,8 +4187,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:80](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L80)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_tail](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L80)
 
 
@@ -4355,8 +4197,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `u8pos` | `isize` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `u8pos` | `isize` | Starting position counted in Unicode code points. † |
 
 **LMX result type:** `zsview_iter`.
 
@@ -4376,8 +4218,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:103](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L103)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_u8_at](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L103)
 
 
@@ -4388,8 +4228,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `u8pos` | `isize` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `u8pos` | `isize` | Starting position counted in Unicode code points. † |
 
 **LMX result type:** `zsview`.
 
@@ -4421,7 +4261,7 @@ Source: [zsview.h:87](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 
 **LMX result type:** `isize`.
 
@@ -4441,8 +4281,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:110](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L110)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_u8_size](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L110)
 
 
@@ -4453,9 +4291,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `u8pos` | `isize` | — |
-| `u8len` | `isize` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `u8pos` | `isize` | Starting position counted in Unicode code points. † |
+| `u8len` | `isize` | Number of Unicode code points to include in the resulting view. † |
 
 **LMX result type:** `csview`.
 
@@ -4475,8 +4313,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:100](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L100)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_u8_subview](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L100)
 
 
@@ -4487,8 +4323,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
-| `u8len` | `isize` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
+| `u8len` | `isize` | Number of Unicode code points to include in the resulting view. † |
 
 **LMX result type:** `zsview`.
 
@@ -4508,8 +4344,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zsview.h:92](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L92)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_u8_tail](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L92)
 
 
@@ -4520,7 +4354,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `zsview` | — |
+| `zs` | `zsview` | Borrowed text view containing the characters and explicit byte length to inspect or slice. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4539,7 +4373,5 @@ seq\stc\zsview_u8_valid(input_zs)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [zsview.h:113](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L113)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_u8_valid](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L113)

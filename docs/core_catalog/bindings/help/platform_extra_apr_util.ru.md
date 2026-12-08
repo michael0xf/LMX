@@ -213,7 +213,7 @@ document\binary\apr_util\base64_encode_len(input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pw` | `const_char_ptr` | — |
+| `pw` | `const_char_ptr` | Текст пароля для формирования парольного хеша bcrypt. † |
 | `count` | `uint` | Стоимость кодирования, возможные значения от 4 до 31. |
 | `salt` | `const_uchar_ptr` | pointer на двоичные данные, которые будут использоваться в качестве соли для кодирования. |
 | `salt_len` | `apr_size_t` | Размер данных соли (должен быть >= 16) |
@@ -4112,7 +4112,7 @@ db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `driver` | `@const_apr_dbd_driver_t` | - водитель |
-| `pool` | `@apr_pool_t` | — |
+| `pool` | `@apr_pool_t` | Пул APR, связанный с транзакцией базы данных и её очисткой. † |
 | `trans` | `@apr_dbd_transaction_t` | - сделка. |
 
 **Тип результата LMX:** `int`.
@@ -4687,8 +4687,8 @@ db\apr_util\dbm_store(input_dbm input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szName` | `const_char_ptr` | — |
-| `pfn` | `@apr_opt_fn_t` | — |
+| `szName` | `const_char_ptr` | Имя дополнительной функции в реестре для регистрации или получения. † |
+| `pfn` | `@apr_opt_fn_t` | Реализация функции для публикации под именем в реестре дополнительных функций. † |
 
 ```c
 APU_DECLARE_NONSTD ( void ) apr_dynamic_fn_register ( const char * szName , apr_opt_fn_t * pfn )
@@ -4706,8 +4706,6 @@ os\apr_util\dynamic_fn_register(input_szName input_pfn)
 
 Источник: [apr_optional.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional.h#L60) · [apr_optional.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional.h#L61)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 
@@ -4718,7 +4716,7 @@ os\apr_util\dynamic_fn_register(input_szName input_pfn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szName` | `const_char_ptr` | — |
+| `szName` | `const_char_ptr` | Имя дополнительной функции в реестре для регистрации или получения. † |
 
 **Тип результата LMX:** `@apr_opt_fn_t`.
 
@@ -6019,9 +6017,9 @@ db\apr_util\memcache_find_server_hash(input_mc input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `baton` | `@` | — |
-| `mc` | `@apr_memcache_t` | — |
-| `hash` | `const_apr_uint32_t` | — |
+| `baton` | `@` | Поле контекста обработчика интерфейса хеширования или выбора сервера; стандартная реализация его не использует. † |
+| `mc` | `@apr_memcache_t` | Пул серверов клиента кэша, из которого хеш ключа выбирает сервер. † |
+| `hash` | `const_apr_uint32_t` | Хеш ключа кэша для выбора сервера. † |
 
 **Тип результата LMX:** `@apr_memcache_server_t`.
 
@@ -6124,8 +6122,8 @@ db\apr_util\memcache_hash(input_mc input_data input_data_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `baton` | `@` | — |
-| `data` | `const_char_ptr` | — |
+| `baton` | `@` | Поле контекста обработчика интерфейса хеширования или выбора сервера; стандартная реализация его не использует. † |
+| `data` | `const_char_ptr` | Байты ключа кэша для хеш-функции распределения по серверам. † |
 | `data_len` | `const_apr_size_t` | Длина или размер данных, на которые ссылается `data`. † |
 
 **Тип результата LMX:** `apr_uint32_t`.
@@ -6158,8 +6156,8 @@ db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `baton` | `@` | — |
-| `data` | `const_char_ptr` | — |
+| `baton` | `@` | Поле контекста обработчика интерфейса хеширования или выбора сервера; стандартная реализация его не использует. † |
+| `data` | `const_char_ptr` | Байты ключа кэша для хеш-функции распределения по серверам. † |
 | `data_len` | `const_apr_size_t` | Длина или размер данных, на которые ссылается `data`. † |
 
 **Тип результата LMX:** `apr_uint32_t`.
@@ -7082,9 +7080,9 @@ db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `baton` | `@` | — |
-| `rc` | `@apr_redis_t` | — |
-| `hash` | `const_apr_uint32_t` | — |
+| `baton` | `@` | Поле контекста обработчика интерфейса хеширования или выбора сервера; стандартная реализация его не использует. † |
+| `rc` | `@apr_redis_t` | Пул серверов клиента кэша, из которого хеш ключа выбирает сервер. † |
+| `hash` | `const_apr_uint32_t` | Хеш ключа кэша для выбора сервера. † |
 
 **Тип результата LMX:** `@apr_redis_server_t`.
 
@@ -7187,8 +7185,8 @@ db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `baton` | `@` | — |
-| `data` | `const_char_ptr` | — |
+| `baton` | `@` | Поле контекста обработчика интерфейса хеширования или выбора сервера; стандартная реализация его не использует. † |
+| `data` | `const_char_ptr` | Байты ключа кэша для хеш-функции распределения по серверам. † |
 | `data_len` | `const_apr_size_t` | Длина или размер данных, на которые ссылается `data`. † |
 
 **Тип результата LMX:** `apr_uint32_t`.
@@ -7221,8 +7219,8 @@ db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `baton` | `@` | — |
-| `data` | `const_char_ptr` | — |
+| `baton` | `@` | Поле контекста обработчика интерфейса хеширования или выбора сервера; стандартная реализация его не использует. † |
+| `data` | `const_char_ptr` | Байты ключа кэша для хеш-функции распределения по серверам. † |
 | `data_len` | `const_apr_size_t` | Длина или размер данных, на которые ссылается `data`. † |
 
 **Тип результата LMX:** `apr_uint32_t`.
@@ -9101,7 +9099,7 @@ os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_thre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@apr_thread_pool_t` | — |
+| `me` | `@apr_thread_pool_t` | Пул потоков с рабочими потоками и ожидающими задачами для завершения. † |
 
 **Тип результата LMX:** `apr_status_t`.
 
@@ -9745,7 +9743,7 @@ os\thread\apr_util\thread_pool_threshold_get(input_me)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `me` | `@apr_thread_pool_t` | thread pool |
-| `val` | `apr_size_t` | — |
+| `val` | `apr_size_t` | Порог числа ожидающих задач, выше которого пул может создать дополнительный рабочий поток. † |
 
 **Тип результата LMX:** `apr_size_t`.
 
@@ -10367,7 +10365,7 @@ document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlf
 |---|---|---|
 | `p` | `@apr_pool_t` | Пул для выделения |
 | `pdoc` | `@apr_xml_doc` | apr_xml_doc для конвертации. |
-| `convset` | `@apr_xlate_t` | — |
+| `convset` | `@apr_xlate_t` | Дескриптор преобразования кодировки, применяемого к тексту разобранного документа XML. † |
 
 **Тип результата LMX:** `apr_status_t`.
 

@@ -1017,7 +1017,7 @@ Source: [crypto_aead_aes256gcm.h:91](https://github.com/michael0xf/LMX/blob/4398
 |---|---|---|
 | `c` | `@uchar` | Ciphertext data processed by the cryptographic operation. † |
 | `mac` | `@uchar` | Authentication tag associated with the message. † |
-| `maclen_p` | `@ulonglong` | — |
+| `maclen_p` | `@ulonglong` | Receives the length in bytes of the separately produced authentication tag. † |
 | `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
 | `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
 | `ad` | `const_uchar_ptr` | Additional data authenticated together with the message. † |
@@ -5436,7 +5436,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@uchar` | Encoded elliptic-curve point used by the group operation. † |
-| `h` | `const_uchar_ptr` | — |
+| `h` | `const_uchar_ptr` | Hash bytes to map deterministically to an encoded Ed25519 group element. † |
 
 **LMX result type:** `int`.
 
@@ -5591,7 +5591,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@uchar` | — |
+| `p` | `@uchar` | Destination for the encoded randomly generated group element. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_random ( unsigned char * p ) __attribute__ ( ( nonnull ) )
@@ -5621,9 +5621,9 @@ Source: [core_ed25519.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@uchar` | — |
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `z` | `@uchar` | Destination for the scalar arithmetic result modulo the group order. † |
+| `x` | `const_uchar_ptr` | Left scalar operand of addition, subtraction or multiplication. † |
+| `y` | `const_uchar_ptr` | Right scalar operand of addition, subtraction or multiplication. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_add ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -5641,8 +5641,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ed25519.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L78)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -5653,8 +5651,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `comp` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `comp` | `@uchar` | Destination for 1 minus the input scalar, modulo the group order. † |
+| `s` | `const_uchar_ptr` | Input scalar for the selected unary operation modulo the group order. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_complement ( unsigned char * comp , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -5672,8 +5670,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ed25519.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L74)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -5684,8 +5680,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `recip` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `recip` | `@uchar` | Destination for the scalar's multiplicative inverse modulo the group order. † |
+| `s` | `const_uchar_ptr` | Input scalar for the selected unary operation modulo the group order. † |
 
 **LMX result type:** `int`.
 
@@ -5705,8 +5701,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ed25519.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -5717,9 +5711,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@uchar` | — |
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `z` | `@uchar` | Destination for the scalar arithmetic result modulo the group order. † |
+| `x` | `const_uchar_ptr` | Left scalar operand of addition, subtraction or multiplication. † |
+| `y` | `const_uchar_ptr` | Right scalar operand of addition, subtraction or multiplication. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_mul ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -5737,8 +5731,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ed25519.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L88)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -5749,8 +5741,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `neg` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `neg` | `@uchar` | Destination for the additive inverse of the scalar modulo the group order. † |
+| `s` | `const_uchar_ptr` | Input scalar for the selected unary operation modulo the group order. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_negate ( unsigned char * neg , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -5767,8 +5759,6 @@ crypto\libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_core_ed25519.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L70)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -5839,9 +5829,9 @@ Source: [crypto_core_ed25519.h:92](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@uchar` | — |
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `z` | `@uchar` | Destination for the scalar arithmetic result modulo the group order. † |
+| `x` | `const_uchar_ptr` | Left scalar operand of addition, subtraction or multiplication. † |
+| `y` | `const_uchar_ptr` | Right scalar operand of addition, subtraction or multiplication. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_sub ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -5858,8 +5848,6 @@ crypto\libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_core_ed25519.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L83)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -5963,7 +5951,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for the output block of the selected cipher-core transformation. † |
 | `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
 | `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
 | `c` | `const_uchar_ptr` | Constant input block used by the stream-cipher core function. † |
@@ -6116,7 +6104,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for the output block of the selected cipher-core transformation. † |
 | `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
 | `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
 | `c` | `const_uchar_ptr` | Constant input block used by the stream-cipher core function. † |
@@ -6272,9 +6260,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@const_crypto_core_keccak1600_state` | Incremental state of the named cryptographic algorithm. † |
-| `bytes` | `@uchar` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
+| `bytes` | `@uchar` | Destination for bytes extracted from the Keccak state. † |
+| `offset` | `size_t` | Starting byte offset within the Keccak state. † |
+| `length` | `size_t` | Number of state bytes to extract or combine with the input. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_keccak1600_extract_bytes ( const crypto_core_keccak1600_state * state , unsigned char * bytes , size_t offset , size_t length ) __attribute__ ( ( nonnull ) )
@@ -6417,9 +6405,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_core_keccak1600_state` | Incremental state of the named cryptographic algorithm. † |
-| `bytes` | `const_uchar_ptr` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
+| `bytes` | `const_uchar_ptr` | Input bytes XORed into the Keccak state at the specified offset. † |
+| `offset` | `size_t` | Starting byte offset within the Keccak state. † |
+| `length` | `size_t` | Number of state bytes to extract or combine with the input. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_keccak1600_xor_bytes ( crypto_core_keccak1600_state * state , const unsigned char * bytes , size_t offset , size_t length ) __attribute__ ( ( nonnull ) )
@@ -6630,7 +6618,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@uchar` | — |
+| `p` | `@uchar` | Destination for the encoded randomly generated group element. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_random ( unsigned char * p ) __attribute__ ( ( nonnull ) )
@@ -6648,8 +6636,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ristretto255.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -6660,9 +6646,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@uchar` | — |
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `z` | `@uchar` | Destination for the scalar arithmetic result modulo the group order. † |
+| `x` | `const_uchar_ptr` | Left scalar operand of addition, subtraction or multiplication. † |
+| `y` | `const_uchar_ptr` | Right scalar operand of addition, subtraction or multiplication. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_add ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -6680,8 +6666,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ristretto255.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L70)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -6692,8 +6676,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `comp` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `comp` | `@uchar` | Destination for 1 minus the input scalar, modulo the group order. † |
+| `s` | `const_uchar_ptr` | Input scalar for the selected unary operation modulo the group order. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_complement ( unsigned char * comp , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -6711,8 +6695,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ristretto255.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L65)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -6723,8 +6705,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `recip` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `recip` | `@uchar` | Destination for the scalar's multiplicative inverse modulo the group order. † |
+| `s` | `const_uchar_ptr` | Input scalar for the selected unary operation modulo the group order. † |
 
 **LMX result type:** `int`.
 
@@ -6744,8 +6726,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ristretto255.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -6756,9 +6736,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@uchar` | — |
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `z` | `@uchar` | Destination for the scalar arithmetic result modulo the group order. † |
+| `x` | `const_uchar_ptr` | Left scalar operand of addition, subtraction or multiplication. † |
+| `y` | `const_uchar_ptr` | Right scalar operand of addition, subtraction or multiplication. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_mul ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -6776,8 +6756,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ristretto255.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -6788,8 +6766,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `neg` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `neg` | `@uchar` | Destination for the additive inverse of the scalar modulo the group order. † |
+| `s` | `const_uchar_ptr` | Input scalar for the selected unary operation modulo the group order. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_negate ( unsigned char * neg , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -6806,8 +6784,6 @@ crypto\libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_core_ristretto255.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L60)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -6878,9 +6854,9 @@ Source: [crypto_core_ristretto255.h:87](https://github.com/michael0xf/LMX/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@uchar` | — |
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `z` | `@uchar` | Destination for the scalar arithmetic result modulo the group order. † |
+| `x` | `const_uchar_ptr` | Left scalar operand of addition, subtraction or multiplication. † |
+| `y` | `const_uchar_ptr` | Right scalar operand of addition, subtraction or multiplication. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_sub ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -6897,8 +6873,6 @@ crypto\libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_core_ristretto255.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L76)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -6972,7 +6946,7 @@ Source: [crypto_core_ristretto255.h:37](https://github.com/michael0xf/LMX/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for the output block of the selected cipher-core transformation. † |
 | `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
 | `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
 | `c` | `const_uchar_ptr` | Constant input block used by the stream-cipher core function. † |
@@ -7005,7 +6979,7 @@ Source: [crypto_core_salsa20.h:28](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for the output block of the selected cipher-core transformation. † |
 | `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
 | `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
 | `c` | `const_uchar_ptr` | Constant input block used by the stream-cipher core function. † |
@@ -7160,7 +7134,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for the output block of the selected cipher-core transformation. † |
 | `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
 | `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
 | `c` | `const_uchar_ptr` | Constant input block used by the stream-cipher core function. † |
@@ -7663,7 +7637,7 @@ Source: [crypto_generichash_blake2b.h:90](https://github.com/michael0xf/LMX/blob
 | `keylen` | `const_size_t` | Length or extent of the data referenced by `key`. † |
 | `outlen` | `const_size_t` | Requested or available length of the output data. † |
 | `salt` | `const_uchar_ptr` | Salt used by the password-hashing or key-derivation operation. † |
-| `personal` | `const_uchar_ptr` | — |
+| `personal` | `const_uchar_ptr` | Fixed-length personalization bytes distinguishing this BLAKE2b application. † |
 
 **LMX result type:** `int`.
 
@@ -7848,7 +7822,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `key` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
 | `keylen` | `size_t` | Length or extent of the data referenced by `key`. † |
 | `salt` | `const_uchar_ptr` | Salt used by the password-hashing or key-derivation operation. † |
-| `personal` | `const_uchar_ptr` | — |
+| `personal` | `const_uchar_ptr` | Fixed-length personalization bytes distinguishing this BLAKE2b application. † |
 
 **LMX result type:** `int`.
 
@@ -9197,7 +9171,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | Destination for the decrypted binary IP-address representation. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_BYTES` | Input bytes processed by the cryptographic or encoding operation. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
@@ -9227,7 +9201,7 @@ Source: [crypto_ipcrypt.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | Destination for the encrypted binary IP-address representation. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_BYTES` | Input bytes processed by the cryptographic or encoding operation. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
@@ -9315,7 +9289,7 @@ Source: [crypto_ipcrypt.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES` | Destination for the decrypted binary IP-address representation. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES` | Input bytes processed by the cryptographic or encoding operation. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
@@ -9345,9 +9319,9 @@ Source: [crypto_ipcrypt.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES` | Destination for the encrypted binary IP-address representation. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES` | Input bytes processed by the cryptographic or encoding operation. † |
-| `t` | `const_unsigned_char_array_crypto_ipcrypt_ND_TWEAKBYTES` | — |
+| `t` | `const_unsigned_char_array_crypto_ipcrypt_ND_TWEAKBYTES` | Tweak bytes selecting a nondeterministic encryption instance for this address. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
@@ -9524,7 +9498,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES` | Destination for the decrypted binary IP-address representation. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES` | Input bytes processed by the cryptographic or encoding operation. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
@@ -9554,9 +9528,9 @@ Source: [crypto_ipcrypt.h:111](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES` | Destination for the encrypted binary IP-address representation. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES` | Input bytes processed by the cryptographic or encoding operation. † |
-| `t` | `const_unsigned_char_array_crypto_ipcrypt_NDX_TWEAKBYTES` | — |
+| `t` | `const_unsigned_char_array_crypto_ipcrypt_NDX_TWEAKBYTES` | Tweak bytes selecting a nondeterministic encryption instance for this address. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
@@ -9763,7 +9737,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | Destination for the decrypted binary IP-address representation. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | Input bytes processed by the cryptographic or encoding operation. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
@@ -9793,7 +9767,7 @@ Source: [crypto_ipcrypt.h:123](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | Destination for the encrypted binary IP-address representation. † |
 | `in` | `const_unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | Input bytes processed by the cryptographic or encoding operation. † |
 | `k` | `const_unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
@@ -9971,10 +9945,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `subkey` | `@uchar` | — |
+| `subkey` | `@uchar` | Destination for the key derived from the master key, context and subkey identifier. † |
 | `subkey_len` | `size_t` | Length or extent of the data referenced by `subkey`. † |
-| `subkey_id` | `uint64_t` | — |
-| `ctx` | `const_char_array_crypto_kdf_blake2b_CONTEXTBYTES` | — |
+| `subkey_id` | `uint64_t` | Numeric identifier distinguishing derived subkeys within the same context. † |
+| `ctx` | `const_char_array_crypto_kdf_blake2b_CONTEXTBYTES` | Fixed-length context label separating independent uses of the master key. † |
 | `key` | `const_unsigned_char_array_crypto_kdf_blake2b_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 **LMX result type:** `int`.
@@ -10125,10 +10099,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `subkey` | `@uchar` | — |
+| `subkey` | `@uchar` | Destination for the key derived from the master key, context and subkey identifier. † |
 | `subkey_len` | `size_t` | Length or extent of the data referenced by `subkey`. † |
-| `subkey_id` | `uint64_t` | — |
-| `ctx` | `const_char_array_crypto_kdf_CONTEXTBYTES` | — |
+| `subkey_id` | `uint64_t` | Numeric identifier distinguishing derived subkeys within the same context. † |
+| `ctx` | `const_char_array_crypto_kdf_CONTEXTBYTES` | Fixed-length context label separating independent uses of the master key. † |
 | `key` | `const_unsigned_char_array_crypto_kdf_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 **LMX result type:** `int`.
@@ -10219,11 +10193,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for expanded HKDF output key material. † |
 | `out_len` | `size_t` | Length or extent of the data referenced by `out`. † |
-| `ctx` | `const_char_ptr` | — |
+| `ctx` | `const_char_ptr` | Application-specific context bytes incorporated into HKDF expansion. † |
 | `ctx_len` | `size_t` | Length or extent of the data referenced by `ctx`. † |
-| `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+| `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | Input pseudorandom key produced by HKDF extraction or key generation. † |
 
 **LMX result type:** `int`.
 
@@ -10253,10 +10227,10 @@ Source: [crypto_kdf_hkdf_sha256.h:41](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | Destination for the pseudorandom key used by HKDF expansion. † |
 | `salt` | `const_uchar_ptr` | Salt used by the password-hashing or key-derivation operation. † |
 | `salt_len` | `size_t` | Length or extent of the data referenced by `salt`. † |
-| `ikm` | `const_uchar_ptr` | — |
+| `ikm` | `const_uchar_ptr` | Input key material, or its next fragment, for HKDF extraction. † |
 | `ikm_len` | `size_t` | Length or extent of the data referenced by `ikm`. † |
 
 **LMX result type:** `int`.
@@ -10288,7 +10262,7 @@ Source: [crypto_kdf_hkdf_sha256.h:32](https://github.com/michael0xf/LMX/blob/439
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_kdf_hkdf_sha256_state` | Incremental state of the named cryptographic algorithm. † |
-| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | Destination for the pseudorandom key used by HKDF expansion. † |
 
 **LMX result type:** `int`.
 
@@ -10351,7 +10325,7 @@ Source: [crypto_kdf_hkdf_sha256.h:56](https://github.com/michael0xf/LMX/blob/439
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_kdf_hkdf_sha256_state` | Incremental state of the named cryptographic algorithm. † |
-| `ikm` | `const_uchar_ptr` | — |
+| `ikm` | `const_uchar_ptr` | Input key material, or its next fragment, for HKDF extraction. † |
 | `ikm_len` | `size_t` | Length or extent of the data referenced by `ikm`. † |
 
 **LMX result type:** `int`.
@@ -10412,7 +10386,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | Destination for the pseudorandom key used by HKDF expansion. † |
 
 ```c
 SODIUM_EXPORT void crypto_kdf_hkdf_sha256_keygen ( unsigned char prk [ crypto_kdf_hkdf_sha256_KEYBYTES ] )
@@ -10429,8 +10403,6 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_kdf_hkdf_sha256.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h#L38)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -10532,11 +10504,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for expanded HKDF output key material. † |
 | `out_len` | `size_t` | Length or extent of the data referenced by `out`. † |
-| `ctx` | `const_char_ptr` | — |
+| `ctx` | `const_char_ptr` | Application-specific context bytes incorporated into HKDF expansion. † |
 | `ctx_len` | `size_t` | Length or extent of the data referenced by `ctx`. † |
-| `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+| `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | Input pseudorandom key produced by HKDF extraction or key generation. † |
 
 **LMX result type:** `int`.
 
@@ -10566,10 +10538,10 @@ Source: [crypto_kdf_hkdf_sha512.h:42](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | Destination for the pseudorandom key used by HKDF expansion. † |
 | `salt` | `const_uchar_ptr` | Salt used by the password-hashing or key-derivation operation. † |
 | `salt_len` | `size_t` | Length or extent of the data referenced by `salt`. † |
-| `ikm` | `const_uchar_ptr` | — |
+| `ikm` | `const_uchar_ptr` | Input key material, or its next fragment, for HKDF extraction. † |
 | `ikm_len` | `size_t` | Length or extent of the data referenced by `ikm`. † |
 
 **LMX result type:** `int`.
@@ -10601,7 +10573,7 @@ Source: [crypto_kdf_hkdf_sha512.h:32](https://github.com/michael0xf/LMX/blob/439
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_kdf_hkdf_sha512_state` | Incremental state of the named cryptographic algorithm. † |
-| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | Destination for the pseudorandom key used by HKDF expansion. † |
 
 **LMX result type:** `int`.
 
@@ -10664,7 +10636,7 @@ Source: [crypto_kdf_hkdf_sha512.h:57](https://github.com/michael0xf/LMX/blob/439
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_kdf_hkdf_sha512_state` | Incremental state of the named cryptographic algorithm. † |
-| `ikm` | `const_uchar_ptr` | — |
+| `ikm` | `const_uchar_ptr` | Input key material, or its next fragment, for HKDF extraction. † |
 | `ikm_len` | `size_t` | Length or extent of the data referenced by `ikm`. † |
 
 **LMX result type:** `int`.
@@ -10725,7 +10697,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | Destination for the pseudorandom key used by HKDF expansion. † |
 
 ```c
 SODIUM_EXPORT void crypto_kdf_hkdf_sha512_keygen ( unsigned char prk [ crypto_kdf_hkdf_sha512_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -10742,8 +10714,6 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_kdf_hkdf_sha512.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L38)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -10903,8 +10873,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ss` | `@uchar` | — |
-| `ct` | `const_uchar_ptr` | — |
+| `ss` | `@uchar` | Destination for the shared secret produced by encapsulation or recovered by decapsulation. † |
+| `ct` | `const_uchar_ptr` | Received encapsulation ciphertext from which the shared secret is recovered. † |
 | `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
@@ -10935,8 +10905,8 @@ Source: [crypto_kem.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ct` | `@uchar` | — |
-| `ss` | `@uchar` | — |
+| `ct` | `@uchar` | Destination for the encapsulation ciphertext sent to the holder of the secret key. † |
+| `ss` | `@uchar` | Destination for the shared secret produced by encapsulation or recovered by decapsulation. † |
 | `pk` | `const_uchar_ptr` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
@@ -11028,8 +10998,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
-| `ct` | `const_unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
+| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | Destination for the shared secret produced by encapsulation or recovered by decapsulation. † |
+| `ct` | `const_unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | Received encapsulation ciphertext from which the shared secret is recovered. † |
 | `sk` | `const_unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
@@ -11060,8 +11030,8 @@ Source: [crypto_kem_mlkem768.h:61](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
-| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
+| `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | Destination for the encapsulation ciphertext sent to the holder of the secret key. † |
+| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | Destination for the shared secret produced by encapsulation or recovered by decapsulation. † |
 | `pk` | `const_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
@@ -11092,8 +11062,8 @@ Source: [crypto_kem_mlkem768.h:47](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
-| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
+| `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | Destination for the encapsulation ciphertext sent to the holder of the secret key. † |
+| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | Destination for the shared secret produced by encapsulation or recovered by decapsulation. † |
 | `pk` | `const_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
 | `seed` | `const_uchar_array_32_parameter` | Seed material used to generate deterministic cryptographic state or keys. † |
 
@@ -11520,8 +11490,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
-| `ct` | `const_unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
+| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | Destination for the shared secret produced by encapsulation or recovered by decapsulation. † |
+| `ct` | `const_unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | Received encapsulation ciphertext from which the shared secret is recovered. † |
 | `sk` | `const_unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
@@ -11552,8 +11522,8 @@ Source: [crypto_kem_xwing.h:60](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
-| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
+| `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | Destination for the encapsulation ciphertext sent to the holder of the secret key. † |
+| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | Destination for the shared secret produced by encapsulation or recovered by decapsulation. † |
 | `pk` | `const_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
@@ -11584,8 +11554,8 @@ Source: [crypto_kem_xwing.h:47](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
-| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
+| `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | Destination for the encapsulation ciphertext sent to the holder of the secret key. † |
+| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | Destination for the shared secret produced by encapsulation or recovered by decapsulation. † |
 | `pk` | `const_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
 | `seed` | `const_uchar_array_64_parameter` | Seed material used to generate deterministic cryptographic state or keys. † |
 
@@ -11800,11 +11770,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
-| `tx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
-| `client_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
-| `client_sk` | `const_unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
-| `server_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+| `rx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | Destination for the local receiving-direction session key. † |
+| `tx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | Destination for the local transmitting-direction session key. † |
+| `client_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | Client's public key included in the session-key derivation. † |
+| `client_sk` | `const_unsigned_char_array_crypto_kx_SECRETKEYBYTES` | Client's secret key used for its side of the key exchange. † |
+| `server_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | Server's public key included in the session-key derivation. † |
 
 **LMX result type:** `int`.
 
@@ -11823,8 +11793,6 @@ crypto\libsodium\crypto_kx_client_session_keys(input_rx input_tx input_client_pk
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_kx.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L47)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -12019,11 +11987,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
-| `tx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
-| `server_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
-| `server_sk` | `const_unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
-| `client_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+| `rx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | Destination for the local receiving-direction session key. † |
+| `tx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | Destination for the local transmitting-direction session key. † |
+| `server_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | Server's public key included in the session-key derivation. † |
+| `server_sk` | `const_unsigned_char_array_crypto_kx_SECRETKEYBYTES` | Server's secret key used for its side of the key exchange. † |
+| `client_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | Client's public key included in the session-key derivation. † |
 
 **LMX result type:** `int`.
 
@@ -12042,8 +12010,6 @@ crypto\libsodium\crypto_kx_server_session_keys(input_rx input_tx input_server_pk
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_kx.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L55)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -12678,7 +12644,7 @@ Source: [crypto_onetimeauth.h:39](https://github.com/michael0xf/LMX/blob/43981fc
 | `salt` | `const_uchar_ptr_const` | Salt used by the password-hashing or key-derivation operation. † |
 | `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
 | `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
-| `alg` | `int` | — |
+| `alg` | `int` | Password-hashing algorithm identifier selecting the derivation variant. † |
 
 **LMX result type:** `int`.
 
@@ -12807,7 +12773,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `salt` | `const_uchar_ptr_const` | Salt used by the password-hashing or key-derivation operation. † |
 | `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
 | `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
-| `alg` | `int` | — |
+| `alg` | `int` | Password-hashing algorithm identifier selecting the derivation variant. † |
 
 **LMX result type:** `int`.
 
@@ -13317,7 +13283,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `char_array_crypto_pwhash_argon2i_STRBYTES` | — |
+| `out` | `char_array_crypto_pwhash_argon2i_STRBYTES` | Destination for the encoded password-verification string, including algorithm parameters and salt. † |
 | `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
 | `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
 | `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
@@ -13482,7 +13448,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `salt` | `const_uchar_ptr_const` | Salt used by the password-hashing or key-derivation operation. † |
 | `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
 | `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
-| `alg` | `int` | — |
+| `alg` | `int` | Password-hashing algorithm identifier selecting the derivation variant. † |
 
 **LMX result type:** `int`.
 
@@ -13992,7 +13958,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `char_array_crypto_pwhash_argon2id_STRBYTES` | — |
+| `out` | `char_array_crypto_pwhash_argon2id_STRBYTES` | Destination for the encoded password-verification string, including algorithm parameters and salt. † |
 | `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
 | `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
 | `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
@@ -14730,10 +14696,10 @@ The retained source has no individual prose comment for this declaration. The si
 | `passwdlen` | `size_t` | Length or extent of the data referenced by `passwd`. † |
 | `salt` | `const_uint8_t_ptr` | Salt used by the password-hashing or key-derivation operation. † |
 | `saltlen` | `size_t` | Length or extent of the data referenced by `salt`. † |
-| `N` | `uint64_t` | — |
-| `r` | `uint32_t` | — |
-| `p` | `uint32_t` | — |
-| `buf` | `@uint8_t` | — |
+| `N` | `uint64_t` | scrypt CPU and memory cost parameter controlling the number of mixing iterations. † |
+| `r` | `uint32_t` | scrypt block-size parameter controlling the size of each mixing block. † |
+| `p` | `uint32_t` | scrypt parallelization parameter controlling the number of independent block sequences. † |
+| `buf` | `@uint8_t` | Destination for the password-derived output key bytes. † |
 | `buflen` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `int`.
@@ -15094,7 +15060,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `char_array_crypto_pwhash_scryptsalsa208sha256_STRBYTES` | — |
+| `out` | `char_array_crypto_pwhash_scryptsalsa208sha256_STRBYTES` | Destination for the encoded password-verification string, including algorithm parameters and salt. † |
 | `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
 | `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
 | `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
@@ -15252,7 +15218,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `char_array_crypto_pwhash_STRBYTES` | — |
+| `out` | `char_array_crypto_pwhash_STRBYTES` | Destination for the encoded password-verification string, including algorithm parameters and salt. † |
 | `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
 | `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
 | `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
@@ -15288,12 +15254,12 @@ Source: [crypto_pwhash.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `char_array_crypto_pwhash_STRBYTES` | — |
+| `out` | `char_array_crypto_pwhash_STRBYTES` | Destination for the encoded password-verification string, including algorithm parameters and salt. † |
 | `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
 | `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
 | `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
 | `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
-| `alg` | `int` | — |
+| `alg` | `int` | Password-hashing algorithm identifier selecting the derivation variant. † |
 
 **LMX result type:** `int`.
 
@@ -15447,9 +15413,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
-| `p` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Destination for the encoded curve point produced by scalar multiplication. † |
+| `n` | `const_uchar_ptr` | Input scalar multiplier, normally the secret part of the curve operation. † |
+| `p` | `const_uchar_ptr` | Encoded input curve point to multiply by the scalar. † |
 
 **LMX result type:** `int`.
 
@@ -15486,8 +15452,8 @@ Source: [crypto_scalarmult.h:29](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Destination for the encoded curve point produced by scalar multiplication. † |
+| `n` | `const_uchar_ptr` | Input scalar multiplier, normally the secret part of the curve operation. † |
 
 **LMX result type:** `int`.
 
@@ -15506,8 +15472,6 @@ crypto\libsodium\crypto_scalarmult_base(input_q input_n)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_scalarmult.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L26)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -15549,9 +15513,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
-| `p` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Destination for the encoded curve point produced by scalar multiplication. † |
+| `n` | `const_uchar_ptr` | Input scalar multiplier, normally the secret part of the curve operation. † |
+| `p` | `const_uchar_ptr` | Encoded input curve point to multiply by the scalar. † |
 
 **LMX result type:** `int`.
 
@@ -15588,8 +15552,8 @@ Source: [crypto_scalarmult_curve25519.h:20](https://github.com/michael0xf/LMX/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Destination for the encoded curve point produced by scalar multiplication. † |
+| `n` | `const_uchar_ptr` | Input scalar multiplier, normally the secret part of the curve operation. † |
 
 **LMX result type:** `int`.
 
@@ -15608,8 +15572,6 @@ crypto\libsodium\crypto_scalarmult_curve25519_base(input_q input_n)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_scalarmult_curve25519.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_curve25519.h#L34)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -15681,9 +15643,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
-| `p` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Destination for the encoded curve point produced by scalar multiplication. † |
+| `n` | `const_uchar_ptr` | Input scalar multiplier, normally the secret part of the curve operation. † |
+| `p` | `const_uchar_ptr` | Encoded input curve point to multiply by the scalar. † |
 
 **LMX result type:** `int`.
 
@@ -15720,8 +15682,8 @@ Source: [crypto_scalarmult_ed25519.h:21](https://github.com/michael0xf/LMX/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Destination for the encoded curve point produced by scalar multiplication. † |
+| `n` | `const_uchar_ptr` | Input scalar multiplier, normally the secret part of the curve operation. † |
 
 **LMX result type:** `int`.
 
@@ -15741,8 +15703,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_scalarmult_ed25519.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -15753,8 +15713,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Destination for the encoded curve point produced by scalar multiplication. † |
+| `n` | `const_uchar_ptr` | Input scalar multiplier, normally the secret part of the curve operation. † |
 
 **LMX result type:** `int`.
 
@@ -15773,8 +15733,6 @@ crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_scalarmult_ed25519.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L44)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -15816,9 +15774,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
-| `p` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Destination for the encoded curve point produced by scalar multiplication. † |
+| `n` | `const_uchar_ptr` | Input scalar multiplier, normally the secret part of the curve operation. † |
+| `p` | `const_uchar_ptr` | Encoded input curve point to multiply by the scalar. † |
 
 **LMX result type:** `int`.
 
@@ -15837,8 +15795,6 @@ crypto\libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_scalarmult_ed25519.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L35)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -15910,9 +15866,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
-| `p` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Destination for the encoded curve point produced by scalar multiplication. † |
+| `n` | `const_uchar_ptr` | Input scalar multiplier, normally the secret part of the curve operation. † |
+| `p` | `const_uchar_ptr` | Encoded input curve point to multiply by the scalar. † |
 
 **LMX result type:** `int`.
 
@@ -15949,8 +15905,8 @@ Source: [crypto_scalarmult_ristretto255.h:21](https://github.com/michael0xf/LMX/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@uchar` | — |
-| `n` | `const_uchar_ptr` | — |
+| `q` | `@uchar` | Destination for the encoded curve point produced by scalar multiplication. † |
+| `n` | `const_uchar_ptr` | Input scalar multiplier, normally the secret part of the curve operation. † |
 
 **LMX result type:** `int`.
 
@@ -15969,8 +15925,6 @@ crypto\libsodium\crypto_scalarmult_ristretto255_base(input_q input_n)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_scalarmult_ristretto255.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ristretto255.h#L35)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -17111,7 +17065,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_secretstream_xchacha20poly1305_state` | Incremental state of the named cryptographic algorithm. † |
-| `header` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | — |
+| `header` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | Received stream header used to initialize authenticated decryption. † |
 | `k` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 **LMX result type:** `int`.
@@ -17143,7 +17097,7 @@ Source: [crypto_secretstream_xchacha20poly1305.h:86](https://github.com/michael0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_secretstream_xchacha20poly1305_state` | Incremental state of the named cryptographic algorithm. † |
-| `header` | `unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | — |
+| `header` | `unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | Destination for the stream header to transmit with the encrypted stream. † |
 | `k` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 **LMX result type:** `int`.
@@ -17265,7 +17219,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `state` | `@crypto_secretstream_xchacha20poly1305_state` | Incremental state of the named cryptographic algorithm. † |
 | `m` | `@uchar` | Message data processed by the cryptographic operation. † |
 | `mlen_p` | `@ulonglong` | Location for the resulting message length. † |
-| `tag_p` | `@uchar` | — |
+| `tag_p` | `@uchar` | Receives the authenticated chunk tag, such as message, rekey or final-chunk indication. † |
 | `c` | `const_uchar_ptr` | Ciphertext data processed by the cryptographic operation. † |
 | `clen` | `ulonglong` | Length or extent of the data referenced by `c`. † |
 | `ad` | `const_uchar_ptr` | Additional data authenticated together with the message. † |
@@ -17306,7 +17260,7 @@ Source: [crypto_secretstream_xchacha20poly1305.h:93](https://github.com/michael0
 | `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
 | `ad` | `const_uchar_ptr` | Additional data authenticated together with the message. † |
 | `adlen` | `ulonglong` | Length or extent of the data referenced by `ad`. † |
-| `tag` | `uchar` | — |
+| `tag` | `uchar` | Authenticated tag describing this chunk's role in the stream. † |
 
 **LMX result type:** `int`.
 
@@ -17851,8 +17805,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sm` | `@uchar` | — |
-| `smlen_p` | `@ulonglong` | — |
+| `sm` | `@uchar` | Destination for the signed-message representation containing the signature and message. † |
+| `smlen_p` | `@ulonglong` | Receives the total length in bytes of the signed-message output. † |
 | `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
 | `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
 | `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
@@ -17950,7 +17904,7 @@ Source: [crypto_sign.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sm` | `@uchar` | Signed-message representation processed by verification/opening. † |
-| `smlen_p` | `@ulonglong` | — |
+| `smlen_p` | `@ulonglong` | Receives the total length in bytes of the signed-message output. † |
 | `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
 | `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
 | `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
@@ -18142,8 +18096,8 @@ Source: [crypto_sign_ed25519.h:49](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curve25519_pk` | `@uchar` | — |
-| `ed25519_pk` | `const_uchar_ptr` | — |
+| `curve25519_pk` | `@uchar` | Destination for the public key converted to Curve25519. † |
+| `ed25519_pk` | `const_uchar_ptr` | Ed25519 public key to convert to Curve25519. † |
 
 **LMX result type:** `int`.
 
@@ -18162,8 +18116,6 @@ crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_sign_ed25519.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L79)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -18297,8 +18249,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curve25519_sk` | `@uchar` | — |
-| `ed25519_sk` | `const_uchar_ptr` | — |
+| `curve25519_sk` | `@uchar` | Destination for the secret key converted to Curve25519. † |
+| `ed25519_sk` | `const_uchar_ptr` | Ed25519 secret-key representation to convert to Curve25519. † |
 
 **LMX result type:** `int`.
 
@@ -18317,8 +18269,6 @@ crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_sign_ed25519.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L84)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -18583,7 +18533,7 @@ Source: [crypto_sign_ed25519.h:102](https://github.com/michael0xf/LMX/blob/43981
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sm` | `@uchar` | Signed-message representation processed by verification/opening. † |
-| `smlen_p` | `@ulonglong` | — |
+| `smlen_p` | `@ulonglong` | Receives the total length in bytes of the signed-message output. † |
 | `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
 | `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
 | `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
@@ -20811,8 +20761,8 @@ Source: [crypto_stream_xsalsa20.h:47](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `x` | `const_uchar_ptr` | One of the fixed-size byte sequences compared for equality. † |
+| `y` | `const_uchar_ptr` | One of the fixed-size byte sequences compared for equality. † |
 
 **LMX result type:** `int`.
 
@@ -20831,8 +20781,6 @@ crypto\libsodium\crypto_verify_16(input_x input_y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_verify_16.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_16.h#L16)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -20874,8 +20822,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `x` | `const_uchar_ptr` | One of the fixed-size byte sequences compared for equality. † |
+| `y` | `const_uchar_ptr` | One of the fixed-size byte sequences compared for equality. † |
 
 **LMX result type:** `int`.
 
@@ -20894,8 +20842,6 @@ crypto\libsodium\crypto_verify_32(input_x input_y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_verify_32.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_32.h#L16)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -20937,8 +20883,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const_uchar_ptr` | — |
-| `y` | `const_uchar_ptr` | — |
+| `x` | `const_uchar_ptr` | One of the fixed-size byte sequences compared for equality. † |
+| `y` | `const_uchar_ptr` | One of the fixed-size byte sequences compared for equality. † |
 
 **LMX result type:** `int`.
 
@@ -20957,8 +20903,6 @@ crypto\libsodium\crypto_verify_64(input_x input_y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_verify_64.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_64.h#L16)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -21000,7 +20944,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for bytes emitted by the extendable-output hash function. † |
 | `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
 | `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
 | `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
@@ -21124,7 +21068,7 @@ Source: [crypto_xof_shake128.h:36](https://github.com/michael0xf/LMX/blob/43981f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_xof_shake128_state` | Incremental state of the named cryptographic algorithm. † |
-| `domain` | `uchar` | — |
+| `domain` | `uchar` | Domain-separation byte distinguishing this use of the sponge construction. † |
 
 **LMX result type:** `int`.
 
@@ -21155,7 +21099,7 @@ Source: [crypto_xof_shake128.h:39](https://github.com/michael0xf/LMX/blob/43981f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_xof_shake128_state` | Incremental state of the named cryptographic algorithm. † |
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for bytes emitted by the extendable-output hash function. † |
 | `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
 
 **LMX result type:** `int`.
@@ -21248,7 +21192,7 @@ Source: [crypto_xof_shake128.h:43](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for bytes emitted by the extendable-output hash function. † |
 | `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
 | `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
 | `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
@@ -21376,7 +21320,7 @@ Source: [crypto_xof_shake256.h:32](https://github.com/michael0xf/LMX/blob/43981f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_xof_shake256_state` | Incremental state of the named cryptographic algorithm. † |
-| `domain` | `uchar` | — |
+| `domain` | `uchar` | Domain-separation byte distinguishing this use of the sponge construction. † |
 
 **LMX result type:** `int`.
 
@@ -21409,7 +21353,7 @@ Source: [crypto_xof_shake256.h:36](https://github.com/michael0xf/LMX/blob/43981f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_xof_shake256_state` | Incremental state of the named cryptographic algorithm. † |
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for bytes emitted by the extendable-output hash function. † |
 | `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
 
 **LMX result type:** `int`.
@@ -21502,7 +21446,7 @@ Source: [crypto_xof_shake256.h:42](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for bytes emitted by the extendable-output hash function. † |
 | `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
 | `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
 | `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
@@ -21630,7 +21574,7 @@ Source: [crypto_xof_turboshake128.h:32](https://github.com/michael0xf/LMX/blob/4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_xof_turboshake128_state` | Incremental state of the named cryptographic algorithm. † |
-| `domain` | `uchar` | — |
+| `domain` | `uchar` | Domain-separation byte distinguishing this use of the sponge construction. † |
 
 **LMX result type:** `int`.
 
@@ -21663,7 +21607,7 @@ Source: [crypto_xof_turboshake128.h:36](https://github.com/michael0xf/LMX/blob/4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_xof_turboshake128_state` | Incremental state of the named cryptographic algorithm. † |
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for bytes emitted by the extendable-output hash function. † |
 | `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
 
 **LMX result type:** `int`.
@@ -21756,7 +21700,7 @@ Source: [crypto_xof_turboshake128.h:42](https://github.com/michael0xf/LMX/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for bytes emitted by the extendable-output hash function. † |
 | `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
 | `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
 | `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
@@ -21884,7 +21828,7 @@ Source: [crypto_xof_turboshake256.h:32](https://github.com/michael0xf/LMX/blob/4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_xof_turboshake256_state` | Incremental state of the named cryptographic algorithm. † |
-| `domain` | `uchar` | — |
+| `domain` | `uchar` | Domain-separation byte distinguishing this use of the sponge construction. † |
 
 **LMX result type:** `int`.
 
@@ -21917,7 +21861,7 @@ Source: [crypto_xof_turboshake256.h:36](https://github.com/michael0xf/LMX/blob/4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@crypto_xof_turboshake256_state` | Incremental state of the named cryptographic algorithm. † |
-| `out` | `@uchar` | — |
+| `out` | `@uchar` | Destination for bytes emitted by the extendable-output hash function. † |
 | `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
 
 **LMX result type:** `int`.
@@ -22010,7 +21954,7 @@ Source: [crypto_xof_turboshake256.h:42](https://github.com/michael0xf/LMX/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `uchar_ptr_const` | — |
+| `buf` | `uchar_ptr_const` | Destination to fill with generated random bytes. † |
 | `buf_len` | `const_ulonglong` | Length or extent of the data referenced by `buf`. † |
 
 ```c
@@ -22041,8 +21985,8 @@ Source: [randombytes.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `void_ptr_const` | — |
-| `size` | `const_size_t` | — |
+| `buf` | `void_ptr_const` | Destination to fill with generated random bytes. † |
+| `size` | `const_size_t` | Number of random bytes to generate in the destination. † |
 
 ```c
 SODIUM_EXPORT void randombytes_buf ( void * const buf , const size_t size ) __attribute__ ( ( nonnull ) )
@@ -22060,8 +22004,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [randombytes.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22072,9 +22014,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `void_ptr_const` | — |
-| `size` | `const_size_t` | — |
-| `seed` | `const_unsigned_char_array_randombytes_SEEDBYTES` | — |
+| `buf` | `void_ptr_const` | Destination to fill with generated random bytes. † |
+| `size` | `const_size_t` | Number of random bytes to generate in the destination. † |
+| `seed` | `const_unsigned_char_array_randombytes_SEEDBYTES` | Fixed-length seed determining the reproducible random-byte sequence. † |
 
 ```c
 SODIUM_EXPORT void randombytes_buf_deterministic ( void * const buf , const size_t size , const unsigned char seed [ randombytes_SEEDBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -22091,8 +22033,6 @@ random\libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [randombytes.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L39)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -22224,7 +22164,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `impl` | `@const_randombytes_implementation` | — |
+| `impl` | `@const_randombytes_implementation` | Random-generator implementation containing the callbacks used for byte generation and lifecycle operations. † |
 
 **LMX result type:** `int`.
 
@@ -22243,8 +22183,6 @@ random\libsodium\randombytes_set_implementation(input_impl)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [randombytes.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L56)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -22284,7 +22222,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `upper_bound` | `const_uint32_t` | — |
+| `upper_bound` | `const_uint32_t` | Exclusive upper bound of the uniformly sampled nonnegative integer range. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -22304,8 +22242,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [randombytes.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22316,9 +22252,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@uchar` | — |
-| `b` | `const_uchar_ptr` | — |
-| `len` | `const_size_t` | — |
+| `a` | `@uchar` | Little-endian unsigned integer buffer updated in place by addition or subtraction. † |
+| `b` | `const_uchar_ptr` | Little-endian unsigned integer to add to or subtract from a. † |
+| `len` | `const_size_t` | Byte width of both fixed-width integer operands. † |
 
 ```c
 SODIUM_EXPORT void sodium_add ( unsigned char * a , const unsigned char * b , const size_t len )
@@ -22336,8 +22272,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22348,8 +22282,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
+| `count` | `size_t` | Number of array elements to allocate in protected memory. † |
+| `size` | `size_t` | Size of one array element in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -22369,8 +22303,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L154)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22381,14 +22313,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bin` | `uchar_ptr_const` | — |
-| `bin_maxlen` | `const_size_t` | — |
-| `b64` | `const_char_ptr_const` | — |
+| `bin` | `uchar_ptr_const` | Destination for the decoded binary bytes. † |
+| `bin_maxlen` | `const_size_t` | Capacity of the binary destination buffer in bytes. † |
+| `b64` | `const_char_ptr_const` | Base64 text to decode into binary data. † |
 | `b64_len` | `const_size_t` | Length or extent of the data referenced by `b64`. † |
-| `ignore` | `const_char_ptr_const` | — |
+| `ignore` | `const_char_ptr_const` | Characters permitted to be skipped while decoding the text. † |
 | `bin_len` | `size_t_ptr_const` | Length or extent of the data referenced by `bin`. † |
-| `b64_end` | `const_char_ptr_ptr_const` | — |
-| `variant` | `const_int` | — |
+| `b64_end` | `const_char_ptr_ptr_const` | Receives a pointer to the first input character not consumed by decoding. † |
+| `variant` | `const_int` | Base64 alphabet and padding variant used by the conversion. † |
 
 **LMX result type:** `int`.
 
@@ -22418,8 +22350,8 @@ Source: [utils.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bin_len` | `const_size_t` | — |
-| `variant` | `const_int` | — |
+| `bin_len` | `const_size_t` | Number of binary input bytes whose encoded text capacity is calculated. † |
+| `variant` | `const_int` | Base64 alphabet and padding variant used by the conversion. † |
 
 **LMX result type:** `size_t`.
 
@@ -22439,8 +22371,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L91)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22451,11 +22381,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `b64` | `char_ptr_const` | — |
-| `b64_maxlen` | `const_size_t` | — |
-| `bin` | `const_uchar_ptr_const` | — |
+| `b64` | `char_ptr_const` | Destination for the zero-terminated Base64 text. † |
+| `b64_maxlen` | `const_size_t` | Capacity of the text destination in bytes, including its terminating zero. † |
+| `bin` | `const_uchar_ptr_const` | Input binary bytes to encode as text. † |
 | `bin_len` | `const_size_t` | Length or extent of the data referenced by `bin`. † |
-| `variant` | `const_int` | — |
+| `variant` | `const_int` | Base64 alphabet and padding variant used by the conversion. † |
 
 **LMX result type:** `@char`.
 
@@ -22485,9 +22415,9 @@ Source: [utils.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hex` | `char_ptr_const` | — |
-| `hex_maxlen` | `const_size_t` | — |
-| `bin` | `const_uchar_ptr_const` | — |
+| `hex` | `char_ptr_const` | Destination for the zero-terminated hexadecimal text. † |
+| `hex_maxlen` | `const_size_t` | Capacity of the hexadecimal destination in bytes, including its terminating zero. † |
+| `bin` | `const_uchar_ptr_const` | Input binary bytes to encode as text. † |
 | `bin_len` | `const_size_t` | Length or extent of the data referenced by `bin`. † |
 
 **LMX result type:** `@char`.
@@ -22521,8 +22451,8 @@ Source: [codecs.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ip` | `@char` | Host name or network address of the peer. † |
-| `ip_maxlen` | `size_t` | — |
-| `bin` | `const_uchar_array_16_parameter` | — |
+| `ip_maxlen` | `size_t` | Capacity in bytes of the textual IP-address destination. † |
+| `bin` | `const_uchar_array_16_parameter` | 16-byte binary IP-address representation to format as text. † |
 
 **LMX result type:** `@char`.
 
@@ -22552,9 +22482,9 @@ Source: [utils.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `b1_` | `const_uchar_ptr` | — |
-| `b2_` | `const_uchar_ptr` | — |
-| `len` | `size_t` | — |
+| `b1_` | `const_uchar_ptr` | One of the little-endian unsigned byte-array integers whose ordering is compared. † |
+| `b2_` | `const_uchar_ptr` | One of the little-endian unsigned byte-array integers whose ordering is compared. † |
+| `len` | `size_t` | Number of bytes participating in the comparison. † |
 
 **LMX result type:** `int`.
 
@@ -22586,7 +22516,7 @@ Source: [utils.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Protected allocation whose storage is released or whose access protection is changed. † |
 
 ```c
 SODIUM_EXPORT void sodium_free ( void * ptr )
@@ -22604,8 +22534,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L157)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22616,13 +22544,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bin` | `uchar_ptr_const` | — |
-| `bin_maxlen` | `const_size_t` | — |
-| `hex` | `const_char_ptr_const` | — |
+| `bin` | `uchar_ptr_const` | Destination for the decoded binary bytes. † |
+| `bin_maxlen` | `const_size_t` | Capacity of the binary destination buffer in bytes. † |
+| `hex` | `const_char_ptr_const` | Hexadecimal text to decode into binary data. † |
 | `hex_len` | `const_size_t` | Length or extent of the data referenced by `hex`. † |
-| `ignore` | `const_char_ptr_const` | — |
+| `ignore` | `const_char_ptr_const` | Characters permitted to be skipped while decoding the text. † |
 | `bin_len` | `size_t_ptr_const` | Length or extent of the data referenced by `bin`. † |
-| `hex_end` | `const_char_ptr_ptr_const` | — |
+| `hex_end` | `const_char_ptr_ptr_const` | Receives a pointer to the first input character not consumed by decoding. † |
 
 **LMX result type:** `int`.
 
@@ -22652,7 +22580,7 @@ Source: [utils.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `@uchar` | — |
+| `n` | `@uchar` | Little-endian unsigned integer buffer incremented in place. † |
 | `nlen` | `const_size_t` | Length or extent of the data referenced by `n`. † |
 
 ```c
@@ -22711,7 +22639,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bin` | `uchar_array_16_parameter` | — |
+| `bin` | `uchar_array_16_parameter` | Destination for the parsed 16-byte binary IP-address representation. † |
 | `ip` | `const_char_ptr` | Host name or network address of the peer. † |
 | `ip_len_` | `size_t` | Length or extent of the data referenced by `ip`. † |
 
@@ -22743,7 +22671,7 @@ Source: [utils.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `const_uchar_ptr` | — |
+| `n` | `const_uchar_ptr` | Byte sequence tested for an entirely zero value. † |
 | `nlen` | `const_size_t` | Length or extent of the data referenced by `n`. † |
 
 **LMX result type:** `int`.
@@ -22774,7 +22702,7 @@ Source: [utils.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `const_size_t` | — |
+| `size` | `const_size_t` | Number of payload bytes to allocate in protected memory. † |
 
 **LMX result type:** `@`.
 
@@ -22836,9 +22764,9 @@ Source: [utils.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `b1_` | `const_void_ptr_const` | — |
-| `b2_` | `const_void_ptr_const` | — |
-| `len` | `size_t` | — |
+| `b1_` | `const_void_ptr_const` | One of the byte sequences checked for equality in constant time. † |
+| `b2_` | `const_void_ptr_const` | One of the byte sequences checked for equality in constant time. † |
+| `len` | `size_t` | Number of bytes participating in the comparison. † |
 
 **LMX result type:** `int`.
 
@@ -22870,8 +22798,8 @@ Source: [utils.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pnt` | `void_ptr_const` | — |
-| `len` | `const_size_t` | — |
+| `pnt` | `void_ptr_const` | Memory region whose contents are securely overwritten with zeros. † |
+| `len` | `const_size_t` | Number of bytes to overwrite in the destination region. † |
 
 ```c
 SODIUM_EXPORT void sodium_memzero ( void * const pnt , const size_t len )
@@ -22960,7 +22888,7 @@ Source: [utils.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Protected allocation whose storage is released or whose access protection is changed. † |
 
 **LMX result type:** `int`.
 
@@ -22980,8 +22908,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L160)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -22992,7 +22918,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Protected allocation whose storage is released or whose access protection is changed. † |
 
 **LMX result type:** `int`.
 
@@ -23012,8 +22938,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L163)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -23024,7 +22948,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Protected allocation whose storage is released or whose access protection is changed. † |
 
 **LMX result type:** `int`.
 
@@ -23043,8 +22967,6 @@ crypto\libsodium\mprotect_readwrite(input_ptr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [utils.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L166)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -23087,11 +23009,11 @@ Source: [utils.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `padded_buflen_p` | `@size_t` | — |
-| `buf` | `@uchar` | — |
-| `unpadded_buflen` | `size_t` | — |
-| `blocksize` | `size_t` | — |
-| `max_buflen` | `size_t` | — |
+| `padded_buflen_p` | `@size_t` | Receives the total byte length after block padding is added. † |
+| `buf` | `@uchar` | In/out message buffer extended with padding up to a whole number of blocks. † |
+| `unpadded_buflen` | `size_t` | Original message length in bytes before padding. † |
+| `blocksize` | `size_t` | Padding block size in bytes. † |
+| `max_buflen` | `size_t` | Total writable capacity of the message buffer in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -23110,8 +23032,6 @@ crypto\libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [utils.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L169)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
@@ -23483,7 +23403,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handler` | `sodium_set_misuse_handler_handler_callback` | — |
+| `handler` | `sodium_set_misuse_handler_handler_callback` | Callback invoked when libsodium detects incorrect API use requiring termination. † |
 
 **LMX result type:** `int`.
 
@@ -23515,7 +23435,7 @@ Source: [core.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `const_size_t` | — |
+| `len` | `const_size_t` | Number of stack-memory bytes to overwrite with zeros. † |
 
 ```c
 SODIUM_EXPORT void sodium_stackzero ( const size_t len )
@@ -23533,8 +23453,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -23545,9 +23463,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@uchar` | — |
-| `b` | `const_uchar_ptr` | — |
-| `len` | `const_size_t` | — |
+| `a` | `@uchar` | Little-endian unsigned integer buffer updated in place by addition or subtraction. † |
+| `b` | `const_uchar_ptr` | Little-endian unsigned integer to add to or subtract from a. † |
+| `len` | `const_size_t` | Byte width of both fixed-width integer operands. † |
 
 ```c
 SODIUM_EXPORT void sodium_sub ( unsigned char * a , const unsigned char * b , const size_t len )
@@ -23565,8 +23483,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
@@ -23577,10 +23493,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `unpadded_buflen_p` | `@size_t` | — |
-| `buf` | `const_uchar_ptr` | — |
-| `padded_buflen` | `size_t` | — |
-| `blocksize` | `size_t` | — |
+| `unpadded_buflen_p` | `@size_t` | Receives the original message length after valid padding is removed. † |
+| `buf` | `const_uchar_ptr` | Padded message bytes whose trailing padding is checked. † |
+| `padded_buflen` | `size_t` | Total input byte length including the padding. † |
+| `blocksize` | `size_t` | Padding block size in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -23599,7 +23515,5 @@ crypto\libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen inp
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [utils.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L173)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)

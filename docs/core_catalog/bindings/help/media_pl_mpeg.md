@@ -16,7 +16,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buffer` | `@plm_buffer_t` | Input byte buffer for the MPEG decoder or demultiplexer. † |
-| `destroy_when_done` | `int` | — |
+| `destroy_when_done` | `int` | Nonzero transfers responsibility for destroying the supplied input buffer to the created decoder or demuxer. † |
 
 **LMX result type:** `@plm_audio_t`.
 
@@ -271,7 +271,7 @@ Source: [pl_mpeg.h:793](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_audio_t` | MPEG audio decoder state. † |
-| `time` | `double` | — |
+| `time` | `double` | New internal decoder timestamp in seconds. † |
 
 ```c
 void plm_audio_set_time ( plm_audio_t * self , double time )
@@ -301,7 +301,7 @@ Source: [pl_mpeg.h:786](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `initial_capacity` | `size_t` | — |
+| `initial_capacity` | `size_t` | Initial buffer capacity in bytes before any automatic growth. † |
 
 **LMX result type:** `@plm_buffer_t`.
 
@@ -333,11 +333,11 @@ Source: [pl_mpeg.h:522](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `load_callback` | `plm_buffer_load_callback` | — |
-| `seek_callback` | `plm_buffer_seek_callback` | — |
-| `tell_callback` | `plm_buffer_tell_callback` | — |
-| `length` | `size_t` | — |
-| `user` | `@` | — |
+| `load_callback` | `plm_buffer_load_callback` | Callback that supplies more encoded bytes when the input buffer needs them. † |
+| `seek_callback` | `plm_buffer_seek_callback` | Callback that moves the custom input source to a requested byte position. † |
+| `tell_callback` | `plm_buffer_tell_callback` | Callback that reports the custom input source's current byte position. † |
+| `length` | `size_t` | Total length in bytes of the custom input source. † |
+| `user` | `@` | Application context passed unchanged to the installed callback. † |
 
 **LMX result type:** `@plm_buffer_t`.
 
@@ -357,8 +357,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pl_mpeg.h:499](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L499)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_create_with_callbacks](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L499)
 
 
@@ -369,7 +367,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `capacity` | `size_t` | — |
+| `capacity` | `size_t` | Initial buffer capacity in bytes before any automatic growth. † |
 
 **LMX result type:** `@plm_buffer_t`.
 
@@ -402,7 +400,7 @@ Source: [pl_mpeg.h:516](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fh` | `@FILE` | C file stream used by the operation. † |
-| `close_when_done` | `int` | — |
+| `close_when_done` | `int` | Nonzero requests closing the supplied file handle when the owning object is destroyed. † |
 
 **LMX result type:** `@plm_buffer_t`.
 
@@ -466,9 +464,9 @@ Source: [pl_mpeg.h:480](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bytes` | `@uint8_t` | — |
-| `length` | `size_t` | — |
-| `free_when_done` | `int` | — |
+| `bytes` | `@uint8_t` | Memory containing the encoded MPEG stream, retained without copying. † |
+| `length` | `size_t` | Length of the encoded input stream in bytes. † |
+| `free_when_done` | `int` | Nonzero requests freeing the supplied, uncopied memory when the owning object is destroyed. † |
 
 **LMX result type:** `@plm_buffer_t`.
 
@@ -657,8 +655,8 @@ Source: [pl_mpeg.h:557](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_buffer_t` | Input byte buffer for the MPEG decoder or demultiplexer. † |
-| `fp` | `plm_buffer_load_callback` | — |
-| `user` | `@` | — |
+| `fp` | `plm_buffer_load_callback` | Callback invoked when more encoded input bytes are required. † |
+| `user` | `@` | Application context passed unchanged to the installed callback. † |
 
 ```c
 void plm_buffer_set_load_callback ( plm_buffer_t * self , plm_buffer_load_callback fp , void * user )
@@ -719,8 +717,8 @@ Source: [pl_mpeg.h:544](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_buffer_t` | Input byte buffer for the MPEG decoder or demultiplexer. † |
-| `bytes` | `@uint8_t` | — |
-| `length` | `size_t` | — |
+| `bytes` | `@uint8_t` | Encoded stream bytes to copy into the input buffer. † |
+| `length` | `size_t` | Number of encoded bytes to append to the input buffer. † |
 
 **LMX result type:** `size_t`.
 
@@ -753,7 +751,7 @@ Source: [pl_mpeg.h:535](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buffer` | `@plm_buffer_t` | Input byte buffer for the MPEG decoder or demultiplexer. † |
-| `destroy_when_done` | `int` | — |
+| `destroy_when_done` | `int` | Nonzero transfers responsibility for destroying the supplied input buffer to the created decoder or demuxer. † |
 
 **LMX result type:** `@plm_t`.
 
@@ -786,7 +784,7 @@ Source: [pl_mpeg.h:287](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fh` | `@FILE` | C file stream used by the operation. † |
-| `close_when_done` | `int` | — |
+| `close_when_done` | `int` | Nonzero requests closing the supplied file handle when the owning object is destroyed. † |
 
 **LMX result type:** `@plm_t`.
 
@@ -850,9 +848,9 @@ Source: [pl_mpeg.h:265](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bytes` | `@uint8_t` | — |
-| `length` | `size_t` | — |
-| `free_when_done` | `int` | — |
+| `bytes` | `@uint8_t` | Memory containing the encoded MPEG stream, retained without copying. † |
+| `length` | `size_t` | Length of the encoded input stream in bytes. † |
+| `free_when_done` | `int` | Nonzero requests freeing the supplied, uncopied memory when the owning object is destroyed. † |
 
 **LMX result type:** `@plm_t`.
 
@@ -872,8 +870,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pl_mpeg.h:284](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L284)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_create_with_memory](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L284)
 
 
@@ -885,7 +881,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_t` | MPEG program-stream decoder combining video and audio decoding. † |
-| `seconds` | `double` | — |
+| `seconds` | `double` | Playback-time increment in seconds through which audio and video are decoded. † |
 
 ```c
 void plm_decode ( plm_t * self , double seconds )
@@ -980,7 +976,7 @@ Source: [pl_mpeg.h:425](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buffer` | `@plm_buffer_t` | Input byte buffer for the MPEG decoder or demultiplexer. † |
-| `destroy_when_done` | `int` | — |
+| `destroy_when_done` | `int` | Nonzero transfers responsibility for destroying the supplied input buffer to the created decoder or demuxer. † |
 
 **LMX result type:** `@plm_demux_t`.
 
@@ -1012,7 +1008,7 @@ Source: [pl_mpeg.h:597](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | MPEG program-stream demuxer holding its input buffer, parsed headers and current packet position. † |
 
 **LMX result type:** `@plm_packet_t`.
 
@@ -1044,7 +1040,7 @@ Source: [pl_mpeg.h:664](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | MPEG program-stream demuxer holding its input buffer, parsed headers and current packet position. † |
 
 ```c
 void plm_demux_destroy ( plm_demux_t * self )
@@ -1074,8 +1070,8 @@ Source: [pl_mpeg.h:603](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
-| `type` | `int` | — |
+| `self` | `@plm_demux_t` | MPEG program-stream demuxer holding its input buffer, parsed headers and current packet position. † |
+| `type` | `int` | MPEG packet stream identifier selecting the desired audio or video stream. † |
 
 **LMX result type:** `double`.
 
@@ -1107,7 +1103,7 @@ Source: [pl_mpeg.h:657](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | MPEG program-stream demuxer holding its input buffer, parsed headers and current packet position. † |
 
 **LMX result type:** `int`.
 
@@ -1139,7 +1135,7 @@ Source: [pl_mpeg.h:626](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | MPEG program-stream demuxer holding its input buffer, parsed headers and current packet position. † |
 
 **LMX result type:** `int`.
 
@@ -1171,8 +1167,8 @@ Source: [pl_mpeg.h:620](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
-| `type` | `int` | — |
+| `self` | `@plm_demux_t` | MPEG program-stream demuxer holding its input buffer, parsed headers and current packet position. † |
+| `type` | `int` | MPEG packet stream identifier selecting the desired audio or video stream. † |
 
 **LMX result type:** `double`.
 
@@ -1204,7 +1200,7 @@ Source: [pl_mpeg.h:651](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | MPEG program-stream demuxer holding its input buffer, parsed headers and current packet position. † |
 
 **LMX result type:** `int`.
 
@@ -1236,7 +1232,7 @@ Source: [pl_mpeg.h:637](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | MPEG program-stream demuxer holding its input buffer, parsed headers and current packet position. † |
 
 **LMX result type:** `int`.
 
@@ -1268,8 +1264,8 @@ Source: [pl_mpeg.h:608](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
-| `probesize` | `size_t` | — |
+| `self` | `@plm_demux_t` | MPEG program-stream demuxer holding its input buffer, parsed headers and current packet position. † |
+| `probesize` | `size_t` | Maximum number of encoded bytes to inspect while discovering audio and video streams. † |
 
 **LMX result type:** `int`.
 
@@ -1301,7 +1297,7 @@ Source: [pl_mpeg.h:614](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | MPEG program-stream demuxer holding its input buffer, parsed headers and current packet position. † |
 
 ```c
 void plm_demux_rewind ( plm_demux_t * self )
@@ -1331,10 +1327,10 @@ Source: [pl_mpeg.h:632](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
-| `time` | `double` | — |
-| `type` | `int` | — |
-| `force_intra` | `int` | — |
+| `self` | `@plm_demux_t` | MPEG program-stream demuxer holding its input buffer, parsed headers and current packet position. † |
+| `time` | `double` | Target playback time in seconds relative to the beginning of the stream. † |
+| `type` | `int` | MPEG packet stream identifier selecting the desired audio or video stream. † |
+| `force_intra` | `int` | Nonzero restricts the search to video packets containing an independently decodable intra frame. † |
 
 **LMX result type:** `@plm_packet_t`.
 
@@ -1396,9 +1392,9 @@ Source: [pl_mpeg.h:294](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@plm_frame_t` | — |
-| `dest` | `@uint8_t` | — |
-| `stride` | `int` | — |
+| `frame` | `@plm_frame_t` | Decoded video frame containing dimensions and separate Y, Cr and Cb sample planes. † |
+| `dest` | `@uint8_t` | Destination for interleaved colour pixels in the channel order named by the conversion. † |
+| `stride` | `int` | Byte distance between the starts of consecutive destination image rows. † |
 
 ```c
 void plm_frame_to_abgr ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1416,8 +1412,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pl_mpeg.h:752](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L752)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_frame_to_abgr](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L752)
 
 
@@ -1428,9 +1422,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@plm_frame_t` | — |
-| `dest` | `@uint8_t` | — |
-| `stride` | `int` | — |
+| `frame` | `@plm_frame_t` | Decoded video frame containing dimensions and separate Y, Cr and Cb sample planes. † |
+| `dest` | `@uint8_t` | Destination for interleaved colour pixels in the channel order named by the conversion. † |
+| `stride` | `int` | Byte distance between the starts of consecutive destination image rows. † |
 
 ```c
 void plm_frame_to_argb ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1448,8 +1442,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pl_mpeg.h:751](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L751)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_frame_to_argb](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L751)
 
 
@@ -1460,9 +1452,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@plm_frame_t` | — |
-| `dest` | `@uint8_t` | — |
-| `stride` | `int` | — |
+| `frame` | `@plm_frame_t` | Decoded video frame containing dimensions and separate Y, Cr and Cb sample planes. † |
+| `dest` | `@uint8_t` | Destination for interleaved colour pixels in the channel order named by the conversion. † |
+| `stride` | `int` | Byte distance between the starts of consecutive destination image rows. † |
 
 ```c
 void plm_frame_to_bgr ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1480,8 +1472,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pl_mpeg.h:748](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L748)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_frame_to_bgr](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L748)
 
 
@@ -1492,9 +1482,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@plm_frame_t` | — |
-| `dest` | `@uint8_t` | — |
-| `stride` | `int` | — |
+| `frame` | `@plm_frame_t` | Decoded video frame containing dimensions and separate Y, Cr and Cb sample planes. † |
+| `dest` | `@uint8_t` | Destination for interleaved colour pixels in the channel order named by the conversion. † |
+| `stride` | `int` | Byte distance between the starts of consecutive destination image rows. † |
 
 ```c
 void plm_frame_to_bgra ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1512,8 +1502,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [pl_mpeg.h:750](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L750)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_frame_to_bgra](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L750)
 
 
@@ -1524,9 +1512,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@plm_frame_t` | — |
-| `dest` | `@uint8_t` | — |
-| `stride` | `int` | — |
+| `frame` | `@plm_frame_t` | Decoded video frame containing dimensions and separate Y, Cr and Cb sample planes. † |
+| `dest` | `@uint8_t` | Destination for interleaved colour pixels in the channel order named by the conversion. † |
+| `stride` | `int` | Byte distance between the starts of consecutive destination image rows. † |
 
 ```c
 void plm_frame_to_rgb ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1556,9 +1544,9 @@ Source: [pl_mpeg.h:740](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@plm_frame_t` | — |
-| `dest` | `@uint8_t` | — |
-| `stride` | `int` | — |
+| `frame` | `@plm_frame_t` | Decoded video frame containing dimensions and separate Y, Cr and Cb sample planes. † |
+| `dest` | `@uint8_t` | Destination for interleaved colour pixels in the channel order named by the conversion. † |
+| `stride` | `int` | Byte distance between the starts of consecutive destination image rows. † |
 
 ```c
 void plm_frame_to_rgba ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1575,8 +1563,6 @@ video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [pl_mpeg.h:749](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L749)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_frame_to_rgba](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L749)
 
@@ -2065,7 +2051,7 @@ Source: [pl_mpeg.h:299](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_t` | MPEG program-stream decoder combining video and audio decoding. † |
-| `probesize` | `size_t` | — |
+| `probesize` | `size_t` | Maximum number of encoded bytes to inspect while discovering audio and video streams. † |
 
 **LMX result type:** `int`.
 
@@ -2128,8 +2114,8 @@ Source: [pl_mpeg.h:386](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_t` | MPEG program-stream decoder combining video and audio decoding. † |
-| `time` | `double` | — |
-| `seek_exact` | `int` | — |
+| `time` | `double` | Target playback time in seconds relative to the beginning of the stream. † |
+| `seek_exact` | `int` | Nonzero decodes up to the exact target time, while zero selects the preceding intra frame. † |
 
 **LMX result type:** `int`.
 
@@ -2162,8 +2148,8 @@ Source: [pl_mpeg.h:443](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_t` | MPEG program-stream decoder combining video and audio decoding. † |
-| `time` | `double` | — |
-| `seek_exact` | `int` | — |
+| `time` | `double` | Target playback time in seconds relative to the beginning of the stream. † |
+| `seek_exact` | `int` | Nonzero decodes up to the exact target time, while zero selects the preceding intra frame. † |
 
 **LMX result type:** `@plm_frame_t`.
 
@@ -2196,8 +2182,8 @@ Source: [pl_mpeg.h:459](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_t` | MPEG program-stream decoder combining video and audio decoding. † |
-| `fp` | `plm_audio_decode_callback` | — |
-| `user` | `@` | — |
+| `fp` | `plm_audio_decode_callback` | Callback receiving decoded PCM sample blocks as playback advances. † |
+| `user` | `@` | Application context passed unchanged to the installed callback. † |
 
 ```c
 void plm_set_audio_decode_callback ( plm_t * self , plm_audio_decode_callback fp , void * user )
@@ -2228,7 +2214,7 @@ Source: [pl_mpeg.h:410](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_t` | MPEG program-stream decoder combining video and audio decoding. † |
-| `enabled` | `int` | — |
+| `enabled` | `int` | Nonzero enables audio decoding and zero disables it. † |
 
 ```c
 void plm_set_audio_enabled ( plm_t * self , int enabled )
@@ -2257,7 +2243,7 @@ Source: [pl_mpeg.h:349](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_t` | MPEG program-stream decoder combining video and audio decoding. † |
-| `lead_time` | `double` | — |
+| `lead_time` | `double` | Number of seconds by which audio decoding leads the playback clock. † |
 
 ```c
 void plm_set_audio_lead_time ( plm_t * self , double lead_time )
@@ -2286,7 +2272,7 @@ Source: [pl_mpeg.h:373](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_t` | MPEG program-stream decoder combining video and audio decoding. † |
-| `stream_index` | `int` | — |
+| `stream_index` | `int` | Index from 0 to 3 selecting the audio stream to decode. † |
 
 ```c
 void plm_set_audio_stream ( plm_t * self , int stream_index )
@@ -2317,7 +2303,7 @@ Source: [pl_mpeg.h:357](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_t` | MPEG program-stream decoder combining video and audio decoding. † |
-| `loop` | `int` | — |
+| `loop` | `int` | Nonzero restarts playback when the end of the stream is reached. † |
 
 ```c
 void plm_set_loop ( plm_t * self , int loop )
@@ -2346,8 +2332,8 @@ Source: [pl_mpeg.h:394](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_t` | MPEG program-stream decoder combining video and audio decoding. † |
-| `fp` | `plm_video_decode_callback` | — |
-| `user` | `@` | — |
+| `fp` | `plm_video_decode_callback` | Callback receiving decoded video frames as playback advances. † |
+| `user` | `@` | Application context passed unchanged to the installed callback. † |
 
 ```c
 void plm_set_video_decode_callback ( plm_t * self , plm_video_decode_callback fp , void * user )
@@ -2378,7 +2364,7 @@ Source: [pl_mpeg.h:403](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_t` | MPEG program-stream decoder combining video and audio decoding. † |
-| `enabled` | `int` | — |
+| `enabled` | `int` | Nonzero enables video decoding and zero disables it. † |
 
 ```c
 void plm_set_video_enabled ( plm_t * self , int enabled )
@@ -2407,7 +2393,7 @@ Source: [pl_mpeg.h:326](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buffer` | `@plm_buffer_t` | Input byte buffer for the MPEG decoder or demultiplexer. † |
-| `destroy_when_done` | `int` | — |
+| `destroy_when_done` | `int` | Nonzero transfers responsibility for destroying the supplied input buffer to the created decoder or demuxer. † |
 
 **LMX result type:** `@plm_video_t`.
 
@@ -2754,7 +2740,7 @@ Source: [pl_mpeg.h:723](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_video_t` | MPEG video decoder state. † |
-| `no_delay` | `int` | — |
+| `no_delay` | `int` | Nonzero enables low-delay decoding under the assumption that the video contains no B frames. † |
 
 ```c
 void plm_video_set_no_delay ( plm_video_t * self , int no_delay )
@@ -2785,7 +2771,7 @@ Source: [pl_mpeg.h:704](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 | Name | LMX type | Meaning |
 |---|---|---|
 | `self` | `@plm_video_t` | MPEG video decoder state. † |
-| `time` | `double` | — |
+| `time` | `double` | New internal decoder timestamp in seconds. † |
 
 ```c
 void plm_video_set_time ( plm_video_t * self , double time )

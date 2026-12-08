@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_fa156a7169e8f8e5"></a>
 ## `lmx_sparse_cc`
 
@@ -1100,7 +1102,7 @@ math\integrate\sparse_grid_hw\lmx_sparse_quad_rule_print(input_m input_n input_x
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `@int` | — |
+| `seed` | `@int` | Ненулевое целочисленное состояние равномерного псевдослучайного генератора, обновляемое при выборке. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1119,8 +1121,6 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8_uniform_01(input_seed)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lmx_sparse_grid_hw.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L46)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sparse grid (англ.)](https://en.wikipedia.org/wiki/Sparse_grid) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходники автора: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
 
@@ -1234,7 +1234,7 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rget_new(input_mn input_a input_m
 | `m` | `int` | [in] Число rows в array. |
 | `roff` | `int_array_parameter` | [in] Offsets rows. |
 | `i` | `int` | [in] Номер row. 0 <= I < M. |
-| `ai` | `double_array_parameter` | — |
+| `ai` | `double_array_parameter` | Исходные значения, копируемые в строку i упакованного массива строк переменной длины. † |
 
 ```c
 void lmx_sparse_r8cvv_rset ( int mn , double a [ ] , int m , int roff [ ] , int i , double ai [ ] )
@@ -1739,10 +1739,10 @@ math\integrate\sparse_grid_hw\lmx_sparse_rule_sort(input_m input_n input_x input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Длина входного списка. |
-| `indx` | `@int` | — |
+| `indx` | `@int` | Управление внешней сортировкой: начать с нуля, затем выполнять выдаваемые запросы сравнения или обмена до возврата нуля. † |
 | `i` | `@int` | [out] *J. При return с положительным INDX пользователь должен поменять местами элементы I и J своего списка. При return с отрицательным INDX пользователь должен сравнить элементы I и J. |
 | `j` | `@int` | [out] И положительное значение в остальных случаях. Если INDX равен 0, sorting завершён. |
-| `isgn` | `int` | — |
+| `isgn` | `int` | Результат сравнения после запроса с отрицательным indx: отрицательный, если элемент i предшествует j, иначе положительный. † |
 
 ```c
 void lmx_sparse_sort_heap_external ( int n , int * indx , int * i , int * j , int isgn )

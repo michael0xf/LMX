@@ -16,7 +16,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `value` | `native_bool` | — |
+| `value` | `native_bool` | Scalar value to serialize as the CBOR type selected by this encoder operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -47,8 +47,8 @@ Source: [cbor.h:255](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `string` | `const_uint8_t_ptr` | — |
-| `length` | `size_t` | — |
+| `string` | `const_uint8_t_ptr` | Source bytes to encode as a CBOR byte string. † |
+| `length` | `size_t` | Length in bytes of the supplied string or encoded data. † |
 
 **LMX result type:** `CborError`.
 
@@ -70,7 +70,7 @@ document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L457) · [cbor.h:251](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251)
+Source: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L457) · [cbor.h:251](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251) · [cborencoder.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L457)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_byte_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251)
 
@@ -83,7 +83,7 @@ Source: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `value` | `double` | — |
+| `value` | `double` | Scalar value to serialize as the CBOR type selected by this encoder operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -114,7 +114,7 @@ Source: [cbor.h:267](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `value` | `float` | — |
+| `value` | `float` | Scalar value to serialize as the CBOR type selected by this encoder operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -145,7 +145,7 @@ Source: [cbor.h:265](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `value` | `float` | — |
+| `value` | `float` | Scalar value to serialize as the CBOR type selected by this encoder operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -176,8 +176,8 @@ Source: [cbor.h:264](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `fpType` | `CborType` | — |
-| `value` | `const_void_ptr` | — |
+| `fpType` | `CborType` | CBOR floating-point width/type used to interpret and encode the supplied numeric bytes. † |
+| `value` | `const_void_ptr` | Address of the floating-point representation to encode, with the width selected by this operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -202,7 +202,7 @@ document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L398) · [cbor.h:252](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252)
+Source: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L398) · [cbor.h:252](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252) · [cborencoder.c:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L398)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_floating_point](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252)
 
@@ -215,7 +215,7 @@ Source: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `value` | `const_void_ptr` | — |
+| `value` | `const_void_ptr` | Address of the floating-point representation to encode, with the width selected by this operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -246,7 +246,7 @@ Source: [cbor.h:262](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `value` | `int64_t` | — |
+| `value` | `int64_t` | Scalar value to serialize as the CBOR type selected by this encoder operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -268,7 +268,7 @@ document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L366) · [cbor.h:244](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244)
+Source: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L366) · [cbor.h:244](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244) · [cborencoder.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L366)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_int](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244)
 
@@ -281,7 +281,7 @@ Source: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `absolute_value` | `uint64_t` | — |
+| `absolute_value` | `uint64_t` | Magnitude of the negative integer to encode; zero denotes the special magnitude 2^64. † |
 
 **LMX result type:** `CborError`.
 
@@ -305,7 +305,7 @@ document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_v
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L353) · [cbor.h:245](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245)
+Source: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L353) · [cbor.h:245](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245) · [cborencoder.c:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L353)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_negative_int](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245)
 
@@ -348,8 +348,8 @@ Source: [cbor.h:257](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `raw` | `const_uint8_t_ptr` | — |
-| `length` | `size_t` | — |
+| `raw` | `const_uint8_t_ptr` | Already encoded CBOR bytes to append to the output stream. † |
+| `length` | `size_t` | Length in bytes of the supplied string or encoded data. † |
 
 **LMX result type:** `CborError`.
 
@@ -371,7 +371,7 @@ document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L480) · [cbor.h:253](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253)
+Source: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L480) · [cbor.h:253](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253) · [cborencoder.c:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L480)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_raw](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253)
 
@@ -384,7 +384,7 @@ Source: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `value` | `uint8_t` | — |
+| `value` | `uint8_t` | Scalar value to serialize as the CBOR type selected by this encoder operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -407,7 +407,7 @@ document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L381) · [cbor.h:246](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246)
+Source: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L381) · [cbor.h:246](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246) · [cborencoder.c:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L381)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_simple_value](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246)
 
@@ -420,7 +420,7 @@ Source: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `tag` | `CborTag` | — |
+| `tag` | `CborTag` | CBOR semantic tag number to emit before the tagged item. † |
 
 **LMX result type:** `CborError`.
 
@@ -442,7 +442,7 @@ document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L427) · [cbor.h:247](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247)
+Source: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L427) · [cbor.h:247](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247) · [cborencoder.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L427)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_tag](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247)
 
@@ -456,7 +456,7 @@ Source: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `string` | `const_char_ptr` | Character data processed by this text operation. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Length in bytes of the supplied string or encoded data. † |
 
 **LMX result type:** `CborError`.
 
@@ -478,7 +478,7 @@ document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborencoder.c:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L468) · [cbor.h:248](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L248)
+Source: [cborencoder.c:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L468) · [cbor.h:248](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L248) · [cborencoder.c:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L468)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_text_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L248)
 
@@ -522,7 +522,7 @@ Source: [cbor.h:249](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `value` | `uint64_t` | — |
+| `value` | `uint64_t` | Scalar value to serialize as the CBOR type selected by this encoder operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -544,7 +544,7 @@ document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborencoder.c:342](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L342) · [cbor.h:243](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L243)
+Source: [cborencoder.c:342](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L342) · [cbor.h:243](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L243) · [cborencoder.c:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L342)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_uint](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L243)
 
@@ -671,7 +671,7 @@ Source: [cborencoder_close_container_checked.c:34](https://github.com/intel/tiny
 |---|---|---|
 | `parentEncoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `arrayEncoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Number of array items to encode, or the API indefinite-length marker. † |
 
 **LMX result type:** `CborError`.
 
@@ -698,7 +698,7 @@ document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arr
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L523) · [cbor.h:270](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
+Source: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L523) · [cbor.h:270](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270) · [cborencoder.c:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L523)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_create_array](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
 
@@ -712,7 +712,7 @@ Source: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 |---|---|---|
 | `parentEncoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `mapEncoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Number of key/value pairs to encode, or the API indefinite-length marker. † |
 
 **LMX result type:** `CborError`.
 
@@ -744,7 +744,7 @@ document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEn
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L542) · [cbor.h:271](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L271)
+Source: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L542) · [cbor.h:271](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L271) · [cborencoder.c:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L542)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_create_map](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L271)
 
@@ -757,7 +757,7 @@ Source: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@const_CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `buffer` | `const_uint8_t_ptr` | — |
+| `buffer` | `const_uint8_t_ptr` | Start of the destination CBOR encoding buffer. † |
 
 **LMX result type:** `size_t`.
 
@@ -818,9 +818,9 @@ Source: [cbor.h:285](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `buffer` | `@uint8_t` | — |
-| `size` | `size_t` | — |
-| `flags` | `int` | — |
+| `buffer` | `@uint8_t` | Start of the destination CBOR encoding buffer. † |
+| `size` | `size_t` | Capacity of the destination encoding buffer in bytes. † |
+| `flags` | `int` | Reserved encoder-initialization flags; the documented value is zero. † |
 
 ```c
 CBOR_API void cbor_encoder_init ( CborEncoder * encoder , uint8_t * buffer , size_t size , int flags )
@@ -838,7 +838,7 @@ document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborencoder.c:190](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L190) · [cbor.h:241](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L241)
+Source: [cborencoder.c:190](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L190) · [cbor.h:241](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L241) · [cborencoder.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L190)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_init](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L241)
 
@@ -851,8 +851,8 @@ Source: [cborencoder.c:190](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `writer` | `CborEncoderWriteFunction` | — |
-| `arg3` | `@` | — |
+| `writer` | `CborEncoderWriteFunction` | Callback that receives encoded CBOR bytes for a custom output destination. † |
+| `arg3` | `@` | Application context passed to the custom CBOR reader, writer or presentation callback selected by this operation. † |
 
 ```c
 CBOR_API void cbor_encoder_init_writer ( CborEncoder * encoder , CborEncoderWriteFunction writer , void * )
@@ -868,7 +868,7 @@ document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cbor.h:242](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L242)
+Source: [cbor.h:242](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L242) · [cborencoder.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L203)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_init_writer](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L242)
 
@@ -880,7 +880,7 @@ Source: [cbor.h:242](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `CborError` | — |
+| `error` | `CborError` | CBOR error code whose explanatory text is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -900,8 +900,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:206](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L206)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_error_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L206)
 
 
@@ -912,9 +910,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_uint8_t_ptr` | — |
-| `size` | `size_t` | — |
-| `flags` | `uint32_t` | — |
+| `buffer` | `const_uint8_t_ptr` | Encoded CBOR byte stream to parse. † |
+| `size` | `size_t` | Number of available encoded CBOR bytes. † |
+| `flags` | `uint32_t` | CBOR parser global flags controlling decoding. † |
 | `parser` | `@CborParser` | Parser state for the encoded CBOR document. † |
 | `it` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
@@ -941,7 +939,7 @@ document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L326) · [cbor.h:355](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355)
+Source: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L326) · [cbor.h:355](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355) · [cborparser.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborparser.c#L326)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_parser_init](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355)
 
@@ -953,10 +951,10 @@ Source: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ops` | `@const_struct_CborParserOperations` | — |
+| `ops` | `@const_struct_CborParserOperations` | Custom input-operation table used by the CBOR parser to obtain encoded bytes. † |
 | `parser` | `@CborParser` | Parser state for the encoded CBOR document. † |
 | `it` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `token` | `@` | — |
+| `token` | `@` | Application context passed to the custom CBOR reader, writer or presentation callback selected by this operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -1126,7 +1124,7 @@ Source: [cbor.h:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Receives the decoded string or current string-chunk length in bytes. † |
 
 **LMX result type:** `CborError`.
 
@@ -1157,7 +1155,7 @@ document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_le
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborparser.c:936](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L936) · [cbor.h:491](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L491)
+Source: [cborparser.c:936](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L936) · [cbor.h:491](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L491) · [cborparser.c:936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborparser.c#L936)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_calculate_string_length](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L491)
 
@@ -1170,8 +1168,8 @@ Source: [cborparser.c:936](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `buffer` | `@uint8_t` | — |
-| `buflen` | `@size_t` | — |
+| `buffer` | `@uint8_t` | Destination buffer receiving the decoded string contents. † |
+| `buflen` | `@size_t` | On entry, destination capacity in bytes; receives the string length required or copied by the operation. † |
 | `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
@@ -1203,8 +1201,8 @@ Source: [cbor.h:499](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `buffer` | `@char` | — |
-| `buflen` | `@size_t` | — |
+| `buffer` | `@char` | Destination buffer receiving the decoded string contents. † |
+| `buflen` | `@size_t` | On entry, destination capacity in bytes; receives the string length required or copied by the operation. † |
 | `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
@@ -1236,8 +1234,8 @@ Source: [cbor.h:493](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `buffer` | `@@uint8_t` | — |
-| `buflen` | `@size_t` | — |
+| `buffer` | `@@uint8_t` | Receives the newly allocated copy of the decoded string. † |
+| `buflen` | `@size_t` | Receives the length of the duplicated string in bytes. † |
 | `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
@@ -1269,8 +1267,8 @@ Source: [cbor.h:512](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `buffer` | `@@char` | — |
-| `buflen` | `@size_t` | — |
+| `buffer` | `@@char` | Receives the newly allocated copy of the decoded string. † |
+| `buflen` | `@size_t` | Receives the length of the duplicated string in bytes. † |
 | `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
@@ -1369,7 +1367,7 @@ Source: [cbor.h:541](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Receives the number of items in the CBOR array. † |
 
 **LMX result type:** `CborError`.
 
@@ -1400,7 +1398,7 @@ Source: [cbor.h:570](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Receives the decoded Boolean value. † |
 
 **LMX result type:** `CborError`.
 
@@ -1431,8 +1429,8 @@ Source: [cbor.h:393](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `bufferptr` | `const_uint8_t_ptr_ptr` | — |
-| `len` | `@size_t` | — |
+| `bufferptr` | `const_uint8_t_ptr_ptr` | Receives the address of the current decoded string chunk within the encoded input. † |
+| `len` | `@size_t` | Receives the size of the current string chunk in bytes. † |
 | `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
@@ -1738,7 +1736,7 @@ Source: [cborparser.c:828](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Receives the number of key/value pairs in the CBOR map. † |
 
 **LMX result type:** `CborError`.
 
@@ -1861,7 +1859,7 @@ Source: [cbor.h:403](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `len` | `@size_t` | — |
+| `len` | `@size_t` | Receives the decoded string or current string-chunk length in bytes. † |
 
 **LMX result type:** `CborError`.
 
@@ -1892,7 +1890,7 @@ Source: [cbor.h:520](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `length` | `@size_t` | — |
+| `length` | `@size_t` | Receives the decoded string or current string-chunk length in bytes. † |
 
 **LMX result type:** `CborError`.
 
@@ -1923,7 +1921,7 @@ Source: [cbor.h:473](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `result` | `@CborTag` | — |
+| `result` | `@CborTag` | Receives the current CBOR semantic tag number. † |
 
 **LMX result type:** `CborError`.
 
@@ -1954,8 +1952,8 @@ Source: [cbor.h:459](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `bufferptr` | `const_char_ptr_ptr` | — |
-| `len` | `@size_t` | — |
+| `bufferptr` | `const_char_ptr_ptr` | Receives the address of the current decoded string chunk within the encoded input. † |
+| `len` | `@size_t` | Receives the size of the current string chunk in bytes. † |
 | `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
@@ -2809,7 +2807,7 @@ Source: [cbor.h:526](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 |---|---|---|
 | `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `string` | `const_char_ptr` | Character data processed by this text operation. † |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Receives whether the decoded text string equals the comparison string. † |
 
 **LMX result type:** `CborError`.
 
@@ -2842,7 +2840,7 @@ document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L1296) · [cbor.h:562](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562)
+Source: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L1296) · [cbor.h:562](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562) · [cborparser.c:1296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborparser.c#L1296)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_text_string_equals](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562)
 
@@ -2927,7 +2925,7 @@ Source: [cborpretty_stdio.c:51](https://github.com/intel/tinycbor/blob/56d325f6e
 |---|---|---|
 | `out` | `@FILE` | C file stream used by the operation. † |
 | `value` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Formatting options for the human-readable CBOR rendering. † |
 
 **LMX result type:** `CborError`.
 
@@ -2961,7 +2959,7 @@ document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_valu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborpretty_stdio.c:68](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty_stdio.c#L68) · [cbor.h:708](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L708) · [cbor.h:710](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L710)
+Source: [cborpretty_stdio.c:68](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty_stdio.c#L68) · [cbor.h:708](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L708) · [cbor.h:710](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L710) · [cborpretty_stdio.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborpretty_stdio.c#L68) · [cbor.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h#L708)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_to_pretty_advance_flags](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L710)
 
@@ -2973,10 +2971,10 @@ Source: [cborpretty_stdio.c:68](https://github.com/intel/tinycbor/blob/56d325f6e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamFunction` | `CborStreamFunction` | — |
-| `token` | `@` | — |
+| `streamFunction` | `CborStreamFunction` | Output callback receiving fragments of the human-readable CBOR representation. † |
+| `token` | `@` | Application context passed to the custom CBOR reader, writer or presentation callback selected by this operation. † |
 | `value` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `flags` | `int` | — |
+| `flags` | `int` | Formatting options for the human-readable CBOR rendering. † |
 
 **LMX result type:** `CborError`.
 
@@ -3010,7 +3008,7 @@ document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty.c#L558) · [cbor.h:706](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L706)
+Source: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty.c#L558) · [cbor.h:706](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L706) · [cborpretty.c:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborpretty.c#L558)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_to_pretty_stream](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L706)
 
@@ -3023,7 +3021,7 @@ Source: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 | Name | LMX type | Meaning |
 |---|---|---|
 | `it` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `flags` | `uint32_t` | — |
+| `flags` | `uint32_t` | CBOR validation checks and restrictions to apply to the encoded item. † |
 
 **LMX result type:** `CborError`.
 
@@ -3051,7 +3049,7 @@ document\binary\tinycbor\cbor_value_validate(input_it input_flags)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborvalidation.c#L626) · [cbor.h:680](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L680)
+Source: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborvalidation.c#L626) · [cbor.h:680](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L680) · [cborvalidation.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborvalidation.c#L626)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_validate](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L680)
 

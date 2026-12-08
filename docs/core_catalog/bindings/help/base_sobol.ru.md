@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_e2f2b23ce8df5e52"></a>
 ## `lmx_sobol_i4_bit_hi1`
 
@@ -81,9 +83,9 @@ random\sobol\lmx_sobol_i4_bit_lo0(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dim_num` | `int` | — |
-| `seed` | `@int` | — |
-| `quasi` | `float_array_parameter` | — |
+| `dim_num` | `int` | Размерность каждой точки последовательности Соболя с низкой невязкой распределения. † |
+| `seed` | `@int` | Индекс запрашиваемой точки Соболя, обновляемый для следующего вызова; это не seed генератора случайных чисел. † |
+| `quasi` | `float_array_parameter` | Выходные координаты точки Соболя: dim_num компонент. † |
 
 ```c
 void lmx_sobol_i4_sobol ( int dim_num , int * seed , float quasi [ ] )
@@ -101,8 +103,6 @@ random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
 
 Источник: [lmx_sobol.h:10](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L10)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Sobol sequence (англ.)](https://en.wikipedia.org/wiki/Sobol_sequence) · [Википедия: Последовательность с низким расхождением](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D1%81_%D0%BD%D0%B8%D0%B7%D0%BA%D0%B8%D0%BC_%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC) · [Исходники автора: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -113,9 +113,9 @@ random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `skip` | `int` | — |
+| `m` | `int` | Число координат каждой генерируемой точки Соболя. † |
+| `n` | `int` | Число генерируемых точек Соболя. † |
+| `skip` | `int` | Число начальных точек Соболя, пропускаемых перед генерацией набора. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -134,8 +134,6 @@ random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lmx_sobol.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L11)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Sobol sequence (англ.)](https://en.wikipedia.org/wiki/Sobol_sequence) · [Википедия: Последовательность с низким расхождением](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D1%81_%D0%BD%D0%B8%D0%B7%D0%BA%D0%B8%D0%BC_%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC) · [Исходники автора: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -179,7 +177,7 @@ random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `longlong` | — |
+| `n` | `longlong` | Целое, в котором ищется старший установленный или младший нулевой бит. † |
 
 **Тип результата LMX:** `int`.
 
@@ -199,8 +197,6 @@ random\sobol\lmx_sobol_i8_bit_hi1(input_n)
 
 Источник: [lmx_sobol.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L14)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Sobol sequence (англ.)](https://en.wikipedia.org/wiki/Sobol_sequence) · [Википедия: Последовательность с низким расхождением](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D1%81_%D0%BD%D0%B8%D0%B7%D0%BA%D0%B8%D0%BC_%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC) · [Исходники автора: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -211,7 +207,7 @@ random\sobol\lmx_sobol_i8_bit_hi1(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `longlong` | — |
+| `n` | `longlong` | Целое, в котором ищется старший установленный или младший нулевой бит. † |
 
 **Тип результата LMX:** `int`.
 
@@ -231,8 +227,6 @@ random\sobol\lmx_sobol_i8_bit_lo0(input_n)
 
 Источник: [lmx_sobol.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L15)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Sobol sequence (англ.)](https://en.wikipedia.org/wiki/Sobol_sequence) · [Википедия: Последовательность с низким расхождением](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D1%81_%D0%BD%D0%B8%D0%B7%D0%BA%D0%B8%D0%BC_%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC) · [Исходники автора: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -243,8 +237,8 @@ random\sobol\lmx_sobol_i8_bit_lo0(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `i1` | `longlong` | — |
-| `i2` | `longlong` | — |
+| `i1` | `longlong` | Одно из двух целых, сравниваемых для выбора максимума или минимума. † |
+| `i2` | `longlong` | Одно из двух целых, сравниваемых для выбора максимума или минимума. † |
 
 **Тип результата LMX:** `longlong`.
 
@@ -264,8 +258,6 @@ random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
 
 Источник: [lmx_sobol.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L16)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Sobol sequence (англ.)](https://en.wikipedia.org/wiki/Sobol_sequence) · [Википедия: Последовательность с низким расхождением](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D1%81_%D0%BD%D0%B8%D0%B7%D0%BA%D0%B8%D0%BC_%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC) · [Исходники автора: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -276,8 +268,8 @@ random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `i1` | `longlong` | — |
-| `i2` | `longlong` | — |
+| `i1` | `longlong` | Одно из двух целых, сравниваемых для выбора максимума или минимума. † |
+| `i2` | `longlong` | Одно из двух целых, сравниваемых для выбора максимума или минимума. † |
 
 **Тип результата LMX:** `longlong`.
 
@@ -297,8 +289,6 @@ random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
 
 Источник: [lmx_sobol.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Sobol sequence (англ.)](https://en.wikipedia.org/wiki/Sobol_sequence) · [Википедия: Последовательность с низким расхождением](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D1%81_%D0%BD%D0%B8%D0%B7%D0%BA%D0%B8%D0%BC_%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC) · [Исходники автора: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -309,9 +299,9 @@ random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dim_num` | `int` | — |
-| `seed` | `@longlong` | — |
-| `quasi` | `double_array_parameter` | — |
+| `dim_num` | `int` | Размерность каждой точки последовательности Соболя с низкой невязкой распределения. † |
+| `seed` | `@longlong` | Индекс запрашиваемой точки Соболя, обновляемый для следующего вызова; это не seed генератора случайных чисел. † |
+| `quasi` | `double_array_parameter` | Выходные координаты точки Соболя: dim_num компонент. † |
 
 ```c
 void lmx_sobol_i8_sobol ( int dim_num , long long int * seed , double quasi [ ] )
@@ -329,8 +319,6 @@ random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
 
 Источник: [lmx_sobol.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Sobol sequence (англ.)](https://en.wikipedia.org/wiki/Sobol_sequence) · [Википедия: Последовательность с низким расхождением](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D1%81_%D0%BD%D0%B8%D0%B7%D0%BA%D0%B8%D0%BC_%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC) · [Исходники автора: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -341,9 +329,9 @@ random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `skip` | `int` | — |
+| `m` | `int` | Число координат каждой генерируемой точки Соболя. † |
+| `n` | `int` | Число генерируемых точек Соболя. † |
+| `skip` | `int` | Число начальных точек Соболя, пропускаемых перед генерацией набора. † |
 
 **Тип результата LMX:** `@double`.
 
@@ -363,8 +351,6 @@ random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
 
 Источник: [lmx_sobol.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L19)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Sobol sequence (англ.)](https://en.wikipedia.org/wiki/Sobol_sequence) · [Википедия: Последовательность с низким расхождением](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D1%81_%D0%BD%D0%B8%D0%B7%D0%BA%D0%B8%D0%BC_%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC) · [Исходники автора: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
 
@@ -375,8 +361,8 @@ random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `longlong` | — |
-| `c` | `longlong` | — |
+| `b` | `longlong` | Один конец включительного диапазона генерируемого псевдослучайного целого; концы могут быть заданы в любом порядке. † |
+| `c` | `longlong` | Один конец включительного диапазона генерируемого псевдослучайного целого; концы могут быть заданы в любом порядке. † |
 | `seed` | `@int` | [in,out] Значение "seed", которое НЕ должно быть 0. На выходе SEED обновлён. |
 
 **Тип результата LMX:** `longlong`.

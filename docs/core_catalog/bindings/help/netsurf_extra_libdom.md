@@ -16,8 +16,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `select` | `@dom_html_select_element` | DOM object representing an HTML select element. † |
-| `ele` | `@struct_dom_html_element` | — |
-| `before` | `@struct_dom_html_element` | — |
+| `ele` | `@struct_dom_html_element` | DOM HTML element carrying its attributes and position in the document tree. † |
+| `before` | `@struct_dom_html_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -37,7 +37,7 @@ document\dom\libdom\dom__html_select_element_add(input_select input_ele input_be
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [html_select_element.c:636](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L636) · [html_select_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L75) · [html_select_element.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L76)
+Source: [html_select_element.c:636](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L636) · [html_select_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L75) · [html_select_element.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L76) · [html_select_element.c:636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_select_element.c#L636) · [html_select_element.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/include/dom/html/html_select_element.h#L75)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -152,7 +152,7 @@ Source: [attr.c:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | DOM attribute node carrying its name, namespace, value and association with an owner element. † |
 | `result` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -183,7 +183,7 @@ Source: [attr.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | DOM attribute node carrying its name, namespace, value and association with an owner element. † |
 | `result` | `@@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
 
 **LMX result type:** `dom_exception`.
@@ -214,7 +214,7 @@ Source: [attr.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | DOM attribute node carrying its name, namespace, value and association with an owner element. † |
 | `result` | `@@struct_dom_type_info` | Value of the DOM `schema_type_info` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -280,7 +280,7 @@ Source: [attr.c:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | DOM attribute node carrying its name, namespace, value and association with an owner element. † |
 | `result` | `@native_bool` | Value of the DOM `specified` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -366,7 +366,7 @@ Source: [attr.c:187](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | DOM attribute node carrying its name, namespace, value and association with an owner element. † |
 | `result` | `@@dom_string` | Value of the DOM `value` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -397,8 +397,8 @@ Source: [attr.h:70](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
-| `result` | `@native_bool` | — |
+| `attr` | `@struct_dom_attr` | DOM attribute node carrying its name, namespace, value and association with an owner element. † |
+| `result` | `@native_bool` | Receives the truth value of the DOM predicate named by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -417,8 +417,6 @@ document\dom\libdom\dom_attr_is_id(input_attr input_result)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [attr.h:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L104)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -570,7 +568,7 @@ Source: [attr.c:284](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | DOM attribute node carrying its name, namespace, value and association with an owner element. † |
 | `value` | `@dom_string` | Value assigned to the DOM `value` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -601,7 +599,7 @@ Source: [attr.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
+| `cdata` | `@struct_dom_characterdata` | DOM character-data node whose text content is read or edited by this operation. † |
 | `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
@@ -632,9 +630,9 @@ Source: [characterdata.h:88](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
-| `offset` | `uint32_t` | — |
-| `count` | `uint32_t` | — |
+| `cdata` | `@struct_dom_characterdata` | DOM character-data node whose text content is read or edited by this operation. † |
+| `offset` | `uint32_t` | Position within the DOM character data at which the text operation begins. † |
+| `count` | `uint32_t` | Number of characters requested from the selected offset for extraction, deletion or replacement. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -654,8 +652,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [characterdata.h:107](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L107)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
@@ -666,7 +662,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
+| `cdata` | `@struct_dom_characterdata` | DOM character-data node whose text content is read or edited by this operation. † |
 | `data` | `@@dom_string` | Value of the DOM `data` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -697,7 +693,7 @@ Source: [characterdata.h:48](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
+| `cdata` | `@struct_dom_characterdata` | DOM character-data node whose text content is read or edited by this operation. † |
 | `length` | `@dom_ulong` | Value of the DOM `length` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -728,8 +724,8 @@ Source: [characterdata.h:66](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
-| `offset` | `uint32_t` | — |
+| `cdata` | `@struct_dom_characterdata` | DOM character-data node whose text content is read or edited by this operation. † |
+| `offset` | `uint32_t` | Position within the DOM character data at which the text operation begins. † |
 | `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
@@ -760,9 +756,9 @@ Source: [characterdata.h:97](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
-| `offset` | `uint32_t` | — |
-| `count` | `uint32_t` | — |
+| `cdata` | `@struct_dom_characterdata` | DOM character-data node whose text content is read or edited by this operation. † |
+| `offset` | `uint32_t` | Position within the DOM character data at which the text operation begins. † |
+| `count` | `uint32_t` | Number of characters requested from the selected offset for extraction, deletion or replacement. † |
 | `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
@@ -793,7 +789,7 @@ Source: [characterdata.h:118](https://github.com/netsurf-browser/libdom/blob/e41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
+| `cdata` | `@struct_dom_characterdata` | DOM character-data node whose text content is read or edited by this operation. † |
 | `data` | `@dom_string` | Value assigned to the DOM `data` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -824,9 +820,9 @@ Source: [characterdata.h:57](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `@struct_dom_characterdata` | — |
-| `offset` | `uint32_t` | — |
-| `count` | `uint32_t` | — |
+| `cdata` | `@struct_dom_characterdata` | DOM character-data node whose text content is read or edited by this operation. † |
+| `offset` | `uint32_t` | Position within the DOM character data at which the text operation begins. † |
+| `count` | `uint32_t` | Number of characters requested from the selected offset for extraction, deletion or replacement. † |
 | `data` | `@@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
@@ -891,7 +887,7 @@ Source: [document.h:415](https://github.com/netsurf-browser/libdom/blob/e4150b65
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
 | `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@@struct_dom_attr` | — |
+| `result` | `@@struct_dom_attr` | Receives the new DOM node of the kind requested by this creation operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -924,7 +920,7 @@ Source: [document.h:230](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
 | `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `qname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@@struct_dom_attr` | — |
+| `result` | `@@struct_dom_attr` | Receives the new DOM node of the kind requested by this creation operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -956,7 +952,7 @@ Source: [document.h:288](https://github.com/netsurf-browser/libdom/blob/e4150b65
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
 | `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@@struct_dom_cdata_section` | — |
+| `result` | `@@struct_dom_cdata_section` | Receives the new DOM node of the kind requested by this creation operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -988,7 +984,7 @@ Source: [document.h:205](https://github.com/netsurf-browser/libdom/blob/e4150b65
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
 | `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@@struct_dom_comment` | — |
+| `result` | `@@struct_dom_comment` | Receives the new DOM node of the kind requested by this creation operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1019,7 +1015,7 @@ Source: [document.h:194](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `result` | `@@struct_dom_document_fragment` | — |
+| `result` | `@@struct_dom_document_fragment` | Receives the new DOM node of the kind requested by this creation operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1116,7 +1112,7 @@ Source: [document.h:275](https://github.com/netsurf-browser/libdom/blob/e4150b65
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
 | `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@@struct_dom_entity_reference` | — |
+| `result` | `@@struct_dom_entity_reference` | Receives the new DOM node of the kind requested by this creation operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1149,7 +1145,7 @@ Source: [document.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
 | `target` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@@struct_dom_processing_instruction` | — |
+| `result` | `@@struct_dom_processing_instruction` | Receives the new DOM node of the kind requested by this creation operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1181,7 +1177,7 @@ Source: [document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
 | `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@@struct_dom_text` | — |
+| `result` | `@@struct_dom_text` | Receives the new DOM node of the kind requested by this creation operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1651,7 +1647,7 @@ Source: [document.h:359](https://github.com/netsurf-browser/libdom/blob/e4150b65
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `deep` | `native_bool` | — |
+| `deep` | `native_bool` | Whether the clone/import also includes descendant nodes, rather than only the selected node. † |
 | `result` | `@@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
 
 **LMX result type:** `dom_exception`.
@@ -1901,7 +1897,7 @@ Source: [document.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc_type` | `@struct_dom_document_type` | — |
+| `doc_type` | `@struct_dom_document_type` | Document-type node carrying the document type name, public/system identifiers, entities and notations. † |
 | `result` | `@@struct_dom_namednodemap` | Value of the DOM `entities` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -1932,7 +1928,7 @@ Source: [document_type.h:51](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc_type` | `@struct_dom_document_type` | — |
+| `doc_type` | `@struct_dom_document_type` | Document-type node carrying the document type name, public/system identifiers, entities and notations. † |
 | `result` | `@@dom_string` | Value of the DOM `internal_subset` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -1963,7 +1959,7 @@ Source: [document_type.h:93](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc_type` | `@struct_dom_document_type` | — |
+| `doc_type` | `@struct_dom_document_type` | Document-type node carrying the document type name, public/system identifiers, entities and notations. † |
 | `result` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -1994,7 +1990,7 @@ Source: [document_type.h:42](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc_type` | `@struct_dom_document_type` | — |
+| `doc_type` | `@struct_dom_document_type` | Document-type node carrying the document type name, public/system identifiers, entities and notations. † |
 | `result` | `@@struct_dom_namednodemap` | Value of the DOM `notations` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -2025,7 +2021,7 @@ Source: [document_type.h:61](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc_type` | `@struct_dom_document_type` | — |
+| `doc_type` | `@struct_dom_document_type` | Document-type node carrying the document type name, public/system identifiers, entities and notations. † |
 | `result` | `@@dom_string` | Value of the DOM `public_id` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -2056,7 +2052,7 @@ Source: [document_type.h:71](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc_type` | `@struct_dom_document_type` | — |
+| `doc_type` | `@struct_dom_document_type` | Document-type node carrying the document type name, public/system identifiers, entities and notations. † |
 | `result` | `@@dom_string` | Value of the DOM `system_id` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -2121,7 +2117,7 @@ Source: [element.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
 | `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@@struct_dom_attr` | — |
+| `result` | `@@struct_dom_attr` | Receives the attribute node found by the requested name and namespace. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2154,7 +2150,7 @@ Source: [element.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
 | `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `localname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@@struct_dom_attr` | — |
+| `result` | `@@struct_dom_attr` | Receives the attribute node found by the requested name and namespace. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2218,7 +2214,7 @@ Source: [element.h:186](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `classes` | `@@@lwc_string` | — |
+| `classes` | `@@@lwc_string` | Receives the element class-name list used for CSS class matching. † |
 | `n_classes` | `@uint32_t` | Number of entries in `classes`. † |
 
 **LMX result type:** `dom_exception`.
@@ -2378,7 +2374,7 @@ Source: [element.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
 | `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Receives the truth value of the DOM predicate named by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2411,7 +2407,7 @@ Source: [element.h:261](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
 | `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `localname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Receives the truth value of the DOM predicate named by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2442,8 +2438,8 @@ Source: [element.h:271](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `name` | `@lwc_string` | — |
-| `match` | `@native_bool` | — |
+| `name` | `@lwc_string` | CSS class name whose presence is tested on the element. † |
+| `match` | `@native_bool` | Receives whether the element has the requested CSS class. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2614,8 +2610,8 @@ Source: [element.h:130](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `attr` | `@struct_dom_attr` | — |
-| `result` | `@@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | DOM attribute node carrying its name, namespace, value and association with an owner element. † |
+| `result` | `@@struct_dom_attr` | Receives the attribute node removed from the element. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2710,8 +2706,8 @@ Source: [element.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `attr` | `@struct_dom_attr` | — |
-| `result` | `@@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | DOM attribute node carrying its name, namespace, value and association with an owner element. † |
+| `result` | `@@struct_dom_attr` | Receives the old attribute node replaced by the supplied attribute, if one existed. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2742,8 +2738,8 @@ Source: [element.h:150](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `attr` | `@struct_dom_attr` | — |
-| `result` | `@@struct_dom_attr` | — |
+| `attr` | `@struct_dom_attr` | DOM attribute node carrying its name, namespace, value and association with an owner element. † |
+| `result` | `@@struct_dom_attr` | Receives the old attribute node replaced by the supplied attribute, if one existed. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2808,7 +2804,7 @@ Source: [element.h:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
 | `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `is_id` | `native_bool` | — |
+| `is_id` | `native_bool` | Whether this attribute should be treated as an ID attribute for element lookup. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2839,8 +2835,8 @@ Source: [element.h:292](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `id_attr` | `@struct_dom_attr` | — |
-| `is_id` | `native_bool` | — |
+| `id_attr` | `@struct_dom_attr` | DOM attribute node carrying its name, namespace, value and association with an owner element. † |
+| `is_id` | `native_bool` | Whether this attribute should be treated as an ID attribute for element lookup. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2873,7 +2869,7 @@ Source: [element.h:315](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
 | `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `localname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `is_id` | `native_bool` | — |
+| `is_id` | `native_bool` | Whether this attribute should be treated as an ID attribute for element lookup. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2997,10 +2993,10 @@ Source: [event_listener.c:48](https://github.com/netsurf-browser/libdom/blob/e41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `et` | `@dom_event_target` | — |
+| `et` | `@dom_event_target` | DOM event target on which listeners are registered or an event is dispatched. † |
 | `type` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `listener` | `@struct_dom_event_listener` | — |
-| `capture` | `native_bool` | — |
+| `listener` | `@struct_dom_event_listener` | Listener object containing the callback and its associated data for DOM event delivery. † |
+| `capture` | `native_bool` | Whether this listener is registered for the capturing phase of DOM event propagation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3030,11 +3026,11 @@ Source: [event_target.h:48](https://github.com/netsurf-browser/libdom/blob/e4150
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `et` | `@dom_event_target` | — |
+| `et` | `@dom_event_target` | DOM event target on which listeners are registered or an event is dispatched. † |
 | `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `type` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `listener` | `@struct_dom_event_listener` | — |
-| `capture` | `native_bool` | — |
+| `listener` | `@struct_dom_event_listener` | Listener object containing the callback and its associated data for DOM event delivery. † |
+| `capture` | `native_bool` | Whether this listener is registered for the capturing phase of DOM event propagation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3064,9 +3060,9 @@ Source: [event_target.h:82](https://github.com/netsurf-browser/libdom/blob/e4150
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `et` | `@dom_event_target` | — |
+| `et` | `@dom_event_target` | DOM event target on which listeners are registered or an event is dispatched. † |
 | `evt` | `@struct_dom_event` | DOM event object used for event dispatch. † |
-| `success` | `@native_bool` | — |
+| `success` | `@native_bool` | Receives whether event dispatch completed without cancellation by preventDefault. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3096,10 +3092,10 @@ Source: [event_target.h:72](https://github.com/netsurf-browser/libdom/blob/e4150
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `et` | `@dom_event_target` | — |
+| `et` | `@dom_event_target` | DOM event target on which listeners are registered or an event is dispatched. † |
 | `type` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `listener` | `@struct_dom_event_listener` | — |
-| `capture` | `native_bool` | — |
+| `listener` | `@struct_dom_event_listener` | Listener object containing the callback and its associated data for DOM event delivery. † |
+| `capture` | `native_bool` | Whether this listener is registered for the capturing phase of DOM event propagation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3129,11 +3125,11 @@ Source: [event_target.h:60](https://github.com/netsurf-browser/libdom/blob/e4150
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `et` | `@dom_event_target` | — |
+| `et` | `@dom_event_target` | DOM event target on which listeners are registered or an event is dispatched. † |
 | `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `type` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `listener` | `@struct_dom_event_listener` | — |
-| `capture` | `native_bool` | — |
+| `listener` | `@struct_dom_event_listener` | Listener object containing the callback and its associated data for DOM event delivery. † |
+| `capture` | `native_bool` | Whether this listener is registered for the capturing phase of DOM event propagation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5281,7 +5277,7 @@ Source: [html_base_element.h:26](https://github.com/netsurf-browser/libdom/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_base_font_element` | — |
+| `element` | `@dom_html_base_font_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `color` | `@@dom_string` | Value of the DOM `color` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -5312,7 +5308,7 @@ Source: [html_basefont_element.h:23](https://github.com/netsurf-browser/libdom/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_base_font_element` | — |
+| `element` | `@dom_html_base_font_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `face` | `@@dom_string` | Value of the DOM `face` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -5376,7 +5372,7 @@ Source: [html_basefont_element.c:87](https://github.com/netsurf-browser/libdom/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_base_font_element` | — |
+| `element` | `@dom_html_base_font_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `color` | `@dom_string` | Value assigned to the DOM `color` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -5407,7 +5403,7 @@ Source: [html_basefont_element.h:26](https://github.com/netsurf-browser/libdom/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_base_font_element` | — |
+| `element` | `@dom_html_base_font_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `face` | `@dom_string` | Value assigned to the DOM `face` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -7350,7 +7346,7 @@ Source: [html_document.h:225](https://github.com/netsurf-browser/libdom/blob/e41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `class_name` | `@@dom_string` | Value of the DOM `class_name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -7381,7 +7377,7 @@ Source: [html_element.h:129](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `dir` | `@@dom_string` | Value of the DOM `dir` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -7412,7 +7408,7 @@ Source: [html_element.h:111](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `id` | `@@dom_string` | Value of the DOM `id` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -7443,7 +7439,7 @@ Source: [html_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `lang` | `@@dom_string` | Value of the DOM `lang` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -7474,7 +7470,7 @@ Source: [html_element.h:93](https://github.com/netsurf-browser/libdom/blob/e4150
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@const_struct_dom_html_element` | — |
+| `element` | `@const_struct_dom_html_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `type` | `@dom_html_element_type` | Value of the DOM `tag_type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -7505,7 +7501,7 @@ Source: [html_element.h:149](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `title` | `@@dom_string` | Value of the DOM `title` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -7536,7 +7532,7 @@ Source: [html_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `class_name` | `@dom_string` | Value assigned to the DOM `class_name` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -7567,7 +7563,7 @@ Source: [html_element.h:139](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `dir` | `@dom_string` | Value assigned to the DOM `dir` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -7598,7 +7594,7 @@ Source: [html_element.h:120](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `id` | `@dom_string` | Value assigned to the DOM `id` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -7629,7 +7625,7 @@ Source: [html_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `lang` | `@dom_string` | Value assigned to the DOM `lang` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -7660,7 +7656,7 @@ Source: [html_element.h:102](https://github.com/netsurf-browser/libdom/blob/e415
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_element` | — |
+| `element` | `@struct_dom_html_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `title` | `@dom_string` | Value assigned to the DOM `title` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -8881,7 +8877,7 @@ Source: [html_frame_element.h:57](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_frame_set_element` | — |
+| `ele` | `@dom_html_frame_set_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `cols` | `@@dom_string` | Value assigned to the DOM `element_get_cols` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -8912,7 +8908,7 @@ Source: [html_frameset_element.h:26](https://github.com/netsurf-browser/libdom/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_set_element` | — |
+| `element` | `@dom_html_frame_set_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `rows` | `@@dom_string` | Value assigned to the DOM `element_get_rows` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -8943,7 +8939,7 @@ Source: [html_frameset_element.h:17](https://github.com/netsurf-browser/libdom/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_frame_set_element` | — |
+| `ele` | `@dom_html_frame_set_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `cols` | `@dom_string` | Value assigned to the DOM `element_set_cols` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -8974,7 +8970,7 @@ Source: [html_frameset_element.h:23](https://github.com/netsurf-browser/libdom/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_set_element` | — |
+| `element` | `@dom_html_frame_set_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `rows` | `@dom_string` | Value assigned to the DOM `element_set_rows` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -15671,7 +15667,7 @@ Source: [html_options_collection.c:134](https://github.com/netsurf-browser/libdo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `@dom_html_options_collection` | — |
+| `col` | `@dom_html_options_collection` | Live collection of option elements belonging to an HTML select element. † |
 
 ```c
 void dom_html_options_collection_ref ( dom_html_options_collection * col )
@@ -15691,7 +15687,7 @@ document\dom\libdom\dom_html_options_collection_ref(input_col)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [html_options_collection.c:214](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L214) · [html_options_collection.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L29)
+Source: [html_options_collection.c:214](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L214) · [html_options_collection.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L29) · [html_options_collection.c:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_options_collection.c#L214)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -15736,7 +15732,7 @@ Source: [html_options_collection.c:103](https://github.com/netsurf-browser/libdo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `@dom_html_options_collection` | — |
+| `col` | `@dom_html_options_collection` | Live collection of option elements belonging to an HTML select element. † |
 
 ```c
 void dom_html_options_collection_unref ( dom_html_options_collection * col )
@@ -15756,7 +15752,7 @@ document\dom\libdom\dom_html_options_collection_unref(input_col)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [html_options_collection.c:227](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L227) · [html_options_collection.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L30)
+Source: [html_options_collection.c:227](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L227) · [html_options_collection.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L30) · [html_options_collection.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_options_collection.c#L227)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -17175,7 +17171,7 @@ Source: [html_select_element.c:296](https://github.com/netsurf-browser/libdom/bl
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@dom_html_select_element` | DOM object representing an HTML select element. † |
-| `index` | `int32_t` | — |
+| `index` | `int32_t` | Index of the option to remove from the select element. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19144,7 +19140,7 @@ Source: [html_table_element.c:491](https://github.com/netsurf-browser/libdom/blo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_table_element` | The dom_html_table_element object |
-| `index` | `int32_t` | — |
+| `index` | `int32_t` | Index of the table row to delete; the API special last-row index is also accepted. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19164,7 +19160,7 @@ document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [html_table_element.c:903](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L903) · [html_table_element.h:125](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L125)
+Source: [html_table_element.c:903](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L903) · [html_table_element.h:125](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L125) · [html_table_element.c:903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_table_element.c#L903)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -19686,7 +19682,7 @@ Source: [html_table_element.h:94](https://github.com/netsurf-browser/libdom/blob
 |---|---|---|
 | `element` | `@dom_html_table_element` | The dom_html_table_element object |
 | `index` | `int32_t` | The Index to insert the Row |
-| `row_out` | `@@dom_html_element` | — |
+| `row_out` | `@@dom_html_element` | Receives the table row or cell inserted by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19706,7 +19702,7 @@ document\dom\libdom\dom_html_table_element_insert_row(input_element input_index 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [html_table_element.c:730](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L730) · [html_table_element.h:121](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L121)
+Source: [html_table_element.c:730](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L730) · [html_table_element.h:121](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L121) · [html_table_element.c:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_table_element.c#L730)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -20385,7 +20381,7 @@ Source: [html_tablerow_element.h:44](https://github.com/netsurf-browser/libdom/b
 |---|---|---|
 | `element` | `@dom_html_table_row_element` | The dom_html_table_row_element object |
 | `index` | `int32_t` | The Index of the Cell node to be inserted |
-| `cell` | `@@dom_html_element` | — |
+| `cell` | `@@dom_html_element` | Receives the table row or cell inserted by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20405,7 +20401,7 @@ document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [html_tablerow_element.c:359](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L359) · [html_tablerow_element.h:64](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L64)
+Source: [html_tablerow_element.c:359](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L359) · [html_tablerow_element.h:64](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L64) · [html_tablerow_element.c:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_tablerow_element.c#L359)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -20764,7 +20760,7 @@ Source: [html_tablesection_element.h:41](https://github.com/netsurf-browser/libd
 |---|---|---|
 | `element` | `@dom_html_table_section_element` | The dom_html_table_section_element object |
 | `index` | `int32_t` | The Index of the Row node to be inserted |
-| `new_row` | `@@dom_html_element` | — |
+| `new_row` | `@@dom_html_element` | Receives the table row or cell inserted by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20784,7 +20780,7 @@ document\dom\libdom\dom_html_table_section_element_insert_row(input_element inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [html_tablesection_element.c:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablesection_element.c#L223) · [html_tablesection_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L50)
+Source: [html_tablesection_element.c:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablesection_element.c#L223) · [html_tablesection_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L50) · [html_tablesection_element.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/html/html_tablesection_element.c#L223)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -21751,7 +21747,7 @@ Source: [html_ulist_element.c:87](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_u_list_element` | — |
+| `ele` | `@dom_html_u_list_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `type` | `@@dom_string` | Value of the DOM `type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -21815,7 +21811,7 @@ Source: [html_ulist_element.c:99](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_u_list_element` | — |
+| `ele` | `@dom_html_u_list_element` | DOM HTML element carrying its attributes and position in the document tree. † |
 | `type` | `@dom_string` | Value assigned to the DOM `type` property. † |
 
 **LMX result type:** `dom_exception`.
@@ -21849,7 +21845,7 @@ Source: [html_ulist_element.h:26](https://github.com/netsurf-browser/libdom/blob
 | `params` | `@dom_hubbub_parser_params` | The binding creation parameters |
 | `document` | `@dom_document` | Pointer to location to receive document. |
 | `parser` | `@@dom_hubbub_parser` | Pointer to location to recive instance. |
-| `fragment` | `@@dom_document_fragment` | — |
+| `fragment` | `@@dom_document_fragment` | Receives the document fragment built by the fragment parser. † |
 
 **LMX result type:** `dom_hubbub_error`.
 
@@ -21871,7 +21867,7 @@ document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_documen
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [parser.c:868](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L868) · [parser.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L73) · [parser.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L74)
+Source: [parser.c:868](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L868) · [parser.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L73) · [parser.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L74) · [parser.c:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/bindings/hubbub/parser.c#L868) · [parser.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/bindings/hubbub/parser.h#L73)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -22018,9 +22014,9 @@ Source: [parser.c:1055](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@dom_hubbub_parser` | — |
-| `data` | `const_uint8_t_ptr` | — |
-| `length` | `size_t` | — |
+| `parser` | `@dom_hubbub_parser` | Incremental HTML parser building a DOM tree from incoming document bytes. † |
+| `data` | `const_uint8_t_ptr` | HTML source bytes inserted into the current parser input. † |
+| `length` | `size_t` | Length of the inserted HTML input chunk in bytes. † |
 
 **LMX result type:** `dom_hubbub_error`.
 
@@ -22040,7 +22036,7 @@ document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [parser.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L86) · [parser.h:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L87)
+Source: [parser.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L86) · [parser.h:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L87) · [parser.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/bindings/hubbub/parser.h#L86)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -22127,8 +22123,8 @@ Source: [parser.h:97](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 | `namespace` | `const_char_ptr` | The namespace URI of the document element |
 | `qname` | `const_char_ptr` | The qualified name of the document element |
 | `doctype` | `@struct_dom_document_type` | The type of document to create |
-| `daf` | `dom_events_default_action_fetcher` | — |
-| `daf_ctx` | `@` | — |
+| `daf` | `dom_events_default_action_fetcher` | Callback that retrieves the default action for an event on the document. † |
+| `daf_ctx` | `@` | Application context passed to the default-event-action lookup callback. † |
 | `doc` | `@@struct_dom_document` | Pointer to location to receive result |
 
 **LMX result type:** `dom_exception`.
@@ -22169,7 +22165,7 @@ document\dom\libdom\dom_implementation_create_document(input_impl_type input_nam
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [implementation.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/implementation.c#L123) · [implementation.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/implementation.h#L41)
+Source: [implementation.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/implementation.c#L123) · [implementation.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/implementation.h#L41) · [implementation.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/implementation.c#L123)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -22449,7 +22445,7 @@ Source: [node.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `deep` | `native_bool` | — |
+| `deep` | `native_bool` | Whether the clone/import also includes descendant nodes, rather than only the selected node. † |
 | `result` | `@@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
 
 **LMX result type:** `dom_exception`.
@@ -22482,7 +22478,7 @@ Source: [node.h:389](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
 | `other` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@uint16_t` | — |
+| `result` | `@uint16_t` | Receives the bit mask describing the two nodes relative order and containment in the document tree. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -23076,7 +23072,7 @@ Source: [node.h:570](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Receives the truth value of the DOM predicate named by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -23107,7 +23103,7 @@ Source: [node.h:449](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Receives the truth value of the DOM predicate named by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -23172,7 +23168,7 @@ Source: [node.h:328](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
 | `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Receives the truth value of the DOM predicate named by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -23204,7 +23200,7 @@ Source: [node.h:517](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
 | `other` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Receives the truth value of the DOM predicate named by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -23236,7 +23232,7 @@ Source: [node.h:537](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
 | `other` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Receives the truth value of the DOM predicate named by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -23269,7 +23265,7 @@ Source: [node.h:497](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
 | `feature` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `version` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Receives the truth value of the DOM predicate named by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -23585,9 +23581,9 @@ Source: [node.h:488](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
 | `key` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `data` | `@` | — |
-| `handler` | `dom_user_data_handler` | — |
-| `result` | `@@` | — |
+| `data` | `@` | Application data associated with this DOM node under the supplied key. † |
+| `handler` | `dom_user_data_handler` | Callback notified when operations on the node affect its associated application data. † |
+| `result` | `@@` | Receives the application-data value previously associated with this node and key. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -24569,7 +24565,7 @@ Source: [string.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `@struct_dom_text` | — |
+| `text` | `@struct_dom_text` | DOM text node containing character data and linked to adjacent nodes in the document tree. † |
 | `result` | `@native_bool` | Value of the DOM `is_element_content_whitespace` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -24600,7 +24596,7 @@ Source: [text.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `@struct_dom_text` | — |
+| `text` | `@struct_dom_text` | DOM text node containing character data and linked to adjacent nodes in the document tree. † |
 | `result` | `@@dom_string` | Value of the DOM `whole_text` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
@@ -24631,9 +24627,9 @@ Source: [text.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `@struct_dom_text` | — |
+| `text` | `@struct_dom_text` | DOM text node containing character data and linked to adjacent nodes in the document tree. † |
 | `content` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `result` | `@@struct_dom_text` | — |
+| `result` | `@@struct_dom_text` | Receives the text node resulting from replacement of the adjacent text run. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -24663,9 +24659,9 @@ Source: [text.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `@struct_dom_text` | — |
-| `offset` | `uint32_t` | — |
-| `result` | `@@struct_dom_text` | — |
+| `text` | `@struct_dom_text` | DOM text node containing character data and linked to adjacent nodes in the document tree. † |
+| `offset` | `uint32_t` | Position within the DOM character data at which the text operation begins. † |
+| `result` | `@@struct_dom_text` | Receives the new text node containing the suffix after the split offset. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -24684,8 +24680,6 @@ document\dom\libdom\dom_text_split_text(input_text input_offset input_result)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [text.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/text.h#L33)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
@@ -24730,7 +24724,7 @@ Source: [tokenlist.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65
 |---|---|---|
 | `list` | `@struct_dom_tokenlist` | List of tokens in a DOM attribute. † |
 | `value` | `@struct_dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
-| `contains` | `@native_bool` | — |
+| `contains` | `@native_bool` | Receives whether the token list contains the requested token. † |
 
 **LMX result type:** `dom_exception`.
 

@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `int` | — |
+| `value` | `int` | Signed integer or floating-point value whose absolute magnitude is requested. † |
 
 **LMX result type:** `int`.
 
@@ -43,8 +43,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L64)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -55,11 +53,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const_void_ptr` | — |
-| `base` | `const_void_ptr` | — |
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
-| `compare` | `comparator` | — |
+| `key` | `const_void_ptr` | Key compared against sorted array elements. † |
+| `base` | `const_void_ptr` | First element of the array being searched or sorted. † |
+| `count` | `size_t` | Number of array elements participating in the operation. † |
+| `size` | `size_t` | Size in bytes of one array element. † |
+| `compare` | `comparator` | Comparison callback returning negative, zero or positive according to element ordering. † |
 
 **LMX result type:** `@`.
 
@@ -79,8 +77,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -91,8 +87,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
+| `count` | `size_t` | Number of zero-initialized elements to allocate. † |
+| `size` | `size_t` | Size of one allocated element in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -112,8 +108,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L58)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -124,8 +118,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `int` | — |
-| `b` | `int` | — |
+| `a` | `int` | Integer dividend used to calculate quotient and remainder. † |
+| `b` | `int` | Nonzero integer divisor used to calculate quotient and remainder. † |
 
 **LMX result type:** `div_t`.
 
@@ -145,8 +139,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L68)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -157,7 +149,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `double` | — |
+| `value` | `double` | Signed integer or floating-point value whose absolute magnitude is requested. † |
 
 **LMX result type:** `double`.
 
@@ -177,8 +169,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L81)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -189,7 +179,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `float` | — |
+| `value` | `float` | Signed integer or floating-point value whose absolute magnitude is requested. † |
 
 **LMX result type:** `float`.
 
@@ -209,8 +199,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L80)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -221,7 +209,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `int` | — |
+| `value` | `int` | Integer whose most significant set-bit position is located. † |
 
 **LMX result type:** `int`.
 
@@ -241,8 +229,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -253,7 +239,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `long` | — |
+| `value` | `long` | Integer whose most significant set-bit position is located. † |
 
 **LMX result type:** `int`.
 
@@ -273,8 +259,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L78)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -285,7 +269,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `longlong` | — |
+| `value` | `longlong` | Integer whose most significant set-bit position is located. † |
 
 **LMX result type:** `int`.
 
@@ -305,8 +289,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L79)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -317,10 +299,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `@` | — |
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
-| `compare` | `comparator` | — |
+| `base` | `@` | First element of the array being searched or sorted. † |
+| `count` | `size_t` | Number of array elements participating in the operation. † |
+| `size` | `size_t` | Size in bytes of one array element. † |
+| `compare` | `comparator` | Comparison callback returning negative, zero or positive according to element ordering. † |
 
 **LMX result type:** `int`.
 
@@ -340,8 +322,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L62)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -352,11 +332,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `@` | — |
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
-| `context` | `@` | — |
-| `compare` | `context_comparator` | — |
+| `base` | `@` | First element of the array being searched or sorted. † |
+| `count` | `size_t` | Number of array elements participating in the operation. † |
+| `size` | `size_t` | Size in bytes of one array element. † |
+| `context` | `@` | Application context passed as the first argument of the comparison callback. † |
+| `compare` | `context_comparator` | Comparison callback returning negative, zero or positive according to element ordering. † |
 
 **LMX result type:** `int`.
 
@@ -376,8 +356,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L63)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -388,7 +366,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `intmax_t` | — |
+| `value` | `intmax_t` | Signed integer or floating-point value whose absolute magnitude is requested. † |
 
 **LMX result type:** `intmax_t`.
 
@@ -408,8 +386,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L67)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -420,8 +396,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `intmax_t` | — |
-| `b` | `intmax_t` | — |
+| `a` | `intmax_t` | Integer dividend used to calculate quotient and remainder. † |
+| `b` | `intmax_t` | Nonzero integer divisor used to calculate quotient and remainder. † |
 
 **LMX result type:** `imaxdiv_t`.
 
@@ -441,8 +417,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L71)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -453,7 +427,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -473,8 +447,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -485,7 +457,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -505,8 +477,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L19)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -517,7 +487,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -537,8 +507,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -549,7 +517,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -569,8 +537,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -581,7 +547,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -601,8 +567,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L22)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -613,7 +577,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -633,8 +597,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -645,7 +607,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -665,8 +627,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -677,7 +637,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -697,8 +657,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L25)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -709,7 +667,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -729,8 +687,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -741,7 +697,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -761,8 +717,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -773,7 +727,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -793,8 +747,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -805,7 +757,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -825,8 +777,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -837,7 +787,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `int`.
 
@@ -857,8 +807,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -869,7 +817,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `int`.
 
@@ -889,8 +837,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L83)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -901,7 +847,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `int`.
 
@@ -921,8 +867,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L84)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -933,7 +877,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `int`.
 
@@ -953,8 +897,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L85)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -965,7 +907,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `int`.
 
@@ -985,8 +927,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L86)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -997,7 +937,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `int`.
 
@@ -1017,8 +957,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L87)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1029,7 +967,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `int`.
 
@@ -1049,8 +987,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L88)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1061,7 +997,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `int`.
 
@@ -1081,8 +1017,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L89)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1093,7 +1027,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `int`.
 
@@ -1113,8 +1047,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L90)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1125,7 +1057,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `int`.
 
@@ -1145,8 +1077,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L91)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1157,7 +1087,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `int`.
 
@@ -1177,8 +1107,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L92)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1189,7 +1117,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `int`.
 
@@ -1209,8 +1137,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L93)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1221,7 +1147,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -1241,8 +1167,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1253,7 +1177,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `long` | — |
+| `value` | `long` | Signed integer or floating-point value whose absolute magnitude is requested. † |
 
 **LMX result type:** `long`.
 
@@ -1273,8 +1197,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L65)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1285,8 +1207,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `long` | — |
-| `b` | `long` | — |
+| `a` | `long` | Integer dividend used to calculate quotient and remainder. † |
+| `b` | `long` | Nonzero integer divisor used to calculate quotient and remainder. † |
 
 **LMX result type:** `ldiv_t`.
 
@@ -1306,8 +1228,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L69)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1318,7 +1238,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `longlong` | — |
+| `value` | `longlong` | Signed integer or floating-point value whose absolute magnitude is requested. † |
 
 **LMX result type:** `longlong`.
 
@@ -1338,8 +1258,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1350,8 +1268,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `longlong` | — |
-| `b` | `longlong` | — |
+| `a` | `longlong` | Integer dividend used to calculate quotient and remainder. † |
+| `b` | `longlong` | Nonzero integer divisor used to calculate quotient and remainder. † |
 
 **LMX result type:** `lldiv_t`.
 
@@ -1371,8 +1289,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L70)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1383,9 +1299,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_void_ptr` | — |
-| `value` | `int` | — |
-| `n` | `size_t` | — |
+| `src` | `const_void_ptr` | Input memory region searched for a matching byte. † |
+| `value` | `int` | Byte value to locate, obtained by unsigned-character conversion. † |
+| `n` | `size_t` | Number of bytes to inspect, copy, move or fill. † |
 
 **LMX result type:** `@`.
 
@@ -1405,8 +1321,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1417,9 +1331,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_void_ptr` | — |
-| `b` | `const_void_ptr` | — |
-| `n` | `size_t` | — |
+| `a` | `const_void_ptr` | One of the two memory regions compared lexicographically as unsigned bytes. † |
+| `b` | `const_void_ptr` | One of the two memory regions compared lexicographically as unsigned bytes. † |
+| `n` | `size_t` | Number of bytes to inspect, copy, move or fill. † |
 
 **LMX result type:** `int`.
 
@@ -1439,8 +1353,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1453,7 +1365,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `dst` | `@` | Destination storage for the operation result. † |
 | `src` | `const_void_ptr` | Source data used by the operation. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Number of bytes to inspect, copy, move or fill. † |
 
 **LMX result type:** `@`.
 
@@ -1483,10 +1395,10 @@ Source: [lmx_ea_libc.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hay` | `const_void_ptr` | — |
-| `hay_n` | `size_t` | — |
-| `needle` | `const_void_ptr` | — |
-| `needle_n` | `size_t` | — |
+| `hay` | `const_void_ptr` | Bounded byte sequence in which the needle is sought. † |
+| `hay_n` | `size_t` | Length of the searched memory region in bytes. † |
+| `needle` | `const_void_ptr` | Byte pattern to locate within the searched memory. † |
+| `needle_n` | `size_t` | Byte length of the searched-for pattern. † |
 
 **LMX result type:** `@`.
 
@@ -1506,8 +1418,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1520,7 +1430,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `dst` | `@` | Destination storage for the operation result. † |
 | `src` | `const_void_ptr` | Source data used by the operation. † |
-| `n` | `size_t` | — |
+| `n` | `size_t` | Number of bytes to inspect, copy, move or fill. † |
 
 **LMX result type:** `@`.
 
@@ -1550,9 +1460,9 @@ Source: [lmx_ea_libc.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_void_ptr` | — |
-| `value` | `int` | — |
-| `n` | `size_t` | — |
+| `src` | `const_void_ptr` | Input memory region searched for a matching byte. † |
+| `value` | `int` | Byte value to locate, obtained by unsigned-character conversion. † |
+| `n` | `size_t` | Number of bytes to inspect, copy, move or fill. † |
 
 **LMX result type:** `@`.
 
@@ -1572,8 +1482,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1584,9 +1492,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `@` | — |
-| `value` | `int` | — |
-| `n` | `size_t` | — |
+| `dst` | `@` | Destination memory region filled with the repeated byte. † |
+| `value` | `int` | Value converted to an unsigned byte and written to every destination position. † |
+| `n` | `size_t` | Number of bytes to inspect, copy, move or fill. † |
 
 **LMX result type:** `@`.
 
@@ -1606,8 +1514,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: memset (related C operation)](https://devdocs.io/c/string/byte/memset) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1618,10 +1524,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `@` | — |
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
-| `compare` | `comparator` | — |
+| `base` | `@` | First element of the array being searched or sorted. † |
+| `count` | `size_t` | Number of array elements participating in the operation. † |
+| `size` | `size_t` | Size in bytes of one array element. † |
+| `compare` | `comparator` | Comparison callback returning negative, zero or positive according to element ordering. † |
 
 ```c
 void lmx_ea_qsort ( void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )
@@ -1639,8 +1545,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L60)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1651,11 +1555,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `@` | — |
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
-| `context` | `@` | — |
-| `compare` | `context_comparator` | — |
+| `base` | `@` | First element of the array being searched or sorted. † |
+| `count` | `size_t` | Number of array elements participating in the operation. † |
+| `size` | `size_t` | Size in bytes of one array element. † |
+| `context` | `@` | Application context passed as the first argument of the comparison callback. † |
+| `compare` | `context_comparator` | Comparison callback returning negative, zero or positive according to element ordering. † |
 
 ```c
 void lmx_ea_qsort_r ( void * base , size_t count , size_t size , void * context , int ( * compare ) ( void * , const void * , const void * ) )
@@ -1672,8 +1576,6 @@ seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lmx_ea_libc.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L61)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1715,7 +1617,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@uint` | — |
+| `state` | `@uint` | In/out pseudorandom-generator state advanced for the next result. † |
 
 **LMX result type:** `int`.
 
@@ -1734,8 +1636,6 @@ random\ea_libc\lmx_ea_rand_r(input_state)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lmx_ea_libc.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L75)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1775,8 +1675,8 @@ Source: [lmx_ea_libc.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `c` | `int` | — |
+| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `c` | `int` | Character value whose first or last occurrence is requested. † |
 
 **LMX result type:** `@char`.
 
@@ -1796,8 +1696,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L46)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1808,8 +1706,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `c` | `int` | — |
+| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `c` | `int` | Character value whose first or last occurrence is requested. † |
 
 **LMX result type:** `@char`.
 
@@ -1829,8 +1727,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1841,8 +1737,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_char_ptr` | — |
-| `b` | `const_char_ptr` | — |
+| `a` | `const_char_ptr` | One of the two zero-terminated strings compared for ordering. † |
+| `b` | `const_char_ptr` | One of the two zero-terminated strings compared for ordering. † |
 
 **LMX result type:** `int`.
 
@@ -1862,8 +1758,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: strcmp (related C operation)](https://devdocs.io/c/string/byte/strcmp) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1874,8 +1768,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_char_ptr` | — |
-| `b` | `const_char_ptr` | — |
+| `a` | `const_char_ptr` | One of the two zero-terminated strings compared for ordering. † |
+| `b` | `const_char_ptr` | One of the two zero-terminated strings compared for ordering. † |
 
 **LMX result type:** `int`.
 
@@ -1895,8 +1789,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1907,8 +1799,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `reject` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `reject` | `const_char_ptr` | Set of characters defining the rejected or accepted portion of the scan. † |
 
 **LMX result type:** `size_t`.
 
@@ -1928,8 +1820,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1940,7 +1830,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
 
 **LMX result type:** `@char`.
 
@@ -1960,8 +1850,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -1972,7 +1860,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
 
 **LMX result type:** `size_t`.
 
@@ -1992,8 +1880,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: strlen (related C operation)](https://devdocs.io/c/string/byte/strlen) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2004,9 +1890,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_char_ptr` | — |
-| `b` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `a` | `const_char_ptr` | One of the two zero-terminated strings compared for ordering. † |
+| `b` | `const_char_ptr` | One of the two zero-terminated strings compared for ordering. † |
+| `n` | `size_t` | Maximum number of character bytes to compare. † |
 
 **LMX result type:** `int`.
 
@@ -2026,8 +1912,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L44)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: strncmp (related C operation)](https://devdocs.io/c/string/byte/strncmp) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2038,8 +1922,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `n` | `size_t` | Maximum number of source bytes copied before appending a terminating zero. † |
 
 **LMX result type:** `@char`.
 
@@ -2059,8 +1943,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2071,8 +1953,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `max_n` | `size_t` | — |
+| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `max_n` | `size_t` | Maximum number of bytes inspected while measuring string length. † |
 
 **LMX result type:** `size_t`.
 
@@ -2092,8 +1974,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2104,9 +1984,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `needle` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `needle` | `const_char_ptr` | Zero-terminated substring sought within the input string. † |
+| `n` | `size_t` | Maximum number of input bytes searched for the substring. † |
 
 **LMX result type:** `@char`.
 
@@ -2126,8 +2006,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2138,8 +2016,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `accept` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `accept` | `const_char_ptr` | Set of characters defining the rejected or accepted portion of the scan. † |
 
 **LMX result type:** `@char`.
 
@@ -2159,8 +2037,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2171,8 +2047,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `c` | `int` | — |
+| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `c` | `int` | Character value whose first or last occurrence is requested. † |
 
 **LMX result type:** `@char`.
 
@@ -2192,8 +2068,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2204,8 +2078,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `accept` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `accept` | `const_char_ptr` | Set of characters defining the rejected or accepted portion of the scan. † |
 
 **LMX result type:** `size_t`.
 
@@ -2225,8 +2099,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2237,8 +2109,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `needle` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `needle` | `const_char_ptr` | Zero-terminated substring sought within the input string. † |
 
 **LMX result type:** `@char`.
 
@@ -2258,8 +2130,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2270,8 +2140,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@char` | — |
-| `delimiters` | `const_char_ptr` | — |
+| `s` | `@char` | Mutable text to tokenize, or null to continue the previous scan. † |
+| `delimiters` | `const_char_ptr` | Set of delimiter characters separating tokens. † |
 
 **LMX result type:** `@char`.
 
@@ -2291,8 +2161,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2303,9 +2171,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@char` | — |
-| `delimiters` | `const_char_ptr` | — |
-| `state` | `@@char` | — |
+| `s` | `@char` | Mutable text to tokenize, or null to continue the previous scan. † |
+| `delimiters` | `const_char_ptr` | Set of delimiter characters separating tokens. † |
+| `state` | `@@char` | In/out scan position retained between tokenization calls. † |
 
 **LMX result type:** `@char`.
 
@@ -2325,8 +2193,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2337,9 +2203,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `end` | `@@char` | — |
-| `base` | `int` | — |
+| `s` | `const_char_ptr` | Textual integer representation to parse. † |
+| `end` | `@@char` | Receives a pointer to the first character not consumed by number parsing. † |
+| `base` | `int` | Numeral radix from 2 to 36, or zero for prefix-based automatic detection. † |
 
 **LMX result type:** `longlong`.
 
@@ -2359,8 +2225,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L72)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2371,9 +2235,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `end` | `@@char` | — |
-| `base` | `int` | — |
+| `s` | `const_char_ptr` | Textual integer representation to parse. † |
+| `end` | `@@char` | Receives a pointer to the first character not consumed by number parsing. † |
+| `base` | `int` | Numeral radix from 2 to 36, or zero for prefix-based automatic detection. † |
 
 **LMX result type:** `ulonglong`.
 
@@ -2393,8 +2257,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L73)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2405,7 +2267,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -2425,8 +2287,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L31)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2437,7 +2297,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -2457,8 +2317,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2469,7 +2327,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `int` | — |
+| `ch` | `int` | Input character value interpreted by the facade's ASCII classification and case rules. † |
 
 **LMX result type:** `int`.
 
@@ -2489,8 +2347,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2501,7 +2357,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `lmx_ea_wint_t`.
 
@@ -2521,8 +2377,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L94)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2533,7 +2387,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `lmx_ea_wint_t`.
 
@@ -2553,8 +2407,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L95)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2565,8 +2417,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `@const_lmx_ea_wchar_t` | — |
-| `count` | `size_t` | — |
+| `text` | `@const_lmx_ea_wchar_t` | Wide-character text whose terminal display width is measured. † |
+| `count` | `size_t` | Maximum number of wide-character elements inspected. † |
 
 **LMX result type:** `int`.
 
@@ -2586,8 +2438,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_ea_libc.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L97)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 
@@ -2598,7 +2448,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `lmx_ea_wchar_t` | — |
+| `codepoint` | `lmx_ea_wchar_t` | Wide-character value used for classification, case conversion or terminal-column width. † |
 
 **LMX result type:** `int`.
 
@@ -2617,7 +2467,5 @@ text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lmx_ea_libc.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L96)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)

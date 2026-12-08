@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_f581149da0d44ac4"></a>
 ## `fix16_abs`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | — |
+| `x` | `fix16_t` | 16.16 fixed-point value used for absolute value. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -49,7 +51,7 @@ Source: [fix16.h:95](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `fix16_t` | — |
+| `inValue` | `fix16_t` | 16.16 operand of the inverse trigonometric function, whose result is an angle in radians. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -81,8 +83,8 @@ Source: [fix16.h:188](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | — |
-| `b` | `fix16_t` | — |
+| `a` | `fix16_t` | Signed 16.16 fixed-point addend. † |
+| `b` | `fix16_t` | Signed 16.16 fixed-point addend. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -114,7 +116,7 @@ Source: [fix16.c:5](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf914
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `fix16_t` | — |
+| `inValue` | `fix16_t` | 16.16 operand of the inverse trigonometric function, whose result is an angle in radians. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -146,7 +148,7 @@ Source: [fix16.h:184](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `fix16_t` | — |
+| `inValue` | `fix16_t` | 16.16 operand of the inverse trigonometric function, whose result is an angle in radians. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -178,8 +180,8 @@ Source: [fix16.h:192](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inY` | `fix16_t` | — |
-| `inX` | `fix16_t` | — |
+| `inY` | `fix16_t` | Horizontal (inX) or vertical (inY) component determining the quadrant-aware angle. † |
+| `inX` | `fix16_t` | Horizontal (inX) or vertical (inY) component determining the quadrant-aware angle. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -211,7 +213,7 @@ Source: [fix16.h:196](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | — |
+| `x` | `fix16_t` | 16.16 fixed-point value used for upward integral rounding. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -231,8 +233,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:110](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L110)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: ceil (related C operation)](https://devdocs.io/c/numeric/math/ceil) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_ceil](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L110)
 
 
@@ -243,9 +243,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | — |
-| `lo` | `fix16_t` | — |
-| `hi` | `fix16_t` | — |
+| `x` | `fix16_t` | 16.16 value clamped to the closed interval from lo to hi. † |
+| `lo` | `fix16_t` | Lower (lo) or upper (hi) bound of the clamping interval. † |
+| `hi` | `fix16_t` | Lower (lo) or upper (hi) bound of the clamping interval. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -265,8 +265,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:116](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L116)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_clamp](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L116)
 
 
@@ -277,7 +275,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inAngle` | `fix16_t` | — |
+| `inAngle` | `fix16_t` | Angle in radians represented as a signed 16.16 fixed-point value. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -309,7 +307,7 @@ Source: [fix16.h:176](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `degrees` | `fix16_t` | — |
+| `degrees` | `fix16_t` | Angle in degrees, encoded in 16.16 fixed point, to convert to radians. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -329,8 +327,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:205](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L205)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_deg_to_rad](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L205)
 
 
@@ -341,8 +337,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
+| `inArg0` | `fix16_t` | Signed 16.16 fixed-point operand in inArg0 divided by inArg1. † |
+| `inArg1` | `fix16_t` | Signed 16.16 fixed-point operand in inArg0 divided by inArg1. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -378,7 +374,7 @@ Source: [fix16.c:374](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `fix16_t` | — |
+| `inValue` | `fix16_t` | 16.16 fixed-point value used for exponential e^x. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -410,7 +406,7 @@ Source: [fix16.h:219](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | — |
+| `x` | `fix16_t` | 16.16 fixed-point value used for downward integral rounding. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -430,8 +426,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:108](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L108)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: floor (related C operation)](https://devdocs.io/c/numeric/math/floor) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_floor](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L108)
 
 
@@ -442,7 +436,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double` | — |
+| `a` | `double` | Native numeric value to encode in signed 16.16 fixed point. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -462,8 +456,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:85](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L85)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_from_dbl](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L85)
 
 
@@ -474,7 +466,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `float` | — |
+| `a` | `float` | Native numeric value to encode in signed 16.16 fixed point. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -494,8 +486,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:76](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L76)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_from_float](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L76)
 
 
@@ -506,7 +496,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `int` | — |
+| `a` | `int` | Native numeric value to encode in signed 16.16 fixed point. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -538,7 +528,7 @@ Source: [fix16.h:54](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const_char_ptr` | — |
+| `buf` | `const_char_ptr` | Decimal text parsed into a signed 16.16 value. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -570,9 +560,9 @@ Source: [fix16.h:240](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
-| `inFract` | `uint16_t` | — |
+| `inArg0` | `fix16_t` | First (inArg0) or second (inArg1) endpoint of linear interpolation. † |
+| `inArg1` | `fix16_t` | First (inArg0) or second (inArg1) endpoint of linear interpolation. † |
+| `inFract` | `uint16_t` | Unsigned fractional weight toward inArg1, using the bit width selected by this interpolation variant. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -592,8 +582,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:163](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L163)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_lerp16](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L163)
 
 
@@ -604,9 +592,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
-| `inFract` | `uint32_t` | — |
+| `inArg0` | `fix16_t` | First (inArg0) or second (inArg1) endpoint of linear interpolation. † |
+| `inArg1` | `fix16_t` | First (inArg0) or second (inArg1) endpoint of linear interpolation. † |
+| `inFract` | `uint32_t` | Unsigned fractional weight toward inArg1, using the bit width selected by this interpolation variant. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -626,8 +614,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:164](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L164)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_lerp32](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L164)
 
 
@@ -638,9 +624,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
-| `inFract` | `uint8_t` | — |
+| `inArg0` | `fix16_t` | First (inArg0) or second (inArg1) endpoint of linear interpolation. † |
+| `inArg1` | `fix16_t` | First (inArg0) or second (inArg1) endpoint of linear interpolation. † |
+| `inFract` | `uint8_t` | Unsigned fractional weight toward inArg1, using the bit width selected by this interpolation variant. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -672,7 +658,7 @@ Source: [fix16.h:160](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `fix16_t` | — |
+| `inValue` | `fix16_t` | 16.16 fixed-point value used for natural logarithm. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -704,7 +690,7 @@ Source: [fix16.h:223](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | — |
+| `x` | `fix16_t` | 16.16 fixed-point value used for base-two logarithm. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -745,8 +731,8 @@ Source: [fix16_exp.c:167](https://github.com/PetteriAimonen/libfixmath/blob/aa19
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | — |
-| `y` | `fix16_t` | — |
+| `x` | `fix16_t` | 16.16 fixed-point value used for maximum comparison. † |
+| `y` | `fix16_t` | 16.16 fixed-point value used for maximum comparison. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -766,8 +752,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:114](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L114)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_max](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L114)
 
 
@@ -778,8 +762,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | — |
-| `y` | `fix16_t` | — |
+| `x` | `fix16_t` | 16.16 fixed-point value used for minimum comparison. † |
+| `y` | `fix16_t` | 16.16 fixed-point value used for minimum comparison. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -799,8 +783,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:112](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L112)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_min](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L112)
 
 
@@ -811,8 +793,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | — |
-| `y` | `fix16_t` | — |
+| `x` | `fix16_t` | Dividend of the fixed-point remainder operation. † |
+| `y` | `fix16_t` | Divisor of the fixed-point remainder operation. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -844,8 +826,8 @@ Source: [fix16.h:154](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
+| `inArg0` | `fix16_t` | Signed 16.16 fixed-point multiplicand. † |
+| `inArg1` | `fix16_t` | Signed 16.16 fixed-point multiplicand. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -877,7 +859,7 @@ Source: [fix16.h:136](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `radians` | `fix16_t` | — |
+| `radians` | `fix16_t` | Angle in radians, encoded in 16.16 fixed point, to convert to degrees. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -897,8 +879,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L201)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_rad_to_deg](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L201)
 
 
@@ -909,8 +889,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | — |
-| `b` | `fix16_t` | — |
+| `a` | `fix16_t` | Signed 16.16 fixed-point addend. † |
+| `b` | `fix16_t` | Signed 16.16 fixed-point addend. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -942,8 +922,8 @@ Source: [fix16.c:39](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
+| `inArg0` | `fix16_t` | Signed 16.16 fixed-point operand in inArg0 divided by inArg1. † |
+| `inArg1` | `fix16_t` | Signed 16.16 fixed-point operand in inArg0 divided by inArg1. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -977,7 +957,7 @@ Source: [fix16.c:458](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inAngle` | `fix16_t` | — |
+| `inAngle` | `fix16_t` | Angle in radians represented as a signed 16.16 fixed-point value. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1009,7 +989,7 @@ Source: [fix16.h:172](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inAngle` | `fix16_t` | — |
+| `inAngle` | `fix16_t` | Angle in radians represented as a signed 16.16 fixed-point value. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1041,7 +1021,7 @@ Source: [fix16.h:168](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | — |
+| `x` | `fix16_t` | 16.16 fixed-point value used for saturating base-two logarithm. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1075,8 +1055,8 @@ Source: [fix16_exp.c:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `fix16_t` | — |
-| `inArg1` | `fix16_t` | — |
+| `inArg0` | `fix16_t` | Signed 16.16 fixed-point multiplicand. † |
+| `inArg1` | `fix16_t` | Signed 16.16 fixed-point multiplicand. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1110,7 +1090,7 @@ Source: [fix16.c:257](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `fix16_t` | — |
+| `x` | `fix16_t` | 16.16 fixed-point value used for square. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1142,7 +1122,7 @@ Source: [fix16.h:214](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `fix16_t` | — |
+| `inValue` | `fix16_t` | 16.16 fixed-point value used for square root. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1183,8 +1163,8 @@ Source: [fix16_sqrt.c:3](https://github.com/PetteriAimonen/libfixmath/blob/aa19c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | — |
-| `b` | `fix16_t` | — |
+| `a` | `fix16_t` | Signed 16.16 fixed-point operand in a minus b. † |
+| `b` | `fix16_t` | Signed 16.16 fixed-point operand in a minus b. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1204,8 +1184,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:132](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L132)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_ssub](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L132)
 
 
@@ -1216,8 +1194,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | — |
-| `b` | `fix16_t` | — |
+| `a` | `fix16_t` | Signed 16.16 fixed-point operand in a minus b. † |
+| `b` | `fix16_t` | Signed 16.16 fixed-point operand in a minus b. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1237,8 +1215,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:128](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L128)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_sub](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L128)
 
 
@@ -1249,7 +1225,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inAngle` | `fix16_t` | — |
+| `inAngle` | `fix16_t` | Angle in radians represented as a signed 16.16 fixed-point value. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1281,7 +1257,7 @@ Source: [fix16.h:180](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | — |
+| `a` | `fix16_t` | Signed 16.16 value converted to the returned native numeric type. † |
 
 **LMX result type:** `double`.
 
@@ -1301,8 +1277,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:59](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_to_dbl](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L59)
 
 
@@ -1313,7 +1287,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | — |
+| `a` | `fix16_t` | Signed 16.16 value converted to the returned native numeric type. † |
 
 **LMX result type:** `float`.
 
@@ -1333,8 +1307,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:58](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L58)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_to_float](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L58)
 
 
@@ -1345,7 +1317,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `fix16_t` | — |
+| `a` | `fix16_t` | Signed 16.16 value converted to the returned native numeric type. † |
 
 **LMX result type:** `int`.
 
@@ -1365,8 +1337,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fix16.h:61](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L61)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_to_int](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L61)
 
 
@@ -1377,9 +1347,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `fix16_t` | — |
-| `buf` | `@char` | — |
-| `decimals` | `int` | — |
+| `value` | `fix16_t` | 16.16 fixed-point value to format as decimal text. † |
+| `buf` | `@char` | Destination for the zero-terminated decimal representation. † |
+| `decimals` | `int` | Requested number of fractional decimal places in the formatted string. † |
 
 ```c
 extern void fix16_to_str ( fix16_t value , char * buf , int decimals )
@@ -1409,7 +1379,7 @@ Source: [fix16.h:235](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `fix16_t` | — |
+| `in` | `fix16_t` | 16.16 fixed-point value whose absolute magnitude is returned. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1428,8 +1398,6 @@ number\fixed\libfixmath\fix_abs(input_in)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [fix16.h:246](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L246)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix_abs](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L246)
 
@@ -1474,7 +1442,7 @@ Source: [fract32.h:17](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inFract` | `fract32_t` | — |
+| `inFract` | `fract32_t` | Encoded fraction used as the multiplier or inverted by swapping its numerator and denominator. † |
 
 **LMX result type:** `fract32_t`.
 
@@ -1506,8 +1474,8 @@ Source: [fract32.h:24](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inVal` | `int32_t` | — |
-| `inFract` | `fract32_t` | — |
+| `inVal` | `int32_t` | Native integer multiplied by the encoded fraction with saturation on overflow. † |
+| `inFract` | `fract32_t` | Encoded fraction used as the multiplier or inverted by swapping its numerator and denominator. † |
 
 **LMX result type:** `int32_t`.
 
@@ -1539,8 +1507,8 @@ Source: [fract32.h:33](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inVal` | `uint32_t` | — |
-| `inFract` | `fract32_t` | — |
+| `inVal` | `uint32_t` | Native integer multiplied by the encoded fraction with saturation on overflow. † |
+| `inFract` | `fract32_t` | Encoded fraction used as the multiplier or inverted by swapping its numerator and denominator. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1572,7 +1540,7 @@ Source: [fract32.h:29](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inVal` | `uint32_t` | — |
+| `inVal` | `uint32_t` | Unsigned integer whose base-two logarithm is evaluated. † |
 
 **LMX result type:** `uint32_t`.
 

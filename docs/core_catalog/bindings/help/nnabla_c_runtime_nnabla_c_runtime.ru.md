@@ -6083,9 +6083,9 @@ ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `rt_context_pointer` | — |
-| `data` | `@` | — |
-| `size` | `size_t` | — |
+| `context` | `rt_context_pointer` | Контекст среды NNabla для инициализации проверенными записями модели. † |
+| `data` | `@` | Байты сериализованной модели NNB для проверки совместимости формата и инициализации среды. † |
+| `size` | `size_t` | Доступный размер сериализованной модели NNB в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6105,8 +6105,6 @@ ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data in
 
 Источник: [lmx_nnabla_nnb.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include/lmx_nnabla_nnb.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime](https://github.com/sony/nnabla-c-runtime)
 
 
@@ -6117,8 +6115,8 @@ ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `data` | `const_void_ptr` | Байты сериализованной модели NNB для проверки совместимости формата и инициализации среды. † |
+| `size` | `size_t` | Доступный размер сериализованной модели NNB в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6137,8 +6135,6 @@ ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lmx_nnabla_nnb.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include/lmx_nnabla_nnb.h#L26)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime](https://github.com/sony/nnabla-c-runtime)
 

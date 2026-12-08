@@ -242,7 +242,7 @@ text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@parserutils_buffer` | — |
+| `buffer` | `@parserutils_buffer` | Расширяемый буфер, память которого в отладочных сборках перемещается с сохранением содержимого для обнаружения устаревших указателей. † |
 
 **Тип результата LMX:** `parserutils_error`.
 
@@ -261,8 +261,6 @@ text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [buffer.h:42](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L42)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_buffer_randomise](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L42)
 

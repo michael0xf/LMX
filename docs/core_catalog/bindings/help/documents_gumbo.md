@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_GumboOptions` | — |
+| `options` | `@const_GumboOptions` | HTML parser options, including matching allocation callbacks for creation and destruction. † |
 | `output` | `@GumboOutput` | HTML parser result containing the parsed document tree and reported errors. † |
 
 ```c
@@ -61,8 +61,8 @@ Source: [gumbo.h:664](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attrs` | `@const_GumboVector` | — |
-| `name` | `const_char_ptr` | — |
+| `attrs` | `@const_GumboVector` | Attribute-pointer vector of the HTML element being inspected. † |
+| `name` | `const_char_ptr` | HTML attribute name to look up. † |
 
 **LMX result type:** `@GumboAttribute`.
 
@@ -94,7 +94,7 @@ Source: [gumbo.h:280](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tagname` | `@const_GumboStringPiece` | — |
+| `tagname` | `@const_GumboStringPiece` | Original bounded SVG tag-name text to normalize to its canonical capitalization. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -126,7 +126,7 @@ Source: [gumbo.h:186](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `GumboTag` | — |
+| `tag` | `GumboTag` | Recognized HTML tag enumeration whose canonical name is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -158,7 +158,7 @@ Source: [gumbo.h:167](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_char_ptr` | — |
+| `buffer` | `const_char_ptr` | Input HTML text to parse into the document tree. † |
 
 **LMX result type:** `@GumboOutput`.
 
@@ -192,8 +192,8 @@ Source: [gumbo.h:648](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_GumboOptions` | — |
-| `buffer` | `const_char_ptr` | — |
+| `options` | `@const_GumboOptions` | HTML parser options, including matching allocation callbacks for creation and destruction. † |
+| `buffer` | `const_char_ptr` | Input HTML text to parse into the document tree. † |
 | `buffer_length` | `size_t` | Length or extent of the data referenced by `buffer`. † |
 
 **LMX result type:** `@GumboOutput`.
@@ -245,8 +245,8 @@ Source: [gumbo.h:657](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `@const_GumboStringPiece` | — |
-| `str2` | `@const_GumboStringPiece` | — |
+| `str1` | `@const_GumboStringPiece` | One of the two bounded string pieces compared for equality. † |
+| `str2` | `@const_GumboStringPiece` | One of the two bounded string pieces compared for equality. † |
 
 **LMX result type:** `native_bool`.
 
@@ -278,8 +278,8 @@ Source: [gumbo.h:99](https://github.com/google/gumbo-parser/blob/3973c58d759574f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `@const_GumboStringPiece` | — |
-| `str2` | `@const_GumboStringPiece` | — |
+| `str1` | `@const_GumboStringPiece` | One of the two bounded string pieces compared for equality. † |
+| `str2` | `@const_GumboStringPiece` | One of the two bounded string pieces compared for equality. † |
 
 **LMX result type:** `native_bool`.
 
@@ -311,7 +311,7 @@ Source: [gumbo.h:106](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tagname` | `const_char_ptr` | — |
+| `tagname` | `const_char_ptr` | Tag-name text to map to a recognized HTML tag enumeration. † |
 
 **LMX result type:** `GumboTag`.
 
@@ -343,7 +343,7 @@ Source: [gumbo.h:200](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `@GumboStringPiece` | — |
+| `text` | `@GumboStringPiece` | In/out source span narrowed from the original markup to its tag name. † |
 
 ```c
 void gumbo_tag_from_original_text ( GumboStringPiece * text )
@@ -373,8 +373,8 @@ Source: [gumbo.h:174](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tagname` | `const_char_ptr` | — |
-| `length` | `uint` | — |
+| `tagname` | `const_char_ptr` | Tag-name text to map to a recognized HTML tag enumeration. † |
+| `length` | `uint` | Tag-name length in bytes. † |
 
 **LMX result type:** `GumboTag`.
 
@@ -394,8 +394,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gumbo.h:205](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L205)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Repository: gumbo: gumbo_tagn_enum](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L205)
 
 
@@ -406,8 +404,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vector` | `@GumboVector` | — |
-| `element` | `const_void_ptr` | — |
+| `vector` | `@GumboVector` | Pointer vector in which the element address is sought. † |
+| `element` | `const_void_ptr` | Element address searched for by pointer identity. † |
 
 **LMX result type:** `int`.
 

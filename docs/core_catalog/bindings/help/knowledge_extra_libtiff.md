@@ -15,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `double` | — |
-| `arg2` | `int` | — |
+| `arg1` | `double` | Linear luminance value to encode in logarithmic form. † |
+| `arg2` | `int` | SGILOG encoding method selecting dithering or nondithered quantization. † |
 
 **LMX result type:** `int`.
 
@@ -34,9 +34,7 @@ image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L630)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L630) · [tif_luv.c:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L888)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -48,7 +46,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | 10-bit logarithmic luminance code to decode. † |
 
 **LMX result type:** `double`.
 
@@ -74,9 +72,7 @@ image\tiff\libtiff\LogL10toY(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L617)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L617) · [tif_luv.c:878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L878)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -88,8 +84,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `double` | — |
-| `arg2` | `int` | — |
+| `arg1` | `double` | Linear luminance value to encode in logarithmic form. † |
+| `arg2` | `int` | SGILOG encoding method selecting dithering or nondithered quantization. † |
 
 **LMX result type:** `int`.
 
@@ -107,9 +103,7 @@ image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L629)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L629) · [tif_luv.c:810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L810)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -121,7 +115,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | 16-bit logarithmic luminance code to decode. † |
 
 **LMX result type:** `double`.
 
@@ -139,9 +133,7 @@ image\tiff\libtiff\LogL16toY(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L616)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L616) · [tif_luv.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L796)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -153,8 +145,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@float` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@float` | Input CIE XYZ tristimulus values to encode as LogLuv. † |
+| `arg2` | `int` | SGILOG encoding method selecting dithering or nondithered quantization. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -172,9 +164,7 @@ image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L632)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L632) · [tif_luv.c:1057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L1057)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -186,8 +176,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | — |
-| `arg2` | `@float` | — |
+| `arg1` | `uint32_t` | Packed LogLuv color value to decode. † |
+| `arg2` | `@float` | Output array receiving the three CIE XYZ components. † |
 
 ```c
 extern void LogLuv24toXYZ ( uint32_t , float * )
@@ -203,9 +193,7 @@ image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L620)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L620) · [tif_luv.c:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L1027)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -217,8 +205,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@float` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@float` | Input CIE XYZ tristimulus values to encode as LogLuv. † |
+| `arg2` | `int` | SGILOG encoding method selecting dithering or nondithered quantization. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -236,9 +224,7 @@ image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L633)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L633) · [tif_luv.c:1198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L1198)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -250,8 +236,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | — |
-| `arg2` | `@float` | — |
+| `arg1` | `uint32_t` | Packed LogLuv color value to decode. † |
+| `arg2` | `@float` | Output array receiving the three CIE XYZ components. † |
 
 ```c
 extern void LogLuv32toXYZ ( uint32_t , float * )
@@ -267,9 +253,7 @@ image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L621)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L621) · [tif_luv.c:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L1173)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -313,9 +297,9 @@ Source: [tif_extension.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@TIFFCIELabToRGB` | — |
-| `arg2` | `@const_TIFFDisplay` | — |
-| `arg3` | `@float` | — |
+| `arg1` | `@TIFFCIELabToRGB` | Conversion state to initialize for CIELab/XYZ-to-RGB conversion. † |
+| `arg2` | `@const_TIFFDisplay` | Display colorimetry and gamma parameters copied into the conversion state. † |
+| `arg3` | `@float` | Reference-white CIE XYZ tristimulus values. † |
 
 **LMX result type:** `int`.
 
@@ -335,7 +319,7 @@ image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tif_color.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L131) · [tiffio.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L637)
+Source: [tif_color.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L131) · [tiffio.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L637) · [tif_color.c:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L135)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -347,13 +331,13 @@ Source: [tif_color.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@TIFFCIELabToRGB` | — |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `int32_t` | — |
-| `arg4` | `int32_t` | — |
-| `arg5` | `@float` | — |
-| `arg6` | `@float` | — |
-| `arg7` | `@float` | — |
+| `arg1` | `@TIFFCIELabToRGB` | Initialized conversion state containing the reference white. † |
+| `arg2` | `uint32_t` | Input encoded CIELab lightness component. † |
+| `arg3` | `int32_t` | Input CIELab a chromaticity component. † |
+| `arg4` | `int32_t` | Input CIELab b chromaticity component. † |
+| `arg5` | `@float` | Output CIE X tristimulus component. † |
+| `arg6` | `@float` | Output CIE Y tristimulus component. † |
+| `arg7` | `@float` | Output CIE Z tristimulus component. † |
 
 ```c
 extern void TIFFCIELabToXYZ ( TIFFCIELabToRGB * , uint32_t , int32_t , int32_t , float * , float * , float * )
@@ -371,7 +355,7 @@ image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tif_color.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L40) · [tiffio.h:639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L639)
+Source: [tif_color.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L40) · [tiffio.h:639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L639) · [tif_color.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L43)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -384,10 +368,10 @@ Source: [tif_color.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `x` | `uint32_t` | — |
-| `y` | `uint32_t` | — |
-| `z` | `uint32_t` | — |
-| `s` | `uint16_t` | — |
+| `x` | `uint32_t` | Horizontal pixel coordinate used to select the tile. † |
+| `y` | `uint32_t` | Vertical pixel coordinate used to select the tile. † |
+| `z` | `uint32_t` | Depth coordinate used to select the tile in a volumetric image. † |
+| `s` | `uint16_t` | Sample-plane index for planar-separate image data. † |
 
 **LMX result type:** `int`.
 
@@ -481,16 +465,16 @@ Source: [tif_close.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `thandle_t` | — |
-| `arg4` | `TIFFReadWriteProc` | — |
-| `arg5` | `TIFFReadWriteProc` | — |
-| `arg6` | `TIFFSeekProc` | — |
-| `arg7` | `TIFFCloseProc` | — |
-| `arg8` | `TIFFSizeProc` | — |
-| `arg9` | `TIFFMapFileProc` | — |
-| `arg10` | `TIFFUnmapFileProc` | — |
+| `arg1` | `const_char_ptr` | Name of the TIFF file or client stream, also used in diagnostics. † |
+| `arg2` | `const_char_ptr` | File opening mode and TIFF-specific mode options. † |
+| `arg3` | `thandle_t` | Client I/O handle passed to the supplied stream callbacks. † |
+| `arg4` | `TIFFReadWriteProc` | Callback that reads bytes from the client stream. † |
+| `arg5` | `TIFFReadWriteProc` | Callback that writes bytes to the client stream. † |
+| `arg6` | `TIFFSeekProc` | Callback that changes the position in the client stream. † |
+| `arg7` | `TIFFCloseProc` | Callback that closes the client stream. † |
+| `arg8` | `TIFFSizeProc` | Callback that reports the size of the client stream. † |
+| `arg9` | `TIFFMapFileProc` | Callback that maps the client file into memory. † |
+| `arg10` | `TIFFUnmapFileProc` | Callback that releases a client-file memory mapping. † |
 
 **LMX result type:** `@TIFF`.
 
@@ -508,9 +492,7 @@ image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L547)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L547) · [tif_open.c:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_open.c#L289)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -522,16 +504,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `thandle_t` | — |
-| `arg4` | `TIFFReadWriteProc` | — |
-| `arg5` | `TIFFReadWriteProc` | — |
-| `arg6` | `TIFFSeekProc` | — |
-| `arg7` | `TIFFCloseProc` | — |
-| `arg8` | `TIFFSizeProc` | — |
-| `arg9` | `TIFFMapFileProc` | — |
-| `arg10` | `TIFFUnmapFileProc` | — |
+| `arg1` | `const_char_ptr` | Name of the TIFF file or client stream, also used in diagnostics. † |
+| `arg2` | `const_char_ptr` | File opening mode and TIFF-specific mode options. † |
+| `arg3` | `thandle_t` | Client I/O handle passed to the supplied stream callbacks. † |
+| `arg4` | `TIFFReadWriteProc` | Callback that reads bytes from the client stream. † |
+| `arg5` | `TIFFReadWriteProc` | Callback that writes bytes to the client stream. † |
+| `arg6` | `TIFFSeekProc` | Callback that changes the position in the client stream. † |
+| `arg7` | `TIFFCloseProc` | Callback that closes the client stream. † |
+| `arg8` | `TIFFSizeProc` | Callback that reports the size of the client stream. † |
+| `arg9` | `TIFFMapFileProc` | Callback that maps the client file into memory. † |
+| `arg10` | `TIFFUnmapFileProc` | Callback that releases a client-file memory mapping. † |
 | `opts` | `@TIFFOpenOptions` | Options used when opening a TIFF image file. † |
 
 **LMX result type:** `@TIFF`.
@@ -550,7 +532,7 @@ image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L551)
+Source: [tiffio.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L551) · [tif_open.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_open.c#L300)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -629,8 +611,8 @@ Source: [tif_close.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `uint16_t` | — |
+| `arg2` | `uint32_t` | Image row used to select the scanline, strip, or tile. † |
+| `arg3` | `uint16_t` | Sample-plane index for planar-separate image data. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -663,10 +645,10 @@ Source: [tif_strip.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `x` | `uint32_t` | — |
-| `y` | `uint32_t` | — |
-| `z` | `uint32_t` | — |
-| `s` | `uint16_t` | — |
+| `x` | `uint32_t` | Horizontal pixel coordinate used to select the tile. † |
+| `y` | `uint32_t` | Vertical pixel coordinate used to select the tile. † |
+| `z` | `uint32_t` | Depth coordinate used to select the tile in a volumetric image. † |
+| `s` | `uint16_t` | Sample-plane index for planar-separate image data. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -699,7 +681,7 @@ Source: [tif_tile.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `@const_TIFFFieldArray` | — |
+| `arg2` | `@const_TIFFFieldArray` | Field-definition array describing the custom TIFF directory. † |
 
 **LMX result type:** `int`.
 
@@ -986,7 +968,7 @@ Source: [tif_open.c:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `TIFFDataType` | — |
+| `arg1` | `TIFFDataType` | TIFF data type whose storage width is requested. † |
 
 **LMX result type:** `int`.
 
@@ -1008,7 +990,7 @@ image\tiff\libtiff\TIFFDataWidth(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tif_dirinfo.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L692) · [tiffio.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L588)
+Source: [tif_dirinfo.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L692) · [tiffio.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L588) · [tif_dirinfo.c:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L695)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1021,7 +1003,7 @@ Source: [tif_dirinfo.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `request` | `uint32_t` | — |
+| `request` | `uint32_t` | Requested number of rows per strip; zero requests the library default. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1054,8 +1036,8 @@ Source: [tif_strip.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `@uint32_t` | — |
-| `arg3` | `@uint32_t` | — |
+| `arg2` | `@uint32_t` | Input requested tile width and output adjusted/default tile width. † |
+| `arg3` | `@uint32_t` | Input requested tile height and output adjusted/default tile height. † |
 
 ```c
 extern void TIFFDefaultTileSize ( TIFF * , uint32_t * , uint32_t * )
@@ -1133,8 +1115,8 @@ Source: [tif_dirwrite.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | Module name prepended to the diagnostic message. † |
+| `arg2` | `const_char_ptr` | Printf-style format string for the diagnostic message. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -1147,7 +1129,7 @@ extern void TIFFError ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( _
 
 **Call form `TIFFError`:** variadic arguments require a finite typed specialization
 
-Source: [tiffio.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L498)
+Source: [tiffio.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L498) · [tif_error.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_error.c#L46)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1159,9 +1141,9 @@ Source: [tiffio.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `thandle_t` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg1` | `thandle_t` | Client handle supplied to the extended diagnostic handler. † |
+| `arg2` | `const_char_ptr` | Module name prepended to the diagnostic message. † |
+| `arg3` | `const_char_ptr` | Printf-style format string for the diagnostic message. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -1174,7 +1156,7 @@ extern void TIFFErrorExt ( thandle_t , const char * , const char * , ... ) TIFF_
 
 **Call form `TIFFErrorExt`:** variadic arguments require a finite typed specialization
 
-Source: [tiffio.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L500)
+Source: [tiffio.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L500) · [tif_error.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_error.c#L63)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1187,8 +1169,8 @@ Source: [tiffio.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Module name prepended to the diagnostic message. † |
+| `arg3` | `const_char_ptr` | Printf-style format string for the diagnostic message. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -1201,7 +1183,7 @@ extern void TIFFErrorExtR ( TIFF * , const char * , const char * , ... ) TIFF_AT
 
 **Call form `TIFFErrorExtR`:** variadic arguments require a finite typed specialization
 
-Source: [tiffio.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L513)
+Source: [tiffio.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L513) · [tif_error.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_error.c#L107)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1213,9 +1195,9 @@ Source: [tiffio.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg1` | `int` | Already-open file descriptor used for TIFF input and output. † |
+| `arg2` | `const_char_ptr` | File name retained for TIFF diagnostics. † |
+| `arg3` | `const_char_ptr` | File access mode and TIFF-specific opening options. † |
 
 **LMX result type:** `@TIFF`.
 
@@ -1235,8 +1217,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tiffio.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L544)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 
@@ -1247,9 +1227,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg1` | `int` | Already-open file descriptor used for TIFF input and output. † |
+| `arg2` | `const_char_ptr` | File name retained for TIFF diagnostics. † |
+| `arg3` | `const_char_ptr` | File access mode and TIFF-specific opening options. † |
 | `opts` | `@TIFFOpenOptions` | Options used when opening a TIFF image file. † |
 
 **LMX result type:** `@TIFF`.
@@ -1525,7 +1505,7 @@ Source: [tiffio.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Registered TIFF field name to look up. † |
 
 **LMX result type:** `@const_TIFFField`.
 
@@ -1556,7 +1536,7 @@ Source: [tiffio.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | TIFF tag identifier selecting the field. † |
 
 **LMX result type:** `@const_TIFFField`.
 
@@ -1680,7 +1660,7 @@ Source: [tif_open.c:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint16_t` | — |
+| `arg1` | `uint16_t` | TIFF compression-scheme identifier. † |
 
 **LMX result type:** `@const_TIFFCodec`.
 
@@ -1698,9 +1678,7 @@ image\tiff\libtiff\TIFFFindCODEC(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L316)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L316) · [tif_compress.c:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_compress.c#L214)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1713,8 +1691,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `TIFFDataType` | — |
+| `arg2` | `uint32_t` | TIFF tag identifier selecting the field. † |
+| `arg3` | `TIFFDataType` | Required TIFF field data type, or TIFF_ANY for any type. † |
 
 **LMX result type:** `@const_TIFFField`.
 
@@ -1888,7 +1866,7 @@ Source: [tif_dir.c:1656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Nonzero selects the bit-reversal lookup table; zero selects the identity table. † |
 
 **LMX result type:** `const_uchar_ptr`.
 
@@ -1906,9 +1884,7 @@ image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L603)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L603) · [tif_swab.c:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L305)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1921,7 +1897,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Name identifying a client-information entry on this TIFF handle. † |
 
 **LMX result type:** `@`.
 
@@ -2015,7 +1991,7 @@ Source: [tif_compress.c:277](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `tag` | `uint32_t` | — |
+| `tag` | `uint32_t` | TIFF tag identifier selecting the field. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2043,7 +2019,7 @@ Source: [tiffio.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `tag` | `uint32_t` | — |
+| `tag` | `uint32_t` | TIFF tag identifier selecting the field. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2261,7 +2237,7 @@ Source: [tif_open.c:936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `strile` | `uint32_t` | — |
+| `strile` | `uint32_t` | Strip or tile index whose byte count or file offset is queried. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -2294,8 +2270,8 @@ Source: [tif_dirread.c:8522](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `strile` | `uint32_t` | — |
-| `pbErr` | `@int` | — |
+| `strile` | `uint32_t` | Strip or tile index whose byte count or file offset is queried. † |
+| `pbErr` | `@int` | Output error flag set when the strile metadata cannot be read. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -2328,7 +2304,7 @@ Source: [tif_dirread.c:8529](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `strile` | `uint32_t` | — |
+| `strile` | `uint32_t` | Strip or tile index whose byte count or file offset is queried. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -2361,8 +2337,8 @@ Source: [tif_dirread.c:8505](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `strile` | `uint32_t` | — |
-| `pbErr` | `@int` | — |
+| `strile` | `uint32_t` | Strip or tile index whose byte count or file offset is queried. † |
+| `pbErr` | `@int` | Output error flag set when the strile metadata cannot be read. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -2432,7 +2408,7 @@ Source: [tif_extension.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `tag_index` | `int` | — |
+| `tag_index` | `int` | Index of the tag entry in the directory tag list. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -2652,7 +2628,7 @@ Source: [tif_open.c:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint16_t` | — |
+| `arg1` | `uint16_t` | TIFF compression-scheme identifier. † |
 
 **LMX result type:** `int`.
 
@@ -2673,7 +2649,7 @@ image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tif_codec.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_codec.c#L139) · [tiffio.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L319)
+Source: [tif_codec.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_codec.c#L139) · [tiffio.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L319) · [tif_codec.c:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_codec.c#L146)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2814,8 +2790,8 @@ Source: [tif_dir.c:2262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `const_TIFFFieldInfo_array` | — |
-| `arg3` | `uint32_t` | — |
+| `arg2` | `const_TIFFFieldInfo_array` | Array of additional TIFF field definitions to register. † |
+| `arg3` | `uint32_t` | Number of field definitions in info. † |
 
 **LMX result type:** `int`.
 
@@ -2941,8 +2917,8 @@ Source: [tif_tile.c:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | Name of the TIFF file or client stream, also used in diagnostics. † |
+| `arg2` | `const_char_ptr` | File opening mode and TIFF-specific mode options. † |
 
 **LMX result type:** `@TIFF`.
 
@@ -2962,7 +2938,7 @@ image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tif_unix.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L230) · [tiffio.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L537)
+Source: [tif_unix.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L230) · [tiffio.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L537) · [tif_unix.c:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L233)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2974,8 +2950,8 @@ Source: [tif_unix.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | Name of the TIFF file or client stream, also used in diagnostics. † |
+| `arg2` | `const_char_ptr` | File opening mode and TIFF-specific mode options. † |
 | `opts` | `@TIFFOpenOptions` | Options used when opening a TIFF image file. † |
 
 **LMX result type:** `@TIFF`.
@@ -2994,7 +2970,7 @@ image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L538)
+Source: [tiffio.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L538) · [tif_unix.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L238)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3065,8 +3041,8 @@ Source: [tiffio.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@TIFFOpenOptions` | Options used when opening a TIFF image file. † |
-| `handler` | `TIFFErrorHandlerExtR` | — |
-| `errorhandler_user_data` | `@` | — |
+| `handler` | `TIFFErrorHandlerExtR` | Per-handle error or warning callback installed in the open options. † |
+| `errorhandler_user_data` | `@` | User context passed to the configured error handler. † |
 
 ```c
 extern void TIFFOpenOptionsSetErrorHandlerExtR ( TIFFOpenOptions * opts , TIFFErrorHandlerExtR handler , void * errorhandler_user_data )
@@ -3095,7 +3071,7 @@ Source: [tiffio.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@TIFFOpenOptions` | Options used when opening a TIFF image file. † |
-| `max_cumulated_mem_alloc` | `tmsize_t` | — |
+| `max_cumulated_mem_alloc` | `tmsize_t` | Maximum cumulative allocation size in bytes allowed for the TIFF handle. † |
 
 ```c
 extern void TIFFOpenOptionsSetMaxCumulatedMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_cumulated_mem_alloc )
@@ -3126,7 +3102,7 @@ Source: [tif_open.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@TIFFOpenOptions` | Options used when opening a TIFF image file. † |
-| `max_single_mem_alloc` | `tmsize_t` | — |
+| `max_single_mem_alloc` | `tmsize_t` | Maximum permitted size in bytes of one allocation made through the TIFF handle. † |
 
 ```c
 extern void TIFFOpenOptionsSetMaxSingleMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_single_mem_alloc )
@@ -3157,7 +3133,7 @@ Source: [tif_open.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@TIFFOpenOptions` | Options used when opening a TIFF image file. † |
-| `warn_about_unknown_tags` | `int` | — |
+| `warn_about_unknown_tags` | `int` | Whether unknown TIFF tags produce warnings. † |
 
 ```c
 extern void TIFFOpenOptionsSetWarnAboutUnknownTags ( TIFFOpenOptions * opts , int warn_about_unknown_tags )
@@ -3188,8 +3164,8 @@ Source: [tif_open.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opts` | `@TIFFOpenOptions` | Options used when opening a TIFF image file. † |
-| `handler` | `TIFFErrorHandlerExtR` | — |
-| `warnhandler_user_data` | `@` | — |
+| `handler` | `TIFFErrorHandlerExtR` | Per-handle error or warning callback installed in the open options. † |
+| `warnhandler_user_data` | `@` | User context passed to the configured warning handler. † |
 
 ```c
 extern void TIFFOpenOptionsSetWarningHandlerExtR ( TIFFOpenOptions * opts , TIFFErrorHandlerExtR handler , void * warnhandler_user_data )
@@ -3217,8 +3193,8 @@ Source: [tiffio.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_wchar_t_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_wchar_t_ptr` | Name of the TIFF file or client stream, also used in diagnostics. † |
+| `arg2` | `const_char_ptr` | File opening mode and TIFF-specific mode options. † |
 
 **LMX result type:** `@TIFF`.
 
@@ -3238,7 +3214,7 @@ image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tif_unix.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L276) · [tiffio.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L540)
+Source: [tif_unix.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L276) · [tiffio.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L540) · [tif_unix.c:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L279)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3250,8 +3226,8 @@ Source: [tif_unix.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_wchar_t_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_wchar_t_ptr` | Name of the TIFF file or client stream, also used in diagnostics. † |
+| `arg2` | `const_char_ptr` | File opening mode and TIFF-specific mode options. † |
 | `opts` | `@TIFFOpenOptions` | Options used when opening a TIFF image file. † |
 
 **LMX result type:** `@TIFF`.
@@ -3270,7 +3246,7 @@ image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L541)
+Source: [tiffio.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L541) · [tif_unix.c:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_unix.c#L283)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3284,7 +3260,7 @@ Source: [tiffio.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
 | `arg2` | `@FILE` | C file stream used by the operation. † |
-| `arg3` | `long` | — |
+| `arg3` | `long` | Flags selecting extra directory details to print. † |
 
 ```c
 extern void TIFFPrintDirectory ( TIFF * , FILE * , long )
@@ -3314,10 +3290,10 @@ Source: [tif_print.c:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@TIFFRGBAImage` | — |
+| `arg1` | `@TIFFRGBAImage` | RGBA conversion state initialized from the TIFF image. † |
 | `arg2` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg3` | `int` | — |
-| `arg4` | `char_array_1024_parameter` | — |
+| `arg3` | `int` | Whether decoding stops when an error is encountered. † |
+| `arg4` | `char_array_1024_parameter` | Caller-supplied 1024-character buffer receiving a diagnostic on failure. † |
 
 **LMX result type:** `int`.
 
@@ -3347,7 +3323,7 @@ Source: [tiffio.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@TIFFRGBAImage` | — |
+| `arg1` | `@TIFFRGBAImage` | RGBA conversion state initialized from the TIFF image. † |
 
 ```c
 extern void TIFFRGBAImageEnd ( TIFFRGBAImage * )
@@ -3363,9 +3339,7 @@ image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L494)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L494) · [tif_getimage.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_getimage.c#L254)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3377,10 +3351,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@TIFFRGBAImage` | — |
-| `arg2` | `@uint32_t` | — |
-| `arg3` | `uint32_t` | — |
-| `arg4` | `uint32_t` | — |
+| `arg1` | `@TIFFRGBAImage` | RGBA conversion state initialized from the TIFF image. † |
+| `arg2` | `@uint32_t` | Output raster of packed 32-bit RGBA pixels. † |
+| `arg3` | `uint32_t` | Width in pixels of the requested RGBA raster. † |
+| `arg4` | `uint32_t` | Height in pixels of the requested RGBA raster. † |
 
 **LMX result type:** `int`.
 
@@ -3398,9 +3372,7 @@ image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L492)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L492) · [tif_getimage.c:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_getimage.c#L590)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3413,7 +3385,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `char_array_1024_parameter` | — |
+| `arg2` | `char_array_1024_parameter` | Caller-supplied 1024-character buffer receiving a diagnostic on failure. † |
 
 **LMX result type:** `int`.
 
@@ -3506,7 +3478,7 @@ Source: [tif_strip.c:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `strip` | `uint32_t` | — |
+| `strip` | `uint32_t` | Strip index identifying the strip to access. † |
 
 **LMX result type:** `tmsize_t`.
 
@@ -3537,7 +3509,7 @@ Source: [tiffio.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `strip` | `uint32_t` | — |
+| `strip` | `uint32_t` | Strip index identifying the strip to access. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -3570,8 +3542,8 @@ Source: [tif_strip.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `bp` | `@` | — |
-| `size` | `tmsize_t` | — |
+| `bp` | `@` | Caller-provided raw-data buffer, or null to allocate a buffer in the library. † |
+| `size` | `tmsize_t` | Size in bytes of the raw-data buffer. † |
 
 **LMX result type:** `int`.
 
@@ -3604,8 +3576,8 @@ Source: [tif_read.c:1477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `diroff` | `toff_t` | — |
-| `infoarray` | `@const_TIFFFieldArray` | — |
+| `diroff` | `toff_t` | File byte offset of the directory to read or select. † |
+| `infoarray` | `@const_TIFFFieldArray` | Field-definition array describing the custom TIFF directory. † |
 
 **LMX result type:** `int`.
 
@@ -3670,7 +3642,7 @@ Source: [tif_dirread.c:4324](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `diroff` | `toff_t` | — |
+| `diroff` | `toff_t` | File byte offset of the directory to read or select. † |
 
 **LMX result type:** `int`.
 
@@ -3703,9 +3675,9 @@ Source: [tif_dirread.c:5556](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `strip` | `uint32_t` | — |
-| `buf` | `@` | — |
-| `size` | `tmsize_t` | — |
+| `strip` | `uint32_t` | Strip index identifying the strip to access. † |
+| `buf` | `@` | Destination buffer receiving the requested strip or tile data. † |
+| `size` | `tmsize_t` | Maximum number of bytes to read or decode; -1 requests the full strip or tile. † |
 
 **LMX result type:** `tmsize_t`.
 
@@ -3738,9 +3710,9 @@ Source: [tif_read.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `tile` | `uint32_t` | — |
-| `buf` | `@` | — |
-| `size` | `tmsize_t` | — |
+| `tile` | `uint32_t` | Tile index identifying the tile to access. † |
+| `buf` | `@` | Destination buffer receiving the requested strip or tile data. † |
+| `size` | `tmsize_t` | Maximum number of bytes to read or decode; -1 requests the full strip or tile. † |
 
 **LMX result type:** `tmsize_t`.
 
@@ -3773,11 +3745,11 @@ Source: [tif_read.c:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `strile` | `uint32_t` | — |
-| `inbuf` | `@` | — |
-| `insize` | `tmsize_t` | — |
-| `outbuf` | `@` | — |
-| `outsize` | `tmsize_t` | — |
+| `strile` | `uint32_t` | Strip or tile index whose decoder state is used. † |
+| `inbuf` | `@` | Encoded input buffer; its bytes must be writable because bit reversal may be needed. † |
+| `insize` | `tmsize_t` | Size in bytes of the encoded input buffer. † |
+| `outbuf` | `@` | Destination buffer for the decompressed strip or tile. † |
+| `outsize` | `tmsize_t` | Requested size in bytes of decompressed output. † |
 
 **LMX result type:** `int`.
 
@@ -3810,7 +3782,7 @@ Source: [tif_read.c:1652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `diroff` | `toff_t` | — |
+| `diroff` | `toff_t` | File byte offset of the directory to read or select. † |
 
 **LMX result type:** `int`.
 
@@ -3843,10 +3815,10 @@ Source: [tif_dirread.c:5565](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `uint32_t` | — |
-| `arg4` | `@uint32_t` | — |
-| `arg5` | `int` | — |
+| `arg2` | `uint32_t` | Width in pixels of the requested RGBA raster. † |
+| `arg3` | `uint32_t` | Height in pixels of the requested RGBA raster. † |
+| `arg4` | `@uint32_t` | Output raster of packed 32-bit RGBA pixels. † |
+| `arg5` | `int` | Whether decoding stops when an error is encountered. † |
 
 **LMX result type:** `int`.
 
@@ -3879,11 +3851,11 @@ Source: [tif_getimage.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `uint32_t` | — |
-| `arg4` | `@uint32_t` | — |
-| `arg5` | `int` | — |
-| `arg6` | `int` | — |
+| `arg2` | `uint32_t` | Width in pixels of the requested RGBA raster. † |
+| `arg3` | `uint32_t` | Height in pixels of the requested RGBA raster. † |
+| `arg4` | `@uint32_t` | Output raster of packed 32-bit RGBA pixels. † |
+| `arg5` | `int` | Requested TIFF orientation of the output raster. † |
+| `arg6` | `int` | Whether decoding stops when an error is encountered. † |
 
 **LMX result type:** `int`.
 
@@ -3916,8 +3888,8 @@ Source: [tif_getimage.c:630](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@uint32_t` | — |
+| `arg2` | `uint32_t` | Image row used to select the scanline, strip, or tile. † |
+| `arg3` | `@uint32_t` | Output raster of packed 32-bit RGBA pixels. † |
 
 **LMX result type:** `int`.
 
@@ -3950,9 +3922,9 @@ Source: [tif_getimage.c:3419](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@uint32_t` | — |
-| `stop_on_error` | `int` | — |
+| `arg2` | `uint32_t` | Image row used to select the scanline, strip, or tile. † |
+| `arg3` | `@uint32_t` | Output raster of packed 32-bit RGBA pixels. † |
+| `stop_on_error` | `int` | Whether decoding stops when an error is encountered. † |
 
 **LMX result type:** `int`.
 
@@ -3983,9 +3955,9 @@ Source: [tiffio.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `uint32_t` | — |
-| `arg4` | `@uint32_t` | — |
+| `arg2` | `uint32_t` | Image column used to select the tile. † |
+| `arg3` | `uint32_t` | Image row used to select the scanline, strip, or tile. † |
+| `arg4` | `@uint32_t` | Output raster of packed 32-bit RGBA pixels. † |
 
 **LMX result type:** `int`.
 
@@ -4018,10 +3990,10 @@ Source: [tif_getimage.c:3495](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `uint32_t` | — |
-| `arg4` | `@uint32_t` | — |
-| `stop_on_error` | `int` | — |
+| `arg2` | `uint32_t` | Image column used to select the tile. † |
+| `arg3` | `uint32_t` | Image row used to select the scanline, strip, or tile. † |
+| `arg4` | `@uint32_t` | Output raster of packed 32-bit RGBA pixels. † |
+| `stop_on_error` | `int` | Whether decoding stops when an error is encountered. † |
 
 **LMX result type:** `int`.
 
@@ -4052,9 +4024,9 @@ Source: [tiffio.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `strip` | `uint32_t` | — |
-| `buf` | `@` | — |
-| `size` | `tmsize_t` | — |
+| `strip` | `uint32_t` | Strip index identifying the strip to access. † |
+| `buf` | `@` | Destination buffer receiving the requested strip or tile data. † |
+| `size` | `tmsize_t` | Maximum number of bytes to read or decode; -1 requests the full strip or tile. † |
 
 **LMX result type:** `tmsize_t`.
 
@@ -4087,9 +4059,9 @@ Source: [tif_read.c:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `tile` | `uint32_t` | — |
-| `buf` | `@` | — |
-| `size` | `tmsize_t` | — |
+| `tile` | `uint32_t` | Tile index identifying the tile to access. † |
+| `buf` | `@` | Destination buffer receiving the requested strip or tile data. † |
+| `size` | `tmsize_t` | Maximum number of bytes to read or decode; -1 requests the full strip or tile. † |
 
 **LMX result type:** `tmsize_t`.
 
@@ -4122,9 +4094,9 @@ Source: [tif_read.c:1257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `buf` | `@` | — |
-| `row` | `uint32_t` | — |
-| `sample` | `uint16_t` | — |
+| `buf` | `@` | Destination buffer receiving the decoded scanline or tile. † |
+| `row` | `uint32_t` | Image row used to select the scanline, strip, or tile. † |
+| `sample` | `uint16_t` | Sample-plane index for planar-separate image data. † |
 
 **LMX result type:** `int`.
 
@@ -4155,11 +4127,11 @@ Source: [tiffio.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `buf` | `@` | — |
-| `x` | `uint32_t` | — |
-| `y` | `uint32_t` | — |
-| `z` | `uint32_t` | — |
-| `s` | `uint16_t` | — |
+| `buf` | `@` | Destination buffer receiving the decoded scanline or tile. † |
+| `x` | `uint32_t` | Horizontal pixel coordinate used to select the tile. † |
+| `y` | `uint32_t` | Vertical pixel coordinate used to select the tile. † |
+| `z` | `uint32_t` | Depth coordinate used to select the tile in a volumetric image. † |
+| `s` | `uint16_t` | Sample-plane index for planar-separate image data. † |
 
 **LMX result type:** `tmsize_t`.
 
@@ -4191,9 +4163,9 @@ Source: [tif_read.c:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint16_t` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `TIFFInitMethod` | — |
+| `arg1` | `uint16_t` | TIFF compression-scheme identifier. † |
+| `arg2` | `const_char_ptr` | Human-readable name registered for the compression codec. † |
+| `arg3` | `TIFFInitMethod` | Codec initialization callback. † |
 
 **LMX result type:** `@TIFFCodec`.
 
@@ -4211,9 +4183,7 @@ image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L317)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L317) · [tif_compress.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_compress.c#L228)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4225,8 +4195,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cp` | `@uint8_t` | — |
-| `n` | `tmsize_t` | — |
+| `cp` | `@uint8_t` | Byte buffer whose bit order is reversed in place within each byte. † |
+| `n` | `tmsize_t` | Number of bytes to process. † |
 
 ```c
 extern void TIFFReverseBits ( uint8_t * cp , tmsize_t n )
@@ -4243,8 +4213,6 @@ image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tiffio.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L602)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4351,8 +4319,8 @@ Source: [tif_strip.c:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `@` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg2` | `@` | Application pointer stored in the named client-information entry. † |
+| `arg3` | `const_char_ptr` | Name identifying a client-information entry on this TIFF handle. † |
 
 ```c
 extern void TIFFSetClientInfo ( TIFF * , void * , const char * )
@@ -4381,7 +4349,7 @@ Source: [tiffio.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `thandle_t` | — |
+| `arg2` | `thandle_t` | Replacement client I/O handle stored in the TIFF object. † |
 
 **LMX result type:** `thandle_t`.
 
@@ -4414,7 +4382,7 @@ Source: [tif_open.c:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `tdir_t` | — |
+| `arg2` | `tdir_t` | Zero-based directory index to make current. † |
 
 **LMX result type:** `int`.
 
@@ -4446,7 +4414,7 @@ Source: [tif_dir.c:2090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `TIFFErrorHandler` | — |
+| `arg1` | `TIFFErrorHandler` | Error or warning callback to install; a null callback disables that handler. † |
 
 **LMX result type:** `TIFFErrorHandler`.
 
@@ -4464,9 +4432,7 @@ image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L506)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L506) · [tif_error.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_error.c#L32)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4478,7 +4444,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `TIFFErrorHandlerExt` | — |
+| `arg1` | `TIFFErrorHandlerExt` | Error or warning callback to install; a null callback disables that handler. † |
 
 **LMX result type:** `TIFFErrorHandlerExt`.
 
@@ -4496,9 +4462,7 @@ image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L507)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L507) · [tif_error.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_error.c#L39)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4511,7 +4475,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | TIFF tag identifier selecting the field. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -4526,7 +4490,7 @@ extern int TIFFSetField ( TIFF * , uint32_t , ... )
 
 **Call form `TIFFSetField`:** variadic arguments require a finite typed specialization
 
-Source: [tiffio.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L453)
+Source: [tiffio.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L453) · [tif_dir.c:1167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dir.c#L1167)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4539,7 +4503,7 @@ Source: [tiffio.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Replacement file name used by the TIFF handle. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4572,7 +4536,7 @@ Source: [tif_open.c:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Replacement file descriptor stored in the TIFF handle. † |
 
 **LMX result type:** `int`.
 
@@ -4605,7 +4569,7 @@ Source: [tif_open.c:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Replacement low-level file access mode. † |
 
 **LMX result type:** `int`.
 
@@ -4638,7 +4602,7 @@ Source: [tif_open.c:852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `uint64_t` | — |
+| `arg2` | `uint64_t` | File byte offset of the directory to read or select. † |
 
 **LMX result type:** `int`.
 
@@ -4670,7 +4634,7 @@ Source: [tif_dir.c:2184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `TIFFExtendProc` | — |
+| `arg1` | `TIFFExtendProc` | Callback that registers additional TIFF fields when a directory is initialized. † |
 
 **LMX result type:** `TIFFExtendProc`.
 
@@ -4688,9 +4652,7 @@ image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L556)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L556) · [tif_dir.c:1716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dir.c#L1716)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4702,7 +4664,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `TIFFErrorHandler` | — |
+| `arg1` | `TIFFErrorHandler` | Error or warning callback to install; a null callback disables that handler. † |
 
 **LMX result type:** `TIFFErrorHandler`.
 
@@ -4720,9 +4682,7 @@ image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L508)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L508) · [tif_warning.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_warning.c#L32)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4734,7 +4694,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `TIFFErrorHandlerExt` | — |
+| `arg1` | `TIFFErrorHandlerExt` | Error or warning callback to install; a null callback disables that handler. † |
 
 **LMX result type:** `TIFFErrorHandlerExt`.
 
@@ -4752,9 +4712,7 @@ image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L509)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L509) · [tif_warning.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_warning.c#L39)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4767,7 +4725,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `off` | `toff_t` | — |
+| `off` | `toff_t` | File byte offset where subsequent encoded data is written. † |
 
 ```c
 extern void TIFFSetWriteOffset ( TIFF * tif , toff_t off )
@@ -4894,8 +4852,8 @@ Source: [tif_strip.c:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dp` | `@double` | — |
-| `n` | `tmsize_t` | — |
+| `dp` | `@double` | Value or array whose byte order is reversed in place. † |
+| `n` | `tmsize_t` | Number of array elements whose byte order is reversed. † |
 
 ```c
 extern void TIFFSwabArrayOfDouble ( double * dp , tmsize_t n )
@@ -4913,8 +4871,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tiffio.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L601)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 
@@ -4925,8 +4881,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@float` | — |
-| `n` | `tmsize_t` | — |
+| `fp` | `@float` | Value or array whose byte order is reversed in place. † |
+| `n` | `tmsize_t` | Number of array elements whose byte order is reversed. † |
 
 ```c
 extern void TIFFSwabArrayOfFloat ( float * fp , tmsize_t n )
@@ -4944,8 +4900,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tiffio.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L600)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 
@@ -4956,8 +4910,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lp` | `@uint32_t` | — |
-| `n` | `tmsize_t` | — |
+| `lp` | `@uint32_t` | Value or array whose byte order is reversed in place. † |
+| `n` | `tmsize_t` | Number of array elements whose byte order is reversed. † |
 
 ```c
 extern void TIFFSwabArrayOfLong ( uint32_t * lp , tmsize_t n )
@@ -4975,8 +4929,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tiffio.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L598)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 
@@ -4987,8 +4939,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lp` | `@uint64_t` | — |
-| `n` | `tmsize_t` | — |
+| `lp` | `@uint64_t` | Value or array whose byte order is reversed in place. † |
+| `n` | `tmsize_t` | Number of array elements whose byte order is reversed. † |
 
 ```c
 extern void TIFFSwabArrayOfLong8 ( uint64_t * lp , tmsize_t n )
@@ -5006,8 +4958,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tiffio.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L599)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 
@@ -5018,8 +4968,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wp` | `@uint16_t` | — |
-| `n` | `tmsize_t` | — |
+| `wp` | `@uint16_t` | Value or array whose byte order is reversed in place. † |
+| `n` | `tmsize_t` | Number of array elements whose byte order is reversed. † |
 
 ```c
 extern void TIFFSwabArrayOfShort ( uint16_t * wp , tmsize_t n )
@@ -5037,8 +4987,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tiffio.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L596)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 
@@ -5049,8 +4997,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tp` | `@uint8_t` | — |
-| `n` | `tmsize_t` | — |
+| `tp` | `@uint8_t` | Value or array whose byte order is reversed in place. † |
+| `n` | `tmsize_t` | Number of three-byte elements whose first and third bytes are exchanged. † |
 
 ```c
 extern void TIFFSwabArrayOfTriples ( uint8_t * tp , tmsize_t n )
@@ -5066,9 +5014,7 @@ image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L597)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L597) · [tif_swab.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L99)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5080,7 +5026,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@double` | — |
+| `arg1` | `@double` | Value or array whose byte order is reversed in place. † |
 
 ```c
 extern void TIFFSwabDouble ( double * )
@@ -5096,9 +5042,7 @@ image\tiff\libtiff\TIFFSwabDouble(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L595)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L595) · [tif_swab.c:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L201)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5110,7 +5054,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@float` | — |
+| `arg1` | `@float` | Value or array whose byte order is reversed in place. † |
 
 ```c
 extern void TIFFSwabFloat ( float * )
@@ -5126,9 +5070,7 @@ image\tiff\libtiff\TIFFSwabFloat(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L594)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L594) · [tif_swab.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L165)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5140,7 +5082,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@uint32_t` | — |
+| `arg1` | `@uint32_t` | Value or array whose byte order is reversed in place. † |
 
 ```c
 extern void TIFFSwabLong ( uint32_t * )
@@ -5156,9 +5098,7 @@ image\tiff\libtiff\TIFFSwabLong(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L592)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L592) · [tif_swab.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L45)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5170,7 +5110,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@uint64_t` | — |
+| `arg1` | `@uint64_t` | Value or array whose byte order is reversed in place. † |
 
 ```c
 extern void TIFFSwabLong8 ( uint64_t * )
@@ -5186,9 +5126,7 @@ image\tiff\libtiff\TIFFSwabLong8(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L593)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L593) · [tif_swab.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L60)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5200,7 +5138,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@uint16_t` | — |
+| `arg1` | `@uint16_t` | Value or array whose byte order is reversed in place. † |
 
 ```c
 extern void TIFFSwabShort ( uint16_t * )
@@ -5220,7 +5158,7 @@ image\tiff\libtiff\TIFFSwabShort(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tif_swab.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L25) · [tiffio.h:591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L591)
+Source: [tif_swab.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L25) · [tiffio.h:591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L591) · [tif_swab.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L33)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5356,7 +5294,7 @@ Source: [tif_tile.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@TIFFCodec` | — |
+| `arg1` | `@TIFFCodec` | Codec registration returned by TIFFRegisterCODEC and now removed. † |
 
 ```c
 extern void TIFFUnRegisterCODEC ( TIFFCodec * )
@@ -5372,9 +5310,7 @@ image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L318)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L318) · [tif_compress.c:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_compress.c#L256)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5387,7 +5323,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `tdir_t` | — |
+| `arg2` | `tdir_t` | One-based directory number to unlink from the main directory chain. † |
 
 **LMX result type:** `int`.
 
@@ -5420,7 +5356,7 @@ Source: [tif_dir.c:2268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | TIFF tag identifier selecting the field. † |
 
 **LMX result type:** `int`.
 
@@ -5453,7 +5389,7 @@ Source: [tif_dir.c:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `tag` | `uint32_t` | — |
+| `tag` | `uint32_t` | TIFF tag identifier selecting the field. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
@@ -5487,7 +5423,7 @@ Source: [tif_dir.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `tag` | `uint32_t` | — |
+| `tag` | `uint32_t` | TIFF tag identifier selecting the field. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
@@ -5525,7 +5461,7 @@ Source: [tif_aux.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | TIFF tag identifier selecting the field. † |
 | `arg3` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
@@ -5559,7 +5495,7 @@ Source: [tif_dir.c:1220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `nrows` | `uint32_t` | — |
+| `nrows` | `uint32_t` | Number of image rows included in the requested strip or tile byte size. † |
 
 **LMX result type:** `tmsize_t`.
 
@@ -5590,7 +5526,7 @@ Source: [tiffio.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `nrows` | `uint32_t` | — |
+| `nrows` | `uint32_t` | Number of image rows included in the requested strip or tile byte size. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -5623,7 +5559,7 @@ Source: [tif_strip.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `nrows` | `uint32_t` | — |
+| `nrows` | `uint32_t` | Number of image rows included in the requested strip or tile byte size. † |
 
 **LMX result type:** `tmsize_t`.
 
@@ -5654,7 +5590,7 @@ Source: [tiffio.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `nrows` | `uint32_t` | — |
+| `nrows` | `uint32_t` | Number of image rows included in the requested strip or tile byte size. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -5686,8 +5622,8 @@ Source: [tif_tile.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | — |
-| `arg2` | `const_char_ptr` | — |
+| `arg1` | `const_char_ptr` | Module name prepended to the diagnostic message. † |
+| `arg2` | `const_char_ptr` | Printf-style format string for the diagnostic message. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -5700,7 +5636,7 @@ extern void TIFFWarning ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( (
 
 **Call form `TIFFWarning`:** variadic arguments require a finite typed specialization
 
-Source: [tiffio.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L502)
+Source: [tiffio.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L502) · [tif_warning.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_warning.c#L46)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5712,9 +5648,9 @@ Source: [tiffio.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `thandle_t` | — |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg1` | `thandle_t` | Client handle supplied to the extended diagnostic handler. † |
+| `arg2` | `const_char_ptr` | Module name prepended to the diagnostic message. † |
+| `arg3` | `const_char_ptr` | Printf-style format string for the diagnostic message. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -5727,7 +5663,7 @@ extern void TIFFWarningExt ( thandle_t , const char * , const char * , ... ) TIF
 
 **Call form `TIFFWarningExt`:** variadic arguments require a finite typed specialization
 
-Source: [tiffio.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L504)
+Source: [tiffio.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L504) · [tif_warning.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_warning.c#L63)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5740,8 +5676,8 @@ Source: [tiffio.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `const_char_ptr` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Module name prepended to the diagnostic message. † |
+| `arg3` | `const_char_ptr` | Printf-style format string for the diagnostic message. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -5754,7 +5690,7 @@ extern void TIFFWarningExtR ( TIFF * , const char * , const char * , ... ) TIFF_
 
 **Call form `TIFFWarningExtR`:** variadic arguments require a finite typed specialization
 
-Source: [tiffio.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L511)
+Source: [tiffio.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L511) · [tif_warning.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_warning.c#L80)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5767,8 +5703,8 @@ Source: [tiffio.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `bp` | `@` | — |
-| `size` | `tmsize_t` | — |
+| `bp` | `@` | Caller-provided raw-data buffer, or null to allocate a buffer in the library. † |
+| `size` | `tmsize_t` | Size in bytes of the raw-data buffer. † |
 
 **LMX result type:** `int`.
 
@@ -5801,8 +5737,8 @@ Source: [tif_write.c:710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `int` | — |
-| `arg3` | `const_char_ptr` | — |
+| `arg2` | `int` | Whether the caller intends to write tiles rather than strips or scanlines. † |
+| `arg3` | `const_char_ptr` | Caller module name used in validation error messages. † |
 
 **LMX result type:** `int`.
 
@@ -5835,7 +5771,7 @@ Source: [tif_write.c:635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `arg2` | `@uint64_t` | — |
+| `arg2` | `@uint64_t` | Output location receiving the file byte offset of the written directory. † |
 
 **LMX result type:** `int`.
 
@@ -5898,9 +5834,9 @@ Source: [tif_dirwrite.c:232](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `strip` | `uint32_t` | — |
-| `data` | `@` | — |
-| `cc` | `tmsize_t` | — |
+| `strip` | `uint32_t` | Strip index identifying the strip to access. † |
+| `data` | `@` | Buffer containing strip or tile data to write; encoded-write calls compress this input. † |
+| `cc` | `tmsize_t` | Number of input bytes to write or encode. † |
 
 **LMX result type:** `tmsize_t`.
 
@@ -5935,9 +5871,9 @@ Source: [tif_write.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `tile` | `uint32_t` | — |
-| `data` | `@` | — |
-| `cc` | `tmsize_t` | — |
+| `tile` | `uint32_t` | Tile index identifying the tile to access. † |
+| `data` | `@` | Buffer containing strip or tile data to write; encoded-write calls compress this input. † |
+| `cc` | `tmsize_t` | Number of input bytes to write or encode. † |
 
 **LMX result type:** `tmsize_t`.
 
@@ -5974,9 +5910,9 @@ Source: [tif_write.c:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `strip` | `uint32_t` | — |
-| `data` | `@` | — |
-| `cc` | `tmsize_t` | — |
+| `strip` | `uint32_t` | Strip index identifying the strip to access. † |
+| `data` | `@` | Buffer containing strip or tile data to write; encoded-write calls compress this input. † |
+| `cc` | `tmsize_t` | Number of input bytes to write or encode. † |
 
 **LMX result type:** `tmsize_t`.
 
@@ -6011,9 +5947,9 @@ Source: [tif_write.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `tile` | `uint32_t` | — |
-| `data` | `@` | — |
-| `cc` | `tmsize_t` | — |
+| `tile` | `uint32_t` | Tile index identifying the tile to access. † |
+| `data` | `@` | Buffer containing strip or tile data to write; encoded-write calls compress this input. † |
+| `cc` | `tmsize_t` | Number of input bytes to write or encode. † |
 
 **LMX result type:** `tmsize_t`.
 
@@ -6050,9 +5986,9 @@ Source: [tif_write.c:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `buf` | `@` | — |
-| `row` | `uint32_t` | — |
-| `sample` | `uint16_t` | — |
+| `buf` | `@` | Buffer containing the scanline or tile pixels to encode and write. † |
+| `row` | `uint32_t` | Image row used to select the scanline, strip, or tile. † |
+| `sample` | `uint16_t` | Sample-plane index for planar-separate image data. † |
 
 **LMX result type:** `int`.
 
@@ -6083,11 +6019,11 @@ Source: [tiffio.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tif` | `@TIFF` | TIFF image-file handle and its directory/codec state. † |
-| `buf` | `@` | — |
-| `x` | `uint32_t` | — |
-| `y` | `uint32_t` | — |
-| `z` | `uint32_t` | — |
-| `s` | `uint16_t` | — |
+| `buf` | `@` | Buffer containing the scanline or tile pixels to encode and write. † |
+| `x` | `uint32_t` | Horizontal pixel coordinate used to select the tile. † |
+| `y` | `uint32_t` | Vertical pixel coordinate used to select the tile. † |
+| `z` | `uint32_t` | Depth coordinate used to select the tile in a volumetric image. † |
+| `s` | `uint16_t` | Sample-plane index for planar-separate image data. † |
 
 **LMX result type:** `tmsize_t`.
 
@@ -6119,13 +6055,13 @@ Source: [tif_write.c:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@TIFFCIELabToRGB` | — |
-| `arg2` | `float` | — |
-| `arg3` | `float` | — |
-| `arg4` | `float` | — |
-| `arg5` | `@uint32_t` | — |
-| `arg6` | `@uint32_t` | — |
-| `arg7` | `@uint32_t` | — |
+| `arg1` | `@TIFFCIELabToRGB` | Initialized XYZ-to-RGB display conversion state. † |
+| `arg2` | `float` | Input CIE X tristimulus component. † |
+| `arg3` | `float` | Input CIE Y tristimulus component. † |
+| `arg4` | `float` | Input CIE Z tristimulus component. † |
+| `arg5` | `@uint32_t` | Output location receiving the red component. † |
+| `arg6` | `@uint32_t` | Output location receiving the green component. † |
+| `arg7` | `@uint32_t` | Output location receiving the blue component. † |
 
 ```c
 extern void TIFFXYZToRGB ( TIFFCIELabToRGB * , float , float , float , uint32_t * , uint32_t * , uint32_t * )
@@ -6143,7 +6079,7 @@ image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tif_color.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L86) · [tiffio.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L641)
+Source: [tif_color.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L86) · [tiffio.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L641) · [tif_color.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L89)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6155,9 +6091,9 @@ Source: [tif_color.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@TIFFYCbCrToRGB` | — |
-| `arg2` | `@float` | — |
-| `arg3` | `@float` | — |
+| `arg1` | `@TIFFYCbCrToRGB` | Caller-provided conversion state and associated table storage to initialize. † |
+| `arg2` | `@float` | Red, green, and blue luma coefficients used for the YCbCr conversion. † |
+| `arg3` | `@float` | Reference black and white values for Y, Cb, and Cr. † |
 
 **LMX result type:** `int`.
 
@@ -6189,7 +6125,7 @@ image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tif_color.c:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L235) · [tiffio.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L644)
+Source: [tif_color.c:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L235) · [tiffio.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L644) · [tif_color.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L251)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6201,13 +6137,13 @@ Source: [tif_color.c:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@TIFFYCbCrToRGB` | — |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `int32_t` | — |
-| `arg4` | `int32_t` | — |
-| `arg5` | `@uint32_t` | — |
-| `arg6` | `@uint32_t` | — |
-| `arg7` | `@uint32_t` | — |
+| `arg1` | `@TIFFYCbCrToRGB` | Initialized YCbCr-to-RGB conversion state. † |
+| `arg2` | `uint32_t` | Input Y luma sample. † |
+| `arg3` | `int32_t` | Input blue-difference chroma sample. † |
+| `arg4` | `int32_t` | Input red-difference chroma sample. † |
+| `arg5` | `@uint32_t` | Output location receiving the red component. † |
+| `arg6` | `@uint32_t` | Output location receiving the green component. † |
+| `arg7` | `@uint32_t` | Output location receiving the blue component. † |
 
 ```c
 extern void TIFFYCbCrtoRGB ( TIFFYCbCrToRGB * , uint32_t , int32_t , int32_t , uint32_t * , uint32_t * , uint32_t * )
@@ -6223,9 +6159,7 @@ image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L645)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L645) · [tif_color.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L199)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6237,8 +6171,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@float` | — |
-| `arg2` | `@uint8_t` | — |
+| `arg1` | `@float` | Input array of three CIE XYZ tristimulus values. † |
+| `arg2` | `@uint8_t` | Output array receiving three 8-bit RGB components. † |
 
 ```c
 extern void XYZtoRGB24 ( float * , uint8_t * )
@@ -6254,9 +6188,7 @@ image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L618)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L618) · [tif_luv.c:858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L858)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6268,9 +6200,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@double` | — |
-| `arg2` | `@double` | — |
-| `arg3` | `int` | — |
+| `arg1` | `@double` | Output location receiving the decoded u-prime chromaticity coordinate. † |
+| `arg2` | `@double` | Output location receiving the decoded v-prime chromaticity coordinate. † |
+| `arg3` | `int` | Quantized chromaticity index to decode. † |
 
 **LMX result type:** `int`.
 
@@ -6288,9 +6220,7 @@ image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L619)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L619) · [tif_luv.c:993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L993)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6302,9 +6232,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `double` | — |
-| `arg2` | `double` | — |
-| `arg3` | `int` | — |
+| `arg1` | `double` | Input CIE u-prime chromaticity coordinate to encode. † |
+| `arg2` | `double` | Input CIE v-prime chromaticity coordinate to encode. † |
+| `arg3` | `int` | SGILOG encoding method selecting dithering or nondithered quantization. † |
 
 **LMX result type:** `int`.
 
@@ -6322,8 +6252,6 @@ image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tiffio.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L631)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tiffio.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L631) · [tif_luv.c:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c#L962)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)

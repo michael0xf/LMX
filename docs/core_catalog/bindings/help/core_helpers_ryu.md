@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_11025e2f6345f24a"></a>
 ## `d2exp`
 
@@ -13,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `double` | — |
-| `precision` | `uint32_t` | — |
+| `d` | `double` | Binary floating-point value to format as decimal text. † |
+| `precision` | `uint32_t` | Number of digits after the decimal point in the requested decimal representation. † |
 
 **LMX result type:** `@char`.
 
@@ -34,8 +36,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ryu.h:40](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2exp](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L40)
 
 
@@ -46,9 +46,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `double` | — |
-| `precision` | `uint32_t` | — |
-| `result` | `@char` | — |
+| `d` | `double` | Binary floating-point value to format as decimal text. † |
+| `precision` | `uint32_t` | Number of digits after the decimal point in the requested decimal representation. † |
+| `result` | `@char` | Destination for the decimal text including its terminating zero. † |
 
 ```c
 void d2exp_buffered ( double d , uint32_t precision , char * result )
@@ -66,8 +66,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ryu.h:39](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2exp_buffered](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L39)
 
 
@@ -78,9 +76,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `double` | — |
-| `precision` | `uint32_t` | — |
-| `result` | `@char` | — |
+| `d` | `double` | Binary floating-point value to format as decimal text. † |
+| `precision` | `uint32_t` | Number of digits after the decimal point in the requested decimal representation. † |
+| `result` | `@char` | Destination for the decimal characters; this variant returns their count and does not append a terminating zero. † |
 
 **LMX result type:** `int`.
 
@@ -100,8 +98,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ryu.h:38](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2exp_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L38)
 
 
@@ -112,8 +108,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `double` | — |
-| `precision` | `uint32_t` | — |
+| `d` | `double` | Binary floating-point value to format as decimal text. † |
+| `precision` | `uint32_t` | Number of digits after the decimal point in the requested decimal representation. † |
 
 **LMX result type:** `@char`.
 
@@ -133,8 +129,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ryu.h:36](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2fixed](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L36)
 
 
@@ -145,9 +139,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `double` | — |
-| `precision` | `uint32_t` | — |
-| `result` | `@char` | — |
+| `d` | `double` | Binary floating-point value to format as decimal text. † |
+| `precision` | `uint32_t` | Number of digits after the decimal point in the requested decimal representation. † |
+| `result` | `@char` | Destination for the decimal text including its terminating zero. † |
 
 ```c
 void d2fixed_buffered ( double d , uint32_t precision , char * result )
@@ -165,8 +159,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ryu.h:35](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2fixed_buffered](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L35)
 
 
@@ -177,9 +169,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `double` | — |
-| `precision` | `uint32_t` | — |
-| `result` | `@char` | — |
+| `d` | `double` | Binary floating-point value to format as decimal text. † |
+| `precision` | `uint32_t` | Number of digits after the decimal point in the requested decimal representation. † |
+| `result` | `@char` | Destination for the decimal characters; this variant returns their count and does not append a terminating zero. † |
 
 **LMX result type:** `int`.
 
@@ -199,8 +191,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ryu.h:34](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2fixed_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L34)
 
 
@@ -211,7 +201,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `double` | — |
+| `f` | `double` | Binary floating-point value to format as decimal text. † |
 
 **LMX result type:** `@char`.
 
@@ -231,8 +221,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ryu.h:28](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2s](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L28)
 
 
@@ -243,8 +231,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `double` | — |
-| `result` | `@char` | — |
+| `f` | `double` | Binary floating-point value to format as decimal text. † |
+| `result` | `@char` | Destination for the decimal text including its terminating zero. † |
 
 ```c
 void d2s_buffered ( double f , char * result )
@@ -262,8 +250,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ryu.h:27](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2s_buffered](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L27)
 
 
@@ -274,8 +260,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `double` | — |
-| `result` | `@char` | — |
+| `f` | `double` | Binary floating-point value to format as decimal text. † |
+| `result` | `@char` | Destination for the decimal characters; this variant returns their count and does not append a terminating zero. † |
 
 **LMX result type:** `int`.
 
@@ -295,8 +281,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ryu.h:26](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2s_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L26)
 
 
@@ -307,7 +291,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `float` | — |
+| `f` | `float` | Binary floating-point value to format as decimal text. † |
 
 **LMX result type:** `@char`.
 
@@ -327,8 +311,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ryu.h:32](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: f2s](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L32)
 
 
@@ -339,8 +321,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `float` | — |
-| `result` | `@char` | — |
+| `f` | `float` | Binary floating-point value to format as decimal text. † |
+| `result` | `@char` | Destination for the decimal text including its terminating zero. † |
 
 ```c
 void f2s_buffered ( float f , char * result )
@@ -358,8 +340,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ryu.h:31](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L31)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: f2s_buffered](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L31)
 
 
@@ -370,8 +350,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `float` | — |
-| `result` | `@char` | — |
+| `f` | `float` | Binary floating-point value to format as decimal text. † |
+| `result` | `@char` | Destination for the decimal characters; this variant returns their count and does not append a terminating zero. † |
 
 **LMX result type:** `int`.
 
@@ -390,7 +370,5 @@ text\ryu\f2s_buffered_n(input_f input_result)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ryu.h:30](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L30)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: f2s_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L30)

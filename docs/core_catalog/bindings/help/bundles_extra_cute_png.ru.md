@@ -15,12 +15,12 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_path_image` | `const_char_ptr` | — |
-| `out_path_atlas_txt` | `const_char_ptr` | — |
-| `atlas` | `@const_cp_image_t` | — |
-| `imgs` | `@const_cp_atlas_image_t` | — |
-| `img_count` | `int` | — |
-| `names` | `const_char_ptr_ptr` | — |
+| `out_path_image` | `const_char_ptr` | Выходной путь PNG-изображения атласа. † |
+| `out_path_atlas_txt` | `const_char_ptr` | Выходной путь текстового файла с размещением изображений в атласе. † |
+| `atlas` | `@const_cp_image_t` | Готовое пиксельное изображение атласа для записи. † |
+| `imgs` | `@const_cp_atlas_image_t` | Записи размещения в атласе, описывающие каждое упакованное исходное изображение. † |
+| `img_count` | `int` | Число записываемых записей размещения изображений. † |
+| `names` | `const_char_ptr_ptr` | Массив имён изображений, по индексам соответствующий записям размещения в атласе. † |
 
 **Тип результата LMX:** `int`.
 
@@ -52,7 +52,7 @@ image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `@cp_indexed_image_t` | — |
+| `img` | `@cp_indexed_image_t` | Индексированное изображение с размерами, палитрой и индексами палитры для пикселей. † |
 
 **Тип результата LMX:** `cp_image_t`.
 
@@ -84,7 +84,7 @@ image\cute_png\cp_depallete_indexed_image(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `@cp_image_t` | — |
+| `img` | `@cp_image_t` | Размеры изображения и память пикселей RGBA, используемые операцией. † |
 
 ```c
 void cp_flip_image_horizontal ( cp_image_t * img )
@@ -102,8 +102,6 @@ image\cute_png\cp_flip_image_horizontal(input_img)
 
 Источник: [cute_png.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L173)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
 
@@ -114,7 +112,7 @@ image\cute_png\cp_flip_image_horizontal(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `@cp_indexed_image_t` | — |
+| `img` | `@cp_indexed_image_t` | Индексированное изображение с размерами, палитрой и индексами палитры для пикселей. † |
 
 ```c
 void cp_free_indexed_png ( cp_indexed_image_t * img )
@@ -132,8 +130,6 @@ image\cute_png\cp_free_indexed_png(input_img)
 
 Источник: [cute_png.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L183)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
 
@@ -144,7 +140,7 @@ image\cute_png\cp_free_indexed_png(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `@cp_image_t` | — |
+| `img` | `@cp_image_t` | Размеры изображения и память пикселей RGBA, используемые операцией. † |
 
 ```c
 void cp_free_png ( cp_image_t * img )
@@ -162,8 +158,6 @@ image\cute_png\cp_free_png(input_img)
 
 Источник: [cute_png.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L172)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
 
@@ -174,10 +168,10 @@ image\cute_png\cp_free_png(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `@` | — |
-| `in_bytes` | `int` | — |
+| `in` | `@` | Входные байты, сжатые DEFLATE, для распаковки. † |
+| `in_bytes` | `int` | Число доступных сжатых входных байтов. † |
 | `out` | `@` | Место для результата операции. † |
-| `out_bytes` | `int` | — |
+| `out_bytes` | `int` | Вместимость буфера распакованного вывода в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -209,8 +203,8 @@ image\cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `w` | `int` | Ширина нового пустого изображения в пикселях. † |
+| `h` | `int` | Высота нового пустого изображения в пикселях. † |
 
 **Тип результата LMX:** `cp_image_t`.
 
@@ -229,8 +223,6 @@ image\cute_png\cp_load_blank(input_w input_h)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cute_png.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L171)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -274,8 +266,8 @@ image\cute_png\cp_load_indexed_png(input_file_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `png_data` | `const_void_ptr` | — |
-| `png_length` | `int` | — |
+| `png_data` | `const_void_ptr` | Закодированные байты PNG для декодирования из памяти. † |
+| `png_length` | `int` | Число доступных в памяти закодированных байтов PNG. † |
 
 **Тип результата LMX:** `cp_indexed_image_t`.
 
@@ -294,8 +286,6 @@ image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cute_png.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L182)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -339,8 +329,8 @@ image\cute_png\cp_load_png(input_file_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `png_data` | `const_void_ptr` | — |
-| `png_length` | `int` | — |
+| `png_data` | `const_void_ptr` | Закодированные байты PNG для декодирования из памяти. † |
+| `png_length` | `int` | Число доступных в памяти закодированных байтов PNG. † |
 
 **Тип результата LMX:** `cp_image_t`.
 
@@ -360,8 +350,6 @@ image\cute_png\cp_load_png_mem(input_png_data input_png_length)
 
 Источник: [cute_png.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L170)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
 
@@ -372,10 +360,10 @@ image\cute_png\cp_load_png_mem(input_png_data input_png_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `png_data` | `const_void_ptr` | — |
-| `png_length` | `int` | — |
-| `w` | `@int` | — |
-| `h` | `@int` | — |
+| `png_data` | `const_void_ptr` | Закодированные байты PNG для декодирования из памяти. † |
+| `png_length` | `int` | Число доступных в памяти закодированных байтов PNG. † |
+| `w` | `@int` | Принимает ширину изображения PNG в пикселях. † |
+| `h` | `@int` | Принимает высоту изображения PNG в пикселях. † |
 
 ```c
 void cp_load_png_wh ( const void * png_data , int png_length , int * w , int * h )
@@ -405,11 +393,11 @@ image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atlasWidth` | `int` | — |
-| `atlasHeight` | `int` | — |
-| `pngs` | `@const_cp_image_t` | — |
-| `png_count` | `int` | — |
-| `imgs_out` | `@cp_atlas_image_t` | — |
+| `atlasWidth` | `int` | Запрошенная ширина атласа в пикселях. † |
+| `atlasHeight` | `int` | Запрошенная высота атласа в пикселях. † |
+| `pngs` | `@const_cp_image_t` | Массив исходных пиксельных изображений для упаковки в атлас. † |
+| `png_count` | `int` | Число исходных изображений для упаковки. † |
+| `imgs_out` | `@cp_atlas_image_t` | Целевой массив для положения и границ текстурных координат каждого изображения в атласе. † |
 
 **Тип результата LMX:** `cp_image_t`.
 
@@ -441,7 +429,7 @@ image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `@cp_image_t` | — |
+| `img` | `@cp_image_t` | Размеры изображения и память пикселей RGBA, используемые операцией. † |
 
 ```c
 void cp_premultiply ( cp_image_t * img )
@@ -472,7 +460,7 @@ image\cute_png\cp_premultiply(input_img)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file_name` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `img` | `@const_cp_image_t` | — |
+| `img` | `@const_cp_image_t` | Размеры изображения и память пикселей RGBA, используемые операцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -502,7 +490,7 @@ image\cute_png\cp_save_png(input_file_name input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `@const_cp_image_t` | — |
+| `img` | `@const_cp_image_t` | Размеры изображения и память пикселей RGBA, используемые операцией. † |
 
 **Тип результата LMX:** `cp_saved_png_t`.
 

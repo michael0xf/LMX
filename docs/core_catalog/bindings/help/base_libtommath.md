@@ -16,7 +16,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int` | — |
+| `b` | `int` | Nonnegative integer exponent; 2expt uses base two and the other variants use the supplied multiprecision base. † |
 
 **LMX result type:** `mp_err`.
 
@@ -127,7 +127,7 @@ Source: [bn_mp_add.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `mp_digit` | — |
+| `b` | `mp_digit` | Single-digit addend. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 **LMX result type:** `mp_err`.
@@ -363,7 +363,7 @@ Source: [bn_mp_cmp.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `mp_digit` | — |
+| `b` | `mp_digit` | Single-digit value compared with the multiprecision operand. † |
 
 **LMX result type:** `mp_ord`.
 
@@ -667,7 +667,7 @@ Source: [bn_mp_div_2.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int` | — |
+| `b` | `int` | Number of binary bit positions to shift or retain for the power-of-two operation. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 | `d` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
@@ -705,7 +705,7 @@ Source: [bn_mp_div_2d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `d` | `@mp_digit` | — |
+| `d` | `@mp_digit` | Destination for the single-digit remainder of the integer division. † |
 
 ```c
 MP_DEPRECATED ( mp_div_d ) mp_err mp_div_3 ( const mp_int * a , mp_int * c , mp_digit * d ) MP_WUR
@@ -730,9 +730,9 @@ Source: [tommath.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `mp_digit` | — |
+| `b` | `mp_digit` | Single-digit divisor. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `d` | `@mp_digit` | — |
+| `d` | `@mp_digit` | Destination for the single-digit remainder of the integer division. † |
 
 **LMX result type:** `mp_err`.
 
@@ -802,7 +802,7 @@ Source: [bn_mp_dr_is_modulus.c:6](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `x` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 | `n` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `k` | `mp_digit` | — |
+| `k` | `mp_digit` | Previously computed reduction constant for the same modulus. † |
 
 **LMX result type:** `mp_err`.
 
@@ -849,7 +849,7 @@ Source: [bn_mp_dr_reduce.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `d` | `@mp_digit` | — |
+| `d` | `@mp_digit` | Destination for the precomputed modular-reduction constant associated with the supplied modulus. † |
 
 ```c
 void mp_dr_setup ( const mp_int * a , mp_digit * d )
@@ -881,7 +881,7 @@ Source: [bn_mp_dr_setup.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `mp_err` | — |
+| `code` | `mp_err` | LibTomMath status code whose explanatory string is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -949,12 +949,12 @@ Source: [bn_mp_exch.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rop` | `@` | — |
-| `countp` | `@size_t` | — |
-| `order` | `int` | — |
-| `size` | `size_t` | — |
-| `endian` | `int` | — |
-| `nails` | `size_t` | — |
+| `rop` | `@` | Destination buffer for the packed multiprecision integer representation. † |
+| `countp` | `@size_t` | Destination for the number of packed words emitted. † |
+| `order` | `int` | Packed-word significance order: most-significant or least-significant word first. † |
+| `size` | `size_t` | Size of one packed external word in bytes. † |
+| `endian` | `int` | Byte order inside each packed external word. † |
+| `nails` | `size_t` | Number of unused high bits in each packed external word. † |
 | `op` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 ```c
@@ -980,7 +980,7 @@ Source: [tommath.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `mp_digit` | — |
+| `b` | `mp_digit` | Nonnegative integer exponent; 2expt uses base two and the other variants use the supplied multiprecision base. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 ```c
@@ -1004,9 +1004,9 @@ Source: [tommath.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `mp_digit` | — |
+| `b` | `mp_digit` | Nonnegative integer exponent; 2expt uses base two and the other variants use the supplied multiprecision base. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `fast` | `int` | — |
+| `fast` | `int` | Legacy algorithm-selection argument retained for API compatibility; the pinned implementation explicitly ignores it. † |
 
 ```c
 MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d_ex ( const mp_int * a , mp_digit b , mp_int * c , int fast ) MP_WUR
@@ -1016,7 +1016,7 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d_ex ( const mp_int * a , mp_digit b 
 
 **Call form `mp_expt_d_ex`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
-Source: [tommath.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L561)
+Source: [tommath.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L561) · [bn_deprecated.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_deprecated.c#L234) · [bn_deprecated.c:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_deprecated.c#L262)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1029,7 +1029,7 @@ Source: [tommath.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int` | — |
+| `b` | `int` | Nonnegative integer exponent; 2expt uses base two and the other variants use the supplied multiprecision base. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 **LMX result type:** `mp_err`.
@@ -1065,7 +1065,7 @@ Source: [bn_mp_expt_n.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `uint32_t` | — |
+| `b` | `uint32_t` | Nonnegative integer exponent; 2expt uses base two and the other variants use the supplied multiprecision base. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 ```c
@@ -1202,8 +1202,8 @@ Source: [bn_mp_fread.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `buf` | `const_uchar_ptr` | — |
-| `size` | `size_t` | — |
+| `buf` | `const_uchar_ptr` | Input bytes encoding the signed or unsigned multiprecision integer. † |
+| `size` | `size_t` | Length of the binary input representation in bytes. † |
 
 **LMX result type:** `mp_err`.
 
@@ -1236,8 +1236,8 @@ Source: [bn_mp_from_sbin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `buf` | `const_uchar_ptr` | — |
-| `size` | `size_t` | — |
+| `buf` | `const_uchar_ptr` | Input bytes encoding the signed or unsigned multiprecision integer. † |
+| `size` | `size_t` | Length of the binary input representation in bytes. † |
 
 **LMX result type:** `mp_err`.
 
@@ -1338,7 +1338,7 @@ Source: [bn_mp_gcd.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int` | — |
+| `b` | `int` | Zero-based bit position to inspect. † |
 
 ```c
 MP_DEPRECATED ( s_mp_get_bit ) int mp_get_bit ( const mp_int * a , int b ) MP_WUR
@@ -1697,7 +1697,7 @@ Source: [tommath.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `size` | `int` | — |
+| `size` | `int` | Requested capacity in internal mp_digit limbs. † |
 
 **LMX result type:** `mp_err`.
 
@@ -1732,12 +1732,12 @@ Source: [bn_mp_grow.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rop` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `count` | `size_t` | — |
-| `order` | `int` | — |
-| `size` | `size_t` | — |
-| `endian` | `int` | — |
-| `nails` | `size_t` | — |
-| `op` | `const_void_ptr` | — |
+| `count` | `size_t` | Number of packed source words to import. † |
+| `order` | `int` | Packed-word significance order: most-significant or least-significant word first. † |
+| `size` | `size_t` | Size of one packed external word in bytes. † |
+| `endian` | `int` | Byte order inside each packed external word. † |
+| `nails` | `size_t` | Number of unused high bits in each packed external word. † |
+| `op` | `const_void_ptr` | Source packed-word representation of the multiprecision integer. † |
 
 ```c
 MP_DEPRECATED ( mp_unpack ) mp_err mp_import ( mp_int * rop , size_t count , int order , size_t size , int endian , size_t nails , const void * op ) MP_WUR
@@ -1863,7 +1863,7 @@ Source: [bn_mp_init_copy.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int32_t` | — |
+| `b` | `int32_t` | Native numeric value assigned to the multiprecision integer. † |
 
 **LMX result type:** `mp_err`.
 
@@ -1894,7 +1894,7 @@ Source: [tommath.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int64_t` | — |
+| `b` | `int64_t` | Native numeric value assigned to the multiprecision integer. † |
 
 **LMX result type:** `mp_err`.
 
@@ -1925,7 +1925,7 @@ Source: [tommath.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `long` | — |
+| `b` | `long` | Native numeric value assigned to the multiprecision integer. † |
 
 **LMX result type:** `mp_err`.
 
@@ -1956,7 +1956,7 @@ Source: [tommath.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `longlong` | — |
+| `b` | `longlong` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 MP_DEPRECATED ( mp_init_i64 ) mp_err mp_init_ll ( mp_int * a , long long b ) MP_WUR
@@ -2008,7 +2008,7 @@ Source: [tommath.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `mp_digit` | — |
+| `b` | `mp_digit` | Native numeric value assigned to the multiprecision integer. † |
 
 **LMX result type:** `mp_err`.
 
@@ -2041,7 +2041,7 @@ Source: [bn_mp_init_set.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `ulong` | — |
+| `b` | `ulong` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 MP_DEPRECATED ( mp_init_ul ) mp_err mp_init_set_int ( mp_int * a , unsigned long b ) MP_WUR
@@ -2064,7 +2064,7 @@ Source: [tommath.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `size` | `int` | — |
+| `size` | `int` | Requested capacity in internal mp_digit limbs. † |
 
 **LMX result type:** `mp_err`.
 
@@ -2099,7 +2099,7 @@ Source: [bn_mp_init_size.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `uint32_t` | — |
+| `b` | `uint32_t` | Native numeric value assigned to the multiprecision integer. † |
 
 **LMX result type:** `mp_err`.
 
@@ -2130,7 +2130,7 @@ Source: [tommath.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `uint64_t` | — |
+| `b` | `uint64_t` | Native numeric value assigned to the multiprecision integer. † |
 
 **LMX result type:** `mp_err`.
 
@@ -2161,7 +2161,7 @@ Source: [tommath.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `ulong` | — |
+| `b` | `ulong` | Native numeric value assigned to the multiprecision integer. † |
 
 **LMX result type:** `mp_err`.
 
@@ -2192,7 +2192,7 @@ Source: [tommath.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `ulonglong` | — |
+| `b` | `ulonglong` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 MP_DEPRECATED ( mp_init_u64 ) mp_err mp_init_ull ( mp_int * a , unsigned long long b ) MP_WUR
@@ -2251,7 +2251,7 @@ Source: [bn_mp_invmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `ret` | `@mp_bool` | — |
+| `ret` | `@mp_bool` | Destination indicating whether the input integer is a perfect square. † |
 
 **LMX result type:** `mp_err`.
 
@@ -2349,7 +2349,7 @@ Source: [tommath.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 | `n` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `c` | `@int` | — |
+| `c` | `@int` | Destination for the Jacobi or Kronecker symbol, an integer in {-1,0,1}. † |
 
 ```c
 MP_DEPRECATED ( mp_kronecker ) mp_err mp_jacobi ( const mp_int * a , const mp_int * n , int * c ) MP_WUR
@@ -2375,7 +2375,7 @@ Source: [tommath.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 | `p` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `c` | `@int` | — |
+| `c` | `@int` | Destination for the Jacobi or Kronecker symbol, an integer in {-1,0,1}. † |
 
 **LMX result type:** `mp_err`.
 
@@ -2456,8 +2456,8 @@ Source: [bn_mp_lcm.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `base` | `int` | — |
-| `c` | `@int` | — |
+| `base` | `int` | Integer logarithm base. † |
+| `c` | `@int` | Destination for the integer logarithm of the multiprecision operand. † |
 
 **LMX result type:** `mp_err`.
 
@@ -2490,8 +2490,8 @@ Source: [tommath.h:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `base` | `uint32_t` | — |
-| `c` | `@uint32_t` | — |
+| `base` | `uint32_t` | Integer logarithm base. † |
+| `c` | `@uint32_t` | Destination for the integer logarithm of the multiprecision operand. † |
 
 ```c
 MP_DEPRECATED ( mp_log_n ) mp_err mp_log_u32 ( const mp_int * a , uint32_t base , uint32_t * c ) MP_WUR
@@ -2514,7 +2514,7 @@ Source: [tommath.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int` | — |
+| `b` | `int` | Number of whole internal mp_digit limbs to shift. † |
 
 **LMX result type:** `mp_err`.
 
@@ -2585,7 +2585,7 @@ Source: [bn_mp_mod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int` | — |
+| `b` | `int` | Number of binary bit positions to shift or retain for the power-of-two operation. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 **LMX result type:** `mp_err`.
@@ -2621,8 +2621,8 @@ Source: [bn_mp_mod_2d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `mp_digit` | — |
-| `c` | `@mp_digit` | — |
+| `b` | `mp_digit` | Single-digit modulus. † |
+| `c` | `@mp_digit` | Destination for the single-digit remainder of the integer division. † |
 
 **LMX result type:** `mp_err`.
 
@@ -2694,7 +2694,7 @@ Source: [bn_mp_montgomery_calc_normalization.c:6](https://github.com/michael0xf/
 |---|---|---|
 | `x` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 | `n` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `rho` | `mp_digit` | — |
+| `rho` | `mp_digit` | Previously computed reduction constant for the same modulus. † |
 
 **LMX result type:** `mp_err`.
 
@@ -2729,7 +2729,7 @@ Source: [bn_mp_montgomery_reduce.c:6](https://github.com/michael0xf/LMX/blob/439
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `rho` | `@mp_digit` | — |
+| `rho` | `@mp_digit` | Destination for the precomputed modular-reduction constant associated with the supplied modulus. † |
 
 **LMX result type:** `mp_err`.
 
@@ -2833,7 +2833,7 @@ Source: [bn_mp_mul_2.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int` | — |
+| `b` | `int` | Number of binary bit positions to shift or retain for the power-of-two operation. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 **LMX result type:** `mp_err`.
@@ -2869,7 +2869,7 @@ Source: [bn_mp_mul_2d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `mp_digit` | — |
+| `b` | `mp_digit` | Single-digit multiplier. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 **LMX result type:** `mp_err`.
@@ -2940,7 +2940,7 @@ Source: [bn_mp_mulmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `mp_digit` | — |
+| `b` | `mp_digit` | Positive degree of the integer root to compute. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 ```c
@@ -2964,9 +2964,9 @@ Source: [tommath.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `mp_digit` | — |
+| `b` | `mp_digit` | Positive degree of the integer root to compute. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `fast` | `int` | — |
+| `fast` | `int` | Legacy algorithm-selection argument retained for API compatibility; the pinned implementation explicitly ignores it. † |
 
 ```c
 MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root_ex ( const mp_int * a , mp_digit b , mp_int * c , int fast ) MP_WUR
@@ -2976,7 +2976,7 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root_ex ( const mp_int * a , mp_digit b 
 
 **Call form `mp_n_root_ex`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
-Source: [tommath.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L570)
+Source: [tommath.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L570) · [bn_deprecated.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_deprecated.c#L234) · [bn_deprecated.c:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_deprecated.c#L262)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3055,13 +3055,13 @@ Source: [bn_mp_or.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rop` | `@` | — |
-| `maxcount` | `size_t` | — |
-| `written` | `@size_t` | — |
-| `order` | `mp_order` | — |
-| `size` | `size_t` | — |
-| `endian` | `mp_endian` | — |
-| `nails` | `size_t` | — |
+| `rop` | `@` | Destination buffer for the packed multiprecision integer representation. † |
+| `maxcount` | `size_t` | Capacity of rop measured in packed output words. † |
+| `written` | `@size_t` | Destination for the number of packed words emitted. † |
+| `order` | `mp_order` | Packed-word significance order: most-significant or least-significant word first. † |
+| `size` | `size_t` | Size of one packed external word in bytes. † |
+| `endian` | `mp_endian` | Byte order inside each packed external word. † |
+| `nails` | `size_t` | Number of unused high bits in each packed external word. † |
 | `op` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 **LMX result type:** `mp_err`.
@@ -3095,8 +3095,8 @@ Source: [bn_mp_pack.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `nails` | `size_t` | — |
-| `size` | `size_t` | — |
+| `nails` | `size_t` | Number of unused high bits in each packed external word. † |
+| `size` | `size_t` | Size of one packed external word in bytes. † |
 
 **LMX result type:** `size_t`.
 
@@ -3130,7 +3130,7 @@ Source: [tommath.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 | `b` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `result` | `@mp_bool` | — |
+| `result` | `@mp_bool` | Destination for the probable-primality test outcome. † |
 
 **LMX result type:** `mp_err`.
 
@@ -3171,7 +3171,7 @@ Source: [bn_mp_prime_fermat.c:6](https://github.com/michael0xf/LMX/blob/43981fc2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `N` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `result` | `@mp_bool` | — |
+| `result` | `@mp_bool` | Destination for the probable-primality test outcome. † |
 
 **LMX result type:** `mp_err`.
 
@@ -3212,7 +3212,7 @@ Source: [bn_mp_prime_frobenius_underwood.c:13](https://github.com/michael0xf/LMX
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `result` | `@mp_bool` | — |
+| `result` | `@mp_bool` | Destination indicating whether a small trial prime divides the candidate. † |
 
 ```c
 MP_DEPRECATED ( mp_prime_is_prime ) mp_err mp_prime_is_divisible ( const mp_int * a , mp_bool * result ) MP_WUR
@@ -3237,8 +3237,8 @@ Source: [tommath.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `t` | `int` | — |
-| `result` | `@mp_bool` | — |
+| `t` | `int` | Requested count/control of probabilistic primality-test rounds. † |
+| `result` | `@mp_bool` | Destination for the probable-primality test outcome. † |
 
 **LMX result type:** `mp_err`.
 
@@ -3274,7 +3274,7 @@ Source: [tommath.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 | `b` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `result` | `@mp_bool` | — |
+| `result` | `@mp_bool` | Destination for the probable-primality test outcome. † |
 
 **LMX result type:** `mp_err`.
 
@@ -3314,8 +3314,8 @@ Source: [bn_mp_prime_miller_rabin.c:6](https://github.com/michael0xf/LMX/blob/43
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `t` | `int` | — |
-| `bbs_style` | `int` | — |
+| `t` | `int` | Requested count/control of probabilistic primality-test rounds. † |
+| `bbs_style` | `int` | Nonzero requests a prime congruent to 3 modulo 4. † |
 
 **LMX result type:** `mp_err`.
 
@@ -3349,7 +3349,7 @@ Source: [bn_mp_prime_next_prime.c:6](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `int` | — |
+| `size` | `int` | Candidate prime size in bits. † |
 
 **LMX result type:** `int`.
 
@@ -3392,9 +3392,9 @@ Source: [bn_mp_prime_rabin_miller_trials.c:31](https://github.com/michael0xf/LMX
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `t` | `int` | — |
-| `size` | `int` | — |
-| `flags` | `int` | — |
+| `t` | `int` | Requested count/control of probabilistic primality-test rounds. † |
+| `size` | `int` | Candidate prime size in bits. † |
+| `flags` | `int` | Prime-generation constraints such as safe-prime or congruence-to-three-modulo-four requirements. † |
 
 **LMX result type:** `mp_err`.
 
@@ -3425,11 +3425,11 @@ Source: [tommath.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `t` | `int` | — |
-| `size` | `int` | — |
-| `flags` | `int` | — |
-| `cb` | `private_mp_prime_callback` | — |
-| `dat` | `@` | — |
+| `t` | `int` | Requested count/control of probabilistic primality-test rounds. † |
+| `size` | `int` | Candidate prime size in bits. † |
+| `flags` | `int` | Prime-generation constraints such as safe-prime or congruence-to-three-modulo-four requirements. † |
+| `cb` | `private_mp_prime_callback` | Callback supplying random bytes for candidate-prime generation. † |
+| `dat` | `@` | Application context passed to the random-byte callback. † |
 
 ```c
 MP_DEPRECATED ( mp_prime_rand ) mp_err mp_prime_random_ex ( mp_int * a , int t , int size , int flags , private_mp_prime_callback cb , void * dat ) MP_WUR
@@ -3464,7 +3464,7 @@ Source: [tommath.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `result` | `@mp_bool` | — |
+| `result` | `@mp_bool` | Destination for the probable-primality test outcome. † |
 
 **LMX result type:** `mp_err`.
 
@@ -3498,7 +3498,7 @@ Source: [tommath.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 | `radix` | `int` | Numeral-system base used for numeric conversion. † |
-| `size` | `@int` | — |
+| `size` | `@int` | Destination for the required string-buffer size for the selected radix. † |
 
 **LMX result type:** `mp_err`.
 
@@ -3531,7 +3531,7 @@ Source: [bn_mp_radix_size.c:6](https://github.com/michael0xf/LMX/blob/43981fc237
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `digits` | `int` | — |
+| `digits` | `int` | Number of internal mp_digit limbs in the generated random integer. † |
 
 **LMX result type:** `mp_err`.
 
@@ -3563,7 +3563,7 @@ Source: [tommath.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@mp_digit` | — |
+| `r` | `@mp_digit` | Destination for one random internal mp_digit limb. † |
 
 ```c
 MP_DEPRECATED ( mp_rand ) mp_err mp_rand_digit ( mp_digit * r ) MP_WUR
@@ -3652,8 +3652,8 @@ Source: [bn_mp_read_radix.c:8](https://github.com/michael0xf/LMX/blob/43981fc237
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `const_uchar_ptr` | — |
-| `c` | `int` | — |
+| `b` | `const_uchar_ptr` | Input bytes encoding the signed or unsigned multiprecision integer. † |
+| `c` | `int` | Length of the binary input representation in bytes. † |
 
 ```c
 MP_DEPRECATED ( mp_from_sbin ) mp_err mp_read_signed_bin ( mp_int * a , const unsigned char * b , int c ) MP_WUR
@@ -3676,8 +3676,8 @@ Source: [tommath.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `const_uchar_ptr` | — |
-| `c` | `int` | — |
+| `b` | `const_uchar_ptr` | Input bytes encoding the signed or unsigned multiprecision integer. † |
+| `c` | `int` | Length of the binary input representation in bytes. † |
 
 ```c
 MP_DEPRECATED ( mp_from_ubin ) mp_err mp_read_unsigned_bin ( mp_int * a , const unsigned char * b , int c ) MP_WUR
@@ -3742,7 +3742,7 @@ Source: [bn_mp_reduce.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 | `n` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `d` | `mp_digit` | — |
+| `d` | `mp_digit` | Previously computed reduction constant for the same modulus. † |
 
 **LMX result type:** `mp_err`.
 
@@ -3815,7 +3815,7 @@ Source: [bn_mp_reduce_2k_l.c:6](https://github.com/michael0xf/LMX/blob/43981fc23
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `d` | `@mp_digit` | — |
+| `d` | `@mp_digit` | Destination for the precomputed modular-reduction constant associated with the supplied modulus. † |
 
 **LMX result type:** `mp_err`.
 
@@ -3989,7 +3989,7 @@ Source: [bn_mp_reduce_setup.c:6](https://github.com/michael0xf/LMX/blob/43981fc2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int` | — |
+| `b` | `int` | Positive degree of the integer root to compute. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 **LMX result type:** `mp_err`.
@@ -4034,7 +4034,7 @@ Source: [bn_mp_root_n.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `uint32_t` | — |
+| `b` | `uint32_t` | Positive degree of the integer root to compute. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 ```c
@@ -4058,7 +4058,7 @@ Source: [tommath.h:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int` | — |
+| `b` | `int` | Number of whole internal mp_digit limbs to shift. † |
 
 ```c
 void mp_rshd ( mp_int * a , int b )
@@ -4123,7 +4123,7 @@ Source: [bn_mp_sbin_size.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `mp_digit` | — |
+| `b` | `mp_digit` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 void mp_set ( mp_int * a , mp_digit b )
@@ -4156,7 +4156,7 @@ Source: [bn_mp_set.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `double` | — |
+| `b` | `double` | Native numeric value assigned to the multiprecision integer. † |
 
 **LMX result type:** `mp_err`.
 
@@ -4187,7 +4187,7 @@ Source: [tommath.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int32_t` | — |
+| `b` | `int32_t` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 void mp_set_i32 ( mp_int * a , int32_t b )
@@ -4216,7 +4216,7 @@ Source: [tommath.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int64_t` | — |
+| `b` | `int64_t` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 void mp_set_i64 ( mp_int * a , int64_t b )
@@ -4245,7 +4245,7 @@ Source: [tommath.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `ulong` | — |
+| `b` | `ulong` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_int ( mp_int * a , unsigned long b )
@@ -4268,7 +4268,7 @@ Source: [tommath.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `long` | — |
+| `b` | `long` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 void mp_set_l ( mp_int * a , long b )
@@ -4297,7 +4297,7 @@ Source: [tommath.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `longlong` | — |
+| `b` | `longlong` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 MP_DEPRECATED ( mp_set_i64 ) void mp_set_ll ( mp_int * a , long long b )
@@ -4320,7 +4320,7 @@ Source: [tommath.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `ulong` | — |
+| `b` | `ulong` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_long ( mp_int * a , unsigned long b )
@@ -4343,7 +4343,7 @@ Source: [tommath.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `ulonglong` | — |
+| `b` | `ulonglong` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 MP_DEPRECATED ( mp_set_ull ) mp_err mp_set_long_long ( mp_int * a , unsigned long long b )
@@ -4366,7 +4366,7 @@ Source: [tommath.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `uint32_t` | — |
+| `b` | `uint32_t` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 void mp_set_u32 ( mp_int * a , uint32_t b )
@@ -4397,7 +4397,7 @@ Source: [tommath.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `uint64_t` | — |
+| `b` | `uint64_t` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 void mp_set_u64 ( mp_int * a , uint64_t b )
@@ -4428,7 +4428,7 @@ Source: [tommath.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `ulong` | — |
+| `b` | `ulong` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 void mp_set_ul ( mp_int * a , unsigned long b )
@@ -4459,7 +4459,7 @@ Source: [tommath.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `ulonglong` | — |
+| `b` | `ulonglong` | Native numeric value assigned to the multiprecision integer. † |
 
 ```c
 MP_DEPRECATED ( mp_set_u64 ) void mp_set_ull ( mp_int * a , unsigned long long b )
@@ -4540,7 +4540,7 @@ Source: [tommath.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int` | — |
+| `b` | `int` | Number of binary bit positions to shift or retain for the power-of-two operation. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 **LMX result type:** `mp_err`.
@@ -4752,7 +4752,7 @@ Source: [bn_mp_sub.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `mp_digit` | — |
+| `b` | `mp_digit` | Single-digit subtrahend. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 **LMX result type:** `mp_err`.
@@ -4849,7 +4849,7 @@ Source: [tommath.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `int` | — |
+| `b` | `int` | Number of binary bit positions to shift or retain for the power-of-two operation. † |
 | `c` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 
 ```c
@@ -4928,8 +4928,8 @@ Source: [tommath.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 | `str` | `@char` | Character data processed by this text operation. † |
-| `maxlen` | `size_t` | — |
-| `written` | `@size_t` | — |
+| `maxlen` | `size_t` | Capacity of the destination representation buffer in bytes. † |
+| `written` | `@size_t` | Destination for the number of output bytes or characters written. † |
 | `radix` | `int` | Numeral-system base used for numeric conversion. † |
 
 **LMX result type:** `mp_err`.
@@ -4966,9 +4966,9 @@ Source: [bn_mp_to_radix.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `buf` | `@uchar` | — |
-| `maxlen` | `size_t` | — |
-| `written` | `@size_t` | — |
+| `buf` | `@uchar` | Destination for the signed or unsigned binary integer representation. † |
+| `maxlen` | `size_t` | Capacity of the destination representation buffer in bytes. † |
+| `written` | `@size_t` | Destination for the number of output bytes or characters written. † |
 
 **LMX result type:** `mp_err`.
 
@@ -5001,7 +5001,7 @@ Source: [bn_mp_to_sbin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `@uchar` | — |
+| `b` | `@uchar` | Destination for the signed or unsigned binary integer representation. † |
 
 ```c
 MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin ( const mp_int * a , unsigned char * b ) MP_WUR
@@ -5024,8 +5024,8 @@ Source: [tommath.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `@uchar` | — |
-| `outlen` | `@ulong` | — |
+| `b` | `@uchar` | Destination for the signed or unsigned binary integer representation. † |
+| `outlen` | `@ulong` | Input/output binary-buffer length: capacity on entry and encoded length on success. † |
 
 ```c
 MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin_n ( const mp_int * a , unsigned char * b , unsigned long * outlen ) MP_WUR
@@ -5048,9 +5048,9 @@ Source: [tommath.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `buf` | `@uchar` | — |
-| `maxlen` | `size_t` | — |
-| `written` | `@size_t` | — |
+| `buf` | `@uchar` | Destination for the signed or unsigned binary integer representation. † |
+| `maxlen` | `size_t` | Capacity of the destination representation buffer in bytes. † |
+| `written` | `@size_t` | Destination for the number of output bytes or characters written. † |
 
 **LMX result type:** `mp_err`.
 
@@ -5083,7 +5083,7 @@ Source: [bn_mp_to_ubin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `@uchar` | — |
+| `b` | `@uchar` | Destination for the signed or unsigned binary integer representation. † |
 
 ```c
 MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin ( const mp_int * a , unsigned char * b ) MP_WUR
@@ -5106,8 +5106,8 @@ Source: [tommath.h:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `b` | `@uchar` | — |
-| `outlen` | `@ulong` | — |
+| `b` | `@uchar` | Destination for the signed or unsigned binary integer representation. † |
+| `outlen` | `@ulong` | Input/output binary-buffer length: capacity on entry and encoded length on success. † |
 
 ```c
 MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin_n ( const mp_int * a , unsigned char * b , unsigned long * outlen ) MP_WUR
@@ -5156,7 +5156,7 @@ Source: [tommath.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `a` | `@const_mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
 | `str` | `@char` | Character data processed by this text operation. † |
 | `radix` | `int` | Numeral-system base used for numeric conversion. † |
-| `maxlen` | `int` | — |
+| `maxlen` | `int` | Capacity of the destination representation buffer in bytes. † |
 
 ```c
 MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix_n ( const mp_int * a , char * str , int radix , int maxlen ) MP_WUR
@@ -5211,12 +5211,12 @@ Source: [bn_mp_ubin_size.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rop` | `@mp_int` | Arbitrary-precision integer, represented by its sign and stored digits. † |
-| `count` | `size_t` | — |
-| `order` | `mp_order` | — |
-| `size` | `size_t` | — |
-| `endian` | `mp_endian` | — |
-| `nails` | `size_t` | — |
-| `op` | `const_void_ptr` | — |
+| `count` | `size_t` | Number of packed source words to import. † |
+| `order` | `mp_order` | Packed-word significance order: most-significant or least-significant word first. † |
+| `size` | `size_t` | Size of one packed external word in bytes. † |
+| `endian` | `mp_endian` | Byte order inside each packed external word. † |
+| `nails` | `size_t` | Number of unused high bits in each packed external word. † |
+| `op` | `const_void_ptr` | Source packed-word representation of the multiprecision integer. † |
 
 **LMX result type:** `mp_err`.
 

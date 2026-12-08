@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@jo_gif_t` | — |
+| `gif` | `@jo_gif_t` | Состояние вывода GIF с файлом, общей палитрой и размерами анимации. † |
 
 ```c
 extern void jo_gif_end ( jo_gif_t * gif )
@@ -45,10 +45,10 @@ image\jo_gif\jo_gif_end(input_gif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@jo_gif_t` | — |
-| `rgba` | `@uchar` | — |
-| `delayCsec` | `short` | — |
-| `localPalette` | `native_bool` | — |
+| `gif` | `@jo_gif_t` | Состояние вывода GIF с файлом, общей палитрой и размерами анимации. † |
+| `rgba` | `@uchar` | Массив пикселей кадра с чередующимися байтами красного, зелёного, синего и альфа-канала. † |
+| `delayCsec` | `short` | Задержка показа этого кадра в сотых долях секунды. † |
+| `localPalette` | `native_bool` | Истина создаёт палитру для данного кадра без замены палитр последующих кадров. † |
 
 ```c
 extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCsec , bool localPalette )
@@ -79,10 +79,10 @@ image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalett
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `width` | `short` | — |
-| `height` | `short` | — |
-| `repeat` | `short` | — |
-| `palSize` | `int` | — |
+| `width` | `short` | Общая для всех кадров анимации ширина в пикселях. † |
+| `height` | `short` | Общая для всех кадров анимации высота в пикселях. † |
+| `repeat` | `short` | Число повторов анимации; ноль запрашивает бесконечное повторение. † |
+| `palSize` | `int` | Параметр размера палитры в виде степени двойки минус один, например 255 для 256 цветов. † |
 
 **Тип результата LMX:** `jo_gif_t`.
 

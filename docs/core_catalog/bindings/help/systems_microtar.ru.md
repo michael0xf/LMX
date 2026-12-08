@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
+| `tar` | `@mtar_t` | Состояние потока архива TAR с обработчиками ввода-вывода, текущей позицией и ходом обработки данных записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -35,8 +35,6 @@ archive\microtar\mtar_close(input_tar)
 
 Источник: [microtar.h:66](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_close](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L66)
 
 
@@ -47,7 +45,7 @@ archive\microtar\mtar_close(input_tar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
+| `tar` | `@mtar_t` | Состояние потока архива TAR с обработчиками ввода-вывода, текущей позицией и ходом обработки данных записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -67,8 +65,6 @@ archive\microtar\mtar_finalize(input_tar)
 
 Источник: [microtar.h:79](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L79)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_finalize](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L79)
 
 
@@ -79,9 +75,9 @@ archive\microtar\mtar_finalize(input_tar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `name` | `const_char_ptr` | — |
-| `h` | `@mtar_header_t` | — |
+| `tar` | `@mtar_t` | Состояние потока архива TAR с обработчиками ввода-вывода, текущей позицией и ходом обработки данных записи. † |
+| `name` | `const_char_ptr` | Имя записи архива для поиска. † |
+| `h` | `@mtar_header_t` | Принимает имя, тип, права доступа и размер данных найденной либо текущей записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -101,8 +97,6 @@ archive\microtar\mtar_find(input_tar input_name input_h)
 
 Источник: [microtar.h:71](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L71)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_find](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L71)
 
 
@@ -113,7 +107,7 @@ archive\microtar\mtar_find(input_tar input_name input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
+| `tar` | `@mtar_t` | Состояние потока архива TAR с обработчиками ввода-вывода, текущей позицией и ходом обработки данных записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -133,8 +127,6 @@ archive\microtar\mtar_next(input_tar)
 
 Источник: [microtar.h:70](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_next](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L70)
 
 
@@ -145,9 +137,9 @@ archive\microtar\mtar_next(input_tar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
+| `tar` | `@mtar_t` | Состояние потока архива TAR с обработчиками ввода-вывода, текущей позицией и ходом обработки данных записи. † |
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `mode` | `const_char_ptr` | — |
+| `mode` | `const_char_ptr` | Режим открытия файла, выбирающий чтение, запись либо дополнение архива. † |
 
 **Тип результата LMX:** `int`.
 
@@ -177,9 +169,9 @@ archive\microtar\mtar_open(input_tar input_filename input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `ptr` | `@` | — |
-| `size` | `uint` | — |
+| `tar` | `@mtar_t` | Состояние потока архива TAR с обработчиками ввода-вывода, текущей позицией и ходом обработки данных записи. † |
+| `ptr` | `@` | Целевой буфер для байтов текущей записи архива. † |
+| `size` | `uint` | Число байтов данных текущей записи, запрашиваемых для чтения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -199,8 +191,6 @@ archive\microtar\mtar_read_data(input_tar input_ptr input_size)
 
 Источник: [microtar.h:73](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L73)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_read_data](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L73)
 
 
@@ -211,8 +201,8 @@ archive\microtar\mtar_read_data(input_tar input_ptr input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `h` | `@mtar_header_t` | — |
+| `tar` | `@mtar_t` | Состояние потока архива TAR с обработчиками ввода-вывода, текущей позицией и ходом обработки данных записи. † |
+| `h` | `@mtar_header_t` | Принимает имя, тип, права доступа и размер данных найденной либо текущей записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -232,8 +222,6 @@ archive\microtar\mtar_read_header(input_tar input_h)
 
 Источник: [microtar.h:72](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L72)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_read_header](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L72)
 
 
@@ -244,7 +232,7 @@ archive\microtar\mtar_read_header(input_tar input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
+| `tar` | `@mtar_t` | Состояние потока архива TAR с обработчиками ввода-вывода, текущей позицией и ходом обработки данных записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -264,8 +252,6 @@ archive\microtar\mtar_rewind(input_tar)
 
 Источник: [microtar.h:69](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_rewind](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L69)
 
 
@@ -276,8 +262,8 @@ archive\microtar\mtar_rewind(input_tar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `pos` | `uint` | — |
+| `tar` | `@mtar_t` | Состояние потока архива TAR с обработчиками ввода-вывода, текущей позицией и ходом обработки данных записи. † |
+| `pos` | `uint` | Абсолютное байтовое смещение в исходном потоке архива. † |
 
 **Тип результата LMX:** `int`.
 
@@ -297,8 +283,6 @@ archive\microtar\mtar_seek(input_tar input_pos)
 
 Источник: [microtar.h:68](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L68)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_seek](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L68)
 
 
@@ -309,7 +293,7 @@ archive\microtar\mtar_seek(input_tar input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `int` | — |
+| `err` | `int` | Код ошибки Microtar, для которого запрашивается читаемое сообщение. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -329,8 +313,6 @@ archive\microtar\mtar_strerror(input_err)
 
 Источник: [microtar.h:63](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L63)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_strerror](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L63)
 
 
@@ -341,9 +323,9 @@ archive\microtar\mtar_strerror(input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `data` | `const_void_ptr` | — |
-| `size` | `uint` | — |
+| `tar` | `@mtar_t` | Состояние потока архива TAR с обработчиками ввода-вывода, текущей позицией и ходом обработки данных записи. † |
+| `data` | `const_void_ptr` | Байты содержимого записи для добавления в архив. † |
+| `size` | `uint` | Число записываемых байтов содержимого записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -363,8 +345,6 @@ archive\microtar\mtar_write_data(input_tar input_data input_size)
 
 Источник: [microtar.h:78](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L78)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_write_data](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L78)
 
 
@@ -375,8 +355,8 @@ archive\microtar\mtar_write_data(input_tar input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `name` | `const_char_ptr` | — |
+| `tar` | `@mtar_t` | Состояние потока архива TAR с обработчиками ввода-вывода, текущей позицией и ходом обработки данных записи. † |
+| `name` | `const_char_ptr` | Имя пути, сохраняемое для новой записи каталога либо файла. † |
 
 **Тип результата LMX:** `int`.
 
@@ -396,8 +376,6 @@ archive\microtar\mtar_write_dir_header(input_tar input_name)
 
 Источник: [microtar.h:77](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L77)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_write_dir_header](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L77)
 
 
@@ -408,9 +386,9 @@ archive\microtar\mtar_write_dir_header(input_tar input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `name` | `const_char_ptr` | — |
-| `size` | `uint` | — |
+| `tar` | `@mtar_t` | Состояние потока архива TAR с обработчиками ввода-вывода, текущей позицией и ходом обработки данных записи. † |
+| `name` | `const_char_ptr` | Имя пути, сохраняемое для новой записи каталога либо файла. † |
+| `size` | `uint` | Размер содержимого файла в байтах, объявляемый заголовком записи архива. † |
 
 **Тип результата LMX:** `int`.
 
@@ -430,8 +408,6 @@ archive\microtar\mtar_write_file_header(input_tar input_name input_size)
 
 Источник: [microtar.h:76](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L76)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_write_file_header](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L76)
 
 
@@ -442,8 +418,8 @@ archive\microtar\mtar_write_file_header(input_tar input_name input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `h` | `@const_mtar_header_t` | — |
+| `tar` | `@mtar_t` | Состояние потока архива TAR с обработчиками ввода-вывода, текущей позицией и ходом обработки данных записи. † |
+| `h` | `@const_mtar_header_t` | Метаданные записи для кодирования, включая имя, тип, права доступа и размер содержимого. † |
 
 **Тип результата LMX:** `int`.
 
@@ -462,7 +438,5 @@ archive\microtar\mtar_write_header(input_tar input_h)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [microtar.h:75](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L75)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_write_header](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L75)

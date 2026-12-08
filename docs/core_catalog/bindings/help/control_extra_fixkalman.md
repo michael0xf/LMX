@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_8740c90190cacdde"></a>
 ## `kalman_correct`
 
@@ -14,7 +16,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `kf` | `@kalman16_t` | [in] The Kalman Filter structure to correct. |
-| `kfm` | `@kalman16_observation_t` | — |
+| `kfm` | `@kalman16_observation_t` | Measurement model containing observed vector z, observation matrix H and measurement-noise covariance R. † |
 
 **LMX result type:** `HOT_NONNULL_void`.
 
@@ -47,7 +49,7 @@ Source: [fixkalman.c:675](https://github.com/sunsided/libfixkalman/blob/fda184f1
 | Name | LMX type | Meaning |
 |---|---|---|
 | `kf` | `@kalman16_uc_t` | [in] The Kalman Filter structure to correct. |
-| `kfm` | `@kalman16_observation_t` | — |
+| `kfm` | `@kalman16_observation_t` | Measurement model containing observed vector z, observation matrix H and measurement-noise covariance R. † |
 
 **LMX result type:** `HOT_NONNULL_STATIC_INLINE_void`.
 
@@ -779,7 +781,7 @@ Source: [fixkalman.h:177](https://github.com/sunsided/libfixkalman/blob/fda184f1
 | Name | LMX type | Meaning |
 |---|---|---|
 | `kf` | `kalman16_t_ptr_const` | [in] The Kalman Filter structure to predict with. |
-| `lambda` | `fix16_t` | — |
+| `lambda` | `fix16_t` | Uncertainty tuning factor in (0, 1]; prediction divides the propagated covariance by lambda squared. † |
 
 **LMX result type:** `HOT_NONNULL_void`.
 
@@ -815,7 +817,7 @@ Source: [fixkalman.c:575](https://github.com/sunsided/libfixkalman/blob/fda184f1
 | Name | LMX type | Meaning |
 |---|---|---|
 | `kf` | `kalman16_uc_t_ptr_const` | [in] The Kalman Filter structure to predict with. |
-| `lambda` | `fix16_t` | — |
+| `lambda` | `fix16_t` | Uncertainty tuning factor in (0, 1]; prediction divides the propagated covariance by lambda squared. † |
 
 **LMX result type:** `HOT_NONNULL_void`.
 

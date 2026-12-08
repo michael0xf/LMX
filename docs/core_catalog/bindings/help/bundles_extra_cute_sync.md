@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_3b197b4c8378747a"></a>
 ## `cute_atomic_add`
 
@@ -13,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `@cute_atomic_int_t` | — |
-| `addend` | `int` | — |
+| `atomic` | `@cute_atomic_int_t` | Shared integer storage accessed atomically. † |
+| `addend` | `int` | Signed increment added atomically to the shared integer. † |
 
 **LMX result type:** `int`.
 
@@ -46,9 +48,9 @@ Source: [cute_sync.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `@cute_atomic_int_t` | — |
-| `expected` | `int` | — |
-| `value` | `int` | — |
+| `atomic` | `@cute_atomic_int_t` | Shared integer storage accessed atomically. † |
+| `expected` | `int` | Expected old value that must match before the replacement is stored. † |
+| `value` | `int` | Replacement value to store atomically. † |
 
 **LMX result type:** `int`.
 
@@ -80,7 +82,7 @@ Source: [cute_sync.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `@cute_atomic_int_t` | — |
+| `atomic` | `@cute_atomic_int_t` | Shared integer storage accessed atomically. † |
 
 **LMX result type:** `int`.
 
@@ -112,9 +114,9 @@ Source: [cute_sync.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `@@` | — |
-| `expected` | `@` | — |
-| `value` | `@` | — |
+| `atomic` | `@@` | Address of the shared pointer storage accessed atomically. † |
+| `expected` | `@` | Expected old value that must match before the replacement is stored. † |
+| `value` | `@` | Replacement value to store atomically. † |
 
 **LMX result type:** `int`.
 
@@ -146,7 +148,7 @@ Source: [cute_sync.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `@@` | — |
+| `atomic` | `@@` | Address of the shared pointer storage accessed atomically. † |
 
 **LMX result type:** `@`.
 
@@ -178,8 +180,8 @@ Source: [cute_sync.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `@@` | — |
-| `value` | `@` | — |
+| `atomic` | `@@` | Address of the shared pointer storage accessed atomically. † |
+| `value` | `@` | Replacement value to store atomically. † |
 
 **LMX result type:** `@`.
 
@@ -211,8 +213,8 @@ Source: [cute_sync.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `@cute_atomic_int_t` | — |
-| `value` | `int` | — |
+| `atomic` | `@cute_atomic_int_t` | Shared integer storage accessed atomically. † |
+| `value` | `int` | Replacement value to store atomically. † |
 
 **LMX result type:** `int`.
 
@@ -316,7 +318,7 @@ Source: [cute_sync.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cv` | `@cute_cv_t` | — |
+| `cv` | `@cute_cv_t` | Condition variable on which threads wait or are awakened when shared state changes. † |
 
 ```c
 void cute_cv_destroy ( cute_cv_t * cv )
@@ -334,8 +336,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sync.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L121)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Repository: cute_sync](https://github.com/RandyGaul/cute_headers)
 
 
@@ -346,8 +346,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cv` | `@cute_cv_t` | — |
-| `mutex` | `@cute_mutex_t` | — |
+| `cv` | `@cute_cv_t` | Condition variable on which threads wait or are awakened when shared state changes. † |
+| `mutex` | `@cute_mutex_t` | Held mutex released while waiting and reacquired before the wait returns. † |
 
 **LMX result type:** `int`.
 
@@ -379,7 +379,7 @@ Source: [cute_sync.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cv` | `@cute_cv_t` | — |
+| `cv` | `@cute_cv_t` | Condition variable on which threads wait or are awakened when shared state changes. † |
 
 **LMX result type:** `int`.
 
@@ -411,7 +411,7 @@ Source: [cute_sync.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cv` | `@cute_cv_t` | — |
+| `cv` | `@cute_cv_t` | Condition variable on which threads wait or are awakened when shared state changes. † |
 
 **LMX result type:** `int`.
 
@@ -443,7 +443,7 @@ Source: [cute_sync.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | Mutual-exclusion lock protecting access to shared state. † |
 
 **LMX result type:** `int`.
 
@@ -499,7 +499,7 @@ Source: [cute_sync.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | Mutual-exclusion lock protecting access to shared state. † |
 
 ```c
 void cute_mutex_destroy ( cute_mutex_t * mutex )
@@ -516,8 +516,6 @@ os\thread\cute_sync\cute_mutex_destroy(input_mutex)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_sync.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L97)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Repository: cute_sync](https://github.com/RandyGaul/cute_headers)
 
@@ -553,7 +551,7 @@ Source: [cute_sync.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `@cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | Reader-writer lock allowing concurrent readers or a single exclusive writer. † |
 
 ```c
 void cute_read_lock ( cute_rw_lock_t * rw )
@@ -583,7 +581,7 @@ Source: [cute_sync.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `@cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | Reader-writer lock allowing concurrent readers or a single exclusive writer. † |
 
 ```c
 void cute_read_unlock ( cute_rw_lock_t * rw )
@@ -637,7 +635,7 @@ Source: [cute_sync.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `@cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | Reader-writer lock allowing concurrent readers or a single exclusive writer. † |
 
 ```c
 void cute_rw_lock_destroy ( cute_rw_lock_t * rw )
@@ -667,7 +665,7 @@ Source: [cute_sync.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `initial_count` | `int` | — |
+| `initial_count` | `int` | Initial number of available semaphore permits. † |
 
 **LMX result type:** `cute_semaphore_t`.
 
@@ -699,7 +697,7 @@ Source: [cute_sync.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `@cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | Counting semaphore whose permits synchronize access or notify waiting threads. † |
 
 ```c
 void cute_semaphore_destroy ( cute_semaphore_t * semaphore )
@@ -717,8 +715,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sync.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L148)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Semaphore (programming)](https://en.wikipedia.org/wiki/Semaphore_%28programming%29) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Repository: cute_sync](https://github.com/RandyGaul/cute_headers)
 
 
@@ -729,7 +725,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `@cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | Counting semaphore whose permits synchronize access or notify waiting threads. † |
 
 **LMX result type:** `int`.
 
@@ -761,7 +757,7 @@ Source: [cute_sync.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `@cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | Counting semaphore whose permits synchronize access or notify waiting threads. † |
 
 **LMX result type:** `int`.
 
@@ -793,7 +789,7 @@ Source: [cute_sync.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `@cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | Counting semaphore whose permits synchronize access or notify waiting threads. † |
 
 **LMX result type:** `int`.
 
@@ -813,8 +809,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sync.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L147)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Semaphore (programming)](https://en.wikipedia.org/wiki/Semaphore_%28programming%29) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Repository: cute_sync](https://github.com/RandyGaul/cute_headers)
 
 
@@ -825,7 +819,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `@cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | Counting semaphore whose permits synchronize access or notify waiting threads. † |
 
 **LMX result type:** `int`.
 
@@ -857,9 +851,9 @@ Source: [cute_sync.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `cute_thread_fn` | — |
-| `name` | `const_char_ptr` | — |
-| `udata` | `@` | — |
+| `func` | `cute_thread_fn` | Entry function executed by the new thread with the supplied user context. † |
+| `name` | `const_char_ptr` | Diagnostic name assigned to the new thread where supported. † |
+| `udata` | `@` | Application context passed to the thread entry function. † |
 
 **LMX result type:** `@cute_thread_t`.
 
@@ -879,8 +873,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_sync.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L150)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Repository: cute_sync](https://github.com/RandyGaul/cute_headers)
 
 
@@ -891,7 +883,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thread` | `@cute_thread_t` | — |
+| `thread` | `@cute_thread_t` | Thread handle identifying the running or completed worker whose state is inspected or joined. † |
 
 ```c
 void cute_thread_detach ( cute_thread_t * thread )
@@ -921,7 +913,7 @@ Source: [cute_sync.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thread` | `@cute_thread_t` | — |
+| `thread` | `@cute_thread_t` | Thread handle identifying the running or completed worker whose state is inspected or joined. † |
 
 **LMX result type:** `cute_thread_id_t`.
 
@@ -940,8 +932,6 @@ os\thread\cute_sync\cute_thread_get_id(input_thread)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_sync.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L160)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Repository: cute_sync](https://github.com/RandyGaul/cute_headers)
 
@@ -977,7 +967,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thread` | `@cute_thread_t` | — |
+| `thread` | `@cute_thread_t` | Thread handle identifying the running or completed worker whose state is inspected or joined. † |
 
 **LMX result type:** `int`.
 
@@ -1009,9 +999,9 @@ Source: [cute_sync.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@cute_threadpool_t` | — |
-| `func` | `cute_threadpool_add_task_func_callback` | — |
-| `param` | `@` | — |
+| `pool` | `@cute_threadpool_t` | Worker pool holding queued tasks and the threads that execute them. † |
+| `func` | `cute_threadpool_add_task_func_callback` | Work function invoked by a pool worker with the supplied task parameter. † |
+| `param` | `@` | Application data passed to the queued task function when it runs. † |
 
 ```c
 void cute_threadpool_add_task ( cute_threadpool_t * pool , void ( * func ) ( void * ) , void * param )
@@ -1041,8 +1031,8 @@ Source: [cute_sync.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thread_count` | `int` | — |
-| `mem_ctx` | `@` | — |
+| `thread_count` | `int` | Number of worker threads to create in the pool. † |
+| `mem_ctx` | `@` | Application allocator context used for the pool's dynamic storage; null selects no custom context. † |
 
 **LMX result type:** `@cute_threadpool_t`.
 
@@ -1080,7 +1070,7 @@ Source: [cute_sync.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@cute_threadpool_t` | — |
+| `pool` | `@cute_threadpool_t` | Worker pool holding queued tasks and the threads that execute them. † |
 
 ```c
 void cute_threadpool_destroy ( cute_threadpool_t * pool )
@@ -1110,7 +1100,7 @@ Source: [cute_sync.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@cute_threadpool_t` | — |
+| `pool` | `@cute_threadpool_t` | Worker pool holding queued tasks and the threads that execute them. † |
 
 ```c
 void cute_threadpool_kick ( cute_threadpool_t * pool )
@@ -1140,7 +1130,7 @@ Source: [cute_sync.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@cute_threadpool_t` | — |
+| `pool` | `@cute_threadpool_t` | Worker pool holding queued tasks and the threads that execute them. † |
 
 ```c
 void cute_threadpool_kick_and_wait ( cute_threadpool_t * pool )
@@ -1170,7 +1160,7 @@ Source: [cute_sync.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | Mutual-exclusion lock protecting access to shared state. † |
 
 **LMX result type:** `int`.
 
@@ -1202,7 +1192,7 @@ Source: [cute_sync.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | Mutual-exclusion lock protecting access to shared state. † |
 
 **LMX result type:** `int`.
 
@@ -1234,7 +1224,7 @@ Source: [cute_sync.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `@cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | Reader-writer lock allowing concurrent readers or a single exclusive writer. † |
 
 ```c
 void cute_write_lock ( cute_rw_lock_t * rw )
@@ -1267,7 +1257,7 @@ Source: [cute_sync.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `@cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | Reader-writer lock allowing concurrent readers or a single exclusive writer. † |
 
 ```c
 void cute_write_unlock ( cute_rw_lock_t * rw )

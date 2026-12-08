@@ -16,9 +16,9 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | Место для результата операции. † |
-| `a` | `const_float_ptr` | — |
-| `b` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `a` | `const_float_ptr` | Первый или единственный входной массив float для поэлементной операции. † |
+| `b` | `const_float_ptr` | Второй входной массив float; вычитание и деление вычисляют a минус b и a, делённое на b. † |
+| `n` | `int` | Число обрабатываемых элементов float. † |
 
 ```c
 static void ew_add ( float * out , const float * a , const float * b , int n )
@@ -53,8 +53,8 @@ tensor\utensil\ew_add(input_out input_a input_b input_n)
 |---|---|---|
 | `a` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `b` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `kern` | `const_char_ptr` | — |
-| `fn` | `ew_binary_fn_callback` | — |
+| `kern` | `const_char_ptr` | Имя вычислительного ядра Metal для реализации поэлементной операции на GPU. † |
+| `fn` | `ew_binary_fn_callback` | Функция CPU, получающая выход, входной массив или массивы и число элементов. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -90,9 +90,9 @@ tensor\utensil\ew_binary(input_a input_b input_kern input_fn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | Место для результата операции. † |
-| `a` | `const_float_ptr` | — |
-| `b` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `a` | `const_float_ptr` | Первый или единственный входной массив float для поэлементной операции. † |
+| `b` | `const_float_ptr` | Второй входной массив float; вычитание и деление вычисляют a минус b и a, делённое на b. † |
+| `n` | `int` | Число обрабатываемых элементов float. † |
 
 ```c
 static void ew_div ( float * out , const float * a , const float * b , int n )
@@ -125,9 +125,9 @@ tensor\utensil\ew_div(input_out input_a input_b input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Массив назначения для поэлементно преобразованных значений. † |
+| `a` | `const_float_ptr` | Первый или единственный входной массив float для поэлементной операции. † |
+| `n` | `int` | Число обрабатываемых элементов float. † |
 
 ```c
 static void ew_exp ( float * out , const float * a , int n )
@@ -150,8 +150,6 @@ tensor\utensil\ew_exp(input_out input_a input_n)
 
 Источник: [utensil.h:1134](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1134)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: exp (связанная операция C)](https://devdocs.io/c/numeric/math/exp) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ew_exp](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1134)
 
 
@@ -162,9 +160,9 @@ tensor\utensil\ew_exp(input_out input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Массив назначения для поэлементно преобразованных значений. † |
+| `a` | `const_float_ptr` | Первый или единственный входной массив float для поэлементной операции. † |
+| `n` | `int` | Число обрабатываемых элементов float. † |
 
 ```c
 static void ew_hardsigmoid ( float * out , const float * a , int n )
@@ -187,8 +185,6 @@ tensor\utensil\ew_hardsigmoid(input_out input_a input_n)
 
 Источник: [utensil.h:1149](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1149)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ew_hardsigmoid](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1149)
 
 
@@ -199,9 +195,9 @@ tensor\utensil\ew_hardsigmoid(input_out input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Массив назначения для поэлементно преобразованных значений. † |
+| `a` | `const_float_ptr` | Первый или единственный входной массив float для поэлементной операции. † |
+| `n` | `int` | Число обрабатываемых элементов float. † |
 
 ```c
 static void ew_hardswish ( float * out , const float * a , int n )
@@ -224,8 +220,6 @@ tensor\utensil\ew_hardswish(input_out input_a input_n)
 
 Источник: [utensil.h:1152](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1152)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ew_hardswish](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1152)
 
 
@@ -237,9 +231,9 @@ tensor\utensil\ew_hardswish(input_out input_a input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | Место для результата операции. † |
-| `a` | `const_float_ptr` | — |
-| `b` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `a` | `const_float_ptr` | Первый или единственный входной массив float для поэлементной операции. † |
+| `b` | `const_float_ptr` | Второй входной массив float; вычитание и деление вычисляют a минус b и a, делённое на b. † |
+| `n` | `int` | Число обрабатываемых элементов float. † |
 
 ```c
 static void ew_mul ( float * out , const float * a , const float * b , int n )
@@ -272,9 +266,9 @@ tensor\utensil\ew_mul(input_out input_a input_b input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Массив назначения для поэлементно преобразованных значений. † |
+| `a` | `const_float_ptr` | Первый или единственный входной массив float для поэлементной операции. † |
+| `n` | `int` | Число обрабатываемых элементов float. † |
 
 ```c
 static void ew_neg ( float * out , const float * a , int n )
@@ -297,8 +291,6 @@ tensor\utensil\ew_neg(input_out input_a input_n)
 
 Источник: [utensil.h:1131](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1131)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ew_neg](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1131)
 
 
@@ -309,9 +301,9 @@ tensor\utensil\ew_neg(input_out input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Массив назначения для поэлементно преобразованных значений. † |
+| `a` | `const_float_ptr` | Первый или единственный входной массив float для поэлементной операции. † |
+| `n` | `int` | Число обрабатываемых элементов float. † |
 
 ```c
 static void ew_relu ( float * out , const float * a , int n )
@@ -334,8 +326,6 @@ tensor\utensil\ew_relu(input_out input_a input_n)
 
 Источник: [utensil.h:1143](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1143)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ew_relu](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1143)
 
 
@@ -346,9 +336,9 @@ tensor\utensil\ew_relu(input_out input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Массив назначения для поэлементно преобразованных значений. † |
+| `a` | `const_float_ptr` | Первый или единственный входной массив float для поэлементной операции. † |
+| `n` | `int` | Число обрабатываемых элементов float. † |
 
 ```c
 static void ew_relu6 ( float * out , const float * a , int n )
@@ -371,8 +361,6 @@ tensor\utensil\ew_relu6(input_out input_a input_n)
 
 Источник: [utensil.h:1146](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1146)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ew_relu6](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1146)
 
 
@@ -383,9 +371,9 @@ tensor\utensil\ew_relu6(input_out input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Массив назначения для поэлементно преобразованных значений. † |
+| `a` | `const_float_ptr` | Первый или единственный входной массив float для поэлементной операции. † |
+| `n` | `int` | Число обрабатываемых элементов float. † |
 
 ```c
 static void ew_sigmoid ( float * out , const float * a , int n )
@@ -408,8 +396,6 @@ tensor\utensil\ew_sigmoid(input_out input_a input_n)
 
 Источник: [utensil.h:1137](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1137)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ew_sigmoid](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1137)
 
 
@@ -421,9 +407,9 @@ tensor\utensil\ew_sigmoid(input_out input_a input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | Место для результата операции. † |
-| `a` | `const_float_ptr` | — |
-| `b` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `a` | `const_float_ptr` | Первый или единственный входной массив float для поэлементной операции. † |
+| `b` | `const_float_ptr` | Второй входной массив float; вычитание и деление вычисляют a минус b и a, делённое на b. † |
+| `n` | `int` | Число обрабатываемых элементов float. † |
 
 ```c
 static void ew_sub ( float * out , const float * a , const float * b , int n )
@@ -456,9 +442,9 @@ tensor\utensil\ew_sub(input_out input_a input_b input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@float` | — |
-| `a` | `const_float_ptr` | — |
-| `n` | `int` | — |
+| `out` | `@float` | Массив назначения для поэлементно преобразованных значений. † |
+| `a` | `const_float_ptr` | Первый или единственный входной массив float для поэлементной операции. † |
+| `n` | `int` | Число обрабатываемых элементов float. † |
 
 ```c
 static void ew_tanh ( float * out , const float * a , int n )
@@ -481,8 +467,6 @@ tensor\utensil\ew_tanh(input_out input_a input_n)
 
 Источник: [utensil.h:1140](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1140)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ew_tanh](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1140)
 
 
@@ -494,8 +478,8 @@ tensor\utensil\ew_tanh(input_out input_a input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `a` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `kern` | `const_char_ptr` | — |
-| `fn` | `ew_unary_fn_callback` | — |
+| `kern` | `const_char_ptr` | Имя вычислительного ядра Metal для реализации поэлементной операции на GPU. † |
+| `fn` | `ew_unary_fn_callback` | Функция CPU, получающая выход, входной массив или массивы и число элементов. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -530,14 +514,14 @@ tensor\utensil\ew_unary(input_a input_kern input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_float_ptr` | — |
-| `b` | `const_float_ptr` | — |
-| `c` | `@float` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `k` | `int` | — |
-| `ta` | `native_bool` | — |
-| `tb` | `native_bool` | — |
+| `a` | `const_float_ptr` | Левая матрица в C = op(A) × op(B). † |
+| `b` | `const_float_ptr` | Правая матрица в C = op(A) × op(B). † |
+| `c` | `@float` | Матрица назначения для произведения. † |
+| `m` | `int` | Число строк выходной матрицы. † |
+| `n` | `int` | Число столбцов выходной матрицы. † |
+| `k` | `int` | Общее внутреннее измерение произведения матриц. † |
+| `ta` | `native_bool` | Использовать транспонированную форму левой матрицы. † |
+| `tb` | `native_bool` | Использовать транспонированную форму правой матрицы. † |
 
 ```c
 static void gemm ( const float * a , const float * b , float * c , int m , int n , int k , bool ta , bool tb )
@@ -560,8 +544,6 @@ tensor\utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta inp
 
 Источник: [utensil.h:1235](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1235)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: gemm](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1235)
 
 
@@ -573,12 +555,12 @@ tensor\utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `params` | `@@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `n` | `int` | — |
-| `lr` | `float` | — |
-| `beta1` | `float` | — |
-| `beta2` | `float` | — |
-| `eps` | `float` | — |
-| `wd` | `float` | — |
+| `n` | `int` | Число тензоров параметров, подключённых к оптимизатору. † |
+| `lr` | `float` | Размер шага, масштабирующий обновления параметров оптимизатором. † |
+| `beta1` | `float` | Коэффициент экспоненциального усреднения первого момента градиента. † |
+| `beta2` | `float` | Коэффициент экспоненциального усреднения второго момента квадрата градиента. † |
+| `eps` | `float` | Стабилизирующее слагаемое знаменателя адаптивного обновления. † |
+| `wd` | `float` | Коэффициент независимого затухания весов в обновлении AdamW. † |
 
 **Тип результата LMX:** `ut_adam`.
 
@@ -613,7 +595,7 @@ tensor\utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_bet
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `o` | `@ut_adam` | — |
+| `o` | `@ut_adam` | Оптимизатор Adam с параметрами, аккумуляторами градиентов, первыми/вторыми моментами, настройками обучения и счётчиком шагов. † |
 
 ```c
 void ut_adam_free ( ut_adam * o )
@@ -636,8 +618,6 @@ tensor\utensil\ut_adam_free(input_o)
 
 Источник: [utensil.h:2924](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2924)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_adam_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2924)
 
 
@@ -648,8 +628,8 @@ tensor\utensil\ut_adam_free(input_o)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `o` | `@ut_adam` | — |
-| `clip` | `float` | — |
+| `o` | `@ut_adam` | Оптимизатор Adam с параметрами, аккумуляторами градиентов, первыми/вторыми моментами, настройками обучения и счётчиком шагов. † |
+| `clip` | `float` | Предел абсолютной величины каждого элемента градиента перед обновлением параметров. † |
 
 ```c
 void ut_adam_step ( ut_adam * o , float clip )
@@ -671,8 +651,6 @@ tensor\utensil\ut_adam_step(input_o input_clip)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [utensil.h:2898](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2898)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_adam_step](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2898)
 
@@ -721,8 +699,8 @@ tensor\utensil\ut_add(input_a input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ndim` | `int` | Количество элементов `dim`. † |
-| `dim` | `const_int_ptr` | — |
-| `dev` | `ut_dev` | — |
+| `dim` | `const_int_ptr` | Массив длин измерений тензора. † |
+| `dev` | `ut_dev` | Устройство вычислений и хранения: CPU либо GPU Metal. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -758,10 +736,10 @@ tensor\utensil\ut_alloc(input_ndim input_dim input_dev)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `x` | `@ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], среднее значение для каждого окна kh x kw на канал |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
+| `kh` | `int` | Высота ядра свёртки или усреднения в пространственных элементах. † |
+| `kw` | `int` | Ширина ядра свёртки или усреднения в пространственных элементах. † |
+| `stride` | `int` | Пространственный шаг между соседними окнами. † |
+| `pad` | `int` | Ширина симметричного нулевого дополнения с каждой пространственной стороны. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -799,14 +777,14 @@ tensor\utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `grad_out` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `N` | `int` | — |
-| `C` | `int` | — |
-| `H` | `int` | — |
-| `W` | `int` | — |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
+| `N` | `int` | Число элементов пакета. † |
+| `C` | `int` | Число входных каналов. † |
+| `H` | `int` | Высота входного изображения в пространственных элементах. † |
+| `W` | `int` | Ширина входного изображения в пространственных элементах. † |
+| `kh` | `int` | Высота ядра свёртки или усреднения в пространственных элементах. † |
+| `kw` | `int` | Ширина ядра свёртки или усреднения в пространственных элементах. † |
+| `stride` | `int` | Пространственный шаг между соседними окнами. † |
+| `pad` | `int` | Ширина симметричного нулевого дополнения с каждой пространственной стороны. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -841,8 +819,8 @@ tensor\utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `int` | — |
-| `dev` | `ut_dev` | — |
+| `c` | `int` | Число независимо обрабатываемых каналов слоя. † |
+| `dev` | `ut_dev` | Устройство вычислений и хранения: CPU либо GPU Metal. † |
 
 **Тип результата LMX:** `ut_batchnorm2d`.
 
@@ -867,8 +845,6 @@ tensor\utensil\ut_batchnorm2d_alloc(input_c input_dev)
 
 Источник: [utensil.h:2373](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2373)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_batchnorm2d_alloc](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2373)
 
 
@@ -879,8 +855,8 @@ tensor\utensil\ut_batchnorm2d_alloc(input_c input_dev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_batchnorm2d` | — |
-| `cache` | `@ut_batchnorm2d_cache` | — |
+| `l` | `@ut_batchnorm2d` | Параметры нормализации каналов: масштаб, смещение, накопленные среднее/дисперсия, epsilon и momentum. † |
+| `cache` | `@ut_batchnorm2d_cache` | Нормализованные значения каналов и обратные стандартные отклонения для обратного распространения. † |
 | `grad_out` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `dW` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `db` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
@@ -906,7 +882,7 @@ tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2497](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2497)
+Источник: [utensil.h:2497](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2497) · [utensil.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L112) · [utensil.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L103)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_batchnorm2d_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2497)
 
@@ -918,7 +894,7 @@ tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@ut_batchnorm2d_cache` | — |
+| `c` | `@ut_batchnorm2d_cache` | Нормализованные значения каналов и обратные стандартные отклонения для обратного распространения. † |
 
 ```c
 void ut_batchnorm2d_cache_free ( ut_batchnorm2d_cache * c )
@@ -939,9 +915,7 @@ tensor\utensil\ut_batchnorm2d_cache_free(input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2573](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2573)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:2573](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2573) · [utensil.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L112)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_batchnorm2d_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2573)
 
@@ -953,10 +927,10 @@ tensor\utensil\ut_batchnorm2d_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_batchnorm2d` | — |
+| `l` | `@ut_batchnorm2d` | Параметры нормализации каналов: масштаб, смещение, накопленные среднее/дисперсия, epsilon и momentum. † |
 | `x` | `@ut_tensor` | [N,C,H,W] — нормализует каждый канал по N,H,W. Training=true использует пакетный режим |
-| `training` | `native_bool` | — |
-| `cache` | `@ut_batchnorm2d_cache` | — |
+| `training` | `native_bool` | При true используются статистики текущего пакета и обновляются накопленные; иначе используются сохранённые статистики. † |
+| `cache` | `@ut_batchnorm2d_cache` | Нормализованные значения каналов и обратные стандартные отклонения для обратного распространения. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -981,7 +955,7 @@ tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2389](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2389) · [utensil.h:2392](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2392)
+Источник: [utensil.h:2389](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2389) · [utensil.h:2392](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2392) · [utensil.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L112) · [utensil.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L103)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_batchnorm2d_forward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2392)
 
@@ -993,7 +967,7 @@ tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_batchnorm2d` | — |
+| `l` | `@ut_batchnorm2d` | Параметры нормализации каналов: масштаб, смещение, накопленные среднее/дисперсия, epsilon и momentum. † |
 
 ```c
 void ut_batchnorm2d_free ( ut_batchnorm2d * l )
@@ -1014,9 +988,7 @@ tensor\utensil\ut_batchnorm2d_free(input_l)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2577](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2577)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:2577](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2577) · [utensil.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L103)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_batchnorm2d_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2577)
 
@@ -1064,14 +1036,14 @@ tensor\utensil\ut_clone(input_t)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `col` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `N` | `int` | — |
-| `C` | `int` | — |
-| `H` | `int` | — |
-| `W` | `int` | — |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
+| `N` | `int` | Число элементов пакета. † |
+| `C` | `int` | Число входных каналов. † |
+| `H` | `int` | Высота входного изображения в пространственных элементах. † |
+| `W` | `int` | Ширина входного изображения в пространственных элементах. † |
+| `kh` | `int` | Высота ядра свёртки или усреднения в пространственных элементах. † |
+| `kw` | `int` | Ширина ядра свёртки или усреднения в пространственных элементах. † |
+| `stride` | `int` | Пространственный шаг между соседними окнами. † |
+| `pad` | `int` | Ширина симметричного нулевого дополнения с каждой пространственной стороны. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -1106,13 +1078,13 @@ tensor\utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in_c` | `int` | — |
-| `out_c` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
-| `bias` | `native_bool` | — |
-| `dev` | `ut_dev` | — |
+| `in_c` | `int` | Число каналов на входе свёртки. † |
+| `out_c` | `int` | Число обучаемых фильтров и выходных каналов. † |
+| `kw` | `int` | Ширина ядра свёртки или усреднения в пространственных элементах. † |
+| `stride` | `int` | Пространственный шаг между соседними окнами. † |
+| `pad` | `int` | Ширина симметричного нулевого дополнения с каждой пространственной стороны. † |
+| `bias` | `native_bool` | Нужно ли выделять обучаемое слагаемое смещения. † |
+| `dev` | `ut_dev` | Устройство вычислений и хранения: CPU либо GPU Metal. † |
 
 **Тип результата LMX:** `ut_conv1d`.
 
@@ -1137,8 +1109,6 @@ tensor\utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride inpu
 
 Источник: [utensil.h:1676](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1676)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_conv1d_alloc](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1676)
 
 
@@ -1149,8 +1119,8 @@ tensor\utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_conv1d` | — |
-| `cache` | `@ut_conv1d_cache` | — |
+| `l` | `@ut_conv1d` | Одномерный свёрточный слой с весами ядра, смещением, каналами, шагом и дополнением. † |
+| `cache` | `@ut_conv1d_cache` | Сохранённые вход и его разложение в столбцы для обратного распространения свёртки. † |
 | `grad_out` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `dW` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `db` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
@@ -1176,7 +1146,7 @@ tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1723](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1723)
+Источник: [utensil.h:1723](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1723) · [utensil.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L57) · [utensil.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L51)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_conv1d_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1723)
 
@@ -1188,7 +1158,7 @@ tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@ut_conv1d_cache` | — |
+| `c` | `@ut_conv1d_cache` | Сохранённые вход и его разложение в столбцы для обратного распространения свёртки. † |
 
 ```c
 void ut_conv1d_cache_free ( ut_conv1d_cache * c )
@@ -1209,9 +1179,7 @@ tensor\utensil\ut_conv1d_cache_free(input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1768](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1768)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:1768](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1768) · [utensil.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L57)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_conv1d_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1768)
 
@@ -1223,9 +1191,9 @@ tensor\utensil\ut_conv1d_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_conv1d` | — |
+| `l` | `@ut_conv1d` | Одномерный свёрточный слой с весами ядра, смещением, каналами, шагом и дополнением. † |
 | `x` | `@ut_tensor` | [N, C, L] — рассматривать как [N, C, 1, L] для conv2d im2col |
-| `cache` | `@ut_conv1d_cache` | — |
+| `cache` | `@ut_conv1d_cache` | Сохранённые вход и его разложение в столбцы для обратного распространения свёртки. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -1248,7 +1216,7 @@ tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1684) · [utensil.h:1685](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1685)
+Источник: [utensil.h:1684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1684) · [utensil.h:1685](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1685) · [utensil.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L57) · [utensil.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L51)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_conv1d_forward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1685)
 
@@ -1260,7 +1228,7 @@ tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_conv1d` | — |
+| `l` | `@ut_conv1d` | Одномерный свёрточный слой с весами ядра, смещением, каналами, шагом и дополнением. † |
 
 ```c
 void ut_conv1d_free ( ut_conv1d * l )
@@ -1281,9 +1249,7 @@ tensor\utensil\ut_conv1d_free(input_l)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1772](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1772)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:1772](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1772) · [utensil.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L51)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_conv1d_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1772)
 
@@ -1295,14 +1261,14 @@ tensor\utensil\ut_conv1d_free(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in_c` | `int` | — |
-| `out_c` | `int` | — |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
-| `bias` | `native_bool` | — |
-| `dev` | `ut_dev` | — |
+| `in_c` | `int` | Число каналов на входе свёртки. † |
+| `out_c` | `int` | Число обучаемых фильтров и выходных каналов. † |
+| `kh` | `int` | Высота ядра свёртки или усреднения в пространственных элементах. † |
+| `kw` | `int` | Ширина ядра свёртки или усреднения в пространственных элементах. † |
+| `stride` | `int` | Пространственный шаг между соседними окнами. † |
+| `pad` | `int` | Ширина симметричного нулевого дополнения с каждой пространственной стороны. † |
+| `bias` | `native_bool` | Нужно ли выделять обучаемое слагаемое смещения. † |
+| `dev` | `ut_dev` | Устройство вычислений и хранения: CPU либо GPU Metal. † |
 
 **Тип результата LMX:** `ut_conv2d`.
 
@@ -1327,8 +1293,6 @@ tensor\utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_st
 
 Источник: [utensil.h:2023](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2023)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_conv2d_alloc](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2023)
 
 
@@ -1339,8 +1303,8 @@ tensor\utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_st
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_conv2d` | — |
-| `cache` | `@ut_conv2d_cache` | — |
+| `l` | `@ut_conv2d` | Двумерный свёрточный слой с весами ядра, смещением, пространственными размерами, шагом и дополнением. † |
+| `cache` | `@ut_conv2d_cache` | Сохранённые вход и его разложение в столбцы для обратного распространения свёртки. † |
 | `grad_out` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `dW` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `db` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
@@ -1366,7 +1330,7 @@ tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2110](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2110)
+Источник: [utensil.h:2110](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2110) · [utensil.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L88) · [utensil.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L81)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_conv2d_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2110)
 
@@ -1378,7 +1342,7 @@ tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@ut_conv2d_cache` | — |
+| `c` | `@ut_conv2d_cache` | Сохранённые вход и его разложение в столбцы для обратного распространения свёртки. † |
 
 ```c
 void ut_conv2d_cache_free ( ut_conv2d_cache * c )
@@ -1399,9 +1363,7 @@ tensor\utensil\ut_conv2d_cache_free(input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2196](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2196)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:2196](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2196) · [utensil.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L88)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_conv2d_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2196)
 
@@ -1413,9 +1375,9 @@ tensor\utensil\ut_conv2d_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_conv2d` | — |
+| `l` | `@ut_conv2d` | Двумерный свёрточный слой с весами ядра, смещением, пространственными размерами, шагом и дополнением. † |
 | `x` | `@ut_tensor` | [Н, in_c, Ч, Ш] |
-| `cache` | `@ut_conv2d_cache` | — |
+| `cache` | `@ut_conv2d_cache` | Сохранённые вход и его разложение в столбцы для обратного распространения свёртки. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -1438,7 +1400,7 @@ tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2032](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2032) · [utensil.h:2033](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2033)
+Источник: [utensil.h:2032](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2032) · [utensil.h:2033](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2033) · [utensil.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L88) · [utensil.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L81)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_conv2d_forward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2033)
 
@@ -1450,7 +1412,7 @@ tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_conv2d` | — |
+| `l` | `@ut_conv2d` | Двумерный свёрточный слой с весами ядра, смещением, пространственными размерами, шагом и дополнением. † |
 
 ```c
 void ut_conv2d_free ( ut_conv2d * l )
@@ -1471,9 +1433,7 @@ tensor\utensil\ut_conv2d_free(input_l)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2201](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2201)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:2201](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2201) · [utensil.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L81)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_conv2d_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2201)
 
@@ -1486,7 +1446,7 @@ tensor\utensil\ut_conv2d_free(input_l)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `logits` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `labels` | `const_int_ptr` | — |
+| `labels` | `const_int_ptr` | Целочисленный индекс целевого класса для каждого элемента пакета. † |
 | `grad_in` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 
 **Тип результата LMX:** `float`.
@@ -1558,13 +1518,13 @@ tensor\utensil\ut_div(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `int` | — |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
-| `bias` | `native_bool` | — |
-| `dev` | `ut_dev` | — |
+| `c` | `int` | Число независимо обрабатываемых каналов слоя. † |
+| `kh` | `int` | Высота ядра свёртки или усреднения в пространственных элементах. † |
+| `kw` | `int` | Ширина ядра свёртки или усреднения в пространственных элементах. † |
+| `stride` | `int` | Пространственный шаг между соседними окнами. † |
+| `pad` | `int` | Ширина симметричного нулевого дополнения с каждой пространственной стороны. † |
+| `bias` | `native_bool` | Нужно ли выделять обучаемое слагаемое смещения. † |
+| `dev` | `ut_dev` | Устройство вычислений и хранения: CPU либо GPU Metal. † |
 
 **Тип результата LMX:** `ut_dwconv2d`.
 
@@ -1589,8 +1549,6 @@ tensor\utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pa
 
 Источник: [utensil.h:2213](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2213)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_dwconv2d_alloc](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2213)
 
 
@@ -1601,8 +1559,8 @@ tensor\utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_dwconv2d` | — |
-| `cache` | `@ut_dwconv2d_cache` | — |
+| `l` | `@ut_dwconv2d` | Глубинная свёртка с отдельным пространственным фильтром и смещением каждого канала. † |
+| `cache` | `@ut_dwconv2d_cache` | Сохранённый вход прямого прохода для градиентов глубинной свёртки. † |
 | `grad_out` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `dW` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `db` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
@@ -1628,7 +1586,7 @@ tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2283](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2283)
+Источник: [utensil.h:2283](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2283) · [utensil.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L99) · [utensil.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L93)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_dwconv2d_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2283)
 
@@ -1640,7 +1598,7 @@ tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@ut_dwconv2d_cache` | — |
+| `c` | `@ut_dwconv2d_cache` | Сохранённый вход прямого прохода для градиентов глубинной свёртки. † |
 
 ```c
 void ut_dwconv2d_cache_free ( ut_dwconv2d_cache * c )
@@ -1661,9 +1619,7 @@ tensor\utensil\ut_dwconv2d_cache_free(input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2361](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2361)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:2361](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2361) · [utensil.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L99)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_dwconv2d_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2361)
 
@@ -1675,9 +1631,9 @@ tensor\utensil\ut_dwconv2d_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_dwconv2d` | — |
+| `l` | `@ut_dwconv2d` | Глубинная свёртка с отдельным пространственным фильтром и смещением каждого канала. † |
 | `x` | `@ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], каждый канал свернут со своим собственным kh x kw |
-| `cache` | `@ut_dwconv2d_cache` | — |
+| `cache` | `@ut_dwconv2d_cache` | Сохранённый вход прямого прохода для градиентов глубинной свёртки. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -1702,7 +1658,7 @@ tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2221](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2221) · [utensil.h:2224](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2224)
+Источник: [utensil.h:2221](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2221) · [utensil.h:2224](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2224) · [utensil.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L99) · [utensil.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L93)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_dwconv2d_forward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2224)
 
@@ -1714,7 +1670,7 @@ tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_dwconv2d` | — |
+| `l` | `@ut_dwconv2d` | Глубинная свёртка с отдельным пространственным фильтром и смещением каждого канала. † |
 
 ```c
 void ut_dwconv2d_free ( ut_dwconv2d * l )
@@ -1735,9 +1691,7 @@ tensor\utensil\ut_dwconv2d_free(input_l)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2365](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2365)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:2365](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2365) · [utensil.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L93)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_dwconv2d_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2365)
 
@@ -1818,9 +1772,9 @@ tensor\utensil\ut_free(input_t)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ndim` | `int` | Количество элементов `dim`. † |
-| `dim` | `const_int_ptr` | — |
-| `data` | `const_float_ptr` | — |
-| `dev` | `ut_dev` | — |
+| `dim` | `const_int_ptr` | Массив длин измерений тензора. † |
+| `data` | `const_float_ptr` | Значения float для копирования в новый тензор. † |
+| `dev` | `ut_dev` | Устройство вычислений и хранения: CPU либо GPU Metal. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -1895,8 +1849,8 @@ tensor\utensil\ut_global_avgpool2d(input_x)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `grad_out` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `H` | `int` | — |
-| `W` | `int` | — |
+| `H` | `int` | Высота входного изображения в пространственных элементах. † |
+| `W` | `int` | Ширина входного изображения в пространственных элементах. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -2002,10 +1956,10 @@ tensor\utensil\ut_hardswish(input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `x` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
+| `kh` | `int` | Высота ядра свёртки или усреднения в пространственных элементах. † |
+| `kw` | `int` | Ширина ядра свёртки или усреднения в пространственных элементах. † |
+| `stride` | `int` | Пространственный шаг между соседними окнами. † |
+| `pad` | `int` | Ширина симметричного нулевого дополнения с каждой пространственной стороны. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -2040,8 +1994,8 @@ tensor\utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `ut_shape` | — |
-| `idx` | `const_int_ptr` | — |
+| `s` | `ut_shape` | Форма и шаги для преобразования многомерных координат в линейный индекс. † |
+| `idx` | `const_int_ptr` | Координатный индекс по каждому измерению тензора. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2066,8 +2020,6 @@ tensor\utensil\ut_index(input_s input_idx)
 
 Источник: [utensil.h:938](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L938)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_index](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L938)
 
 
@@ -2078,8 +2030,8 @@ tensor\utensil\ut_index(input_s input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `int` | — |
-| `dev` | `ut_dev` | — |
+| `d` | `int` | Длина последнего измерения, независимо нормализуемого в каждой строке. † |
+| `dev` | `ut_dev` | Устройство вычислений и хранения: CPU либо GPU Metal. † |
 
 **Тип результата LMX:** `ut_layernorm`.
 
@@ -2104,8 +2056,6 @@ tensor\utensil\ut_layernorm_alloc(input_d input_dev)
 
 Источник: [utensil.h:1430](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1430)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_layernorm_alloc](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1430)
 
 
@@ -2116,8 +2066,8 @@ tensor\utensil\ut_layernorm_alloc(input_d input_dev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_layernorm` | — |
-| `cache` | `@ut_layernorm_cache` | — |
+| `l` | `@ut_layernorm` | Параметры нормализации слоя: масштаб, смещение, длина измерения и стабилизирующая epsilon. † |
+| `cache` | `@ut_layernorm_cache` | Нормализованные значения, средние и обратные стандартные отклонения для обратного распространения. † |
 | `grad_out` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `dW` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `db` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
@@ -2143,7 +2093,7 @@ tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1526](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1526)
+Источник: [utensil.h:1526](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1526) · [utensil.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L45) · [utensil.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L38)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_layernorm_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1526)
 
@@ -2155,7 +2105,7 @@ tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@ut_layernorm_cache` | — |
+| `c` | `@ut_layernorm_cache` | Нормализованные значения, средние и обратные стандартные отклонения для обратного распространения. † |
 
 ```c
 void ut_layernorm_cache_free ( ut_layernorm_cache * c )
@@ -2176,9 +2126,7 @@ tensor\utensil\ut_layernorm_cache_free(input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1585](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1585)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:1585](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1585) · [utensil.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L45)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_layernorm_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1585)
 
@@ -2190,9 +2138,9 @@ tensor\utensil\ut_layernorm_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_layernorm` | — |
+| `l` | `@ut_layernorm` | Параметры нормализации слоя: масштаб, смещение, длина измерения и стабилизирующая epsilon. † |
 | `x` | `@ut_tensor` | [..., d] — нормализует последнее измерение |
-| `cache` | `@ut_layernorm_cache` | — |
+| `cache` | `@ut_layernorm_cache` | Нормализованные значения, средние и обратные стандартные отклонения для обратного распространения. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -2215,7 +2163,7 @@ tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1445](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1445) · [utensil.h:1446](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1446)
+Источник: [utensil.h:1445](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1445) · [utensil.h:1446](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1446) · [utensil.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L45) · [utensil.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L38)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_layernorm_forward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1446)
 
@@ -2227,7 +2175,7 @@ tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_layernorm` | — |
+| `l` | `@ut_layernorm` | Параметры нормализации слоя: масштаб, смещение, длина измерения и стабилизирующая epsilon. † |
 
 ```c
 void ut_layernorm_free ( ut_layernorm * l )
@@ -2248,9 +2196,7 @@ tensor\utensil\ut_layernorm_free(input_l)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1589](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1589)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:1589](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1589) · [utensil.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L38)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_layernorm_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1589)
 
@@ -2262,10 +2208,10 @@ tensor\utensil\ut_layernorm_free(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `int` | — |
-| `out` | `int` | — |
-| `bias` | `native_bool` | — |
-| `dev` | `ut_dev` | — |
+| `in` | `int` | Число входных признаков элемента или временного шага. † |
+| `out` | `int` | Число выходных признаков аффинного слоя. † |
+| `bias` | `native_bool` | Нужно ли выделять обучаемое слагаемое смещения. † |
+| `dev` | `ut_dev` | Устройство вычислений и хранения: CPU либо GPU Metal. † |
 
 **Тип результата LMX:** `ut_linear`.
 
@@ -2290,8 +2236,6 @@ tensor\utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
 
 Источник: [utensil.h:1330](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1330)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_linear_alloc](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1330)
 
 
@@ -2302,7 +2246,7 @@ tensor\utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_linear` | — |
+| `l` | `@ut_linear` | Аффинный слой с размерами входа/выхода, весами и необязательным смещением. † |
 | `x` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `grad_out` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `dW` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
@@ -2329,7 +2273,7 @@ tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1362](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1362)
+Источник: [utensil.h:1362](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1362) · [utensil.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L32)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_linear_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1362)
 
@@ -2341,7 +2285,7 @@ tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_linear` | — |
+| `l` | `@ut_linear` | Аффинный слой с размерами входа/выхода, весами и необязательным смещением. † |
 | `x` | `@ut_tensor` | [B,вход], W:[in,out] → выход:[B,выход] |
 
 **Тип результата LMX:** `@ut_tensor`.
@@ -2367,7 +2311,7 @@ tensor\utensil\ut_linear_forward(input_l input_x)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1337](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1337) · [utensil.h:1339](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1339)
+Источник: [utensil.h:1337](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1337) · [utensil.h:1339](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1339) · [utensil.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L32)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_linear_forward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1339)
 
@@ -2379,7 +2323,7 @@ tensor\utensil\ut_linear_forward(input_l input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_linear` | — |
+| `l` | `@ut_linear` | Аффинный слой с размерами входа/выхода, весами и необязательным смещением. † |
 
 ```c
 void ut_linear_free ( ut_linear * l )
@@ -2400,9 +2344,7 @@ tensor\utensil\ut_linear_free(input_l)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1385](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1385)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:1385](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1385) · [utensil.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L32)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_linear_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1385)
 
@@ -2414,9 +2356,9 @@ tensor\utensil\ut_linear_free(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `int` | — |
-| `hidden` | `int` | — |
-| `dev` | `ut_dev` | — |
+| `in` | `int` | Число входных признаков элемента или временного шага. † |
+| `hidden` | `int` | Число компонент скрытого состояния и памяти каждого шага LSTM. † |
+| `dev` | `ut_dev` | Устройство вычислений и хранения: CPU либо GPU Metal. † |
 
 **Тип результата LMX:** `ut_lstm`.
 
@@ -2453,8 +2395,8 @@ tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_lstm` | — |
-| `c` | `@ut_lstm_cache` | — |
+| `l` | `@ut_lstm` | Параметры LSTM: входные и рекуррентные веса вентилей, смещения и размеры входа/скрытого состояния. † |
+| `c` | `@ut_lstm_cache` | Сохранённые для шага вход, прежние скрытое состояние и память, активации вентилей и новая память. † |
 | `dh` | `@ut_tensor` | градиент относительно h этого шага (рекуррентный + любой прямой потребитель). |
 | `dc` | `@ut_tensor` | градиент относительно c этого шага вытекает из следующего шага (передайте |
 | `dW_ih` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
@@ -2485,7 +2427,7 @@ tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1859](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1859) · [utensil.h:1864](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1864)
+Источник: [utensil.h:1859](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1859) · [utensil.h:1864](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1864) · [utensil.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L71) · [utensil.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L62)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Долгая краткосрочная память](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BB%D0%B3%D0%B0%D1%8F_%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE%D1%81%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_lstm_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1864)
 
@@ -2497,8 +2439,8 @@ tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_lstm` | — |
-| `cache` | `@ut_lstm_seq_cache` | — |
+| `l` | `@ut_lstm` | Параметры LSTM: входные и рекуррентные веса вентилей, смещения и размеры входа/скрытого состояния. † |
+| `cache` | `@ut_lstm_seq_cache` | Массив сохранённых состояний шагов LSTM и число временных шагов. † |
 | `grad_h_seq` | `@ut_tensor` | [T,B,hidden], вклад внешнего градиента в h в каждом |
 | `dW_ih` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `dW_hh` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
@@ -2527,7 +2469,7 @@ tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_d
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1981](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1981) · [utensil.h:1985](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1985)
+Источник: [utensil.h:1981](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1981) · [utensil.h:1985](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1985) · [utensil.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L76) · [utensil.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L62)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Долгая краткосрочная память](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BB%D0%B3%D0%B0%D1%8F_%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE%D1%81%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_lstm_backward_seq](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1985)
 
@@ -2539,7 +2481,7 @@ tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@ut_lstm_cache` | — |
+| `c` | `@ut_lstm_cache` | Сохранённые для шага вход, прежние скрытое состояние и память, активации вентилей и новая память. † |
 
 ```c
 void ut_lstm_cache_free ( ut_lstm_cache * c )
@@ -2560,9 +2502,7 @@ tensor\utensil\ut_lstm_cache_free(input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1931](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1931)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:1931](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1931) · [utensil.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L71)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Долгая краткосрочная память](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BB%D0%B3%D0%B0%D1%8F_%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE%D1%81%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_lstm_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1931)
 
@@ -2574,11 +2514,11 @@ tensor\utensil\ut_lstm_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_lstm` | — |
+| `l` | `@ut_lstm` | Параметры LSTM: входные и рекуррентные веса вентилей, смещения и размеры входа/скрытого состояния. † |
 | `x_seq` | `@ut_tensor` | [Т, Б, ин]. h0/c0: [B,скрытый] или NULL для нулевого начального состояния. |
 | `h0` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `c0` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `cache` | `@ut_lstm_seq_cache` | — |
+| `cache` | `@ut_lstm_seq_cache` | Массив сохранённых состояний шагов LSTM и число временных шагов. † |
 | `h_n` | `@@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `c_n` | `@@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 
@@ -2605,7 +2545,7 @@ tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_c
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1941](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1941) · [utensil.h:1946](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1946)
+Источник: [utensil.h:1941](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1941) · [utensil.h:1946](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1946) · [utensil.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L76) · [utensil.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L62)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Долгая краткосрочная память](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BB%D0%B3%D0%B0%D1%8F_%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE%D1%81%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_lstm_forward_seq](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1946)
 
@@ -2617,7 +2557,7 @@ tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_lstm` | — |
+| `l` | `@ut_lstm` | Параметры LSTM: входные и рекуррентные веса вентилей, смещения и размеры входа/скрытого состояния. † |
 
 ```c
 void ut_lstm_free ( ut_lstm * l )
@@ -2638,9 +2578,7 @@ tensor\utensil\ut_lstm_free(input_l)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1936](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1936)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:1936](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1936) · [utensil.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L62)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Долгая краткосрочная память](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BB%D0%B3%D0%B0%D1%8F_%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE%D1%81%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_lstm_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1936)
 
@@ -2652,7 +2590,7 @@ tensor\utensil\ut_lstm_free(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@ut_lstm_seq_cache` | — |
+| `c` | `@ut_lstm_seq_cache` | Массив сохранённых состояний шагов LSTM и число временных шагов. † |
 
 ```c
 void ut_lstm_seq_cache_free ( ut_lstm_seq_cache * c )
@@ -2673,9 +2611,7 @@ tensor\utensil\ut_lstm_seq_cache_free(input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2013](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2013)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:2013](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2013) · [utensil.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L76)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Долгая краткосрочная память](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BB%D0%B3%D0%B0%D1%8F_%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE%D1%81%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_lstm_seq_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2013)
 
@@ -2687,12 +2623,12 @@ tensor\utensil\ut_lstm_seq_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@ut_lstm` | — |
+| `l` | `@ut_lstm` | Параметры LSTM: входные и рекуррентные веса вентилей, смещения и размеры входа/скрытого состояния. † |
 | `x` | `@ut_tensor` | [B,in], h_prev/c_prev:[B,hidden] -> возвращает h:[B,hidden], записывает новую ячейку |
 | `h_prev` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `c_prev` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `c_out` | `@@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `cache` | `@ut_lstm_cache` | — |
+| `cache` | `@ut_lstm_cache` | Сохранённые для шага вход, прежние скрытое состояние и память, активации вентилей и новая память. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -2717,7 +2653,7 @@ tensor\utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_ou
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:1801](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1801) · [utensil.h:1804](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1804)
+Источник: [utensil.h:1801](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1801) · [utensil.h:1804](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1804) · [utensil.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L71) · [utensil.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L62)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Долгая краткосрочная память](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BB%D0%B3%D0%B0%D1%8F_%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE%D1%81%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_lstm_step](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1804)
 
@@ -2767,8 +2703,8 @@ tensor\utensil\ut_matmul(input_a input_b)
 |---|---|---|
 | `a` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `b` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `ta` | `native_bool` | — |
-| `tb` | `native_bool` | — |
+| `ta` | `native_bool` | Использовать транспонированную форму левой матрицы. † |
+| `tb` | `native_bool` | Использовать транспонированную форму правой матрицы. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -2804,11 +2740,11 @@ tensor\utensil\ut_matmul_t(input_a input_b input_ta input_tb)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `x` | `@ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], максимум в каждом окне kh x kw на канал |
-| `kh` | `int` | — |
-| `kw` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `int` | — |
-| `cache` | `@ut_maxpool2d_cache` | — |
+| `kh` | `int` | Высота ядра свёртки или усреднения в пространственных элементах. † |
+| `kw` | `int` | Ширина ядра свёртки или усреднения в пространственных элементах. † |
+| `stride` | `int` | Пространственный шаг между соседними окнами. † |
+| `pad` | `int` | Ширина симметричного нулевого дополнения с каждой пространственной стороны. † |
+| `cache` | `@ut_maxpool2d_cache` | Индексы выбранных максимумов и исходные размеры входа для направления обратных градиентов. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -2831,7 +2767,7 @@ tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2642](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2642) · [utensil.h:2643](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2643)
+Источник: [utensil.h:2642](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2642) · [utensil.h:2643](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2643) · [utensil.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L117)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_maxpool2d](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2643)
 
@@ -2843,7 +2779,7 @@ tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cache` | `@ut_maxpool2d_cache` | — |
+| `cache` | `@ut_maxpool2d_cache` | Индексы выбранных максимумов и исходные размеры входа для направления обратных градиентов. † |
 | `grad_out` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 
 **Тип результата LMX:** `@ut_tensor`.
@@ -2867,7 +2803,7 @@ tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2675](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2675)
+Источник: [utensil.h:2675](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2675) · [utensil.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L117)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_maxpool2d_backward](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2675)
 
@@ -2879,7 +2815,7 @@ tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@ut_maxpool2d_cache` | — |
+| `c` | `@ut_maxpool2d_cache` | Индексы выбранных максимумов и исходные размеры входа для направления обратных градиентов. † |
 
 ```c
 void ut_maxpool2d_cache_free ( ut_maxpool2d_cache * c )
@@ -2900,9 +2836,7 @@ tensor\utensil\ut_maxpool2d_cache_free(input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [utensil.h:2684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2684)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [utensil.h:2684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2684) · [utensil.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/utensil/utensil.h#L117)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_maxpool2d_cache_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2684)
 
@@ -3053,10 +2987,10 @@ tensor\utensil\ut_neg(input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ndim` | `int` | Количество элементов `dim`. † |
-| `dim` | `@int` | — |
-| `mean` | `float` | — |
-| `stddev` | `float` | — |
-| `dev` | `ut_dev` | — |
+| `dim` | `@int` | Массив длин измерений тензора. † |
+| `mean` | `float` | Среднее нормального распределения для начальных значений тензора. † |
+| `stddev` | `float` | Стандартное отклонение нормального распределения инициализации. † |
+| `dev` | `ut_dev` | Устройство вычислений и хранения: CPU либо GPU Metal. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -3235,7 +3169,7 @@ tensor\utensil\ut_relu_backward(input_grad_out input_fwd_input)
 |---|---|---|
 | `t` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `ndim` | `int` | Количество элементов `dims`. † |
-| `dims` | `const_int_ptr` | — |
+| `dims` | `const_int_ptr` | Новые длины измерений с сохранением числа элементов тензора. † |
 
 ```c
 void ut_reshape ( ut_tensor * t , int ndim , const int * dims )
@@ -3304,7 +3238,7 @@ tensor\utensil\ut_retain(input_t)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `a` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `s` | `float` | — |
+| `s` | `float` | Скалярный множитель каждого элемента тензора. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -3340,9 +3274,9 @@ tensor\utensil\ut_scale(input_a input_s)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `params` | `@@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `n` | `int` | — |
-| `lr` | `float` | — |
-| `mom` | `float` | — |
+| `n` | `int` | Число тензоров параметров, подключённых к оптимизатору. † |
+| `lr` | `float` | Размер шага, масштабирующий обновления параметров оптимизатором. † |
+| `mom` | `float` | Коэффициент импульса, объединяющий предыдущее обновление с текущим градиентом. † |
 
 **Тип результата LMX:** `ut_sgd`.
 
@@ -3377,7 +3311,7 @@ tensor\utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `o` | `@ut_sgd` | — |
+| `o` | `@ut_sgd` | Оптимизатор SGD с параметрами, аккумуляторами градиентов, необязательными буферами импульса и скоростью обучения. † |
 
 ```c
 void ut_sgd_free ( ut_sgd * o )
@@ -3400,8 +3334,6 @@ tensor\utensil\ut_sgd_free(input_o)
 
 Источник: [utensil.h:2869](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2869)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_sgd_free](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2869)
 
 
@@ -3412,8 +3344,8 @@ tensor\utensil\ut_sgd_free(input_o)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `o` | `@ut_sgd` | — |
-| `clip` | `float` | — |
+| `o` | `@ut_sgd` | Оптимизатор SGD с параметрами, аккумуляторами градиентов, необязательными буферами импульса и скоростью обучения. † |
+| `clip` | `float` | Предел абсолютной величины каждого элемента градиента перед обновлением параметров. † |
 
 ```c
 void ut_sgd_step ( ut_sgd * o , float clip )
@@ -3436,8 +3368,6 @@ tensor\utensil\ut_sgd_step(input_o input_clip)
 
 Источник: [utensil.h:2849](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2849)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_sgd_step](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2849)
 
 
@@ -3448,7 +3378,7 @@ tensor\utensil\ut_sgd_step(input_o input_clip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `o` | `@ut_sgd` | — |
+| `o` | `@ut_sgd` | Оптимизатор SGD с параметрами, аккумуляторами градиентов, необязательными буферами импульса и скоростью обучения. † |
 
 ```c
 void ut_sgd_zero ( ut_sgd * o )
@@ -3471,8 +3401,6 @@ tensor\utensil\ut_sgd_zero(input_o)
 
 Источник: [utensil.h:2844](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2844)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_sgd_zero](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2844)
 
 
@@ -3484,7 +3412,7 @@ tensor\utensil\ut_sgd_zero(input_o)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ndim` | `int` | Количество элементов `dim`. † |
-| `dim` | `const_int_ptr` | — |
+| `dim` | `const_int_ptr` | Массив длин измерений тензора. † |
 
 **Тип результата LMX:** `ut_shape`.
 
@@ -3555,7 +3483,7 @@ tensor\utensil\ut_sigmoid(input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `dim` | `int` | — |
+| `dim` | `int` | Измерение тензора, по которому выполняется нормализация softmax. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -3728,7 +3656,7 @@ tensor\utensil\ut_tanh(input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `dev` | `ut_dev` | — |
+| `dev` | `ut_dev` | Устройство вычислений и хранения: CPU либо GPU Metal. † |
 
 ```c
 void ut_to_device ( ut_tensor * t , ut_dev dev )
@@ -3762,8 +3690,8 @@ tensor\utensil\ut_to_device(input_t input_dev)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
-| `dim0` | `int` | — |
-| `dim1` | `int` | — |
+| `dim0` | `int` | Одно из двух измерений тензора, меняемых местами при транспонировании. † |
+| `dim1` | `int` | Одно из двух измерений тензора, меняемых местами при транспонировании. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 
@@ -3800,7 +3728,7 @@ tensor\utensil\ut_transpose(input_t input_dim0 input_dim1)
 |---|---|---|
 | `t` | `@ut_tensor` | Объект тензора, описывающий массив значений и его размеры. † |
 | `ndim` | `int` | Количество элементов `dim`. † |
-| `dim` | `const_int_ptr` | — |
+| `dim` | `const_int_ptr` | Массив длин измерений тензора. † |
 
 **Тип результата LMX:** `@ut_tensor`.
 

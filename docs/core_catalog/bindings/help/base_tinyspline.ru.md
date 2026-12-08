@@ -1091,7 +1091,7 @@ math\spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
 | `t` | `tsReal` | [in] parameter времени. Если 0, `out`  становится `origin.` Если 1, `out`  становится |
 | `epsilon` | `tsReal` | [in] Если `origin` и `target` должны быть выровнены, этот parameter передается ::ts_bspline_elevate_degree, чтобы проверить, являются ли две контрольные точки, `p1` и `p2`, "equal", то есть расстоянием между `p1` и `p2` меньше или равен `epsilon.`. Подходящим значением по умолчанию является::TS_POINT_EPSILON. |
 | `out` | `@tsBSpline` | [out] Полученный сплайн. |
-| `status` | `@tsStatus` | — |
+| `status` | `@tsStatus` | Необязательная запись статуса с кодом ошибки и пояснением операции преобразования сплайна. † |
 
 **Тип результата LMX:** `tsError`.
 

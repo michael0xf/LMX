@@ -16,7 +16,7 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buffer` | `@plm_buffer_t` | Буфер входных байтов декодера или демультиплексора MPEG. † |
-| `destroy_when_done` | `int` | — |
+| `destroy_when_done` | `int` | Ненулевое значение передаёт созданному декодеру либо демультиплексору обязанность уничтожить переданный входной буфер. † |
 
 **Тип результата LMX:** `@plm_audio_t`.
 
@@ -271,7 +271,7 @@ video\pl_mpeg\plm_audio_rewind(input_self)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_audio_t` | Состояние аудиодекодера MPEG. † |
-| `time` | `double` | — |
+| `time` | `double` | Новая внутренняя временная отметка декодера в секундах. † |
 
 ```c
 void plm_audio_set_time ( plm_audio_t * self , double time )
@@ -301,7 +301,7 @@ video\pl_mpeg\plm_audio_set_time(input_self input_time)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `initial_capacity` | `size_t` | — |
+| `initial_capacity` | `size_t` | Начальная вместимость буфера в байтах до автоматического расширения. † |
 
 **Тип результата LMX:** `@plm_buffer_t`.
 
@@ -333,11 +333,11 @@ video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `load_callback` | `plm_buffer_load_callback` | — |
-| `seek_callback` | `plm_buffer_seek_callback` | — |
-| `tell_callback` | `plm_buffer_tell_callback` | — |
-| `length` | `size_t` | — |
-| `user` | `@` | — |
+| `load_callback` | `plm_buffer_load_callback` | Обработчик, предоставляющий дополнительные закодированные байты по запросу входного буфера. † |
+| `seek_callback` | `plm_buffer_seek_callback` | Обработчик перемещения пользовательского источника к заданной позиции в байтах. † |
+| `tell_callback` | `plm_buffer_tell_callback` | Обработчик получения текущей позиции пользовательского источника в байтах. † |
+| `length` | `size_t` | Полная длина пользовательского входного источника в байтах. † |
+| `user` | `@` | Контекст приложения, передаваемый установленному обработчику без изменения. † |
 
 **Тип результата LMX:** `@plm_buffer_t`.
 
@@ -357,8 +357,6 @@ video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_ca
 
 Источник: [pl_mpeg.h:499](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L499)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_create_with_callbacks](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L499)
 
 
@@ -369,7 +367,7 @@ video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_ca
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `capacity` | `size_t` | — |
+| `capacity` | `size_t` | Начальная вместимость буфера в байтах до автоматического расширения. † |
 
 **Тип результата LMX:** `@plm_buffer_t`.
 
@@ -402,7 +400,7 @@ video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fh` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `close_when_done` | `int` | — |
+| `close_when_done` | `int` | Ненулевое значение требует закрыть переданный файловый дескриптор при уничтожении владеющего объекта. † |
 
 **Тип результата LMX:** `@plm_buffer_t`.
 
@@ -466,9 +464,9 @@ video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bytes` | `@uint8_t` | — |
-| `length` | `size_t` | — |
-| `free_when_done` | `int` | — |
+| `bytes` | `@uint8_t` | Память с закодированным MPEG-потоком, сохраняемая без копирования. † |
+| `length` | `size_t` | Длина закодированного входного потока в байтах. † |
+| `free_when_done` | `int` | Ненулевое значение требует освободить переданную без копирования память при уничтожении владеющего объекта. † |
 
 **Тип результата LMX:** `@plm_buffer_t`.
 
@@ -657,8 +655,8 @@ video\pl_mpeg\plm_buffer_rewind(input_self)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_buffer_t` | Буфер входных байтов декодера или демультиплексора MPEG. † |
-| `fp` | `plm_buffer_load_callback` | — |
-| `user` | `@` | — |
+| `fp` | `plm_buffer_load_callback` | Обработчик, вызываемый при необходимости дополнительных закодированных входных байтов. † |
+| `user` | `@` | Контекст приложения, передаваемый установленному обработчику без изменения. † |
 
 ```c
 void plm_buffer_set_load_callback ( plm_buffer_t * self , plm_buffer_load_callback fp , void * user )
@@ -719,8 +717,8 @@ video\pl_mpeg\plm_buffer_signal_end(input_self)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_buffer_t` | Буфер входных байтов декодера или демультиплексора MPEG. † |
-| `bytes` | `@uint8_t` | — |
-| `length` | `size_t` | — |
+| `bytes` | `@uint8_t` | Закодированные байты потока для копирования во входной буфер. † |
+| `length` | `size_t` | Число закодированных байтов для добавления во входной буфер. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -753,7 +751,7 @@ video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buffer` | `@plm_buffer_t` | Буфер входных байтов декодера или демультиплексора MPEG. † |
-| `destroy_when_done` | `int` | — |
+| `destroy_when_done` | `int` | Ненулевое значение передаёт созданному декодеру либо демультиплексору обязанность уничтожить переданный входной буфер. † |
 
 **Тип результата LMX:** `@plm_t`.
 
@@ -786,7 +784,7 @@ video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fh` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `close_when_done` | `int` | — |
+| `close_when_done` | `int` | Ненулевое значение требует закрыть переданный файловый дескриптор при уничтожении владеющего объекта. † |
 
 **Тип результата LMX:** `@plm_t`.
 
@@ -850,9 +848,9 @@ video\pl_mpeg\plm_create_with_filename(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bytes` | `@uint8_t` | — |
-| `length` | `size_t` | — |
-| `free_when_done` | `int` | — |
+| `bytes` | `@uint8_t` | Память с закодированным MPEG-потоком, сохраняемая без копирования. † |
+| `length` | `size_t` | Длина закодированного входного потока в байтах. † |
+| `free_when_done` | `int` | Ненулевое значение требует освободить переданную без копирования память при уничтожении владеющего объекта. † |
 
 **Тип результата LMX:** `@plm_t`.
 
@@ -872,8 +870,6 @@ video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_do
 
 Источник: [pl_mpeg.h:284](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L284)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_create_with_memory](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L284)
 
 
@@ -885,7 +881,7 @@ video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_do
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_t` | Декодер программного потока MPEG, объединяющий декодирование видео и аудио. † |
-| `seconds` | `double` | — |
+| `seconds` | `double` | Приращение времени воспроизведения в секундах, до которого декодируются звук и видео. † |
 
 ```c
 void plm_decode ( plm_t * self , double seconds )
@@ -980,7 +976,7 @@ video\pl_mpeg\plm_decode_video(input_self)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buffer` | `@plm_buffer_t` | Буфер входных байтов декодера или демультиплексора MPEG. † |
-| `destroy_when_done` | `int` | — |
+| `destroy_when_done` | `int` | Ненулевое значение передаёт созданному декодеру либо демультиплексору обязанность уничтожить переданный входной буфер. † |
 
 **Тип результата LMX:** `@plm_demux_t`.
 
@@ -1012,7 +1008,7 @@ video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | Демультиплексор программного MPEG-потока с входным буфером, разобранными заголовками и текущей позицией пакета. † |
 
 **Тип результата LMX:** `@plm_packet_t`.
 
@@ -1044,7 +1040,7 @@ video\pl_mpeg\plm_demux_decode(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | Демультиплексор программного MPEG-потока с входным буфером, разобранными заголовками и текущей позицией пакета. † |
 
 ```c
 void plm_demux_destroy ( plm_demux_t * self )
@@ -1074,8 +1070,8 @@ video\pl_mpeg\plm_demux_destroy(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
-| `type` | `int` | — |
+| `self` | `@plm_demux_t` | Демультиплексор программного MPEG-потока с входным буфером, разобранными заголовками и текущей позицией пакета. † |
+| `type` | `int` | Идентификатор потока MPEG-пакетов, выбирающий требуемый аудиопоток либо видеопоток. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1107,7 +1103,7 @@ video\pl_mpeg\plm_demux_get_duration(input_self input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | Демультиплексор программного MPEG-потока с входным буфером, разобранными заголовками и текущей позицией пакета. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1139,7 +1135,7 @@ video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | Демультиплексор программного MPEG-потока с входным буфером, разобранными заголовками и текущей позицией пакета. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1171,8 +1167,8 @@ video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
-| `type` | `int` | — |
+| `self` | `@plm_demux_t` | Демультиплексор программного MPEG-потока с входным буфером, разобранными заголовками и текущей позицией пакета. † |
+| `type` | `int` | Идентификатор потока MPEG-пакетов, выбирающий требуемый аудиопоток либо видеопоток. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1204,7 +1200,7 @@ video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | Демультиплексор программного MPEG-потока с входным буфером, разобранными заголовками и текущей позицией пакета. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1236,7 +1232,7 @@ video\pl_mpeg\plm_demux_has_ended(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | Демультиплексор программного MPEG-потока с входным буфером, разобранными заголовками и текущей позицией пакета. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1268,8 +1264,8 @@ video\pl_mpeg\plm_demux_has_headers(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
-| `probesize` | `size_t` | — |
+| `self` | `@plm_demux_t` | Демультиплексор программного MPEG-потока с входным буфером, разобранными заголовками и текущей позицией пакета. † |
+| `probesize` | `size_t` | Максимальное число закодированных байтов для просмотра при обнаружении аудио- и видеопотоков. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1301,7 +1297,7 @@ video\pl_mpeg\plm_demux_probe(input_self input_probesize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
+| `self` | `@plm_demux_t` | Демультиплексор программного MPEG-потока с входным буфером, разобранными заголовками и текущей позицией пакета. † |
 
 ```c
 void plm_demux_rewind ( plm_demux_t * self )
@@ -1331,10 +1327,10 @@ video\pl_mpeg\plm_demux_rewind(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@plm_demux_t` | — |
-| `time` | `double` | — |
-| `type` | `int` | — |
-| `force_intra` | `int` | — |
+| `self` | `@plm_demux_t` | Демультиплексор программного MPEG-потока с входным буфером, разобранными заголовками и текущей позицией пакета. † |
+| `time` | `double` | Требуемое время воспроизведения в секундах относительно начала потока. † |
+| `type` | `int` | Идентификатор потока MPEG-пакетов, выбирающий требуемый аудиопоток либо видеопоток. † |
+| `force_intra` | `int` | Ненулевое значение ограничивает поиск видеопакетами с независимо декодируемым внутрикадровым изображением. † |
 
 **Тип результата LMX:** `@plm_packet_t`.
 
@@ -1396,9 +1392,9 @@ video\pl_mpeg\plm_destroy(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@plm_frame_t` | — |
-| `dest` | `@uint8_t` | — |
-| `stride` | `int` | — |
+| `frame` | `@plm_frame_t` | Декодированный видеокадр с размерами и отдельными плоскостями отсчётов Y, Cr и Cb. † |
+| `dest` | `@uint8_t` | Буфер для чередующихся цветовых компонентов в порядке каналов, указанном в имени преобразования. † |
+| `stride` | `int` | Расстояние в байтах между началами последовательных строк выходного изображения. † |
 
 ```c
 void plm_frame_to_abgr ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1416,8 +1412,6 @@ video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
 
 Источник: [pl_mpeg.h:752](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L752)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_frame_to_abgr](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L752)
 
 
@@ -1428,9 +1422,9 @@ video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@plm_frame_t` | — |
-| `dest` | `@uint8_t` | — |
-| `stride` | `int` | — |
+| `frame` | `@plm_frame_t` | Декодированный видеокадр с размерами и отдельными плоскостями отсчётов Y, Cr и Cb. † |
+| `dest` | `@uint8_t` | Буфер для чередующихся цветовых компонентов в порядке каналов, указанном в имени преобразования. † |
+| `stride` | `int` | Расстояние в байтах между началами последовательных строк выходного изображения. † |
 
 ```c
 void plm_frame_to_argb ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1448,8 +1442,6 @@ video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
 
 Источник: [pl_mpeg.h:751](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L751)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_frame_to_argb](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L751)
 
 
@@ -1460,9 +1452,9 @@ video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@plm_frame_t` | — |
-| `dest` | `@uint8_t` | — |
-| `stride` | `int` | — |
+| `frame` | `@plm_frame_t` | Декодированный видеокадр с размерами и отдельными плоскостями отсчётов Y, Cr и Cb. † |
+| `dest` | `@uint8_t` | Буфер для чередующихся цветовых компонентов в порядке каналов, указанном в имени преобразования. † |
+| `stride` | `int` | Расстояние в байтах между началами последовательных строк выходного изображения. † |
 
 ```c
 void plm_frame_to_bgr ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1480,8 +1472,6 @@ video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
 
 Источник: [pl_mpeg.h:748](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L748)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_frame_to_bgr](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L748)
 
 
@@ -1492,9 +1482,9 @@ video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@plm_frame_t` | — |
-| `dest` | `@uint8_t` | — |
-| `stride` | `int` | — |
+| `frame` | `@plm_frame_t` | Декодированный видеокадр с размерами и отдельными плоскостями отсчётов Y, Cr и Cb. † |
+| `dest` | `@uint8_t` | Буфер для чередующихся цветовых компонентов в порядке каналов, указанном в имени преобразования. † |
+| `stride` | `int` | Расстояние в байтах между началами последовательных строк выходного изображения. † |
 
 ```c
 void plm_frame_to_bgra ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1512,8 +1502,6 @@ video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
 
 Источник: [pl_mpeg.h:750](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L750)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_frame_to_bgra](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L750)
 
 
@@ -1524,9 +1512,9 @@ video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@plm_frame_t` | — |
-| `dest` | `@uint8_t` | — |
-| `stride` | `int` | — |
+| `frame` | `@plm_frame_t` | Декодированный видеокадр с размерами и отдельными плоскостями отсчётов Y, Cr и Cb. † |
+| `dest` | `@uint8_t` | Буфер для чередующихся цветовых компонентов в порядке каналов, указанном в имени преобразования. † |
+| `stride` | `int` | Расстояние в байтах между началами последовательных строк выходного изображения. † |
 
 ```c
 void plm_frame_to_rgb ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1556,9 +1544,9 @@ video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@plm_frame_t` | — |
-| `dest` | `@uint8_t` | — |
-| `stride` | `int` | — |
+| `frame` | `@plm_frame_t` | Декодированный видеокадр с размерами и отдельными плоскостями отсчётов Y, Cr и Cb. † |
+| `dest` | `@uint8_t` | Буфер для чередующихся цветовых компонентов в порядке каналов, указанном в имени преобразования. † |
+| `stride` | `int` | Расстояние в байтах между началами последовательных строк выходного изображения. † |
 
 ```c
 void plm_frame_to_rgba ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1575,8 +1563,6 @@ video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [pl_mpeg.h:749](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L749)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_frame_to_rgba](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L749)
 
@@ -2065,7 +2051,7 @@ video\pl_mpeg\plm_has_headers(input_self)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_t` | Декодер программного потока MPEG, объединяющий декодирование видео и аудио. † |
-| `probesize` | `size_t` | — |
+| `probesize` | `size_t` | Максимальное число закодированных байтов для просмотра при обнаружении аудио- и видеопотоков. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2128,8 +2114,8 @@ video\pl_mpeg\plm_rewind(input_self)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_t` | Декодер программного потока MPEG, объединяющий декодирование видео и аудио. † |
-| `time` | `double` | — |
-| `seek_exact` | `int` | — |
+| `time` | `double` | Требуемое время воспроизведения в секундах относительно начала потока. † |
+| `seek_exact` | `int` | Ненулевое значение декодирует до точного времени, а ноль выбирает предшествующий внутрикадровый кадр. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2162,8 +2148,8 @@ video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_t` | Декодер программного потока MPEG, объединяющий декодирование видео и аудио. † |
-| `time` | `double` | — |
-| `seek_exact` | `int` | — |
+| `time` | `double` | Требуемое время воспроизведения в секундах относительно начала потока. † |
+| `seek_exact` | `int` | Ненулевое значение декодирует до точного времени, а ноль выбирает предшествующий внутрикадровый кадр. † |
 
 **Тип результата LMX:** `@plm_frame_t`.
 
@@ -2196,8 +2182,8 @@ video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_t` | Декодер программного потока MPEG, объединяющий декодирование видео и аудио. † |
-| `fp` | `plm_audio_decode_callback` | — |
-| `user` | `@` | — |
+| `fp` | `plm_audio_decode_callback` | Обработчик получения блоков декодированных PCM-отсчётов по мере воспроизведения. † |
+| `user` | `@` | Контекст приложения, передаваемый установленному обработчику без изменения. † |
 
 ```c
 void plm_set_audio_decode_callback ( plm_t * self , plm_audio_decode_callback fp , void * user )
@@ -2228,7 +2214,7 @@ video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_t` | Декодер программного потока MPEG, объединяющий декодирование видео и аудио. † |
-| `enabled` | `int` | — |
+| `enabled` | `int` | Ненулевое значение включает декодирование звука, ноль выключает его. † |
 
 ```c
 void plm_set_audio_enabled ( plm_t * self , int enabled )
@@ -2257,7 +2243,7 @@ video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_t` | Декодер программного потока MPEG, объединяющий декодирование видео и аудио. † |
-| `lead_time` | `double` | — |
+| `lead_time` | `double` | Число секунд, на которое декодирование звука опережает часы воспроизведения. † |
 
 ```c
 void plm_set_audio_lead_time ( plm_t * self , double lead_time )
@@ -2286,7 +2272,7 @@ video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_t` | Декодер программного потока MPEG, объединяющий декодирование видео и аудио. † |
-| `stream_index` | `int` | — |
+| `stream_index` | `int` | Индекс от 0 до 3, выбирающий декодируемый аудиопоток. † |
 
 ```c
 void plm_set_audio_stream ( plm_t * self , int stream_index )
@@ -2317,7 +2303,7 @@ video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_t` | Декодер программного потока MPEG, объединяющий декодирование видео и аудио. † |
-| `loop` | `int` | — |
+| `loop` | `int` | Ненулевое значение повторно запускает воспроизведение при достижении конца потока. † |
 
 ```c
 void plm_set_loop ( plm_t * self , int loop )
@@ -2346,8 +2332,8 @@ video\pl_mpeg\plm_set_loop(input_self input_loop)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_t` | Декодер программного потока MPEG, объединяющий декодирование видео и аудио. † |
-| `fp` | `plm_video_decode_callback` | — |
-| `user` | `@` | — |
+| `fp` | `plm_video_decode_callback` | Обработчик получения декодированных видеокадров по мере воспроизведения. † |
+| `user` | `@` | Контекст приложения, передаваемый установленному обработчику без изменения. † |
 
 ```c
 void plm_set_video_decode_callback ( plm_t * self , plm_video_decode_callback fp , void * user )
@@ -2378,7 +2364,7 @@ video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_t` | Декодер программного потока MPEG, объединяющий декодирование видео и аудио. † |
-| `enabled` | `int` | — |
+| `enabled` | `int` | Ненулевое значение включает декодирование видео, ноль выключает его. † |
 
 ```c
 void plm_set_video_enabled ( plm_t * self , int enabled )
@@ -2407,7 +2393,7 @@ video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buffer` | `@plm_buffer_t` | Буфер входных байтов декодера или демультиплексора MPEG. † |
-| `destroy_when_done` | `int` | — |
+| `destroy_when_done` | `int` | Ненулевое значение передаёт созданному декодеру либо демультиплексору обязанность уничтожить переданный входной буфер. † |
 
 **Тип результата LMX:** `@plm_video_t`.
 
@@ -2754,7 +2740,7 @@ video\pl_mpeg\plm_video_rewind(input_self)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_video_t` | Состояние видеодекодера MPEG. † |
-| `no_delay` | `int` | — |
+| `no_delay` | `int` | Ненулевое значение включает декодирование с малой задержкой при предположении, что видео не содержит B-кадров. † |
 
 ```c
 void plm_video_set_no_delay ( plm_video_t * self , int no_delay )
@@ -2785,7 +2771,7 @@ video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `self` | `@plm_video_t` | Состояние видеодекодера MPEG. † |
-| `time` | `double` | — |
+| `time` | `double` | Новая внутренняя временная отметка декодера в секундах. † |
 
 ```c
 void plm_video_set_time ( plm_video_t * self , double time )

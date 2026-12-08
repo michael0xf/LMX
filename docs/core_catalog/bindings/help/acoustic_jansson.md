@@ -15,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `major` | `int` | — |
-| `minor` | `int` | — |
-| `micro` | `int` | — |
+| `major` | `int` | Major component of the version compared with the linked Jansson library. † |
+| `minor` | `int` | Minor component of the version compared with the linked Jansson library. † |
+| `micro` | `int` | Patch component of the version compared with the linked Jansson library. † |
 
 **LMX result type:** `int`.
 
@@ -44,8 +44,6 @@ document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [jansson.h:419](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L419)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: jansson_version_cmp](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L419)
 
@@ -241,7 +239,7 @@ Source: [jansson.h:297](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `array` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Zero-based position of the array element to access, replace, remove, or insert before. † |
 
 **LMX result type:** `@json_t`.
 
@@ -272,7 +270,7 @@ Source: [jansson.h:290](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `ind` | `size_t` | — |
+| `ind` | `size_t` | Zero-based position of the array element to access, replace, remove, or insert before. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
@@ -304,7 +302,7 @@ Source: [jansson.h:307](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Zero-based position of the array element to access, replace, remove, or insert before. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
@@ -336,7 +334,7 @@ Source: [jansson.h:294](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Zero-based position of the array element to access, replace, remove, or insert before. † |
 
 **LMX result type:** `int`.
 
@@ -367,7 +365,7 @@ Source: [jansson.h:295](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `ind` | `size_t` | — |
+| `ind` | `size_t` | Zero-based position of the array element to access, replace, remove, or insert before. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
@@ -399,7 +397,7 @@ Source: [jansson.h:299](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Zero-based position of the array element to access, replace, remove, or insert before. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
@@ -613,9 +611,9 @@ Source: [value.c:991](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `json` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `callback` | `json_dump_callback_t` | — |
-| `data` | `@` | — |
-| `flags` | `size_t` | — |
+| `callback` | `json_dump_callback_t` | Consumes successive chunks of serialized JSON text and reports write success or failure. † |
+| `data` | `@` | Application state passed unchanged to the JSON read or write callback. † |
+| `flags` | `size_t` | JSON encoding options such as indentation, compact form, key sorting, and ASCII escaping. † |
 
 **LMX result type:** `int`.
 
@@ -647,7 +645,7 @@ Source: [jansson.h:399](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 |---|---|---|
 | `json` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `flags` | `size_t` | — |
+| `flags` | `size_t` | JSON encoding options such as indentation, compact form, key sorting, and ASCII escaping. † |
 
 **LMX result type:** `int`.
 
@@ -678,9 +676,9 @@ Source: [jansson.h:398](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `json` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `buffer` | `@char` | — |
-| `size` | `size_t` | — |
-| `flags` | `size_t` | — |
+| `buffer` | `@char` | Destination byte buffer for the serialized JSON text. † |
+| `size` | `size_t` | Capacity of buffer in bytes; the function reports the required serialized size. † |
+| `flags` | `size_t` | JSON encoding options such as indentation, compact form, key sorting, and ASCII escaping. † |
 
 **LMX result type:** `size_t`.
 
@@ -712,7 +710,7 @@ Source: [jansson.h:395](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 |---|---|---|
 | `json` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `output` | `@FILE` | C file stream used by the operation. † |
-| `flags` | `size_t` | — |
+| `flags` | `size_t` | JSON encoding options such as indentation, compact form, key sorting, and ASCII escaping. † |
 
 **LMX result type:** `int`.
 
@@ -743,8 +741,8 @@ Source: [jansson.h:396](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `json` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `output` | `int` | — |
-| `flags` | `size_t` | — |
+| `output` | `int` | Open file descriptor receiving the serialized JSON text. † |
+| `flags` | `size_t` | JSON encoding options such as indentation, compact form, key sorting, and ASCII escaping. † |
 
 **LMX result type:** `int`.
 
@@ -775,7 +773,7 @@ Source: [jansson.h:397](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `json` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `flags` | `size_t` | — |
+| `flags` | `size_t` | JSON encoding options such as indentation, compact form, key sorting, and ASCII escaping. † |
 
 **LMX result type:** `@char`.
 
@@ -840,7 +838,7 @@ Source: [value.c:1020](https://github.com/akheron/jansson/blob/dbb5fb3636e155fcc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@const_json_error_t` | — |
+| `e` | `@const_json_error_t` | Existing error record from which the encoded error code is extracted. † |
 
 **LMX result type:** `enum_json_error_code`.
 
@@ -859,8 +857,6 @@ document\json\jansson\error_code(input_e)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [jansson.h:181](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L181)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_error_code](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L181)
 
@@ -902,8 +898,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `malloc_fn` | `@json_malloc_t` | — |
-| `free_fn` | `@json_free_t` | — |
+| `malloc_fn` | `@json_malloc_t` | Receives the current callback used to allocate Jansson memory blocks. † |
+| `free_fn` | `@json_free_t` | Receives the current callback used to release Jansson memory blocks. † |
 
 ```c
 void json_get_alloc_funcs ( json_malloc_t * malloc_fn , json_free_t * free_fn )
@@ -921,8 +917,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:409](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L409)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_get_alloc_funcs](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L409)
 
 
@@ -933,9 +927,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `malloc_fn` | `@json_malloc_t` | — |
-| `realloc_fn` | `@json_realloc_t` | — |
-| `free_fn` | `@json_free_t` | — |
+| `malloc_fn` | `@json_malloc_t` | Receives the current callback used to allocate Jansson memory blocks. † |
+| `realloc_fn` | `@json_realloc_t` | Receives the current callback used to resize Jansson memory blocks. † |
+| `free_fn` | `@json_free_t` | Receives the current callback used to release Jansson memory blocks. † |
 
 ```c
 void json_get_alloc_funcs2 ( json_malloc_t * malloc_fn , json_realloc_t * realloc_fn , json_free_t * free_fn )
@@ -952,8 +946,6 @@ document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [jansson.h:413](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L413)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_get_alloc_funcs2](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L413)
 
@@ -995,7 +987,7 @@ Source: [jansson.h:122](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `json_int_t` | — |
+| `value` | `json_int_t` | Integer value stored in the JSON number. † |
 
 **LMX result type:** `@json_t`.
 
@@ -1028,7 +1020,7 @@ Source: [value.c:882](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `integer` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `value` | `json_int_t` | — |
+| `value` | `json_int_t` | Integer value stored in the JSON number. † |
 
 **LMX result type:** `int`.
 
@@ -1088,10 +1080,10 @@ Source: [jansson.h:313](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `callback` | `json_load_callback_t` | — |
-| `data` | `@` | — |
-| `flags` | `size_t` | — |
-| `error` | `@json_error_t` | — |
+| `callback` | `json_load_callback_t` | Supplies JSON input bytes to the decoder and reports how many bytes were read. † |
+| `data` | `@` | Application state passed unchanged to the JSON read or write callback. † |
+| `flags` | `size_t` | JSON decoding options such as duplicate-key rejection, end-of-input checks, and accepted root values. † |
+| `error` | `@json_error_t` | Optional destination for the failure code, source position, and diagnostic text. † |
 
 **LMX result type:** `@json_t`.
 
@@ -1111,8 +1103,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:376](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L376)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_load_callback](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L376)
 
 
@@ -1124,8 +1114,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `flags` | `size_t` | — |
-| `error` | `@json_error_t` | — |
+| `flags` | `size_t` | JSON decoding options such as duplicate-key rejection, end-of-input checks, and accepted root values. † |
+| `error` | `@json_error_t` | Optional destination for the failure code, source position, and diagnostic text. † |
 
 **LMX result type:** `@json_t`.
 
@@ -1155,10 +1145,10 @@ Source: [jansson.h:374](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_char_ptr` | — |
-| `buflen` | `size_t` | — |
-| `flags` | `size_t` | — |
-| `error` | `@json_error_t` | — |
+| `buffer` | `const_char_ptr` | JSON text bytes to parse; the supplied length defines the input. † |
+| `buflen` | `size_t` | Length of the JSON input buffer in bytes. † |
+| `flags` | `size_t` | JSON decoding options such as duplicate-key rejection, end-of-input checks, and accepted root values. † |
+| `error` | `@json_error_t` | Optional destination for the failure code, source position, and diagnostic text. † |
 
 **LMX result type:** `@json_t`.
 
@@ -1178,8 +1168,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:368](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L368)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_loadb](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L368)
 
 
@@ -1191,8 +1179,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@FILE` | Input data consumed by the operation. † |
-| `flags` | `size_t` | — |
-| `error` | `@json_error_t` | — |
+| `flags` | `size_t` | JSON decoding options such as duplicate-key rejection, end-of-input checks, and accepted root values. † |
+| `error` | `@json_error_t` | Optional destination for the failure code, source position, and diagnostic text. † |
 
 **LMX result type:** `@json_t`.
 
@@ -1222,9 +1210,9 @@ Source: [jansson.h:370](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `int` | — |
-| `flags` | `size_t` | — |
-| `error` | `@json_error_t` | — |
+| `input` | `int` | Open file descriptor from which JSON text is read. † |
+| `flags` | `size_t` | JSON decoding options such as duplicate-key rejection, end-of-input checks, and accepted root values. † |
+| `error` | `@json_error_t` | Optional destination for the failure code, source position, and diagnostic text. † |
 
 **LMX result type:** `@json_t`.
 
@@ -1244,8 +1232,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:372](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L372)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_loadfd](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L372)
 
 
@@ -1257,8 +1243,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `const_char_ptr` | Input data consumed by the operation. † |
-| `flags` | `size_t` | — |
-| `error` | `@json_error_t` | — |
+| `flags` | `size_t` | JSON decoding options such as duplicate-key rejection, end-of-input checks, and accepted root values. † |
+| `error` | `@json_error_t` | Optional destination for the failure code, source position, and diagnostic text. † |
 
 **LMX result type:** `@json_t`.
 
@@ -1411,7 +1397,7 @@ Source: [jansson.h:200](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | String key selecting the object member to read, change, or remove. † |
 
 **LMX result type:** `int`.
 
@@ -1442,7 +1428,7 @@ Source: [jansson.h:198](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | String key selecting the object member to read, change, or remove. † |
 | `key_len` | `size_t` | Length or extent of the data referenced by `key`. † |
 
 **LMX result type:** `int`.
@@ -1474,7 +1460,7 @@ Source: [jansson.h:199](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | String key selecting the object member to read, change, or remove. † |
 
 **LMX result type:** `@json_t`.
 
@@ -1505,7 +1491,7 @@ Source: [jansson.h:189](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | String key selecting the object member to read, change, or remove. † |
 | `key_len` | `size_t` | Length or extent of the data referenced by `key`. † |
 
 **LMX result type:** `@json_t`.
@@ -1567,7 +1553,7 @@ Source: [jansson.h:205](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | String key selecting the object member to read, change, or remove. † |
 
 **LMX result type:** `@`.
 
@@ -1597,7 +1583,7 @@ Source: [jansson.h:206](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@` | — |
+| `iter` | `@` | Existing object-member iterator identifying the current key/value entry. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -1617,8 +1603,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:209](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L209)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_iter_key](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L209)
 
 
@@ -1629,7 +1613,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@` | — |
+| `iter` | `@` | Existing object-member iterator identifying the current key/value entry. † |
 
 **LMX result type:** `size_t`.
 
@@ -1649,8 +1633,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:210](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L210)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_iter_key_len](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L210)
 
 
@@ -1662,7 +1644,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `iter` | `@` | — |
+| `iter` | `@` | Existing object-member iterator identifying the current key/value entry. † |
 
 **LMX result type:** `@`.
 
@@ -1693,7 +1675,7 @@ Source: [jansson.h:208](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `iter` | `@` | — |
+| `iter` | `@` | Existing object-member iterator identifying the current key/value entry. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
@@ -1725,7 +1707,7 @@ Source: [jansson.h:267](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `iter` | `@` | — |
+| `iter` | `@` | Existing object-member iterator identifying the current key/value entry. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
@@ -1756,7 +1738,7 @@ Source: [jansson.h:212](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@` | — |
+| `iter` | `@` | Existing object-member iterator identifying the current key/value entry. † |
 
 **LMX result type:** `@json_t`.
 
@@ -1776,8 +1758,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:211](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L211)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_iter_value](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L211)
 
 
@@ -1788,7 +1768,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Key pointer previously returned by the object iterator, used to recover that iterator. † |
 
 **LMX result type:** `@`.
 
@@ -1807,8 +1787,6 @@ document\json\jansson\object_key_to_iter(input_key)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [jansson.h:207](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L207)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_key_to_iter](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L207)
 
@@ -1853,7 +1831,7 @@ Source: [hashtable_seed.c:266](https://github.com/akheron/jansson/blob/dbb5fb363
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | String key selecting the object member to read, change, or remove. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
@@ -1885,7 +1863,7 @@ Source: [jansson.h:248](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | String key selecting the object member to read, change, or remove. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
@@ -1917,7 +1895,7 @@ Source: [jansson.h:193](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | String key selecting the object member to read, change, or remove. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
@@ -1949,7 +1927,7 @@ Source: [jansson.h:195](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | String key selecting the object member to read, change, or remove. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
@@ -1981,7 +1959,7 @@ Source: [jansson.h:257](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | String key selecting the object member to read, change, or remove. † |
 | `key_len` | `size_t` | Length or extent of the data referenced by `key`. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
@@ -2014,7 +1992,7 @@ Source: [jansson.h:252](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | String key selecting the object member to read, change, or remove. † |
 | `key_len` | `size_t` | Length or extent of the data referenced by `key`. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
@@ -2047,7 +2025,7 @@ Source: [jansson.h:194](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | String key selecting the object member to read, change, or remove. † |
 | `key_len` | `size_t` | Length or extent of the data referenced by `key`. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
@@ -2080,7 +2058,7 @@ Source: [jansson.h:196](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | String key selecting the object member to read, change, or remove. † |
 | `key_len` | `size_t` | Length or extent of the data referenced by `key`. † |
 | `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
@@ -2359,7 +2337,7 @@ Source: [jansson.h:204](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
+| `fmt` | `const_char_ptr` | Jansson packing format describing the JSON containers and values to build from the arguments. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2388,9 +2366,9 @@ Source: [jansson.h:324](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `@json_error_t` | — |
-| `flags` | `size_t` | — |
-| `fmt` | `const_char_ptr` | — |
+| `error` | `@json_error_t` | Optional destination for the failure code, source position, and diagnostic text. † |
+| `flags` | `size_t` | Packing option word retained by the format scanner; the current packing implementation defines no active flag behavior. † |
+| `fmt` | `const_char_ptr` | Jansson packing format describing the JSON containers and values to build from the arguments. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2417,7 +2395,7 @@ Source: [jansson.h:327](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `double` | — |
+| `value` | `double` | Floating-point value stored in the JSON number. † |
 
 **LMX result type:** `@json_t`.
 
@@ -2450,7 +2428,7 @@ Source: [value.c:920](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `real` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `value` | `double` | — |
+| `value` | `double` | Floating-point value stored in the JSON number. † |
 
 **LMX result type:** `int`.
 
@@ -2510,8 +2488,8 @@ Source: [jansson.h:314](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `malloc_fn` | `json_malloc_t` | — |
-| `free_fn` | `json_free_t` | — |
+| `malloc_fn` | `json_malloc_t` | Callback used to allocate Jansson memory blocks. † |
+| `free_fn` | `json_free_t` | Callback used to release Jansson memory blocks. † |
 
 ```c
 void json_set_alloc_funcs ( json_malloc_t malloc_fn , json_free_t free_fn )
@@ -2529,8 +2507,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:408](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L408)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_set_alloc_funcs](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L408)
 
 
@@ -2541,9 +2517,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `malloc_fn` | `json_malloc_t` | — |
-| `realloc_fn` | `json_realloc_t` | — |
-| `free_fn` | `json_free_t` | — |
+| `malloc_fn` | `json_malloc_t` | Callback used to allocate Jansson memory blocks. † |
+| `realloc_fn` | `json_realloc_t` | Callback used to resize Jansson memory blocks. † |
+| `free_fn` | `json_free_t` | Callback used to release Jansson memory blocks. † |
 
 ```c
 void json_set_alloc_funcs2 ( json_malloc_t malloc_fn , json_realloc_t realloc_fn , json_free_t free_fn )
@@ -2560,8 +2536,6 @@ document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [jansson.h:411](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L411)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_set_alloc_funcs2](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L411)
 
@@ -2602,7 +2576,7 @@ Source: [jansson.h:340](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | String bytes used to create or replace the JSON string; checked variants validate UTF-8. † |
 
 **LMX result type:** `@json_t`.
 
@@ -2621,8 +2595,6 @@ document\json\jansson\string(input_value)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [jansson.h:97](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L97)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_string](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L97)
 
@@ -2664,7 +2636,7 @@ Source: [jansson.h:312](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | String bytes used to create or replace the JSON string; checked variants validate UTF-8. † |
 
 **LMX result type:** `@json_t`.
 
@@ -2684,8 +2656,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:99](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L99)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_string_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L99)
 
 
@@ -2697,7 +2667,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `string` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | String bytes used to create or replace the JSON string; checked variants validate UTF-8. † |
 
 **LMX result type:** `int`.
 
@@ -2728,7 +2698,7 @@ Source: [jansson.h:317](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `string` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | String bytes used to create or replace the JSON string; checked variants validate UTF-8. † |
 
 **LMX result type:** `int`.
 
@@ -2759,8 +2729,8 @@ Source: [jansson.h:319](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `string` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `value` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `value` | `const_char_ptr` | String bytes used to create or replace the JSON string; checked variants validate UTF-8. † |
+| `len` | `size_t` | Number of input string bytes, allowing embedded zero bytes. † |
 
 **LMX result type:** `int`.
 
@@ -2791,8 +2761,8 @@ Source: [jansson.h:318](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `string` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `value` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `value` | `const_char_ptr` | String bytes used to create or replace the JSON string; checked variants validate UTF-8. † |
+| `len` | `size_t` | Number of input string bytes, allowing embedded zero bytes. † |
 
 **LMX result type:** `int`.
 
@@ -2852,8 +2822,8 @@ Source: [jansson.h:311](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `value` | `const_char_ptr` | String bytes used to create or replace the JSON string; checked variants validate UTF-8. † |
+| `len` | `size_t` | Number of input string bytes, allowing embedded zero bytes. † |
 
 **LMX result type:** `@json_t`.
 
@@ -2873,8 +2843,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:98](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L98)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_stringn](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L98)
 
 
@@ -2885,8 +2853,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `value` | `const_char_ptr` | String bytes used to create or replace the JSON string; checked variants validate UTF-8. † |
+| `len` | `size_t` | Number of input string bytes, allowing embedded zero bytes. † |
 
 **LMX result type:** `@json_t`.
 
@@ -2905,8 +2873,6 @@ document\json\jansson\stringn_nocheck(input_value input_len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [jansson.h:100](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L100)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_stringn_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L100)
 
@@ -2949,7 +2915,7 @@ Source: [value.c:974](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `root` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `fmt` | `const_char_ptr` | — |
+| `fmt` | `const_char_ptr` | Jansson unpacking format describing expected JSON structure and extracted values. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2977,9 +2943,9 @@ Source: [jansson.h:335](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `root` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `error` | `@json_error_t` | — |
-| `flags` | `size_t` | — |
-| `fmt` | `const_char_ptr` | — |
+| `error` | `@json_error_t` | Optional destination for the failure code, source position, and diagnostic text. † |
+| `flags` | `size_t` | JSON_VALIDATE_ONLY and JSON_STRICT options controlling validation-only and strict unpacking. † |
+| `fmt` | `const_char_ptr` | Jansson unpacking format describing expected JSON structure and extracted values. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -3006,9 +2972,9 @@ Source: [jansson.h:336](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `@json_error_t` | — |
-| `flags` | `size_t` | — |
-| `fmt` | `const_char_ptr` | — |
+| `error` | `@json_error_t` | Optional destination for the failure code, source position, and diagnostic text. † |
+| `flags` | `size_t` | Packing option word retained by the format scanner; the current packing implementation defines no active flag behavior. † |
+| `fmt` | `const_char_ptr` | Jansson packing format describing the JSON containers and values to build from the arguments. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `@json_t`.
@@ -3071,9 +3037,9 @@ Source: [jansson.h:344](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `root` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
-| `error` | `@json_error_t` | — |
-| `flags` | `size_t` | — |
-| `fmt` | `const_char_ptr` | — |
+| `error` | `@json_error_t` | Optional destination for the failure code, source position, and diagnostic text. † |
+| `flags` | `size_t` | JSON_VALIDATE_ONLY and JSON_STRICT options controlling validation-only and strict unpacking. † |
+| `fmt` | `const_char_ptr` | Jansson unpacking format describing expected JSON structure and extracted values. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.

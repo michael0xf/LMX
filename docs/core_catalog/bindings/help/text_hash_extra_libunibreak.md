@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_b48deb2d01ed6ab5"></a>
 ## `init_graphemebreak`
 
@@ -511,10 +513,10 @@ Source: [wordbreak.c:467](https://github.com/adah1972/libunibreak/blob/28a2756b8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ch` | `utf32_t` | — |
-| `ptr` | `const_void_ptr` | — |
-| `count` | `size_t` | — |
-| `size` | `size_t` | — |
+| `ch` | `utf32_t` | Unicode code point whose property range is sought. † |
+| `ptr` | `const_void_ptr` | Sorted table of property records beginning with inclusive start and end code points. † |
+| `count` | `size_t` | Number of range records in the property table. † |
+| `size` | `size_t` | Stride in bytes from one property record to the next. † |
 
 **LMX result type:** `const_void_ptr`.
 
@@ -533,8 +535,6 @@ text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [unibreakdef.h:65](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L65)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: ub_bsearch](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L65)
 

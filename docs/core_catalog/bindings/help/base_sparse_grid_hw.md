@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_fa156a7169e8f8e5"></a>
 ## `lmx_sparse_cc`
 
@@ -1100,7 +1102,7 @@ Source: [lmx_sparse_grid_hw.h:45](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `@int` | — |
+| `seed` | `@int` | Nonzero integer state of the uniform pseudorandom generator, updated on each draw. † |
 
 **LMX result type:** `double`.
 
@@ -1119,8 +1121,6 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8_uniform_01(input_seed)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lmx_sparse_grid_hw.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L46)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
 
@@ -1234,7 +1234,7 @@ Source: [lmx_sparse_grid_hw.h:49](https://github.com/michael0xf/LMX/blob/43981fc
 | `m` | `int` | [in] the number of rows in the array. |
 | `roff` | `int_array_parameter` | [in] the row offsets. |
 | `i` | `int` | [in] the row. 0 <= I < M. |
-| `ai` | `double_array_parameter` | — |
+| `ai` | `double_array_parameter` | Source values copied into row i of the compressed ragged array. † |
 
 ```c
 void lmx_sparse_r8cvv_rset ( int mn , double a [ ] , int m , int roff [ ] , int i , double ai [ ] )
@@ -1739,10 +1739,10 @@ Source: [lmx_sparse_grid_hw.h:69](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the length of the input list. |
-| `indx` | `@int` | — |
+| `indx` | `@int` | Reverse-communication control: initialize to zero, then follow returned comparison or swap requests until zero signals completion. † |
 | `i` | `@int` | [out] *J. On return with INDX positive, elements I and J of the user's list should be interchanged. On return with INDX negative, elements I and J are to be compared by the user. |
 | `j` | `@int` | [out] and a positive value otherwise. If INDX is 0, the sorting is done. |
-| `isgn` | `int` | — |
+| `isgn` | `int` | Comparison result supplied after a negative indx request: negative if item i precedes item j, positive otherwise. † |
 
 ```c
 void lmx_sparse_sort_heap_external ( int n , int * indx , int * i , int * j , int isgn )

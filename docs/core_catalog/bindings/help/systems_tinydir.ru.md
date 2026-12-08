@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `@tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | Открытый итератор каталога с путём, текущей записью и необязательным отсортированным массивом записей. † |
 
 ```c
 __attribute__ ( ( unused ) ) static void tinydir_close ( tinydir_dir * dir )
@@ -48,8 +48,6 @@ os\path\tinydir\tinydir_close(input_dir)
 
 Источник: [tinydir.h:242](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L242) · [random_access_sample.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_close](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L242)
 
 
@@ -60,7 +58,7 @@ os\path\tinydir\tinydir_close(input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@tinydir_file` | — |
+| `file` | `@tinydir_file` | Целевая запись файла для имени, пути, расширения и атрибутов файла либо каталога. † |
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `int`.
@@ -111,7 +109,7 @@ os\path\tinydir\tinydir_file_open(input_file input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `@tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | Открытый итератор каталога с путём, текущей записью и необязательным отсортированным массивом записей. † |
 
 **Тип результата LMX:** `int`.
 
@@ -151,8 +149,6 @@ os\path\tinydir\tinydir_next(input_dir)
 
 Источник: [tinydir.h:245](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L245) · [iterate_sample.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_next](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L245)
 
 
@@ -163,7 +159,7 @@ os\path\tinydir\tinydir_next(input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `@tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | Целевой итератор каталога, инициализируемый открытым путём и состоянием записей. † |
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `int`.
@@ -216,7 +212,7 @@ os\path\tinydir\tinydir_open(input_dir input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `@tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | Целевой итератор каталога, инициализируемый открытым путём и состоянием записей. † |
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `int`.
@@ -267,8 +263,8 @@ os\path\tinydir\tinydir_open_sorted(input_dir input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `@tinydir_dir` | — |
-| `i` | `size_t` | — |
+| `dir` | `@tinydir_dir` | Открытый итератор каталога с путём, текущей записью и необязательным отсортированным массивом записей. † |
+| `i` | `size_t` | Индекс в предварительно загруженном отсортированном массиве записей каталога, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -288,8 +284,6 @@ os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
 
 Источник: [tinydir.h:251](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L251)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_open_subdir_n](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L251)
 
 
@@ -300,8 +294,8 @@ os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `@const_tinydir_dir` | — |
-| `file` | `@tinydir_file` | — |
+| `dir` | `@const_tinydir_dir` | Открытый итератор каталога с путём, текущей записью и необязательным отсортированным массивом записей. † |
+| `file` | `@tinydir_file` | Целевая запись файла для имени, пути, расширения и атрибутов файла либо каталога. † |
 
 **Тип результата LMX:** `int`.
 
@@ -341,8 +335,6 @@ os\path\tinydir\tinydir_readfile(input_dir input_file)
 
 Источник: [tinydir.h:247](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L247) · [iterate_sample.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L16)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_readfile](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L247)
 
 
@@ -353,9 +345,9 @@ os\path\tinydir\tinydir_readfile(input_dir input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `@const_tinydir_dir` | — |
-| `file` | `@tinydir_file` | — |
-| `i` | `size_t` | — |
+| `dir` | `@const_tinydir_dir` | Открытый итератор каталога с путём, текущей записью и необязательным отсортированным массивом записей. † |
+| `file` | `@tinydir_file` | Целевая запись файла для имени, пути, расширения и атрибутов файла либо каталога. † |
+| `i` | `size_t` | Индекс в предварительно загруженном отсортированном массиве записей каталога, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -394,7 +386,5 @@ os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tinydir.h:249](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L249) · [random_access_sample.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L17)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_readfile_n](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L249)

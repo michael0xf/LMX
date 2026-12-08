@@ -15,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@UInt32` | — |
-| `data` | `@Byte` | — |
-| `numBlocks` | `size_t` | — |
+| `ivAes` | `@UInt32` | 16-byte-aligned AES working storage containing the IV/counter, key mode and expanded round keys. † |
+| `data` | `@Byte` | 16-byte-aligned data blocks transformed in place by the selected AES mode. † |
+| `numBlocks` | `size_t` | Number of 16-byte AES blocks in the data buffer. † |
 
 **LMX result type:** `void_Z7_FASTCALL`.
 
@@ -37,8 +37,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Aes.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -49,9 +47,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@UInt32` | — |
-| `data` | `@Byte` | — |
-| `numBlocks` | `size_t` | — |
+| `ivAes` | `@UInt32` | 16-byte-aligned AES working storage containing the IV/counter, key mode and expanded round keys. † |
+| `data` | `@Byte` | 16-byte-aligned data blocks transformed in place by the selected AES mode. † |
+| `numBlocks` | `size_t` | Number of 16-byte AES blocks in the data buffer. † |
 
 **LMX result type:** `void_Z7_FASTCALL`.
 
@@ -71,8 +69,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Aes.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -83,9 +79,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@UInt32` | — |
-| `data` | `@Byte` | — |
-| `numBlocks` | `size_t` | — |
+| `ivAes` | `@UInt32` | 16-byte-aligned AES working storage containing the IV/counter, key mode and expanded round keys. † |
+| `data` | `@Byte` | 16-byte-aligned data blocks transformed in place by the selected AES mode. † |
+| `numBlocks` | `size_t` | Number of 16-byte AES blocks in the data buffer. † |
 
 **LMX result type:** `void_Z7_FASTCALL`.
 
@@ -105,8 +101,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Aes.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -117,9 +111,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@UInt32` | — |
-| `data` | `@Byte` | — |
-| `numBlocks` | `size_t` | — |
+| `ivAes` | `@UInt32` | 16-byte-aligned AES working storage containing the IV/counter, key mode and expanded round keys. † |
+| `data` | `@Byte` | 16-byte-aligned data blocks transformed in place by the selected AES mode. † |
+| `numBlocks` | `size_t` | Number of 16-byte AES blocks in the data buffer. † |
 
 **LMX result type:** `void_Z7_FASTCALL`.
 
@@ -139,8 +133,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Aes.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -151,9 +143,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@UInt32` | — |
-| `data` | `@Byte` | — |
-| `numBlocks` | `size_t` | — |
+| `ivAes` | `@UInt32` | 16-byte-aligned AES working storage containing the IV/counter, key mode and expanded round keys. † |
+| `data` | `@Byte` | 16-byte-aligned data blocks transformed in place by the selected AES mode. † |
+| `numBlocks` | `size_t` | Number of 16-byte AES blocks in the data buffer. † |
 
 **LMX result type:** `void_Z7_FASTCALL`.
 
@@ -173,8 +165,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Aes.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -186,7 +176,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ivAes` | `@UInt32` | 16-byte aligned pointer to iv+keyMode+roundKeys sequence: UInt32[AES_NUM_IVMRK_WORDS] |
-| `iv` | `@const_Byte` | — |
+| `iv` | `@const_Byte` | Input 16-byte initialization vector copied into the AES working state. † |
 
 ```c
 void AesCbc_Init ( UInt32 * ivAes , const Byte * iv )
@@ -216,9 +206,9 @@ Source: [Aes.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@UInt32` | — |
-| `data` | `@Byte` | — |
-| `numBlocks` | `size_t` | — |
+| `ivAes` | `@UInt32` | 16-byte-aligned AES working storage containing the IV/counter, key mode and expanded round keys. † |
+| `data` | `@Byte` | 16-byte-aligned data blocks transformed in place by the selected AES mode. † |
+| `numBlocks` | `size_t` | Number of 16-byte AES blocks in the data buffer. † |
 
 **LMX result type:** `void_Z7_FASTCALL`.
 
@@ -238,8 +228,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Aes.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -250,9 +238,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@UInt32` | — |
-| `data` | `@Byte` | — |
-| `numBlocks` | `size_t` | — |
+| `ivAes` | `@UInt32` | 16-byte-aligned AES working storage containing the IV/counter, key mode and expanded round keys. † |
+| `data` | `@Byte` | 16-byte-aligned data blocks transformed in place by the selected AES mode. † |
+| `numBlocks` | `size_t` | Number of 16-byte AES blocks in the data buffer. † |
 
 **LMX result type:** `void_Z7_FASTCALL`.
 
@@ -272,8 +260,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Aes.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -284,9 +270,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@UInt32` | — |
-| `data` | `@Byte` | — |
-| `numBlocks` | `size_t` | — |
+| `ivAes` | `@UInt32` | 16-byte-aligned AES working storage containing the IV/counter, key mode and expanded round keys. † |
+| `data` | `@Byte` | 16-byte-aligned data blocks transformed in place by the selected AES mode. † |
+| `numBlocks` | `size_t` | Number of 16-byte AES blocks in the data buffer. † |
 
 **LMX result type:** `void_Z7_FASTCALL`.
 
@@ -305,8 +291,6 @@ archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [Aes.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L56)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -348,8 +332,8 @@ Source: [Aes.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aes` | `@UInt32` | — |
-| `key` | `@const_Byte` | — |
+| `aes` | `@UInt32` | 16-byte-aligned output storage for the key mode and expanded AES round keys. † |
+| `key` | `@const_Byte` | Input AES key bytes, with keySize selecting a 16-, 24- or 32-byte key. † |
 | `keySize` | `uint` | Length or extent of the data referenced by `key`. † |
 
 **LMX result type:** `void_Z7_FASTCALL`.
@@ -380,8 +364,8 @@ Source: [Aes.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aes` | `@UInt32` | — |
-| `key` | `@const_Byte` | — |
+| `aes` | `@UInt32` | 16-byte-aligned output storage for the key mode and expanded AES round keys. † |
+| `key` | `@const_Byte` | Input AES key bytes, with keySize selecting a 16-, 24- or 32-byte key. † |
 | `keySize` | `uint` | Length or extent of the data referenced by `key`. † |
 
 **LMX result type:** `void_Z7_FASTCALL`.
@@ -412,7 +396,7 @@ Source: [Aes.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CAlignOffsetAlloc` | — |
+| `p` | `@CAlignOffsetAlloc` | Allocator wrapper containing base allocator, alignment exponent and offset, whose allocation interface is installed. † |
 
 ```c
 void AlignOffsetAlloc_CreateVTable ( CAlignOffsetAlloc * p )
@@ -428,9 +412,7 @@ archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Alloc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L71)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Alloc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L71) · [Alloc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L69)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -443,7 +425,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CAutoResetEvent` | Thread-synchronization event object. † |
-| `signaled` | `int` | — |
+| `signaled` | `int` | Whether the event is initially in the signaled state. † |
 
 **LMX result type:** `WRes`.
 
@@ -533,7 +515,7 @@ Source: [Threads.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CBcj2Dec` | — |
+| `p` | `@CBcj2Dec` | BCJ2 x86 decoder state containing four input streams, output bounds, instruction address and range-decoding probabilities. † |
 
 **LMX result type:** `SRes`.
 
@@ -552,7 +534,7 @@ archive\lzma_sdk\Bcj2Dec_Decode(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Bcj2.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L117) · [Bcj2.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L122)
+Source: [Bcj2.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L117) · [Bcj2.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L122) · [Bcj2.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L107)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -564,7 +546,7 @@ Source: [Bcj2.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CBcj2Dec` | — |
+| `p` | `@CBcj2Dec` | BCJ2 x86 decoder state containing four input streams, output bounds, instruction address and range-decoding probabilities. † |
 
 ```c
 void Bcj2Dec_Init ( CBcj2Dec * p )
@@ -584,7 +566,7 @@ archive\lzma_sdk\Bcj2Dec_Init(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Bcj2.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.c#L14) · [Bcj2.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L110) · [Bcj2.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L114)
+Source: [Bcj2.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.c#L14) · [Bcj2.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L110) · [Bcj2.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L114) · [Bcj2.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L107)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -596,7 +578,7 @@ Source: [Bcj2.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CBcj2Enc` | — |
+| `p` | `@CBcj2Enc` | BCJ2 x86 encoder state containing source/output stream positions, branch-conversion state and range-coder probabilities. † |
 
 ```c
 void Bcj2Enc_Encode ( CBcj2Enc * p )
@@ -614,7 +596,7 @@ archive\lzma_sdk\Bcj2Enc_Encode(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Bcj2.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L294) · [Bcj2.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L302)
+Source: [Bcj2.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L294) · [Bcj2.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L302) · [Bcj2.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L289)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -626,7 +608,7 @@ Source: [Bcj2.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CBcj2Enc` | — |
+| `p` | `@CBcj2Enc` | BCJ2 x86 encoder state containing source/output stream positions, branch-conversion state and range-coder probabilities. † |
 
 ```c
 void Bcj2Enc_Init ( CBcj2Enc * p )
@@ -642,9 +624,7 @@ archive\lzma_sdk\Bcj2Enc_Init(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Bcj2.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L291)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Bcj2.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L291) · [Bcj2.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L289)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -656,7 +636,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Requested allocation size in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -676,8 +656,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Alloc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -688,7 +666,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `@` | — |
+| `address` | `@` | Memory block released through the matching SDK allocator. † |
 
 ```c
 void BigFree ( void * address )
@@ -706,8 +684,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Alloc.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -719,7 +695,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CMatchFinder` | Match-finder state used to locate repeated input sequences. † |
-| `distances` | `@UInt32` | — |
+| `distances` | `@UInt32` | Output sequence of match-length and backward-distance pairs found at the current position. † |
 
 **LMX result type:** `@UInt32`.
 
@@ -750,7 +726,7 @@ Source: [LzFind.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CMatchFinder` | Match-finder state used to locate repeated input sequences. † |
-| `num` | `UInt32` | — |
+| `num` | `UInt32` | Number of input positions to advance while maintaining the match-finder history. † |
 
 ```c
 void Bt3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
@@ -778,8 +754,8 @@ Source: [LzFind.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CBuf` | — |
-| `size` | `size_t` | — |
+| `p` | `@CBuf` | Buffer descriptor containing its byte-data pointer and allocated size. † |
+| `size` | `size_t` | Number of bytes allocated for the buffer data. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
 **LMX result type:** `int`.
@@ -798,7 +774,7 @@ archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7zBuf.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L18)
+Source: [7zBuf.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L18) · [7zBuf.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L15)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -810,7 +786,7 @@ Source: [7zBuf.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CBuf` | — |
+| `p` | `@CBuf` | Buffer descriptor containing its byte-data pointer and allocated size. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
 ```c
@@ -827,7 +803,7 @@ archive\lzma_sdk\Buf_Free(input_p input_alloc)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7zBuf.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L19)
+Source: [7zBuf.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L19) · [7zBuf.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L15)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -839,7 +815,7 @@ Source: [7zBuf.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CBuf` | — |
+| `p` | `@CBuf` | Buffer descriptor containing its byte-data pointer and allocated size. † |
 
 ```c
 void Buf_Init ( CBuf * p )
@@ -857,7 +833,7 @@ archive\lzma_sdk\Buf_Init(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7zBuf.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.c#L1) · [7zBuf.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L17)
+Source: [7zBuf.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.c#L1) · [7zBuf.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L17) · [7zBuf.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L15)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1439,9 +1415,9 @@ Source: [XzCrc64.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `UInt64` | — |
-| `data` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `crc` | `UInt64` | Running CRC accumulator to update with the supplied bytes. † |
+| `data` | `const_void_ptr` | Input bytes included in the CRC calculation. † |
+| `size` | `size_t` | Number of input bytes included in the CRC. † |
 
 **LMX result type:** `UInt64_Z7_FASTCALL`.
 
@@ -1473,8 +1449,8 @@ Source: [XzCrc64.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `data` | `const_void_ptr` | Input bytes included in the CRC calculation. † |
+| `size` | `size_t` | Number of input bytes included in the CRC. † |
 
 **LMX result type:** `UInt32_Z7_FASTCALL`.
 
@@ -1493,8 +1469,6 @@ archive\lzma_sdk\CrcCalc(input_data input_size)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [7zCrc.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h#L21)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1536,9 +1510,9 @@ Source: [7zCrc.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `UInt32` | — |
-| `data` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `crc` | `UInt32` | Running CRC accumulator to update with the supplied bytes. † |
+| `data` | `const_void_ptr` | Input bytes included in the CRC calculation. † |
+| `size` | `size_t` | Number of input bytes included in the CRC. † |
 
 **LMX result type:** `UInt32_Z7_FASTCALL`.
 
@@ -1557,8 +1531,6 @@ archive\lzma_sdk\CrcUpdate(input_crc input_data input_size)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [7zCrc.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h#L20)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1684,10 +1656,10 @@ Source: [Threads.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@Byte` | — |
-| `delta` | `uint` | — |
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
+| `state` | `@Byte` | Persistent 256-byte delta-filter history, initialized before processing and updated across blocks. † |
+| `delta` | `uint` | Byte distance to the prior value used by the delta predictor, from 1 through 256. † |
+| `data` | `@Byte` | Data bytes transformed in place between original values and delta differences. † |
+| `size` | `SizeT` | Number of bytes transformed by this delta-filter call. † |
 
 ```c
 void Delta_Decode ( Byte * state , unsigned delta , Byte * data , SizeT size )
@@ -1705,8 +1677,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Delta.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.h#L15)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -1717,10 +1687,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@Byte` | — |
-| `delta` | `uint` | — |
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
+| `state` | `@Byte` | Persistent 256-byte delta-filter history, initialized before processing and updated across blocks. † |
+| `delta` | `uint` | Byte distance to the prior value used by the delta predictor, from 1 through 256. † |
+| `data` | `@Byte` | Data bytes transformed in place between original values and delta differences. † |
+| `size` | `SizeT` | Number of bytes transformed by this delta-filter call. † |
 
 ```c
 void Delta_Encode ( Byte * state , unsigned delta , Byte * data , SizeT size )
@@ -1738,8 +1708,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Delta.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.h#L14)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -1750,7 +1718,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@Byte` | — |
+| `state` | `@Byte` | Persistent 256-byte delta-filter history, initialized before processing and updated across blocks. † |
 
 **LMX result type:** `EXTERN_C_BEGIN_void`.
 
@@ -1785,7 +1753,7 @@ Source: [Delta.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CDynBuf` | — |
+| `p` | `@CDynBuf` | Growable byte buffer containing data storage, capacity and current write position. † |
 
 ```c
 void DynBuf_Construct ( CDynBuf * p )
@@ -1803,7 +1771,7 @@ archive\lzma_sdk\DynBuf_Construct(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7zBuf2.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf2.c#L1) · [7zBuf.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L28)
+Source: [7zBuf2.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf2.c#L1) · [7zBuf.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L28) · [7zBuf.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L26)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1815,7 +1783,7 @@ Source: [7zBuf2.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CDynBuf` | — |
+| `p` | `@CDynBuf` | Growable byte buffer containing data storage, capacity and current write position. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
 ```c
@@ -1832,7 +1800,7 @@ archive\lzma_sdk\DynBuf_Free(input_p input_alloc)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7zBuf.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L31)
+Source: [7zBuf.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L31) · [7zBuf.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L26)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1844,7 +1812,7 @@ Source: [7zBuf.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CDynBuf` | — |
+| `p` | `@CDynBuf` | Growable byte buffer containing data storage, capacity and current write position. † |
 
 ```c
 void DynBuf_SeekToBeg ( CDynBuf * p )
@@ -1860,9 +1828,7 @@ archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7zBuf.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L29)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [7zBuf.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L29) · [7zBuf.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L26)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1874,9 +1840,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CDynBuf` | — |
-| `buf` | `@const_Byte` | — |
-| `size` | `size_t` | — |
+| `p` | `@CDynBuf` | Growable byte buffer containing data storage, capacity and current write position. † |
+| `buf` | `@const_Byte` | Source bytes appended at the dynamic buffer current position. † |
+| `size` | `size_t` | Number of source bytes copied into the dynamic buffer. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
 **LMX result type:** `int`.
@@ -1895,7 +1861,7 @@ archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7zBuf.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L30)
+Source: [7zBuf.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L30) · [7zBuf.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L26)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2027,7 +1993,7 @@ Source: [Threads.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CFileInStream` | — |
+| `p` | `@CFileInStream` | Seekable input adapter containing file handle, ISeekInStream callbacks and last operating-system I/O result. † |
 
 ```c
 void FileInStream_CreateVTable ( CFileInStream * p )
@@ -2043,9 +2009,7 @@ archive\lzma_sdk\FileInStream_CreateVTable(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7zFile.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L77)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [7zFile.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L77) · [7zFile.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L75)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2057,7 +2021,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CFileOutStream` | — |
+| `p` | `@CFileOutStream` | Output adapter containing file handle, ISeqOutStream callbacks and last operating-system I/O result. † |
 
 ```c
 void FileOutStream_CreateVTable ( CFileOutStream * p )
@@ -2073,9 +2037,7 @@ archive\lzma_sdk\FileOutStream_CreateVTable(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7zFile.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L87)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [7zFile.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L87) · [7zFile.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L85)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2087,7 +2049,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CFileSeqInStream` | — |
+| `p` | `@CFileSeqInStream` | Sequential input adapter containing file handle, ISeqInStream callbacks and last operating-system I/O result. † |
 
 ```c
 void FileSeqInStream_CreateVTable ( CFileSeqInStream * p )
@@ -2103,9 +2065,7 @@ archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7zFile.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L67)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [7zFile.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L67) · [7zFile.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L65)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2178,7 +2138,7 @@ Source: [7zFile.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSzFile` | File handle used by the compression SDK. † |
-| `length` | `@UInt64` | — |
+| `length` | `@UInt64` | Receives the file length in bytes. † |
 
 **LMX result type:** `WRes`.
 
@@ -2209,8 +2169,8 @@ Source: [7zFile.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSzFile` | File handle used by the compression SDK. † |
-| `data` | `@` | — |
-| `size` | `@size_t` | — |
+| `data` | `@` | Destination buffer receiving file bytes. † |
+| `size` | `@size_t` | Requested byte count on entry; receives the number of bytes actually read. † |
 
 **LMX result type:** `WRes`.
 
@@ -2243,8 +2203,8 @@ Source: [7zFile.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSzFile` | File handle used by the compression SDK. † |
-| `pos` | `@Int64` | — |
-| `origin` | `ESzSeek` | — |
+| `pos` | `@Int64` | Requested byte displacement relative to origin; receives the resulting absolute file position. † |
+| `origin` | `ESzSeek` | Seek reference point: beginning, current position or file end. † |
 
 **LMX result type:** `WRes`.
 
@@ -2275,8 +2235,8 @@ Source: [7zFile.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSzFile` | File handle used by the compression SDK. † |
-| `data` | `const_void_ptr` | — |
-| `size` | `@size_t` | — |
+| `data` | `const_void_ptr` | Source bytes to write to the file. † |
+| `size` | `@size_t` | Requested byte count on entry; receives the number of bytes actually written. † |
 
 **LMX result type:** `WRes`.
 
@@ -2308,16 +2268,16 @@ Source: [7zFile.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lenLimit` | `UInt32` | — |
-| `curMatch` | `UInt32` | — |
-| `pos` | `UInt32` | — |
-| `buffer` | `@const_Byte` | — |
-| `son` | `@CLzRef` | — |
-| `_cyclicBufferPos` | `size_t` | — |
-| `_cyclicBufferSize` | `UInt32` | — |
-| `_cutValue` | `UInt32` | — |
-| `distances` | `@UInt32` | — |
-| `maxLen` | `UInt32` | — |
+| `lenLimit` | `UInt32` | Maximum number of bytes to compare for a candidate match. † |
+| `curMatch` | `UInt32` | History position of the candidate from which the match-tree search starts. † |
+| `pos` | `UInt32` | Logical current input position used to compute backward distances. † |
+| `buffer` | `@const_Byte` | Pointer to the current input bytes compared with prior history positions. † |
+| `son` | `@CLzRef` | Mutable array of binary-tree child references for history positions. † |
+| `_cyclicBufferPos` | `size_t` | Current slot in the circular history-reference buffer. † |
+| `_cyclicBufferSize` | `UInt32` | Number of circular history slots, equal to historySize + 1. † |
+| `_cutValue` | `UInt32` | Limit on candidate tree links inspected for this match search. † |
+| `distances` | `@UInt32` | Output sequence of match-length and backward-distance pairs found at the current position. † |
+| `maxLen` | `UInt32` | Best match length already found; new reported matches must improve it. † |
 
 **LMX result type:** `@UInt32`.
 
@@ -2337,8 +2297,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [LzFind.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L117)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -2349,7 +2307,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `@HANDLE` | — |
+| `h` | `@HANDLE` | Address of the operating-system handle to close and update. † |
 
 **LMX result type:** `Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER_Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER_EXTERN_C_BEGIN_WRes`.
 
@@ -2381,7 +2339,7 @@ Source: [Threads.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `HANDLE` | — |
+| `h` | `HANDLE` | Synchronization object or thread handle whose signaled/completed state is awaited. † |
 
 **LMX result type:** `WRes`.
 
@@ -2401,8 +2359,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Threads.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -2414,7 +2370,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CMatchFinder` | Match-finder state used to locate repeated input sequences. † |
-| `distances` | `@UInt32` | — |
+| `distances` | `@UInt32` | Output sequence of match-length and backward-distance pairs found at the current position. † |
 
 **LMX result type:** `@UInt32`.
 
@@ -2445,7 +2401,7 @@ Source: [LzFind.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CMatchFinder` | Match-finder state used to locate repeated input sequences. † |
-| `num` | `UInt32` | — |
+| `num` | `UInt32` | Number of input positions to advance while maintaining the match-finder history. † |
 
 ```c
 void Hc3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
@@ -2473,8 +2429,8 @@ Source: [LzFind.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@UInt32` | — |
-| `size` | `size_t` | — |
+| `p` | `@UInt32` | Array of unsigned 32-bit values sorted in place. † |
+| `size` | `size_t` | Number of 32-bit array elements to sort. † |
 
 **LMX result type:** `EXTERN_C_BEGIN_void_Z7_FASTCALL`.
 
@@ -2507,7 +2463,7 @@ Source: [Sort.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSzFile` | File handle used by the compression SDK. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Filesystem path opened for input or output; the W variant takes a wide-character path. † |
 
 **LMX result type:** `WRes`.
 
@@ -2538,7 +2494,7 @@ Source: [7zFile.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSzFile` | File handle used by the compression SDK. † |
-| `name` | `@const_WCHAR` | — |
+| `name` | `@const_WCHAR` | Filesystem path opened for input or output; the W variant takes a wide-character path. † |
 
 **LMX result type:** `WRes`.
 
@@ -2568,7 +2524,7 @@ Source: [7zFile.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addend` | `@LONG_volatile` | — |
+| `addend` | `@LONG_volatile` | Shared integer changed atomically by adding or subtracting one. † |
 
 **LMX result type:** `LONG`.
 
@@ -2588,8 +2544,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Threads.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L252)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -2600,7 +2554,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addend` | `@LONG_volatile` | — |
+| `addend` | `@LONG_volatile` | Shared integer changed atomically by adding or subtracting one. † |
 
 **LMX result type:** `LONG`.
 
@@ -2619,8 +2573,6 @@ archive\lzma_sdk\InterlockedIncrement(input_addend)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [Threads.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L251)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2661,8 +2613,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `ILookInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `buf` | `@` | — |
-| `size` | `@size_t` | — |
+| `buf` | `@` | Destination buffer for bytes obtained from the look-ahead input stream. † |
+| `size` | `@size_t` | Requested maximum byte count on entry, replaced by the number of looked-at bytes copied and consumed. † |
 
 **LMX result type:** `SRes`.
 
@@ -2693,8 +2645,8 @@ Source: [7zTypes.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `ILookInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `buf` | `@` | — |
-| `size` | `size_t` | — |
+| `buf` | `@` | Destination buffer for bytes obtained from the look-ahead input stream. † |
+| `size` | `size_t` | Exact number of bytes to read, with premature end treated as an error. † |
 
 **LMX result type:** `SRes`.
 
@@ -2725,9 +2677,9 @@ Source: [7zTypes.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `ILookInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `buf` | `@` | — |
-| `size` | `size_t` | — |
-| `errorType` | `SRes` | — |
+| `buf` | `@` | Destination buffer for bytes obtained from the look-ahead input stream. † |
+| `size` | `size_t` | Exact number of bytes to read, with premature end treated as an error. † |
+| `errorType` | `SRes` | Error code returned if the stream ends before the requested number of bytes is read. † |
 
 **LMX result type:** `SRes`.
 
@@ -2760,7 +2712,7 @@ Source: [7zTypes.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `ILookInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `offset` | `UInt64` | — |
+| `offset` | `UInt64` | Absolute byte offset to seek to in the input stream. † |
 
 **LMX result type:** `SRes`.
 
@@ -2790,8 +2742,8 @@ Source: [7zTypes.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CLookToRead2` | — |
-| `lookahead` | `int` | — |
+| `p` | `@CLookToRead2` | Look-ahead adapter with the underlying seekable input stream, caller buffer, buffered-byte count and read position. † |
+| `lookahead` | `int` | Selects whether Look prefetches extra bytes or limits reading to the requested amount. † |
 
 ```c
 void LookToRead2_CreateVTable ( CLookToRead2 * p , int lookahead )
@@ -2807,9 +2759,7 @@ archive\lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7zTypes.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L423)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [7zTypes.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L423) · [7zTypes.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L421)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2849,7 +2799,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CLzma2DecMtProps` | — |
+| `p` | `@CLzma2DecMtProps` | LZMA2 decoder settings for single-thread buffer sizes and optional parallel thread/block limits. † |
 
 ```c
 void Lzma2DecMtProps_Init ( CLzma2DecMtProps * p )
@@ -2867,7 +2817,7 @@ archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Lzma2DecMt.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L24) · [Lzma2DecMt.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L25)
+Source: [Lzma2DecMt.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L24) · [Lzma2DecMt.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L25) · [Lzma2DecMt.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L22)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2912,14 +2862,14 @@ Source: [Lzma2DecMt.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `CLzma2DecMtHandle` | — |
-| `prop` | `Byte` | — |
-| `props` | `@const_CLzma2DecMtProps` | — |
+| `p` | `CLzma2DecMtHandle` | Handle of the LZMA2 decoder that coordinates streaming input, block decoding and optional worker threads. † |
+| `prop` | `Byte` | Encoded LZMA2 dictionary-size property byte. † |
+| `props` | `@const_CLzma2DecMtProps` | LZMA2 decoder settings for single-thread buffer sizes and optional parallel thread/block limits. † |
 | `outStream` | `ISeqOutStreamPtr` | Output-stream interface receiving encoded or decoded bytes. † |
 | `outDataSize` | `@const_UInt64` | NULL means undefined |
 | `finishMode` | `int` | 0 - partial unpacking is allowed, 1 - if lzma2 stream must be finished |
 | `inStream` | `ISeqInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `inProcessed` | `@UInt64` | — |
+| `inProcessed` | `@UInt64` | Output count of compressed bytes processed from the input stream. † |
 | `isMT` | `@int` | out: (*isMT == 0), if single thread decoding was used |
 | `progress` | `ICompressProgressPtr` | Progress-reporting callback interface for the compression operation. † |
 
@@ -2939,7 +2889,7 @@ archive\lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStrea
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Lzma2DecMt.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L48) · [Lzma2DecMt.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L53) · [Lzma2DecMt.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L60) · [Lzma2DecMt.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L52)
+Source: [Lzma2DecMt.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L48) · [Lzma2DecMt.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L53) · [Lzma2DecMt.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L60) · [Lzma2DecMt.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L52) · [Lzma2DecMt.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L22)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2951,7 +2901,7 @@ Source: [Lzma2DecMt.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `CLzma2DecMtHandle` | — |
+| `p` | `CLzma2DecMtHandle` | Handle of the LZMA2 decoder that coordinates streaming input, block decoding and optional worker threads. † |
 
 ```c
 void Lzma2DecMt_Destroy ( CLzma2DecMtHandle p )
@@ -2969,8 +2919,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Lzma2DecMt.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L46)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -2981,11 +2929,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pp` | `CLzma2DecMtHandle` | — |
-| `prop` | `Byte` | — |
-| `props` | `@const_CLzma2DecMtProps` | — |
-| `outDataSize` | `@const_UInt64` | — |
-| `finishMode` | `int` | — |
+| `pp` | `CLzma2DecMtHandle` | Handle of the LZMA2 decoder that coordinates streaming input, block decoding and optional worker threads. † |
+| `prop` | `Byte` | Encoded LZMA2 dictionary-size property byte. † |
+| `props` | `@const_CLzma2DecMtProps` | LZMA2 decoder settings for single-thread buffer sizes and optional parallel thread/block limits. † |
+| `outDataSize` | `@const_UInt64` | Optional expected uncompressed size; NULL leaves the output size unspecified. † |
+| `finishMode` | `int` | Zero allows partial output; one requires the LZMA2 stream to finish. † |
 | `inStream` | `ISeqInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
 
 **LMX result type:** `SRes`.
@@ -3004,7 +2952,7 @@ archive\lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSi
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Lzma2DecMt.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L68)
+Source: [Lzma2DecMt.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L68) · [Lzma2DecMt.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L22)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3016,10 +2964,10 @@ Source: [Lzma2DecMt.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pp` | `CLzma2DecMtHandle` | — |
-| `data` | `@Byte` | — |
-| `outSize` | `@size_t` | — |
-| `inStreamProcessed` | `@UInt64` | — |
+| `pp` | `CLzma2DecMtHandle` | Handle of the LZMA2 decoder that coordinates streaming input, block decoding and optional worker threads. † |
+| `data` | `@Byte` | Output buffer receiving the next portion of decompressed bytes. † |
+| `outSize` | `@size_t` | Output-buffer capacity in bytes on entry; receives the number of decompressed bytes returned. † |
+| `inStreamProcessed` | `@UInt64` | Output count of compressed bytes processed from the input stream. † |
 
 **LMX result type:** `SRes`.
 
@@ -3039,8 +2987,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Lzma2DecMt.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L74)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -3052,7 +2998,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CLzma2Dec` | LZMA decompression state. † |
-| `prop` | `Byte` | — |
+| `prop` | `Byte` | Encoded LZMA2 dictionary-size property byte. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
 **LMX result type:** `SRes`.
@@ -3084,7 +3030,7 @@ Source: [Lzma2Dec.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CLzma2Dec` | LZMA decompression state. † |
-| `prop` | `Byte` | — |
+| `prop` | `Byte` | Encoded LZMA2 dictionary-size property byte. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
 **LMX result type:** `SRes`.
@@ -3120,8 +3066,8 @@ Source: [Lzma2Dec.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
 | `src` | `@const_Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
-| `finishMode` | `ELzmaFinishMode` | — |
-| `status` | `@ELzmaStatus` | — |
+| `finishMode` | `ELzmaFinishMode` | Whether decoding may stop at the output limit or must also reach the stream end marker. † |
+| `status` | `@ELzmaStatus` | Output decoding status distinguishing end-marker completion, incomplete stream and need for more input. † |
 
 **LMX result type:** `SRes`.
 
@@ -3152,7 +3098,7 @@ Source: [Lzma2Dec.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CLzma2Dec` | LZMA decompression state. † |
-| `dicLimit` | `SizeT` | — |
+| `dicLimit` | `SizeT` | Exclusive output limit within the decoder dictionary buffer. † |
 | `src` | `@const_Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
 | `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen or dicLimit). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding |
@@ -3223,7 +3169,7 @@ Source: [Lzma2Dec.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `p` | `@CLzma2Dec` | LZMA decompression state. † |
 | `outSize` | `SizeT` | output size |
-| `src` | `@const_Byte` | — |
+| `src` | `@const_Byte` | Input LZMA2 packet bytes inspected by the structural parser. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
 | `checkFinishBlock` | `int` | set (checkFinishBlock = 1), if it must read full input data, if decoder.dicPos reaches blockMax position. |
 
@@ -3259,7 +3205,7 @@ Source: [Lzma2Dec.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
 | `src` | `@const_Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
-| `prop` | `Byte` | — |
+| `prop` | `Byte` | Encoded LZMA2 dictionary-size property byte. † |
 | `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding |
 | `status` | `@ELzmaStatus` | LZMA_STATUS_FINISHED_WITH_MARK LZMA_STATUS_NOT_FINISHED |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
@@ -3301,7 +3247,7 @@ Source: [Lzma2Dec.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CLzma2EncProps` | — |
+| `p` | `@CLzma2EncProps` | LZMA2 settings combining the LZMA model properties, block size and block/total thread counts. † |
 
 ```c
 void Lzma2EncProps_Init ( CLzma2EncProps * p )
@@ -3317,9 +3263,7 @@ archive\lzma_sdk\Lzma2EncProps_Init(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Lzma2Enc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L24)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Lzma2Enc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L24) · [Lzma2Enc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L22)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3331,7 +3275,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CLzma2EncProps` | — |
+| `p` | `@CLzma2EncProps` | LZMA2 settings combining the LZMA model properties, block size and block/total thread counts. † |
 
 ```c
 void Lzma2EncProps_Normalize ( CLzma2EncProps * p )
@@ -3347,9 +3291,7 @@ archive\lzma_sdk\Lzma2EncProps_Normalize(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Lzma2Enc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L25)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Lzma2Enc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L25) · [Lzma2Enc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L22)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3424,10 +3366,10 @@ Source: [Lzma2Enc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `p` | `CLzma2EncHandle` | LZMA compression encoder state. † |
 | `outStream` | `ISeqOutStreamPtr` | Output-stream interface receiving encoded or decoded bytes. † |
-| `outBuf` | `@Byte` | — |
+| `outBuf` | `@Byte` | Destination memory for encoded LZMA2 bytes in the memory-output interface. † |
 | `outBufSize` | `@size_t` | Length or extent of the data referenced by `outBuf`. † |
 | `inStream` | `ISeqInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `inData` | `@const_Byte` | — |
+| `inData` | `@const_Byte` | Uncompressed source memory used by the memory-input interface. † |
 | `inDataSize` | `size_t` | Length or extent of the data referenced by `inData`. † |
 | `progress` | `ICompressProgressPtr` | Progress-reporting callback interface for the compression operation. † |
 
@@ -3460,7 +3402,7 @@ Source: [Lzma2Enc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `CLzma2EncHandle` | LZMA compression encoder state. † |
-| `expectedDataSiize` | `UInt64` | — |
+| `expectedDataSiize` | `UInt64` | Expected uncompressed input size in bytes supplied as an encoder sizing hint. † |
 
 ```c
 void Lzma2Enc_SetDataSize ( CLzma2EncHandle p , UInt64 expectedDataSiize )
@@ -3489,7 +3431,7 @@ Source: [Lzma2Enc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `CLzma2EncHandle` | LZMA compression encoder state. † |
-| `props` | `@const_CLzma2EncProps` | — |
+| `props` | `@const_CLzma2EncProps` | LZMA2 settings combining the LZMA model properties, block size and block/total thread counts. † |
 
 **LMX result type:** `SRes`.
 
@@ -3507,7 +3449,7 @@ archive\lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Lzma2Enc.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L46)
+Source: [Lzma2Enc.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L46) · [Lzma2Enc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L22)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3588,9 +3530,9 @@ Source: [Lzma86.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `destLen` | `@size_t` | Length or extent of the data referenced by `dest`. † |
 | `src` | `@const_Byte` | Source data used by the operation. † |
 | `srcLen` | `size_t` | Length or extent of the data referenced by `src`. † |
-| `level` | `int` | — |
-| `dictSize` | `UInt32` | — |
-| `filterMode` | `int` | — |
+| `level` | `int` | LZMA compression level from 0 through 9. † |
+| `dictSize` | `UInt32` | LZMA history dictionary size in bytes. † |
+| `filterMode` | `int` | Selects no x86 branch filter, forced filtering or automatic comparison of both alternatives. † |
 
 **LMX result type:** `SRes`.
 
@@ -3658,7 +3600,7 @@ Source: [Lzma86.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `destLen` | `@size_t` | output data buffer size |
 | `src` | `const_uchar_ptr` | input data |
 | `srcLen` | `size_t` | input data size |
-| `outProps` | `@uchar` | — |
+| `outProps` | `@uchar` | Output buffer receiving the five-byte LZMA property representation. † |
 | `outPropsSize` | `@size_t` | outPropsSize must be = 5 |
 | `level` | `int` | compression level: 0 <= level <= 9; |
 | `dictSize` | `uint` | The dictionary size in bytes. The maximum value is 128 MB = (1 << 27) bytes for 32-bit version 1 GB = (1 << 30) bytes for 64-bit version The default value is 16 MB = (1 << 24) bytes. It's recommended to use the dictionary that is larger than 4 KB and that can be calculated as (1 << N) or (3 << N) sizes. |
@@ -3767,7 +3709,7 @@ Source: [LzmaLib.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CLzmaDec` | LZMA decompression state. † |
-| `props` | `@const_Byte` | — |
+| `props` | `@const_Byte` | Five encoded LZMA property bytes specifying lc/lp/pb and dictionary size. † |
 | `propsSize` | `uint` | Length or extent of the data referenced by `props`. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
@@ -3800,7 +3742,7 @@ Source: [LzmaDec.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CLzmaDec` | LZMA decompression state. † |
-| `props` | `@const_Byte` | — |
+| `props` | `@const_Byte` | Five encoded LZMA property bytes specifying lc/lp/pb and dictionary size. † |
 | `propsSize` | `uint` | Length or extent of the data referenced by `props`. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
@@ -3845,7 +3787,7 @@ Source: [LzmaDec.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `src` | `@const_Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
 | `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - Decode just destLen bytes. LZMA_FINISH_END - Stream must be finished after (*destLen). |
-| `status` | `@ELzmaStatus` | — |
+| `status` | `@ELzmaStatus` | Output decoding status distinguishing end-marker completion, incomplete stream and need for more input. † |
 
 **LMX result type:** `SRes`.
 
@@ -3883,7 +3825,7 @@ Source: [LzmaDec.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CLzmaDec` | LZMA decompression state. † |
-| `dicLimit` | `SizeT` | — |
+| `dicLimit` | `SizeT` | Exclusive output limit within the decoder dictionary buffer. † |
 | `src` | `@const_Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
 | `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (dicLimit). LZMA_FINISH_ANY - Decode just dicLimit bytes. LZMA_FINISH_END - Stream must be finished after dicLimit. |
@@ -4024,8 +3966,8 @@ Source: [LzmaDec.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
 | `src` | `@const_Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
-| `propData` | `@const_Byte` | — |
-| `propSize` | `uint` | — |
+| `propData` | `@const_Byte` | Encoded LZMA properties required to decode the source stream. † |
+| `propSize` | `uint` | Byte length of the encoded LZMA properties, normally five. † |
 | `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - Decode just destLen bytes. LZMA_FINISH_END - Stream must be finished after (*destLen). |
 | `status` | `@ELzmaStatus` | LZMA_STATUS_FINISHED_WITH_MARK LZMA_STATUS_NOT_FINISHED LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
@@ -4074,7 +4016,7 @@ Source: [LzmaDec.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `props2` | `@const_CLzmaEncProps` | — |
+| `props2` | `@const_CLzmaEncProps` | LZMA encoder settings including dictionary size, literal/position context bits, match-finder effort, compression level and threading. † |
 
 **LMX result type:** `UInt32`.
 
@@ -4092,9 +4034,7 @@ archive\lzma_sdk\LzmaEncProps_GetDictSize(input_props2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [LzmaEnc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L43)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [LzmaEnc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L43) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4106,7 +4046,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CLzmaEncProps` | — |
+| `p` | `@CLzmaEncProps` | LZMA encoder settings including dictionary size, literal/position context bits, match-finder effort, compression level and threading. † |
 
 ```c
 void LzmaEncProps_Init ( CLzmaEncProps * p )
@@ -4122,9 +4062,7 @@ archive\lzma_sdk\LzmaEncProps_Init(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [LzmaEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L41)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [LzmaEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L41) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4136,7 +4074,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CLzmaEncProps` | — |
+| `p` | `@CLzmaEncProps` | LZMA encoder settings including dictionary size, literal/position context bits, match-finder effort, compression level and threading. † |
 
 ```c
 void LzmaEncProps_Normalize ( CLzmaEncProps * p )
@@ -4152,9 +4090,7 @@ archive\lzma_sdk\LzmaEncProps_Normalize(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [LzmaEnc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L42)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [LzmaEnc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L42) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4298,7 +4234,7 @@ Source: [LzmaEnc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
 | `src` | `@const_Byte` | Source data used by the operation. † |
 | `srcLen` | `SizeT` | Length or extent of the data referenced by `src`. † |
-| `writeEndMark` | `int` | — |
+| `writeEndMark` | `int` | Requests an LZMA end-of-payload marker in the encoded stream. † |
 | `progress` | `ICompressProgressPtr` | Progress-reporting callback interface for the compression operation. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 | `allocBig` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
@@ -4332,7 +4268,7 @@ Source: [LzmaEnc.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `CLzmaEncHandle` | LZMA compression encoder state. † |
-| `expectedDataSiize` | `UInt64` | — |
+| `expectedDataSiize` | `UInt64` | Expected uncompressed input size in bytes supplied as an encoder sizing hint. † |
 
 ```c
 void LzmaEnc_SetDataSize ( CLzmaEncHandle p , UInt64 expectedDataSiize )
@@ -4361,7 +4297,7 @@ Source: [LzmaEnc.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `CLzmaEncHandle` | LZMA compression encoder state. † |
-| `props` | `@const_CLzmaEncProps` | — |
+| `props` | `@const_CLzmaEncProps` | LZMA encoder settings including dictionary size, literal/position context bits, match-finder effort, compression level and threading. † |
 
 **LMX result type:** `SRes`.
 
@@ -4379,7 +4315,7 @@ archive\lzma_sdk\LzmaEnc_SetProps(input_p input_props)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [LzmaEnc.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L66)
+Source: [LzmaEnc.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L66) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4392,8 +4328,8 @@ Source: [LzmaEnc.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `CLzmaEncHandle` | LZMA compression encoder state. † |
-| `properties` | `@Byte` | — |
-| `size` | `@SizeT` | — |
+| `properties` | `@Byte` | Output buffer receiving the five-byte LZMA property representation. † |
+| `size` | `@SizeT` | Property-buffer capacity on entry; receives the number of property bytes written. † |
 
 **LMX result type:** `SRes`.
 
@@ -4427,10 +4363,10 @@ Source: [LzmaEnc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
 | `src` | `@const_Byte` | Source data used by the operation. † |
 | `srcLen` | `SizeT` | Length or extent of the data referenced by `src`. † |
-| `props` | `@const_CLzmaEncProps` | — |
-| `propsEncoded` | `@Byte` | — |
+| `props` | `@const_CLzmaEncProps` | LZMA encoder settings including dictionary size, literal/position context bits, match-finder effort, compression level and threading. † |
+| `propsEncoded` | `@Byte` | Output buffer receiving the five-byte LZMA property representation. † |
 | `propsSize` | `@SizeT` | Length or extent of the data referenced by `props`. † |
-| `writeEndMark` | `int` | — |
+| `writeEndMark` | `int` | Requests an LZMA end-of-payload marker in the encoded stream. † |
 | `progress` | `ICompressProgressPtr` | Progress-reporting callback interface for the compression operation. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 | `allocBig` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
@@ -4451,7 +4387,7 @@ archive\lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [LzmaEnc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L79)
+Source: [LzmaEnc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L79) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4463,9 +4399,9 @@ Source: [LzmaEnc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CLzmaProps` | — |
-| `data` | `@const_Byte` | — |
-| `size` | `uint` | — |
+| `p` | `@CLzmaProps` | Output LZMA properties record receiving lc/lp/pb context settings and dictionary size. † |
+| `data` | `@const_Byte` | Input encoded LZMA property bytes to parse. † |
+| `size` | `uint` | Number of input bytes available for the five-byte LZMA properties. † |
 
 **LMX result type:** `SRes`.
 
@@ -4486,7 +4422,7 @@ archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [LzmaDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L37) · [LzmaDec.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L43)
+Source: [LzmaDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L37) · [LzmaDec.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L43) · [LzmaDec.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L35)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4502,7 +4438,7 @@ Source: [LzmaDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `destLen` | `@size_t` | output data buffer size |
 | `src` | `const_uchar_ptr` | input data |
 | `srcLen` | `@SizeT` | input data size |
-| `props` | `const_uchar_ptr` | — |
+| `props` | `const_uchar_ptr` | Five encoded LZMA property bytes specifying lc/lp/pb and dictionary size. † |
 | `propsSize` | `size_t` | Length or extent of the data referenced by `props`. † |
 
 **LMX result type:** `Z7_STDAPI`.
@@ -4540,7 +4476,7 @@ Source: [LzmaLib.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CManualResetEvent` | Thread-synchronization event object. † |
-| `signaled` | `int` | — |
+| `signaled` | `int` | Whether the event is initially in the signaled state. † |
 
 **LMX result type:** `WRes`.
 
@@ -4631,10 +4567,10 @@ Source: [LzFindMt.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CMatchFinderMt` | Match-finder state used to locate repeated input sequences. † |
-| `historySize` | `UInt32` | — |
-| `keepAddBufferBefore` | `UInt32` | — |
-| `matchMaxLen` | `UInt32` | — |
-| `keepAddBufferAfter` | `UInt32` | — |
+| `historySize` | `UInt32` | History-window size in bytes used for searching backward matches. † |
+| `keepAddBufferBefore` | `UInt32` | Additional input bytes retained before the current position beyond the match history. † |
+| `matchMaxLen` | `UInt32` | Maximum match length in bytes that the finder must support. † |
+| `keepAddBufferAfter` | `UInt32` | Additional bytes kept after the current position beyond the maximum match length. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
 **LMX result type:** `SRes`.
@@ -4666,7 +4602,7 @@ Source: [LzFindMt.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CMatchFinderMt` | Match-finder state used to locate repeated input sequences. † |
-| `vTable` | `@IMatchFinder2` | — |
+| `vTable` | `@IMatchFinder2` | Output match-finder interface containing initialization, available-byte, current-pointer, match and skip callbacks. † |
 
 ```c
 void MatchFinderMt_CreateVTable ( CMatchFinderMt * p , IMatchFinder2 * vTable )
@@ -4812,10 +4748,10 @@ Source: [LzFind.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CMatchFinder` | Match-finder state used to locate repeated input sequences. † |
-| `historySize` | `UInt32` | — |
-| `keepAddBufferBefore` | `UInt32` | — |
-| `matchMaxLen` | `UInt32` | — |
-| `keepAddBufferAfter` | `UInt32` | — |
+| `historySize` | `UInt32` | History-window size in bytes used for searching backward matches. † |
+| `keepAddBufferBefore` | `UInt32` | Additional input bytes retained before the current position beyond the match history. † |
+| `matchMaxLen` | `UInt32` | Maximum match length in bytes that the finder must support. † |
+| `keepAddBufferAfter` | `UInt32` | Additional bytes kept after the current position beyond the maximum match length. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
 **LMX result type:** `int`.
@@ -4847,7 +4783,7 @@ Source: [LzFind.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CMatchFinder` | Match-finder state used to locate repeated input sequences. † |
-| `vTable` | `@IMatchFinder2` | — |
+| `vTable` | `@IMatchFinder2` | Output match-finder interface containing initialization, available-byte, current-pointer, match and skip callbacks. † |
 
 ```c
 void MatchFinder_CreateVTable ( CMatchFinder * p , IMatchFinder2 * vTable )
@@ -4904,7 +4840,7 @@ Source: [LzFind.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@` | — |
+| `p` | `@` | CMatchFinder object whose history positions, hash links and input state are initialized. † |
 
 ```c
 void MatchFinder_Init ( void * p )
@@ -5080,8 +5016,8 @@ Source: [LzFind.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `subValue` | `UInt32` | — |
-| `items` | `@CLzRef` | — |
+| `subValue` | `UInt32` | Position offset subtracted from stored match references during normalization. † |
+| `items` | `@CLzRef` | Mutable array of match-position references being renormalized. † |
 | `numItems` | `size_t` | Number of entries in `items`. † |
 
 ```c
@@ -5138,7 +5074,7 @@ Source: [LzFind.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Requested allocation size in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -5158,8 +5094,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Alloc.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -5170,7 +5104,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `@` | — |
+| `address` | `@` | Memory block released through the matching SDK allocator. † |
 
 ```c
 void MidFree ( void * address )
@@ -5187,8 +5121,6 @@ archive\lzma_sdk\MidFree(input_address)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [Alloc.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L33)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5286,7 +5218,7 @@ Source: [MtCoder.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@CMtDecThread` | — |
+| `t` | `@CMtDecThread` | Decoder worker record containing its input buffers, byte counts, thread handle and read/write events. † |
 
 ```c
 void MtDecThread_FreeInBufs ( CMtDecThread * t )
@@ -5302,9 +5234,7 @@ archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [MtDec.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L56)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [MtDec.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L56) · [MtDec.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L54)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5465,7 +5395,7 @@ Source: [MtDec.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CMtDec` | Multithreaded compression/decompression worker state. † |
-| `inLim` | `@size_t` | — |
+| `inLim` | `@size_t` | Byte length associated with the input span returned by the multithread decoder reader. † |
 
 **LMX result type:** `@const_Byte`.
 
@@ -5495,7 +5425,7 @@ Source: [MtDec.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CMtProgressThunk` | — |
+| `p` | `@CMtProgressThunk` | Progress callback adapter with shared CMtProgress and per-adapter input/output counters. † |
 
 ```c
 void MtProgressThunk_CreateVTable ( CMtProgressThunk * p )
@@ -5511,9 +5441,7 @@ archive\lzma_sdk\MtProgressThunk_CreateVTable(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [MtCoder.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtCoder.h#L38)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [MtCoder.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtCoder.h#L38) · [MtCoder.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtCoder.h#L36)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5525,7 +5453,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CMtProgress` | — |
+| `p` | `@CMtProgress` | Synchronized progress state containing the callback, cumulative input/output sizes, error result and critical section. † |
 
 **LMX result type:** `SRes`.
 
@@ -5543,9 +5471,7 @@ archive\lzma_sdk\MtProgress_GetError(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [MtDec.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L36)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [MtDec.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L36) · [MtDec.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L31)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5557,7 +5483,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CMtProgress` | — |
+| `p` | `@CMtProgress` | Synchronized progress state containing the callback, cumulative input/output sizes, error result and critical section. † |
 | `progress` | `ICompressProgressPtr` | Progress-reporting callback interface for the compression operation. † |
 
 ```c
@@ -5574,7 +5500,7 @@ archive\lzma_sdk\MtProgress_Init(input_p input_progress)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [MtDec.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L33)
+Source: [MtDec.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L33) · [MtDec.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L31)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5586,9 +5512,9 @@ Source: [MtDec.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CMtProgress` | — |
-| `inSize` | `UInt64` | — |
-| `outSize` | `UInt64` | — |
+| `p` | `@CMtProgress` | Synchronized progress state containing the callback, cumulative input/output sizes, error result and critical section. † |
+| `inSize` | `UInt64` | Additional input byte count added to shared progress totals. † |
+| `outSize` | `UInt64` | Additional output byte count added to shared progress totals. † |
 
 **LMX result type:** `SRes`.
 
@@ -5606,9 +5532,7 @@ archive\lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [MtDec.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L35)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [MtDec.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L35) · [MtDec.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L31)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5620,7 +5544,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CMtProgress` | — |
+| `p` | `@CMtProgress` | Synchronized progress state containing the callback, cumulative input/output sizes, error result and critical section. † |
 
 **LMX result type:** `SRes`.
 
@@ -5638,9 +5562,7 @@ archive\lzma_sdk\MtProgress_Progress_ST(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [MtDec.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L34)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [MtDec.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L34) · [MtDec.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L31)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5652,8 +5574,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CMtProgress` | — |
-| `res` | `SRes` | — |
+| `p` | `@CMtProgress` | Synchronized progress state containing the callback, cumulative input/output sizes, error result and critical section. † |
+| `res` | `SRes` | Status code stored as the shared progress/error result. † |
 
 ```c
 void MtProgress_SetError ( CMtProgress * p , SRes res )
@@ -5669,9 +5591,7 @@ archive\lzma_sdk\MtProgress_SetError(input_p input_res)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [MtDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L37)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [MtDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L37) · [MtDec.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L31)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5683,7 +5603,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Requested allocation size in bytes. † |
 
 **LMX result type:** `@EXTERN_C_BEGIN_void`.
 
@@ -5715,7 +5635,7 @@ Source: [Alloc.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `@` | — |
+| `address` | `@` | Memory block released through the matching SDK allocator. † |
 
 ```c
 void MyFree ( void * address )
@@ -5733,8 +5653,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Alloc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L22)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -5745,8 +5663,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `@` | — |
-| `size` | `size_t` | — |
+| `address` | `@` | Existing allocation to resize, or NULL for a new allocation. † |
+| `size` | `size_t` | Requested allocation size in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -5765,8 +5683,6 @@ archive\lzma_sdk\MyRealloc(input_address input_size)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [Alloc.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L23)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5809,7 +5725,7 @@ Source: [DllSecur.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSzFile` | File handle used by the compression SDK. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Filesystem path opened for input or output; the W variant takes a wide-character path. † |
 
 **LMX result type:** `WRes`.
 
@@ -5840,7 +5756,7 @@ Source: [7zFile.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSzFile` | File handle used by the compression SDK. † |
-| `name` | `@const_WCHAR` | — |
+| `name` | `@const_WCHAR` | Filesystem path opened for input or output; the W variant takes a wide-character path. † |
 
 **LMX result type:** `WRes`.
 
@@ -5871,7 +5787,7 @@ Source: [7zFile.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CPpmd7` | PPMd model and coding state. † |
-| `size` | `UInt32` | — |
+| `size` | `UInt32` | Byte size of the PPMd model memory arena. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
 **LMX result type:** `BoolInt`.
@@ -5960,7 +5876,7 @@ Source: [Ppmd7.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CPpmd7` | PPMd model and coding state. † |
-| `maxOrder` | `uint` | — |
+| `maxOrder` | `uint` | Maximum context order of the PPMd prediction model. † |
 
 ```c
 void Ppmd7_Init ( CPpmd7 * p , unsigned maxOrder )
@@ -5989,8 +5905,8 @@ Source: [Ppmd7.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CPpmd7` | PPMd model and coding state. † |
-| `numMasked` | `uint` | — |
-| `scale` | `@UInt32` | — |
+| `numMasked` | `uint` | Number of symbols excluded by the masking state when estimating the context escape frequency. † |
+| `scale` | `@UInt32` | Receives the estimated escape-symbol frequency for the current PPMd context. † |
 
 **LMX result type:** `@CPpmd_See`.
 
@@ -6136,7 +6052,7 @@ Source: [Ppmd7.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CPpmd7_RangeDec` | — |
+| `p` | `@CPpmd7_RangeDec` | PPMd range-decoder state containing the input byte stream and arithmetic range/code state. † |
 
 **LMX result type:** `BoolInt`.
 
@@ -6156,7 +6072,7 @@ archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Ppmd7.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L160) · [Ppmd7.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L161)
+Source: [Ppmd7.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L160) · [Ppmd7.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L161) · [Ppmd7.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L59)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6201,8 +6117,8 @@ Source: [Ppmd7Dec.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CPpmd7` | PPMd model and coding state. † |
-| `buf` | `@const_Byte` | — |
-| `lim` | `@const_Byte` | — |
+| `buf` | `@const_Byte` | First input byte in the sequence of symbols to encode. † |
+| `lim` | `@const_Byte` | One-past-end pointer of the input symbol sequence. † |
 
 ```c
 void Ppmd7z_EncodeSymbols ( CPpmd7 * p , const Byte * buf , const Byte * lim )
@@ -6288,7 +6204,7 @@ Source: [Ppmd7.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CPpmd7_RangeDec` | — |
+| `p` | `@CPpmd7_RangeDec` | PPMd range-decoder state containing the input byte stream and arithmetic range/code state. † |
 
 **LMX result type:** `BoolInt`.
 
@@ -6313,7 +6229,7 @@ archive\lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Ppmd7Dec.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7Dec.c#L1) · [Ppmd7.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L165) · [Ppmd7.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L166)
+Source: [Ppmd7Dec.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7Dec.c#L1) · [Ppmd7.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L165) · [Ppmd7.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L166) · [Ppmd7.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L59)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6325,7 +6241,7 @@ Source: [Ppmd7Dec.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CSecToLook` | — |
+| `p` | `@CSecToLook` | Sequential-input wrapper around an ILookInStream using its look-ahead interface. † |
 
 ```c
 void SecToLook_CreateVTable ( CSecToLook * p )
@@ -6341,9 +6257,7 @@ archive\lzma_sdk\SecToLook_CreateVTable(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7zTypes.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L434)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [7zTypes.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L434) · [7zTypes.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L432)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6355,7 +6269,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CSecToRead` | — |
+| `p` | `@CSecToRead` | Sequential-input wrapper around the Read operation of an ILookInStream. † |
 
 ```c
 void SecToRead_CreateVTable ( CSecToRead * p )
@@ -6371,9 +6285,7 @@ archive\lzma_sdk\SecToRead_CreateVTable(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7zTypes.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L444)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [7zTypes.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L444) · [7zTypes.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L442)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6416,8 +6328,8 @@ Source: [Threads.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSemaphore` | Thread-synchronization semaphore. † |
-| `initCount` | `UInt32` | — |
-| `maxCount` | `UInt32` | — |
+| `initCount` | `UInt32` | Initial number of available semaphore permits. † |
+| `maxCount` | `UInt32` | Maximum permitted semaphore count. † |
 
 **LMX result type:** `WRes`.
 
@@ -6448,8 +6360,8 @@ Source: [Threads.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSemaphore` | Thread-synchronization semaphore. † |
-| `initCount` | `UInt32` | — |
-| `maxCount` | `UInt32` | — |
+| `initCount` | `UInt32` | Initial number of available semaphore permits. † |
+| `maxCount` | `UInt32` | Maximum permitted semaphore count. † |
 
 **LMX result type:** `WRes`.
 
@@ -6510,7 +6422,7 @@ Source: [Threads.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSemaphore` | Thread-synchronization semaphore. † |
-| `num` | `UInt32` | — |
+| `num` | `UInt32` | Number of permits added to the semaphore. † |
 
 **LMX result type:** `WRes`.
 
@@ -6571,7 +6483,7 @@ Source: [Threads.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `ISeqInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `buf` | `@Byte` | — |
+| `buf` | `@Byte` | Output location receiving one input byte. † |
 
 **LMX result type:** `SRes`.
 
@@ -6623,8 +6535,8 @@ Source: [7zStream.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `ISeqInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `buf` | `@` | — |
-| `processedSize` | `@size_t` | — |
+| `buf` | `@` | Output buffer receiving bytes until the requested count or end of stream. † |
+| `processedSize` | `@size_t` | Maximum requested byte count on entry; receives the actual count, including a short read at end of stream. † |
 
 **LMX result type:** `SRes`.
 
@@ -6688,7 +6600,7 @@ Source: [Sha256.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSha256` | Incremental SHA-256 hashing state. † |
-| `digest` | `@Byte` | — |
+| `digest` | `@Byte` | Output storage for the 32-byte SHA-256 digest. † |
 
 ```c
 void Sha256_Final ( CSha256 * p , Byte * digest )
@@ -6773,7 +6685,7 @@ Source: [Sha256.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSha256` | Incremental SHA-256 hashing state. † |
-| `algo` | `uint` | — |
+| `algo` | `uint` | Implementation selector: default/fastest, software or hardware SHA-256. † |
 
 **LMX result type:** `BoolInt`.
 
@@ -6807,8 +6719,8 @@ Source: [Sha256.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSha256` | Incremental SHA-256 hashing state. † |
-| `data` | `@const_Byte` | — |
-| `size` | `size_t` | — |
+| `data` | `@const_Byte` | Input bytes added to the SHA-256 message digest. † |
+| `size` | `size_t` | Number of message bytes supplied in this update. † |
 
 ```c
 void Sha256_Update ( CSha256 * p , const Byte * data , size_t size )
@@ -6837,7 +6749,7 @@ Source: [Sha256.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Requested allocation size in bytes. † |
 
 **LMX result type:** `@EXTERN_C_BEGIN_void`.
 
@@ -6870,7 +6782,7 @@ Source: [7zAlloc.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Requested allocation size in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -6987,8 +6899,8 @@ Source: [7z.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@const_CSzArEx` | 7-Zip archive directory and decoding metadata. † |
-| `fileIndex` | `size_t` | — |
-| `dest` | `@UInt16` | — |
+| `fileIndex` | `size_t` | Index of the archive member whose UTF-16 name is requested. † |
+| `dest` | `@UInt16` | Output UTF-16 code-unit buffer including the terminating zero; NULL queries the required length in 16-bit units. † |
 
 **LMX result type:** `size_t`.
 
@@ -7021,8 +6933,8 @@ Source: [7z.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@const_CSzArEx` | 7-Zip archive directory and decoding metadata. † |
-| `folderIndex` | `UInt32` | — |
-| `resSize` | `@UInt64` | — |
+| `folderIndex` | `UInt32` | Index of the 7z coding folder, which may contain a solid group of multiple archive files. † |
+| `resSize` | `@UInt64` | Receives the total packed byte size of all streams belonging to the selected folder. † |
 
 **LMX result type:** `int`.
 
@@ -7047,8 +6959,8 @@ Source: [7z.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@const_CSzArEx` | 7-Zip archive directory and decoding metadata. † |
-| `folderIndex` | `UInt32` | — |
-| `indexInFolder` | `UInt32` | — |
+| `folderIndex` | `UInt32` | Index of the 7z coding folder, which may contain a solid group of multiple archive files. † |
+| `indexInFolder` | `UInt32` | Packed-stream index within the selected coding folder. † |
 
 **LMX result type:** `UInt64`.
 
@@ -7136,11 +7048,11 @@ Source: [7z.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@const_CSzAr` | 7-Zip archive directory and decoding metadata. † |
-| `folderIndex` | `UInt32` | — |
+| `folderIndex` | `UInt32` | Index of the 7z coding folder, which may contain a solid group of multiple archive files. † |
 | `stream` | `ILookInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `startPos` | `UInt64` | — |
-| `outBuffer` | `@Byte` | — |
-| `outSize` | `size_t` | — |
+| `startPos` | `UInt64` | Base input-stream byte offset added to the folder packed-stream positions. † |
+| `outBuffer` | `@Byte` | Destination for the complete decoded folder data. † |
+| `outSize` | `size_t` | Output byte length, which must equal the folder declared unpacked size. † |
 | `allocMain` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
 **LMX result type:** `SRes`.
@@ -7172,7 +7084,7 @@ Source: [7z.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@const_CSzAr` | 7-Zip archive directory and decoding metadata. † |
-| `folderIndex` | `UInt32` | — |
+| `folderIndex` | `UInt32` | Index of the 7z coding folder, which may contain a solid group of multiple archive files. † |
 
 **LMX result type:** `UInt64`.
 
@@ -7203,7 +7115,7 @@ Source: [7z.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
-| `address` | `@` | — |
+| `address` | `@` | Memory block released through the matching SDK allocator. † |
 
 ```c
 void SzFree ( ISzAllocPtr p , void * address )
@@ -7232,7 +7144,7 @@ Source: [7zAlloc.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
-| `address` | `@` | — |
+| `address` | `@` | Memory block released through the matching SDK allocator. † |
 
 ```c
 void SzFreeTemp ( ISzAllocPtr p , void * address )
@@ -7260,8 +7172,8 @@ Source: [7zAlloc.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@CSzFolder` | — |
-| `sd` | `@CSzData` | — |
+| `f` | `@CSzFolder` | Output 7z folder coding graph with coders, stream bonds and packed-stream indexes. † |
+| `sd` | `@CSzData` | Input byte span and remaining length, advanced while parsing the next folder coding graph. † |
 
 **LMX result type:** `SRes`.
 
@@ -7279,9 +7191,7 @@ archive\lzma_sdk\SzGetNextFolderItem(input_f input_sd)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [7z.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L54)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [7z.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L54) · [7z.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L51) · [7z.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L20)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7293,7 +7203,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CThreadNextGroup` | — |
+| `p` | `@CThreadNextGroup` | Processor-group selection state containing the group count and next group index. † |
 
 **LMX result type:** `uint`.
 
@@ -7311,9 +7221,7 @@ archive\lzma_sdk\ThreadNextGroup_GetNext(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Threads.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L157)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Threads.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L157) · [Threads.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L154)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7325,9 +7233,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CThreadNextGroup` | — |
-| `numGroups` | `uint` | — |
-| `startGroup` | `uint` | — |
+| `p` | `@CThreadNextGroup` | Processor-group selection state containing the group count and next group index. † |
+| `numGroups` | `uint` | Number of processor groups over which thread placement is distributed. † |
+| `startGroup` | `uint` | Initial processor-group index for subsequent group selection. † |
 
 ```c
 void ThreadNextGroup_Init ( CThreadNextGroup * p , unsigned numGroups , unsigned startGroup )
@@ -7343,9 +7251,7 @@ archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Threads.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L156)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Threads.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L156) · [Threads.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L154)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7388,8 +7294,8 @@ Source: [Threads.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CThread` | Worker-thread object. † |
-| `func` | `THREAD_FUNC_TYPE` | — |
-| `param` | `LPVOID` | — |
+| `func` | `THREAD_FUNC_TYPE` | Thread entry callback invoked with param. † |
+| `param` | `LPVOID` | Opaque argument passed to the new thread entry callback. † |
 
 **LMX result type:** `WRes`.
 
@@ -7420,9 +7326,9 @@ Source: [Threads.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CThread` | Worker-thread object. † |
-| `func` | `THREAD_FUNC_TYPE` | — |
-| `param` | `LPVOID` | — |
-| `affinity` | `CAffinityMask` | — |
+| `func` | `THREAD_FUNC_TYPE` | Thread entry callback invoked with param. † |
+| `param` | `LPVOID` | Opaque argument passed to the new thread entry callback. † |
+| `affinity` | `CAffinityMask` | Bit mask selecting processors on which the new thread may run. † |
 
 **LMX result type:** `WRes`.
 
@@ -7453,9 +7359,9 @@ Source: [Threads.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CThread` | Worker-thread object. † |
-| `func` | `THREAD_FUNC_TYPE` | — |
-| `param` | `LPVOID` | — |
-| `cpuSet` | `@const_CCpuSet` | — |
+| `func` | `THREAD_FUNC_TYPE` | Thread entry callback invoked with param. † |
+| `param` | `LPVOID` | Opaque argument passed to the new thread entry callback. † |
+| `cpuSet` | `@const_CCpuSet` | Processor set restricting the new thread CPU affinity. † |
 
 **LMX result type:** `WRes`.
 
@@ -7486,10 +7392,10 @@ Source: [Threads.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CThread` | Worker-thread object. † |
-| `func` | `THREAD_FUNC_TYPE` | — |
-| `param` | `LPVOID` | — |
-| `group` | `uint` | — |
-| `affinityMask` | `CAffinityMask` | — |
+| `func` | `THREAD_FUNC_TYPE` | Thread entry callback invoked with param. † |
+| `param` | `LPVOID` | Opaque argument passed to the new thread entry callback. † |
+| `group` | `uint` | Operating-system processor group selected for the new thread. † |
+| `affinityMask` | `CAffinityMask` | Bit mask selecting processors on which the new thread may run. † |
 
 **LMX result type:** `WRes`.
 
@@ -7549,8 +7455,8 @@ Source: [Threads.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzBlock` | — |
-| `header` | `@const_Byte` | — |
+| `p` | `@CXzBlock` | Output XZ block description containing packed/unpacked sizes, block flags and filter identifiers/properties. † |
+| `header` | `@const_Byte` | Encoded XZ block-header bytes containing flags, sizes and filter properties. † |
 
 **LMX result type:** `SRes`.
 
@@ -7568,9 +7474,7 @@ archive\lzma_sdk\XzBlock_Parse(input_p input_header)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L58)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Xz.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L58) · [Xz.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L51)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7582,10 +7486,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzBlock` | — |
+| `p` | `@CXzBlock` | Output XZ block description containing packed/unpacked sizes, block flags and filter identifiers/properties. † |
 | `inStream` | `ISeqInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `isIndex` | `@BoolInt` | — |
-| `headerSizeRes` | `@UInt32` | — |
+| `isIndex` | `@BoolInt` | Receives whether the next record begins the XZ index rather than a data block. † |
+| `headerSizeRes` | `@UInt32` | Receives the block-header byte size. † |
 
 **LMX result type:** `SRes`.
 
@@ -7603,7 +7507,7 @@ archive\lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_h
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L59)
+Source: [Xz.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L59) · [Xz.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L51)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7615,8 +7519,8 @@ Source: [Xz.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzCheck` | — |
-| `digest` | `@Byte` | — |
+| `p` | `@CXzCheck` | XZ integrity-check state containing the chosen check identifier and CRC32, CRC64 or SHA-256 accumulator. † |
+| `digest` | `@Byte` | Output integrity-check bytes, sized according to the selected CRC32, CRC64 or SHA-256 check. † |
 
 **LMX result type:** `int`.
 
@@ -7634,9 +7538,7 @@ archive\lzma_sdk\XzCheck_Final(input_p input_digest)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L97)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Xz.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L97) · [Xz.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L93)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7648,8 +7550,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzCheck` | — |
-| `mode` | `uint` | — |
+| `p` | `@CXzCheck` | XZ integrity-check state containing the chosen check identifier and CRC32, CRC64 or SHA-256 accumulator. † |
+| `mode` | `uint` | XZ check identifier: none, CRC32, CRC64 or SHA-256. † |
 
 ```c
 void XzCheck_Init ( CXzCheck * p , unsigned mode )
@@ -7665,9 +7567,7 @@ archive\lzma_sdk\XzCheck_Init(input_p input_mode)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L95)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Xz.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L95) · [Xz.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L93)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7679,9 +7579,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzCheck` | — |
-| `data` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `p` | `@CXzCheck` | XZ integrity-check state containing the chosen check identifier and CRC32, CRC64 or SHA-256 accumulator. † |
+| `data` | `const_void_ptr` | Input bytes included in the XZ integrity check. † |
+| `size` | `size_t` | Number of input bytes added to the integrity check. † |
 
 ```c
 void XzCheck_Update ( CXzCheck * p , const void * data , size_t size )
@@ -7697,9 +7597,7 @@ archive\lzma_sdk\XzCheck_Update(input_p input_data input_size)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L96)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Xz.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L96) · [Xz.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L93)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7711,7 +7609,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzDecMtProps` | — |
+| `p` | `@CXzDecMtProps` | XZ decoder settings including buffer sizes, optional error recovery and multithread memory/thread limits. † |
 
 ```c
 void XzDecMtProps_Init ( CXzDecMtProps * p )
@@ -7727,9 +7625,7 @@ archive\lzma_sdk\XzDecMtProps_Init(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L457)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Xz.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L457) · [Xz.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L455)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7773,7 +7669,7 @@ Source: [Xz.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `CXzDecMtHandle` | XZ stream unpacker state. † |
-| `props` | `@const_CXzDecMtProps` | — |
+| `props` | `@const_CXzDecMtProps` | XZ decoder settings including buffer sizes, optional error recovery and multithread memory/thread limits. † |
 | `outDataSize` | `@const_UInt64` | NULL means undefined |
 | `finishMode` | `int` | 0 - partial unpacking is allowed, 1 - xz stream(s) must be finished |
 | `outStream` | `ISeqOutStreamPtr` | Output-stream interface receiving encoded or decoded bytes. † |
@@ -7817,7 +7713,7 @@ archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_fini
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L504) · [Xz.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L527) · [Xz.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L530) · [Xz.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L536) · [Xz.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L529) · [Xz.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L535)
+Source: [Xz.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L504) · [Xz.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L527) · [Xz.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L530) · [Xz.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L536) · [Xz.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L529) · [Xz.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L455) · [Xz.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L535)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7952,7 +7848,7 @@ Source: [XzEnc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `CXzEncHandle` | XZ stream encoder state. † |
-| `expectedDataSiize` | `UInt64` | — |
+| `expectedDataSiize` | `UInt64` | Expected uncompressed input size in bytes supplied as an encoder sizing hint. † |
 
 ```c
 void XzEnc_SetDataSize ( CXzEncHandle p , UInt64 expectedDataSiize )
@@ -7981,7 +7877,7 @@ Source: [XzEnc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `CXzEncHandle` | XZ stream encoder state. † |
-| `props` | `@const_CXzProps` | — |
+| `props` | `@const_CXzProps` | XZ encoding configuration combining LZMA2/filter properties, checksum type, block sizing and threading. † |
 
 **LMX result type:** `SRes`.
 
@@ -7999,7 +7895,7 @@ archive\lzma_sdk\XzEnc_SetProps(input_p input_props)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [XzEnc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L51)
+Source: [XzEnc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L51) · [XzEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L41)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8011,7 +7907,7 @@ Source: [XzEnc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzFilterProps` | — |
+| `p` | `@CXzFilterProps` | Filter configuration containing method identifier, delta distance and optional starting instruction address. † |
 
 ```c
 void XzFilterProps_Init ( CXzFilterProps * p )
@@ -8027,9 +7923,7 @@ archive\lzma_sdk\XzFilterProps_Init(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [XzEnc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L26)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [XzEnc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L26) · [XzEnc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L24)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8041,7 +7935,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `CXzStreamFlags` | — |
+| `f` | `CXzStreamFlags` | XZ stream flags whose low check-identifier bits determine the integrity-check size. † |
 
 **LMX result type:** `uint`.
 
@@ -8061,8 +7955,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Xz.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L104)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -8073,7 +7965,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzProps` | — |
+| `p` | `@CXzProps` | XZ encoding configuration combining LZMA2/filter properties, checksum type, block sizing and threading. † |
 
 ```c
 void XzProps_Init ( CXzProps * p )
@@ -8089,9 +7981,7 @@ archive\lzma_sdk\XzProps_Init(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [XzEnc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L43)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [XzEnc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L43) · [XzEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L41)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8103,7 +7993,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzStatInfo` | — |
+| `p` | `@CXzStatInfo` | Decode report containing byte/stream/block counts, truncated/trailing-data flags and decoding/I/O/progress error results. † |
 
 ```c
 void XzStatInfo_Clear ( CXzStatInfo * p )
@@ -8119,9 +8009,7 @@ archive\lzma_sdk\XzStatInfo_Clear(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L502)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Xz.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L502) · [Xz.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L500)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8138,7 +8026,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
 | `src` | `@const_Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
-| `srcFinished` | `int` | — |
+| `srcFinished` | `int` | Indicates that no more source bytes follow the supplied input. † |
 | `finishMode` | `ECoderFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). CODER_FINISH_ANY - use smallest number of input bytes CODER_FINISH_END - read EndOfStream marker after decoding |
 | `status` | `@ECoderStatus` | CODER_STATUS_NOT_FINISHED, CODER_STATUS_NEEDS_MORE_INPUT - the decoder can return it in two cases: 1) it needs more input data to finish current xz stream 2) xz stream was finished successfully. But the decoder supports multiple concatented xz streams. So it expects more input data for new xz streams. Call XzUnpacker_IsStreamWasFinished() to check that latest xz stream was finished successfully. |
 
@@ -8198,8 +8086,8 @@ Source: [Xz.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
 | `src` | `@const_Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
-| `finishMode` | `ECoderFinishMode` | — |
-| `status` | `@ECoderStatus` | — |
+| `finishMode` | `ECoderFinishMode` | Whether decoding may stop at the output limit or must also reach the stream end marker. † |
+| `status` | `@ECoderStatus` | Output decoding status distinguishing end-marker completion, incomplete stream and need for more input. † |
 
 **LMX result type:** `SRes`.
 
@@ -8444,7 +8332,7 @@ Source: [Xz.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CXzUnpacker` | XZ stream unpacker state. † |
-| `outBuf` | `@Byte` | — |
+| `outBuf` | `@Byte` | Caller buffer for the complete uncompressed data, also used as the LZMA2 dictionary in direct-output mode. † |
 | `outBufSize` | `size_t` | Length or extent of the data referenced by `outBuf`. † |
 
 ```c
@@ -8473,7 +8361,7 @@ Source: [Xz.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzStream` | — |
+| `p` | `@CXzStream` | XZ stream index with stream flags, block packed/unpacked sizes and archive starting offset. † |
 
 ```c
 void Xz_Construct ( CXzStream * p )
@@ -8489,9 +8377,7 @@ archive\lzma_sdk\Xz_Construct(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L125)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Xz.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L125) · [Xz.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L122)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8505,7 +8391,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `outStream` | `ISeqOutStreamPtr` | Output-stream interface receiving encoded or decoded bytes. † |
 | `inStream` | `ISeqInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `props` | `@const_CXzProps` | — |
+| `props` | `@const_CXzProps` | XZ encoding configuration combining LZMA2/filter properties, checksum type, block sizing and threading. † |
 | `progress` | `ICompressProgressPtr` | Progress-reporting callback interface for the compression operation. † |
 
 **LMX result type:** `SRes`.
@@ -8524,7 +8410,7 @@ archive\lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_prog
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [XzEnc.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L55)
+Source: [XzEnc.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L55) · [XzEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L41)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8566,7 +8452,7 @@ Source: [XzEnc.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzStream` | — |
+| `p` | `@CXzStream` | XZ stream index with stream flags, block packed/unpacked sizes and archive starting offset. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
 ```c
@@ -8583,7 +8469,7 @@ archive\lzma_sdk\Xz_Free(input_p input_alloc)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L126)
+Source: [Xz.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L126) · [Xz.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L122)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8595,7 +8481,7 @@ Source: [Xz.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CXzStream` | — |
+| `p` | `@const_CXzStream` | XZ stream index with stream flags, block packed/unpacked sizes and archive starting offset. † |
 
 **LMX result type:** `UInt64`.
 
@@ -8613,9 +8499,7 @@ archive\lzma_sdk\Xz_GetPackSize(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L131)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Xz.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L131) · [Xz.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L122)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8627,7 +8511,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CXzStream` | — |
+| `p` | `@const_CXzStream` | XZ stream index with stream flags, block packed/unpacked sizes and archive starting offset. † |
 
 **LMX result type:** `UInt64`.
 
@@ -8645,9 +8529,7 @@ archive\lzma_sdk\Xz_GetUnpackSize(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L130)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Xz.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L130) · [Xz.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L122)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8659,8 +8541,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzStreamFlags` | — |
-| `buf` | `@const_Byte` | — |
+| `p` | `@CXzStreamFlags` | Receives the validated XZ stream flags, including the integrity-check identifier. † |
+| `buf` | `@const_Byte` | Input XZ stream-header bytes containing signature, flags and header CRC. † |
 
 **LMX result type:** `SRes`.
 
@@ -8680,8 +8562,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Xz.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L106)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -8692,7 +8572,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzStreamFlags` | — |
+| `p` | `@CXzStreamFlags` | Receives the validated XZ stream flags, including the integrity-check identifier. † |
 | `inStream` | `ISeqInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
 
 **LMX result type:** `SRes`.
@@ -8723,9 +8603,9 @@ Source: [Xz.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_Byte` | — |
-| `maxSize` | `size_t` | — |
-| `value` | `@UInt64` | — |
+| `p` | `@const_Byte` | Input bytes of an XZ variable-length unsigned integer. † |
+| `maxSize` | `size_t` | Maximum input bytes available when decoding the variable-length integer. † |
+| `value` | `@UInt64` | Receives the decoded unsigned integer. † |
 
 **LMX result type:** `EXTERN_C_BEGIN_unsigned`.
 
@@ -8757,9 +8637,9 @@ Source: [Xz.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@IStateCoder` | — |
-| `id` | `UInt64` | — |
-| `func` | `Xz_Func_BcFilterStateBase_Filter` | — |
+| `p` | `@IStateCoder` | Stateful coder interface configured with the selected branch-conversion filter. † |
+| `id` | `UInt64` | XZ filter method identifier selecting the machine-code branch conversion. † |
+| `func` | `Xz_Func_BcFilterStateBase_Filter` | Branch-filter implementation installed in the stateful coder interface. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
 **LMX result type:** `SRes`.
@@ -8790,8 +8670,8 @@ Source: [Xz.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@Byte` | — |
-| `v` | `UInt64` | — |
+| `buf` | `@Byte` | Output buffer receiving the XZ variable-length integer encoding. † |
+| `v` | `UInt64` | Unsigned integer to encode in XZ variable-length form. † |
 
 **LMX result type:** `uint`.
 
@@ -8811,8 +8691,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Xz.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L25)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -8823,7 +8701,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzs` | — |
+| `p` | `@CXzs` | Collection of XZ stream indexes, with stream count, allocated capacity and per-stream block metadata. † |
 
 ```c
 void Xzs_Construct ( CXzs * p )
@@ -8839,9 +8717,7 @@ archive\lzma_sdk\Xzs_Construct(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L141)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Xz.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L141) · [Xz.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L138)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8853,7 +8729,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzs` | — |
+| `p` | `@CXzs` | Collection of XZ stream indexes, with stream count, allocated capacity and per-stream block metadata. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
 ```c
@@ -8870,7 +8746,7 @@ archive\lzma_sdk\Xzs_Free(input_p input_alloc)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L142)
+Source: [Xz.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L142) · [Xz.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L138)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8882,7 +8758,7 @@ Source: [Xz.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CXzs` | — |
+| `p` | `@const_CXzs` | Collection of XZ stream indexes, with stream count, allocated capacity and per-stream block metadata. † |
 
 **LMX result type:** `UInt64`.
 
@@ -8900,9 +8776,7 @@ archive\lzma_sdk\Xzs_GetNumBlocks(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L149)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Xz.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L149) · [Xz.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L138)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8914,7 +8788,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CXzs` | — |
+| `p` | `@const_CXzs` | Collection of XZ stream indexes, with stream count, allocated capacity and per-stream block metadata. † |
 
 **LMX result type:** `UInt64`.
 
@@ -8932,9 +8806,7 @@ archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L150)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [Xz.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L150) · [Xz.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L138)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8946,9 +8818,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@CXzs` | — |
+| `p` | `@CXzs` | Collection of XZ stream indexes, with stream count, allocated capacity and per-stream block metadata. † |
 | `inStream` | `ILookInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `startOffset` | `@Int64` | — |
+| `startOffset` | `@Int64` | Byte position identifying the beginning/boundary found while scanning concatenated XZ streams backwards. † |
 | `progress` | `ICompressProgressPtr` | Progress-reporting callback interface for the compression operation. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
@@ -8970,7 +8842,7 @@ archive\lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [Xz.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L143) · [Xz.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L147)
+Source: [Xz.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L143) · [Xz.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L147) · [Xz.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L138)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8982,7 +8854,7 @@ Source: [Xz.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Requested allocation size in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -9002,8 +8874,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Alloc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L25)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9014,7 +8884,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@` | — |
+| `p` | `@` | Memory block released through the matching SDK allocator. † |
 
 ```c
 void z7_AlignedFree ( void * p )
@@ -9032,8 +8902,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Alloc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9044,10 +8912,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
-| `state` | `@UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
+| `state` | `@UInt32` | Persistent x86 conversion state carried across successive data blocks. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9067,8 +8935,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9079,10 +8945,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
-| `state` | `@UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
+| `state` | `@UInt32` | Persistent x86 conversion state carried across successive data blocks. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9102,8 +8968,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9114,9 +8978,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9136,8 +9000,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9148,9 +9010,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9170,8 +9032,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9182,9 +9042,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9204,8 +9064,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9216,9 +9074,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9238,8 +9096,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9250,9 +9106,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9272,8 +9128,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9284,9 +9138,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9306,8 +9160,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9318,9 +9170,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9340,8 +9192,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9352,9 +9202,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9374,8 +9224,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9386,9 +9234,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9408,8 +9256,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9420,9 +9266,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9442,8 +9288,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9454,9 +9298,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9476,8 +9320,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9488,9 +9330,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9510,8 +9352,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9522,9 +9362,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9544,8 +9384,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9556,9 +9394,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@Byte` | — |
-| `size` | `SizeT` | — |
-| `pc` | `UInt32` | — |
+| `data` | `@Byte` | Machine-code bytes transformed in place between relative branch addresses and compression-friendly addresses. † |
+| `size` | `SizeT` | Number of machine-code bytes available to the branch converter. † |
+| `pc` | `UInt32` | Instruction address corresponding to the start of the supplied data block. † |
 
 **LMX result type:** `@Byte`.
 
@@ -9578,8 +9416,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Bra.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9590,7 +9426,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `algo` | `uint` | — |
+| `algo` | `uint` | CRC update implementation selector; zero selects the default, other supported values select compiled software or hardware variants. † |
 
 **LMX result type:** `Z7_CRC_UPDATE_FUNC`.
 
@@ -9610,8 +9446,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [7zCrc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9622,9 +9456,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `UInt32` | — |
-| `pageSize` | `size_t` | — |
-| `threshold` | `size_t` | — |
+| `flags` | `UInt32` | Z7_LARGE_PAGES_FLAG options selecting huge-page allocation/advice and explicit page-size or threshold settings. † |
+| `pageSize` | `size_t` | Requested large-page size in bytes when explicitly selected by flags. † |
+| `threshold` | `size_t` | Allocation-size threshold in bytes for applying the large-page policy. † |
 
 ```c
 void z7_LargePage_Set ( UInt32 flags , size_t pageSize , size_t threshold )
@@ -9642,8 +9476,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [Alloc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9654,8 +9486,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@UInt16` | — |
-| `numItems` | `size_t` | — |
+| `data` | `@UInt16` | Array of 16- or 32-bit words whose byte order is reversed in place. † |
+| `numItems` | `size_t` | Number of words to byte-swap, rather than a byte length. † |
 
 **LMX result type:** `EXTERN_C_BEGIN_void`.
 
@@ -9687,8 +9519,8 @@ Source: [SwapBytes.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@UInt32` | — |
-| `numItems` | `size_t` | — |
+| `data` | `@UInt32` | Array of 16- or 32-bit words whose byte order is reversed in place. † |
+| `numItems` | `size_t` | Number of words to byte-swap, rather than a byte length. † |
 
 ```c
 void z7_SwapBytes4 ( UInt32 * data , size_t numItems )
@@ -9705,8 +9537,6 @@ archive\lzma_sdk\z7_SwapBytes4(input_data input_numItems)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [SwapBytes.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/SwapBytes.h#L12)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9746,8 +9576,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `buf` | `@` | — |
+| `name` | `const_char_ptr` | System-control property name queried through sysctlbyname. † |
+| `buf` | `@` | Output buffer receiving the queried system-control value. † |
 | `bufSize` | `@size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `int`.
@@ -9780,8 +9610,8 @@ Source: [CpuArch.c:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | — |
-| `val` | `@UInt32` | — |
+| `name` | `const_char_ptr` | System-control property name queried through sysctlbyname. † |
+| `val` | `@UInt32` | Receives the queried system-control value as an unsigned 32-bit integer. † |
 
 **LMX result type:** `int`.
 
@@ -9801,8 +9631,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [CpuArch.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L714)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 
@@ -9813,8 +9641,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `UInt32_array_4` | — |
-| `function` | `UInt32` | — |
+| `a` | `UInt32_array_4` | Output CPUID register words in EAX, EBX, ECX, EDX order. † |
+| `function` | `UInt32` | CPUID query leaf placed in EAX. † |
 
 **LMX result type:** `EXTERN_C_BEGIN_void_Z7_FASTCALL`.
 
@@ -9833,8 +9661,6 @@ archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [CpuArch.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L671)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 

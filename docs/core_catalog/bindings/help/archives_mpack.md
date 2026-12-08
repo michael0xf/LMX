@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `message` | `const_char_ptr` | — |
+| `message` | `const_char_ptr` | Diagnostic message explaining the failed assertion or debug break. † |
 
 ```c
 void mpack_assert_fail ( const char * message )
@@ -53,7 +53,7 @@ Source: [mpack-platform.h:891](https://github.com/ludocode/mpack/blob/79d3fcd3e0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `message` | `const_char_ptr` | — |
+| `message` | `const_char_ptr` | Diagnostic message explaining the failed assertion or debug break. † |
 
 ```c
 void mpack_break_hit ( const char * message )
@@ -543,7 +543,7 @@ Source: [mpack-reader.h:776](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | MessagePack container or payload type whose open/close state is tracked. † |
 
 ```c
 void mpack_done_type ( mpack_reader_t * reader , mpack_type_t type )
@@ -576,7 +576,7 @@ Source: [mpack-reader.h:742](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | MPack error code to describe or record in the object's error state. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -653,10 +653,10 @@ Source: [mpack-expect.h:758](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `element_size` | `size_t` | — |
-| `max_count` | `uint32_t` | — |
-| `out_count` | `@uint32_t` | — |
-| `allow_nil` | `native_bool` | — |
+| `element_size` | `size_t` | Size in bytes of one C element in the allocated array. † |
+| `max_count` | `uint32_t` | Largest accepted number of array elements. † |
+| `out_count` | `@uint32_t` | Receives the decoded number of array elements; the nil variant reports no container contents. † |
+| `allow_nil` | `native_bool` | Whether a MessagePack nil is accepted in place of an array. † |
 
 **LMX result type:** `@`.
 
@@ -687,7 +687,7 @@ Source: [mpack-expect.h:912](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Number of array elements declared or required for this MessagePack container. † |
 
 ```c
 void mpack_expect_array_match ( mpack_reader_t * reader , uint32_t count )
@@ -724,7 +724,7 @@ Source: [mpack-expect.h:805](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `max_count` | `uint32_t` | — |
+| `max_count` | `uint32_t` | Largest accepted number of array elements. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -765,8 +765,8 @@ Source: [mpack-expect.h:789](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `max_count` | `uint32_t` | — |
-| `count` | `@uint32_t` | — |
+| `max_count` | `uint32_t` | Largest accepted number of array elements. † |
+| `count` | `@uint32_t` | Receives the decoded number of array elements; the nil variant reports no container contents. † |
 
 **LMX result type:** `native_bool`.
 
@@ -806,7 +806,7 @@ Source: [mpack-expect.h:839](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `@uint32_t` | — |
+| `count` | `@uint32_t` | Receives the decoded number of array elements; the nil variant reports no container contents. † |
 
 **LMX result type:** `native_bool`.
 
@@ -855,8 +855,8 @@ Source: [mpack-expect.h:816](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `min_count` | `uint32_t` | — |
-| `max_count` | `uint32_t` | — |
+| `min_count` | `uint32_t` | Smallest accepted number of array elements. † |
+| `max_count` | `uint32_t` | Largest accepted number of array elements. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -935,8 +935,8 @@ Source: [mpack-expect.h:1093](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `maxsize` | `size_t` | — |
-| `size` | `@size_t` | — |
+| `maxsize` | `size_t` | Maximum permitted payload or allocated string size in bytes; C-string allocation includes the terminating zero. † |
+| `size` | `@size_t` | Receives the decoded payload length in bytes. † |
 
 **LMX result type:** `@char`.
 
@@ -969,8 +969,8 @@ Source: [mpack-expect.h:1161](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `buf` | `@char` | — |
-| `size` | `size_t` | — |
+| `buf` | `@char` | Destination for decoded payload bytes; C-string variants append a terminating zero. † |
+| `size` | `size_t` | Capacity of the destination buffer in bytes; C-string variants reserve room for the terminating zero. † |
 
 **LMX result type:** `size_t`.
 
@@ -1007,7 +1007,7 @@ Source: [mpack-expect.h:1140](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `maxsize` | `uint32_t` | — |
+| `maxsize` | `uint32_t` | Maximum permitted payload or allocated string size in bytes; C-string allocation includes the terminating zero. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1047,7 +1047,7 @@ Source: [mpack-expect.h:1104](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Required exact payload length in bytes. † |
 
 ```c
 MPACK_INLINE void mpack_expect_bin_size ( mpack_reader_t * reader , uint32_t count )
@@ -1085,8 +1085,8 @@ Source: [mpack-expect.h:1124](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `buf` | `@char` | — |
-| `size` | `uint32_t` | — |
+| `buf` | `@char` | Destination for decoded payload bytes; C-string variants append a terminating zero. † |
+| `size` | `uint32_t` | Required exact length of the binary payload, in bytes, also the number of bytes written to buf. † |
 
 ```c
 void mpack_expect_bin_size_buf ( mpack_reader_t * reader , char * buf , uint32_t size )
@@ -1158,8 +1158,8 @@ Source: [mpack-expect.h:580](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `buf` | `@char` | — |
-| `size` | `size_t` | — |
+| `buf` | `@char` | Destination for decoded payload bytes; C-string variants append a terminating zero. † |
+| `size` | `size_t` | Capacity of the destination buffer in bytes; C-string variants reserve room for the terminating zero. † |
 
 ```c
 void mpack_expect_cstr ( mpack_reader_t * reader , char * buf , size_t size )
@@ -1193,7 +1193,7 @@ Source: [mpack-expect.h:1010](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `maxsize` | `size_t` | — |
+| `maxsize` | `size_t` | Maximum permitted payload or allocated string size in bytes; C-string allocation includes the terminating zero. † |
 
 **LMX result type:** `@char`.
 
@@ -1498,7 +1498,7 @@ Source: [mpack-expect.h:1383](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `type` | `@int8_t` | — |
+| `type` | `@int8_t` | Receives the signed MessagePack extension type identifier. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1551,9 +1551,9 @@ Source: [mpack-expect.h:1176](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `type` | `@int8_t` | — |
-| `maxsize` | `size_t` | — |
-| `size` | `@size_t` | — |
+| `type` | `@int8_t` | Receives the signed MessagePack extension type identifier. † |
+| `maxsize` | `size_t` | Maximum permitted payload or allocated string size in bytes; C-string allocation includes the terminating zero. † |
+| `size` | `@size_t` | Receives the decoded payload length in bytes. † |
 
 **LMX result type:** `@char`.
 
@@ -1604,9 +1604,9 @@ Source: [mpack-expect.h:1296](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `type` | `@int8_t` | — |
-| `buf` | `@char` | — |
-| `size` | `size_t` | — |
+| `type` | `@int8_t` | Receives the signed MessagePack extension type identifier. † |
+| `buf` | `@char` | Destination for decoded payload bytes; C-string variants append a terminating zero. † |
+| `size` | `size_t` | Capacity of the destination buffer in bytes; C-string variants reserve room for the terminating zero. † |
 
 **LMX result type:** `size_t`.
 
@@ -1657,8 +1657,8 @@ Source: [mpack-expect.h:1270](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `type` | `@int8_t` | — |
-| `maxsize` | `uint32_t` | — |
+| `type` | `@int8_t` | Receives the signed MessagePack extension type identifier. † |
+| `maxsize` | `uint32_t` | Maximum permitted payload or allocated string size in bytes; C-string allocation includes the terminating zero. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1713,8 +1713,8 @@ Source: [mpack-expect.h:1202](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `type` | `@int8_t` | — |
-| `count` | `uint32_t` | — |
+| `type` | `@int8_t` | Receives the signed MessagePack extension type identifier. † |
+| `count` | `uint32_t` | Required exact payload length in bytes. † |
 
 ```c
 MPACK_INLINE void mpack_expect_ext_size ( mpack_reader_t * reader , int8_t * type , uint32_t count )
@@ -2666,7 +2666,7 @@ Source: [mpack-expect.c:367](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Number of key/value pairs declared or required for this MessagePack container. † |
 
 ```c
 void mpack_expect_map_match ( mpack_reader_t * reader , uint32_t count )
@@ -2708,7 +2708,7 @@ Source: [mpack-expect.h:695](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `max_count` | `uint32_t` | — |
+| `max_count` | `uint32_t` | Largest accepted number of key/value pairs. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -2754,8 +2754,8 @@ Source: [mpack-expect.h:674](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `max_count` | `uint32_t` | — |
-| `count` | `@uint32_t` | — |
+| `max_count` | `uint32_t` | Largest accepted number of key/value pairs. † |
+| `count` | `@uint32_t` | Receives the decoded number of key/value pairs; the nil variant reports no container contents. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2800,7 +2800,7 @@ Source: [mpack-expect.h:738](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `@uint32_t` | — |
+| `count` | `@uint32_t` | Receives the decoded number of key/value pairs; the nil variant reports no container contents. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2853,8 +2853,8 @@ Source: [mpack-expect.h:711](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `min_count` | `uint32_t` | — |
-| `max_count` | `uint32_t` | — |
+| `min_count` | `uint32_t` | Smallest accepted number of key/value pairs. † |
+| `max_count` | `uint32_t` | Largest accepted number of key/value pairs. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -3042,7 +3042,7 @@ Source: [mpack-expect.c:489](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `buf` | `@char` | — |
+| `buf` | `@char` | Destination for decoded payload bytes; C-string variants append a terminating zero. † |
 | `bufsize` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `size_t`.
@@ -3081,7 +3081,7 @@ Source: [mpack-expect.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Required exact payload length in bytes. † |
 
 ```c
 MPACK_INLINE void mpack_expect_str_length ( mpack_reader_t * reader , uint32_t count )
@@ -3120,7 +3120,7 @@ Source: [mpack-expect.h:986](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 ```c
 void mpack_expect_str_match ( mpack_reader_t * reader , const char * str , size_t length )
@@ -3154,7 +3154,7 @@ Source: [mpack-expect.h:1002](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `maxsize` | `uint32_t` | — |
+| `maxsize` | `uint32_t` | Maximum permitted payload or allocated string size in bytes; C-string allocation includes the terminating zero. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -3944,7 +3944,7 @@ Source: [mpack-expect.h:264](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `buf` | `@char` | — |
+| `buf` | `@char` | Destination for decoded payload bytes; C-string variants append a terminating zero. † |
 | `bufsize` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `size_t`.
@@ -3989,8 +3989,8 @@ Source: [mpack-expect.h:949](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `buf` | `@char` | — |
-| `size` | `size_t` | — |
+| `buf` | `@char` | Destination for decoded payload bytes; C-string variants append a terminating zero. † |
+| `size` | `size_t` | Capacity of the destination buffer in bytes; C-string variants reserve room for the terminating zero. † |
 
 ```c
 void mpack_expect_utf8_cstr ( mpack_reader_t * reader , char * buf , size_t size )
@@ -4028,7 +4028,7 @@ Source: [mpack-expect.h:1019](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `maxsize` | `size_t` | — |
+| `maxsize` | `size_t` | Maximum permitted payload or allocated string size in bytes; C-string allocation includes the terminating zero. † |
 
 **LMX result type:** `@char`.
 
@@ -4269,7 +4269,7 @@ Source: [mpack-writer.h:1024](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | MessagePack container or payload type whose open/close state is tracked. † |
 
 ```c
 MPACK_INLINE void mpack_finish_type ( mpack_writer_t * writer , mpack_type_t type )
@@ -4305,7 +4305,7 @@ Source: [mpack-writer.h:1073](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Source bytes containing the MessagePack numeric representation to load. † |
 
 **LMX result type:** `double`.
 
@@ -4325,8 +4325,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:961](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L961)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L961)
 
 
@@ -4337,7 +4335,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Source bytes containing the MessagePack numeric representation to load. † |
 
 **LMX result type:** `float`.
 
@@ -4357,8 +4355,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:948](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L948)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L948)
 
 
@@ -4369,7 +4365,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Source bytes containing the MessagePack numeric representation to load. † |
 
 **LMX result type:** `int16_t`.
 
@@ -4389,8 +4385,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:939](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L939)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_i16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L939)
 
 
@@ -4401,7 +4395,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Source bytes containing the MessagePack numeric representation to load. † |
 
 **LMX result type:** `int32_t`.
 
@@ -4421,8 +4415,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:940](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L940)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_i32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L940)
 
 
@@ -4433,7 +4425,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Source bytes containing the MessagePack numeric representation to load. † |
 
 **LMX result type:** `int64_t`.
 
@@ -4453,8 +4445,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:941](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L941)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_i64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L941)
 
 
@@ -4465,7 +4455,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Source bytes containing the MessagePack numeric representation to load. † |
 
 **LMX result type:** `int8_t`.
 
@@ -4485,8 +4475,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L938)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_i8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L938)
 
 
@@ -4497,7 +4485,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Source bytes containing the MessagePack numeric representation to load. † |
 
 **LMX result type:** `uint16_t`.
 
@@ -4517,8 +4505,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:851](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L851)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_u16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L851)
 
 
@@ -4529,7 +4515,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Source bytes containing the MessagePack numeric representation to load. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -4549,8 +4535,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:862](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L862)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_u32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L862)
 
 
@@ -4561,7 +4545,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Source bytes containing the MessagePack numeric representation to load. † |
 
 **LMX result type:** `uint64_t`.
 
@@ -4581,8 +4565,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:875](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L875)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_u64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L875)
 
 
@@ -4593,7 +4575,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | — |
+| `p` | `const_char_ptr` | Source bytes containing the MessagePack numeric representation to load. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -4628,9 +4610,9 @@ Source: [mpack-common.h:838](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const_void_ptr` | — |
-| `s2` | `const_void_ptr` | — |
-| `n` | `size_t` | — |
+| `s1` | `const_void_ptr` | One of the two byte regions compared lexicographically. † |
+| `s2` | `const_void_ptr` | One of the two byte regions compared lexicographically. † |
+| `n` | `size_t` | Number of bytes to compare, copy, move, or fill. † |
 
 **LMX result type:** `int`.
 
@@ -4665,9 +4647,9 @@ Source: [mpack-platform.c:139](https://github.com/ludocode/mpack/blob/79d3fcd3e0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `void_ptr_MPACK_RESTRICT` | — |
-| `s2` | `const_void_ptr_MPACK_RESTRICT` | — |
-| `n` | `size_t` | — |
+| `s1` | `void_ptr_MPACK_RESTRICT` | Destination byte region. † |
+| `s2` | `const_void_ptr_MPACK_RESTRICT` | Source byte region. † |
+| `n` | `size_t` | Number of bytes to compare, copy, move, or fill. † |
 
 **LMX result type:** `@`.
 
@@ -4687,8 +4669,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-platform.h:1756](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1756)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: memcpy (related C operation)](https://devdocs.io/c/string/byte/memcpy) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 
@@ -4699,9 +4679,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `@` | — |
-| `s2` | `const_void_ptr` | — |
-| `n` | `size_t` | — |
+| `s1` | `@` | Destination byte region. † |
+| `s2` | `const_void_ptr` | Source byte region. † |
+| `n` | `size_t` | Number of bytes to compare, copy, move, or fill. † |
 
 **LMX result type:** `@`.
 
@@ -4721,8 +4701,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-platform.h:1762](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1762)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: memmove (related C operation)](https://devdocs.io/c/string/byte/memmove) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 
@@ -4733,9 +4711,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@` | — |
-| `c` | `int` | — |
-| `n` | `size_t` | — |
+| `s` | `@` | Byte region to fill. † |
+| `c` | `int` | Value converted to a byte and repeated throughout the region. † |
+| `n` | `size_t` | Number of bytes to compare, copy, move, or fill. † |
 
 **LMX result type:** `@`.
 
@@ -4755,8 +4733,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-platform.h:1768](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1768)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: memset (related C operation)](https://devdocs.io/c/string/byte/memset) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 
@@ -4768,7 +4744,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tree` | `@mpack_tree_t` | Parsed MessagePack tree containing the message and its nodes. † |
-| `data` | `@mpack_node_data_t` | — |
+| `data` | `@mpack_node_data_t` | Parsed node data containing its MessagePack type and scalar value or child references. † |
 
 **LMX result type:** `mpack_node_t`.
 
@@ -4801,7 +4777,7 @@ Source: [mpack-node.h:275](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Zero-based index of the array element to access. † |
 
 **LMX result type:** `mpack_node_t`.
 
@@ -5059,7 +5035,7 @@ Source: [mpack-node.h:940](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
-| `child` | `size_t` | — |
+| `child` | `size_t` | Offset of the child node in the parent node's child data. † |
 
 **LMX result type:** `@mpack_node_data_t`.
 
@@ -5683,7 +5659,7 @@ Source: [mpack-node.h:745](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | MPack error code to describe or record in the object's error state. † |
 
 ```c
 void mpack_node_flag_error ( mpack_node_t node , mpack_error_t error )
@@ -6066,7 +6042,7 @@ Source: [mpack-node.h:1444](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
-| `num` | `int64_t` | — |
+| `num` | `int64_t` | Integer map key to look up. † |
 
 **LMX result type:** `native_bool`.
 
@@ -6106,7 +6082,7 @@ Source: [mpack-node.h:1408](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Byte length of the string key, excluding a C-string terminator. † |
 
 **LMX result type:** `native_bool`.
 
@@ -6145,7 +6121,7 @@ Source: [mpack-node.h:1432](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
-| `num` | `uint64_t` | — |
+| `num` | `uint64_t` | Integer map key to look up. † |
 
 **LMX result type:** `native_bool`.
 
@@ -6300,7 +6276,7 @@ Source: [mpack-node.h:1391](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
-| `num` | `int64_t` | — |
+| `num` | `int64_t` | Integer map key to look up. † |
 
 **LMX result type:** `mpack_node_t`.
 
@@ -6342,7 +6318,7 @@ Source: [mpack-node.h:1275](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
-| `num` | `int64_t` | — |
+| `num` | `int64_t` | Integer map key to look up. † |
 
 **LMX result type:** `mpack_node_t`.
 
@@ -6384,7 +6360,7 @@ Source: [mpack-node.h:1291](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Zero-based index of a key/value pair in the map. † |
 
 **LMX result type:** `mpack_node_t`.
 
@@ -6423,7 +6399,7 @@ Source: [mpack-node.h:1255](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Byte length of the string key, excluding a C-string terminator. † |
 
 **LMX result type:** `mpack_node_t`.
 
@@ -6466,7 +6442,7 @@ Source: [mpack-node.h:1341](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Byte length of the string key, excluding a C-string terminator. † |
 
 **LMX result type:** `mpack_node_t`.
 
@@ -6508,7 +6484,7 @@ Source: [mpack-node.h:1357](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
-| `num` | `uint64_t` | — |
+| `num` | `uint64_t` | Integer map key to look up. † |
 
 **LMX result type:** `mpack_node_t`.
 
@@ -6550,7 +6526,7 @@ Source: [mpack-node.h:1308](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
-| `num` | `uint64_t` | — |
+| `num` | `uint64_t` | Integer map key to look up. † |
 
 **LMX result type:** `mpack_node_t`.
 
@@ -6592,7 +6568,7 @@ Source: [mpack-node.h:1324](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
-| `index` | `size_t` | — |
+| `index` | `size_t` | Zero-based index of a key/value pair in the map. † |
 
 **LMX result type:** `mpack_node_t`.
 
@@ -6726,7 +6702,7 @@ Source: [mpack-node.h:675](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Destination for the formatted diagnostic text. † |
 | `buffer_size` | `size_t` | Length or extent of the data referenced by `buffer`. † |
 
 ```c
@@ -6764,8 +6740,8 @@ Source: [mpack-node.h:632](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `mpack_node_t` | Node in a parsed MessagePack value tree. † |
-| `callback` | `mpack_print_callback_t` | — |
-| `context` | `@` | — |
+| `callback` | `mpack_print_callback_t` | Receives successive chunks of the formatted diagnostic text. † |
+| `context` | `@` | Application context passed unchanged to the print callback. † |
 
 ```c
 void mpack_node_print_to_callback ( mpack_node_t node , mpack_print_callback_t callback , void * context )
@@ -7467,8 +7443,8 @@ Source: [mpack-reader.h:467](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `data` | `const_char_ptr` | Encoded MessagePack data to parse and display as diagnostic text. † |
+| `len` | `size_t` | Length in bytes of the encoded MessagePack input. † |
 
 ```c
 MPACK_INLINE void mpack_print ( const char * data , size_t len )
@@ -7500,9 +7476,9 @@ Source: [mpack-reader.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `print` | `@mpack_print_t` | — |
-| `data` | `const_char_ptr` | — |
-| `count` | `size_t` | — |
+| `print` | `@mpack_print_t` | Diagnostic printer state with its text buffer, callback, and callback context. † |
+| `data` | `const_char_ptr` | Diagnostic text bytes to append or send to the output file. † |
+| `count` | `size_t` | Number of diagnostic text bytes. † |
 
 ```c
 void mpack_print_append ( mpack_print_t * print , const char * data , size_t count )
@@ -7520,8 +7496,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:728](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L728)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_print_append](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L728)
 
 
@@ -7532,7 +7506,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `print` | `@mpack_print_t` | — |
+| `print` | `@mpack_print_t` | Diagnostic printer state with its text buffer, callback, and callback context. † |
 | `cstr` | `const_char_ptr` | Character data processed by this text operation. † |
 
 ```c
@@ -7561,9 +7535,9 @@ Source: [mpack-common.h:730](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_char_ptr` | — |
+| `data` | `const_char_ptr` | Encoded MessagePack data to parse and display as diagnostic text. † |
 | `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Destination for the formatted diagnostic text. † |
 | `buffer_size` | `size_t` | Length or extent of the data referenced by `buffer`. † |
 
 ```c
@@ -7600,10 +7574,10 @@ Source: [mpack-reader.h:830](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_char_ptr` | — |
-| `size` | `size_t` | — |
-| `callback` | `mpack_print_callback_t` | — |
-| `context` | `@` | — |
+| `data` | `const_char_ptr` | Encoded MessagePack data to parse and display as diagnostic text. † |
+| `size` | `size_t` | Length in bytes of the encoded MessagePack input. † |
+| `callback` | `mpack_print_callback_t` | Receives successive chunks of the formatted diagnostic text. † |
+| `context` | `@` | Application context passed unchanged to the print callback. † |
 
 ```c
 void mpack_print_data_to_callback ( const char * data , size_t size , mpack_print_callback_t callback , void * context )
@@ -7638,8 +7612,8 @@ Source: [mpack-reader.h:842](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `data` | `const_char_ptr` | Encoded MessagePack data to parse and display as diagnostic text. † |
+| `len` | `size_t` | Length in bytes of the encoded MessagePack input. † |
 | `file` | `@FILE` | C file stream used by the operation. † |
 
 ```c
@@ -7670,8 +7644,8 @@ Source: [mpack-reader.h:853](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `data` | `const_char_ptr` | Encoded MessagePack data to parse and display as diagnostic text. † |
+| `len` | `size_t` | Length in bytes of the encoded MessagePack input. † |
 
 ```c
 MPACK_INLINE void mpack_print_data_to_stdout ( const char * data , size_t len )
@@ -7701,9 +7675,9 @@ Source: [mpack-reader.h:859](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@` | — |
-| `data` | `const_char_ptr` | — |
-| `count` | `size_t` | — |
+| `context` | `@` | FILE stream receiving the diagnostic text. † |
+| `data` | `const_char_ptr` | Diagnostic text bytes to append or send to the output file. † |
+| `count` | `size_t` | Number of diagnostic text bytes. † |
 
 ```c
 void mpack_print_file_callback ( void * context , const char * data , size_t count )
@@ -7721,8 +7695,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:736](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L736)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_print_file_callback](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L736)
 
 
@@ -7733,7 +7705,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `print` | `@mpack_print_t` | — |
+| `print` | `@mpack_print_t` | Diagnostic printer state with its text buffer, callback, and callback context. † |
 
 ```c
 void mpack_print_flush ( mpack_print_t * print )
@@ -7751,8 +7723,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:734](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L734)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_print_flush](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L734)
 
 
@@ -7764,8 +7734,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@FILE` | C file stream used by the operation. † |
-| `callback` | `mpack_print_callback_t` | — |
-| `context` | `@` | — |
+| `callback` | `mpack_print_callback_t` | Receives successive chunks of the formatted diagnostic text. † |
+| `context` | `@` | Application context passed unchanged to the print callback. † |
 
 ```c
 void mpack_print_stdfile_to_callback ( FILE * file , mpack_print_callback_t callback , void * context )
@@ -7838,7 +7808,7 @@ Source: [mpack-reader.h:499](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Number of payload bytes to read, skip, or test for an in-place read. † |
 
 **LMX result type:** `@char`.
 
@@ -7876,8 +7846,8 @@ Source: [mpack-reader.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `size_t` | — |
-| `null_terminated` | `native_bool` | — |
+| `count` | `size_t` | Number of payload bytes to read, skip, or test for an in-place read. † |
+| `null_terminated` | `native_bool` | Whether allocation must include and append a zero byte after the requested payload. † |
 
 **LMX result type:** `@char`.
 
@@ -7910,7 +7880,7 @@ Source: [mpack-reader.h:606](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Number of payload bytes to read, skip, or test for an in-place read. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -7969,8 +7939,8 @@ Source: [mpack-reader.h:626](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `buf` | `@char` | — |
-| `buffer_size` | `size_t` | — |
+| `buf` | `@char` | Destination for decoded payload bytes; C-string variants append a terminating zero. † |
+| `buffer_size` | `size_t` | Capacity of the destination buffer in bytes; C-string variants reserve room for the terminating zero. † |
 | `byte_count` | `size_t` | Amount of data measured in bytes. † |
 
 ```c
@@ -8024,8 +7994,8 @@ Source: [mpack-reader.h:544](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `p` | `@char` | — |
-| `count` | `size_t` | — |
+| `p` | `@char` | Destination for decoded payload bytes; C-string variants append a terminating zero. † |
+| `count` | `size_t` | Number of payload bytes to read, skip, or test for an in-place read. † |
 
 ```c
 MPACK_INLINE void mpack_read_native ( mpack_reader_t * reader , char * p , size_t count )
@@ -8056,8 +8026,8 @@ Source: [mpack-reader.h:916](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `p` | `@char` | — |
-| `count` | `size_t` | — |
+| `p` | `@char` | Destination for decoded payload bytes; C-string variants append a terminating zero. † |
+| `count` | `size_t` | Number of payload bytes to read, skip, or test for an in-place read. † |
 
 ```c
 void mpack_read_native_straddle ( mpack_reader_t * reader , char * p , size_t count )
@@ -8139,7 +8109,7 @@ Source: [mpack-reader.h:443](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Length in bytes of the timestamp extension payload already read from its tag. † |
 
 **LMX result type:** `mpack_timestamp_t`.
 
@@ -8184,7 +8154,7 @@ Source: [mpack-reader.h:713](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `p` | `@char` | — |
+| `p` | `@char` | Destination for decoded payload bytes; C-string variants append a terminating zero. † |
 | `byte_count` | `size_t` | Amount of data measured in bytes. † |
 
 ```c
@@ -8235,8 +8205,8 @@ Source: [mpack-reader.h:519](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `buf` | `@char` | — |
-| `buffer_size` | `size_t` | — |
+| `buf` | `@char` | Destination for decoded payload bytes; C-string variants append a terminating zero. † |
+| `buffer_size` | `size_t` | Capacity of the destination buffer in bytes; C-string variants reserve room for the terminating zero. † |
 | `byte_count` | `size_t` | Amount of data measured in bytes. † |
 
 ```c
@@ -8293,7 +8263,7 @@ Source: [mpack-reader.h:572](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Number of payload bytes to read, skip, or test for an in-place read. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -8433,7 +8403,7 @@ Source: [mpack-reader.h:260](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Minimum number of bytes that must be available in the reader buffer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -8466,7 +8436,7 @@ Source: [mpack-reader.h:900](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Minimum number of bytes that must be available in the reader buffer. † |
 
 **LMX result type:** `native_bool`.
 
@@ -8532,7 +8502,7 @@ Source: [mpack-reader.h:385](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | MPack error code to describe or record in the object's error state. † |
 
 ```c
 void mpack_reader_flag_error ( mpack_reader_t * reader , mpack_error_t error )
@@ -8569,7 +8539,7 @@ Source: [mpack-reader.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | MPack error code to describe or record in the object's error state. † |
 
 **LMX result type:** `mpack_error_t`.
 
@@ -8673,7 +8643,7 @@ Source: [mpack-reader.h:194](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | MPack error code to describe or record in the object's error state. † |
 
 ```c
 void mpack_reader_init_error ( mpack_reader_t * reader , mpack_error_t error )
@@ -9039,7 +9009,7 @@ Source: [mpack-reader.h:363](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Number of payload bytes consumed or produced within the currently open value. † |
 
 **LMX result type:** `mpack_error_t`.
 
@@ -9130,7 +9100,7 @@ Source: [mpack-reader.h:940](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Number of payload bytes consumed or produced within the currently open value. † |
 
 **LMX result type:** `mpack_error_t`.
 
@@ -9160,9 +9130,9 @@ Source: [mpack-reader.h:949](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `old_ptr` | `@` | — |
-| `used_size` | `size_t` | — |
-| `new_size` | `size_t` | — |
+| `old_ptr` | `@` | Existing allocation whose used bytes are preserved while resizing. † |
+| `used_size` | `size_t` | Number of meaningful bytes to retain from the old allocation. † |
+| `new_size` | `size_t` | Requested new allocation size in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -9182,8 +9152,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-platform.h:1822](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1822)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 
@@ -9194,7 +9162,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `uint64_t` | — |
+| `d` | `uint64_t` | Binary64 bit pattern to convert to a binary32 bit pattern. † |
 
 **LMX result type:** `float`.
 
@@ -9231,7 +9199,7 @@ Source: [mpack-common.h:998](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Number of payload bytes to read, skip, or test for an in-place read. † |
 
 **LMX result type:** `native_bool`.
 
@@ -9274,7 +9242,7 @@ Source: [mpack-reader.h:694](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `reader` | `@mpack_reader_t` | MessagePack reader and its decoding state. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Number of payload bytes to read, skip, or test for an in-place read. † |
 
 ```c
 void mpack_skip_bytes ( mpack_reader_t * reader , size_t count )
@@ -9305,7 +9273,7 @@ Source: [mpack-reader.h:493](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Number of array elements declared or required for this MessagePack container. † |
 
 ```c
 void mpack_start_array ( mpack_writer_t * writer , uint32_t count )
@@ -9345,7 +9313,7 @@ Source: [mpack-writer.h:676](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 ```c
 void mpack_start_bin ( mpack_writer_t * writer , uint32_t count )
@@ -9376,8 +9344,8 @@ Source: [mpack-writer.h:979](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `exttype` | `int8_t` | — |
-| `count` | `uint32_t` | — |
+| `exttype` | `int8_t` | Signed extension type identifier encoded with this payload. † |
+| `count` | `uint32_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 ```c
 void mpack_start_ext ( mpack_writer_t * writer , int8_t exttype , uint32_t count )
@@ -9413,7 +9381,7 @@ Source: [mpack-writer.h:987](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Number of key/value pairs declared or required for this MessagePack container. † |
 
 ```c
 void mpack_start_map ( mpack_writer_t * writer , uint32_t count )
@@ -9457,7 +9425,7 @@ Source: [mpack-writer.h:690](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 ```c
 void mpack_start_str ( mpack_writer_t * writer , uint32_t count )
@@ -9493,8 +9461,8 @@ Source: [mpack-writer.h:966](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@char` | — |
-| `value` | `double` | — |
+| `p` | `@char` | Destination for the encoded numeric representation. † |
+| `value` | `double` | Numeric value to encode into the destination bytes. † |
 
 ```c
 MPACK_INLINE void mpack_store_double ( char * p , double value )
@@ -9512,8 +9480,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:986](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L986)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_store_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L986)
 
 
@@ -9524,8 +9490,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@char` | — |
-| `value` | `float` | — |
+| `p` | `@char` | Destination for the encoded numeric representation. † |
+| `value` | `float` | Numeric value to encode into the destination bytes. † |
 
 ```c
 MPACK_INLINE void mpack_store_float ( char * p , float value )
@@ -9543,8 +9509,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:974](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L974)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_store_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L974)
 
 
@@ -9555,8 +9519,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `int16_t` | — |
+| `p` | `@char` | Destination for the encoded numeric representation. † |
+| `val` | `int16_t` | Numeric value to encode into the destination bytes. † |
 
 ```c
 MPACK_INLINE void mpack_store_i16 ( char * p , int16_t val )
@@ -9574,8 +9538,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:943](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L943)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_store_i16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L943)
 
 
@@ -9586,8 +9548,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `int32_t` | — |
+| `p` | `@char` | Destination for the encoded numeric representation. † |
+| `val` | `int32_t` | Numeric value to encode into the destination bytes. † |
 
 ```c
 MPACK_INLINE void mpack_store_i32 ( char * p , int32_t val )
@@ -9605,8 +9567,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:944](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L944)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_store_i32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L944)
 
 
@@ -9617,8 +9577,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `int64_t` | — |
+| `p` | `@char` | Destination for the encoded numeric representation. † |
+| `val` | `int64_t` | Numeric value to encode into the destination bytes. † |
 
 ```c
 MPACK_INLINE void mpack_store_i64 ( char * p , int64_t val )
@@ -9636,8 +9596,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:945](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L945)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_store_i64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L945)
 
 
@@ -9648,8 +9606,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `int8_t` | — |
+| `p` | `@char` | Destination for the encoded numeric representation. † |
+| `val` | `int8_t` | Numeric value to encode into the destination bytes. † |
 
 ```c
 MPACK_INLINE void mpack_store_i8 ( char * p , int8_t val )
@@ -9667,8 +9625,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:942](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L942)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_store_i8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L942)
 
 
@@ -9679,8 +9635,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `uint16_t` | — |
+| `p` | `@char` | Destination for the encoded numeric representation. † |
+| `val` | `uint16_t` | Numeric value to encode into the destination bytes. † |
 
 ```c
 MPACK_INLINE void mpack_store_u16 ( char * p , uint16_t val )
@@ -9698,8 +9654,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:897](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L897)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_store_u16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L897)
 
 
@@ -9710,8 +9664,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `uint32_t` | — |
+| `p` | `@char` | Destination for the encoded numeric representation. † |
+| `val` | `uint32_t` | Numeric value to encode into the destination bytes. † |
 
 ```c
 MPACK_INLINE void mpack_store_u32 ( char * p , uint32_t val )
@@ -9729,8 +9683,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:908](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L908)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_store_u32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L908)
 
 
@@ -9741,8 +9693,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `uint64_t` | — |
+| `p` | `@char` | Destination for the encoded numeric representation. † |
+| `val` | `uint64_t` | Numeric value to encode into the destination bytes. † |
 
 ```c
 MPACK_INLINE void mpack_store_u64 ( char * p , uint64_t val )
@@ -9760,8 +9712,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-common.h:921](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L921)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_store_u64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L921)
 
 
@@ -9772,8 +9722,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@char` | — |
-| `val` | `uint8_t` | — |
+| `p` | `@char` | Destination for the encoded numeric representation. † |
+| `val` | `uint8_t` | Numeric value to encode into the destination bytes. † |
 
 ```c
 MPACK_INLINE void mpack_store_u8 ( char * p , uint8_t val )
@@ -9790,8 +9740,6 @@ document\binary\mpack\mpack_store_u8(input_p input_val)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mpack-common.h:892](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L892)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_store_u8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L892)
 
@@ -9836,7 +9784,7 @@ Source: [mpack-common.h:1174](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Zero-terminated string whose byte length is measured. † |
 
 **LMX result type:** `size_t`.
 
@@ -9856,8 +9804,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpack-platform.h:1774](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1774)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: strlen (related C operation)](https://devdocs.io/c/string/byte/strlen) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 
@@ -9868,7 +9814,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `int32_t` | — |
+| `count` | `int32_t` | Number of array elements declared or required for this MessagePack container. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -9937,7 +9883,7 @@ Source: [mpack-common.h:528](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `length` | `int32_t` | — |
+| `length` | `int32_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -10006,7 +9952,7 @@ Source: [mpack-common.h:567](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `native_bool` | — |
+| `value` | `native_bool` | Scalar value stored in the new MessagePack tag. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -10156,7 +10102,7 @@ Source: [mpack-common.h:652](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tag` | `mpack_tag_t` | MessagePack value tag describing the encoded value type and associated scalar or length. † |
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Destination for the formatted diagnostic text. † |
 | `buffer_size` | `size_t` | Length or extent of the data referenced by `buffer`. † |
 
 ```c
@@ -10191,9 +10137,9 @@ Source: [mpack-common.h:701](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tag` | `mpack_tag_t` | MessagePack value tag describing the encoded value type and associated scalar or length. † |
-| `buffer` | `@char` | — |
+| `buffer` | `@char` | Destination for the formatted diagnostic text. † |
 | `buffer_size` | `size_t` | Length or extent of the data referenced by `buffer`. † |
-| `prefix` | `const_char_ptr` | — |
+| `prefix` | `const_char_ptr` | Initial bytes of a binary or extension payload used in the diagnostic preview. † |
 | `prefix_size` | `size_t` | Length or extent of the data referenced by `prefix`. † |
 
 ```c
@@ -10230,7 +10176,7 @@ Source: [mpack-common.h:689](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `double` | — |
+| `value` | `double` | Scalar value stored in the new MessagePack tag. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -10307,8 +10253,8 @@ Source: [mpack-common.h:668](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `exttype` | `int8_t` | — |
-| `length` | `int32_t` | — |
+| `exttype` | `int8_t` | Signed extension type identifier encoded with this payload. † |
+| `length` | `int32_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -10448,7 +10394,7 @@ Source: [mpack-common.h:776](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `float` | — |
+| `value` | `float` | Scalar value stored in the new MessagePack tag. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -10480,7 +10426,7 @@ Source: [mpack-common.h:792](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `int64_t` | — |
+| `value` | `int64_t` | Scalar value stored in the new MessagePack tag. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -10554,7 +10500,7 @@ Source: [mpack-common.h:448](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Number of array elements declared or required for this MessagePack container. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -10586,7 +10532,7 @@ Source: [mpack-common.h:373](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `length` | `uint32_t` | — |
+| `length` | `uint32_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -10650,8 +10596,8 @@ Source: [mpack-common.h:305](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `exttype` | `int8_t` | — |
-| `length` | `uint32_t` | — |
+| `exttype` | `int8_t` | Signed extension type identifier encoded with this payload. † |
+| `length` | `uint32_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -10747,7 +10693,7 @@ Source: [mpack-common.h:329](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `uint32_t` | — |
+| `count` | `uint32_t` | Number of key/value pairs declared or required for this MessagePack container. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -10857,7 +10803,7 @@ Source: [mpack-common.h:349](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `length` | `uint32_t` | — |
+| `length` | `uint32_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -10951,7 +10897,7 @@ Source: [mpack-common.h:337](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `int32_t` | — |
+| `count` | `int32_t` | Number of key/value pairs declared or required for this MessagePack container. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -11094,7 +11040,7 @@ Source: [mpack-common.h:499](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `length` | `int32_t` | — |
+| `length` | `int32_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -11225,7 +11171,7 @@ Source: [mpack-common.h:429](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `uint64_t` | — |
+| `value` | `uint64_t` | Scalar value stored in the new MessagePack tag. † |
 
 **LMX result type:** `mpack_tag_t`.
 
@@ -11300,8 +11246,8 @@ Source: [mpack-common.h:466](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `track` | `@mpack_track_t` | State tracking nested MessagePack containers and their remaining contents. † |
-| `read` | `native_bool` | — |
-| `count` | `size_t` | — |
+| `read` | `native_bool` | True selects reader-side validation; false selects writer-side validation. † |
+| `count` | `size_t` | Number of payload bytes consumed or produced within the currently open value. † |
 
 **LMX result type:** `mpack_error_t`.
 
@@ -11362,7 +11308,7 @@ Source: [mpack-common.h:1148](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `track` | `@mpack_track_t` | State tracking nested MessagePack containers and their remaining contents. † |
-| `cancel` | `native_bool` | — |
+| `cancel` | `native_bool` | Skip the unfinished-container check when destroying tracking after cancellation or an earlier error. † |
 
 **LMX result type:** `mpack_error_t`.
 
@@ -11393,7 +11339,7 @@ Source: [mpack-common.h:1149](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `track` | `@mpack_track_t` | State tracking nested MessagePack containers and their remaining contents. † |
-| `read` | `native_bool` | — |
+| `read` | `native_bool` | True selects reader-side validation; false selects writer-side validation. † |
 
 **LMX result type:** `mpack_error_t`.
 
@@ -11486,7 +11432,7 @@ Source: [mpack-common.c:362](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `track` | `@mpack_track_t` | State tracking nested MessagePack containers and their remaining contents. † |
-| `read` | `native_bool` | — |
+| `read` | `native_bool` | True selects reader-side validation; false selects writer-side validation. † |
 
 **LMX result type:** `mpack_error_t`.
 
@@ -11517,7 +11463,7 @@ Source: [mpack-common.h:1145](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `track` | `@mpack_track_t` | State tracking nested MessagePack containers and their remaining contents. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | MessagePack container or payload type whose open/close state is tracked. † |
 
 **LMX result type:** `mpack_error_t`.
 
@@ -11548,7 +11494,7 @@ Source: [mpack-common.h:1142](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `track` | `@mpack_track_t` | State tracking nested MessagePack containers and their remaining contents. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | MessagePack container or payload type whose open/close state is tracked. † |
 
 **LMX result type:** `mpack_error_t`.
 
@@ -11579,8 +11525,8 @@ Source: [mpack-common.h:1143](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `track` | `@mpack_track_t` | State tracking nested MessagePack containers and their remaining contents. † |
-| `type` | `mpack_type_t` | — |
-| `count` | `uint32_t` | — |
+| `type` | `mpack_type_t` | MessagePack container or payload type whose open/close state is tracked. † |
+| `count` | `uint32_t` | Declared number of array elements, map pairs, or payload bytes, according to type. † |
 
 **LMX result type:** `mpack_error_t`.
 
@@ -11611,7 +11557,7 @@ Source: [mpack-common.h:1140](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `track` | `@mpack_track_t` | State tracking nested MessagePack containers and their remaining contents. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | MessagePack container or payload type whose open/close state is tracked. † |
 
 **LMX result type:** `mpack_error_t`.
 
@@ -11644,8 +11590,8 @@ Source: [mpack-common.c:412](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `track` | `@mpack_track_t` | State tracking nested MessagePack containers and their remaining contents. † |
-| `read` | `native_bool` | — |
-| `count` | `size_t` | — |
+| `read` | `native_bool` | True selects reader-side validation; false selects writer-side validation. † |
+| `count` | `size_t` | Number of payload bytes consumed or produced within the currently open value. † |
 
 **LMX result type:** `mpack_error_t`.
 
@@ -11775,7 +11721,7 @@ Source: [mpack-node.h:505](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tree` | `@mpack_tree_t` | Parsed MessagePack tree containing the message and its nodes. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | MPack error code to describe or record in the object's error state. † |
 
 ```c
 void mpack_tree_flag_error ( mpack_tree_t * tree , mpack_error_t error )
@@ -11812,8 +11758,8 @@ Source: [mpack-node.h:583](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tree` | `@mpack_tree_t` | Parsed MessagePack tree containing the message and its nodes. † |
-| `data` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
+| `data` | `const_char_ptr` | Encoded MessagePack bytes from which the tree will be parsed. † |
+| `length` | `size_t` | Byte length of the encoded tree input. † |
 
 ```c
 MPACK_INLINE void mpack_tree_init ( mpack_tree_t * tree , const char * data , size_t length )
@@ -11846,8 +11792,8 @@ Source: [mpack-node.h:320](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tree` | `@mpack_tree_t` | Parsed MessagePack tree containing the message and its nodes. † |
-| `data` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
+| `data` | `const_char_ptr` | Encoded MessagePack bytes from which the tree will be parsed. † |
+| `length` | `size_t` | Byte length of the encoded tree input. † |
 
 ```c
 void mpack_tree_init_data ( mpack_tree_t * tree , const char * data , size_t length )
@@ -11887,7 +11833,7 @@ Source: [mpack-node.h:306](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tree` | `@mpack_tree_t` | Parsed MessagePack tree containing the message and its nodes. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | MPack error code to describe or record in the object's error state. † |
 
 ```c
 void mpack_tree_init_error ( mpack_tree_t * tree , mpack_error_t error )
@@ -11987,9 +11933,9 @@ Source: [mpack-node.h:382](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tree` | `@mpack_tree_t` | Parsed MessagePack tree containing the message and its nodes. † |
-| `data` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
-| `node_pool` | `@mpack_node_data_t` | — |
+| `data` | `const_char_ptr` | Encoded MessagePack bytes from which the tree will be parsed. † |
+| `length` | `size_t` | Byte length of the encoded tree input. † |
+| `node_pool` | `@mpack_node_data_t` | Caller-supplied array of node-data records used to store the parsed tree. † |
 | `node_pool_count` | `size_t` | Number of entries in `node_pool`. † |
 
 ```c
@@ -12498,7 +12444,7 @@ Source: [mpack-node.h:472](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | MessagePack value category whose readable name is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -12630,8 +12576,8 @@ Source: [mpack-writer.h:1176](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `data` | `const_char_ptr` | — |
-| `count` | `uint32_t` | — |
+| `data` | `const_char_ptr` | Payload bytes to append to the MessagePack writer. † |
+| `count` | `uint32_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 ```c
 void mpack_write_bin ( mpack_writer_t * writer , const char * data , uint32_t count )
@@ -12698,8 +12644,8 @@ Source: [mpack-writer.h:618](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `data` | `const_char_ptr` | — |
-| `count` | `size_t` | — |
+| `data` | `const_char_ptr` | Payload bytes to append to the MessagePack writer. † |
+| `count` | `size_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 ```c
 void mpack_write_bytes ( mpack_writer_t * writer , const char * data , size_t count )
@@ -12857,9 +12803,9 @@ Source: [mpack-writer.h:611](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `exttype` | `int8_t` | — |
-| `data` | `const_char_ptr` | — |
-| `count` | `uint32_t` | — |
+| `exttype` | `int8_t` | Signed extension type identifier encoded with this payload. † |
+| `data` | `const_char_ptr` | Payload bytes to append to the MessagePack writer. † |
+| `count` | `uint32_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 ```c
 void mpack_write_ext ( mpack_writer_t * writer , int8_t exttype , const char * data , uint32_t count )
@@ -13116,7 +13062,7 @@ Source: [mpack-writer.h:571](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Zero-terminated string key written before its associated value. † |
 | `value` | `int8_t` | Scalar value encoded in the MessagePack output. † |
 
 ```c
@@ -13178,7 +13124,7 @@ Source: [mpack-writer.h:627](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `data` | `const_char_ptr` | — |
+| `data` | `const_char_ptr` | Already encoded MessagePack object to copy directly into the output. † |
 | `bytes` | `size_t` | Amount of data measured in bytes. † |
 
 ```c
@@ -13210,7 +13156,7 @@ Source: [mpack-writer.h:630](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `raw_value` | `uint64_t` | — |
+| `raw_value` | `uint64_t` | IEEE floating-point bit pattern to write without a C floating-point conversion. † |
 
 ```c
 void mpack_write_raw_double ( mpack_writer_t * writer , uint64_t raw_value )
@@ -13241,7 +13187,7 @@ Source: [mpack-writer.h:614](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `raw_value` | `uint32_t` | — |
+| `raw_value` | `uint32_t` | IEEE floating-point bit pattern to write without a C floating-point conversion. † |
 
 ```c
 void mpack_write_raw_float ( mpack_writer_t * writer , uint32_t raw_value )
@@ -13273,7 +13219,7 @@ Source: [mpack-writer.h:606](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `length` | `uint32_t` | — |
+| `length` | `uint32_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 ```c
 void mpack_write_str ( mpack_writer_t * writer , const char * str , uint32_t length )
@@ -13427,7 +13373,7 @@ Source: [mpack-writer.h:645](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `timestamp` | `mpack_timestamp_t` | — |
+| `timestamp` | `mpack_timestamp_t` | Timestamp with seconds and nanoseconds to encode. † |
 
 ```c
 MPACK_INLINE void mpack_write_timestamp_struct ( mpack_writer_t * writer , mpack_timestamp_t timestamp )
@@ -13646,7 +13592,7 @@ Source: [mpack-writer.h:588](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `length` | `uint32_t` | — |
+| `length` | `uint32_t` | Length of the payload or compared string in bytes, excluding any C-string terminator. † |
 
 ```c
 void mpack_write_utf8 ( mpack_writer_t * writer , const char * str , uint32_t length )
@@ -13983,7 +13929,7 @@ Source: [mpack-writer.h:522](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | MPack error code to describe or record in the object's error state. † |
 
 ```c
 void mpack_writer_flag_error ( mpack_writer_t * writer , mpack_error_t error )
@@ -14108,7 +14054,7 @@ Source: [mpack-writer.h:231](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `error` | `mpack_error_t` | — |
+| `error` | `mpack_error_t` | MPack error code to describe or record in the object's error state. † |
 
 ```c
 void mpack_writer_init_error ( mpack_writer_t * writer , mpack_error_t error )
@@ -14430,7 +14376,7 @@ Source: [mpack-writer.h:437](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `version` | `mpack_version_t` | — |
+| `version` | `mpack_version_t` | MessagePack format version controlling the writer's encoding choices. † |
 
 ```c
 MPACK_INLINE void mpack_writer_set_version ( mpack_writer_t * writer , mpack_version_t version )
@@ -14466,7 +14412,7 @@ Source: [mpack-writer.h:368](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `count` | `size_t` | — |
+| `count` | `size_t` | Number of payload bytes consumed or produced within the currently open value. † |
 
 ```c
 void mpack_writer_track_bytes ( mpack_writer_t * writer , size_t count )
@@ -14495,7 +14441,7 @@ Source: [mpack-writer.h:199](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | MessagePack container or payload type whose open/close state is tracked. † |
 
 ```c
 void mpack_writer_track_pop ( mpack_writer_t * writer , mpack_type_t type )
@@ -14524,7 +14470,7 @@ Source: [mpack-writer.h:197](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | MessagePack container or payload type whose open/close state is tracked. † |
 
 ```c
 void mpack_writer_track_pop_builder ( mpack_writer_t * writer , mpack_type_t type )
@@ -14553,8 +14499,8 @@ Source: [mpack-writer.h:198](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `type` | `mpack_type_t` | — |
-| `count` | `uint32_t` | — |
+| `type` | `mpack_type_t` | MessagePack container or payload type whose open/close state is tracked. † |
+| `count` | `uint32_t` | Declared number of array elements, map pairs, or payload bytes, according to type. † |
 
 ```c
 void mpack_writer_track_push ( mpack_writer_t * writer , mpack_type_t type , uint32_t count )
@@ -14583,7 +14529,7 @@ Source: [mpack-writer.h:195](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `writer` | `@mpack_writer_t` | MessagePack writer and its encoding state. † |
-| `type` | `mpack_type_t` | — |
+| `type` | `mpack_type_t` | MessagePack container or payload type whose open/close state is tracked. † |
 
 ```c
 void mpack_writer_track_push_builder ( mpack_writer_t * writer , mpack_type_t type )

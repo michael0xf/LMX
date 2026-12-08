@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `@tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | Open directory iterator holding its path, current entry and optional sorted entry array. † |
 
 ```c
 __attribute__ ( ( unused ) ) static void tinydir_close ( tinydir_dir * dir )
@@ -48,8 +48,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tinydir.h:242](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L242) · [random_access_sample.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_close](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L242)
 
 
@@ -60,7 +58,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@tinydir_file` | — |
+| `file` | `@tinydir_file` | Destination file record receiving its name, path, extension and file/directory attributes. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
@@ -111,7 +109,7 @@ Source: [tinydir.h:254](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea0153
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `@tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | Open directory iterator holding its path, current entry and optional sorted entry array. † |
 
 **LMX result type:** `int`.
 
@@ -151,8 +149,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tinydir.h:245](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L245) · [iterate_sample.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_next](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L245)
 
 
@@ -163,7 +159,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `@tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | Destination directory iterator initialized with the opened path and entry state. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
@@ -216,7 +212,7 @@ Source: [tinydir.h:235](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea0153
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `@tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | Destination directory iterator initialized with the opened path and entry state. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
@@ -267,8 +263,8 @@ Source: [tinydir.h:240](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea0153
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `@tinydir_dir` | — |
-| `i` | `size_t` | — |
+| `dir` | `@tinydir_dir` | Open directory iterator holding its path, current entry and optional sorted entry array. † |
+| `i` | `size_t` | Zero-based index in the directory's preloaded sorted entry array. † |
 
 **LMX result type:** `int`.
 
@@ -288,8 +284,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tinydir.h:251](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L251)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_open_subdir_n](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L251)
 
 
@@ -300,8 +294,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `@const_tinydir_dir` | — |
-| `file` | `@tinydir_file` | — |
+| `dir` | `@const_tinydir_dir` | Open directory iterator holding its path, current entry and optional sorted entry array. † |
+| `file` | `@tinydir_file` | Destination file record receiving its name, path, extension and file/directory attributes. † |
 
 **LMX result type:** `int`.
 
@@ -341,8 +335,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tinydir.h:247](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L247) · [iterate_sample.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L16)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_readfile](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L247)
 
 
@@ -353,9 +345,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `@const_tinydir_dir` | — |
-| `file` | `@tinydir_file` | — |
-| `i` | `size_t` | — |
+| `dir` | `@const_tinydir_dir` | Open directory iterator holding its path, current entry and optional sorted entry array. † |
+| `file` | `@tinydir_file` | Destination file record receiving its name, path, extension and file/directory attributes. † |
+| `i` | `size_t` | Zero-based index in the directory's preloaded sorted entry array. † |
 
 **LMX result type:** `int`.
 
@@ -394,7 +386,5 @@ os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tinydir.h:249](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L249) · [random_access_sample.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L17)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_readfile_n](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L249)

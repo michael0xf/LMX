@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
+| `tar` | `@mtar_t` | TAR archive stream state retaining I/O callbacks, current position and entry-data progress. † |
 
 **LMX result type:** `int`.
 
@@ -35,8 +35,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microtar.h:66](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_close](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L66)
 
 
@@ -47,7 +45,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
+| `tar` | `@mtar_t` | TAR archive stream state retaining I/O callbacks, current position and entry-data progress. † |
 
 **LMX result type:** `int`.
 
@@ -67,8 +65,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microtar.h:79](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L79)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_finalize](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L79)
 
 
@@ -79,9 +75,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `name` | `const_char_ptr` | — |
-| `h` | `@mtar_header_t` | — |
+| `tar` | `@mtar_t` | TAR archive stream state retaining I/O callbacks, current position and entry-data progress. † |
+| `name` | `const_char_ptr` | Archive entry name to locate. † |
+| `h` | `@mtar_header_t` | Receives the located or current entry's name, type, permissions and data size. † |
 
 **LMX result type:** `int`.
 
@@ -101,8 +97,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microtar.h:71](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L71)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_find](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L71)
 
 
@@ -113,7 +107,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
+| `tar` | `@mtar_t` | TAR archive stream state retaining I/O callbacks, current position and entry-data progress. † |
 
 **LMX result type:** `int`.
 
@@ -133,8 +127,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microtar.h:70](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L70)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_next](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L70)
 
 
@@ -145,9 +137,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
+| `tar` | `@mtar_t` | TAR archive stream state retaining I/O callbacks, current position and entry-data progress. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `mode` | `const_char_ptr` | — |
+| `mode` | `const_char_ptr` | File-open mode selecting archive reading, writing or appending. † |
 
 **LMX result type:** `int`.
 
@@ -177,9 +169,9 @@ Source: [microtar.h:65](https://github.com/rxi/microtar/blob/956791770defa4d0669
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `ptr` | `@` | — |
-| `size` | `uint` | — |
+| `tar` | `@mtar_t` | TAR archive stream state retaining I/O callbacks, current position and entry-data progress. † |
+| `ptr` | `@` | Destination for bytes read from the current archive entry. † |
+| `size` | `uint` | Number of current-entry data bytes requested for reading. † |
 
 **LMX result type:** `int`.
 
@@ -199,8 +191,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microtar.h:73](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L73)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_read_data](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L73)
 
 
@@ -211,8 +201,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `h` | `@mtar_header_t` | — |
+| `tar` | `@mtar_t` | TAR archive stream state retaining I/O callbacks, current position and entry-data progress. † |
+| `h` | `@mtar_header_t` | Receives the located or current entry's name, type, permissions and data size. † |
 
 **LMX result type:** `int`.
 
@@ -232,8 +222,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microtar.h:72](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L72)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_read_header](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L72)
 
 
@@ -244,7 +232,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
+| `tar` | `@mtar_t` | TAR archive stream state retaining I/O callbacks, current position and entry-data progress. † |
 
 **LMX result type:** `int`.
 
@@ -264,8 +252,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microtar.h:69](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L69)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_rewind](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L69)
 
 
@@ -276,8 +262,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `pos` | `uint` | — |
+| `tar` | `@mtar_t` | TAR archive stream state retaining I/O callbacks, current position and entry-data progress. † |
+| `pos` | `uint` | Absolute byte offset in the underlying archive stream. † |
 
 **LMX result type:** `int`.
 
@@ -297,8 +283,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microtar.h:68](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L68)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_seek](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L68)
 
 
@@ -309,7 +293,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `int` | — |
+| `err` | `int` | Microtar error code whose readable message is requested. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -329,8 +313,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microtar.h:63](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L63)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_strerror](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L63)
 
 
@@ -341,9 +323,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `data` | `const_void_ptr` | — |
-| `size` | `uint` | — |
+| `tar` | `@mtar_t` | TAR archive stream state retaining I/O callbacks, current position and entry-data progress. † |
+| `data` | `const_void_ptr` | Entry payload bytes to append to the archive. † |
+| `size` | `uint` | Number of entry payload bytes to write. † |
 
 **LMX result type:** `int`.
 
@@ -363,8 +345,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microtar.h:78](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L78)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_write_data](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L78)
 
 
@@ -375,8 +355,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `name` | `const_char_ptr` | — |
+| `tar` | `@mtar_t` | TAR archive stream state retaining I/O callbacks, current position and entry-data progress. † |
+| `name` | `const_char_ptr` | Path name stored for the new directory or file entry. † |
 
 **LMX result type:** `int`.
 
@@ -396,8 +376,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microtar.h:77](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_write_dir_header](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L77)
 
 
@@ -408,9 +386,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `name` | `const_char_ptr` | — |
-| `size` | `uint` | — |
+| `tar` | `@mtar_t` | TAR archive stream state retaining I/O callbacks, current position and entry-data progress. † |
+| `name` | `const_char_ptr` | Path name stored for the new directory or file entry. † |
+| `size` | `uint` | File payload size in bytes declared by the archive entry header. † |
 
 **LMX result type:** `int`.
 
@@ -430,8 +408,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microtar.h:76](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L76)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_write_file_header](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L76)
 
 
@@ -442,8 +418,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@mtar_t` | — |
-| `h` | `@const_mtar_header_t` | — |
+| `tar` | `@mtar_t` | TAR archive stream state retaining I/O callbacks, current position and entry-data progress. † |
+| `h` | `@const_mtar_header_t` | Entry metadata to encode, including name, type, permissions and payload size. † |
 
 **LMX result type:** `int`.
 
@@ -462,7 +438,5 @@ archive\microtar\mtar_write_header(input_tar input_h)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [microtar.h:75](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L75)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_write_header](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L75)

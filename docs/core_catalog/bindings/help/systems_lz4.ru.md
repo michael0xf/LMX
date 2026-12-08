@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@const_LZ4F_cctx` | — |
+| `cctx` | `@const_LZ4F_cctx` | Контекст сжатия кадров: параметры кадра, история сжатия, временные буферы и состояние контрольной суммы. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -47,10 +47,10 @@ archive\lz4\LZ4F_cctx_size(input_cctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+| `cctx` | `@LZ4F_cctx` | Контекст сжатия кадров: параметры кадра, история сжатия, временные буферы и состояние контрольной суммы. † |
+| `dstBuffer` | `@` | Буфер для заголовков, блоков или завершения кадра LZ4, выдаваемых этим вызовом. † |
+| `dstCapacity` | `size_t` | Доступная вместимость выходного буфера в байтах. † |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | Необязательные параметры кадра: размер и режим блоков, контрольные суммы, размер данных и уровень сжатия. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -82,11 +82,11 @@ archive\lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `cdict` | `@const_LZ4F_CDict` | — |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+| `cctx` | `@LZ4F_cctx` | Контекст сжатия кадров: параметры кадра, история сжатия, временные буферы и состояние контрольной суммы. † |
+| `dstBuffer` | `@` | Буфер для заголовков, блоков или завершения кадра LZ4, выдаваемых этим вызовом. † |
+| `dstCapacity` | `size_t` | Доступная вместимость выходного буфера в байтах. † |
+| `cdict` | `@const_LZ4F_CDict` | Подготовленный словарь сжатия с повторно используемыми байтами и состоянием поиска. † |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | Необязательные параметры кадра: размер и режим блоков, контрольные суммы, размер данных и уровень сжатия. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -118,12 +118,12 @@ archive\lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `dictBuffer` | `const_void_ptr` | — |
-| `dictSize` | `size_t` | — |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+| `cctx` | `@LZ4F_cctx` | Контекст сжатия кадров: параметры кадра, история сжатия, временные буферы и состояние контрольной суммы. † |
+| `dstBuffer` | `@` | Буфер для заголовков, блоков или завершения кадра LZ4, выдаваемых этим вызовом. † |
+| `dstCapacity` | `size_t` | Доступная вместимость выходного буфера в байтах. † |
+| `dictBuffer` | `const_void_ptr` | Байты словаря, используемые как история сжатия. † |
+| `dictSize` | `size_t` | Длина словаря в байтах. † |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | Необязательные параметры кадра: размер и режим блоков, контрольные суммы, размер данных и уровень сжатия. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -158,8 +158,8 @@ archive\lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCap
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `srcSize` | `size_t` | — |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+| `srcSize` | `size_t` | Число несжатых входных байтов, также используемое при вычислении верхней границы выхода. † |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | Необязательные параметры кадра: размер и режим блоков, контрольные суммы, размер данных и уровень сжатия. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -205,10 +205,10 @@ archive\lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+| `cctx` | `@LZ4F_cctx` | Контекст сжатия кадров: параметры кадра, история сжатия, временные буферы и состояние контрольной суммы. † |
+| `dstBuffer` | `@` | Буфер для заголовков, блоков или завершения кадра LZ4, выдаваемых этим вызовом. † |
+| `dstCapacity` | `size_t` | Доступная вместимость выходного буфера в байтах. † |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | Параметры текущего вызова сжатия, включая сохранность исходного буфера. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -250,11 +250,11 @@ archive\lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `srcBuffer` | `const_void_ptr` | — |
-| `srcSize` | `size_t` | — |
-| `preferencesPtr` | `@const_LZ4F_preferences_t` | — |
+| `dstBuffer` | `@` | Буфер для заголовков, блоков или завершения кадра LZ4, выдаваемых этим вызовом. † |
+| `dstCapacity` | `size_t` | Доступная вместимость выходного буфера в байтах. † |
+| `srcBuffer` | `const_void_ptr` | Несжатые входные байты для кодирования в кадре LZ4. † |
+| `srcSize` | `size_t` | Число несжатых входных байтов, также используемое при вычислении верхней границы выхода. † |
+| `preferencesPtr` | `@const_LZ4F_preferences_t` | Необязательные параметры кадра: размер и режим блоков, контрольные суммы, размер данных и уровень сжатия. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -304,8 +304,8 @@ archive\lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `srcSize` | `size_t` | — |
-| `preferencesPtr` | `@const_LZ4F_preferences_t` | — |
+| `srcSize` | `size_t` | Число несжатых входных байтов, также используемое при вычислении верхней границы выхода. † |
+| `preferencesPtr` | `@const_LZ4F_preferences_t` | Необязательные параметры кадра: размер и режим блоков, контрольные суммы, размер данных и уровень сжатия. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -337,13 +337,13 @@ archive\lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | Контекст сжатия кадров: параметры кадра, история сжатия, временные буферы и состояние контрольной суммы. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
 | `src` | `const_void_ptr` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
-| `cdict` | `@const_LZ4F_CDict` | — |
-| `preferencesPtr` | `@const_LZ4F_preferences_t` | — |
+| `cdict` | `@const_LZ4F_CDict` | Подготовленный словарь сжатия с повторно используемыми байтами и состоянием поиска. † |
+| `preferencesPtr` | `@const_LZ4F_preferences_t` | Необязательные параметры кадра: размер и режим блоков, контрольные суммы, размер данных и уровень сжатия. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -387,12 +387,12 @@ archive\lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `srcBuffer` | `const_void_ptr` | — |
-| `srcSize` | `size_t` | — |
-| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+| `cctx` | `@LZ4F_cctx` | Контекст сжатия кадров: параметры кадра, история сжатия, временные буферы и состояние контрольной суммы. † |
+| `dstBuffer` | `@` | Буфер для заголовков, блоков или завершения кадра LZ4, выдаваемых этим вызовом. † |
+| `dstCapacity` | `size_t` | Доступная вместимость выходного буфера в байтах. † |
+| `srcBuffer` | `const_void_ptr` | Несжатые входные байты для кодирования в кадре LZ4. † |
+| `srcSize` | `size_t` | Число несжатых входных байтов, также используемое при вычислении верхней границы выхода. † |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | Параметры текущего вызова сжатия, включая сохранность исходного буфера. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -467,8 +467,8 @@ archive\lz4\LZ4F_compressionLevel_max()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const_void_ptr` | — |
-| `dictSize` | `size_t` | — |
+| `dictBuffer` | `const_void_ptr` | Байты словаря, используемые как история сжатия. † |
+| `dictSize` | `size_t` | Длина словаря в байтах. † |
 
 **Тип результата LMX:** `@LZ4F_CDict`.
 
@@ -506,9 +506,9 @@ archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `LZ4F_CustomMem` | — |
-| `dictBuffer` | `const_void_ptr` | — |
-| `dictSize` | `size_t` | — |
+| `customMem` | `LZ4F_CustomMem` | Обработчики выделения, необязательного обнулённого выделения и освобождения памяти с их контекстом. † |
+| `dictBuffer` | `const_void_ptr` | Байты словаря, используемые как история сжатия. † |
+| `dictSize` | `size_t` | Длина словаря в байтах. † |
 
 **Тип результата LMX:** `@LZ4F_CDict`.
 
@@ -540,8 +540,8 @@ archive\lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dic
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctxPtr` | `@@LZ4F_cctx` | — |
-| `version` | `uint` | — |
+| `cctxPtr` | `@@LZ4F_cctx` | Принимает новый контекст сжатия кадров. † |
+| `version` | `uint` | Значение LZ4F_VERSION вызывающей стороны для проверки совместимости API контекста. † |
 
 **Тип результата LMX:** `LZ4F_errorCode_t`.
 
@@ -581,8 +581,8 @@ archive\lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `LZ4F_CustomMem` | — |
-| `version` | `uint` | — |
+| `customMem` | `LZ4F_CustomMem` | Обработчики выделения, необязательного обнулённого выделения и освобождения памяти с их контекстом. † |
+| `version` | `uint` | Значение LZ4F_VERSION вызывающей стороны для проверки совместимости API контекста. † |
 
 **Тип результата LMX:** `@LZ4F_cctx`.
 
@@ -614,8 +614,8 @@ archive\lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctxPtr` | `@@LZ4F_dctx` | — |
-| `version` | `uint` | — |
+| `dctxPtr` | `@@LZ4F_dctx` | Принимает новый контекст распаковки кадров. † |
+| `version` | `uint` | Значение LZ4F_VERSION вызывающей стороны для проверки совместимости API контекста. † |
 
 **Тип результата LMX:** `LZ4F_errorCode_t`.
 
@@ -652,8 +652,8 @@ archive\lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `LZ4F_CustomMem` | — |
-| `version` | `uint` | — |
+| `customMem` | `LZ4F_CustomMem` | Обработчики выделения, необязательного обнулённого выделения и освобождения памяти с их контекстом. † |
+| `version` | `uint` | Значение LZ4F_VERSION вызывающей стороны для проверки совместимости API контекста. † |
 
 **Тип результата LMX:** `@LZ4F_dctx`.
 
@@ -673,8 +673,6 @@ archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_versi
 
 Источник: [lz4frame.h:899](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L899)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_createDecompressionContext_advanced](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L899)
 
 
@@ -685,7 +683,7 @@ archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_versi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@const_LZ4F_dctx` | — |
+| `dctx` | `@const_LZ4F_dctx` | Контекст распаковки кадров: стадия разбора, метаданные кадра, буферы и история словаря. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -705,8 +703,6 @@ archive\lz4\LZ4F_dctx_size(input_dctx)
 
 Источник: [lz4frame.h:906](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L906)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_dctx_size](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L906)
 
 
@@ -722,7 +718,7 @@ archive\lz4\LZ4F_dctx_size(input_dctx)
 | `dstSizePtr` | `@size_t` | [in,out] In: емкость `dstBuffer` в byte. Out: количество записанных byte (<= входное значение). |
 | `srcBuffer` | `const_void_ptr` | [in] Исходный buffer, содержащий (больше) сжатых данных. Может указывать на середину большего buffer. |
 | `srcSizePtr` | `@size_t` | [in,out] In: количество доступных byte в `srcBuffer.` Out: количество использованных byte (<= входное значение). |
-| `dOptPtr` | `@const_LZ4F_decompressOptions_t` | — |
+| `dOptPtr` | `@const_LZ4F_decompressOptions_t` | Параметры текущего вызова распаковки, включая сохранность выходного буфера и проверку контрольных сумм. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -801,14 +797,14 @@ archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_sr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctxPtr` | `@LZ4F_dctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstSizePtr` | `@size_t` | — |
-| `srcBuffer` | `const_void_ptr` | — |
-| `srcSizePtr` | `@size_t` | — |
-| `dict` | `const_void_ptr` | — |
+| `dctxPtr` | `@LZ4F_dctx` | Контекст распаковки кадров: стадия разбора, метаданные кадра, буферы и история словаря. † |
+| `dstBuffer` | `@` | Буфер для распакованных байтов. † |
+| `dstSizePtr` | `@size_t` | Вместимость выхода на входе; принимает число полученных распакованных байтов. † |
+| `srcBuffer` | `const_void_ptr` | Байты сжатого кадра для распаковки или анализа. † |
+| `srcSizePtr` | `@size_t` | Число доступных сжатых байтов на входе; принимает число использованных байтов. † |
+| `dict` | `const_void_ptr` | Байты словаря для разрешения обратных ссылок сжатых данных. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
-| `decompressOptionsPtr` | `@const_LZ4F_decompressOptions_t` | — |
+| `decompressOptionsPtr` | `@const_LZ4F_decompressOptions_t` | Параметры текущего вызова распаковки, включая сохранность выходного буфера и проверку контрольных сумм. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -845,10 +841,10 @@ archive\lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSiz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+| `cctx` | `@LZ4F_cctx` | Контекст сжатия кадров: параметры кадра, история сжатия, временные буферы и состояние контрольной суммы. † |
+| `dstBuffer` | `@` | Буфер для заголовков, блоков или завершения кадра LZ4, выдаваемых этим вызовом. † |
+| `dstCapacity` | `size_t` | Доступная вместимость выходного буфера в байтах. † |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | Параметры текущего вызова сжатия, включая сохранность исходного буфера. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -894,7 +890,7 @@ archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `CDict` | `@LZ4F_CDict` | — |
+| `CDict` | `@LZ4F_CDict` | Подготовленный словарь сжатия с повторно используемыми байтами и состоянием поиска. † |
 
 ```c
 LZ4FLIB_API void LZ4F_freeCDict ( LZ4F_CDict * CDict )
@@ -912,8 +908,6 @@ archive\lz4\LZ4F_freeCDict(input_CDict)
 
 Источник: [lz4frame.h:709](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L709)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_freeCDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L709)
 
 
@@ -924,7 +918,7 @@ archive\lz4\LZ4F_freeCDict(input_CDict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | Контекст сжатия кадров: параметры кадра, история сжатия, временные буферы и состояние контрольной суммы. † |
 
 **Тип результата LMX:** `LZ4F_errorCode_t`.
 
@@ -944,8 +938,6 @@ archive\lz4\LZ4F_freeCompressionContext(input_cctx)
 
 Источник: [lz4frame.h:355](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L355)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_freeCompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L355)
 
 
@@ -956,7 +948,7 @@ archive\lz4\LZ4F_freeCompressionContext(input_cctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@LZ4F_dctx` | — |
+| `dctx` | `@LZ4F_dctx` | Контекст распаковки кадров: стадия разбора, метаданные кадра, буферы и история словаря. † |
 
 **Тип результата LMX:** `LZ4F_errorCode_t`.
 
@@ -976,8 +968,6 @@ archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
 
 Источник: [lz4frame.h:501](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L501)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_freeDecompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L501)
 
 
@@ -988,7 +978,7 @@ archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blockSizeID` | `LZ4F_blockSizeID_t` | — |
+| `blockSizeID` | `LZ4F_blockSizeID_t` | Перечисление размера блока кадра для получения соответствующего предела в байтах. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1018,7 +1008,7 @@ archive\lz4\LZ4F_getBlockSize(input_blockSizeID)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `functionResult` | `size_t` | — |
+| `functionResult` | `size_t` | Результат операции с кадром LZ4, который может кодировать ошибку. † |
 
 **Тип результата LMX:** `LZ4F_errorCodes`.
 
@@ -1050,7 +1040,7 @@ archive\lz4\LZ4F_getErrorCode(input_functionResult)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `LZ4F_errorCode_t` | — |
+| `code` | `LZ4F_errorCode_t` | Результат LZ4 либо закодированная ошибка для проверки. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -1082,10 +1072,10 @@ archive\lz4\LZ4F_getErrorName(input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@LZ4F_dctx` | — |
-| `frameInfoPtr` | `@LZ4F_frameInfo_t` | — |
-| `srcBuffer` | `const_void_ptr` | — |
-| `srcSizePtr` | `@size_t` | — |
+| `dctx` | `@LZ4F_dctx` | Контекст распаковки кадров: стадия разбора, метаданные кадра, буферы и история словаря. † |
+| `frameInfoPtr` | `@LZ4F_frameInfo_t` | Принимает метаданные кадра: режим блоков, контрольные суммы, размер данных и идентификатор словаря. † |
+| `srcBuffer` | `const_void_ptr` | Байты сжатого кадра для распаковки или анализа. † |
+| `srcSizePtr` | `@size_t` | Число доступных сжатых байтов на входе; принимает число использованных байтов. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1218,7 +1208,7 @@ archive\lz4\LZ4F_getVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | — |
+| `src` | `const_void_ptr` | Начало закодированного заголовка кадра LZ4. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -1256,7 +1246,7 @@ archive\lz4\LZ4F_headerSize(input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `LZ4F_errorCode_t` | — |
+| `code` | `LZ4F_errorCode_t` | Результат LZ4 либо закодированная ошибка для проверки. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1288,9 +1278,9 @@ archive\lz4\LZ4F_isError(input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `@LZ4_readFile_t` | — |
-| `buf` | `@` | — |
-| `size` | `size_t` | — |
+| `lz4fRead` | `@LZ4_readFile_t` | Дескриптор входного файла LZ4 с состоянием распаковки, буферами и позицией в распакованных данных. † |
+| `buf` | `@` | Буфер для распакованных байтов файла. † |
+| `size` | `size_t` | Запрашиваемое число несжатых байтов для чтения или записи. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1324,7 +1314,7 @@ archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `@LZ4_readFile_t` | — |
+| `lz4fRead` | `@LZ4_readFile_t` | Дескриптор входного файла LZ4 с состоянием распаковки, буферами и позицией в распакованных данных. † |
 
 **Тип результата LMX:** `LZ4F_errorCode_t`.
 
@@ -1392,9 +1382,9 @@ archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `@@LZ4_readFile_t` | — |
+| `lz4fRead` | `@@LZ4_readFile_t` | Принимает новый дескриптор входного файла LZ4. † |
 | `fp` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `customMem` | `LZ4F_CustomMem` | — |
+| `customMem` | `LZ4F_CustomMem` | Обработчики выделения, необязательного обнулённого выделения и освобождения памяти с их контекстом. † |
 
 **Тип результата LMX:** `LZ4F_errorCode_t`.
 
@@ -1426,7 +1416,7 @@ archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@LZ4F_dctx` | — |
+| `dctx` | `@LZ4F_dctx` | Контекст распаковки кадров: стадия разбора, метаданные кадра, буферы и история словаря. † |
 
 ```c
 LZ4FLIB_API void LZ4F_resetDecompressionContext ( LZ4F_dctx * dctx )
@@ -1458,10 +1448,10 @@ archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@LZ4F_dctx` | — |
-| `frameInfo` | `@const_LZ4F_frameInfo_t` | — |
-| `decodedPos` | `ulonglong` | — |
-| `dict` | `const_void_ptr` | — |
+| `dctx` | `@LZ4F_dctx` | Контекст распаковки кадров: стадия разбора, метаданные кадра, буферы и история словаря. † |
+| `frameInfo` | `@const_LZ4F_frameInfo_t` | Ранее прочитанные метаданные возобновляемого кадра. † |
+| `decodedPos` | `ulonglong` | Число байтов, уже распакованных в возобновляемом кадре до новой границы блока. † |
+| `dict` | `const_void_ptr` | Байты истории перед возобновляемым связанным блоком либо словарь кадра для независимых блоков. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -1497,9 +1487,9 @@ archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `@LZ4_readFile_t` | — |
-| `offset` | `longlong` | — |
-| `origin` | `int` | — |
+| `lz4fRead` | `@LZ4_readFile_t` | Дескриптор входного файла LZ4 с состоянием распаковки, буферами и позицией в распакованных данных. † |
+| `offset` | `longlong` | Смещение в байтах распакованных данных относительно origin. † |
+| `origin` | `int` | Основание SEEK_SET или SEEK_CUR в распакованных данных; SEEK_END не поддерживается. † |
 
 **Тип результата LMX:** `LZ4F_errorCode_t`.
 
@@ -1532,7 +1522,7 @@ archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `@const_LZ4_readFile_t` | — |
+| `lz4fRead` | `@const_LZ4_readFile_t` | Дескриптор входного файла LZ4 с состоянием распаковки, буферами и позицией в распакованных данных. † |
 
 **Тип результата LMX:** `ulonglong`.
 
@@ -1564,12 +1554,12 @@ archive\lz4\LZ4F_tell(input_lz4fRead)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@LZ4F_cctx` | — |
-| `dstBuffer` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `srcBuffer` | `const_void_ptr` | — |
-| `srcSize` | `size_t` | — |
-| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+| `cctx` | `@LZ4F_cctx` | Контекст сжатия кадров: параметры кадра, история сжатия, временные буферы и состояние контрольной суммы. † |
+| `dstBuffer` | `@` | Буфер для заголовков, блоков или завершения кадра LZ4, выдаваемых этим вызовом. † |
+| `dstCapacity` | `size_t` | Доступная вместимость выходного буфера в байтах. † |
+| `srcBuffer` | `const_void_ptr` | Несжатые входные байты для кодирования в кадре LZ4. † |
+| `srcSize` | `size_t` | Число несжатых входных байтов, также используемое при вычислении верхней границы выхода. † |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | Параметры текущего вызова сжатия, включая сохранность исходного буфера. † |
 
 ```c
 LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead" ) LZ4FLIB_STATIC_API size_t LZ4F_uncompressedUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )
@@ -1593,9 +1583,9 @@ LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fWrite` | `@LZ4_writeFile_t` | — |
-| `buf` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `lz4fWrite` | `@LZ4_writeFile_t` | Дескриптор выходного файла LZ4 с состоянием сжатия и выходными буферами. † |
+| `buf` | `const_void_ptr` | Несжатые байты файла для кодирования и записи. † |
+| `size` | `size_t` | Запрашиваемое число несжатых байтов для чтения или записи. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1627,7 +1617,7 @@ archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fWrite` | `@LZ4_writeFile_t` | — |
+| `lz4fWrite` | `@LZ4_writeFile_t` | Дескриптор выходного файла LZ4 с состоянием сжатия и выходными буферами. † |
 
 **Тип результата LMX:** `LZ4F_errorCode_t`.
 
@@ -1662,7 +1652,7 @@ archive\lz4\LZ4F_writeClose(input_lz4fWrite)
 |---|---|---|
 | `lz4fWrite` | `@@LZ4_writeFile_t` | pointer для получения file handle записи. Это parameter OUT, поэтому его начальное значение игнорируется и будет перезаписано. Его значение при выходе допустимо только в том случае, если function возвращает LZ4F_OK_NoError. В случае сбоя ему присваивается значение NULL. |
 | `fp` | `@FILE` | FILE* расположен в начале файла LZ4 (двоичный режим). |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | Необязательные параметры кадра: размер и режим блоков, контрольные суммы, размер данных и уровень сжатия. † |
 
 **Тип результата LMX:** `LZ4F_errorCode_t`.
 
@@ -1697,10 +1687,10 @@ archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fWrite` | `@@LZ4_writeFile_t` | — |
+| `lz4fWrite` | `@@LZ4_writeFile_t` | Принимает новый дескриптор выходного файла LZ4. † |
 | `fp` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
-| `customMem` | `LZ4F_CustomMem` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | Необязательные параметры кадра: размер и режим блоков, контрольные суммы, размер данных и уровень сжатия. † |
+| `customMem` | `LZ4F_CustomMem` | Обработчики выделения, необязательного обнулённого выделения и освобождения памяти с их контекстом. † |
 
 **Тип результата LMX:** `LZ4F_errorCode_t`.
 
@@ -1732,8 +1722,8 @@ archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `working_stream` | `@LZ4_streamHC_t` | — |
-| `dictionary_stream` | `@const_LZ4_streamHC_t` | — |
+| `working_stream` | `@LZ4_streamHC_t` | Состояние сжатия высокого уровня с таблицами поиска совпадений и историей словаря. † |
+| `dictionary_stream` | `@const_LZ4_streamHC_t` | Подготовленный поток словаря, история сжатия которого подключается к рабочему потоку. † |
 
 ```c
 LZ4LIB_API void LZ4_attach_HC_dictionary ( LZ4_streamHC_t * working_stream , const LZ4_streamHC_t * dictionary_stream )
@@ -1774,8 +1764,8 @@ archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `workingStream` | `@LZ4_stream_t` | — |
-| `dictionaryStream` | `@const_LZ4_stream_t` | — |
+| `workingStream` | `@LZ4_stream_t` | Состояние сжатия блоков с таблицами хеширования и историей словаря. † |
+| `dictionaryStream` | `@const_LZ4_stream_t` | Подготовленный поток словаря, история сжатия которого подключается к рабочему потоку. † |
 
 ```c
 LZ4LIB_API void LZ4_attach_dictionary ( LZ4_stream_t * workingStream , const LZ4_stream_t * dictionaryStream )
@@ -1899,11 +1889,11 @@ archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | Состояние сжатия высокого уровня с таблицами поиска совпадений и историей словаря. † |
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
-| `maxDstSize` | `int` | — |
+| `maxDstSize` | `int` | Вместимость выходного буфера в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1933,11 +1923,11 @@ archive\lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_src
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | Состояние сжатия высокого уровня с таблицами поиска совпадений и историей словаря. † |
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
-| `srcSizePtr` | `@int` | — |
-| `targetDstSize` | `int` | — |
+| `srcSizePtr` | `@int` | Число входных байтов на входе; принимает число байтов, сжатых в доступный выходной объём. † |
+| `targetDstSize` | `int` | Предельный размер сжатого выхода в байтах; используется только помещающаяся часть входа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1971,11 +1961,11 @@ archive\lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stateHC` | `@` | — |
+| `stateHC` | `@` | Предоставленная рабочая память состояния поиска LZ4; требуемый размер задаёт соответствующая функция sizeofState. † |
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
-| `srcSizePtr` | `@int` | — |
-| `targetDstSize` | `int` | — |
+| `srcSizePtr` | `@int` | Число входных байтов на входе; принимает число байтов, сжатых в доступный выходной объём. † |
+| `targetDstSize` | `int` | Предельный размер сжатого выхода в байтах; используется только помещающаяся часть входа. † |
 | `compressionLevel` | `int` | Уровень сжатия, используемый кодеком. † |
 
 **Тип результата LMX:** `int`.
@@ -2011,11 +2001,11 @@ archive\lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSize
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stateHC` | `@` | — |
+| `stateHC` | `@` | Предоставленная рабочая память состояния поиска LZ4; требуемый размер задаёт соответствующая функция sizeofState. † |
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
-| `maxDstSize` | `int` | — |
+| `maxDstSize` | `int` | Вместимость выходного буфера в байтах. † |
 | `compressionLevel` | `int` | Уровень сжатия, используемый кодеком. † |
 
 **Тип результата LMX:** `int`.
@@ -2046,7 +2036,7 @@ archive\lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@` | — |
+| `state` | `@` | Предоставленная рабочая память состояния поиска LZ4; требуемый размер задаёт соответствующая функция sizeofState. † |
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
@@ -2124,8 +2114,8 @@ archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity
 |---|---|---|
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
-| `srcSizePtr` | `@int` | — |
-| `targetDstSize` | `int` | — |
+| `srcSizePtr` | `@int` | Число входных байтов на входе; принимает число байтов, сжатых в доступный выходной объём. † |
+| `targetDstSize` | `int` | Предельный размер сжатого выхода в байтах; используется только помещающаяся часть входа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2169,12 +2159,12 @@ archive\lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetD
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@` | — |
+| `state` | `@` | Предоставленная рабочая память состояния поиска LZ4; требуемый размер задаёт соответствующая функция sizeofState. † |
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
-| `srcSizePtr` | `@int` | — |
-| `targetDstSize` | `int` | — |
-| `acceleration` | `int` | — |
+| `srcSizePtr` | `@int` | Число входных байтов на входе; принимает число байтов, сжатых в доступный выходной объём. † |
+| `targetDstSize` | `int` | Предельный размер сжатого выхода в байтах; используется только помещающаяся часть входа. † |
+| `acceleration` | `int` | Ускорение поиска совпадений: большие значения повышают скорость за счёт степени сжатия. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2210,7 +2200,7 @@ archive\lz4\compress_destSize_extState(input_state input_src input_dst input_src
 | `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
 | `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
-| `acceleration` | `int` | — |
+| `acceleration` | `int` | Ускорение поиска совпадений: большие значения повышают скорость за счёт степени сжатия. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2242,12 +2232,12 @@ archive\lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | Состояние сжатия блоков с таблицами хеширования и историей словаря. † |
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
 | `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
-| `acceleration` | `int` | — |
+| `acceleration` | `int` | Ускорение поиска совпадений: большие значения повышают скорость за счёт степени сжатия. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2298,12 +2288,12 @@ archive\lz4\compress_fast_continue(input_streamPtr input_src input_dst input_src
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@` | — |
+| `state` | `@` | Предоставленная рабочая память состояния поиска LZ4; требуемый размер задаёт соответствующая функция sizeofState. † |
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
 | `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
-| `acceleration` | `int` | — |
+| `acceleration` | `int` | Ускорение поиска совпадений: большие значения повышают скорость за счёт степени сжатия. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2333,12 +2323,12 @@ archive\lz4\compress_fast_extState(input_state input_src input_dst input_srcSize
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@` | — |
+| `state` | `@` | Предоставленная рабочая память состояния поиска LZ4; требуемый размер задаёт соответствующая функция sizeofState. † |
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
 | `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
-| `acceleration` | `int` | — |
+| `acceleration` | `int` | Ускорение поиска совпадений: большие значения повышают скорость за счёт степени сжатия. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2471,7 +2461,7 @@ archive\lz4\createStreamHC()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `maxBlockSize` | `int` | — |
+| `maxBlockSize` | `int` | Наибольший размер несжатого блока в байтах для кольцевого буфера распаковки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2536,10 +2526,10 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
+| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | История распаковки блоков со ссылками на префикс и внешний словарь. † |
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
-| `originalSize` | `int` | — |
+| `originalSize` | `int` | Точная длина несжатого блока в байтах, необходимая быстрому декодеру. † |
 
 ```c
 LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating towards LZ4_decompress_safe_continue() instead. " "Note that the contract will change (requires block's compressed size, instead of decompressed size)" ) LZ4LIB_API int LZ4_decompress_fast_continue ( LZ4_streamDecode_t * LZ4_streamDecode , const char * src , char * dst , int originalSize )
@@ -2563,9 +2553,9 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating tow
 |---|---|---|
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
-| `originalSize` | `int` | — |
-| `dictStart` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `originalSize` | `int` | Точная длина несжатого блока в байтах, необходимая быстрому декодеру. † |
+| `dictStart` | `const_char_ptr` | Байты истории словаря для этого компрессора или декодера блоков. † |
+| `dictSize` | `int` | Длина предоставленной истории словаря в байтах. † |
 
 ```c
 LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial_usingDict() instead" ) LZ4LIB_API int LZ4_decompress_fast_usingDict ( const char * src , char * dst , int originalSize , const char * dictStart , int dictSize )
@@ -2589,7 +2579,7 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 |---|---|---|
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
-| `compressedSize` | `int` | — |
+| `compressedSize` | `int` | Доступная длина сжатого блока в байтах. † |
 | `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
 
 **Тип результата LMX:** `int`.
@@ -2631,7 +2621,7 @@ archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
+| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | История распаковки блоков со ссылками на префикс и внешний словарь. † |
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
@@ -2693,7 +2683,7 @@ archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst 
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
-| `targetOutputSize` | `int` | — |
+| `targetOutputSize` | `int` | Запрашиваемое число распакованных байтов до остановки частичного декодера. † |
 | `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
 
 **Тип результата LMX:** `int`.
@@ -2747,11 +2737,11 @@ archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targ
 |---|---|---|
 | `src` | `const_char_ptr` | Исходные данные операции. † |
 | `dst` | `@char` | Целевое хранилище результата операции. † |
-| `compressedSize` | `int` | — |
-| `targetOutputSize` | `int` | — |
-| `maxOutputSize` | `int` | — |
-| `dictStart` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `compressedSize` | `int` | Доступная длина сжатого блока в байтах. † |
+| `targetOutputSize` | `int` | Запрашиваемое число распакованных байтов до остановки частичного декодера. † |
+| `maxOutputSize` | `int` | Вместимость выходного буфера в байтах. † |
+| `dictStart` | `const_char_ptr` | Байты истории словаря для этого компрессора или декодера блоков. † |
+| `dictSize` | `int` | Длина предоставленной истории словаря в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2787,8 +2777,8 @@ archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compress
 | `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
 | `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
-| `dictStart` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `dictStart` | `const_char_ptr` | Байты истории словаря для этого компрессора или декодера блоков. † |
+| `dictSize` | `int` | Длина предоставленной истории словаря в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2824,8 +2814,8 @@ archive\lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_ds
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
-| `favor` | `int` | — |
+| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | Состояние сжатия высокого уровня с таблицами поиска совпадений и историей словаря. † |
+| `favor` | `int` | Включает предпочтение более быстрой распаковки вместо меньшего результата у алгоритма высокого сжатия. † |
 
 ```c
 LZ4LIB_STATIC_API void LZ4_favorDecompressionSpeed ( LZ4_streamHC_t * LZ4_streamHCPtr , int favor )
@@ -2855,7 +2845,7 @@ archive\lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | Состояние сжатия блоков с таблицами хеширования и историей словаря. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2875,8 +2865,6 @@ archive\lz4\freeStream(input_streamPtr)
 
 Источник: [lz4.h:341](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L341)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_freeStream](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L341)
 
 
@@ -2887,7 +2875,7 @@ archive\lz4\freeStream(input_streamPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_stream` | `@LZ4_streamDecode_t` | — |
+| `LZ4_stream` | `@LZ4_streamDecode_t` | История распаковки блоков со ссылками на префикс и внешний словарь. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2907,8 +2895,6 @@ archive\lz4\freeStreamDecode(input_LZ4_stream)
 
 Источник: [lz4.h:475](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L475)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_freeStreamDecode](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L475)
 
 
@@ -2919,7 +2905,7 @@ archive\lz4\freeStreamDecode(input_LZ4_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | Состояние сжатия высокого уровня с таблицами поиска совпадений и историей словаря. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2939,8 +2925,6 @@ archive\lz4\freeStreamHC(input_streamHCPtr)
 
 Источник: [lz4hc.h:113](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L113)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
@@ -2951,8 +2935,8 @@ archive\lz4\freeStreamHC(input_streamHCPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stateBuffer` | `@` | — |
-| `size` | `size_t` | — |
+| `stateBuffer` | `@` | Предоставленная память для инициализации состояния потока сжатия LZ4. † |
+| `size` | `size_t` | Вместимость памяти состояния потока в байтах. † |
 
 **Тип результата LMX:** `@LZ4_stream_t`.
 
@@ -2992,8 +2976,8 @@ archive\lz4\initStream(input_stateBuffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@` | — |
-| `size` | `size_t` | — |
+| `buffer` | `@` | Предоставленная память для инициализации состояния потока сжатия LZ4. † |
+| `size` | `size_t` | Вместимость памяти состояния потока в байтах. † |
 
 **Тип результата LMX:** `@LZ4_streamHC_t`.
 
@@ -3025,9 +3009,9 @@ archive\lz4\initStreamHC(input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
-| `dictionary` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `streamPtr` | `@LZ4_stream_t` | Состояние сжатия блоков с таблицами хеширования и историей словаря. † |
+| `dictionary` | `const_char_ptr` | Байты истории словаря для этого компрессора или декодера блоков. † |
+| `dictSize` | `int` | Длина предоставленной истории словаря в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3059,9 +3043,9 @@ archive\lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `@LZ4_streamHC_t` | — |
-| `dictionary` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | Состояние сжатия высокого уровня с таблицами поиска совпадений и историей словаря. † |
+| `dictionary` | `const_char_ptr` | Байты истории словаря для этого компрессора или декодера блоков. † |
+| `dictSize` | `int` | Длина предоставленной истории словаря в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3093,9 +3077,9 @@ archive\lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
-| `dictionary` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `streamPtr` | `@LZ4_stream_t` | Состояние сжатия блоков с таблицами хеширования и историей словаря. † |
+| `dictionary` | `const_char_ptr` | Байты истории словаря для этого компрессора или декодера блоков. † |
+| `dictSize` | `int` | Длина предоставленной истории словаря в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3127,7 +3111,7 @@ archive\lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | Состояние сжатия блоков с таблицами хеширования и историей словаря. † |
 
 ```c
 LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) LZ4LIB_API void LZ4_resetStream ( LZ4_stream_t * streamPtr )
@@ -3153,7 +3137,7 @@ resetStream устарел, используйте initStream(), который 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | Состояние сжатия высокого уровня с таблицами поиска совпадений и историей словаря. † |
 | `compressionLevel` | `int` | Уровень сжатия, используемый кодеком. † |
 
 ```c
@@ -3180,7 +3164,7 @@ LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fas
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | Состояние сжатия высокого уровня с таблицами поиска совпадений и историей словаря. † |
 | `compressionLevel` | `int` | Уровень сжатия, используемый кодеком. † |
 
 ```c
@@ -3235,7 +3219,7 @@ archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | Состояние сжатия блоков с таблицами хеширования и историей словаря. † |
 
 ```c
 LZ4LIB_API void LZ4_resetStream_fast ( LZ4_stream_t * streamPtr )
@@ -3278,9 +3262,9 @@ archive\lz4\resetStream_fast(input_streamPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@LZ4_stream_t` | — |
-| `safeBuffer` | `@char` | — |
-| `maxDictSize` | `int` | — |
+| `streamPtr` | `@LZ4_stream_t` | Состояние сжатия блоков с таблицами хеширования и историей словаря. † |
+| `safeBuffer` | `@char` | Буфер для сохранения истории словаря независимо от прежних входных буферов. † |
+| `maxDictSize` | `int` | Вместимость выхода и максимальный сохраняемый размер словаря в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3320,9 +3304,9 @@ archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `@LZ4_streamHC_t` | — |
-| `safeBuffer` | `@char` | — |
-| `maxDictSize` | `int` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | Состояние сжатия высокого уровня с таблицами поиска совпадений и историей словаря. † |
+| `safeBuffer` | `@char` | Буфер для сохранения истории словаря независимо от прежних входных буферов. † |
+| `maxDictSize` | `int` | Вместимость выхода и максимальный сохраняемый размер словаря в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3361,7 +3345,7 @@ archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | Состояние сжатия высокого уровня с таблицами поиска совпадений и историей словаря. † |
 | `compressionLevel` | `int` | Уровень сжатия, используемый кодеком. † |
 
 ```c
@@ -3392,9 +3376,9 @@ archive\lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
-| `dictionary` | `const_char_ptr` | — |
-| `dictSize` | `int` | — |
+| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | История распаковки блоков со ссылками на префикс и внешний словарь. † |
+| `dictionary` | `const_char_ptr` | Байты истории словаря для этого компрессора или декодера блоков. † |
+| `dictSize` | `int` | Длина предоставленной истории словаря в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3555,7 +3539,7 @@ archive\lz4\versionString()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr` | Входные данные, используемые операцией. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Число входных байтов для вычисления xxHash. † |
 | `seed` | `uint` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH32_hash_t`.
@@ -3588,8 +3572,8 @@ archive\lz4\XXH32(input_input input_length input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `@XXH32_canonical_t` | — |
-| `hash` | `XXH32_hash_t` | — |
+| `dst` | `@XXH32_canonical_t` | Буфер для переносимого канонического байтового представления хеша. † |
+| `hash` | `XXH32_hash_t` | Числовое значение хеша для преобразования в канонические байты. † |
 
 ```c
 XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )
@@ -3619,8 +3603,8 @@ archive\lz4\XXH32_canonicalFromHash(input_dst input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst_state` | `@XXH32_state_t` | — |
-| `src_state` | `@const_XXH32_state_t` | — |
+| `dst_state` | `@XXH32_state_t` | Состояние назначения для независимой копии вычисления хеша. † |
+| `src_state` | `@const_XXH32_state_t` | Существующее накопительное состояние хеша для копирования. † |
 
 ```c
 XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )
@@ -3637,8 +3621,6 @@ archive\lz4\XXH32_copyState(input_dst_state input_src_state)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xxhash.h:175](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L175)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH32_copyState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L175)
 
@@ -3680,7 +3662,7 @@ archive\lz4\XXH32_createState()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@const_XXH32_state_t` | — |
+| `statePtr` | `@const_XXH32_state_t` | Состояние накопительного xxHash с текущими аккумуляторами и буферизованными байтами. † |
 
 **Тип результата LMX:** `XXH32_hash_t`.
 
@@ -3700,8 +3682,6 @@ archive\lz4\XXH32_digest(input_statePtr)
 
 Источник: [xxhash.h:179](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L179)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH32_digest](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L179)
 
 
@@ -3712,7 +3692,7 @@ archive\lz4\XXH32_digest(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@XXH32_state_t` | — |
+| `statePtr` | `@XXH32_state_t` | Состояние накопительного xxHash с текущими аккумуляторами и буферизованными байтами. † |
 
 **Тип результата LMX:** `XXH_errorcode`.
 
@@ -3731,8 +3711,6 @@ archive\lz4\XXH32_freeState(input_statePtr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xxhash.h:174](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L174)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH32_freeState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L174)
 
@@ -3774,7 +3752,7 @@ archive\lz4\XXH32_hashFromCanonical(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@XXH32_state_t` | — |
+| `statePtr` | `@XXH32_state_t` | Состояние накопительного xxHash с текущими аккумуляторами и буферизованными байтами. † |
 | `seed` | `uint` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH_errorcode`.
@@ -3805,9 +3783,9 @@ archive\lz4\XXH32_reset(input_statePtr input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@XXH32_state_t` | — |
+| `statePtr` | `@XXH32_state_t` | Состояние накопительного xxHash с текущими аккумуляторами и буферизованными байтами. † |
 | `input` | `const_void_ptr` | Входные данные, используемые операцией. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Число входных байтов для вычисления xxHash. † |
 
 **Тип результата LMX:** `XXH_errorcode`.
 
@@ -3838,7 +3816,7 @@ archive\lz4\XXH32_update(input_statePtr input_input input_length)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `const_void_ptr` | Входные данные, используемые операцией. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Число входных байтов для вычисления xxHash. † |
 | `seed` | `ulonglong` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH64_hash_t`.
@@ -3871,8 +3849,8 @@ archive\lz4\XXH64(input_input input_length input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `@XXH64_canonical_t` | — |
-| `hash` | `XXH64_hash_t` | — |
+| `dst` | `@XXH64_canonical_t` | Буфер для переносимого канонического байтового представления хеша. † |
+| `hash` | `XXH64_hash_t` | Числовое значение хеша для преобразования в канонические байты. † |
 
 ```c
 XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_hash_t hash )
@@ -3902,8 +3880,8 @@ archive\lz4\XXH64_canonicalFromHash(input_dst input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst_state` | `@XXH64_state_t` | — |
-| `src_state` | `@const_XXH64_state_t` | — |
+| `dst_state` | `@XXH64_state_t` | Состояние назначения для независимой копии вычисления хеша. † |
+| `src_state` | `@const_XXH64_state_t` | Существующее накопительное состояние хеша для копирования. † |
 
 ```c
 XXH_PUBLIC_API void XXH64_copyState ( XXH64_state_t * dst_state , const XXH64_state_t * src_state )
@@ -3920,8 +3898,6 @@ archive\lz4\XXH64_copyState(input_dst_state input_src_state)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xxhash.h:232](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L232)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH64_copyState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L232)
 
@@ -3963,7 +3939,7 @@ archive\lz4\XXH64_createState()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@const_XXH64_state_t` | — |
+| `statePtr` | `@const_XXH64_state_t` | Состояние накопительного xxHash с текущими аккумуляторами и буферизованными байтами. † |
 
 **Тип результата LMX:** `XXH64_hash_t`.
 
@@ -3983,8 +3959,6 @@ archive\lz4\XXH64_digest(input_statePtr)
 
 Источник: [xxhash.h:236](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L236)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH64_digest](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L236)
 
 
@@ -3995,7 +3969,7 @@ archive\lz4\XXH64_digest(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@XXH64_state_t` | — |
+| `statePtr` | `@XXH64_state_t` | Состояние накопительного xxHash с текущими аккумуляторами и буферизованными байтами. † |
 
 **Тип результата LMX:** `XXH_errorcode`.
 
@@ -4014,8 +3988,6 @@ archive\lz4\XXH64_freeState(input_statePtr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xxhash.h:231](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L231)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH64_freeState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L231)
 
@@ -4057,7 +4029,7 @@ archive\lz4\XXH64_hashFromCanonical(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@XXH64_state_t` | — |
+| `statePtr` | `@XXH64_state_t` | Состояние накопительного xxHash с текущими аккумуляторами и буферизованными байтами. † |
 | `seed` | `ulonglong` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH_errorcode`.
@@ -4088,9 +4060,9 @@ archive\lz4\XXH64_reset(input_statePtr input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@XXH64_state_t` | — |
+| `statePtr` | `@XXH64_state_t` | Состояние накопительного xxHash с текущими аккумуляторами и буферизованными байтами. † |
 | `input` | `const_void_ptr` | Входные данные, используемые операцией. † |
-| `length` | `size_t` | — |
+| `length` | `size_t` | Число входных байтов для вычисления xxHash. † |
 
 **Тип результата LMX:** `XXH_errorcode`.
 

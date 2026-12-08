@@ -15,9 +15,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@NCjson` | — |
-| `sort` | `int` | — |
-| `s` | `const_char_ptr` | — |
+| `json` | `@NCjson` | Изменяемый объект или массив JSON, принимающий вставляемое или добавляемое значение. † |
+| `sort` | `int` | Вид значения JSON, например строка, целое, double, логическое значение, объект, массив либо null. † |
+| `s` | `const_char_ptr` | Текстовое содержимое для создания строки JSON либо выбранного простого значения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -49,8 +49,8 @@ document\json\netcdf\NCJaddstring(input_json input_sort input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `value` | `@NCjson` | — |
+| `object` | `@NCjson` | Изменяемый объект или массив JSON, принимающий вставляемое или добавляемое значение. † |
+| `value` | `@NCjson` | Узел значения JSON для присоединения к контейнеру в выбранном поле или позиции массива. † |
 
 **Тип результата LMX:** `int`.
 
@@ -82,8 +82,8 @@ document\json\netcdf\NCJappend(input_object input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `n` | `longlong` | — |
+| `object` | `@NCjson` | Изменяемый объект или массив JSON, принимающий вставляемое или добавляемое значение. † |
+| `n` | `longlong` | Целое значение для добавления или сохранения в контейнере JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -117,9 +117,9 @@ document\json\netcdf\NCJappendint(input_object input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `sort` | `int` | — |
-| `s` | `const_char_ptr` | — |
+| `object` | `@NCjson` | Изменяемый объект или массив JSON, принимающий вставляемое или добавляемое значение. † |
+| `sort` | `int` | Вид значения JSON, например строка, целое, double, логическое значение, объект, массив либо null. † |
+| `s` | `const_char_ptr` | Текстовое содержимое для создания строки JSON либо выбранного простого значения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -151,8 +151,8 @@ document\json\netcdf\NCJappendstring(input_object input_sort input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@const_NCjson` | — |
-| `clonep` | `@@NCjson` | — |
+| `json` | `@const_NCjson` | Дерево либо простое значение JSON для копирования, преобразования, сериализации или освобождения согласно операции. † |
+| `clonep` | `@@NCjson` | Принимает независимо скопированное дерево JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -184,9 +184,9 @@ document\json\netcdf\NCJclone(input_json input_clonep)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `@const_NCjson` | — |
-| `outsort` | `int` | — |
-| `output` | `@struct_NCJconst` | — |
+| `value` | `@const_NCjson` | Дерево либо простое значение JSON для копирования, преобразования, сериализации или освобождения согласно операции. † |
+| `outsort` | `int` | Вид значения JSON, например строка, целое, double, логическое значение, объект, массив либо null. † |
+| `output` | `@struct_NCJconst` | Место записи преобразованного простого логического, целого, вещественного либо строкового значения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -220,9 +220,9 @@ document\json\netcdf\NCJcvt(input_value input_outsort input_output)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@const_NCjson` | — |
-| `key` | `const_char_ptr` | — |
-| `valuep` | `@@const_NCjson` | — |
+| `dict` | `@const_NCjson` | Объект JSON, именованные поля которого ищутся либо переупорядочиваются. † |
+| `key` | `const_char_ptr` | Имя поля объекта JSON для поиска, вставки или замены. † |
+| `valuep` | `@@const_NCjson` | Принимает существующее значение JSON, связанное с запрошенным именем поля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -254,8 +254,8 @@ document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@const_NCjson` | — |
-| `key` | `const_char_ptr` | — |
+| `dict` | `@const_NCjson` | Объект JSON, именованные поля которого ищутся либо переупорядочиваются. † |
+| `key` | `const_char_ptr` | Имя поля объекта JSON для поиска, вставки или замены. † |
 
 **Тип результата LMX:** `@NCjson`.
 
@@ -287,7 +287,7 @@ document\json\netcdf\NCJdictlookup(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jdict` | `@NCjson` | — |
+| `jdict` | `@NCjson` | Объект JSON, именованные поля которого ищутся либо переупорядочиваются. † |
 
 ```c
 extern void NCJdictsort ( NCjson * jdict )
@@ -317,8 +317,8 @@ document\json\netcdf\NCJdictsort(input_jdict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@const_NCjson` | — |
-| `flags` | `uint` | — |
+| `json` | `@const_NCjson` | Дерево либо простое значение JSON для копирования, преобразования, сериализации или освобождения согласно операции. † |
+| `flags` | `uint` | Поле флагов оформления JSON; данная сохранённая реализация сериализатора не изменяет вывод согласно этим флагам. † |
 | `arg3` | `@FILE` | Файловый поток C, используемый операцией. † |
 
 ```c
@@ -349,9 +349,9 @@ document\json\netcdf\NCJdump(input_json input_flags input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `key` | `const_char_ptr` | — |
-| `jvalue` | `@NCjson` | — |
+| `object` | `@NCjson` | Изменяемый объект или массив JSON, принимающий вставляемое или добавляемое значение. † |
+| `key` | `const_char_ptr` | Имя поля объекта JSON для поиска, вставки или замены. † |
+| `jvalue` | `@NCjson` | Узел значения JSON для присоединения к контейнеру в выбранном поле или позиции массива. † |
 
 **Тип результата LMX:** `int`.
 
@@ -386,9 +386,9 @@ document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `key` | `const_char_ptr` | — |
-| `n` | `longlong` | — |
+| `object` | `@NCjson` | Изменяемый объект или массив JSON, принимающий вставляемое или добавляемое значение. † |
+| `key` | `const_char_ptr` | Имя поля объекта JSON для поиска, вставки или замены. † |
+| `n` | `longlong` | Целое значение для добавления или сохранения в контейнере JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -422,9 +422,9 @@ document\json\netcdf\NCJinsertint(input_object input_key input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `key` | `const_char_ptr` | — |
-| `value` | `const_char_ptr` | — |
+| `object` | `@NCjson` | Изменяемый объект или массив JSON, принимающий вставляемое или добавляемое значение. † |
+| `key` | `const_char_ptr` | Имя поля объекта JSON для поиска, вставки или замены. † |
+| `value` | `const_char_ptr` | Текстовое содержимое для создания строки JSON либо выбранного простого значения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -458,8 +458,8 @@ document\json\netcdf\NCJinsertstring(input_object input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sort` | `int` | — |
-| `objectp` | `@@NCjson` | — |
+| `sort` | `int` | Вид значения JSON, например строка, целое, double, логическое значение, объект, массив либо null. † |
+| `objectp` | `@@NCjson` | Принимает заново разобранный либо созданный узел значения JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -493,9 +493,9 @@ document\json\netcdf\NCJnew(input_sort input_objectp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sort` | `int` | — |
-| `value` | `const_char_ptr` | — |
-| `jsonp` | `@@NCjson` | — |
+| `sort` | `int` | Вид значения JSON, например строка, целое, double, логическое значение, объект, массив либо null. † |
+| `value` | `const_char_ptr` | Текстовое содержимое для создания строки JSON либо выбранного простого значения. † |
+| `jsonp` | `@@NCjson` | Принимает заново разобранный либо созданный узел значения JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -527,10 +527,10 @@ document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sort` | `int` | — |
-| `len` | `size_t` | — |
-| `value` | `const_char_ptr` | — |
-| `jsonp` | `@@NCjson` | — |
+| `sort` | `int` | Вид значения JSON, например строка, целое, double, логическое значение, объект, массив либо null. † |
+| `len` | `size_t` | Число байтов входного текста для разбора либо сохранения. † |
+| `value` | `const_char_ptr` | Текстовое содержимое для создания строки JSON либо выбранного простого значения. † |
+| `jsonp` | `@@NCjson` | Принимает заново разобранный либо созданный узел значения JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -562,9 +562,9 @@ document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@NCjson` | — |
-| `key` | `const_char_ptr` | — |
-| `value` | `@NCjson` | — |
+| `object` | `@NCjson` | Изменяемый объект или массив JSON, принимающий вставляемое или добавляемое значение. † |
+| `key` | `const_char_ptr` | Имя поля объекта JSON для поиска, вставки или замены. † |
+| `value` | `@NCjson` | Узел значения JSON для присоединения к контейнеру в выбранном поле или позиции массива. † |
 
 **Тип результата LMX:** `int`.
 
@@ -600,8 +600,8 @@ document\json\netcdf\NCJoverwrite(input_object input_key input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `text` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `flags` | `uint` | — |
-| `jsonp` | `@@NCjson` | — |
+| `flags` | `uint` | Флаги параметров, передаваемые контексту разбора JSON. † |
+| `jsonp` | `@@NCjson` | Принимает заново разобранный либо созданный узел значения JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -633,10 +633,10 @@ document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | — |
+| `len` | `size_t` | Число байтов входного текста для разбора либо сохранения. † |
 | `text` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `flags` | `uint` | — |
-| `jsonp` | `@@NCjson` | — |
+| `flags` | `uint` | Флаги параметров, передаваемые контексту разбора JSON. † |
+| `jsonp` | `@@NCjson` | Принимает заново разобранный либо созданный узел значения JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -668,7 +668,7 @@ document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@NCjson` | — |
+| `json` | `@NCjson` | Дерево либо простое значение JSON для копирования, преобразования, сериализации или освобождения согласно операции. † |
 
 ```c
 OPTEXPORT void NCJreclaim ( NCjson * json )
@@ -698,8 +698,8 @@ document\json\netcdf\NCJreclaim(input_json)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@const_NCjson` | — |
-| `flags` | `uint` | — |
+| `json` | `@const_NCjson` | Дерево либо простое значение JSON для копирования, преобразования, сериализации или освобождения согласно операции. † |
+| `flags` | `uint` | Поле флагов оформления JSON; данная сохранённая реализация сериализатора не изменяет вывод согласно этим флагам. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -731,9 +731,9 @@ document\json\netcdf\NCJtotext(input_json input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@const_NCjson` | — |
-| `flags` | `uint` | — |
-| `textp` | `@@char` | — |
+| `json` | `@const_NCjson` | Дерево либо простое значение JSON для копирования, преобразования, сериализации или освобождения согласно операции. † |
+| `flags` | `uint` | Поле флагов оформления JSON; данная сохранённая реализация сериализатора не изменяет вывод согласно этим флагам. † |
+| `textp` | `@@char` | Принимает сформированный текст сериализации JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1054,7 +1054,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Поле операции «размер непрозрачного значения в байтах»; данная заглушка диспетчеризации игнорирует его и возвращает NC_ENOTNC4. † |
 | `arg3` | `const_char_ptr` | Игнорируется. |
 | `arg4` | `@nc_type` | Игнорируется. |
 
@@ -1076,7 +1076,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dnotnc4.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L295) · [netcdf_dispatch.h.in:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L213)
+Источник: [dnotnc4.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L295) · [netcdf_dispatch.h.in:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L213) · [dnotnc4.c:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L307)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -1412,9 +1412,9 @@ document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(input_arg1 input_arg2 input_ar
 | `arg3` | `int` | Игнорируется. |
 | `arg4` | `@char` | Игнорируется. |
 | `arg5` | `@size_t` | Игнорируется. |
-| `arg6` | `@nc_type` | — |
+| `arg6` | `@nc_type` | Поле операции «место результата типа поля»; данная заглушка диспетчеризации игнорирует его и возвращает NC_ENOTNC4. † |
 | `arg7` | `@int` | Игнорируется. |
-| `arg8` | `@int` | — |
+| `arg8` | `@int` | Поле операции «массив результата размеров поля»; данная заглушка диспетчеризации игнорирует его и возвращает NC_ENOTNC4. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1434,7 +1434,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dnotnc4.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L253) · [netcdf_dispatch.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L203)
+Источник: [dnotnc4.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L253) · [netcdf_dispatch.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L203) · [dnotnc4.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L269)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -2035,13 +2035,13 @@ document\netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `nc_type` | — |
-| `arg3` | `const_char_ptr` | — |
-| `arg4` | `size_t` | — |
-| `arg5` | `nc_type` | — |
-| `arg6` | `int` | — |
-| `arg7` | `const_int_ptr` | — |
+| `arg1` | `int` | Поле операции «идентификатор файла или группы»; данная заглушка диспетчеризации игнорирует его и возвращает NC_ENOTNC4. † |
+| `arg2` | `nc_type` | Поле операции «идентификатор составного типа»; данная заглушка диспетчеризации игнорирует его и возвращает NC_ENOTNC4. † |
+| `arg3` | `const_char_ptr` | Поле операции «имя нового поля»; данная заглушка диспетчеризации игнорирует его и возвращает NC_ENOTNC4. † |
+| `arg4` | `size_t` | Поле операции «байтовое смещение поля»; данная заглушка диспетчеризации игнорирует его и возвращает NC_ENOTNC4. † |
+| `arg5` | `nc_type` | Поле операции «идентификатор типа значений поля»; данная заглушка диспетчеризации игнорирует его и возвращает NC_ENOTNC4. † |
+| `arg6` | `int` | Поле операции «число измерений массива поля»; данная заглушка диспетчеризации игнорирует его и возвращает NC_ENOTNC4. † |
+| `arg7` | `const_int_ptr` | Поле операции «размеры измерений массива поля»; данная заглушка диспетчеризации игнорирует его и возвращает NC_ENOTNC4. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2059,9 +2059,7 @@ document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [netcdf_dispatch.h.in:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L200)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [netcdf_dispatch.h.in:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L200) · [dnotnc4.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L246)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -2077,7 +2075,7 @@ document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 inp
 | `arg2` | `nc_type` | Игнорируется. |
 | `arg3` | `const_char_ptr` | Игнорируется. |
 | `arg4` | `size_t` | Игнорируется. |
-| `arg5` | `nc_type` | — |
+| `arg5` | `nc_type` | Поле операции «идентификатор типа значений поля»; данная заглушка диспетчеризации игнорирует его и возвращает NC_ENOTNC4. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2097,7 +2095,7 @@ document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dnotnc4.c:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L212) · [netcdf_dispatch.h.in:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L199)
+Источник: [dnotnc4.c:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L212) · [netcdf_dispatch.h.in:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L199) · [dnotnc4.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L225)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -2507,7 +2505,7 @@ document\netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
 | `datatype` | `nc_type` | Игнорируется. |
 | `len` | `size_t` | Игнорируется. |
 | `value` | `const_void_ptr` | Игнорируется. |
-| `arg7` | `nc_type` | — |
+| `arg7` | `nc_type` | Поле операции «тип входных данных атрибута в памяти»; данная заглушка диспетчеризации игнорирует его и возвращает NC_EPERM. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2527,7 +2525,7 @@ document\netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_dat
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dreadonly.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L46) · [netcdf_dispatch.h.in:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L174)
+Источник: [dreadonly.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L46) · [netcdf_dispatch.h.in:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L174) · [dreadonly.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L61)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -2539,12 +2537,12 @@ document\netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_dat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | — |
-| `varid` | `int` | — |
-| `start` | `const_size_t_ptr` | — |
-| `count` | `const_size_t_ptr` | — |
-| `value` | `const_void_ptr` | — |
-| `arg6` | `nc_type` | — |
+| `ncid` | `int` | Поле операции «идентификатор файла или группы»; данная заглушка диспетчеризации игнорирует его и возвращает NC_EPERM. † |
+| `varid` | `int` | Поле операции «идентификатор переменной»; данная заглушка диспетчеризации игнорирует его и возвращает NC_EPERM. † |
+| `start` | `const_size_t_ptr` | Поле операции «вектор начальных индексов»; данная заглушка диспетчеризации игнорирует его и возвращает NC_EPERM. † |
+| `count` | `const_size_t_ptr` | Поле операции «вектор числа элементов»; данная заглушка диспетчеризации игнорирует его и возвращает NC_EPERM. † |
+| `value` | `const_void_ptr` | Поле операции «исходная память значений»; данная заглушка диспетчеризации игнорирует его и возвращает NC_EPERM. † |
+| `arg6` | `nc_type` | Поле операции «тип исходной памяти»; данная заглушка диспетчеризации игнорирует его и возвращает NC_EPERM. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2562,9 +2560,7 @@ document\netcdf\netcdf\NC_RO_put_vara(input_ncid input_varid input_start input_c
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [netcdf_dispatch.h.in:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L179)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [netcdf_dispatch.h.in:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L179) · [dreadonly.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L168)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -3071,7 +3067,7 @@ document\netcdf\netcdf\nc_abort(input_ncid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdf_routine_name` | `const_char_ptr` | — |
+| `cdf_routine_name` | `const_char_ptr` | Имя функции netCDF, связанной с диагностическим сообщением. † |
 | `err` | `int` | error code |
 | `fmt` | `const_char_ptr` | Pointer на char array, содержащий format string. |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
@@ -5026,7 +5022,7 @@ document\netcdf\netcdf\nc_enddef(input_ncid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `id` | `int` | — |
+| `id` | `int` | Идентификатор фильтра, доступность пути поиска плагина которого запрашивается данным объявленным API. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15794,8 +15790,8 @@ document\netcdf\netcdf\nc_rc_get(input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
-| `value` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Ключ конфигурации выполнения netCDF для установки. † |
+| `value` | `const_char_ptr` | Новое текстовое значение выбранной настройки выполнения netCDF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15872,7 +15868,7 @@ document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | корневой идентификатор |
-| `xtypeid` | `nc_type` | — |
+| `xtypeid` | `nc_type` | Идентификатор типа netCDF, описывающий размещение и вложенные поля значений. † |
 | `memory` | `@` | ptr в memory верхнего уровня для восстановления |
 | `nelems` | `size_t` | количество instance type в блоке memory |
 
@@ -17061,7 +17057,7 @@ document\netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newna
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@` | — |
+| `tag` | `@` | Контекст построения составного типа с его полями и вычисленным размещением. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17081,8 +17077,6 @@ document\netcdf\netcdf\ncaux_abort_compound(input_tag)
 
 Источник: [netcdf_aux.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L95)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -17093,11 +17087,11 @@ document\netcdf\netcdf\ncaux_abort_compound(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@` | — |
-| `name` | `const_char_ptr` | — |
-| `field_type` | `nc_type` | — |
-| `ndims` | `int` | — |
-| `dimsizes` | `const_int_ptr` | — |
+| `tag` | `@` | Контекст построения составного типа с его полями и вычисленным размещением. † |
+| `name` | `const_char_ptr` | Имя добавляемого поля составного типа. † |
+| `field_type` | `nc_type` | Идентификатор типа netCDF значений нового поля. † |
+| `ndims` | `int` | Число измерений массива поля; ноль задаёт скалярное поле. † |
+| `dimsizes` | `const_int_ptr` | Размер каждого измерения массива поля составного типа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17117,8 +17111,6 @@ document\netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type inp
 
 Источник: [netcdf_aux.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L96)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -17129,10 +17121,10 @@ document\netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | — |
-| `name` | `const_char_ptr` | — |
-| `alignmode` | `int` | — |
-| `tag` | `@@` | — |
+| `ncid` | `int` | Идентификатор открытого файла или группы netCDF, задающий пространство пользовательских типов. † |
+| `name` | `const_char_ptr` | Имя нового составного типа netCDF. † |
+| `alignmode` | `int` | Правило выравнивания для вычисления смещений полей и полного размера составного типа. † |
+| `tag` | `@@` | Принимает контекст добавления полей и завершения нового составного типа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17165,7 +17157,7 @@ document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmod
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncclass` | `int` | - class type, для которого запрашивается alignment; исключает ENUM\|COMPOUND |
-| `alignp` | `@size_t` | — |
+| `alignp` | `@size_t` | Принимает требуемое выравнивание памяти в байтах выбранного типа или класса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17195,11 +17187,11 @@ document\netcdf\netcdf\ncaux_class_alignment(input_ncclass input_alignp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | — |
-| `xtype` | `int` | — |
-| `memory` | `@` | — |
-| `count` | `size_t` | — |
-| `copy` | `@` | — |
+| `ncid` | `int` | Идентификатор открытого файла или группы netCDF, задающий пространство пользовательских типов. † |
+| `xtype` | `int` | Идентификатор типа netCDF, описывающий размещение и вложенные поля значений. † |
+| `memory` | `@` | Исходная память с count значениями указанного типа netCDF, включая их вложенные данные. † |
+| `count` | `size_t` | Число типизированных значений в исходной памяти. † |
+| `copy` | `@` | Предоставленная вызывающей стороной память для копий типизированных значений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17213,8 +17205,6 @@ EXTERNL int ncaux_copy_data ( int ncid , int xtype , void * memory , size_t coun
 
 Источник: [netcdf_aux.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -17225,11 +17215,11 @@ EXTERNL int ncaux_copy_data ( int ncid , int xtype , void * memory , size_t coun
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | — |
-| `xtype` | `int` | — |
-| `memory` | `@` | — |
-| `count` | `size_t` | — |
-| `copyp` | `@@` | — |
+| `ncid` | `int` | Идентификатор открытого файла или группы netCDF, задающий пространство пользовательских типов. † |
+| `xtype` | `int` | Идентификатор типа netCDF, описывающий размещение и вложенные поля значений. † |
+| `memory` | `@` | Исходная память с count значениями указанного типа netCDF, включая их вложенные данные. † |
+| `count` | `size_t` | Число типизированных значений в исходной памяти. † |
+| `copyp` | `@@` | Принимает заново выделенную память с копиями типизированных значений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17243,8 +17233,6 @@ EXTERNL int ncaux_copy_data_all ( int ncid , int xtype , void * memory , size_t 
 
 Источник: [netcdf_aux.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L52)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -17255,11 +17243,11 @@ EXTERNL int ncaux_copy_data_all ( int ncid , int xtype , void * memory , size_t 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | — |
-| `xtypeid` | `nc_type` | — |
-| `memory` | `@` | — |
-| `count` | `size_t` | — |
-| `buf` | `@@char` | — |
+| `ncid` | `int` | Идентификатор открытого файла или группы netCDF, задающий пространство пользовательских типов. † |
+| `xtypeid` | `nc_type` | Идентификатор типа netCDF, описывающий размещение и вложенные поля значений. † |
+| `memory` | `@` | Исходная память с count значениями указанного типа netCDF, включая их вложенные данные. † |
+| `count` | `size_t` | Число типизированных значений в исходной памяти. † |
+| `buf` | `@@char` | Принимает текстовое представление типизированных значений в памяти. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17279,8 +17267,6 @@ document\netcdf\netcdf\ncaux_dump_data(input_ncid input_xtypeid input_memory inp
 
 Источник: [netcdf_aux.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -17291,8 +17277,8 @@ document\netcdf\netcdf\ncaux_dump_data(input_ncid input_xtypeid input_memory inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@` | — |
-| `xtypeid` | `@nc_type` | — |
+| `tag` | `@` | Контекст построения составного типа с его полями и вычисленным размещением. † |
+| `xtypeid` | `@nc_type` | Принимает идентификатор netCDF завершённого составного типа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17312,8 +17298,6 @@ document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
 
 Источник: [netcdf_aux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L94)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -17324,8 +17308,8 @@ document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mem` | `@uchar` | — |
-| `decode` | `int` | — |
+| `mem` | `@uchar` | Восьмибайтовый параметр фильтра, размещение байтов которого изменяется на месте для представления параметров HDF5. † |
+| `decode` | `int` | Ненулевое значение выбирает декодирование из размещения фильтра HDF5; ноль — кодирование в него. † |
 
 ```c
 EXTERNL void ncaux_h5filterspec_fix8 ( unsigned char * mem , int decode )
@@ -17358,7 +17342,7 @@ document\netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@struct_NC_H5_Filterspec` | — |
+| `f` | `@struct_NC_H5_Filterspec` | Разобранное описание фильтра с его ID и вектором параметров для освобождения. † |
 
 ```c
 EXTERNL void ncaux_h5filterspec_free ( struct NC_H5_Filterspec * f )
@@ -17375,8 +17359,6 @@ document\netcdf\netcdf\ncaux_h5filterspec_free(input_f)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [netcdf_aux.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L72)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -17425,7 +17407,7 @@ document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparam
 |---|---|---|
 | `txt` | `const_char_ptr` | - string, содержащая string parameter. |
 | `nuiparamsp` | `@size_t` | - хранить здесь количество unsigned целых чисел |
-| `uiparams` | `@uint` | — |
+| `uiparams` | `@uint` | Целевые слова unsigned int, кодирующие разобранный параметр фильтра. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17457,10 +17439,10 @@ document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuipar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `txt0` | `const_char_ptr` | — |
-| `formatp` | `@int` | — |
-| `nspecsp` | `@size_t` | — |
-| `vectorp` | `@@@struct_NC_H5_Filterspec` | — |
+| `txt0` | `const_char_ptr` | Текстовый список ID фильтров и описаний их параметров для разбора. † |
+| `formatp` | `@int` | Принимает формат описания фильтров, распознанный анализатором. † |
+| `nspecsp` | `@size_t` | Принимает число разобранных описаний фильтров. † |
+| `vectorp` | `@@@struct_NC_H5_Filterspec` | Принимает вектор объектов разобранных описаний фильтров. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17480,8 +17462,6 @@ document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp inp
 
 Источник: [netcdf_aux.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -17492,13 +17472,13 @@ document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | — |
-| `typeid` | `nc_type` | — |
-| `name` | `@char` | — |
-| `size` | `@size_t` | — |
-| `basetypep` | `@nc_type` | — |
-| `nfieldsp` | `@size_t` | — |
-| `classp` | `@int` | — |
+| `ncid` | `int` | Идентификатор открытого файла или группы netCDF, задающий пространство пользовательских типов. † |
+| `typeid` | `nc_type` | Идентификатор типа netCDF, описывающий размещение и вложенные поля значений. † |
+| `name` | `@char` | Место записи имени выбранного типа netCDF. † |
+| `size` | `@size_t` | Принимает размер в байтах одного значения выбранного типа. † |
+| `basetypep` | `@nc_type` | Принимает базовый тип перечисления или типа переменной длины. † |
+| `nfieldsp` | `@size_t` | Принимает число полей составного типа либо элементов перечисления, когда применимо. † |
+| `classp` | `@int` | Принимает класс типа netCDF, например составной, перечисление, непрозрачный или переменной длины. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17517,8 +17497,6 @@ document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name inp
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [netcdf_aux.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L57)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -17566,7 +17544,7 @@ document\netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dirs` | `@struct_NCPluginList` | pointer на object NCPluginList, указывающий количество и вектор каталогов, к которым добавляется argument 'dir'. |
-| `dir` | `const_char_ptr` | — |
+| `dir` | `const_char_ptr` | Каталог поиска плагинов для добавления в конец либо начало пути поиска. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17717,7 +17695,7 @@ document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dirs` | `@struct_NCPluginList` | pointer на object NCPluginList, указывающий количество и вектор каталогов, к которым добавляется argument 'dir'. |
-| `dir` | `const_char_ptr` | — |
+| `dir` | `const_char_ptr` | Каталог поиска плагинов для добавления в конец либо начало пути поиска. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17894,7 +17872,7 @@ document\netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
 |---|---|---|
 | `dirs` | `@const_struct_NCPluginList` | pointer на object NCPluginList, указывающий количество и вектор каталогов для объединения. |
 | `sep` | `char` | один из ';', ':',  или '\0' |
-| `catp` | `@@char` | — |
+| `catp` | `@@char` | Принимает объединённый текстовый список путей поиска плагинов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -17937,8 +17915,8 @@ document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_cat
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `sizep` | `@size_t` | — |
-| `content` | `@@` | — |
+| `sizep` | `@size_t` | Принимает длину содержимого файла в байтах. † |
+| `content` | `@@` | Принимает выделенный буфер с содержимым файла. † |
 
 **Тип результата LMX:** `int`.
 
@@ -18059,7 +18037,7 @@ document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memor
 |---|---|---|
 | `xtype` | `int` | - type, для которого запрашивается alignment |
 | `ncid` | `int` | - нужен только для составного type |
-| `alignp` | `@size_t` | — |
+| `alignp` | `@size_t` | Принимает требуемое выравнивание памяти в байтах выбранного типа или класса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -18092,8 +18070,8 @@ document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `size` | `size_t` | — |
-| `content` | `@` | — |
+| `size` | `size_t` | Число записываемых байтов содержимого. † |
+| `content` | `@` | Байты содержимого для записи в файл. † |
 
 **Тип результата LMX:** `int`.
 
@@ -18408,8 +18386,8 @@ document\netcdf\netcdf\ncopen(input_path input_mode)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `plist` | `@NCproplist` | в который будет вставлено значение. |
-| `key` | `const_char_ptr` | — |
-| `value` | `uintptr_t` | — |
+| `key` | `const_char_ptr` | Имя свойства для вставки в список свойств netCDF. † |
+| `value` | `uintptr_t` | Значение свойства размером в машинное слово, сохраняемое без операции освобождения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -18444,7 +18422,7 @@ seq\netcdf\ncproplistadd(input_plist input_key input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `plist` | `@NCproplist` | в который будет вставлено значение. |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Имя свойства для вставки в список свойств netCDF. † |
 | `value` | `@` | PTR в фрагмент memory |
 | `size` | `uintptr_t` | \|значение\| |
 
@@ -18482,7 +18460,7 @@ seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `plist` | `@NCproplist` | в который будет вставлено значение. |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Имя свойства для вставки в список свойств netCDF. † |
 | `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `int`.
@@ -18520,9 +18498,9 @@ seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `plist` | `@NCproplist` | в который будет вставлено значение. |
-| `key` | `const_char_ptr` | — |
-| `value` | `@` | — |
-| `size` | `uintptr_t` | — |
+| `key` | `const_char_ptr` | Имя свойства для вставки в список свойств netCDF. † |
+| `value` | `@` | Сложный объект свойства, управляемый переданным обработчиком операций типа. † |
+| `size` | `uintptr_t` | Размер данных сложного свойства, передаваемый обработчику операций типа. † |
 | `userdata` | `uintptr_t` | дополнительные данные среды для function восстановления. |
 | `typefcn` | `NCPtypefcn` | function операций с type |
 
@@ -18560,8 +18538,8 @@ seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_use
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_NCproplist` | — |
-| `clone` | `@NCproplist` | — |
+| `src` | `@const_NCproplist` | Исходный список свойств, ключи и типизированные значения которого копируются. † |
+| `clone` | `@NCproplist` | Целевой список свойств, принимающий копии ключей и типизированных значений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -18670,7 +18648,7 @@ seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
 | `i` | `size_t` | какое имущество получить. |
 | `keyp` | `char_ptr_const_ptr` | верните ключ |
 | `valuep` | `const_uintptr_t_ptr` | вернуть i-е значение вернуть i-й размер |
-| `sizep` | `@uintptr_t` | — |
+| `sizep` | `@uintptr_t` | Принимает сохранённый размер выбранного значения свойства. † |
 
 **Тип результата LMX:** `int`.
 
@@ -19395,7 +19373,7 @@ document\netcdf\netcdf\util_initialize()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@VList` | — |
+| `l` | `@VList` | Расширяемая упорядоченная коллекция указателей с числом элементов и выделенной вместимостью. † |
 
 ```c
 static void vlistexpand ( VList * l )
@@ -19413,8 +19391,6 @@ document\netcdf\netcdf\vlistexpand(input_l)
 
 Источник: [netcdf_vutils.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L40)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19425,7 +19401,7 @@ document\netcdf\netcdf\vlistexpand(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@VList` | — |
+| `l` | `@VList` | Расширяемая упорядоченная коллекция указателей с числом элементов и выделенной вместимостью. † |
 
 **Тип результата LMX:** `@`.
 
@@ -19445,8 +19421,6 @@ document\netcdf\netcdf\vlistfirst(input_l)
 
 Источник: [netcdf_vutils.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L43)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19457,7 +19431,7 @@ document\netcdf\netcdf\vlistfirst(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@VList` | — |
+| `l` | `@VList` | Расширяемая упорядоченная коллекция указателей с числом элементов и выделенной вместимостью. † |
 
 ```c
 static void vlistfree ( VList * l )
@@ -19475,8 +19449,6 @@ document\netcdf\netcdf\vlistfree(input_l)
 
 Источник: [netcdf_vutils.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19487,7 +19459,7 @@ document\netcdf\netcdf\vlistfree(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@VList` | — |
+| `l` | `@VList` | Расширяемая упорядоченная коллекция указателей с числом элементов и выделенной вместимостью. † |
 
 ```c
 static void vlistfreeall ( VList * l )
@@ -19505,8 +19477,6 @@ document\netcdf\netcdf\vlistfreeall(input_l)
 
 Источник: [netcdf_vutils.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L46)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19517,8 +19487,8 @@ document\netcdf\netcdf\vlistfreeall(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@VList` | — |
-| `index` | `size_t` | — |
+| `l` | `@VList` | Расширяемая упорядоченная коллекция указателей с числом элементов и выделенной вместимостью. † |
+| `index` | `size_t` | Позиция элемента с нуля в списке указателей. † |
 
 **Тип результата LMX:** `@`.
 
@@ -19538,8 +19508,6 @@ document\netcdf\netcdf\vlistget(input_l input_index)
 
 Источник: [netcdf_vutils.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19550,9 +19518,9 @@ document\netcdf\netcdf\vlistget(input_l input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@VList` | — |
-| `pos` | `size_t` | — |
-| `elem` | `@` | — |
+| `l` | `@VList` | Расширяемая упорядоченная коллекция указателей с числом элементов и выделенной вместимостью. † |
+| `pos` | `size_t` | Позиция элемента с нуля в списке указателей. † |
+| `elem` | `@` | Значение указателя для вставки в упорядоченный список. † |
 
 ```c
 static void vlistinsert ( VList * l , size_t pos , void * elem )
@@ -19569,8 +19537,6 @@ document\netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [netcdf_vutils.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L44)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -19612,8 +19578,8 @@ document\netcdf\netcdf\vlistnew()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@VList` | — |
-| `elem` | `@` | — |
+| `l` | `@VList` | Расширяемая упорядоченная коллекция указателей с числом элементов и выделенной вместимостью. † |
+| `elem` | `@` | Значение указателя для вставки в упорядоченный список. † |
 
 ```c
 static void vlistpush ( VList * l , void * elem )
@@ -19631,8 +19597,6 @@ document\netcdf\netcdf\vlistpush(input_l input_elem)
 
 Источник: [netcdf_vutils.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19643,8 +19607,8 @@ document\netcdf\netcdf\vlistpush(input_l input_elem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@VList` | — |
-| `pos` | `size_t` | — |
+| `l` | `@VList` | Расширяемая упорядоченная коллекция указателей с числом элементов и выделенной вместимостью. † |
+| `pos` | `size_t` | Позиция элемента с нуля в списке указателей. † |
 
 **Тип результата LMX:** `@`.
 
@@ -19664,8 +19628,6 @@ document\netcdf\netcdf\vlistremove(input_l input_pos)
 
 Источник: [netcdf_vutils.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19676,8 +19638,8 @@ document\netcdf\netcdf\vlistremove(input_l input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@VString` | — |
-| `elem` | `const_char` | — |
+| `vs` | `@VString` | Расширяемый байтовый или строковый буфер с текущим содержимым, длиной и выделенной вместимостью. † |
+| `elem` | `const_char` | Один байт символа для добавления к расширяемой строке. † |
 
 ```c
 static void vsappend ( VString * vs , const char elem )
@@ -19695,8 +19657,6 @@ document\netcdf\netcdf\vsappend(input_vs input_elem)
 
 Источник: [netcdf_vutils.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19707,9 +19667,9 @@ document\netcdf\netcdf\vsappend(input_vs input_elem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@VString` | — |
-| `elem` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `vs` | `@VString` | Расширяемый байтовый или строковый буфер с текущим содержимым, длиной и выделенной вместимостью. † |
+| `elem` | `const_char_ptr` | Байты символов для добавления к строке. † |
+| `n` | `size_t` | Число добавляемых байтов символов. † |
 
 ```c
 static void vsappendn ( VString * vs , const char * elem , size_t n )
@@ -19727,8 +19687,6 @@ document\netcdf\netcdf\vsappendn(input_vs input_elem input_n)
 
 Источник: [netcdf_vutils.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L50)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19739,7 +19697,7 @@ document\netcdf\netcdf\vsappendn(input_vs input_elem input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@VString` | — |
+| `vs` | `@VString` | Расширяемый байтовый или строковый буфер с текущим содержимым, длиной и выделенной вместимостью. † |
 
 **Тип результата LMX:** `@VString`.
 
@@ -19759,8 +19717,6 @@ document\netcdf\netcdf\vsclone(input_vs)
 
 Источник: [netcdf_vutils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L59)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19771,7 +19727,7 @@ document\netcdf\netcdf\vsclone(input_vs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@VString` | — |
+| `vs` | `@VString` | Расширяемый байтовый или строковый буфер с текущим содержимым, длиной и выделенной вместимостью. † |
 
 ```c
 static void vsexpand ( VString * vs )
@@ -19789,8 +19745,6 @@ document\netcdf\netcdf\vsexpand(input_vs)
 
 Источник: [netcdf_vutils.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L49)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19801,7 +19755,7 @@ document\netcdf\netcdf\vsexpand(input_vs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@VString` | — |
+| `vs` | `@VString` | Расширяемый байтовый или строковый буфер с текущим содержимым, длиной и выделенной вместимостью. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -19821,8 +19775,6 @@ document\netcdf\netcdf\vsextract(input_vs)
 
 Источник: [netcdf_vutils.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19833,7 +19785,7 @@ document\netcdf\netcdf\vsextract(input_vs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@VString` | — |
+| `vs` | `@VString` | Расширяемый байтовый или строковый буфер с текущим содержимым, длиной и выделенной вместимостью. † |
 
 ```c
 static void vsfree ( VString * vs )
@@ -19851,8 +19803,6 @@ document\netcdf\netcdf\vsfree(input_vs)
 
 Источник: [netcdf_vutils.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19863,8 +19813,8 @@ document\netcdf\netcdf\vsfree(input_vs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@VString` | — |
-| `index` | `size_t` | — |
+| `vs` | `@VString` | Расширяемый байтовый или строковый буфер с текущим содержимым, длиной и выделенной вместимостью. † |
+| `index` | `size_t` | Байтовая позиция строки, адрес которой запрашивается. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -19884,8 +19834,6 @@ document\netcdf\netcdf\vsgetp(input_vs input_index)
 
 Источник: [netcdf_vutils.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L58)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -19896,9 +19844,9 @@ document\netcdf\netcdf\vsgetp(input_vs input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@VString` | — |
+| `vs` | `@VString` | Расширяемый байтовый или строковый буфер с текущим содержимым, длиной и выделенной вместимостью. † |
 | `pos` | `size_t` | Позиция вставки; если pos > \|vs->content\|, расширяет vs. |
-| `s` | `const_void_ptr` | — |
+| `s` | `const_void_ptr` | Исходные байты для вставки в выбранную позицию строки. † |
 | `slen` | `size_t` | Длина или размер данных, на которые ссылается `s`. † |
 
 ```c
@@ -19957,7 +19905,7 @@ document\netcdf\netcdf\vsnew()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@VString` | — |
+| `vs` | `@VString` | Расширяемый байтовый или строковый буфер с текущим содержимым, длиной и выделенной вместимостью. † |
 | `pos` | `size_t` | Позиция удаления; если pos > \|vs->content\|, ничего не делает. |
 | `elide` | `size_t` | Число удаляемых элементов. |
 
@@ -20016,9 +19964,9 @@ document\netcdf\netcdf\vssetalloc(input_vs input_newalloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@VString` | — |
-| `contents` | `@char` | — |
-| `length` | `size_t` | — |
+| `vs` | `@VString` | Расширяемый байтовый или строковый буфер с текущим содержимым, длиной и выделенной вместимостью. † |
+| `contents` | `@char` | Буфер, принимаемый в качестве нового содержимого строки. † |
+| `length` | `size_t` | Длина заменяющего содержимого строки в байтах. † |
 
 ```c
 static void vssetcontents ( VString * vs , char * contents , size_t length )
@@ -20036,8 +19984,6 @@ document\netcdf\netcdf\vssetcontents(input_vs input_contents input_length)
 
 Источник: [netcdf_vutils.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
 
@@ -20048,8 +19994,8 @@ document\netcdf\netcdf\vssetcontents(input_vs input_contents input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@VString` | — |
-| `newlen` | `size_t` | — |
+| `vs` | `@VString` | Расширяемый байтовый или строковый буфер с текущим содержимым, длиной и выделенной вместимостью. † |
+| `newlen` | `size_t` | Новая логическая длина строкового буфера в байтах. † |
 
 ```c
 static void vssetlength ( VString * vs , size_t newlen )
@@ -20066,7 +20012,5 @@ document\netcdf\netcdf\vssetlength(input_vs input_newlen)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [netcdf_vutils.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L55)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)

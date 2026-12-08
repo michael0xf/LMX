@@ -199,7 +199,7 @@ Source: [imath.h:68](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `mp_result` | — |
+| `res` | `mp_result` | Imath result/status code to describe. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -299,7 +299,7 @@ Source: [imath.h:165](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `value` | `mp_small` | — |
+| `value` | `mp_small` | Native integer addend. † |
 | `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
@@ -491,7 +491,7 @@ Source: [imath.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `uv` | `mp_usmall` | — |
+| `uv` | `mp_usmall` | Native integer compared against the multiprecision value. † |
 
 **LMX result type:** `int`.
 
@@ -524,7 +524,7 @@ Source: [imath.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `v` | `mp_small` | — |
+| `v` | `mp_small` | Native integer compared against the multiprecision value. † |
 
 **LMX result type:** `int`.
 
@@ -653,7 +653,7 @@ Source: [imath.h:368](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ndigits` | `mp_size` | — |
+| `ndigits` | `mp_size` | Default allocation precision measured in internal digits. † |
 
 ```c
 void mp_int_default_precision ( mp_size ndigits )
@@ -722,7 +722,7 @@ Source: [imath.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `p2` | `mp_small` | — |
+| `p2` | `mp_small` | Binary exponent of the power-of-two multiplier or divisor. † |
 | `q` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `r` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
@@ -757,9 +757,9 @@ Source: [imath.h:202](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `value` | `mp_small` | — |
+| `value` | `mp_small` | Native integer divisor or modulus. † |
 | `q` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `r` | `@mp_small` | — |
+| `r` | `@mp_small` | Destination for the native integer remainder. † |
 
 **LMX result type:** `mp_result`.
 
@@ -792,7 +792,7 @@ Source: [imath.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `v` | `mp_small` | — |
+| `v` | `mp_small` | Native integer divisor used for the divisibility test. † |
 
 **LMX result type:** `native_bool`.
 
@@ -868,7 +868,7 @@ Source: [imath.c:1171](https://github.com/creachadair/imath/blob/b7271d04621449a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `b` | `mp_small` | — |
+| `b` | `mp_small` | Integer exponent applied to the integer or rational base. † |
 | `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
@@ -935,8 +935,8 @@ Source: [imath.h:221](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_small` | — |
-| `b` | `mp_small` | — |
+| `a` | `mp_small` | Native integer base raised to b. † |
+| `b` | `mp_small` | Integer exponent applied to the integer or rational base. † |
 | `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
@@ -1004,7 +1004,7 @@ Source: [imath.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `mp_small` | — |
+| `value` | `mp_small` | Native integer base of the modular exponentiation. † |
 | `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `m` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
@@ -1040,7 +1040,7 @@ Source: [imath.h:263](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `value` | `mp_small` | — |
+| `value` | `mp_small` | Native integer exponent of the modular exponentiation. † |
 | `m` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
@@ -1280,7 +1280,7 @@ Source: [imath.h:121](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `uvalue` | `mp_usmall` | — |
+| `uvalue` | `mp_usmall` | Native integer value assigned to the multiprecision destination. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1313,7 +1313,7 @@ Source: [imath.h:133](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `value` | `mp_small` | — |
+| `value` | `mp_small` | Native integer value assigned to the multiprecision destination. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1550,8 +1550,8 @@ Source: [imath.h:208](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `value` | `mp_small` | — |
-| `r` | `@mp_small` | — |
+| `value` | `mp_small` | Native integer divisor or modulus. † |
+| `r` | `@mp_small` | Destination for the native integer remainder. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1618,7 +1618,7 @@ Source: [imath.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `p2` | `mp_small` | — |
+| `p2` | `mp_small` | Binary exponent of the power-of-two multiplier or divisor. † |
 | `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
@@ -1652,7 +1652,7 @@ Source: [imath.h:183](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `value` | `mp_small` | — |
+| `value` | `mp_small` | Native integer multiplier. † |
 | `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
@@ -1685,7 +1685,7 @@ Source: [imath.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ndigits` | `mp_size` | — |
+| `ndigits` | `mp_size` | Internal-digit threshold between schoolbook and Karatsuba multiplication. † |
 
 ```c
 void mp_int_multiply_threshold ( mp_size ndigits )
@@ -1749,8 +1749,8 @@ Source: [imath.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `buf` | `@uchar` | — |
-| `len` | `int` | — |
+| `buf` | `@uchar` | Source bytes of the signed two's-complement or unsigned integer representation. † |
+| `len` | `int` | Number of source representation bytes. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1785,7 +1785,7 @@ Source: [imath.h:386](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `end` | `@@char` | — |
+| `end` | `@@char` | Destination for a pointer to the first unconsumed character after parsing. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1875,8 +1875,8 @@ Source: [imath.c:1466](https://github.com/creachadair/imath/blob/b7271d04621449a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `buf` | `@uchar` | — |
-| `len` | `int` | — |
+| `buf` | `@uchar` | Source bytes of the signed two's-complement or unsigned integer representation. † |
+| `len` | `int` | Number of source representation bytes. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1942,7 +1942,7 @@ Source: [imath.h:274](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `b` | `mp_small` | — |
+| `b` | `mp_small` | Positive degree of the integer root. † |
 | `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
@@ -1980,7 +1980,7 @@ Source: [imath.c:1306](https://github.com/creachadair/imath/blob/b7271d04621449a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `uvalue` | `mp_usmall` | — |
+| `uvalue` | `mp_usmall` | Native integer value assigned to the multiprecision destination. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2013,7 +2013,7 @@ Source: [imath.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `value` | `mp_small` | — |
+| `value` | `mp_small` | Native integer value assigned to the multiprecision destination. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2179,7 +2179,7 @@ Source: [imath.h:171](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `value` | `mp_small` | — |
+| `value` | `mp_small` | Native integer subtrahend. † |
 | `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
@@ -2244,8 +2244,8 @@ Source: [imath.h:153](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `buf` | `@uchar` | — |
-| `limit` | `int` | — |
+| `buf` | `@uchar` | Destination buffer for the binary integer representation. † |
+| `limit` | `int` | Maximum destination-buffer size in bytes/characters. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2287,7 +2287,7 @@ Source: [imath.h:371](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `out` | `@mp_small` | — |
+| `out` | `@mp_small` | Destination for the converted native integer. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2322,7 +2322,7 @@ Source: [imath.h:314](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
 | `str` | `@char` | Character data processed by this text operation. † |
-| `limit` | `int` | — |
+| `limit` | `int` | Maximum destination-buffer size in bytes/characters. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2358,7 +2358,7 @@ Source: [imath.h:322](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `out` | `@mp_usmall` | — |
+| `out` | `@mp_usmall` | Destination for the converted native integer. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2391,8 +2391,8 @@ Source: [imath.h:318](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
-| `buf` | `@uchar` | — |
-| `limit` | `int` | — |
+| `buf` | `@uchar` | Destination buffer for the binary integer representation. † |
+| `limit` | `int` | Maximum destination-buffer size in bytes/characters. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2717,8 +2717,8 @@ Source: [imrat.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
-| `n` | `mp_small` | — |
-| `d` | `mp_small` | — |
+| `n` | `mp_small` | Native integer numerator of the rational value. † |
+| `d` | `mp_small` | Native integer denominator of the rational value. † |
 
 **LMX result type:** `int`.
 
@@ -3021,7 +3021,7 @@ Source: [imrat.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
-| `b` | `mp_small` | — |
+| `b` | `mp_small` | Integer exponent applied to the integer or rational base. † |
 | `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
@@ -3150,8 +3150,8 @@ Source: [imrat.h:78](https://github.com/creachadair/imath/blob/b7271d04621449a07
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
-| `n_prec` | `mp_size` | — |
-| `d_prec` | `mp_size` | — |
+| `n_prec` | `mp_size` | Initial internal-digit capacity for the numerator or denominator, respectively. † |
+| `d_prec` | `mp_size` | Initial internal-digit capacity for the numerator or denominator, respectively. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3387,7 +3387,7 @@ Source: [imrat.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 | `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `end` | `@@char` | — |
+| `end` | `@@char` | Destination for a pointer to the first unconsumed character after parsing. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3422,7 +3422,7 @@ Source: [imrat.h:277](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 | `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `end` | `@@char` | — |
+| `end` | `@@char` | Destination for a pointer to the first unconsumed character after parsing. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3525,7 +3525,7 @@ Source: [imrat.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 | `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `end` | `@@char` | — |
+| `end` | `@@char` | Destination for a pointer to the first unconsumed character after parsing. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3677,8 +3677,8 @@ Source: [imrat.h:82](https://github.com/creachadair/imath/blob/b7271d04621449a07
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
-| `numer` | `mp_usmall` | — |
-| `denom` | `mp_usmall` | — |
+| `numer` | `mp_usmall` | Native integer numerator of the rational value. † |
+| `denom` | `mp_usmall` | Native integer denominator of the rational value. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3711,8 +3711,8 @@ Source: [imrat.h:94](https://github.com/creachadair/imath/blob/b7271d04621449a07
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
-| `numer` | `mp_small` | — |
-| `denom` | `mp_small` | — |
+| `numer` | `mp_small` | Native integer numerator of the rational value. † |
+| `denom` | `mp_small` | Native integer denominator of the rational value. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3880,9 +3880,9 @@ Source: [imrat.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 | `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
 | `prec` | `mp_size` | Requested arithmetic precision for the operation. † |
-| `round` | `mp_round_mode` | — |
+| `round` | `mp_round_mode` | Rounding policy for limiting the fractional output precision. † |
 | `str` | `@char` | Character data processed by this text operation. † |
-| `limit` | `int` | — |
+| `limit` | `int` | Maximum destination-buffer size in bytes/characters. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3937,8 +3937,8 @@ Source: [imrat.h:205](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
-| `num` | `@mp_small` | — |
-| `den` | `@mp_small` | — |
+| `num` | `@mp_small` | Destination for the converted native numerator or denominator, respectively. † |
+| `den` | `@mp_small` | Destination for the converted native numerator or denominator, respectively. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3973,7 +3973,7 @@ Source: [imrat.h:194](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 | `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
 | `str` | `@char` | Character data processed by this text operation. † |
-| `limit` | `int` | — |
+| `limit` | `int` | Maximum destination-buffer size in bytes/characters. † |
 
 **LMX result type:** `mp_result`.
 

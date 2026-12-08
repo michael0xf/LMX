@@ -15,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@float` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@float` | Destination array receiving the converted 32-bit floating-point samples. † |
+| `pIn` | `@const_drwav_uint8` | Input array of A-law encoded samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_alaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -47,9 +47,9 @@ Source: [dr_wav.h:1193](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Destination array receiving the converted signed 16-bit PCM samples. † |
+| `pIn` | `@const_drwav_uint8` | Input array of A-law encoded samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_alaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -79,9 +79,9 @@ Source: [dr_wav.h:1158](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Destination array receiving the converted signed 32-bit PCM samples. † |
+| `pIn` | `@const_drwav_uint8` | Input array of A-law encoded samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_alaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -111,7 +111,7 @@ Source: [dr_wav.h:1228](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Source sequence of 4 bytes from the WAV stream representing the value to decode. † |
 
 **LMX result type:** `float`.
 
@@ -129,9 +129,7 @@ audio\dr_wav\drwav_bytes_to_f32(input_data)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1337](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1337)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [dr_wav.h:1337](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1337) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1337)
 
@@ -143,7 +141,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Source sequence of 2 bytes from the WAV stream representing the value to decode. † |
 
 **LMX result type:** `drwav_int16`.
 
@@ -161,9 +159,7 @@ audio\dr_wav\drwav_bytes_to_s16(input_data)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1332](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1332)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [dr_wav.h:1332](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1332) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1332)
 
@@ -175,7 +171,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Source sequence of 4 bytes from the WAV stream representing the value to decode. † |
 
 **LMX result type:** `drwav_int32`.
 
@@ -193,9 +189,7 @@ audio\dr_wav\drwav_bytes_to_s32(input_data)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1334](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1334)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [dr_wav.h:1334](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1334) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1334)
 
@@ -207,7 +201,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Source sequence of 8 bytes from the WAV stream representing the value to decode. † |
 
 **LMX result type:** `drwav_int64`.
 
@@ -225,9 +219,7 @@ audio\dr_wav\drwav_bytes_to_s64(input_data)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1336](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1336)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [dr_wav.h:1336](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1336) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_s64](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1336)
 
@@ -239,7 +231,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Source sequence of 2 bytes from the WAV stream representing the value to decode. † |
 
 **LMX result type:** `drwav_uint16`.
 
@@ -259,7 +251,7 @@ audio\dr_wav\drwav_bytes_to_u16(input_data)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1330](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1330) · [dr_wav.h:1331](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1331)
+Source: [dr_wav.h:1330](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1330) · [dr_wav.h:1331](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1331) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_u16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1331)
 
@@ -271,7 +263,7 @@ Source: [dr_wav.h:1330](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Source sequence of 4 bytes from the WAV stream representing the value to decode. † |
 
 **LMX result type:** `drwav_uint32`.
 
@@ -289,9 +281,7 @@ audio\dr_wav\drwav_bytes_to_u32(input_data)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1333](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1333)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [dr_wav.h:1333](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1333) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_u32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1333)
 
@@ -303,7 +293,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_drwav_uint8` | — |
+| `data` | `@const_drwav_uint8` | Source sequence of 8 bytes from the WAV stream representing the value to decode. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -321,9 +311,7 @@ audio\dr_wav\drwav_bytes_to_u64(input_data)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1335](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1335)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [dr_wav.h:1335](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1335) · [dr_wav.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1330)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_u64](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1335)
 
@@ -335,9 +323,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `const_float_ptr` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Destination array receiving the converted signed 16-bit PCM samples. † |
+| `pIn` | `const_float_ptr` | Input array of 32-bit floating-point samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_f32_to_s16 ( drwav_int16 * pOut , const float * pIn , size_t sampleCount )
@@ -367,9 +355,9 @@ Source: [dr_wav.h:1152](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `const_float_ptr` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Destination array receiving the converted signed 32-bit PCM samples. † |
+| `pIn` | `const_float_ptr` | Input array of 32-bit floating-point samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_f32_to_s32 ( drwav_int32 * pOut , const float * pIn , size_t sampleCount )
@@ -399,9 +387,9 @@ Source: [dr_wav.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@float` | — |
-| `pIn` | `const_double_ptr` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@float` | Destination array receiving the converted 32-bit floating-point samples. † |
+| `pIn` | `const_double_ptr` | Input array of 64-bit floating-point samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_f64_to_f32 ( float * pOut , const double * pIn , size_t sampleCount )
@@ -431,9 +419,9 @@ Source: [dr_wav.h:1190](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `const_double_ptr` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Destination array receiving the converted signed 16-bit PCM samples. † |
+| `pIn` | `const_double_ptr` | Input array of 64-bit floating-point samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_f64_to_s16 ( drwav_int16 * pOut , const double * pIn , size_t sampleCount )
@@ -463,9 +451,9 @@ Source: [dr_wav.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `const_double_ptr` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Destination array receiving the converted signed 32-bit PCM samples. † |
+| `pIn` | `const_double_ptr` | Input array of 64-bit floating-point samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_f64_to_s32 ( drwav_int32 * pOut , const double * pIn , size_t sampleCount )
@@ -495,7 +483,7 @@ Source: [dr_wav.h:1225](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFMT` | `@const_drwav_fmt` | — |
+| `pFMT` | `@const_drwav_fmt` | Parsed WAV format chunk, including the format tag and extensible subformat used to identify the audio encoding. † |
 
 **LMX result type:** `drwav_uint16`.
 
@@ -513,9 +501,7 @@ audio\dr_wav\drwav_fmt_get_format(input_pFMT)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:381](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L381)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [dr_wav.h:381](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L381) · [dr_wav.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L381)
 
 **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_fmt_get_format](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L381)
 
@@ -527,8 +513,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_drwav_uint8` | — |
-| `b` | `const_char_ptr` | — |
+| `a` | `@const_drwav_uint8` | One of the two four-byte RIFF chunk identifiers being compared. † |
+| `b` | `const_char_ptr` | One of the two four-byte RIFF chunk identifiers being compared. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -548,7 +534,7 @@ audio\dr_wav\drwav_fourcc_equal(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1342](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1342) · [dr_wav.h:1343](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1343)
+Source: [dr_wav.h:1342](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1342) · [dr_wav.h:1343](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1343) · [dr_wav.h:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1342)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_fourcc_equal](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1343)
 
@@ -560,7 +546,7 @@ Source: [dr_wav.h:1342](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@` | — |
+| `p` | `@` | Memory block allocated by dr_wav, such as a decoded audio buffer or detached metadata, to release. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 ```c
@@ -579,7 +565,7 @@ audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1327](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1327) · [dr_wav.h:1328](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1328)
+Source: [dr_wav.h:1327](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1327) · [dr_wav.h:1328](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1328) · [dr_wav.h:1327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1327)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_free](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1328)
 
@@ -592,7 +578,7 @@ Source: [dr_wav.h:1327](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `pCursor` | `@drwav_uint64` | — |
+| `pCursor` | `@drwav_uint64` | Receives the current read position measured in PCM frames from the start of the audio. † |
 
 **LMX result type:** `drwav_result`.
 
@@ -625,7 +611,7 @@ Source: [dr_wav.h:1097](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `pLength` | `@drwav_uint64` | — |
+| `pLength` | `@drwav_uint64` | Receives the total length of the audio measured in PCM frames. † |
 
 **LMX result type:** `drwav_result`.
 
@@ -657,8 +643,8 @@ Source: [dr_wav.h:1102](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_drwav_uint8_array_16` | — |
-| `b` | `const_drwav_uint8_array_16` | — |
+| `a` | `const_drwav_uint8_array_16` | One of the two 16-byte Wave64 chunk identifiers being compared. † |
+| `b` | `const_drwav_uint8_array_16` | One of the two 16-byte Wave64 chunk identifiers being compared. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -678,7 +664,7 @@ audio\dr_wav\drwav_guid_equal(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1339](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1339) · [dr_wav.h:1340](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1340)
+Source: [dr_wav.h:1339](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1339) · [dr_wav.h:1340](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1340) · [dr_wav.h:1339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1339)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_guid_equal](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1340)
 
@@ -691,9 +677,9 @@ Source: [dr_wav.h:1339](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `onRead` | `drwav_read_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
-| `onTell` | `drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | Callback that reads bytes from the input stream and returns the number actually read. † |
+| `onSeek` | `drwav_seek_proc` | Callback that moves the position in the underlying stream relative to the requested origin. † |
+| `onTell` | `drwav_tell_proc` | Callback that reports the current byte position in the underlying stream. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
@@ -754,13 +740,13 @@ Source: [dr_wav.h:967](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `onRead` | `drwav_read_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
-| `onTell` | `drwav_tell_proc` | — |
-| `onChunk` | `drwav_chunk_proc` | — |
-| `pReadSeekTellUserData` | `@` | — |
-| `pChunkUserData` | `@` | — |
-| `flags` | `drwav_uint32` | — |
+| `onRead` | `drwav_read_proc` | Callback that reads bytes from the input stream and returns the number actually read. † |
+| `onSeek` | `drwav_seek_proc` | Callback that moves the position in the underlying stream relative to the requested origin. † |
+| `onTell` | `drwav_tell_proc` | Callback that reports the current byte position in the underlying stream. † |
+| `onChunk` | `drwav_chunk_proc` | Callback invoked for additional chunks encountered while opening the audio container. † |
+| `pReadSeekTellUserData` | `@` | Application context passed to the read, seek and tell callbacks. † |
+| `pChunkUserData` | `@` | Application context passed to the chunk-enumeration callback. † |
+| `flags` | `drwav_uint32` | Loading-option bit mask: sequential reading avoids backwards seeks; metadata collection is selected by DRWAV_WITH_METADATA. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -779,7 +765,7 @@ audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:997](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L997)
+Source: [dr_wav.h:997](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L997) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_ex](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L997)
 
@@ -831,9 +817,9 @@ Source: [dr_wav.h:1240](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `onChunk` | `drwav_chunk_proc` | — |
-| `pChunkUserData` | `@` | — |
-| `flags` | `drwav_uint32` | — |
+| `onChunk` | `drwav_chunk_proc` | Callback invoked for additional chunks encountered while opening the audio container. † |
+| `pChunkUserData` | `@` | Application context passed to the chunk-enumeration callback. † |
+| `flags` | `drwav_uint32` | Loading-option bit mask: sequential reading avoids backwards seeks; metadata collection is selected by DRWAV_WITH_METADATA. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -852,7 +838,7 @@ audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pC
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1248](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1248)
+Source: [dr_wav.h:1248](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1248) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_ex](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1248)
 
@@ -865,10 +851,10 @@ Source: [dr_wav.h:1248](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `filename` | `const_wchar_t_ptr` | — |
-| `onChunk` | `drwav_chunk_proc` | — |
-| `pChunkUserData` | `@` | — |
-| `flags` | `drwav_uint32` | — |
+| `filename` | `const_wchar_t_ptr` | Filesystem path of the audio file, supplied as a wide-character string. † |
+| `onChunk` | `drwav_chunk_proc` | Callback invoked for additional chunks encountered while opening the audio container. † |
+| `pChunkUserData` | `@` | Application context passed to the chunk-enumeration callback. † |
+| `flags` | `drwav_uint32` | Loading-option bit mask: sequential reading avoids backwards seeks; metadata collection is selected by DRWAV_WITH_METADATA. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -887,7 +873,7 @@ audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1250](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1250)
+Source: [dr_wav.h:1250](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1250) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_ex_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1250)
 
@@ -900,7 +886,7 @@ Source: [dr_wav.h:1250](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `filename` | `const_wchar_t_ptr` | — |
+| `filename` | `const_wchar_t_ptr` | Filesystem path of the audio file, supplied as a wide-character string. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -933,7 +919,7 @@ Source: [dr_wav.h:1249](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `flags` | `drwav_uint32` | — |
+| `flags` | `drwav_uint32` | Loading-option bit mask: sequential reading avoids backwards seeks; metadata collection is selected by DRWAV_WITH_METADATA. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -952,7 +938,7 @@ audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1251](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1251)
+Source: [dr_wav.h:1251](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1251) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1251)
 
@@ -965,8 +951,8 @@ Source: [dr_wav.h:1251](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `filename` | `const_wchar_t_ptr` | — |
-| `flags` | `drwav_uint32` | — |
+| `filename` | `const_wchar_t_ptr` | Filesystem path of the audio file, supplied as a wide-character string. † |
+| `flags` | `drwav_uint32` | Loading-option bit mask: sequential reading avoids backwards seeks; metadata collection is selected by DRWAV_WITH_METADATA. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -985,7 +971,7 @@ audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_fla
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1252](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1252)
+Source: [dr_wav.h:1252](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1252) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_with_metadata_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1252)
 
@@ -999,7 +985,7 @@ Source: [dr_wav.h:1252](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `pFormat` | `@const_drwav_data_format` | — |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -1038,8 +1024,8 @@ Source: [dr_wav.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalSampleCount` | `drwav_uint64` | — |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
+| `totalSampleCount` | `drwav_uint64` | Total number of individual samples to write, including samples from every channel; used to size the sequential file header. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -1072,8 +1058,8 @@ Source: [dr_wav.h:1263](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
+| `totalPCMFrameCount` | `drwav_uint64` | Total number of PCM frames to write; each frame contains one sample for every channel. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -1105,9 +1091,9 @@ Source: [dr_wav.h:1264](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `filename` | `const_wchar_t_ptr` | — |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `filename` | `const_wchar_t_ptr` | Filesystem path of the audio file, supplied as a wide-character string. † |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
+| `totalPCMFrameCount` | `drwav_uint64` | Total number of PCM frames to write; each frame contains one sample for every channel. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -1139,9 +1125,9 @@ Source: [dr_wav.h:1267](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `filename` | `const_wchar_t_ptr` | — |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalSampleCount` | `drwav_uint64` | — |
+| `filename` | `const_wchar_t_ptr` | Filesystem path of the audio file, supplied as a wide-character string. † |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
+| `totalSampleCount` | `drwav_uint64` | Total number of individual samples to write, including samples from every channel; used to size the sequential file header. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -1173,8 +1159,8 @@ Source: [dr_wav.h:1266](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `filename` | `const_wchar_t_ptr` | — |
-| `pFormat` | `@const_drwav_data_format` | — |
+| `filename` | `const_wchar_t_ptr` | Filesystem path of the audio file, supplied as a wide-character string. † |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -1206,7 +1192,7 @@ Source: [dr_wav.h:1265](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Memory buffer containing the encoded WAV/audio-container file to open and decode. † |
 | `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
@@ -1246,11 +1232,11 @@ Source: [dr_wav.h:1270](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Memory buffer containing the encoded WAV/audio-container file to open and decode. † |
 | `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `onChunk` | `drwav_chunk_proc` | — |
-| `pChunkUserData` | `@` | — |
-| `flags` | `drwav_uint32` | — |
+| `onChunk` | `drwav_chunk_proc` | Callback invoked for additional chunks encountered while opening the audio container. † |
+| `pChunkUserData` | `@` | Application context passed to the chunk-enumeration callback. † |
+| `flags` | `drwav_uint32` | Loading-option bit mask: sequential reading avoids backwards seeks; metadata collection is selected by DRWAV_WITH_METADATA. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -1269,7 +1255,7 @@ audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onC
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1279](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1279)
+Source: [dr_wav.h:1279](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1279) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_memory_ex](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1279)
 
@@ -1282,9 +1268,9 @@ Source: [dr_wav.h:1279](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Memory buffer containing the encoded WAV/audio-container file to open and decode. † |
 | `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `flags` | `drwav_uint32` | — |
+| `flags` | `drwav_uint32` | Loading-option bit mask: sequential reading avoids backwards seeks; metadata collection is selected by DRWAV_WITH_METADATA. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -1303,7 +1289,7 @@ audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSiz
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1280](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1280)
+Source: [dr_wav.h:1280](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1280) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_memory_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1280)
 
@@ -1316,9 +1302,9 @@ Source: [dr_wav.h:1280](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `ppData` | `@@` | — |
-| `pDataSize` | `@size_t` | — |
-| `pFormat` | `@const_drwav_data_format` | — |
+| `ppData` | `@@` | Receives the allocated output-file buffer; use the completed buffer after drwav_uninit and release it with drwav_free. † |
+| `pDataSize` | `@size_t` | Receives the current size, in bytes, of the encoded output-file buffer. † |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -1344,7 +1330,7 @@ audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1282](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1282) · [dr_wav.h:1290](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290)
+Source: [dr_wav.h:1282](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1282) · [dr_wav.h:1290](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290) · [dr_wav.h:1287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1287)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_memory_write](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290)
 
@@ -1357,10 +1343,10 @@ Source: [dr_wav.h:1282](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `ppData` | `@@` | — |
-| `pDataSize` | `@size_t` | — |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalSampleCount` | `drwav_uint64` | — |
+| `ppData` | `@@` | Receives the allocated output-file buffer; use the completed buffer after drwav_uninit and release it with drwav_free. † |
+| `pDataSize` | `@size_t` | Receives the current size, in bytes, of the encoded output-file buffer. † |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
+| `totalSampleCount` | `drwav_uint64` | Total number of individual samples to write, including samples from every channel; used to size the sequential file header. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -1379,7 +1365,7 @@ audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pD
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1291](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1291)
+Source: [dr_wav.h:1291](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1291) · [dr_wav.h:1287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1287)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_memory_write_sequential](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1291)
 
@@ -1392,10 +1378,10 @@ Source: [dr_wav.h:1291](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `ppData` | `@@` | — |
-| `pDataSize` | `@size_t` | — |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `ppData` | `@@` | Receives the allocated output-file buffer; use the completed buffer after drwav_uninit and release it with drwav_free. † |
+| `pDataSize` | `@size_t` | Receives the current size, in bytes, of the encoded output-file buffer. † |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
+| `totalPCMFrameCount` | `drwav_uint64` | Total number of PCM frames to write; each frame contains one sample for every channel. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -1414,7 +1400,7 @@ audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppDa
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1292](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1292)
+Source: [dr_wav.h:1292](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1292) · [dr_wav.h:1287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1287)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_memory_write_sequential_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1292)
 
@@ -1427,11 +1413,11 @@ Source: [dr_wav.h:1292](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `onRead` | `drwav_read_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
-| `onTell` | `drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | Callback that reads bytes from the input stream and returns the number actually read. † |
+| `onSeek` | `drwav_seek_proc` | Callback that moves the position in the underlying stream relative to the requested origin. † |
+| `onTell` | `drwav_tell_proc` | Callback that reports the current byte position in the underlying stream. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `flags` | `drwav_uint32` | — |
+| `flags` | `drwav_uint32` | Loading-option bit mask: sequential reading avoids backwards seeks; metadata collection is selected by DRWAV_WITH_METADATA. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
@@ -1450,7 +1436,7 @@ audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:998](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L998)
+Source: [dr_wav.h:998](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L998) · [dr_wav.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L290)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L998)
 
@@ -1463,9 +1449,9 @@ Source: [dr_wav.h:998](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `onWrite` | `drwav_write_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
+| `onWrite` | `drwav_write_proc` | Callback that writes supplied bytes to the output stream and returns the number actually written. † |
+| `onSeek` | `drwav_seek_proc` | Callback that moves the position in the underlying stream relative to the requested origin. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
@@ -1517,9 +1503,9 @@ Source: [dr_wav.h:1000](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalSampleCount` | `drwav_uint64` | — |
-| `onWrite` | `drwav_write_proc` | — |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
+| `totalSampleCount` | `drwav_uint64` | Total number of individual samples to write, including samples from every channel; used to size the sequential file header. † |
+| `onWrite` | `drwav_write_proc` | Callback that writes supplied bytes to the output stream and returns the number actually written. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
@@ -1552,9 +1538,9 @@ Source: [dr_wav.h:1021](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalPCMFrameCount` | `drwav_uint64` | — |
-| `onWrite` | `drwav_write_proc` | — |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
+| `totalPCMFrameCount` | `drwav_uint64` | Total number of PCM frames to write; each frame contains one sample for every channel. † |
+| `onWrite` | `drwav_write_proc` | Callback that writes supplied bytes to the output stream and returns the number actually written. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
@@ -1587,13 +1573,13 @@ Source: [dr_wav.h:1022](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `pFormat` | `@const_drwav_data_format` | — |
-| `onWrite` | `drwav_write_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
+| `onWrite` | `drwav_write_proc` | Callback that writes supplied bytes to the output stream and returns the number actually written. † |
+| `onSeek` | `drwav_seek_proc` | Callback that moves the position in the underlying stream relative to the requested origin. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
-| `pMetadata` | `@drwav_metadata` | — |
-| `metadataCount` | `drwav_uint32` | — |
+| `pMetadata` | `@drwav_metadata` | Array of additional container metadata to write or include in the target-size estimate. † |
+| `metadataCount` | `drwav_uint32` | Number of metadata records in the pMetadata array. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1624,8 +1610,8 @@ Source: [dr_wav.h:1023](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pOut` | `@float` | Storage for the result produced by the operation. † |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pIn` | `@const_drwav_uint8` | Input array of mu-law encoded samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_mulaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -1655,9 +1641,9 @@ Source: [dr_wav.h:1196](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Destination array receiving the converted signed 16-bit PCM samples. † |
+| `pIn` | `@const_drwav_uint8` | Input array of mu-law encoded samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_mulaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -1687,9 +1673,9 @@ Source: [dr_wav.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Destination array receiving the converted signed 32-bit PCM samples. † |
+| `pIn` | `@const_drwav_uint8` | Input array of mu-law encoded samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_mulaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -1719,13 +1705,13 @@ Source: [dr_wav.h:1231](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drwav_read_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
-| `onTell` | `drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | Callback that reads bytes from the input stream and returns the number actually read. † |
+| `onSeek` | `drwav_seek_proc` | Callback that moves the position in the underlying stream relative to the requested origin. † |
+| `onTell` | `drwav_tell_proc` | Callback that reports the current byte position in the underlying stream. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Receives the number of channels in the decoded audio. † |
+| `sampleRateOut` | `@uint` | Receives the audio sample rate in hertz. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Receives the number of PCM frames in the returned decoded-audio buffer. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@float`.
@@ -1756,13 +1742,13 @@ Source: [dr_wav.h:1302](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drwav_read_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
-| `onTell` | `drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | Callback that reads bytes from the input stream and returns the number actually read. † |
+| `onSeek` | `drwav_seek_proc` | Callback that moves the position in the underlying stream relative to the requested origin. † |
+| `onTell` | `drwav_tell_proc` | Callback that reports the current byte position in the underlying stream. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Receives the number of channels in the decoded audio. † |
+| `sampleRateOut` | `@uint` | Receives the audio sample rate in hertz. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Receives the number of PCM frames in the returned decoded-audio buffer. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int16`.
@@ -1797,13 +1783,13 @@ Source: [dr_wav.h:1296](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drwav_read_proc` | — |
-| `onSeek` | `drwav_seek_proc` | — |
-| `onTell` | `drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | Callback that reads bytes from the input stream and returns the number actually read. † |
+| `onSeek` | `drwav_seek_proc` | Callback that moves the position in the underlying stream relative to the requested origin. † |
+| `onTell` | `drwav_tell_proc` | Callback that reports the current byte position in the underlying stream. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Receives the number of channels in the decoded audio. † |
+| `sampleRateOut` | `@uint` | Receives the audio sample rate in hertz. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Receives the number of PCM frames in the returned decoded-audio buffer. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int32`.
@@ -1835,9 +1821,9 @@ Source: [dr_wav.h:1303](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Receives the number of channels in the decoded audio. † |
+| `sampleRateOut` | `@uint` | Receives the audio sample rate in hertz. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Receives the number of PCM frames in the returned decoded-audio buffer. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@float`.
@@ -1868,10 +1854,10 @@ Source: [dr_wav.h:1311](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_wchar_t_ptr` | — |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `filename` | `const_wchar_t_ptr` | Filesystem path of the audio file, supplied as a wide-character string. † |
+| `channelsOut` | `@uint` | Receives the number of channels in the decoded audio. † |
+| `sampleRateOut` | `@uint` | Receives the audio sample rate in hertz. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Receives the number of PCM frames in the returned decoded-audio buffer. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@float`.
@@ -1903,9 +1889,9 @@ Source: [dr_wav.h:1314](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Receives the number of channels in the decoded audio. † |
+| `sampleRateOut` | `@uint` | Receives the audio sample rate in hertz. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Receives the number of PCM frames in the returned decoded-audio buffer. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int16`.
@@ -1940,10 +1926,10 @@ Source: [dr_wav.h:1305](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_wchar_t_ptr` | — |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `filename` | `const_wchar_t_ptr` | Filesystem path of the audio file, supplied as a wide-character string. † |
+| `channelsOut` | `@uint` | Receives the number of channels in the decoded audio. † |
+| `sampleRateOut` | `@uint` | Receives the audio sample rate in hertz. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Receives the number of PCM frames in the returned decoded-audio buffer. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int16`.
@@ -1975,9 +1961,9 @@ Source: [dr_wav.h:1313](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Receives the number of channels in the decoded audio. † |
+| `sampleRateOut` | `@uint` | Receives the audio sample rate in hertz. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Receives the number of PCM frames in the returned decoded-audio buffer. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int32`.
@@ -2008,10 +1994,10 @@ Source: [dr_wav.h:1312](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_wchar_t_ptr` | — |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `filename` | `const_wchar_t_ptr` | Filesystem path of the audio file, supplied as a wide-character string. † |
+| `channelsOut` | `@uint` | Receives the number of channels in the decoded audio. † |
+| `sampleRateOut` | `@uint` | Receives the audio sample rate in hertz. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Receives the number of PCM frames in the returned decoded-audio buffer. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int32`.
@@ -2042,11 +2028,11 @@ Source: [dr_wav.h:1315](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Memory buffer containing the encoded WAV/audio-container file to open and decode. † |
 | `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Receives the number of channels in the decoded audio. † |
+| `sampleRateOut` | `@uint` | Receives the audio sample rate in hertz. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Receives the number of PCM frames in the returned decoded-audio buffer. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@float`.
@@ -2077,11 +2063,11 @@ Source: [dr_wav.h:1323](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Memory buffer containing the encoded WAV/audio-container file to open and decode. † |
 | `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Receives the number of channels in the decoded audio. † |
+| `sampleRateOut` | `@uint` | Receives the audio sample rate in hertz. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Receives the number of PCM frames in the returned decoded-audio buffer. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int16`.
@@ -2116,11 +2102,11 @@ Source: [dr_wav.h:1317](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Memory buffer containing the encoded WAV/audio-container file to open and decode. † |
 | `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `channelsOut` | `@uint` | — |
-| `sampleRateOut` | `@uint` | — |
-| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `channelsOut` | `@uint` | Receives the number of channels in the decoded audio. † |
+| `sampleRateOut` | `@uint` | Receives the audio sample rate in hertz. † |
+| `totalFrameCountOut` | `@drwav_uint64` | Receives the number of PCM frames in the returned decoded-audio buffer. † |
 | `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int32`.
@@ -2152,8 +2138,8 @@ Source: [dr_wav.h:1324](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@` | — |
+| `framesToRead` | `drwav_uint64` | Maximum number of PCM frames to read; a frame contains one sample per audio channel. † |
+| `pBufferOut` | `@` | Buffer receiving the read PCM frames in the sample format and byte order selected by this read operation. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -2197,8 +2183,8 @@ Source: [dr_wav.h:1072](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@` | — |
+| `framesToRead` | `drwav_uint64` | Maximum number of PCM frames to read; a frame contains one sample per audio channel. † |
+| `pBufferOut` | `@` | Buffer receiving the read PCM frames in the sample format and byte order selected by this read operation. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -2229,8 +2215,8 @@ Source: [dr_wav.h:1088](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@float` | — |
+| `framesToRead` | `drwav_uint64` | Maximum number of PCM frames to read; a frame contains one sample per audio channel. † |
+| `pBufferOut` | `@float` | Buffer receiving the read PCM frames in the sample format and byte order selected by this read operation. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -2269,8 +2255,8 @@ Source: [dr_wav.h:1165](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@float` | — |
+| `framesToRead` | `drwav_uint64` | Maximum number of PCM frames to read; a frame contains one sample per audio channel. † |
+| `pBufferOut` | `@float` | Buffer receiving the read PCM frames in the sample format and byte order selected by this read operation. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -2301,8 +2287,8 @@ Source: [dr_wav.h:1176](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@float` | — |
+| `framesToRead` | `drwav_uint64` | Maximum number of PCM frames to read; a frame contains one sample per audio channel. † |
+| `pBufferOut` | `@float` | Buffer receiving the read PCM frames in the sample format and byte order selected by this read operation. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -2333,8 +2319,8 @@ Source: [dr_wav.h:1175](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@` | — |
+| `framesToRead` | `drwav_uint64` | Maximum number of PCM frames to read; a frame contains one sample per audio channel. † |
+| `pBufferOut` | `@` | Buffer receiving the read PCM frames in the sample format and byte order selected by this read operation. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -2365,8 +2351,8 @@ Source: [dr_wav.h:1087](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@drwav_int16` | — |
+| `framesToRead` | `drwav_uint64` | Maximum number of PCM frames to read; a frame contains one sample per audio channel. † |
+| `pBufferOut` | `@drwav_int16` | Buffer receiving the read PCM frames in the sample format and byte order selected by this read operation. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -2405,8 +2391,8 @@ Source: [dr_wav.h:1130](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@drwav_int16` | — |
+| `framesToRead` | `drwav_uint64` | Maximum number of PCM frames to read; a frame contains one sample per audio channel. † |
+| `pBufferOut` | `@drwav_int16` | Buffer receiving the read PCM frames in the sample format and byte order selected by this read operation. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -2437,8 +2423,8 @@ Source: [dr_wav.h:1141](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@drwav_int16` | — |
+| `framesToRead` | `drwav_uint64` | Maximum number of PCM frames to read; a frame contains one sample per audio channel. † |
+| `pBufferOut` | `@drwav_int16` | Buffer receiving the read PCM frames in the sample format and byte order selected by this read operation. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -2469,8 +2455,8 @@ Source: [dr_wav.h:1140](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@drwav_int32` | — |
+| `framesToRead` | `drwav_uint64` | Maximum number of PCM frames to read; a frame contains one sample per audio channel. † |
+| `pBufferOut` | `@drwav_int32` | Buffer receiving the read PCM frames in the sample format and byte order selected by this read operation. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -2509,8 +2495,8 @@ Source: [dr_wav.h:1200](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@drwav_int32` | — |
+| `framesToRead` | `drwav_uint64` | Maximum number of PCM frames to read; a frame contains one sample per audio channel. † |
+| `pBufferOut` | `@drwav_int32` | Buffer receiving the read PCM frames in the sample format and byte order selected by this read operation. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -2541,8 +2527,8 @@ Source: [dr_wav.h:1211](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToRead` | `drwav_uint64` | — |
-| `pBufferOut` | `@drwav_int32` | — |
+| `framesToRead` | `drwav_uint64` | Maximum number of PCM frames to read; a frame contains one sample per audio channel. † |
+| `pBufferOut` | `@drwav_int32` | Buffer receiving the read PCM frames in the sample format and byte order selected by this read operation. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -2573,8 +2559,8 @@ Source: [dr_wav.h:1210](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `bytesToRead` | `size_t` | — |
-| `pBufferOut` | `@` | — |
+| `bytesToRead` | `size_t` | Maximum number of bytes of raw, internally encoded audio data to read. † |
+| `pBufferOut` | `@` | Buffer receiving raw audio bytes; a null buffer advances the stream without copying the bytes. † |
 
 **LMX result type:** `size_t`.
 
@@ -2604,7 +2590,7 @@ audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_wav.h:1057](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1057) · [dr_wav.h:1070](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1070)
+Source: [dr_wav.h:1057](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1057) · [dr_wav.h:1070](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1070) · [dr_wav.h:1066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1066)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_raw](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1070)
 
@@ -2616,9 +2602,9 @@ Source: [dr_wav.h:1057](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@float` | — |
-| `pIn` | `@const_drwav_int16` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@float` | Destination array receiving the converted 32-bit floating-point samples. † |
+| `pIn` | `@const_drwav_int16` | Input array of signed 16-bit PCM samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_s16_to_f32 ( float * pOut , const drwav_int16 * pIn , size_t sampleCount )
@@ -2648,9 +2634,9 @@ Source: [dr_wav.h:1181](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `@const_drwav_int16` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Destination array receiving the converted signed 32-bit PCM samples. † |
+| `pIn` | `@const_drwav_int16` | Input array of signed 16-bit PCM samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_s16_to_s32 ( drwav_int32 * pOut , const drwav_int16 * pIn , size_t sampleCount )
@@ -2680,9 +2666,9 @@ Source: [dr_wav.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@float` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@float` | Destination array receiving the converted 32-bit floating-point samples. † |
+| `pIn` | `@const_drwav_uint8` | Input array of packed signed 24-bit PCM samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_s24_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2712,9 +2698,9 @@ Source: [dr_wav.h:1184](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Destination array receiving the converted signed 16-bit PCM samples. † |
+| `pIn` | `@const_drwav_uint8` | Input array of packed signed 24-bit PCM samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_s24_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2744,9 +2730,9 @@ Source: [dr_wav.h:1146](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Destination array receiving the converted signed 32-bit PCM samples. † |
+| `pIn` | `@const_drwav_uint8` | Input array of packed signed 24-bit PCM samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_s24_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2776,9 +2762,9 @@ Source: [dr_wav.h:1219](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@float` | — |
-| `pIn` | `@const_drwav_int32` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@float` | Destination array receiving the converted 32-bit floating-point samples. † |
+| `pIn` | `@const_drwav_int32` | Input array of signed 32-bit PCM samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_s32_to_f32 ( float * pOut , const drwav_int32 * pIn , size_t sampleCount )
@@ -2808,9 +2794,9 @@ Source: [dr_wav.h:1187](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `@const_drwav_int32` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Destination array receiving the converted signed 16-bit PCM samples. † |
+| `pIn` | `@const_drwav_int32` | Input array of signed 32-bit PCM samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_s32_to_s16 ( drwav_int16 * pOut , const drwav_int32 * pIn , size_t sampleCount )
@@ -2841,7 +2827,7 @@ Source: [dr_wav.h:1149](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `targetFrameIndex` | `drwav_uint64` | — |
+| `targetFrameIndex` | `drwav_uint64` | Index of the PCM frame to seek to, counted from the beginning of the audio stream. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -2911,10 +2897,10 @@ Source: [dr_wav.h:1040](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFormat` | `@const_drwav_data_format` | — |
-| `totalFrameCount` | `drwav_uint64` | — |
-| `pMetadata` | `@drwav_metadata` | — |
-| `metadataCount` | `drwav_uint32` | — |
+| `pFormat` | `@const_drwav_data_format` | Output audio description: container, encoding, channel count, sample rate and bits per sample. † |
+| `totalFrameCount` | `drwav_uint64` | Number of PCM frames whose encoded data and container overhead are included in the size estimate. † |
+| `pMetadata` | `@drwav_metadata` | Array of additional container metadata to write or include in the target-size estimate. † |
+| `metadataCount` | `drwav_uint32` | Number of metadata records in the pMetadata array. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -2956,9 +2942,9 @@ Source: [dr_wav.h:1025](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@float` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@float` | Destination array receiving the converted 32-bit floating-point samples. † |
+| `pIn` | `@const_drwav_uint8` | Input array of unsigned 8-bit PCM samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_u8_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2988,9 +2974,9 @@ Source: [dr_wav.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int16` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int16` | Destination array receiving the converted signed 16-bit PCM samples. † |
+| `pIn` | `@const_drwav_uint8` | Input array of unsigned 8-bit PCM samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_u8_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -3020,9 +3006,9 @@ Source: [dr_wav.h:1143](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@drwav_int32` | — |
-| `pIn` | `@const_drwav_uint8` | — |
-| `sampleCount` | `size_t` | — |
+| `pOut` | `@drwav_int32` | Destination array receiving the converted signed 32-bit PCM samples. † |
+| `pIn` | `@const_drwav_uint8` | Input array of unsigned 8-bit PCM samples to convert. † |
+| `sampleCount` | `size_t` | Number of individual samples to convert; this count is not a multichannel frame count. † |
 
 ```c
 DRWAV_API void drwav_u8_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -3086,9 +3072,9 @@ Source: [dr_wav.h:1049](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMajor` | `@drwav_uint32` | — |
-| `pMinor` | `@drwav_uint32` | — |
-| `pRevision` | `@drwav_uint32` | — |
+| `pMajor` | `@drwav_uint32` | Receives the major component of the dr_wav library version. † |
+| `pMinor` | `@drwav_uint32` | Receives the minor component of the dr_wav library version. † |
+| `pRevision` | `@drwav_uint32` | Receives the revision component of the dr_wav library version. † |
 
 ```c
 DRWAV_API void drwav_version ( drwav_uint32 * pMajor , drwav_uint32 * pMinor , drwav_uint32 * pRevision )
@@ -3149,8 +3135,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToWrite` | `drwav_uint64` | — |
-| `pData` | `const_void_ptr` | — |
+| `framesToWrite` | `drwav_uint64` | Number of PCM frames supplied for writing; each frame includes a sample for every channel. † |
+| `pData` | `const_void_ptr` | Input PCM frames to write, in the configured sample representation and the byte order of this write variant. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -3188,8 +3174,8 @@ Source: [dr_wav.h:1115](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToWrite` | `drwav_uint64` | — |
-| `pData` | `const_void_ptr` | — |
+| `framesToWrite` | `drwav_uint64` | Number of PCM frames supplied for writing; each frame includes a sample for every channel. † |
+| `pData` | `const_void_ptr` | Input PCM frames to write, in the configured sample representation and the byte order of this write variant. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -3220,8 +3206,8 @@ Source: [dr_wav.h:1125](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `framesToWrite` | `drwav_uint64` | — |
-| `pData` | `const_void_ptr` | — |
+| `framesToWrite` | `drwav_uint64` | Number of PCM frames supplied for writing; each frame includes a sample for every channel. † |
+| `pData` | `const_void_ptr` | Input PCM frames to write, in the configured sample representation and the byte order of this write variant. † |
 
 **LMX result type:** `drwav_uint64`.
 
@@ -3252,8 +3238,8 @@ Source: [dr_wav.h:1124](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
-| `bytesToWrite` | `size_t` | — |
-| `pData` | `const_void_ptr` | — |
+| `bytesToWrite` | `size_t` | Number of raw audio-data bytes supplied for writing. † |
+| `pData` | `const_void_ptr` | Raw audio-data bytes to append to the output audio-data chunk. † |
 
 **LMX result type:** `size_t`.
 

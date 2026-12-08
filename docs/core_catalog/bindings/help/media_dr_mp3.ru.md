@@ -16,8 +16,8 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
-| `seekPointCount` | `drmp3_uint32` | — |
-| `pSeekPoints` | `@drmp3_seek_point` | — |
+| `seekPointCount` | `drmp3_uint32` | Число записей таблицы точек перехода, подключаемой к декодеру. † |
+| `pSeekPoints` | `@drmp3_seek_point` | Точки перехода, связывающие байтовые смещения потока с PCM-позициями; декодер ссылается на массив, пока тот подключён. † |
 
 **Тип результата LMX:** `drmp3_bool32`.
 
@@ -54,8 +54,8 @@ audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPo
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
-| `pSeekPointCount` | `@drmp3_uint32` | — |
-| `pSeekPoints` | `@drmp3_seek_point` | — |
+| `pSeekPointCount` | `@drmp3_uint32` | На входе — требуемое число точек перехода; на выходе — фактически созданное число, которое может быть меньше. † |
+| `pSeekPoints` | `@drmp3_seek_point` | Целевой массив вычисленных точек перехода с вместимостью для запрошенного на входе числа записей. † |
 
 **Тип результата LMX:** `drmp3_bool32`.
 
@@ -92,8 +92,8 @@ audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `p` | `@` | Освобождаемый блок памяти, выделенный этой библиотекой декодирования. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 ```c
 DRMP3_API void drmp3_free ( void * p , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -124,8 +124,8 @@ audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
-| `pMP3FrameCount` | `@drmp3_uint64` | — |
-| `pPCMFrameCount` | `@drmp3_uint64` | — |
+| `pMP3FrameCount` | `@drmp3_uint64` | Принимает число сжатых MP3-кадров в потоке. † |
+| `pPCMFrameCount` | `@drmp3_uint64` | Принимает число декодированных многоканальных PCM-кадров в потоке. † |
 
 **Тип результата LMX:** `drmp3_bool32`.
 
@@ -224,12 +224,12 @@ audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
-| `onRead` | `drmp3_read_proc` | — |
-| `onSeek` | `drmp3_seek_proc` | — |
-| `onTell` | `drmp3_tell_proc` | — |
-| `onMeta` | `drmp3_meta_proc` | — |
+| `onRead` | `drmp3_read_proc` | Обработчик чтения байтов закодированного потока; возвращает число фактически прочитанных байтов. † |
+| `onSeek` | `drmp3_seek_proc` | Обработчик изменения позиции в исходном потоке, измеренной в байтах. † |
+| `onTell` | `drmp3_tell_proc` | Обработчик, сообщающий текущую позицию в исходном потоке в байтах. † |
+| `onMeta` | `drmp3_meta_proc` | Обработчик записей метаданных, обнаруженных при открытии потока. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `drmp3_bool32`.
 
@@ -273,8 +273,8 @@ audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
-| `pFilePath` | `const_char_ptr` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pFilePath` | `const_char_ptr` | Путь к открываемому файлу с закодированным звуком. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `drmp3_bool32`.
 
@@ -305,8 +305,8 @@ audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbac
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
-| `pFilePath` | `const_wchar_t_ptr` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pFilePath` | `const_wchar_t_ptr` | Путь к закодированному звуковому файлу в виде строки из широких символов. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `drmp3_bool32`.
 
@@ -337,10 +337,10 @@ audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallb
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
-| `pFilePath` | `const_char_ptr` | — |
-| `onMeta` | `drmp3_meta_proc` | — |
-| `pUserDataMeta` | `@` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pFilePath` | `const_char_ptr` | Путь к открываемому файлу с закодированным звуком. † |
+| `onMeta` | `drmp3_meta_proc` | Обработчик записей метаданных, обнаруженных при открытии потока. † |
+| `pUserDataMeta` | `@` | Контекст приложения, передаваемый обработчику метаданных. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `drmp3_bool32`.
 
@@ -375,10 +375,10 @@ audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMe
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
-| `pFilePath` | `const_wchar_t_ptr` | — |
-| `onMeta` | `drmp3_meta_proc` | — |
-| `pUserDataMeta` | `@` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pFilePath` | `const_wchar_t_ptr` | Путь к закодированному звуковому файлу в виде строки из широких символов. † |
+| `onMeta` | `drmp3_meta_proc` | Обработчик записей метаданных, обнаруженных при открытии потока. † |
+| `pUserDataMeta` | `@` | Контекст приложения, передаваемый обработчику метаданных. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `drmp3_bool32`.
 
@@ -409,9 +409,9 @@ audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_on
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
-| `pData` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pData` | `const_void_ptr` | Буфер памяти с закодированным аудиопотоком для декодирования. † |
+| `dataSize` | `size_t` | Число байтов закодированного звука, доступных во входном буфере памяти. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `drmp3_bool32`.
 
@@ -442,11 +442,11 @@ audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllo
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
-| `pData` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
-| `onMeta` | `drmp3_meta_proc` | — |
-| `pUserDataMeta` | `@` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pData` | `const_void_ptr` | Буфер памяти с закодированным аудиопотоком для декодирования. † |
+| `dataSize` | `size_t` | Число байтов закодированного звука, доступных во входном буфере памяти. † |
+| `onMeta` | `drmp3_meta_proc` | Обработчик записей метаданных, обнаруженных при открытии потока. † |
+| `pUserDataMeta` | `@` | Контекст приложения, передаваемый обработчику метаданных. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `drmp3_bool32`.
 
@@ -482,8 +482,8 @@ audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sz` | `size_t` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `sz` | `size_t` | Число выделяемых байтов памяти. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -515,13 +515,13 @@ audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drmp3_read_proc` | — |
-| `onSeek` | `drmp3_seek_proc` | — |
-| `onTell` | `drmp3_tell_proc` | — |
+| `onRead` | `drmp3_read_proc` | Обработчик чтения байтов закодированного потока; возвращает число фактически прочитанных байтов. † |
+| `onSeek` | `drmp3_seek_proc` | Обработчик изменения позиции в исходном потоке, измеренной в байтах. † |
+| `onTell` | `drmp3_tell_proc` | Обработчик, сообщающий текущую позицию в исходном потоке в байтах. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `pConfig` | `@drmp3_config` | — |
-| `pTotalFrameCount` | `@drmp3_uint64` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pConfig` | `@drmp3_config` | Принимает число каналов и частоту дискретизации декодированного потока. † |
+| `pTotalFrameCount` | `@drmp3_uint64` | Принимает число PCM-кадров в возвращённом массиве декодированных отсчётов. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -557,13 +557,13 @@ audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drmp3_read_proc` | — |
-| `onSeek` | `drmp3_seek_proc` | — |
-| `onTell` | `drmp3_tell_proc` | — |
+| `onRead` | `drmp3_read_proc` | Обработчик чтения байтов закодированного потока; возвращает число фактически прочитанных байтов. † |
+| `onSeek` | `drmp3_seek_proc` | Обработчик изменения позиции в исходном потоке, измеренной в байтах. † |
+| `onTell` | `drmp3_tell_proc` | Обработчик, сообщающий текущую позицию в исходном потоке в байтах. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `pConfig` | `@drmp3_config` | — |
-| `pTotalFrameCount` | `@drmp3_uint64` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pConfig` | `@drmp3_config` | Принимает число каналов и частоту дискретизации декодированного потока. † |
+| `pTotalFrameCount` | `@drmp3_uint64` | Принимает число PCM-кадров в возвращённом массиве декодированных отсчётов. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@drmp3_int16`.
 
@@ -593,10 +593,10 @@ audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filePath` | `const_char_ptr` | — |
-| `pConfig` | `@drmp3_config` | — |
-| `pTotalFrameCount` | `@drmp3_uint64` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `filePath` | `const_char_ptr` | Путь к открываемому файлу с закодированным звуком. † |
+| `pConfig` | `@drmp3_config` | Принимает число каналов и частоту дискретизации декодированного потока. † |
+| `pTotalFrameCount` | `@drmp3_uint64` | Принимает число PCM-кадров в возвращённом массиве декодированных отсчётов. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -616,8 +616,6 @@ audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfi
 
 Источник: [dr_mp3.h:569](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L569)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_open_file_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L569)
 
 
@@ -628,10 +626,10 @@ audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filePath` | `const_char_ptr` | — |
-| `pConfig` | `@drmp3_config` | — |
-| `pTotalFrameCount` | `@drmp3_uint64` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `filePath` | `const_char_ptr` | Путь к открываемому файлу с закодированным звуком. † |
+| `pConfig` | `@drmp3_config` | Принимает число каналов и частоту дискретизации декодированного потока. † |
+| `pTotalFrameCount` | `@drmp3_uint64` | Принимает число PCM-кадров в возвращённом массиве декодированных отсчётов. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@drmp3_int16`.
 
@@ -651,8 +649,6 @@ audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfi
 
 Источник: [dr_mp3.h:570](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L570)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_open_file_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L570)
 
 
@@ -663,11 +659,11 @@ audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pData` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
-| `pConfig` | `@drmp3_config` | — |
-| `pTotalFrameCount` | `@drmp3_uint64` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pData` | `const_void_ptr` | Буфер памяти с закодированным аудиопотоком для декодирования. † |
+| `dataSize` | `size_t` | Число байтов закодированного звука, доступных во входном буфере памяти. † |
+| `pConfig` | `@drmp3_config` | Принимает число каналов и частоту дискретизации декодированного потока. † |
+| `pTotalFrameCount` | `@drmp3_uint64` | Принимает число PCM-кадров в возвращённом массиве декодированных отсчётов. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -687,8 +683,6 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSiz
 
 Источник: [dr_mp3.h:565](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L565)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_open_memory_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L565)
 
 
@@ -699,11 +693,11 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSiz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pData` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
-| `pConfig` | `@drmp3_config` | — |
-| `pTotalFrameCount` | `@drmp3_uint64` | — |
-| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+| `pData` | `const_void_ptr` | Буфер памяти с закодированным аудиопотоком для декодирования. † |
+| `dataSize` | `size_t` | Число байтов закодированного звука, доступных во входном буфере памяти. † |
+| `pConfig` | `@drmp3_config` | Принимает число каналов и частоту дискретизации декодированного потока. † |
+| `pTotalFrameCount` | `@drmp3_uint64` | Принимает число PCM-кадров в возвращённом массиве декодированных отсчётов. † |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@drmp3_int16`.
 
@@ -723,8 +717,6 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSiz
 
 Источник: [dr_mp3.h:566](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L566)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_open_memory_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L566)
 
 
@@ -736,8 +728,8 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSiz
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
-| `framesToRead` | `drmp3_uint64` | — |
-| `pBufferOut` | `@float` | — |
+| `framesToRead` | `drmp3_uint64` | Максимальное число читаемых декодированных PCM-кадров, содержащих по одному отсчёту каждого канала. † |
+| `pBufferOut` | `@float` | Целевой массив PCM из 32-битных отсчётов с плавающей точкой с чередованием каналов. † |
 
 **Тип результата LMX:** `drmp3_uint64`.
 
@@ -772,8 +764,8 @@ audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBuff
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
-| `framesToRead` | `drmp3_uint64` | — |
-| `pBufferOut` | `@drmp3_int16` | — |
+| `framesToRead` | `drmp3_uint64` | Максимальное число читаемых декодированных PCM-кадров, содержащих по одному отсчёту каждого канала. † |
+| `pBufferOut` | `@drmp3_int16` | Целевой массив PCM из знаковых 16-битных отсчётов с чередованием каналов. † |
 
 **Тип результата LMX:** `drmp3_uint64`.
 
@@ -808,7 +800,7 @@ audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBuff
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
-| `frameIndex` | `drmp3_uint64` | — |
+| `frameIndex` | `drmp3_uint64` | Индекс PCM-кадра от начала декодированного звука для перехода; это не номер сжатого MP3-кадра. † |
 
 **Тип результата LMX:** `drmp3_bool32`.
 
@@ -872,9 +864,9 @@ audio\dr_mp3\drmp3_uninit(input_pMP3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMajor` | `@drmp3_uint32` | — |
-| `pMinor` | `@drmp3_uint32` | — |
-| `pRevision` | `@drmp3_uint32` | — |
+| `pMajor` | `@drmp3_uint32` | Принимает основной номер в версии библиотеки. † |
+| `pMinor` | `@drmp3_uint32` | Принимает дополнительный номер в версии библиотеки. † |
+| `pRevision` | `@drmp3_uint32` | Принимает исправляющий номер в версии библиотеки. † |
 
 ```c
 DRMP3_API void drmp3_version ( drmp3_uint32 * pMajor , drmp3_uint32 * pMinor , drmp3_uint32 * pRevision )
@@ -934,11 +926,11 @@ audio\dr_mp3\drmp3_version_string()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@drmp3dec` | — |
-| `mp3` | `@const_drmp3_uint8` | — |
-| `mp3_bytes` | `int` | — |
-| `pcm` | `@` | — |
-| `info` | `@drmp3dec_frame_info` | — |
+| `dec` | `@drmp3dec` | Состояние низкоуровневого MP3-декодера, включающее историю синтеза и резервуар сжатых данных. † |
+| `mp3` | `@const_drmp3_uint8` | Входные байты, содержащие MP3-кадр для поиска и декодирования. † |
+| `mp3_bytes` | `int` | Число входных MP3-байтов, доступных низкоуровневому декодеру. † |
+| `pcm` | `@` | Целевой буфер декодированных PCM-отсчётов кадра с чередованием каналов. † |
+| `info` | `@drmp3dec_frame_info` | Принимает число занятых кадром байтов, число каналов, частоту дискретизации, слой MPEG и битрейт. † |
 
 **Тип результата LMX:** `int`.
 
@@ -970,9 +962,9 @@ audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `const_float_ptr` | — |
-| `out` | `@drmp3_int16` | — |
-| `num_samples` | `size_t` | — |
+| `in` | `const_float_ptr` | Входной массив звуковых отсчётов с плавающей точкой. † |
+| `out` | `@drmp3_int16` | Целевой массив знаковых 16-битных PCM-отсчётов. † |
+| `num_samples` | `size_t` | Число преобразуемых отдельных отсчётов. † |
 
 ```c
 DRMP3_API void drmp3dec_f32_to_s16 ( const float * in , drmp3_int16 * out , size_t num_samples )
@@ -1002,7 +994,7 @@ audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@drmp3dec` | — |
+| `dec` | `@drmp3dec` | Состояние низкоуровневого MP3-декодера, включающее историю синтеза и резервуар сжатых данных. † |
 
 ```c
 DRMP3_API void drmp3dec_init ( drmp3dec * dec )

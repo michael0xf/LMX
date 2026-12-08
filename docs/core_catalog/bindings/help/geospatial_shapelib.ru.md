@@ -16,10 +16,10 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `pszFieldName` | `const_char_ptr` | — |
-| `eType` | `DBFFieldType` | — |
-| `nWidth` | `int` | — |
-| `nDecimals` | `int` | — |
+| `pszFieldName` | `const_char_ptr` | Имя поля базы данных для создания либо поиска. † |
+| `eType` | `DBFFieldType` | Логический тип поля DBF, выбирающий текстовое, числовое, календарное либо логическое хранение. † |
+| `nWidth` | `int` | Ширина поля в байтах каждой записи DBF фиксированного размера. † |
+| `nDecimals` | `int` | Объявленное число десятичных знаков дробной части числового поля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -70,10 +70,10 @@ geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `pszFieldName` | `const_char_ptr` | — |
-| `chType` | `char` | — |
-| `nWidth` | `int` | — |
-| `nDecimals` | `int` | — |
+| `pszFieldName` | `const_char_ptr` | Имя поля базы данных для создания либо поиска. † |
+| `chType` | `char` | Собственный однобуквенный код типа поля DBF. † |
+| `nWidth` | `int` | Ширина поля в байтах каждой записи DBF фиксированного размера. † |
+| `nDecimals` | `int` | Объявленное число десятичных знаков дробной части числового поля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -104,11 +104,11 @@ geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iField` | `int` | — |
-| `pszFieldName` | `const_char_ptr` | — |
-| `chType` | `char` | — |
-| `nWidth` | `int` | — |
-| `nDecimals` | `int` | — |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
+| `pszFieldName` | `const_char_ptr` | Имя поля базы данных для создания либо поиска. † |
+| `chType` | `char` | Собственный однобуквенный код типа поля DBF. † |
+| `nWidth` | `int` | Ширина поля в байтах каждой записи DBF фиксированного размера. † |
+| `nDecimals` | `int` | Объявленное число десятичных знаков дробной части числового поля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -139,7 +139,7 @@ geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `pszFilename` | `const_char_ptr` | — |
+| `pszFilename` | `const_char_ptr` | Путь файла атрибутов DBF для открытия либо создания. † |
 
 **Тип результата LMX:** `DBFHandle`.
 
@@ -217,7 +217,7 @@ geo\shapelib\DBFClose(input_hDBF)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | — |
+| `pszDBFFile` | `const_char_ptr` | Путь файла атрибутов DBF для открытия либо создания. † |
 
 **Тип результата LMX:** `DBFHandle`.
 
@@ -257,8 +257,6 @@ geo\shapelib\DBFCreate(input_pszDBFFile)
 
 Источник: [shapefil.h:496](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L496) · [dbfcreate.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfcreate.c#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFCreate](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L496)
 
 
@@ -269,8 +267,8 @@ geo\shapelib\DBFCreate(input_pszDBFFile)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | — |
-| `pszCodePage` | `const_char_ptr` | — |
+| `pszDBFFile` | `const_char_ptr` | Путь файла атрибутов DBF для открытия либо создания. † |
+| `pszCodePage` | `const_char_ptr` | Идентификатор кодовой страницы, задающий кодирование текста полей DBF. † |
 
 **Тип результата LMX:** `DBFHandle`.
 
@@ -290,8 +288,6 @@ geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
 
 Источник: [shapefil.h:497](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L497)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFCreateEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L497)
 
 
@@ -302,9 +298,9 @@ geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | — |
-| `pszCodePage` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszDBFFile` | `const_char_ptr` | Путь файла атрибутов DBF для открытия либо создания. † |
+| `pszCodePage` | `const_char_ptr` | Идентификатор кодовой страницы, задающий кодирование текста полей DBF. † |
+| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `DBFHandle`.
 
@@ -324,8 +320,6 @@ geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
 
 Источник: [shapefil.h:499](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L499)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFCreateLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L499)
 
 
@@ -337,7 +331,7 @@ geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iField` | `int` | — |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -440,7 +434,7 @@ geo\shapelib\DBFGetFieldCount(input_psDBF)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `pszFieldName` | `const_char_ptr` | — |
+| `pszFieldName` | `const_char_ptr` | Имя поля базы данных для создания либо поиска. † |
 
 **Тип результата LMX:** `int`.
 
@@ -471,10 +465,10 @@ geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iField` | `int` | — |
-| `pszFieldName` | `@char` | — |
-| `pnWidth` | `@int` | — |
-| `pnDecimals` | `@int` | — |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
+| `pszFieldName` | `@char` | Буфер для имени выбранного поля. † |
+| `pnWidth` | `@int` | Принимает фиксированную ширину выбранного поля в байтах. † |
+| `pnDecimals` | `@int` | Принимает объявленное число десятичных знаков дробной части поля. † |
 
 **Тип результата LMX:** `DBFFieldType`.
 
@@ -525,7 +519,7 @@ geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_p
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iField` | `int` | — |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
 
 **Тип результата LMX:** `char`.
 
@@ -626,8 +620,8 @@ geo\shapelib\DBFGetRecordCount(input_psDBF)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -678,7 +672,7 @@ geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -729,8 +723,8 @@ geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
-| `bIsDeleted` | `int` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `bIsDeleted` | `int` | Ненулевое значение устанавливает отметку удаления записи, ноль снимает её. † |
 
 **Тип результата LMX:** `int`.
 
@@ -760,8 +754,8 @@ geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | — |
-| `pszAccess` | `const_char_ptr` | — |
+| `pszDBFFile` | `const_char_ptr` | Путь файла атрибутов DBF для открытия либо создания. † |
+| `pszAccess` | `const_char_ptr` | Режим файлового доступа для чтения либо изменения набора данных. † |
 
 **Тип результата LMX:** `DBFHandle`.
 
@@ -813,9 +807,9 @@ geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | — |
-| `pszAccess` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszDBFFile` | `const_char_ptr` | Путь файла атрибутов DBF для открытия либо создания. † |
+| `pszAccess` | `const_char_ptr` | Режим файлового доступа для чтения либо изменения набора данных. † |
+| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `DBFHandle`.
 
@@ -835,8 +829,6 @@ geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
 
 Источник: [shapefil.h:493](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L493)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFOpenLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L493)
 
 
@@ -848,8 +840,8 @@ geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
 
 **Тип результата LMX:** `SHPDate`.
 
@@ -880,8 +872,8 @@ geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
 
 **Тип результата LMX:** `double`.
 
@@ -932,8 +924,8 @@ geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -984,8 +976,8 @@ geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -1028,8 +1020,8 @@ const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iSh
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFReadStringAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -1072,7 +1064,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadStringAttribute ( DBFHandle hDBF , int iSha
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `hEntity` | `int` | — |
+| `hEntity` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFReadTuple ( DBFHandle psDBF , int hEntity )
@@ -1095,7 +1087,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadTuple ( DBFHandle psDBF , int hEntity )
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `panMap` | `const_int_ptr` | — |
+| `panMap` | `const_int_ptr` | Массив новых позиций с прежним индексом поля, помещаемого в каждую позицию. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1126,9 +1118,9 @@ geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `nYYSince1900` | `int` | — |
-| `nMM` | `int` | — |
-| `nDD` | `int` | — |
+| `nYYSince1900` | `int` | Год изменения, хранимый как число лет после 1900 года. † |
+| `nMM` | `int` | Номер месяца изменения от 1 до 12. † |
+| `nDD` | `int` | День месяца изменения. † |
 
 ```c
 void SHPAPI_CALL DBFSetLastModifiedDate ( DBFHandle psDBF , int nYYSince1900 , int nMM , int nDD )
@@ -1157,7 +1149,7 @@ geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `bWriteFlag` | `int` | — |
+| `bWriteFlag` | `int` | Ненулевое значение запрашивает запись маркера конца файла DBF. † |
 
 ```c
 void SHPAPI_CALL DBFSetWriteEndOfFileChar ( DBFHandle psDBF , int bWriteFlag )
@@ -1214,9 +1206,9 @@ geo\shapelib\DBFUpdateHeader(input_hDBF)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `hEntity` | `int` | — |
-| `iField` | `int` | — |
-| `pValue` | `const_void_ptr` | — |
+| `hEntity` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
+| `pValue` | `const_void_ptr` | Заранее форматированные байты поля для прямого копирования в запись фиксированного размера. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1247,9 +1239,9 @@ geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
-| `dateFieldValue` | `@const_SHPDate` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
+| `dateFieldValue` | `@const_SHPDate` | Компоненты даты для кодирования в выбранное поле DBF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1300,9 +1292,9 @@ geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_da
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
-| `dFieldValue` | `double` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
+| `dFieldValue` | `double` | Вещественное числовое значение выбранного поля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1352,9 +1344,9 @@ geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
-| `nFieldValue` | `int` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
+| `nFieldValue` | `int` | Целое значение выбранного поля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1385,9 +1377,9 @@ geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
-| `lFieldValue` | `const_char` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
+| `lFieldValue` | `const_char` | Символ логического значения DBF для записи в выбранное поле. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1438,8 +1430,8 @@ geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1490,9 +1482,9 @@ geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
-| `pszFieldValue` | `const_char_ptr` | — |
+| `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
+| `pszFieldValue` | `const_char_ptr` | Текстовое значение для записи в выбранное поле базы данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1543,8 +1535,8 @@ geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `hEntity` | `int` | — |
-| `pRawTuple` | `const_void_ptr` | — |
+| `hEntity` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
+| `pRawTuple` | `const_void_ptr` | Полные исходные байты записи DBF фиксированного размера для записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1574,7 +1566,7 @@ geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psHooks` | `@SAHooks` | — |
+| `psHooks` | `@SAHooks` | Таблица обработчиков, инициализируемая стандартными файловыми операциями либо их вариантом с путями UTF-8. † |
 
 ```c
 void SHPAPI_CALL SASetupDefaultHooks ( SAHooks * psHooks )
@@ -1592,8 +1584,6 @@ geo\shapelib\SASetupDefaultHooks(input_psHooks)
 
 Источник: [shapefil.h:154](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L154)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SASetupDefaultHooks](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L154)
 
 
@@ -1604,7 +1594,7 @@ geo\shapelib\SASetupDefaultHooks(input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psHooks` | `@SAHooks` | — |
+| `psHooks` | `@SAHooks` | Таблица обработчиков, инициализируемая стандартными файловыми операциями либо их вариантом с путями UTF-8. † |
 
 ```c
 void SHPAPI_CALL SASetupUtf8Hooks ( SAHooks * psHooks )
@@ -1622,8 +1612,6 @@ geo\shapelib\SASetupUtf8Hooks(input_psHooks)
 
 Источник: [shapefil.h:156](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L156)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SASetupUtf8Hooks](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L156)
 
 
@@ -1634,7 +1622,7 @@ geo\shapelib\SASetupUtf8Hooks(input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSBN` | `SBNSearchHandle` | — |
+| `hSBN` | `SBNSearchHandle` | Дескриптор открытого дискового пространственного индекса SBN для поиска возможных фигур. † |
 
 ```c
 void SHPAPI_CALL SBNCloseDiskTree ( SBNSearchHandle hSBN )
@@ -1652,8 +1640,6 @@ geo\shapelib\SBNCloseDiskTree(input_hSBN)
 
 Источник: [shapefil.h:405](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L405)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNCloseDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L405)
 
 
@@ -1664,8 +1650,8 @@ geo\shapelib\SBNCloseDiskTree(input_hSBN)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszSBNFilename` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszSBNFilename` | `const_char_ptr` | Путь файла пространственного индекса SBN. † |
+| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `SBNSearchHandle`.
 
@@ -1685,8 +1671,6 @@ geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
 
 Источник: [shapefil.h:402](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L402)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNOpenDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L402)
 
 
@@ -1697,10 +1681,10 @@ geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSBN` | `const_SBNSearchHandle` | — |
-| `padfBoundsMin` | `const_double_ptr` | — |
-| `padfBoundsMax` | `const_double_ptr` | — |
-| `pnShapeCount` | `@int` | — |
+| `hSBN` | `const_SBNSearchHandle` | Дескриптор открытого дискового пространственного индекса SBN для поиска возможных фигур. † |
+| `padfBoundsMin` | `const_double_ptr` | Минимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
+| `padfBoundsMax` | `const_double_ptr` | Максимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
+| `pnShapeCount` | `@int` | Принимает число идентификаторов возможных фигур, возвращённых пространственным запросом. † |
 
 ```c
 int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const double * padfBoundsMin , const double * padfBoundsMax , int * pnShapeCount )
@@ -1712,8 +1696,6 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const do
 
 Источник: [shapefil.h:408](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L408)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNSearchDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L408)
 
 
@@ -1724,12 +1706,12 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const do
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSBN` | `const_SBNSearchHandle` | — |
-| `bMinX` | `int` | — |
-| `bMinY` | `int` | — |
-| `bMaxX` | `int` | — |
-| `bMaxY` | `int` | — |
-| `pnShapeCount` | `@int` | — |
+| `hSBN` | `const_SBNSearchHandle` | Дескриптор открытого дискового пространственного индекса SBN для поиска возможных фигур. † |
+| `bMinX` | `int` | Квантованная минимальная горизонтальная координата поискового прямоугольника. † |
+| `bMinY` | `int` | Квантованная минимальная вертикальная координата поискового прямоугольника. † |
+| `bMaxX` | `int` | Квантованная максимальная горизонтальная координата поискового прямоугольника. † |
+| `bMaxY` | `int` | Квантованная максимальная вертикальная координата поискового прямоугольника. † |
+| `pnShapeCount` | `@int` | Принимает число идентификаторов возможных фигур, возвращённых пространственным запросом. † |
 
 ```c
 int SHPAPI_CALL1 ( * ) SBNSearchDiskTreeInteger ( const SBNSearchHandle hSBN , int bMinX , int bMinY , int bMaxX , int bMaxY , int * pnShapeCount )
@@ -1741,8 +1723,6 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTreeInteger ( const SBNSearchHandle hSBN , i
 
 Источник: [shapefil.h:413](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L413)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNSearchDiskTreeInteger](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L413)
 
 
@@ -1753,7 +1733,7 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTreeInteger ( const SBNSearchHandle hSBN , i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `panShapeId` | `@int` | — |
+| `panShapeId` | `@int` | Выделенный массив идентификаторов результата пространственного поиска для освобождения. † |
 
 ```c
 void SHPAPI_CALL SBNSearchFreeIds ( int * panShapeId )
@@ -1771,8 +1751,6 @@ geo\shapelib\SBNSearchFreeIds(input_panShapeId)
 
 Источник: [shapefil.h:417](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L417)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNSearchFreeIds](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L417)
 
 
@@ -1783,11 +1761,11 @@ geo\shapelib\SBNSearchFreeIds(input_panShapeId)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_double_ptr` | — |
-| `arg2` | `const_double_ptr` | — |
-| `arg3` | `const_double_ptr` | — |
-| `arg4` | `const_double_ptr` | — |
-| `arg5` | `int` | — |
+| `arg1` | `const_double_ptr` | Вектор минимальных координат одного из двух сравниваемых ограничивающих прямоугольников. † |
+| `arg2` | `const_double_ptr` | Вектор максимальных координат одного из двух сравниваемых ограничивающих прямоугольников. † |
+| `arg3` | `const_double_ptr` | Вектор минимальных координат одного из двух сравниваемых ограничивающих прямоугольников. † |
+| `arg4` | `const_double_ptr` | Вектор максимальных координат одного из двух сравниваемых ограничивающих прямоугольников. † |
+| `arg5` | `int` | Число координатных измерений, используемых ограничивающими прямоугольниками. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1805,9 +1783,7 @@ geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [shapefil.h:374](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L374)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [shapefil.h:374](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L374) · [shptree.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/shapelib/shptree.c#L240)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCheckBoundsOverlap](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L374)
 
@@ -1867,7 +1843,7 @@ geo\shapelib\SHPClose(input_hSHP)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDiskTree` | `SHPTreeDiskHandle` | — |
+| `hDiskTree` | `SHPTreeDiskHandle` | Дескриптор открытого дискового пространственного индекса QIX. † |
 
 ```c
 void SHPAPI_CALL SHPCloseDiskTree ( SHPTreeDiskHandle hDiskTree )
@@ -1884,8 +1860,6 @@ geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [shapefil.h:386](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L386)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCloseDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L386)
 
@@ -1925,8 +1899,8 @@ geo\shapelib\SHPComputeExtents(input_psObject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | — |
-| `nShapeType` | `int` | — |
+| `pszShapeFile` | `const_char_ptr` | Базовый путь файловой системы к геометрическому набору shapefile. † |
+| `nShapeType` | `int` | Код типа геометрии, например точка, ломаная, многоугольник либо составная поверхность. † |
 
 **Тип результата LMX:** `SHPHandle`.
 
@@ -1966,8 +1940,6 @@ geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
 
 Источник: [shapefil.h:292](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L292) · [shprewind.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L52)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreate](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L292)
 
 
@@ -1978,9 +1950,9 @@ geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | — |
-| `nShapeType` | `int` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszShapeFile` | `const_char_ptr` | Базовый путь файловой системы к геометрическому набору shapefile. † |
+| `nShapeType` | `int` | Код типа геометрии, например точка, ломаная, многоугольник либо составная поверхность. † |
+| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `SHPHandle`.
 
@@ -2000,8 +1972,6 @@ geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
 
 Источник: [shapefil.h:293](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L293)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreateLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L293)
 
 
@@ -2012,16 +1982,16 @@ geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nSHPType` | `int` | — |
-| `nShapeId` | `int` | — |
-| `nParts` | `int` | — |
-| `panPartStart` | `const_int_ptr` | — |
-| `panPartType` | `const_int_ptr` | — |
-| `nVertices` | `int` | — |
-| `padfX` | `const_double_ptr` | — |
-| `padfY` | `const_double_ptr` | — |
-| `padfZ` | `const_double_ptr` | — |
-| `padfM` | `const_double_ptr` | — |
+| `nSHPType` | `int` | Код типа геометрии, например точка, ломаная, многоугольник либо составная поверхность. † |
+| `nShapeId` | `int` | Идентификатор записи фигуры, сохраняемый в создаваемом геометрическом объекте. † |
+| `nParts` | `int` | Число составных частей либо колец геометрии. † |
+| `panPartStart` | `const_int_ptr` | Начальный индекс каждой части геометрии в массиве вершин. † |
+| `panPartType` | `const_int_ptr` | Код типа каждой части геометрии, в особенности составных поверхностей. † |
+| `nVertices` | `int` | Полное число вершин в переданных массивах координат. † |
+| `padfX` | `const_double_ptr` | Массив горизонтальных координат X, по одной на вершину. † |
+| `padfY` | `const_double_ptr` | Массив вертикальных координат Y, по одной на вершину. † |
+| `padfZ` | `const_double_ptr` | Необязательный массив высотных координат Z, по одной на вершину. † |
+| `padfM` | `const_double_ptr` | Необязательный массив измеряемых значений для каждой вершины. † |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPCreateObject ( int nSHPType , int nShapeId , int nParts , const int * panPartStart , const int * panPartType , int nVertices , const double * padfX , const double * padfY , const double * padfZ , const double * padfM )
@@ -2053,8 +2023,6 @@ free(panParts);
 
 Источник: [shapefil.h:306](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L306) · [shpadd.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shpadd.c#L132)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreateObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L306)
 
 
@@ -2065,11 +2033,11 @@ free(panParts);
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nSHPType` | `int` | — |
-| `nVertices` | `int` | — |
-| `padfX` | `const_double_ptr` | — |
-| `padfY` | `const_double_ptr` | — |
-| `padfZ` | `const_double_ptr` | — |
+| `nSHPType` | `int` | Код типа геометрии, например точка, ломаная, многоугольник либо составная поверхность. † |
+| `nVertices` | `int` | Полное число вершин в переданных массивах координат. † |
+| `padfX` | `const_double_ptr` | Массив горизонтальных координат X, по одной на вершину. † |
+| `padfY` | `const_double_ptr` | Массив вертикальных координат Y, по одной на вершину. † |
+| `padfZ` | `const_double_ptr` | Необязательный массив высотных координат Z, по одной на вершину. † |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertices , const double * padfX , const double * padfY , const double * padfZ )
@@ -2080,8 +2048,6 @@ SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertice
 **Форма вызова `SHPCreateSimpleObject`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 Источник: [shapefil.h:311](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L311)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreateSimpleObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L311)
 
@@ -2094,10 +2060,10 @@ SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertice
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hSHP` | `SHPHandle` | Открытый набор геометрических данных Shapefile. † |
-| `nDimension` | `int` | — |
-| `nMaxDepth` | `int` | — |
-| `padfBoundsMin` | `const_double_ptr` | — |
-| `padfBoundsMax` | `const_double_ptr` | — |
+| `nDimension` | `int` | Число координатных измерений, используемых ограничивающими прямоугольниками. † |
+| `nMaxDepth` | `int` | Максимальная глубина разбиения дерева пространственного поиска. † |
+| `padfBoundsMin` | `const_double_ptr` | Минимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
+| `padfBoundsMax` | `const_double_ptr` | Максимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
 
 ```c
 SHPTree SHPAPI_CALL1 ( * ) SHPCreateTree ( SHPHandle hSHP , int nDimension , int nMaxDepth , const double * padfBoundsMin , const double * padfBoundsMax )
@@ -2167,7 +2133,7 @@ geo\shapelib\SHPDestroyObject(input_psObject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `@SHPTree` | — |
+| `hTree` | `@SHPTree` | Пространственное дерево в памяти с ограничивающими прямоугольниками и идентификаторами фигур. † |
 
 ```c
 void SHPAPI_CALL SHPDestroyTree ( SHPTree * hTree )
@@ -2185,8 +2151,6 @@ geo\shapelib\SHPDestroyTree(input_hTree)
 
 Источник: [shapefil.h:363](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L363)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPDestroyTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L363)
 
 
@@ -2198,10 +2162,10 @@ geo\shapelib\SHPDestroyTree(input_hTree)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hSHP` | `const_SHPHandle` | Открытый набор геометрических данных Shapefile. † |
-| `pnEntities` | `@int` | — |
-| `pnShapeType` | `@int` | — |
-| `padfMinBound` | `@double` | — |
-| `padfMaxBound` | `@double` | — |
+| `pnEntities` | `@int` | Принимает число геометрических записей набора данных. † |
+| `pnShapeType` | `@int` | Принимает код типа геометрии набора данных. † |
+| `padfMinBound` | `@double` | Принимает минимальные границы набора данных по X, Y, Z и M. † |
+| `padfMaxBound` | `@double` | Принимает максимальные границы набора данных по X, Y, Z и M. † |
 
 ```c
 void SHPAPI_CALL SHPGetInfo ( const SHPHandle hSHP , int * pnEntities , int * pnShapeType , double * padfMinBound , double * padfMaxBound )
@@ -2249,8 +2213,8 @@ geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | — |
-| `pszAccess` | `const_char_ptr` | — |
+| `pszShapeFile` | `const_char_ptr` | Базовый путь файловой системы к геометрическому набору shapefile. † |
+| `pszAccess` | `const_char_ptr` | Режим файлового доступа для чтения либо изменения набора данных. † |
 
 **Тип результата LMX:** `SHPHandle`.
 
@@ -2302,8 +2266,8 @@ geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszQIXFilename` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszQIXFilename` | `const_char_ptr` | Путь файла пространственного индекса QIX. † |
+| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `SHPTreeDiskHandle`.
 
@@ -2323,8 +2287,6 @@ geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
 
 Источник: [shapefil.h:383](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L383)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPOpenDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L383)
 
 
@@ -2335,9 +2297,9 @@ geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | — |
-| `pszAccess` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszShapeFile` | `const_char_ptr` | Базовый путь файловой системы к геометрическому набору shapefile. † |
+| `pszAccess` | `const_char_ptr` | Режим файлового доступа для чтения либо изменения набора данных. † |
+| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `SHPHandle`.
 
@@ -2357,8 +2319,6 @@ geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
 
 Источник: [shapefil.h:275](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L275)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPOpenLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L275)
 
 
@@ -2369,10 +2329,10 @@ geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | — |
-| `pszAccess` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
-| `bRestoreSHX` | `int` | — |
+| `pszShapeFile` | `const_char_ptr` | Базовый путь файловой системы к геометрическому набору shapefile. † |
+| `pszAccess` | `const_char_ptr` | Режим файлового доступа для чтения либо изменения набора данных. † |
+| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
+| `bRestoreSHX` | `int` | Ненулевое значение разрешает восстановление отсутствующего либо повреждённого индекса SHX по геометрическим записям. † |
 
 **Тип результата LMX:** `SHPHandle`.
 
@@ -2392,8 +2352,6 @@ geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_
 
 Источник: [shapefil.h:278](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L278)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPOpenLLEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L278)
 
 
@@ -2404,7 +2362,7 @@ geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nPartType` | `int` | — |
+| `nPartType` | `int` | Код типа части составной поверхности, имя которого запрашивается. † |
 
 ```c
 const char SHPAPI_CALL1 ( * ) SHPPartTypeName ( int nPartType )
@@ -2436,8 +2394,6 @@ for (int j = 0, iPart = 1; j < psShape->nVertices; j++)
 
 Источник: [shapefil.h:320](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L320) · [shpdump.c:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shpdump.c#L134)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPPartTypeName](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L320)
 
 
@@ -2449,7 +2405,7 @@ for (int j = 0, iPart = 1; j < psShape->nVertices; j++)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hSHP` | `const_SHPHandle` | Открытый набор геометрических данных Shapefile. † |
-| `iShape` | `int` | — |
+| `iShape` | `int` | Индекс читаемой геометрической записи, начиная с нуля. † |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPReadObject ( const SHPHandle hSHP , int iShape )
@@ -2491,9 +2447,9 @@ SHPClose(hSHP);
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | — |
-| `pszAccess` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszShapeFile` | `const_char_ptr` | Базовый путь файловой системы к геометрическому набору shapefile. † |
+| `pszAccess` | `const_char_ptr` | Режим файлового доступа для чтения либо изменения набора данных. † |
+| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2512,8 +2468,6 @@ geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [shapefil.h:282](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L282)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPRestoreSHX](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L282)
 
@@ -2577,9 +2531,9 @@ geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fp` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `padfBoundsMin` | `@double` | — |
-| `padfBoundsMax` | `@double` | — |
-| `pnShapeCount` | `@int` | — |
+| `padfBoundsMin` | `@double` | Минимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
+| `padfBoundsMax` | `@double` | Максимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
+| `pnShapeCount` | `@int` | Принимает число идентификаторов возможных фигур, возвращённых пространственным запросом. † |
 
 ```c
 int SHPAPI_CALL1 ( * ) SHPSearchDiskTree ( FILE * fp , double * padfBoundsMin , double * padfBoundsMax , int * pnShapeCount )
@@ -2601,10 +2555,10 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTree ( FILE * fp , double * padfBoundsMin , 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDiskTree` | `const_SHPTreeDiskHandle` | — |
-| `padfBoundsMin` | `@double` | — |
-| `padfBoundsMax` | `@double` | — |
-| `pnShapeCount` | `@int` | — |
+| `hDiskTree` | `const_SHPTreeDiskHandle` | Дескриптор открытого дискового пространственного индекса QIX. † |
+| `padfBoundsMin` | `@double` | Минимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
+| `padfBoundsMax` | `@double` | Максимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
+| `pnShapeCount` | `@int` | Принимает число идентификаторов возможных фигур, возвращённых пространственным запросом. † |
 
 ```c
 int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree , double * padfBoundsMin , double * padfBoundsMax , int * pnShapeCount )
@@ -2615,8 +2569,6 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree ,
 **Форма вызова `SHPSearchDiskTreeEx`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 Источник: [shapefil.h:389](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L389)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPSearchDiskTreeEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L389)
 
@@ -2629,7 +2581,7 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree ,
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hSHP` | `SHPHandle` | Открытый набор геометрических данных Shapefile. † |
-| `bFastMode` | `int` | — |
+| `bFastMode` | `int` | Ненулевое значение включает повторное использование внутреннего геометрического объекта при чтении. † |
 
 ```c
 void SHPAPI_CALL SHPSetFastModeReadObject ( SHPHandle hSHP , int bFastMode )
@@ -2659,7 +2611,7 @@ geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `@SHPTree` | — |
+| `hTree` | `@SHPTree` | Пространственное дерево в памяти с ограничивающими прямоугольниками и идентификаторами фигур. † |
 | `psObject` | `@SHPObject` | Геометрический объект Shapefile с вершинами и границами частей. † |
 
 **Тип результата LMX:** `int`.
@@ -2690,10 +2642,10 @@ geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `@const_SHPTree` | — |
-| `padfBoundsMin` | `@double` | — |
-| `padfBoundsMax` | `@double` | — |
-| `arg4` | `@int` | — |
+| `hTree` | `@const_SHPTree` | Пространственное дерево в памяти с ограничивающими прямоугольниками и идентификаторами фигур. † |
+| `padfBoundsMin` | `@double` | Минимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
+| `padfBoundsMax` | `@double` | Максимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
+| `arg4` | `@int` | Принимает число идентификаторов возможных фигур, возвращённых пространственным запросом. † |
 
 ```c
 int SHPAPI_CALL1 ( * ) SHPTreeFindLikelyShapes ( const SHPTree * hTree , double * padfBoundsMin , double * padfBoundsMax , int * )
@@ -2703,9 +2655,7 @@ int SHPAPI_CALL1 ( * ) SHPTreeFindLikelyShapes ( const SHPTree * hTree , double 
 
 **Форма вызова `SHPTreeFindLikelyShapes`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
-Источник: [shapefil.h:372](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [shapefil.h:372](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372) · [shptree.c:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/shapelib/shptree.c#L570)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPTreeFindLikelyShapes](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372)
 
@@ -2717,7 +2667,7 @@ int SHPAPI_CALL1 ( * ) SHPTreeFindLikelyShapes ( const SHPTree * hTree , double 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `@SHPTree` | — |
+| `hTree` | `@SHPTree` | Пространственное дерево в памяти с ограничивающими прямоугольниками и идентификаторами фигур. † |
 
 ```c
 void SHPAPI_CALL SHPTreeTrimExtraNodes ( SHPTree * hTree )
@@ -2735,8 +2685,6 @@ geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
 
 Источник: [shapefil.h:369](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L369)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPTreeTrimExtraNodes](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L369)
 
 
@@ -2747,7 +2695,7 @@ geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nSHPType` | `int` | — |
+| `nSHPType` | `int` | Код типа геометрии, например точка, ломаная, многоугольник либо составная поверхность. † |
 
 ```c
 const char SHPAPI_CALL1 ( * ) SHPTypeName ( int nSHPType )
@@ -2778,8 +2726,6 @@ printf("File Bounds: (%.*g,%.*g,%.*g,%.*g)\n"
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
 Источник: [shapefil.h:319](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L319) · [shpdump.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shpdump.c#L76)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPTypeName](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L319)
 
@@ -2820,7 +2766,7 @@ geo\shapelib\SHPWriteHeader(input_hSHP)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hSHP` | `SHPHandle` | Открытый набор геометрических данных Shapefile. † |
-| `iShape` | `int` | — |
+| `iShape` | `int` | Индекс заменяемой геометрической записи либо -1 для добавления новой. † |
 | `psObject` | `@const_SHPObject` | Геометрический объект Shapefile с вершинами и границами частей. † |
 
 **Тип результата LMX:** `int`.
@@ -2871,8 +2817,8 @@ geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `@SHPTree` | — |
-| `pszFilename` | `const_char_ptr` | — |
+| `hTree` | `@SHPTree` | Пространственное дерево в памяти с ограничивающими прямоугольниками и идентификаторами фигур. † |
+| `pszFilename` | `const_char_ptr` | Целевой путь сериализованного пространственного дерева. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2892,8 +2838,6 @@ geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
 
 Источник: [shapefil.h:365](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L365)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPWriteTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L365)
 
 
@@ -2904,9 +2848,9 @@ geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `@SHPTree` | — |
-| `pszFilename` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `hTree` | `@SHPTree` | Пространственное дерево в памяти с ограничивающими прямоугольниками и идентификаторами фигур. † |
+| `pszFilename` | `const_char_ptr` | Целевой путь сериализованного пространственного дерева. † |
+| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2925,7 +2869,5 @@ geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [shapefil.h:393](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L393)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPWriteTreeLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L393)

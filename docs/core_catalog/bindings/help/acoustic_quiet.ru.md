@@ -18,7 +18,7 @@
 | `src` | `@sample_t` | Исходные данные операции. † |
 | `src_len` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 | `dst` | `@sample_t` | Целевое хранилище результата операции. † |
-| `dest_len` | `size_t` | — |
+| `dest_len` | `size_t` | Максимальное число отсчётов, помещающихся в выходной буфер. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -48,7 +48,7 @@ audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@decoder` | — |
+| `d` | `@decoder` | Декодер аудиокадров с синхронизацией/демодуляцией, буферами отсчётов/символов, кольцом данных и статистикой приёма. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -68,8 +68,6 @@ audio\modem\quiet\decoder_max_len(input_d)
 
 Источник: [decoder.h:62](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L62)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
 
@@ -80,8 +78,8 @@ audio\modem\quiet\decoder_max_len(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `@const_decoder_options` | — |
-| `d` | `@decoder` | — |
+| `opt` | `@const_decoder_options` | Конфигурация декодирования кадров: модуляция, синхронизация и контроль ошибок. † |
+| `d` | `@decoder` | Декодер аудиокадров с синхронизацией/демодуляцией, буферами отсчётов/символов, кольцом данных и статистикой приёма. † |
 
 ```c
 static void decoder_modem_create ( const decoder_options * opt , decoder * d )
@@ -99,8 +97,6 @@ audio\modem\quiet\decoder_modem_create(input_opt input_d)
 
 Источник: [decoder.h:61](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L61)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модуляция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
 
@@ -111,8 +107,8 @@ audio\modem\quiet\decoder_modem_create(input_opt input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `@const_decoder_options` | — |
-| `d` | `@decoder` | — |
+| `opt` | `@const_decoder_options` | Конфигурация декодирования кадров: модуляция, синхронизация и контроль ошибок. † |
+| `d` | `@decoder` | Декодер аудиокадров с синхронизацией/демодуляцией, буферами отсчётов/символов, кольцом данных и статистикой приёма. † |
 
 ```c
 static void decoder_ofdm_create ( const decoder_options * opt , decoder * d )
@@ -130,8 +126,6 @@ audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
 
 Источник: [decoder.h:60](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L60)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
 
@@ -142,13 +136,13 @@ audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `header` | `@uchar` | — |
-| `header_valid` | `int` | — |
-| `payload` | `@uchar` | — |
+| `header` | `@uchar` | Байты заголовка кадра от синхронизатора; этот обработчик использует флаг достоверности, а не содержимое заголовка. † |
+| `header_valid` | `int` | Принял ли синхронизатор прочитанный заголовок. † |
+| `payload` | `@uchar` | Прочитанные полезные байты, помещаемые в очередь приложения при успешной проверке. † |
 | `payload_len` | `uint` | Длина или размер данных, на которые ссылается `payload`. † |
-| `payload_valid` | `int` | — |
-| `stats` | `framesyncstats_s` | — |
-| `dvoid` | `@` | — |
+| `payload_valid` | `int` | Прошла ли проверка полезных данных; неудачные кадры обновляют статистику ошибок. † |
+| `stats` | `framesyncstats_s` | Статистика приёма кадра, например сила сигнала, величина вектора ошибки и сдвиг несущей. † |
+| `dvoid` | `@` | Объект декодера, получаемый из контекста обработчика синхронизатора. † |
 
 **Тип результата LMX:** `int`.
 
@@ -178,7 +172,7 @@ audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payloa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `@const_demodulator_options` | — |
+| `opt` | `@const_demodulator_options` | Настройки несущей, прореживания и фильтрации для получения комплексных символов из аудио. † |
 
 **Тип результата LMX:** `@demodulator`.
 
@@ -198,8 +192,6 @@ audio\modem\quiet\demodulator_create(input_opt)
 
 Источник: [demodulator.h:5](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L5)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
 
@@ -210,7 +202,7 @@ audio\modem\quiet\demodulator_create(input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@demodulator` | — |
+| `d` | `@demodulator` | Состояние преобразования аудио в символы: генератор, фильтр прореживания и настройки демодуляции. † |
 
 ```c
 void demodulator_destroy ( demodulator * d )
@@ -228,8 +220,6 @@ audio\modem\quiet\demodulator_destroy(input_d)
 
 Источник: [demodulator.h:9](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L9)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
 
@@ -240,8 +230,8 @@ audio\modem\quiet\demodulator_destroy(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@demodulator` | — |
-| `symbols` | `@float_complex` | — |
+| `d` | `@demodulator` | Состояние преобразования аудио в символы: генератор, фильтр прореживания и настройки демодуляции. † |
+| `symbols` | `@float_complex` | Буфер восстановленных комплексных символов основной полосы. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -261,8 +251,6 @@ audio\modem\quiet\demodulator_flush(input_d input_symbols)
 
 Источник: [demodulator.h:8](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L8)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
 
@@ -273,7 +261,7 @@ audio\modem\quiet\demodulator_flush(input_d input_symbols)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@const_demodulator` | — |
+| `d` | `@const_demodulator` | Состояние преобразования аудио в символы: генератор, фильтр прореживания и настройки демодуляции. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -293,8 +281,6 @@ audio\modem\quiet\demodulator_flush_symbol_len(input_d)
 
 Источник: [demodulator.h:10](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L10)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
 
@@ -305,10 +291,10 @@ audio\modem\quiet\demodulator_flush_symbol_len(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@demodulator` | — |
-| `samples` | `@const_sample_t` | — |
-| `sample_len` | `size_t` | — |
-| `symbols` | `@float_complex` | — |
+| `d` | `@demodulator` | Состояние преобразования аудио в символы: генератор, фильтр прореживания и настройки демодуляции. † |
+| `samples` | `@const_sample_t` | Входные вещественные аудиоотсчёты для демодуляции. † |
+| `sample_len` | `size_t` | Число вещественных аудиоотсчётов. † |
+| `symbols` | `@float_complex` | Буфер восстановленных комплексных символов основной полосы. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -328,8 +314,6 @@ audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_
 
 Источник: [demodulator.h:6](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L6)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
 
@@ -340,8 +324,8 @@ audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@encoder` | — |
-| `requested_length` | `size_t` | — |
+| `e` | `@encoder` | Кодер аудиокадров с состоянием формирования кадра, буферами символов/отсчётов, очередью данных и изменением частоты отсчётов. † |
+| `requested_length` | `size_t` | Запрашиваемое число комплексных символов для буфера символов кодера. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -361,8 +345,6 @@ audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
 
 Источник: [encoder.h:56](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
 
@@ -373,7 +355,7 @@ audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@encoder` | — |
+| `e` | `@encoder` | Кодер аудиокадров с состоянием формирования кадра, буферами символов/отсчётов, очередью данных и изменением частоты отсчётов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -393,8 +375,6 @@ audio\modem\quiet\encoder_is_assembled(input_e)
 
 Источник: [encoder.h:55](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
 
@@ -405,8 +385,8 @@ audio\modem\quiet\encoder_is_assembled(input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `@const_encoder_options` | — |
-| `e` | `@encoder` | — |
+| `opt` | `@const_encoder_options` | Конфигурация кодирования кадров: модуляция, формат кадров и контроль ошибок. † |
+| `e` | `@encoder` | Кодер аудиокадров с состоянием формирования кадра, буферами символов/отсчётов, очередью данных и изменением частоты отсчётов. † |
 
 ```c
 static void encoder_modem_create ( const encoder_options * opt , encoder * e )
@@ -424,8 +404,6 @@ audio\modem\quiet\encoder_modem_create(input_opt input_e)
 
 Источник: [encoder.h:54](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модуляция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
 
@@ -436,8 +414,8 @@ audio\modem\quiet\encoder_modem_create(input_opt input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `@const_encoder_options` | — |
-| `e` | `@encoder` | — |
+| `opt` | `@const_encoder_options` | Конфигурация кодирования кадров: модуляция, формат кадров и контроль ошибок. † |
+| `e` | `@encoder` | Кодер аудиокадров с состоянием формирования кадра, буферами символов/отсчётов, очередью данных и изменением частоты отсчётов. † |
 
 ```c
 static void encoder_ofdm_create ( const encoder_options * opt , encoder * e )
@@ -455,8 +433,6 @@ audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
 
 Источник: [encoder.h:53](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
 
@@ -467,7 +443,7 @@ audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `@const_modulator_options` | — |
+| `opt` | `@const_modulator_options` | Настройки несущей, интерполяции и фильтрации для получения аудиоотсчётов из символов. † |
 
 **Тип результата LMX:** `@modulator`.
 
@@ -487,8 +463,6 @@ audio\modem\quiet\modulator_create(input_opt)
 
 Источник: [modulator.h:3](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L3)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: modulator_create](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L3)
 
 
@@ -499,7 +473,7 @@ audio\modem\quiet\modulator_create(input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@modulator` | — |
+| `m` | `@modulator` | Состояние преобразования символов в аудио: генератор, интерполяционный фильтр, фильтр постоянной составляющей и настройки модуляции. † |
 
 ```c
 void modulator_destroy ( modulator * m )
@@ -517,8 +491,6 @@ audio\modem\quiet\modulator_destroy(input_m)
 
 Источник: [modulator.h:14](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L14)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: modulator_destroy](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L14)
 
 
@@ -529,10 +501,10 @@ audio\modem\quiet\modulator_destroy(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@modulator` | — |
-| `symbols` | `@const_float_complex` | — |
-| `symbol_len` | `size_t` | — |
-| `samples` | `@sample_t` | — |
+| `m` | `@modulator` | Состояние преобразования символов в аудио: генератор, интерполяционный фильтр, фильтр постоянной составляющей и настройки модуляции. † |
+| `symbols` | `@const_float_complex` | Комплексные символы основной полосы для преобразования в вещественные аудиоотсчёты. † |
+| `symbol_len` | `size_t` | Число комплексных входных символов. † |
+| `samples` | `@sample_t` | Буфер сформированных вещественных аудиоотсчётов. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -564,8 +536,8 @@ audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_sa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@modulator` | — |
-| `samples` | `@sample_t` | — |
+| `m` | `@modulator` | Состояние преобразования символов в аудио: генератор, интерполяционный фильтр, фильтр постоянной составляющей и настройки модуляции. † |
+| `samples` | `@sample_t` | Буфер сформированных вещественных аудиоотсчётов. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -585,8 +557,6 @@ audio\modem\quiet\modulator_flush(input_m input_samples)
 
 Источник: [modulator.h:12](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L12)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: modulator_flush](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L12)
 
 
@@ -597,7 +567,7 @@ audio\modem\quiet\modulator_flush(input_m input_samples)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@modulator` | — |
+| `m` | `@modulator` | Состояние преобразования символов в аудио: генератор, интерполяционный фильтр, фильтр постоянной составляющей и настройки модуляции. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -617,8 +587,6 @@ audio\modem\quiet\modulator_flush_sample_len(input_m)
 
 Источник: [modulator.h:11](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L11)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: modulator_flush_sample_len](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L11)
 
 
@@ -629,7 +597,7 @@ audio\modem\quiet\modulator_flush_sample_len(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@modulator` | — |
+| `m` | `@modulator` | Состояние преобразования символов в аудио: генератор, интерполяционный фильтр, фильтр постоянной составляющей и настройки модуляции. † |
 
 ```c
 void modulator_reset ( modulator * m )
@@ -647,8 +615,6 @@ audio\modem\quiet\modulator_reset(input_m)
 
 Источник: [modulator.h:13](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L13)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: modulator_reset](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L13)
 
 
@@ -659,8 +625,8 @@ audio\modem\quiet\modulator_reset(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@const_modulator` | — |
-| `symbol_len` | `size_t` | — |
+| `m` | `@const_modulator` | Состояние преобразования символов в аудио: генератор, интерполяционный фильтр, фильтр постоянной составляющей и настройки модуляции. † |
+| `symbol_len` | `size_t` | Число комплексных входных символов. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -680,8 +646,6 @@ audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
 
 Источник: [modulator.h:4](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L4)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: modulator_sample_len](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L4)
 
 
@@ -692,8 +656,8 @@ audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@const_modulator` | — |
-| `sample_len` | `size_t` | — |
+| `m` | `@const_modulator` | Состояние преобразования символов в аудио: генератор, интерполяционный фильтр, фильтр постоянной составляющей и настройки модуляции. † |
+| `sample_len` | `size_t` | Число вещественных аудиоотсчётов. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -713,8 +677,6 @@ audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
 
 Источник: [modulator.h:5](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L5)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: modulator_symbol_len](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L5)
 
 
@@ -725,7 +687,7 @@ audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `@const_ofdm_options` | — |
+| `opt` | `@const_ofdm_options` | Конфигурация OFDM с размещением поднесущих, защитных и пилотных позиций. † |
 
 **Тип результата LMX:** `@uchar`.
 
@@ -744,8 +706,6 @@ audio\modem\quiet\ofdm_subcarriers_create(input_opt)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [common.h:38](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/common.h#L38)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -1204,7 +1164,7 @@ audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@quiet_decoder` | — |
+| `d` | `@quiet_decoder` | Декодер аудиокадров с синхронизацией/демодуляцией, буферами отсчётов/символов, кольцом данных и статистикой приёма. † |
 
 **Тип результата LMX:** `@const_quiet_decoder_frame_stats`.
 
@@ -1223,8 +1183,6 @@ audio\modem\quiet\quiet_decoder_recv_stats(input_d)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [quiet.h:1108](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1108)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: quiet_decoder_recv_stats](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1108)
 
@@ -1298,9 +1256,9 @@ audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@quiet_decoder` | — |
-| `sec` | `time_t` | — |
-| `nano` | `long` | — |
+| `d` | `@quiet_decoder` | Декодер аудиокадров с синхронизацией/демодуляцией, буферами отсчётов/символов, кольцом данных и статистикой приёма. † |
+| `sec` | `time_t` | Секундная часть запрошенного времени ожидания; действует только с блокирующей реализацией кольца. † |
+| `nano` | `long` | Наносекундная часть запрошенного времени ожидания; действует только с блокирующей реализацией кольца. † |
 
 ```c
 void quiet_decoder_set_stats_blocking ( quiet_decoder * d , time_t sec , long nano )
@@ -1318,8 +1276,6 @@ audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
 
 Источник: [quiet.h:1133](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1133)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: quiet_decoder_set_stats_blocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1133)
 
 
@@ -1330,7 +1286,7 @@ audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@quiet_decoder` | — |
+| `d` | `@quiet_decoder` | Декодер аудиокадров с синхронизацией/демодуляцией, буферами отсчётов/символов, кольцом данных и статистикой приёма. † |
 
 ```c
 void quiet_decoder_set_stats_nonblocking ( quiet_decoder * d )
@@ -1347,8 +1303,6 @@ audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [quiet.h:1135](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1135)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: quiet_decoder_set_stats_nonblocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1135)
 
@@ -1653,8 +1607,8 @@ audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@quiet_encoder` | — |
-| `data_len` | `size_t` | — |
+| `e` | `@quiet_encoder` | Кодер аудиокадров с состоянием формирования кадра, буферами символов/отсчётов, очередью данных и изменением частоты отсчётов. † |
+| `data_len` | `size_t` | Длина полезных данных в байтах для оценки числа выдаваемых аудиоотсчётов. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1673,8 +1627,6 @@ audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [encoder.h:57](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L57)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -1960,7 +1912,7 @@ audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `quiet_error` | — |
+| `err` | `quiet_error` | Перечисление ошибки Quiet для сохранения текущего состояния ошибки. † |
 
 ```c
 void quiet_set_last_error ( quiet_error err )
@@ -1978,8 +1930,6 @@ audio\modem\quiet\quiet_set_last_error(input_err)
 
 Источник: [error.h:7](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/error.h#L7)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
 
@@ -1990,8 +1940,8 @@ audio\modem\quiet\quiet_set_last_error(input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
-| `len` | `size_t` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
+| `len` | `size_t` | Число байтов для потребления, чтения, записи либо резервирования частичной записи. † |
 
 ```c
 void ring_advance_reader ( ring * r , size_t len )
@@ -2021,9 +1971,9 @@ audio\modem\quiet\ring_advance_reader(input_r input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@const_ring` | — |
-| `p` | `@uint8_t` | — |
-| `adv` | `size_t` | — |
+| `r` | `@const_ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
+| `p` | `@uint8_t` | Текущая позиция байта для продвижения с обходом границы кольца. † |
+| `adv` | `size_t` | Число байтов продвижения по кольцевому буферу. † |
 
 **Тип результата LMX:** `@uint8_t`.
 
@@ -2043,8 +1993,6 @@ audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
 
 Источник: [ring.h:17](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: ring_calculate_advance](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L17)
 
 
@@ -2055,9 +2003,9 @@ audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@const_ring` | — |
-| `src` | `const_uint8_t_ptr` | — |
-| `dst` | `const_uint8_t_ptr` | — |
+| `r` | `@const_ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
+| `src` | `const_uint8_t_ptr` | Начальная позиция байта для расстояния вперёд по кольцу. † |
+| `dst` | `const_uint8_t_ptr` | Конечная позиция байта для расстояния вперёд по кольцу. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2077,8 +2025,6 @@ audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
 
 Источник: [ring.h:16](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L16)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: ring_calculate_distance](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L16)
 
 
@@ -2089,7 +2035,7 @@ audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
 
 ```c
 void ring_close ( ring * r )
@@ -2119,7 +2065,7 @@ audio\modem\quiet\ring_close(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `size_t` | — |
+| `length` | `size_t` | Вместимость кольцевого байтового буфера. † |
 
 **Тип результата LMX:** `@ring`.
 
@@ -2139,8 +2085,6 @@ audio\modem\quiet\ring_create(input_length)
 
 Источник: [ring.h:14](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L14)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: ring_create](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L14)
 
 
@@ -2151,7 +2095,7 @@ audio\modem\quiet\ring_create(input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
 
 ```c
 void ring_destroy ( ring * r )
@@ -2181,7 +2125,7 @@ audio\modem\quiet\ring_destroy(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2213,9 +2157,9 @@ audio\modem\quiet\ring_is_closed(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Число байтов для потребления, чтения, записи либо резервирования частичной записи. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -2247,7 +2191,7 @@ audio\modem\quiet\ring_read(input_r input_dst input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
 
 ```c
 void ring_reader_lock ( ring * r )
@@ -2277,7 +2221,7 @@ audio\modem\quiet\ring_reader_lock(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
 
 ```c
 void ring_reader_unlock ( ring * r )
@@ -2295,8 +2239,6 @@ audio\modem\quiet\ring_reader_unlock(input_r)
 
 Источник: [ring.h:38](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L38)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: ring_reader_unlock](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L38)
 
 
@@ -2307,9 +2249,9 @@ audio\modem\quiet\ring_reader_unlock(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
-| `sec` | `time_t` | — |
-| `nano` | `long` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
+| `sec` | `time_t` | Секундная часть запрошенного времени ожидания; действует только с блокирующей реализацией кольца. † |
+| `nano` | `long` | Наносекундная часть запрошенного времени ожидания; действует только с блокирующей реализацией кольца. † |
 
 ```c
 void ring_set_reader_blocking ( ring * r , time_t sec , long nano )
@@ -2339,7 +2281,7 @@ audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
 
 ```c
 void ring_set_reader_nonblocking ( ring * r )
@@ -2369,9 +2311,9 @@ audio\modem\quiet\ring_set_reader_nonblocking(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
-| `sec` | `time_t` | — |
-| `nano` | `long` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
+| `sec` | `time_t` | Секундная часть запрошенного времени ожидания; действует только с блокирующей реализацией кольца. † |
+| `nano` | `long` | Наносекундная часть запрошенного времени ожидания; действует только с блокирующей реализацией кольца. † |
 
 ```c
 void ring_set_writer_blocking ( ring * r , time_t sec , long nano )
@@ -2401,7 +2343,7 @@ audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
 
 ```c
 void ring_set_writer_nonblocking ( ring * r )
@@ -2431,9 +2373,9 @@ audio\modem\quiet\ring_set_writer_nonblocking(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
-| `buf` | `const_void_ptr` | — |
-| `len` | `size_t` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
+| `buf` | `const_void_ptr` | Исходные байты для копирования в кольцевой буфер. † |
+| `len` | `size_t` | Число байтов для потребления, чтения, записи либо резервирования частичной записи. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -2465,9 +2407,9 @@ audio\modem\quiet\ring_write(input_r input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
-| `buf` | `const_void_ptr` | — |
-| `len` | `size_t` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
+| `buf` | `const_void_ptr` | Исходные байты для копирования в кольцевой буфер. † |
+| `len` | `size_t` | Число байтов для потребления, чтения, записи либо резервирования частичной записи. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -2487,8 +2429,6 @@ audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
 
 Источник: [ring.h:25](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L25)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: ring_write_partial](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L25)
 
 
@@ -2499,7 +2439,7 @@ audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -2519,8 +2459,6 @@ audio\modem\quiet\ring_write_partial_commit(input_r)
 
 Источник: [ring.h:26](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: ring_write_partial_commit](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L26)
 
 
@@ -2531,8 +2469,8 @@ audio\modem\quiet\ring_write_partial_commit(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
-| `len` | `size_t` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
+| `len` | `size_t` | Число байтов для потребления, чтения, записи либо резервирования частичной записи. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -2564,7 +2502,7 @@ audio\modem\quiet\ring_write_partial_init(input_r input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
 
 ```c
 void ring_writer_lock ( ring * r )
@@ -2594,7 +2532,7 @@ audio\modem\quiet\ring_writer_lock(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Состояние кольцевого буфера байтов: границы памяти, позиции чтения/записи, закрытие и незавершённая запись. † |
 
 ```c
 void ring_writer_unlock ( ring * r )
@@ -2611,7 +2549,5 @@ audio\modem\quiet\ring_writer_unlock(input_r)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ring.h:36](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L36)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: ring_writer_unlock](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L36)

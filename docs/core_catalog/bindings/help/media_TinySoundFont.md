@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tml_message` | — |
+| `f` | `@tml_message` | First message of the linked list of loaded MIDI events, with event timing and channel data. † |
 
 **LMX result type:** `TMLDEF_void`.
 
@@ -47,7 +47,7 @@ Source: [tml.h:140](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `first_message` | `@tml_message` | — |
+| `first_message` | `@tml_message` | First message of the linked list of loaded MIDI events, with event timing and channel data. † |
 | `used_channels` | `@int` | Will be set to how many channels play notes |
 | `used_programs` | `@int` | Will be set to how many different programs are used |
 | `total_notes` | `@int` | Will be set to the total number of note on messages |
@@ -84,7 +84,7 @@ Source: [tml.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `set_tempo_message` | `@tml_message` | — |
+| `set_tempo_message` | `@tml_message` | MIDI tempo-change message whose tempo is read in microseconds per quarter note. † |
 
 **LMX result type:** `TMLDEF_int`.
 
@@ -116,7 +116,7 @@ Source: [tml.h:137](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@struct_tml_stream` | — |
+| `stream` | `@struct_tml_stream` | MIDI input stream containing a byte-read callback and its custom context. † |
 
 **LMX result type:** `@TMLDEF_tml_message`.
 
@@ -180,8 +180,8 @@ Source: [tml.h:120](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `int` | — |
+| `buffer` | `const_void_ptr` | Memory containing an encoded MIDI file. † |
+| `size` | `int` | Number of bytes available in the input file buffer. † |
 
 **LMX result type:** `@TMLDEF_tml_message`.
 
@@ -213,7 +213,7 @@ Source: [tml.h:124](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@struct_tsf_stream` | — |
+| `stream` | `@struct_tsf_stream` | Input stream with custom context and callbacks for reading bytes and skipping forward. † |
 
 **LMX result type:** `@TMLDEF_tml_message`.
 
@@ -232,8 +232,6 @@ audio\TinySoundFont\tml_load_tsf_stream(input_stream)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tml.h:158](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L158)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
@@ -278,8 +276,8 @@ Source: [tsf.h:186](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@const_tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `bank` | `int` | — |
-| `preset_number` | `int` | — |
+| `bank` | `int` | SoundFont instrument-bank number used to select a preset. † |
+| `preset_number` | `int` | Preset number within the selected SoundFont bank. † |
 
 **LMX result type:** `@TSFDEF_const_char`.
 
@@ -312,9 +310,9 @@ Source: [tsf.h:113](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `bank` | `int` | — |
-| `preset_number` | `int` | — |
-| `key` | `int` | — |
+| `bank` | `int` | SoundFont instrument-bank number used to select a preset. † |
+| `preset_number` | `int` | Preset number within the selected SoundFont bank. † |
+| `key` | `int` | MIDI note number from 0 to 127; 60 denotes middle C. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -345,10 +343,10 @@ Source: [tsf.h:181](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `bank` | `int` | — |
-| `preset_number` | `int` | — |
-| `key` | `int` | — |
-| `vel` | `float` | — |
+| `bank` | `int` | SoundFont instrument-bank number used to select a preset. † |
+| `preset_number` | `int` | Preset number within the selected SoundFont bank. † |
+| `key` | `int` | MIDI note number from 0 to 127; 60 denotes middle C. † |
+| `vel` | `float` | Normalized note velocity from 0 to 1; zero requests note-off. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -379,7 +377,7 @@ Source: [tsf.h:176](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
 
 **LMX result type:** `TSFDEF_float`.
 
@@ -410,7 +408,7 @@ Source: [tsf.h:241](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
 
 **LMX result type:** `TSFDEF_float`.
 
@@ -441,7 +439,7 @@ Source: [tsf.h:244](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -472,7 +470,7 @@ Source: [tsf.h:243](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -503,7 +501,7 @@ Source: [tsf.h:239](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -536,7 +534,7 @@ Source: [tsf.h:237](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -567,7 +565,7 @@ Source: [tsf.h:240](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
 
 **LMX result type:** `TSFDEF_float`.
 
@@ -598,7 +596,7 @@ Source: [tsf.h:245](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
 
 **LMX result type:** `TSFDEF_float`.
 
@@ -629,9 +627,9 @@ Source: [tsf.h:242](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
-| `controller` | `int` | — |
-| `control_value` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
+| `controller` | `int` | MIDI Control Change controller number, selecting the channel control to update. † |
+| `control_value` | `int` | Value carried by the MIDI Control Change message for the selected controller. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -662,8 +660,8 @@ Source: [tsf.h:235](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
-| `key` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
+| `key` | `int` | MIDI note number from 0 to 127; 60 denotes middle C. † |
 
 **LMX result type:** `TSFDEF_void`.
 
@@ -694,7 +692,7 @@ Source: [tsf.h:229](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
 
 **LMX result type:** `TSFDEF_void`.
 
@@ -760,8 +758,8 @@ Source: [tsf.h:223](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
-| `bank` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
+| `bank` | `int` | SoundFont instrument-bank number used to select a preset. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -792,9 +790,9 @@ Source: [tsf.h:214](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
-| `bank` | `int` | — |
-| `preset_number` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
+| `bank` | `int` | SoundFont instrument-bank number used to select a preset. † |
+| `preset_number` | `int` | Preset number within the selected SoundFont bank. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -825,8 +823,8 @@ Source: [tsf.h:215](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
-| `pan` | `float` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
+| `pan` | `float` | Stereo pan: 0 is left, 1 is right, and 0.5 is the centre. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -857,8 +855,8 @@ Source: [tsf.h:216](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
-| `pitch_range` | `float` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
+| `pitch_range` | `float` | Pitch-wheel excursion in semitones in either direction from the centre. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -889,8 +887,8 @@ Source: [tsf.h:219](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
-| `pitch_wheel` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
+| `pitch_wheel` | `int` | Pitch-wheel position from 0 to 16383; 8192 is the unshifted centre. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -955,9 +953,9 @@ Source: [tsf.h:198](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
-| `preset_number` | `int` | — |
-| `CPP_DEFAULT0` | `int_flag_mididrums` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
+| `preset_number` | `int` | Preset number within the selected SoundFont bank. † |
+| `CPP_DEFAULT0` | `int_flag_mididrums` | Drum-channel flag: zero selects ordinary instrument rules; nonzero applies MIDI percussion-channel preset rules. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -988,8 +986,8 @@ Source: [tsf.h:213](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
-| `flag_sustain` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
+| `flag_sustain` | `int` | Nonzero enables the sustain pedal; zero releases sustained notes and disables sustain. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -1020,8 +1018,8 @@ Source: [tsf.h:221](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
-| `tuning` | `float` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
+| `tuning` | `float` | Channel tuning shift in semitones relative to the standard tuning. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -1052,8 +1050,8 @@ Source: [tsf.h:220](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
-| `volume` | `float` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
+| `volume` | `float` | Linear channel-volume multiplier; 1 is the unattenuated level. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -1084,7 +1082,7 @@ Source: [tsf.h:217](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `channel` | `int` | — |
+| `channel` | `int` | Synthesizer channel selecting its current preset, controllers and active notes. † |
 
 **LMX result type:** `TSFDEF_void`.
 
@@ -1211,8 +1209,8 @@ Source: [tsf.h:107](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@const_tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `bank` | `int` | — |
-| `preset_number` | `int` | — |
+| `bank` | `int` | SoundFont instrument-bank number used to select a preset. † |
+| `preset_number` | `int` | Preset number within the selected SoundFont bank. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -1245,7 +1243,7 @@ Source: [tsf.h:104](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@const_tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `preset_index` | `int` | — |
+| `preset_index` | `int` | Zero-based index in the loaded SoundFont's preset array. † |
 
 **LMX result type:** `@TSFDEF_const_char`.
 
@@ -1277,7 +1275,7 @@ Source: [tsf.h:110](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@struct_tsf_stream` | — |
+| `stream` | `@struct_tsf_stream` | Input stream with custom context and callbacks for reading bytes and skipping forward. † |
 
 **LMX result type:** `@TSFDEF_tsf`.
 
@@ -1341,8 +1339,8 @@ Source: [tsf.h:69](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `int` | — |
+| `buffer` | `const_void_ptr` | Memory containing a SoundFont SF2 bank. † |
+| `size` | `int` | Number of bytes available in the input file buffer. † |
 
 **LMX result type:** `@TSFDEF_tsf`.
 
@@ -1375,8 +1373,8 @@ Source: [tsf.h:73](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `preset_index` | `int` | — |
-| `key` | `int` | — |
+| `preset_index` | `int` | Zero-based index in the loaded SoundFont's preset array. † |
+| `key` | `int` | MIDI note number from 0 to 127; 60 denotes middle C. † |
 
 **LMX result type:** `TSFDEF_void`.
 
@@ -1476,9 +1474,9 @@ Source: [tsf.h:167](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
-| `buffer` | `@float` | — |
-| `samples` | `int` | — |
-| `CPP_DEFAULT0` | `int_flag_mixing` | — |
+| `buffer` | `@float` | Output floating-point sample buffer, with space for samples multiplied by the output channel count. † |
+| `samples` | `int` | Number of output sample positions per channel to synthesize; stereo requires twice as many scalar buffer elements. † |
+| `CPP_DEFAULT0` | `int_flag_mixing` | Mixing flag: zero clears the output buffer before rendering; nonzero adds audio to its existing contents. † |
 
 **LMX result type:** `TSFDEF_void`.
 
@@ -1511,7 +1509,7 @@ Source: [tsf.h:196](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `buffer` | `@short` | target buffer of size samples * output_channels * sizeof(type) |
 | `samples` | `int` | number of samples to render |
-| `CPP_DEFAULT0` | `int_flag_mixing` | — |
+| `CPP_DEFAULT0` | `int_flag_mixing` | Mixing flag: zero clears the output buffer before rendering; nonzero adds audio to its existing contents. † |
 
 **LMX result type:** `TSFDEF_void`.
 
@@ -1611,7 +1609,7 @@ Source: [tsf.h:160](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 | `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `outputmode` | `enum_TSFOutputMode` | if mono or stereo and how stereo channel data is ordered |
 | `samplerate` | `int` | the number of samples per second (output frequency) |
-| `CPP_DEFAULT0` | `float_global_gain_db` | — |
+| `CPP_DEFAULT0` | `float_global_gain_db` | Global output gain in decibels: positive values amplify and negative values attenuate. † |
 
 **LMX result type:** `TSFDEF_void`.
 

@@ -15,11 +15,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_fix16_t` | — |
-| `a_stride` | `uint_fast8_t` | — |
-| `b` | `@const_fix16_t` | — |
-| `b_stride` | `uint_fast8_t` | — |
-| `n` | `uint_fast8_t` | — |
+| `a` | `@const_fix16_t` | Strided fixed-point vector used in the dot product or norm. † |
+| `a_stride` | `uint_fast8_t` | Step between consecutive elements of the corresponding vector, measured in fix16_t elements. † |
+| `b` | `@const_fix16_t` | Strided fixed-point vector used in the dot product or norm. † |
+| `b_stride` | `uint_fast8_t` | Step between consecutive elements of the corresponding vector, measured in fix16_t elements. † |
+| `n` | `uint_fast8_t` | Number of vector elements included in the dot product or norm. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -51,9 +51,9 @@ Source: [fixarray.h:8](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_fix16_t` | — |
-| `a_stride` | `uint_fast8_t` | — |
-| `n` | `uint_fast8_t` | — |
+| `a` | `@const_fix16_t` | Strided fixed-point vector used in the dot product or norm. † |
+| `a_stride` | `uint_fast8_t` | Step between consecutive elements of the corresponding vector, measured in fix16_t elements. † |
+| `n` | `uint_fast8_t` | Number of vector elements included in the dot product or norm. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -87,11 +87,11 @@ Source: [fixarray.c:120](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@` | — |
-| `a` | `@@` | — |
-| `b` | `@@` | — |
-| `tmp` | `@` | — |
-| `size` | `uint` | — |
+| `dest` | `@` | Destination address against which source aliasing is checked. † |
+| `a` | `@@` | Address of a source pointer; it is redirected to tmp if it aliases dest. † |
+| `b` | `@@` | Address of a source pointer; it is redirected to tmp if it aliases dest. † |
+| `tmp` | `@` | Temporary storage receiving a copy of an aliased source object. † |
+| `size` | `uint` | Number of bytes copied when a source object aliases the destination. † |
 
 ```c
 void fa16_unalias ( void * dest , void * * a , void * * b , void * tmp , unsigned size )
@@ -121,9 +121,9 @@ Source: [fixarray.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `a` | `@const_mf16` | — |
-| `b` | `@const_mf16` | — |
+| `dest` | `@mf16` | Destination receiving the componentwise sum in fixed-point representation. † |
+| `a` | `@const_mf16` | Left source matrix in the ordered matrix operation. † |
+| `b` | `@const_mf16` | Right source matrix in the ordered matrix operation. † |
 
 ```c
 void mf16_add ( mf16 * dest , const mf16 * a , const mf16 * b )
@@ -153,8 +153,8 @@ Source: [fixmatrix.h:80](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `matrix` | `@const_mf16` | — |
+| `dest` | `@mf16` | Destination receiving the lower triangular Cholesky factor L with L times transpose(L) equal to matrix in fixed-point representation. † |
+| `matrix` | `@const_mf16` | Symmetric positive-definite matrix A; its lower triangle is used to compute the Cholesky factor. † |
 
 ```c
 void mf16_cholesky ( mf16 * dest , const mf16 * matrix )
@@ -201,9 +201,9 @@ Source: [fixmatrix.c:406](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `matrix` | `@const_mf16` | — |
-| `scalar` | `fix16_t` | — |
+| `dest` | `@mf16` | Destination receiving the input divided by the scalar in fixed-point representation. † |
+| `matrix` | `@const_mf16` | Source fixed-point matrix read by the transpose or scalar operation. † |
+| `scalar` | `fix16_t` | Fixed-point scalar multiplying or dividing every matrix element. † |
 
 ```c
 void mf16_div_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
@@ -221,8 +221,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fixmatrix.h:91](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L91)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix: mf16_div_s](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L91)
 
 
@@ -233,8 +231,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `value` | `fix16_t` | — |
+| `dest` | `@mf16` | Matrix whose row and column counts are already set; its values and error flags are initialized by this call. † |
+| `value` | `fix16_t` | Fixed-point value written to every element, or only the diagonal for fill_diagonal. † |
 
 ```c
 void mf16_fill ( mf16 * dest , fix16_t value )
@@ -270,8 +268,8 @@ Source: [fixmatrix.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `value` | `fix16_t` | — |
+| `dest` | `@mf16` | Matrix whose row and column counts are already set; its values and error flags are initialized by this call. † |
+| `value` | `fix16_t` | Fixed-point value written to every element, or only the diagonal for fill_diagonal. † |
 
 ```c
 void mf16_fill_diagonal ( mf16 * dest , fix16_t value )
@@ -301,8 +299,8 @@ Source: [fixmatrix.h:68](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `matrix` | `@const_mf16` | — |
+| `dest` | `@mf16` | Destination receiving the inverse of A given the lower triangular factor L where A = L times transpose(L) in fixed-point representation. † |
+| `matrix` | `@const_mf16` | Lower triangular factor L, as produced by Cholesky decomposition of A = L times transpose(L). † |
 
 ```c
 void mf16_invert_lt ( mf16 * dest , const mf16 * matrix )
@@ -346,9 +344,9 @@ Source: [fixmatrix.c:484](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `a` | `@const_mf16` | — |
-| `b` | `@const_mf16` | — |
+| `dest` | `@mf16` | Destination receiving the ordered product in fixed-point representation. † |
+| `a` | `@const_mf16` | Left source matrix in the ordered matrix operation. † |
+| `b` | `@const_mf16` | Right source matrix in the ordered matrix operation. † |
 
 ```c
 void mf16_mul ( mf16 * dest , const mf16 * a , const mf16 * b )
@@ -382,9 +380,9 @@ Source: [fixmatrix.c:35](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `at` | `@const_mf16` | — |
-| `b` | `@const_mf16` | — |
+| `dest` | `@mf16` | Destination receiving the transpose(at) multiplied by b in fixed-point representation. † |
+| `at` | `@const_mf16` | Matrix transposed before multiplication by b. † |
+| `b` | `@const_mf16` | Right source matrix in the ordered matrix operation. † |
 
 ```c
 void mf16_mul_at ( mf16 * dest , const mf16 * at , const mf16 * b )
@@ -414,9 +412,9 @@ Source: [fixmatrix.c:70](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `a` | `@const_mf16` | — |
-| `bt` | `@const_mf16` | — |
+| `dest` | `@mf16` | Destination receiving the a multiplied by transpose(bt) in fixed-point representation. † |
+| `a` | `@const_mf16` | Left source matrix in the ordered matrix operation. † |
+| `bt` | `@const_mf16` | Matrix transposed before left multiplication by a. † |
 
 ```c
 void mf16_mul_bt ( mf16 * dest , const mf16 * a , const mf16 * bt )
@@ -446,9 +444,9 @@ Source: [fixmatrix.h:77](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `matrix` | `@const_mf16` | — |
-| `scalar` | `fix16_t` | — |
+| `dest` | `@mf16` | Destination receiving the input multiplied by the scalar in fixed-point representation. † |
+| `matrix` | `@const_mf16` | Source fixed-point matrix read by the transpose or scalar operation. † |
+| `scalar` | `fix16_t` | Fixed-point scalar multiplying or dividing every matrix element. † |
 
 ```c
 void mf16_mul_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
@@ -478,10 +476,10 @@ Source: [fixmatrix.h:88](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@mf16` | — |
-| `r` | `@mf16` | — |
-| `matrix` | `@const_mf16` | — |
-| `reorthogonalize` | `int` | — |
+| `q` | `@mf16` | Output orthogonal factor Q of the QR decomposition. † |
+| `r` | `@mf16` | Output upper triangular factor R of the QR decomposition. † |
+| `matrix` | `@const_mf16` | Input matrix A to factor as Q times R. † |
+| `reorthogonalize` | `int` | Number of additional orthogonalization iterations used to improve numerical accuracy. † |
 
 ```c
 void mf16_qr_decomposition ( mf16 * q , mf16 * r , const mf16 * matrix , int reorthogonalize )
@@ -529,10 +527,10 @@ Source: [fixmatrix.h:93](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `q` | `@const_mf16` | — |
-| `r` | `@const_mf16` | — |
-| `matrix` | `@const_mf16` | — |
+| `dest` | `@mf16` | Solution x, or the least-squares solution for an overdetermined system. † |
+| `q` | `@const_mf16` | Previously computed Q or R factor of the coefficient matrix A. † |
+| `r` | `@const_mf16` | Previously computed Q or R factor of the coefficient matrix A. † |
+| `matrix` | `@const_mf16` | Right-hand side b of A*x=b; multiple columns describe independent right-hand sides. † |
 
 ```c
 void mf16_solve ( mf16 * dest , const mf16 * q , const mf16 * r , const mf16 * matrix )
@@ -562,9 +560,9 @@ Source: [fixmatrix.h:114](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `a` | `@const_mf16` | — |
-| `b` | `@const_mf16` | — |
+| `dest` | `@mf16` | Destination receiving the ordered componentwise difference in fixed-point representation. † |
+| `a` | `@const_mf16` | Left source matrix in the ordered matrix operation. † |
+| `b` | `@const_mf16` | Right source matrix in the ordered matrix operation. † |
 
 ```c
 void mf16_sub ( mf16 * dest , const mf16 * a , const mf16 * b )
@@ -582,8 +580,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fixmatrix.h:82](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix: mf16_sub](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L82)
 
 
@@ -594,8 +590,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `matrix` | `@const_mf16` | — |
+| `dest` | `@mf16` | Destination receiving the transposed matrix in fixed-point representation. † |
+| `matrix` | `@const_mf16` | Source fixed-point matrix read by the transpose or scalar operation. † |
 
 ```c
 void mf16_transpose ( mf16 * dest , const mf16 * matrix )
@@ -630,9 +626,9 @@ Source: [fixmatrix.c:172](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@FILE` | C file stream used by the operation. † |
-| `value` | `fix16_t` | — |
-| `width` | `uint_fast8_t` | — |
-| `decimals` | `uint_fast8_t` | — |
+| `value` | `fix16_t` | Fixed-point number to print as decimal text. † |
+| `width` | `uint_fast8_t` | Requested output field width. † |
+| `decimals` | `uint_fast8_t` | Number of fractional decimal places to print. † |
 
 ```c
 void print_fix16_t ( FILE * stream , fix16_t value , uint_fast8_t width , uint_fast8_t decimals )
@@ -663,7 +659,7 @@ Source: [fixstring.h:13](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@FILE` | C file stream used by the operation. † |
-| `matrix` | `@const_mf16` | — |
+| `matrix` | `@const_mf16` | Fixed-point matrix, quaternion or vector whose numerical components are printed. † |
 
 ```c
 void print_mf16 ( FILE * stream , const mf16 * matrix )
@@ -692,7 +688,7 @@ Source: [fixstring.h:16](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@FILE` | C file stream used by the operation. † |
-| `quat` | `@const_qf16` | — |
+| `quat` | `@const_qf16` | Fixed-point matrix, quaternion or vector whose numerical components are printed. † |
 
 ```c
 void print_qf16 ( FILE * stream , const qf16 * quat )
@@ -721,7 +717,7 @@ Source: [fixstring.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@FILE` | C file stream used by the operation. † |
-| `vector` | `@const_v2d` | — |
+| `vector` | `@const_v2d` | Fixed-point matrix, quaternion or vector whose numerical components are printed. † |
 
 ```c
 void print_v2d ( FILE * stream , const v2d * vector )
@@ -750,7 +746,7 @@ Source: [fixstring.h:19](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@FILE` | C file stream used by the operation. † |
-| `vector` | `@const_v3d` | — |
+| `vector` | `@const_v3d` | Fixed-point matrix, quaternion or vector whose numerical components are printed. † |
 
 ```c
 void print_v3d ( FILE * stream , const v3d * vector )
@@ -778,9 +774,9 @@ Source: [fixstring.h:18](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
-| `r` | `@const_qf16` | — |
+| `dest` | `@qf16` | Destination receiving the componentwise sum in fixed-point representation. † |
+| `q` | `@const_qf16` | Quaternion operand of the ordered q/r arithmetic operation, with fixed-point real and i,j,k components. † |
+| `r` | `@const_qf16` | Quaternion operand of the ordered q/r arithmetic operation, with fixed-point real and i,j,k components. † |
 
 ```c
 void qf16_add ( qf16 * dest , const qf16 * q , const qf16 * r )
@@ -810,10 +806,10 @@ Source: [fixquat.h:23](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q1` | `@const_qf16` | — |
-| `q2` | `@const_qf16` | — |
-| `weight` | `fix16_t` | — |
+| `dest` | `@qf16` | Destination receiving the attitude-weighted average of q1 and q2 in fixed-point representation. † |
+| `q1` | `@const_qf16` | First or second orientation quaternion to average. † |
+| `q2` | `@const_qf16` | First or second orientation quaternion to average. † |
+| `weight` | `fix16_t` | Weight of q1; q2 receives the complementary weight one minus weight. † |
 
 ```c
 void qf16_avg ( qf16 * dest , const qf16 * q1 , const qf16 * q2 , fix16_t weight )
@@ -846,8 +842,8 @@ Source: [fixquat.c:87](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
+| `dest` | `@qf16` | Destination receiving the quaternion conjugate in fixed-point representation. † |
+| `q` | `@const_qf16` | Input quaternion with fixed-point real component a and imaginary components b,c,d. † |
 
 ```c
 void qf16_conj ( qf16 * dest , const qf16 * q )
@@ -877,9 +873,9 @@ Source: [fixquat.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
-| `s` | `fix16_t` | — |
+| `dest` | `@qf16` | Destination receiving the input divided by the scalar in fixed-point representation. † |
+| `q` | `@const_qf16` | Input quaternion with fixed-point real component a and imaginary components b,c,d. † |
+| `s` | `fix16_t` | Fixed-point scalar used to multiply or divide every quaternion component. † |
 
 ```c
 void qf16_div_s ( qf16 * dest , const qf16 * q , fix16_t s )
@@ -909,8 +905,8 @@ Source: [fixquat.c:42](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@const_qf16` | — |
-| `r` | `@const_qf16` | — |
+| `q` | `@const_qf16` | Quaternion operand of the ordered q/r arithmetic operation, with fixed-point real and i,j,k components. † |
+| `r` | `@const_qf16` | Quaternion operand of the ordered q/r arithmetic operation, with fixed-point real and i,j,k components. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -942,9 +938,9 @@ Source: [fixquat.h:32](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `axis` | `@const_v3d` | — |
-| `angle` | `fix16_t` | — |
+| `dest` | `@qf16` | Destination receiving the unit quaternion for the supplied axis and angle in fixed-point representation. † |
+| `axis` | `@const_v3d` | Unit-length rotation axis. † |
+| `angle` | `fix16_t` | Rotation angle in radians represented in fixed point. † |
 
 ```c
 void qf16_from_axis_angle ( qf16 * dest , const v3d * axis , fix16_t angle )
@@ -974,9 +970,9 @@ Source: [fixquat.h:48](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@qf16` | — |
-| `v` | `@const_v3d` | — |
-| `a` | `fix16_t` | — |
+| `q` | `@qf16` | Destination quaternion combining scalar a and vector v. † |
+| `v` | `@const_v3d` | Vector providing the three imaginary quaternion components. † |
+| `a` | `fix16_t` | Real quaternion component, supplied separately from the vector part. † |
 
 ```c
 static inline void qf16_from_v3d ( qf16 * q , const v3d * v , fix16_t a )
@@ -994,8 +990,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fixquat.h:58](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L58)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix: qf16_from_v3d](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L58)
 
 
@@ -1006,9 +1000,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
-| `r` | `@const_qf16` | — |
+| `dest` | `@qf16` | Destination receiving the ordered product in fixed-point representation. † |
+| `q` | `@const_qf16` | Quaternion operand of the ordered q/r arithmetic operation, with fixed-point real and i,j,k components. † |
+| `r` | `@const_qf16` | Quaternion operand of the ordered q/r arithmetic operation, with fixed-point real and i,j,k components. † |
 
 ```c
 void qf16_mul ( qf16 * dest , const qf16 * q , const qf16 * r )
@@ -1040,9 +1034,9 @@ Source: [fixquat.c:13](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
-| `s` | `fix16_t` | — |
+| `dest` | `@qf16` | Destination receiving the input multiplied by the scalar in fixed-point representation. † |
+| `q` | `@const_qf16` | Input quaternion with fixed-point real component a and imaginary components b,c,d. † |
+| `s` | `fix16_t` | Fixed-point scalar used to multiply or divide every quaternion component. † |
 
 ```c
 void qf16_mul_s ( qf16 * dest , const qf16 * q , fix16_t s )
@@ -1072,7 +1066,7 @@ Source: [fixquat.c:33](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@const_qf16` | — |
+| `q` | `@const_qf16` | Input quaternion with fixed-point real component a and imaginary components b,c,d. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1104,8 +1098,8 @@ Source: [fixquat.c:56](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
+| `dest` | `@qf16` | Destination receiving the unit-length input direction in fixed-point representation. † |
+| `q` | `@const_qf16` | Input quaternion with fixed-point real component a and imaginary components b,c,d. † |
 
 ```c
 void qf16_normalize ( qf16 * dest , const qf16 * q )
@@ -1135,9 +1129,9 @@ Source: [fixquat.c:62](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@qf16` | — |
-| `q` | `@const_qf16` | — |
-| `power` | `fix16_t` | — |
+| `dest` | `@qf16` | Destination receiving the quaternion raised to power in fixed-point representation. † |
+| `q` | `@const_qf16` | Input quaternion with fixed-point real component a and imaginary components b,c,d. † |
+| `power` | `fix16_t` | Exponent applied to the input quaternion. † |
 
 ```c
 void qf16_pow ( qf16 * dest , const qf16 * q , fix16_t power )
@@ -1169,9 +1163,9 @@ Source: [fixquat.c:68](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `q` | `@const_qf16` | — |
-| `v` | `@const_v3d` | — |
+| `dest` | `@v3d` | Destination receiving the rotated vector in fixed-point representation. † |
+| `q` | `@const_qf16` | Input quaternion with fixed-point real component a and imaginary components b,c,d. † |
+| `v` | `@const_v3d` | Three-dimensional vector to rotate by quaternion q. † |
 
 ```c
 void qf16_rotate ( v3d * dest , const qf16 * q , const v3d * v )
@@ -1201,8 +1195,8 @@ Source: [fixquat.h:55](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@mf16` | — |
-| `q` | `@const_qf16` | — |
+| `dest` | `@mf16` | Destination receiving the rotation matrix represented by q in fixed-point representation. † |
+| `q` | `@const_qf16` | Input quaternion with fixed-point real component a and imaginary components b,c,d. † |
 
 ```c
 void qf16_to_matrix ( mf16 * dest , const qf16 * q )
@@ -1232,8 +1226,8 @@ Source: [fixquat.c:123](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@v3d` | — |
-| `q` | `@const_qf16` | — |
+| `v` | `@v3d` | Destination vector receiving the imaginary b,c,d components of q. † |
+| `q` | `@const_qf16` | Input quaternion with fixed-point real component a and imaginary components b,c,d. † |
 
 ```c
 static inline void qf16_to_v3d ( v3d * v , const qf16 * q )
@@ -1251,8 +1245,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fixquat.h:66](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix: qf16_to_v3d](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L66)
 
 
@@ -1263,9 +1255,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@v2d` | — |
-| `a` | `@const_v2d` | — |
-| `b` | `@const_v2d` | — |
+| `dest` | `@v2d` | Destination receiving the componentwise sum in fixed-point representation. † |
+| `a` | `@const_v2d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
+| `b` | `@const_v2d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
 
 ```c
 void v2d_add ( v2d * dest , const v2d * a , const v2d * b )
@@ -1295,9 +1287,9 @@ Source: [fixvector2d.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@v2d` | — |
-| `a` | `@const_v2d` | — |
-| `b` | `fix16_t` | — |
+| `dest` | `@v2d` | Destination receiving the input divided by the scalar in fixed-point representation. † |
+| `a` | `@const_v2d` | Input fixed-point vector whose norm, normalization, rotation or scalar product is computed. † |
+| `b` | `fix16_t` | Scalar multiplying or dividing the vector a. † |
 
 ```c
 void v2d_div_s ( v2d * dest , const v2d * a , fix16_t b )
@@ -1315,8 +1307,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fixvector2d.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector2d.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
 
@@ -1327,8 +1317,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_v2d` | — |
-| `b` | `@const_v2d` | — |
+| `a` | `@const_v2d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
+| `b` | `@const_v2d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1360,9 +1350,9 @@ Source: [fixvector2d.c:40](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@v2d` | — |
-| `a` | `@const_v2d` | — |
-| `b` | `fix16_t` | — |
+| `dest` | `@v2d` | Destination receiving the input multiplied by the scalar in fixed-point representation. † |
+| `a` | `@const_v2d` | Input fixed-point vector whose norm, normalization, rotation or scalar product is computed. † |
+| `b` | `fix16_t` | Scalar multiplying or dividing the vector a. † |
 
 ```c
 void v2d_mul_s ( v2d * dest , const v2d * a , fix16_t b )
@@ -1380,8 +1370,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fixvector2d.h:16](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector2d.h#L16)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
 
@@ -1392,7 +1380,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_v2d` | — |
+| `a` | `@const_v2d` | Input fixed-point vector whose norm, normalization, rotation or scalar product is computed. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1424,8 +1412,8 @@ Source: [fixvector2d.c:29](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@v2d` | — |
-| `a` | `@const_v2d` | — |
+| `dest` | `@v2d` | Destination receiving the unit-length input direction in fixed-point representation. † |
+| `a` | `@const_v2d` | Input fixed-point vector whose norm, normalization, rotation or scalar product is computed. † |
 
 ```c
 void v2d_normalize ( v2d * dest , const v2d * a )
@@ -1443,8 +1431,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fixvector2d.h:21](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector2d.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Unit vector](https://en.wikipedia.org/wiki/Unit_vector) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
 
@@ -1455,9 +1441,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@v2d` | — |
-| `a` | `@const_v2d` | — |
-| `angle` | `fix16_t` | — |
+| `dest` | `@v2d` | Destination receiving the rotated vector in fixed-point representation. † |
+| `a` | `@const_v2d` | Input fixed-point vector whose norm, normalization, rotation or scalar product is computed. † |
+| `angle` | `fix16_t` | Rotation angle in radians represented in fixed point. † |
 
 ```c
 void v2d_rotate ( v2d * dest , const v2d * a , fix16_t angle )
@@ -1487,9 +1473,9 @@ Source: [fixvector2d.c:46](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@v2d` | — |
-| `a` | `@const_v2d` | — |
-| `b` | `@const_v2d` | — |
+| `dest` | `@v2d` | Destination receiving the ordered componentwise difference in fixed-point representation. † |
+| `a` | `@const_v2d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
+| `b` | `@const_v2d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
 
 ```c
 void v2d_sub ( v2d * dest , const v2d * a , const v2d * b )
@@ -1507,8 +1493,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fixvector2d.h:15](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector2d.h#L15)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
 
@@ -1519,9 +1503,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `a` | `@const_v3d` | — |
-| `b` | `@const_v3d` | — |
+| `dest` | `@v3d` | Destination receiving the componentwise sum in fixed-point representation. † |
+| `a` | `@const_v3d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
+| `b` | `@const_v3d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
 
 ```c
 void v3d_add ( v3d * dest , const v3d * a , const v3d * b )
@@ -1551,9 +1535,9 @@ Source: [fixvector3d.h:14](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `a` | `@const_v3d` | — |
-| `b` | `@const_v3d` | — |
+| `dest` | `@v3d` | Destination receiving the cross product of a and b in fixed-point representation. † |
+| `a` | `@const_v3d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
+| `b` | `@const_v3d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
 
 ```c
 void v3d_cross ( v3d * dest , const v3d * a , const v3d * b )
@@ -1583,9 +1567,9 @@ Source: [fixvector3d.c:49](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `a` | `@const_v3d` | — |
-| `b` | `fix16_t` | — |
+| `dest` | `@v3d` | Destination receiving the input divided by the scalar in fixed-point representation. † |
+| `a` | `@const_v3d` | Input fixed-point vector whose norm, normalization, rotation or scalar product is computed. † |
+| `b` | `fix16_t` | Scalar multiplying or dividing the vector a. † |
 
 ```c
 void v3d_div_s ( v3d * dest , const v3d * a , fix16_t b )
@@ -1603,8 +1587,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fixvector3d.h:18](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix: v3d_div_s](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L18)
 
 
@@ -1615,8 +1597,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_v3d` | — |
-| `b` | `@const_v3d` | — |
+| `a` | `@const_v3d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
+| `b` | `@const_v3d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1648,9 +1630,9 @@ Source: [fixvector3d.c:43](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `a` | `@const_v3d` | — |
-| `b` | `fix16_t` | — |
+| `dest` | `@v3d` | Destination receiving the input multiplied by the scalar in fixed-point representation. † |
+| `a` | `@const_v3d` | Input fixed-point vector whose norm, normalization, rotation or scalar product is computed. † |
+| `b` | `fix16_t` | Scalar multiplying or dividing the vector a. † |
 
 ```c
 void v3d_mul_s ( v3d * dest , const v3d * a , fix16_t b )
@@ -1668,8 +1650,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fixvector3d.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix: v3d_mul_s](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L17)
 
 
@@ -1680,7 +1660,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_v3d` | — |
+| `a` | `@const_v3d` | Input fixed-point vector whose norm, normalization, rotation or scalar product is computed. † |
 
 **LMX result type:** `fix16_t`.
 
@@ -1712,8 +1692,8 @@ Source: [fixvector3d.c:32](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `a` | `@const_v3d` | — |
+| `dest` | `@v3d` | Destination receiving the unit-length input direction in fixed-point representation. † |
+| `a` | `@const_v3d` | Input fixed-point vector whose norm, normalization, rotation or scalar product is computed. † |
 
 ```c
 void v3d_normalize ( v3d * dest , const v3d * a )
@@ -1731,8 +1711,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [fixvector3d.h:22](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L22)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Unit vector](https://en.wikipedia.org/wiki/Unit_vector) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix: v3d_normalize](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L22)
 
 
@@ -1743,9 +1721,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@v3d` | — |
-| `a` | `@const_v3d` | — |
-| `b` | `@const_v3d` | — |
+| `dest` | `@v3d` | Destination receiving the ordered componentwise difference in fixed-point representation. † |
+| `a` | `@const_v3d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
+| `b` | `@const_v3d` | Left or right fixed-point vector operand of the declared arithmetic operation. † |
 
 ```c
 void v3d_sub ( v3d * dest , const v3d * a , const v3d * b )
@@ -1762,7 +1740,5 @@ math\linear\libfixmatrix\v3d_sub(input_dest input_a input_b)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [fixvector3d.h:16](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L16)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix: v3d_sub](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixvector3d.h#L16)

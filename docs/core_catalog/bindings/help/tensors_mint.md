@@ -16,8 +16,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `out_h` | `int` | — |
-| `out_w` | `int` | — |
+| `out_h` | `int` | Desired output height in spatial elements. † |
+| `out_w` | `int` | Desired output width in spatial elements. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -132,9 +132,9 @@ Source: [mint.h:222](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `kernel_size` | `int` | — |
-| `stride` | `int` | — |
-| `pad` | `@int` | — |
+| `kernel_size` | `int` | Side length of the square averaging window. † |
+| `stride` | `int` | Spatial step between neighboring pooling or convolution windows. † |
+| `pad` | `@int` | Spatial padding extents applied around the input before pooling or convolution. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -173,7 +173,7 @@ Source: [mint.h:226](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 |---|---|---|
 | `inputs` | `@@mt_tensor` | Tensor object describing stored values and their dimensions. † |
 | `num_inputs` | `int` | Number of entries in `inputs`. † |
-| `axis` | `int` | — |
+| `axis` | `int` | Tensor dimension along which the concatenation, reduction, normalization, or split operates. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -213,10 +213,10 @@ Source: [mint.h:229](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | `x` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
 | `w` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
 | `b` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `stride` | `int` | — |
-| `pads` | `@int` | — |
-| `dilations` | `@int` | — |
-| `group` | `int` | — |
+| `stride` | `int` | Spatial step between neighboring pooling or convolution windows. † |
+| `pads` | `@int` | Spatial padding extents applied around the input before pooling or convolution. † |
+| `dilations` | `@int` | Kernel sampling dilation factors along the two spatial dimensions. † |
+| `group` | `int` | Number of independent input/output channel groups in grouped convolution. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -366,8 +366,8 @@ Source: [mint.h:239](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `target_height` | `int` | — |
-| `target_width` | `int` | — |
+| `target_height` | `int` | Requested image height in pixels. † |
+| `target_width` | `int` | Requested image width in pixels. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -405,8 +405,8 @@ Source: [mint.h:242](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `mu` | `@float` | — |
-| `std` | `@float` | — |
+| `mu` | `@float` | Three per-channel RGB means subtracted from image values. † |
+| `std` | `@float` | Three per-channel RGB standard deviations used as divisors. † |
 
 ```c
 static inline void mt_image_standardize ( mt_tensor * t , float * mu , float * std )
@@ -444,7 +444,7 @@ Source: [mint.h:245](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | `t` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
 | `scale` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
 | `b` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `epsilon` | `float` | — |
+| `epsilon` | `float` | Small value added to variance before the normalization square root. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -481,7 +481,7 @@ Source: [mint.h:247](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@mt_layer` | — |
+| `l` | `@mt_layer` | Layer record whose operation kind, connectivity, tensor indices, and operation parameters are inspected. † |
 
 ```c
 static inline void mt_layer_debug_info ( mt_layer * l )
@@ -499,8 +499,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mint.h:392](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L392)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: mint: mt_layer_debug_info](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L392)
 
 
@@ -511,7 +509,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kind` | `mt_layer_kind` | — |
+| `kind` | `mt_layer_kind` | Layer-operation enum translated to its readable name. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -531,8 +529,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mint.h:391](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L391)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: mint: mt_layer_kind_to_string](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L391)
 
 
@@ -544,7 +540,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `alpha` | `float` | — |
+| `alpha` | `float` | Slope multiplying negative input values. † |
 
 ```c
 static inline void mt_leaky_relu_inplace ( mt_tensor * t , float alpha )
@@ -580,10 +576,10 @@ Source: [mint.h:250](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `size` | `int` | — |
-| `alpha` | `float` | — |
-| `beta` | `float` | — |
-| `k` | `float` | — |
+| `size` | `int` | Number of neighboring channels included in local response normalization. † |
+| `alpha` | `float` | Multiplier of the neighboring squared-value sum in the normalization denominator. † |
+| `beta` | `float` | Exponent applied to the normalization denominator. † |
+| `k` | `float` | Constant offset added to the normalization denominator before exponentiation. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -659,8 +655,8 @@ Source: [mint.h:255](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `axis` | `int` | — |
-| `keep_dims` | `int` | — |
+| `axis` | `int` | Tensor dimension along which the concatenation, reduction, normalization, or split operates. † |
+| `keep_dims` | `int` | Keep the reduced dimension with length one instead of removing it. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -738,8 +734,8 @@ Source: [mint.h:2195](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b188
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `axis` | `int` | — |
-| `keep_dims` | `int` | — |
+| `axis` | `int` | Tensor dimension along which the concatenation, reduction, normalization, or split operates. † |
+| `keep_dims` | `int` | Keep the reduced dimension with length one instead of removing it. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -777,8 +773,8 @@ Source: [mint.h:262](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `axis` | `int` | — |
-| `keep_dims` | `int` | — |
+| `axis` | `int` | Tensor dimension along which the concatenation, reduction, normalization, or split operates. † |
+| `keep_dims` | `int` | Keep the reduced dimension with length one instead of removing it. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -815,7 +811,7 @@ Source: [mint.h:264](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `model` | `@mt_model` | — |
+| `model` | `@mt_model` | Loaded model containing the layer graph, tensor storage, and named input/output mappings. † |
 
 ```c
 static inline void mt_model_free ( mt_model * model )
@@ -833,8 +829,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mint.h:382](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L382)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: mint: mt_model_free](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L382)
 
 
@@ -845,8 +839,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `model` | `@mt_model` | — |
-| `name` | `const_char_ptr` | — |
+| `model` | `@mt_model` | Loaded model containing the layer graph, tensor storage, and named input/output mappings. † |
+| `name` | `const_char_ptr` | Model output name selecting the result tensor to retrieve. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -865,8 +859,6 @@ tensor\mint\mt_model_get_output(input_model input_name)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mint.h:383](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L383)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: mint: mt_model_get_output](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L383)
 
@@ -908,9 +900,9 @@ Source: [mint.h:381](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `model` | `@mt_model` | — |
-| `callbak` | `mt_model_run_callbak_callback` | — |
-| `data` | `@` | — |
+| `model` | `@mt_model` | Loaded model containing the layer graph, tensor storage, and named input/output mappings. † |
+| `callbak` | `mt_model_run_callbak_callback` | Progress callback receiving the current layer index, total layer count, and application data. † |
+| `data` | `@` | Application data forwarded to the layer-progress callback. † |
 
 ```c
 static inline void mt_model_run ( mt_model * model , void ( * callbak ) ( int layer_index , int layer_count , void * data ) , void * data )
@@ -928,8 +920,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mint.h:384](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L384)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: mint: mt_model_run](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L384)
 
 
@@ -940,8 +930,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `model` | `@mt_model` | — |
-| `name` | `const_char_ptr` | — |
+| `model` | `@mt_model` | Loaded model containing the layer graph, tensor storage, and named input/output mappings. † |
+| `name` | `const_char_ptr` | Model input name selecting which input tensor is assigned. † |
 | `t` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
 
 ```c
@@ -1009,10 +999,10 @@ Source: [mint.h:266](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `axis` | `int` | — |
-| `reduce_op` | `mt_reduce_func` | — |
-| `init_val` | `float` | — |
-| `keep_dims` | `int` | — |
+| `axis` | `int` | Tensor dimension along which the concatenation, reduction, normalization, or split operates. † |
+| `reduce_op` | `mt_reduce_func` | Binary scalar function combining the running accumulator with the next tensor value. † |
+| `init_val` | `float` | Initial scalar accumulator for each reduction. † |
+| `keep_dims` | `int` | Keep the reduced dimension with length one instead of removing it. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -1120,7 +1110,7 @@ Source: [mint.h:273](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `axis` | `int` | — |
+| `axis` | `int` | Tensor dimension along which the concatenation, reduction, normalization, or split operates. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -1196,8 +1186,8 @@ Source: [mint.h:277](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `axis` | `int` | — |
-| `keep_dims` | `int` | — |
+| `axis` | `int` | Tensor dimension along which the concatenation, reduction, normalization, or split operates. † |
+| `keep_dims` | `int` | Keep the reduced dimension with length one instead of removing it. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -1234,8 +1224,8 @@ Source: [mint.h:279](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shape` | `@int` | — |
-| `ndim` | `int` | — |
+| `shape` | `@int` | Array of tensor dimension lengths in storage order. † |
+| `ndim` | `int` | Number of tensor dimensions listed in shape. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -1272,9 +1262,9 @@ Source: [mint.h:289](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shape` | `@int` | — |
-| `ndim` | `int` | — |
-| `value` | `float` | — |
+| `shape` | `@int` | Array of tensor dimension lengths in storage order. † |
+| `ndim` | `int` | Number of tensor dimensions listed in shape. † |
+| `value` | `float` | Scalar used to initialize every tensor element. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -1311,8 +1301,8 @@ Source: [mint.h:291](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shape` | `@int` | — |
-| `ndim` | `int` | — |
+| `shape` | `@int` | Array of tensor dimension lengths in storage order. † |
+| `ndim` | `int` | Number of tensor dimensions listed in shape. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -1349,9 +1339,9 @@ Source: [mint.h:295](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shape` | `@int` | — |
-| `ndim` | `int` | — |
-| `values` | `@float` | — |
+| `shape` | `@int` | Array of tensor dimension lengths in storage order. † |
+| `ndim` | `int` | Number of tensor dimensions listed in shape. † |
+| `values` | `@float` | Input array whose values initialize the tensor storage. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -1611,7 +1601,7 @@ Source: [mint.h:2264](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b188
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `dims` | `@int` | — |
+| `dims` | `@int` | Array mapping each new dimension to its original dimension index. † |
 
 **LMX result type:** `@mt_tensor`.
 
@@ -1684,8 +1674,8 @@ Source: [mint.h:313](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `new_shape` | `@int` | — |
-| `new_ndim` | `int` | — |
+| `new_shape` | `@int` | New dimension lengths describing the same tensor elements. † |
+| `new_ndim` | `int` | Number of dimensions in new_shape. † |
 
 ```c
 static inline void mt_tensor_reshape_inplace ( mt_tensor * t , int * new_shape , int new_ndim )
@@ -1721,10 +1711,10 @@ Source: [mint.h:315](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `starts` | `@int` | — |
-| `ends` | `@int` | — |
-| `axes` | `@int` | — |
-| `steps` | `@int` | — |
+| `starts` | `@int` | Starting indices of slices along the selected axes. † |
+| `ends` | `@int` | Exclusive ending indices of slices along the selected axes. † |
+| `axes` | `@int` | Tensor dimensions to slice. † |
+| `steps` | `@int` | Index increments for the corresponding slices. † |
 | `num_axes` | `int` | Number of entries in `axes`. † |
 
 **LMX result type:** `@mt_tensor`.
@@ -1763,8 +1753,8 @@ Source: [mint.h:318](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `axis` | `int` | — |
-| `splits` | `@int` | — |
+| `axis` | `int` | Tensor dimension along which the concatenation, reduction, normalization, or split operates. † |
+| `splits` | `@int` | Length of each output part along the split axis. † |
 | `n_split` | `int` | Number of entries in `splits`. † |
 | `out` | `@@mt_tensor` | Tensor object describing stored values and their dimensions. † |
 
@@ -1837,7 +1827,7 @@ Source: [mint.h:326](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `t` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `axis` | `int` | — |
+| `axis` | `int` | Position at which a new length-one dimension is inserted. † |
 
 ```c
 static inline void mt_tensor_unsqueeze_inplace ( mt_tensor * t , int axis )
@@ -1873,9 +1863,9 @@ Source: [mint.h:324](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@mt_tensor` | Tensor object describing stored values and their dimensions. † |
-| `x_scale` | `float` | — |
-| `y_scale` | `float` | — |
-| `mode` | `int` | — |
+| `x_scale` | `float` | Scale factor for the image width. † |
+| `y_scale` | `float` | Scale factor for the image height. † |
+| `mode` | `int` | Interpolation selector: 1 selects bilinear interpolation; 0 is reserved for the currently unimplemented nearest mode. † |
 
 **LMX result type:** `@mt_tensor`.
 

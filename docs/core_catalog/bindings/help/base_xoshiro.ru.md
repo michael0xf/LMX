@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
+| `rng` | `@lmx_rng` | Состояние генератора из четырёх 64-битных слов xoshiro; установка seed инициализирует его, а выборка или переход изменяет состояние. † |
 
 **Тип результата LMX:** `double`.
 
@@ -47,7 +47,7 @@ random\xoshiro\c99_gsl_rng_uniform(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
+| `rng` | `@lmx_rng` | Состояние генератора из четырёх 64-битных слов xoshiro; установка seed инициализирует его, а выборка или переход изменяет состояние. † |
 
 ```c
 void lmx_rng_jump ( lmx_rng * rng )
@@ -65,8 +65,6 @@ random\xoshiro\lmx_rng_jump(input_rng)
 
 Источник: [lmx_rng.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L12)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
 
 
@@ -77,9 +75,9 @@ random\xoshiro\lmx_rng_jump(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
-| `c` | `uint64_t` | — |
-| `e` | `uint32_t` | — |
+| `rng` | `@lmx_rng` | Состояние генератора из четырёх 64-битных слов xoshiro; установка seed инициализирует его, а выборка или переход изменяет состояние. † |
+| `c` | `uint64_t` | Множитель расстояния перехода: пропустить c × 2^e шагов генератора. † |
+| `e` | `uint32_t` | Показатель степени двойки в расстоянии перехода c × 2^e. † |
 
 ```c
 void lmx_rng_jump_ce ( lmx_rng * rng , uint64_t c , uint32_t e )
@@ -97,8 +95,6 @@ random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
 
 Источник: [lmx_rng.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L14)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
 
 
@@ -109,8 +105,8 @@ random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
-| `jump` | `const_uint64_t_array_4_parameter` | — |
+| `rng` | `@lmx_rng` | Состояние генератора из четырёх 64-битных слов xoshiro; установка seed инициализирует его, а выборка или переход изменяет состояние. † |
+| `jump` | `const_uint64_t_array_4_parameter` | Расстояние перехода как 256-битное целое из четырёх 64-битных слов от младшего к старшему; это число шагов, а не полином перехода. † |
 
 ```c
 void lmx_rng_jump_n ( lmx_rng * rng , const uint64_t jump [ 4 ] )
@@ -126,9 +122,7 @@ random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lmx_rng.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L15)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [lmx_rng.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L15) · [scientific_rng.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/scientific_rng.c#L176)
 
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
 
@@ -140,7 +134,7 @@ random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
+| `rng` | `@lmx_rng` | Состояние генератора из четырёх 64-битных слов xoshiro; установка seed инициализирует его, а выборка или переход изменяет состояние. † |
 
 ```c
 void lmx_rng_long_jump ( lmx_rng * rng )
@@ -158,8 +152,6 @@ random\xoshiro\lmx_rng_long_jump(input_rng)
 
 Источник: [lmx_rng.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L13)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
 
 
@@ -170,7 +162,7 @@ random\xoshiro\lmx_rng_long_jump(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
+| `rng` | `@lmx_rng` | Состояние генератора из четырёх 64-битных слов xoshiro; установка seed инициализирует его, а выборка или переход изменяет состояние. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -190,8 +182,6 @@ random\xoshiro\lmx_rng_next(input_rng)
 
 Источник: [lmx_rng.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L11)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
 
 
@@ -202,7 +192,7 @@ random\xoshiro\lmx_rng_next(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
+| `rng` | `@lmx_rng` | Состояние генератора из четырёх 64-битных слов xoshiro; установка seed инициализирует его, а выборка или переход изменяет состояние. † |
 | `seed` | `uint64_t` | Начальное значение состояния генератора псевдослучайных чисел. † |
 
 ```c
@@ -233,7 +223,7 @@ random\xoshiro\lmx_rng_seed(input_rng input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@lmx_rng` | — |
+| `rng` | `@lmx_rng` | Состояние генератора из четырёх 64-битных слов xoshiro; установка seed инициализирует его, а выборка или переход изменяет состояние. † |
 
 **Тип результата LMX:** `double`.
 

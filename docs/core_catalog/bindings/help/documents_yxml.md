@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@yxml_t` | — |
+| `arg1` | `@yxml_t` | Streaming XML parser state containing current element, attribute, text and nesting information. † |
 
 **LMX result type:** `yxml_ret_t`.
 
@@ -35,7 +35,7 @@ document\markup\yxml\yxml_eof(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [yxml.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L137) · [yxml.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L143)
+Source: [yxml.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L137) · [yxml.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L143) · [yxml.c:1053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.c#L1053)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
 
@@ -47,8 +47,8 @@ Source: [yxml.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@yxml_t` | — |
-| `arg2` | `@` | — |
+| `arg1` | `@yxml_t` | Streaming XML parser state containing current element, attribute, text and nesting information. † |
+| `arg2` | `@` | Caller-provided scratch storage for nested element and attribute names. † |
 | `arg3` | `size_t` | Length or extent of the data referenced by `stack`. † |
 
 ```c
@@ -77,8 +77,8 @@ Source: [yxml.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@yxml_t` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@yxml_t` | Streaming XML parser state containing current element, attribute, text and nesting information. † |
+| `arg2` | `int` | Next input byte supplied to the streaming XML parser. † |
 
 **LMX result type:** `yxml_ret_t`.
 
@@ -96,9 +96,7 @@ document\markup\yxml\yxml_parse(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L134)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L134) · [yxml.c:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.c#L335)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
 
@@ -110,8 +108,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@yxml_t` | — |
-| `s` | `const_char_ptr` | — |
+| `x` | `@yxml_t` | Streaming XML parser state containing current element, attribute, text and nesting information. † |
+| `s` | `const_char_ptr` | Name string stored in the parser's stack whose length is requested. † |
 
 **LMX result type:** `size_t`.
 

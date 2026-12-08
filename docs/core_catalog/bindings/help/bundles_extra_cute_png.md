@@ -15,12 +15,12 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out_path_image` | `const_char_ptr` | — |
-| `out_path_atlas_txt` | `const_char_ptr` | — |
-| `atlas` | `@const_cp_image_t` | — |
-| `imgs` | `@const_cp_atlas_image_t` | — |
-| `img_count` | `int` | — |
-| `names` | `const_char_ptr_ptr` | — |
+| `out_path_image` | `const_char_ptr` | Output path for the PNG atlas image. † |
+| `out_path_atlas_txt` | `const_char_ptr` | Output path for the text file describing atlas image placements. † |
+| `atlas` | `@const_cp_image_t` | Completed atlas pixel image to write. † |
+| `imgs` | `@const_cp_atlas_image_t` | Atlas placement records describing each packed source image. † |
+| `img_count` | `int` | Number of image placement records to write. † |
+| `names` | `const_char_ptr_ptr` | Image-name array corresponding by index to the atlas placement records. † |
 
 **LMX result type:** `int`.
 
@@ -52,7 +52,7 @@ Source: [cute_png.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@cp_indexed_image_t` | — |
+| `img` | `@cp_indexed_image_t` | Indexed image containing its dimensions, palette and per-pixel palette indices. † |
 
 **LMX result type:** `cp_image_t`.
 
@@ -84,7 +84,7 @@ Source: [cute_png.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@cp_image_t` | — |
+| `img` | `@cp_image_t` | Image dimensions and RGBA pixel storage used by the operation. † |
 
 ```c
 void cp_flip_image_horizontal ( cp_image_t * img )
@@ -102,8 +102,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_png.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L173)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
 
@@ -114,7 +112,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@cp_indexed_image_t` | — |
+| `img` | `@cp_indexed_image_t` | Indexed image containing its dimensions, palette and per-pixel palette indices. † |
 
 ```c
 void cp_free_indexed_png ( cp_indexed_image_t * img )
@@ -132,8 +130,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_png.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L183)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
 
@@ -144,7 +140,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@cp_image_t` | — |
+| `img` | `@cp_image_t` | Image dimensions and RGBA pixel storage used by the operation. † |
 
 ```c
 void cp_free_png ( cp_image_t * img )
@@ -162,8 +158,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_png.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L172)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
 
@@ -174,10 +168,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@` | — |
-| `in_bytes` | `int` | — |
+| `in` | `@` | Input DEFLATE-compressed bytes to decompress. † |
+| `in_bytes` | `int` | Number of compressed input bytes available. † |
 | `out` | `@` | Storage for the result produced by the operation. † |
-| `out_bytes` | `int` | — |
+| `out_bytes` | `int` | Capacity of the decompressed output buffer in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -209,8 +203,8 @@ Source: [cute_png.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `w` | `int` | Width of the new blank image in pixels. † |
+| `h` | `int` | Height of the new blank image in pixels. † |
 
 **LMX result type:** `cp_image_t`.
 
@@ -229,8 +223,6 @@ image\cute_png\cp_load_blank(input_w input_h)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_png.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L171)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -274,8 +266,8 @@ Source: [cute_png.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `png_data` | `const_void_ptr` | — |
-| `png_length` | `int` | — |
+| `png_data` | `const_void_ptr` | Encoded PNG bytes to decode from memory. † |
+| `png_length` | `int` | Number of encoded PNG bytes available in memory. † |
 
 **LMX result type:** `cp_indexed_image_t`.
 
@@ -294,8 +286,6 @@ image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cute_png.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L182)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -339,8 +329,8 @@ Source: [cute_png.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `png_data` | `const_void_ptr` | — |
-| `png_length` | `int` | — |
+| `png_data` | `const_void_ptr` | Encoded PNG bytes to decode from memory. † |
+| `png_length` | `int` | Number of encoded PNG bytes available in memory. † |
 
 **LMX result type:** `cp_image_t`.
 
@@ -360,8 +350,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cute_png.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L170)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
 
@@ -372,10 +360,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `png_data` | `const_void_ptr` | — |
-| `png_length` | `int` | — |
-| `w` | `@int` | — |
-| `h` | `@int` | — |
+| `png_data` | `const_void_ptr` | Encoded PNG bytes to decode from memory. † |
+| `png_length` | `int` | Number of encoded PNG bytes available in memory. † |
+| `w` | `@int` | Receives the PNG image width in pixels. † |
+| `h` | `@int` | Receives the PNG image height in pixels. † |
 
 ```c
 void cp_load_png_wh ( const void * png_data , int png_length , int * w , int * h )
@@ -405,11 +393,11 @@ Source: [cute_png.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `atlasWidth` | `int` | — |
-| `atlasHeight` | `int` | — |
-| `pngs` | `@const_cp_image_t` | — |
-| `png_count` | `int` | — |
-| `imgs_out` | `@cp_atlas_image_t` | — |
+| `atlasWidth` | `int` | Requested atlas width in pixels. † |
+| `atlasHeight` | `int` | Requested atlas height in pixels. † |
+| `pngs` | `@const_cp_image_t` | Array of source pixel images to pack into the atlas. † |
+| `png_count` | `int` | Number of source images to pack. † |
+| `imgs_out` | `@cp_atlas_image_t` | Destination array receiving each image's placement and texture-coordinate bounds in the atlas. † |
 
 **LMX result type:** `cp_image_t`.
 
@@ -441,7 +429,7 @@ Source: [cute_png.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@cp_image_t` | — |
+| `img` | `@cp_image_t` | Image dimensions and RGBA pixel storage used by the operation. † |
 
 ```c
 void cp_premultiply ( cp_image_t * img )
@@ -472,7 +460,7 @@ Source: [cute_png.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file_name` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `img` | `@const_cp_image_t` | — |
+| `img` | `@const_cp_image_t` | Image dimensions and RGBA pixel storage used by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -502,7 +490,7 @@ Source: [cute_png.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@const_cp_image_t` | — |
+| `img` | `@const_cp_image_t` | Image dimensions and RGBA pixel storage used by the operation. † |
 
 **LMX result type:** `cp_saved_png_t`.
 

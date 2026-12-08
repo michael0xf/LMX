@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mesh` | `@fastObjMesh` | — |
+| `mesh` | `@fastObjMesh` | Loaded OBJ mesh owning vertex, normal, texture-coordinate, face and material arrays. † |
 
 ```c
 void fast_obj_destroy ( fastObjMesh * mesh )
@@ -32,8 +32,6 @@ image\scene\fast_obj\fast_obj_destroy(input_mesh)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [fast_obj.h:177](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L177)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Wavefront .obj file](https://en.wikipedia.org/wiki/Wavefront_.obj_file) · [Repository: fast_obj: fast_obj_destroy](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L177)
 
@@ -76,7 +74,7 @@ Source: [fast_obj.h:175](https://github.com/thisistherk/fast_obj/blob/42629f7442
 | Name | LMX type | Meaning |
 |---|---|---|
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `callbacks` | `@const_fastObjCallbacks` | — |
+| `callbacks` | `@const_fastObjCallbacks` | Custom file-operation callbacks for opening, reading, obtaining the size and closing OBJ-related input. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `@fastObjMesh`.

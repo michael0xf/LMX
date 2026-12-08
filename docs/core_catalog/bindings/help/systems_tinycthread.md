@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_29328a620c741055"></a>
 ## `cnd_broadcast`
 
@@ -144,7 +146,7 @@ Source: [tinycthread.h:261](https://github.com/tinycthread/tinycthread/blob/8d16
 |---|---|---|
 | `cond` | `@cnd_t` | A condition variable object. |
 | `mtx` | `@mtx_t` | A mutex object. |
-| `ts` | `@const_struct_timespec` | — |
+| `ts` | `@const_struct_timespec` | Absolute UTC deadline expressed in seconds and nanoseconds for the timed wait. † |
 
 **LMX result type:** `int`.
 
@@ -310,8 +312,8 @@ Source: [tinycthread.h:207](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mtx` | `@mtx_t` | — |
-| `ts` | `@const_struct_timespec` | — |
+| `mtx` | `@mtx_t` | Mutex to acquire before the specified absolute deadline. † |
+| `ts` | `@const_struct_timespec` | Absolute UTC deadline expressed in seconds and nanoseconds for the timed wait. † |
 
 **LMX result type:** `int`.
 
@@ -500,7 +502,7 @@ Source: [tinycthread.h:338](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thr` | `thrd_t` | — |
+| `thr` | `thrd_t` | Thread identifier whose resources are to be released automatically when it terminates. † |
 
 **LMX result type:** `int`.
 
@@ -532,8 +534,8 @@ Source: [tinycthread.h:343](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thr0` | `thrd_t` | — |
-| `thr1` | `thrd_t` | — |
+| `thr0` | `thrd_t` | One of the two thread identifiers compared for referring to the same thread. † |
+| `thr1` | `thrd_t` | One of the two thread identifiers compared for referring to the same thread. † |
 
 **LMX result type:** `int`.
 

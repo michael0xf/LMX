@@ -63,7 +63,7 @@ Source: [spng.h:444](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `int` | — |
+| `flags` | `int` | Flags selecting PNG context capabilities, including encoder mode. † |
 
 **LMX result type:** `@spng_ctx`.
 
@@ -101,9 +101,7 @@ image\libspng\spng_ctx_new(input_flags)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:442](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L442) · [example.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L14)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [spng.h:442](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L442) · [example.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L14) · [spng.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L442)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_ctx_new](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L442)
 
@@ -115,8 +113,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `alloc` | `@struct_spng_alloc` | — |
-| `flags` | `int` | — |
+| `alloc` | `@struct_spng_alloc` | Custom allocation functions used by the PNG context. † |
+| `flags` | `int` | Flags selecting PNG context capabilities, including encoder mode. † |
 
 **LMX result type:** `@spng_ctx`.
 
@@ -134,9 +132,7 @@ image\libspng\spng_ctx_new2(input_alloc input_flags)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:443](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L443)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [spng.h:443](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L443) · [spng.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L443)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_ctx_new2](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L443)
 
@@ -180,9 +176,9 @@ Source: [spng.h:471](https://github.com/randy408/libspng/blob/fb768002d428859008
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `out` | `@` | Storage for the result produced by the operation. † |
-| `len` | `size_t` | — |
-| `fmt` | `int` | — |
-| `flags` | `int` | — |
+| `len` | `size_t` | Capacity of the destination pixel buffer in bytes. † |
+| `fmt` | `int` | Requested output pixel format. † |
+| `flags` | `int` | Flags controlling PNG decoding and progressive processing. † |
 
 **LMX result type:** `int`.
 
@@ -222,7 +218,7 @@ image\libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_fl
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:465](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L465) · [spng.h:466](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L466) · [example.c:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L182)
+Source: [spng.h:465](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L465) · [spng.h:466](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L466) · [example.c:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L182) · [spng.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L466)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decode_image](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L466)
 
@@ -236,7 +232,7 @@ Source: [spng.h:465](https://github.com/randy408/libspng/blob/fb768002d428859008
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `out` | `@` | Storage for the result produced by the operation. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Capacity of the destination pixel buffer in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -274,7 +270,7 @@ image\libspng\spng_decode_row(input_ctx input_out input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:470](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L470) · [example.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L200)
+Source: [spng.h:470](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L470) · [example.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L200) · [spng.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L470)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decode_row](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L470)
 
@@ -288,7 +284,7 @@ Source: [spng.h:470](https://github.com/randy408/libspng/blob/fb768002d428859008
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `out` | `@` | Storage for the result produced by the operation. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Capacity of the destination pixel buffer in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -308,7 +304,7 @@ image\libspng\spng_decode_scanline(input_ctx input_out input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:468](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L468) · [spng.h:469](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L469)
+Source: [spng.h:468](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L468) · [spng.h:469](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L469) · [spng.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L469)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decode_scanline](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L469)
 
@@ -321,8 +317,8 @@ Source: [spng.h:468](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `fmt` | `int` | — |
-| `len` | `@size_t` | — |
+| `fmt` | `int` | Requested output pixel format. † |
+| `len` | `@size_t` | Result location for the required decoded-image byte size. † |
 
 **LMX result type:** `int`.
 
@@ -360,7 +356,7 @@ image\libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:463](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L463) · [example.c:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L163)
+Source: [spng.h:463](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L463) · [example.c:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L163) · [spng.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L463)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decoded_image_size](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L463)
 
@@ -403,10 +399,10 @@ Source: [spng.h:482](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `img` | `const_void_ptr` | — |
-| `len` | `size_t` | — |
-| `fmt` | `int` | — |
-| `flags` | `int` | — |
+| `img` | `const_void_ptr` | Raw image, row or scanline pixels to encode. † |
+| `len` | `size_t` | Length of the supplied raw pixel buffer in bytes. † |
+| `fmt` | `int` | Format of the supplied raw pixels. † |
+| `flags` | `int` | Flags controlling PNG encoding and finalization. † |
 
 **LMX result type:** `int`.
 
@@ -446,7 +442,7 @@ image\libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_fl
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:476](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L476) · [spng.h:477](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L477) · [example.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L35)
+Source: [spng.h:476](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L476) · [spng.h:477](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L477) · [example.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L35) · [spng.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L477)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_encode_image](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L477)
 
@@ -459,8 +455,8 @@ Source: [spng.h:476](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `row` | `const_void_ptr` | — |
-| `len` | `size_t` | — |
+| `row` | `const_void_ptr` | Raw image, row or scanline pixels to encode. † |
+| `len` | `size_t` | Length of the supplied raw pixel buffer in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -478,7 +474,7 @@ image\libspng\spng_encode_row(input_ctx input_row input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:481](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L481)
+Source: [spng.h:481](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L481) · [spng.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L481)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_encode_row](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L481)
 
@@ -491,8 +487,8 @@ Source: [spng.h:481](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `scanline` | `const_void_ptr` | — |
-| `len` | `size_t` | — |
+| `scanline` | `const_void_ptr` | Raw image, row or scanline pixels to encode. † |
+| `len` | `size_t` | Length of the supplied raw pixel buffer in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -512,7 +508,7 @@ image\libspng\spng_encode_scanline(input_ctx input_scanline input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:479](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L479) · [spng.h:480](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L480)
+Source: [spng.h:479](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L479) · [spng.h:480](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L480) · [spng.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L480)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_encode_scanline](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L480)
 
@@ -525,7 +521,7 @@ Source: [spng.h:479](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `bkgd` | `@struct_spng_bkgd` | — |
+| `bkgd` | `@struct_spng_bkgd` | Result storage for the suggested PNG background color. † |
 
 **LMX result type:** `int`.
 
@@ -543,7 +539,7 @@ image\libspng\spng_get_bkgd(input_ctx input_bkgd)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:495](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L495)
+Source: [spng.h:495](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L495) · [spng.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L495)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_bkgd](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L495)
 
@@ -556,7 +552,7 @@ Source: [spng.h:495](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `chrm` | `@struct_spng_chrm` | — |
+| `chrm` | `@struct_spng_chrm` | Result storage for the primary chromaticities and white point. † |
 
 **LMX result type:** `int`.
 
@@ -574,7 +570,7 @@ image\libspng\spng_get_chrm(input_ctx input_chrm)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:487](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L487)
+Source: [spng.h:487](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L487) · [spng.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L487)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_chrm](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L487)
 
@@ -587,7 +583,7 @@ Source: [spng.h:487](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `chrm_int` | `@struct_spng_chrm_int` | — |
+| `chrm_int` | `@struct_spng_chrm_int` | Result storage for the integer-scaled primary chromaticities and white point. † |
 
 **LMX result type:** `int`.
 
@@ -605,7 +601,7 @@ image\libspng\spng_get_chrm_int(input_ctx input_chrm_int)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:488](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L488)
+Source: [spng.h:488](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L488) · [spng.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L488)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_chrm_int](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L488)
 
@@ -618,8 +614,8 @@ Source: [spng.h:488](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `chunk_size` | `@size_t` | — |
-| `cache_size` | `@size_t` | — |
+| `chunk_size` | `@size_t` | Result location for the individual-chunk byte limit. † |
+| `cache_size` | `@size_t` | Result location for the total chunk-cache byte limit. † |
 
 **LMX result type:** `int`.
 
@@ -637,7 +633,7 @@ image\libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:456](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L456)
+Source: [spng.h:456](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L456) · [spng.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L456)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_chunk_limits](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L456)
 
@@ -650,7 +646,7 @@ Source: [spng.h:456](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `exif` | `@struct_spng_exif` | — |
+| `exif` | `@struct_spng_exif` | Result storage for the Exif metadata. † |
 
 **LMX result type:** `int`.
 
@@ -668,7 +664,7 @@ image\libspng\spng_get_exif(input_ctx input_exif)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:504](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L504)
+Source: [spng.h:504](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L504) · [spng.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L504)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_exif](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L504)
 
@@ -681,7 +677,7 @@ Source: [spng.h:504](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `gamma` | `@double` | — |
+| `gamma` | `@double` | Result location for the PNG gamma value in the representation requested by this function. † |
 
 **LMX result type:** `int`.
 
@@ -699,7 +695,7 @@ image\libspng\spng_get_gama(input_ctx input_gamma)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:489](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L489)
+Source: [spng.h:489](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L489) · [spng.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L489)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_gama](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L489)
 
@@ -712,7 +708,7 @@ Source: [spng.h:489](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `gama_int` | `@uint32_t` | — |
+| `gama_int` | `@uint32_t` | Result location for the PNG gamma value in the representation requested by this function. † |
 
 **LMX result type:** `int`.
 
@@ -730,7 +726,7 @@ image\libspng\spng_get_gama_int(input_ctx input_gama_int)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:490](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L490)
+Source: [spng.h:490](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L490) · [spng.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L490)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_gama_int](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L490)
 
@@ -743,7 +739,7 @@ Source: [spng.h:490](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `hist` | `@struct_spng_hist` | — |
+| `hist` | `@struct_spng_hist` | Result storage for the PNG palette-use histogram. † |
 
 **LMX result type:** `int`.
 
@@ -761,7 +757,7 @@ image\libspng\spng_get_hist(input_ctx input_hist)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:496](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L496)
+Source: [spng.h:496](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L496) · [spng.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L496)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_hist](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L496)
 
@@ -774,7 +770,7 @@ Source: [spng.h:496](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `iccp` | `@struct_spng_iccp` | — |
+| `iccp` | `@struct_spng_iccp` | Result storage for the embedded ICC color profile. † |
 
 **LMX result type:** `int`.
 
@@ -792,7 +788,7 @@ image\libspng\spng_get_iccp(input_ctx input_iccp)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:491](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L491)
+Source: [spng.h:491](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L491) · [spng.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L491)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_iccp](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L491)
 
@@ -805,7 +801,7 @@ Source: [spng.h:491](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `ihdr` | `@struct_spng_ihdr` | — |
+| `ihdr` | `@struct_spng_ihdr` | Result storage for the PNG image-header fields. † |
 
 **LMX result type:** `int`.
 
@@ -843,7 +839,7 @@ image\libspng\spng_get_ihdr(input_ctx input_ihdr)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:484](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L484) · [example.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L118)
+Source: [spng.h:484](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L484) · [example.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L118) · [spng.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L484)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_ihdr](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L484)
 
@@ -856,8 +852,8 @@ Source: [spng.h:484](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `width` | `@uint32_t` | — |
-| `height` | `@uint32_t` | — |
+| `width` | `@uint32_t` | Result location for the permitted image width limit. † |
+| `height` | `@uint32_t` | Result location for the permitted image height limit. † |
 
 **LMX result type:** `int`.
 
@@ -875,7 +871,7 @@ image\libspng\spng_get_image_limits(input_ctx input_width input_height)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:453](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L453)
+Source: [spng.h:453](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L453) · [spng.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L453)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_image_limits](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L453)
 
@@ -888,7 +884,7 @@ Source: [spng.h:453](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `offs` | `@struct_spng_offs` | — |
+| `offs` | `@struct_spng_offs` | Result storage for the image offset information. † |
 
 **LMX result type:** `int`.
 
@@ -908,7 +904,7 @@ image\libspng\spng_get_offs(input_ctx input_offs)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:502](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L502) · [spng.h:503](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L503)
+Source: [spng.h:502](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L502) · [spng.h:503](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L503) · [spng.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L503)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_offs](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L503)
 
@@ -921,8 +917,8 @@ Source: [spng.h:502](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `option` | `enum_spng_option` | — |
-| `value` | `@int` | — |
+| `option` | `enum_spng_option` | PNG processing option selected by its spng_option identifier. † |
+| `value` | `@int` | Result location for the selected PNG processing option value. † |
 
 **LMX result type:** `int`.
 
@@ -940,7 +936,7 @@ image\libspng\spng_get_option(input_ctx input_option input_value)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:461](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L461)
+Source: [spng.h:461](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L461) · [spng.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L461)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_option](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L461)
 
@@ -953,7 +949,7 @@ Source: [spng.h:461](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `phys` | `@struct_spng_phys` | — |
+| `phys` | `@struct_spng_phys` | Result storage for the pixel physical dimensions and units. † |
 
 **LMX result type:** `int`.
 
@@ -971,7 +967,7 @@ image\libspng\spng_get_phys(input_ctx input_phys)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:497](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L497)
+Source: [spng.h:497](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L497) · [spng.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L497)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_phys](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L497)
 
@@ -984,7 +980,7 @@ Source: [spng.h:497](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `plte` | `@struct_spng_plte` | — |
+| `plte` | `@struct_spng_plte` | Result storage for the PNG palette entries. † |
 
 **LMX result type:** `int`.
 
@@ -1022,7 +1018,7 @@ image\libspng\spng_get_plte(input_ctx input_plte)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:485](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L485) · [example.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L140)
+Source: [spng.h:485](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L485) · [example.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L140) · [spng.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L485)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_plte](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L485)
 
@@ -1035,8 +1031,8 @@ Source: [spng.h:485](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `len` | `@size_t` | — |
-| `error` | `@int` | — |
+| `len` | `@size_t` | Result location for the length of the encoded PNG buffer. † |
+| `error` | `@int` | Result location for the operation error code. † |
 
 **LMX result type:** `@`.
 
@@ -1074,7 +1070,7 @@ image\libspng\spng_get_png_buffer(input_ctx input_len input_error)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:450](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L450) · [example.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L47)
+Source: [spng.h:450](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L450) · [example.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L47) · [spng.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L450)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_png_buffer](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L450)
 
@@ -1087,7 +1083,7 @@ Source: [spng.h:450](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `row_info` | `@struct_spng_row_info` | — |
+| `row_info` | `@struct_spng_row_info` | Result structure describing the current progressive image row and pass. † |
 
 **LMX result type:** `int`.
 
@@ -1127,7 +1123,7 @@ image\libspng\spng_get_row_info(input_ctx input_row_info)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:473](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L473) · [spng.h:474](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L474) · [example.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L197)
+Source: [spng.h:473](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L473) · [spng.h:474](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L474) · [example.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L197) · [spng.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L474)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_row_info](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L474)
 
@@ -1140,7 +1136,7 @@ Source: [spng.h:473](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `sbit` | `@struct_spng_sbit` | — |
+| `sbit` | `@struct_spng_sbit` | Result storage for the significant bit counts for the color components. † |
 
 **LMX result type:** `int`.
 
@@ -1158,7 +1154,7 @@ image\libspng\spng_get_sbit(input_ctx input_sbit)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:492](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L492)
+Source: [spng.h:492](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L492) · [spng.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L492)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_sbit](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L492)
 
@@ -1171,7 +1167,7 @@ Source: [spng.h:492](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `splt` | `@struct_spng_splt` | — |
+| `splt` | `@struct_spng_splt` | Result storage for the suggested PNG palettes. † |
 | `n_splt` | `@uint32_t` | Number of entries in `splt`. † |
 
 **LMX result type:** `int`.
@@ -1190,7 +1186,7 @@ image\libspng\spng_get_splt(input_ctx input_splt input_n_splt)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:498](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L498)
+Source: [spng.h:498](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L498) · [spng.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L498)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_splt](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L498)
 
@@ -1203,7 +1199,7 @@ Source: [spng.h:498](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `rendering_intent` | `@uint8_t` | — |
+| `rendering_intent` | `@uint8_t` | Result location for the sRGB rendering intent. † |
 
 **LMX result type:** `int`.
 
@@ -1221,7 +1217,7 @@ image\libspng\spng_get_srgb(input_ctx input_rendering_intent)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:493](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L493)
+Source: [spng.h:493](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L493) · [spng.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L493)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_srgb](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L493)
 
@@ -1234,7 +1230,7 @@ Source: [spng.h:493](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `text` | `@struct_spng_text` | — |
+| `text` | `@struct_spng_text` | Result storage for the PNG textual metadata entries. † |
 | `n_text` | `@uint32_t` | Number of entries in `text`. † |
 
 **LMX result type:** `int`.
@@ -1273,7 +1269,7 @@ image\libspng\spng_get_text(input_ctx input_text input_n_text)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:494](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L494) · [example.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L217)
+Source: [spng.h:494](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L494) · [example.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L217) · [spng.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L494)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_text](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L494)
 
@@ -1286,7 +1282,7 @@ Source: [spng.h:494](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `time` | `@struct_spng_time` | — |
+| `time` | `@struct_spng_time` | Result storage for the PNG last-modification timestamp. † |
 
 **LMX result type:** `int`.
 
@@ -1304,7 +1300,7 @@ image\libspng\spng_get_time(input_ctx input_time)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:499](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L499)
+Source: [spng.h:499](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L499) · [spng.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L499)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_time](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L499)
 
@@ -1317,7 +1313,7 @@ Source: [spng.h:499](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `trns` | `@struct_spng_trns` | — |
+| `trns` | `@struct_spng_trns` | Result storage for the PNG transparency information. † |
 
 **LMX result type:** `int`.
 
@@ -1335,7 +1331,7 @@ image\libspng\spng_get_trns(input_ctx input_trns)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:486](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L486)
+Source: [spng.h:486](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L486) · [spng.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L486)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_trns](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L486)
 
@@ -1348,7 +1344,7 @@ Source: [spng.h:486](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `chunks` | `@struct_spng_unknown_chunk` | — |
+| `chunks` | `@struct_spng_unknown_chunk` | Result array for the retained unknown PNG chunks. † |
 | `n_chunks` | `@uint32_t` | Number of entries in `chunks`. † |
 
 **LMX result type:** `int`.
@@ -1367,7 +1363,7 @@ image\libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:500](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L500)
+Source: [spng.h:500](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L500) · [spng.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L500)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_unknown_chunks](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L500)
 
@@ -1380,7 +1376,7 @@ Source: [spng.h:500](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `bkgd` | `@struct_spng_bkgd` | — |
+| `bkgd` | `@struct_spng_bkgd` | Input suggested PNG background color to attach to the PNG context. † |
 
 **LMX result type:** `int`.
 
@@ -1398,7 +1394,7 @@ image\libspng\spng_set_bkgd(input_ctx input_bkgd)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:518](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L518)
+Source: [spng.h:518](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L518) · [spng.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L518)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_bkgd](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L518)
 
@@ -1411,7 +1407,7 @@ Source: [spng.h:518](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `chrm` | `@struct_spng_chrm` | — |
+| `chrm` | `@struct_spng_chrm` | Input primary chromaticities and white point to attach to the PNG context. † |
 
 **LMX result type:** `int`.
 
@@ -1429,7 +1425,7 @@ image\libspng\spng_set_chrm(input_ctx input_chrm)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:510](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L510)
+Source: [spng.h:510](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L510) · [spng.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L510)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_chrm](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L510)
 
@@ -1442,7 +1438,7 @@ Source: [spng.h:510](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `chrm_int` | `@struct_spng_chrm_int` | — |
+| `chrm_int` | `@struct_spng_chrm_int` | Input integer-scaled primary chromaticities and white point to attach to the PNG context. † |
 
 **LMX result type:** `int`.
 
@@ -1460,7 +1456,7 @@ image\libspng\spng_set_chrm_int(input_ctx input_chrm_int)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:511](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L511)
+Source: [spng.h:511](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L511) · [spng.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L511)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_chrm_int](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L511)
 
@@ -1473,8 +1469,8 @@ Source: [spng.h:511](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `chunk_size` | `size_t` | — |
-| `cache_size` | `size_t` | — |
+| `chunk_size` | `size_t` | New individual-chunk byte limit. † |
+| `cache_size` | `size_t` | New total chunk-cache byte limit. † |
 
 **LMX result type:** `int`.
 
@@ -1512,7 +1508,7 @@ image\libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:455](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L455) · [example.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L112)
+Source: [spng.h:455](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L455) · [example.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L112) · [spng.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L455)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_chunk_limits](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L455)
 
@@ -1525,8 +1521,8 @@ Source: [spng.h:455](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `critical` | `int` | — |
-| `ancillary` | `int` | — |
+| `critical` | `int` | Action taken when a critical chunk has a CRC error. † |
+| `ancillary` | `int` | Action taken when a ancillary chunk has a CRC error. † |
 
 **LMX result type:** `int`.
 
@@ -1564,7 +1560,7 @@ image\libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:458](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L458) · [example.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L107)
+Source: [spng.h:458](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L458) · [example.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L107) · [spng.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L458)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_crc_action](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L458)
 
@@ -1577,7 +1573,7 @@ Source: [spng.h:458](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `exif` | `@struct_spng_exif` | — |
+| `exif` | `@struct_spng_exif` | Input Exif metadata to attach to the PNG context. † |
 
 **LMX result type:** `int`.
 
@@ -1595,7 +1591,7 @@ image\libspng\spng_set_exif(input_ctx input_exif)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:527](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L527)
+Source: [spng.h:527](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L527) · [spng.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L527)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_exif](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L527)
 
@@ -1608,7 +1604,7 @@ Source: [spng.h:527](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `gamma` | `double` | — |
+| `gamma` | `double` | Image gamma value stored in the PNG metadata. † |
 
 **LMX result type:** `int`.
 
@@ -1626,7 +1622,7 @@ image\libspng\spng_set_gama(input_ctx input_gamma)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:512](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L512)
+Source: [spng.h:512](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L512) · [spng.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L512)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_gama](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L512)
 
@@ -1639,7 +1635,7 @@ Source: [spng.h:512](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `gamma` | `uint32_t` | — |
+| `gamma` | `uint32_t` | Image gamma value stored in the PNG metadata. † |
 
 **LMX result type:** `int`.
 
@@ -1657,7 +1653,7 @@ image\libspng\spng_set_gama_int(input_ctx input_gamma)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:513](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L513)
+Source: [spng.h:513](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L513) · [spng.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L513)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_gama_int](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L513)
 
@@ -1670,7 +1666,7 @@ Source: [spng.h:513](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `hist` | `@struct_spng_hist` | — |
+| `hist` | `@struct_spng_hist` | Input PNG palette-use histogram to attach to the PNG context. † |
 
 **LMX result type:** `int`.
 
@@ -1688,7 +1684,7 @@ image\libspng\spng_set_hist(input_ctx input_hist)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:519](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L519)
+Source: [spng.h:519](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L519) · [spng.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L519)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_hist](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L519)
 
@@ -1701,7 +1697,7 @@ Source: [spng.h:519](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `iccp` | `@struct_spng_iccp` | — |
+| `iccp` | `@struct_spng_iccp` | Input embedded ICC color profile to attach to the PNG context. † |
 
 **LMX result type:** `int`.
 
@@ -1719,7 +1715,7 @@ image\libspng\spng_set_iccp(input_ctx input_iccp)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:514](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L514)
+Source: [spng.h:514](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L514) · [spng.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L514)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_iccp](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L514)
 
@@ -1732,7 +1728,7 @@ Source: [spng.h:514](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `ihdr` | `@struct_spng_ihdr` | — |
+| `ihdr` | `@struct_spng_ihdr` | Input PNG image-header fields to attach to the PNG context. † |
 
 **LMX result type:** `int`.
 
@@ -1770,7 +1766,7 @@ image\libspng\spng_set_ihdr(input_ctx input_ihdr)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:507](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L507) · [example.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L28)
+Source: [spng.h:507](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L507) · [example.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L28) · [spng.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L507)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_ihdr](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L507)
 
@@ -1783,8 +1779,8 @@ Source: [spng.h:507](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `width` | `uint32_t` | — |
-| `height` | `uint32_t` | — |
+| `width` | `uint32_t` | Maximum permitted image width. † |
+| `height` | `uint32_t` | Maximum permitted image height. † |
 
 **LMX result type:** `int`.
 
@@ -1802,7 +1798,7 @@ image\libspng\spng_set_image_limits(input_ctx input_width input_height)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:452](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L452)
+Source: [spng.h:452](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L452) · [spng.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L452)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_image_limits](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L452)
 
@@ -1815,7 +1811,7 @@ Source: [spng.h:452](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `offs` | `@struct_spng_offs` | — |
+| `offs` | `@struct_spng_offs` | Input image offset information to attach to the PNG context. † |
 
 **LMX result type:** `int`.
 
@@ -1835,7 +1831,7 @@ image\libspng\spng_set_offs(input_ctx input_offs)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:525](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L525) · [spng.h:526](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L526)
+Source: [spng.h:525](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L525) · [spng.h:526](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L526) · [spng.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L526)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_offs](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L526)
 
@@ -1848,8 +1844,8 @@ Source: [spng.h:525](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `option` | `enum_spng_option` | — |
-| `value` | `int` | — |
+| `option` | `enum_spng_option` | PNG processing option selected by its spng_option identifier. † |
+| `value` | `int` | New value of the selected PNG processing option. † |
 
 **LMX result type:** `int`.
 
@@ -1887,7 +1883,7 @@ image\libspng\spng_set_option(input_ctx input_option input_value)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:460](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L460) · [example.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L17)
+Source: [spng.h:460](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L460) · [example.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L17) · [spng.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L460)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_option](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L460)
 
@@ -1900,7 +1896,7 @@ Source: [spng.h:460](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `phys` | `@struct_spng_phys` | — |
+| `phys` | `@struct_spng_phys` | Input pixel physical dimensions and units to attach to the PNG context. † |
 
 **LMX result type:** `int`.
 
@@ -1918,7 +1914,7 @@ image\libspng\spng_set_phys(input_ctx input_phys)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:520](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L520)
+Source: [spng.h:520](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L520) · [spng.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L520)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_phys](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L520)
 
@@ -1931,7 +1927,7 @@ Source: [spng.h:520](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `plte` | `@struct_spng_plte` | — |
+| `plte` | `@struct_spng_plte` | Input PNG palette entries to attach to the PNG context. † |
 
 **LMX result type:** `int`.
 
@@ -1949,7 +1945,7 @@ image\libspng\spng_set_plte(input_ctx input_plte)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:508](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L508)
+Source: [spng.h:508](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L508) · [spng.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L508)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_plte](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L508)
 
@@ -1962,8 +1958,8 @@ Source: [spng.h:508](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `buf` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `buf` | `const_void_ptr` | Encoded PNG input byte buffer. † |
+| `size` | `size_t` | Size of the PNG input buffer in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -1981,7 +1977,7 @@ image\libspng\spng_set_png_buffer(input_ctx input_buf input_size)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:446](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L446)
+Source: [spng.h:446](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L446) · [spng.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L446)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_png_buffer](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L446)
 
@@ -2045,8 +2041,8 @@ Source: [spng.h:448](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `rw_func` | `@spng_rw_fn` | — |
-| `user` | `@` | — |
+| `rw_func` | `@spng_rw_fn` | Stream callback for PNG input or output. † |
+| `user` | `@` | User context passed to the PNG stream callback. † |
 
 **LMX result type:** `int`.
 
@@ -2064,7 +2060,7 @@ image\libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:447](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L447)
+Source: [spng.h:447](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L447) · [spng.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L447)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_png_stream](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L447)
 
@@ -2077,7 +2073,7 @@ Source: [spng.h:447](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `sbit` | `@struct_spng_sbit` | — |
+| `sbit` | `@struct_spng_sbit` | Input significant bit counts for the color components to attach to the PNG context. † |
 
 **LMX result type:** `int`.
 
@@ -2095,7 +2091,7 @@ image\libspng\spng_set_sbit(input_ctx input_sbit)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:515](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L515)
+Source: [spng.h:515](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L515) · [spng.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L515)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_sbit](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L515)
 
@@ -2108,7 +2104,7 @@ Source: [spng.h:515](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `splt` | `@struct_spng_splt` | — |
+| `splt` | `@struct_spng_splt` | Input suggested PNG palettes to attach to the PNG context. † |
 | `n_splt` | `uint32_t` | Number of entries in `splt`. † |
 
 **LMX result type:** `int`.
@@ -2127,7 +2123,7 @@ image\libspng\spng_set_splt(input_ctx input_splt input_n_splt)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:521](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L521)
+Source: [spng.h:521](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L521) · [spng.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L521)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_splt](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L521)
 
@@ -2140,7 +2136,7 @@ Source: [spng.h:521](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `rendering_intent` | `uint8_t` | — |
+| `rendering_intent` | `uint8_t` | sRGB rendering intent to store. † |
 
 **LMX result type:** `int`.
 
@@ -2158,7 +2154,7 @@ image\libspng\spng_set_srgb(input_ctx input_rendering_intent)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:516](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L516)
+Source: [spng.h:516](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L516) · [spng.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L516)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_srgb](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L516)
 
@@ -2171,7 +2167,7 @@ Source: [spng.h:516](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `text` | `@struct_spng_text` | — |
+| `text` | `@struct_spng_text` | Input PNG textual metadata entries to attach to the PNG context. † |
 | `n_text` | `uint32_t` | Number of entries in `text`. † |
 
 **LMX result type:** `int`.
@@ -2190,7 +2186,7 @@ image\libspng\spng_set_text(input_ctx input_text input_n_text)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:517](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L517)
+Source: [spng.h:517](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L517) · [spng.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L517)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_text](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L517)
 
@@ -2203,7 +2199,7 @@ Source: [spng.h:517](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `time` | `@struct_spng_time` | — |
+| `time` | `@struct_spng_time` | Input PNG last-modification timestamp to attach to the PNG context. † |
 
 **LMX result type:** `int`.
 
@@ -2221,7 +2217,7 @@ image\libspng\spng_set_time(input_ctx input_time)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:522](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L522)
+Source: [spng.h:522](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L522) · [spng.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L522)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_time](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L522)
 
@@ -2234,7 +2230,7 @@ Source: [spng.h:522](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `trns` | `@struct_spng_trns` | — |
+| `trns` | `@struct_spng_trns` | Input PNG transparency information to attach to the PNG context. † |
 
 **LMX result type:** `int`.
 
@@ -2252,7 +2248,7 @@ image\libspng\spng_set_trns(input_ctx input_trns)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:509](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L509)
+Source: [spng.h:509](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L509) · [spng.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L509)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_trns](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L509)
 
@@ -2265,7 +2261,7 @@ Source: [spng.h:509](https://github.com/randy408/libspng/blob/fb768002d428859008
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
-| `chunks` | `@struct_spng_unknown_chunk` | — |
+| `chunks` | `@struct_spng_unknown_chunk` | Unknown ancillary PNG chunks to preserve or write. † |
 | `n_chunks` | `uint32_t` | Number of entries in `chunks`. † |
 
 **LMX result type:** `int`.
@@ -2284,7 +2280,7 @@ image\libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:523](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L523)
+Source: [spng.h:523](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L523) · [spng.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L523)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_unknown_chunks](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L523)
 
@@ -2296,7 +2292,7 @@ Source: [spng.h:523](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `int` | — |
+| `err` | `int` | libspng error code to describe. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -2334,9 +2330,7 @@ image\libspng\spng_strerror(input_err)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [spng.h:530](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L530) · [example.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L39)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [spng.h:530](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L530) · [example.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L39) · [spng.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L530)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_strerror](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L530)
 

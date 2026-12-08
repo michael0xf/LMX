@@ -15,9 +15,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `adler` | `uLong` | — |
-| `buf` | `@const_Bytef` | — |
-| `len` | `uInt` | — |
+| `adler` | `uLong` | Контрольная сумма до обработки этого блока байтов; для первого блока используется начальное значение алгоритма. † |
+| `buf` | `@const_Bytef` | Байты для добавления в контрольную сумму; нулевой указатель запрашивает начальное значение. † |
+| `len` | `uInt` | Число входных байтов для обновления контрольной суммы. † |
 
 **Тип результата LMX:** `uLong`.
 
@@ -49,9 +49,9 @@ archive\zlib\adler32(input_adler input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uLong` | — |
-| `arg2` | `uLong` | — |
-| `arg3` | `z_off_t` | — |
+| `arg1` | `uLong` | Контрольная сумма первой последовательности байтов при объединении. † |
+| `arg2` | `uLong` | Контрольная сумма второй последовательности байтов, добавляемой после первой. † |
+| `arg3` | `z_off_t` | Длина в байтах второй последовательности, контрольная сумма которой объединяется. † |
 
 **Тип результата LMX:** `uLong`.
 
@@ -69,9 +69,7 @@ archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [zlib.h:2030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2030)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [zlib.h:2030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2030) · [adler32.c:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/adler32.c#L158)
 
 **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Adler-32](https://ru.wikipedia.org/wiki/Adler-32) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
 
@@ -83,9 +81,9 @@ archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uLong` | — |
-| `arg2` | `uLong` | — |
-| `arg3` | `z_off64_t` | — |
+| `arg1` | `uLong` | Контрольная сумма первой последовательности байтов при объединении. † |
+| `arg2` | `uLong` | Контрольная сумма второй последовательности байтов, добавляемой после первой. † |
+| `arg3` | `z_off64_t` | Длина в байтах второй последовательности, контрольная сумма которой объединяется. † |
 
 **Тип результата LMX:** `uLong`.
 
@@ -103,9 +101,7 @@ archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [zlib.h:1993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1993)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [zlib.h:1993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1993) · [adler32.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/adler32.c#L162)
 
 **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Adler-32](https://ru.wikipedia.org/wiki/Adler-32) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
 
@@ -117,9 +113,9 @@ archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `adler` | `uLong` | — |
-| `buf` | `@const_Bytef` | — |
-| `len` | `z_size_t` | — |
+| `adler` | `uLong` | Контрольная сумма до обработки этого блока байтов; для первого блока используется начальное значение алгоритма. † |
+| `buf` | `@const_Bytef` | Байты для добавления в контрольную сумму; нулевой указатель запрашивает начальное значение. † |
+| `len` | `z_size_t` | Число входных байтов для обновления контрольной суммы. † |
 
 **Тип результата LMX:** `uLong`.
 
@@ -201,7 +197,7 @@ archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
 | `destLen` | `@uLongf` | Длина или размер данных, на которые ссылается `dest`. † |
 | `source` | `@const_Bytef` | Исходные данные операции. † |
 | `sourceLen` | `uLong` | Длина или размер данных, на которые ссылается `source`. † |
-| `level` | `int` | — |
+| `level` | `int` | Уровень усилий сжатия, включая Z_DEFAULT_COMPRESSION; более высокий уровень обычно расширяет поиск совпадений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -239,7 +235,7 @@ archive\zlib\compress2(input_dest input_destLen input_source input_sourceLen inp
 | `destLen` | `@z_size_t` | Длина или размер данных, на которые ссылается `dest`. † |
 | `source` | `@const_Bytef` | Исходные данные операции. † |
 | `sourceLen` | `z_size_t` | Длина или размер данных, на которые ссылается `source`. † |
-| `level` | `int` | — |
+| `level` | `int` | Уровень усилий сжатия, включая Z_DEFAULT_COMPRESSION; более высокий уровень обычно расширяет поиск совпадений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -275,7 +271,7 @@ archive\zlib\compress2_z(input_dest input_destLen input_source input_sourceLen i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sourceLen` | `uLong` | — |
+| `sourceLen` | `uLong` | Длина несжатых входных данных в байтах для вычисления верхней границы размера результата. † |
 
 **Тип результата LMX:** `uLong`.
 
@@ -309,7 +305,7 @@ archive\zlib\compressBound(input_sourceLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sourceLen` | `z_size_t` | — |
+| `sourceLen` | `z_size_t` | Длина несжатых входных данных в байтах для вычисления верхней границы размера результата. † |
 
 **Тип результата LMX:** `z_size_t`.
 
@@ -374,9 +370,9 @@ archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `uLong` | — |
-| `buf` | `@const_Bytef` | — |
-| `len` | `uInt` | — |
+| `crc` | `uLong` | Контрольная сумма до обработки этого блока байтов; для первого блока используется начальное значение алгоритма. † |
+| `buf` | `@const_Bytef` | Байты для добавления в контрольную сумму; нулевой указатель запрашивает начальное значение. † |
+| `len` | `uInt` | Число входных байтов для обновления контрольной суммы. † |
 
 **Тип результата LMX:** `uLong`.
 
@@ -410,9 +406,9 @@ archive\zlib\crc32(input_crc input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uLong` | — |
-| `arg2` | `uLong` | — |
-| `arg3` | `z_off_t` | — |
+| `arg1` | `uLong` | Контрольная сумма первой последовательности байтов при объединении. † |
+| `arg2` | `uLong` | Контрольная сумма второй последовательности байтов, добавляемой после первой. † |
+| `arg3` | `z_off_t` | Длина в байтах второй последовательности, контрольная сумма которой объединяется. † |
 
 **Тип результата LMX:** `uLong`.
 
@@ -430,9 +426,7 @@ archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [zlib.h:2031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2031)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [zlib.h:2031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2031) · [crc32.c:981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L981)
 
 **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Циклический избыточный код](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%B4) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
 
@@ -444,9 +438,9 @@ archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uLong` | — |
-| `arg2` | `uLong` | — |
-| `arg3` | `z_off64_t` | — |
+| `arg1` | `uLong` | Контрольная сумма первой последовательности байтов при объединении. † |
+| `arg2` | `uLong` | Контрольная сумма второй последовательности байтов, добавляемой после первой. † |
+| `arg3` | `z_off64_t` | Длина в байтах второй последовательности, контрольная сумма которой объединяется. † |
 
 **Тип результата LMX:** `uLong`.
 
@@ -464,9 +458,7 @@ archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [zlib.h:1994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1994)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [zlib.h:1994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1994) · [crc32.c:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L976)
 
 **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Циклический избыточный код](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%B4) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
 
@@ -478,7 +470,7 @@ archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `z_off_t` | — |
+| `arg1` | `z_off_t` | Длина в байтах второй последовательности, контрольная сумма которой объединяется. † |
 
 **Тип результата LMX:** `uLong`.
 
@@ -496,9 +488,7 @@ archive\zlib\crc32_combine_gen(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [zlib.h:2032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2032)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [zlib.h:2032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2032) · [crc32.c:964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L964)
 
 **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Циклический избыточный код](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%B4) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
 
@@ -510,7 +500,7 @@ archive\zlib\crc32_combine_gen(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `z_off64_t` | — |
+| `arg1` | `z_off64_t` | Длина в байтах второй последовательности, контрольная сумма которой объединяется. † |
 
 **Тип результата LMX:** `uLong`.
 
@@ -528,9 +518,7 @@ archive\zlib\crc32_combine_gen64(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [zlib.h:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1995)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [zlib.h:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1995) · [crc32.c:954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L954)
 
 **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Циклический избыточный код](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%B4) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
 
@@ -542,9 +530,9 @@ archive\zlib\crc32_combine_gen64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc1` | `uLong` | — |
-| `crc2` | `uLong` | — |
-| `op` | `uLong` | — |
+| `crc1` | `uLong` | Контрольная сумма первой последовательности байтов при объединении. † |
+| `crc2` | `uLong` | Контрольная сумма второй последовательности байтов, добавляемой после первой. † |
+| `op` | `uLong` | Оператор объединения CRC, ранее вычисленный для длины второй последовательности. † |
 
 **Тип результата LMX:** `uLong`.
 
@@ -578,9 +566,9 @@ archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `uLong` | — |
-| `buf` | `@const_Bytef` | — |
-| `len` | `z_size_t` | — |
+| `crc` | `uLong` | Контрольная сумма до обработки этого блока байтов; для первого блока используется начальное значение алгоритма. † |
+| `buf` | `@const_Bytef` | Байты для добавления в контрольную сумму; нулевой указатель запрашивает начальное значение. † |
+| `len` | `z_size_t` | Число входных байтов для обновления контрольной суммы. † |
 
 **Тип результата LMX:** `uLong`.
 
@@ -622,7 +610,7 @@ archive\zlib\crc32_z(input_crc input_buf input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `flush` | `int` | — |
+| `flush` | `int` | Режим Z_* сброса или завершения, определяющий остановку операции и выдачу накопленных данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -663,7 +651,7 @@ archive\zlib\deflate(input_strm input_flush)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `sourceLen` | `uLong` | — |
+| `sourceLen` | `uLong` | Длина несжатых входных данных в байтах для вычисления верхней границы размера результата. † |
 
 **Тип результата LMX:** `uLong`.
 
@@ -698,7 +686,7 @@ archive\zlib\deflateBound(input_strm input_sourceLen)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `sourceLen` | `z_size_t` | — |
+| `sourceLen` | `z_size_t` | Длина несжатых входных данных в байтах для вычисления верхней границы размера результата. † |
 
 **Тип результата LMX:** `z_size_t`.
 
@@ -846,8 +834,8 @@ archive\zlib\deflateEnd(input_strm)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `dictionary` | `@Bytef` | — |
-| `dictLength` | `@uInt` | — |
+| `dictionary` | `@Bytef` | Буфер для текущих байтов словаря скользящего окна. † |
+| `dictLength` | `@uInt` | Принимает число байтов, находящихся в текущем словаре. † |
 
 **Тип результата LMX:** `int`.
 
@@ -888,13 +876,13 @@ archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `level` | `int` | — |
-| `method` | `int` | — |
-| `windowBits` | `int` | — |
-| `memLevel` | `int` | — |
-| `strategy` | `int` | — |
-| `version` | `const_char_ptr` | — |
-| `stream_size` | `int` | — |
+| `level` | `int` | Уровень усилий сжатия, включая Z_DEFAULT_COMPRESSION; более высокий уровень обычно расширяет поиск совпадений. † |
+| `method` | `int` | Идентификатор метода сжатия; эта реализация требует Z_DEFLATED. † |
+| `windowBits` | `int` | Логарифмический размер скользящего окна и выбор raw-deflate либо оболочки gzip. † |
+| `memLevel` | `int` | Уровень внутренней памяти сжатия, управляющий таблицами хеширования и хранением ожидающих символов. † |
+| `strategy` | `int` | Стратегия сжатия Z_*, выбирающая поиск совпадений и способ кодирования данных. † |
+| `version` | `const_char_ptr` | Строка версии zlib вызывающей стороны для проверки совместимости ABI при инициализации. † |
+| `stream_size` | `int` | Значение sizeof(z_stream) вызывающей стороны, сравниваемое с размером структуры в библиотеке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -925,9 +913,9 @@ archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `level` | `int` | — |
-| `version` | `const_char_ptr` | — |
-| `stream_size` | `int` | — |
+| `level` | `int` | Уровень усилий сжатия, включая Z_DEFAULT_COMPRESSION; более высокий уровень обычно расширяет поиск совпадений. † |
+| `version` | `const_char_ptr` | Строка версии zlib вызывающей стороны для проверки совместимости ABI при инициализации. † |
+| `stream_size` | `int` | Значение sizeof(z_stream) вызывающей стороны, сравниваемое с размером структуры в библиотеке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -960,8 +948,8 @@ archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `level` | `int` | — |
-| `strategy` | `int` | — |
+| `level` | `int` | Уровень усилий сжатия, включая Z_DEFAULT_COMPRESSION; более высокий уровень обычно расширяет поиск совпадений. † |
+| `strategy` | `int` | Стратегия сжатия Z_*, выбирающая поиск совпадений и способ кодирования данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -996,8 +984,8 @@ archive\zlib\deflateParams(input_strm input_level input_strategy)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `pending` | `@uint` | — |
-| `bits` | `@int` | — |
+| `pending` | `@uint` | Принимает число сформированных, но ещё не выданных выходных байтов. † |
+| `bits` | `@int` | Принимает число ожидающих битов, ещё не образующих полный выходной байт. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1032,8 +1020,8 @@ archive\zlib\deflatePending(input_strm input_pending input_bits)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `bits` | `int` | — |
-| `value` | `int` | — |
+| `bits` | `int` | Число младших битов value для вставки в выход raw-deflate. † |
+| `value` | `int` | Целое число, запрошенные младшие биты которого вставляются в битовый буфер потока. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1134,8 +1122,8 @@ archive\zlib\deflateResetKeep(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `dictionary` | `@const_Bytef` | — |
-| `dictLength` | `uInt` | — |
+| `dictionary` | `@const_Bytef` | Байты предварительного словаря для инициализации истории сжатия или распаковки. † |
+| `dictLength` | `uInt` | Число байтов предварительного словаря. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1191,7 +1179,7 @@ archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `head` | `gz_headerp` | — |
+| `head` | `gz_headerp` | Метаданные заголовка gzip для записи, включая необязательное имя файла, комментарий и дополнительные данные. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1226,10 +1214,10 @@ archive\zlib\deflateSetHeader(input_strm input_head)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `good_length` | `int` | — |
-| `max_lazy` | `int` | — |
-| `nice_length` | `int` | — |
-| `max_chain` | `int` | — |
+| `good_length` | `int` | Длина совпадения, при которой поиск становится более быстрым и ограниченным. † |
+| `max_lazy` | `int` | Порог длины совпадения, ниже которого проверяется следующая позиция для поиска лучшего совпадения. † |
+| `nice_length` | `int` | Достаточная длина совпадения для прекращения дальнейшего поиска. † |
+| `max_chain` | `int` | Максимальное число кандидатов хеш-цепочки при поиске совпадений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1270,7 +1258,7 @@ archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `bits` | `@int` | — |
+| `bits` | `@int` | Принимает число использованных битов последнего байта при последнем выравнивающем сбросе; ноль, если такого сброса не было. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1335,7 +1323,7 @@ archive\zlib\get_crc_table()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
-| `size` | `uint` | — |
+| `size` | `uint` | Требуемый размер внутреннего буфера файла gzip в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1555,8 +1543,8 @@ archive\zlib\gzdirect(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `int` | — |
-| `mode` | `const_char_ptr` | — |
+| `fd` | `int` | Существующий файловый дескриптор для оболочки потока gzip. † |
+| `mode` | `const_char_ptr` | Режим открытия: чтение, запись или добавление, с необязательным уровнем либо стратегией сжатия. † |
 
 **Тип результата LMX:** `gzFile`.
 
@@ -1639,7 +1627,7 @@ archive\zlib\gzeof(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
-| `errnum` | `@int` | — |
+| `errnum` | `@int` | Принимает текущий код ошибки zlib потока gzip. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -1674,7 +1662,7 @@ archive\zlib\gzerror(input_file input_errnum)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
-| `flush` | `int` | — |
+| `flush` | `int` | Режим Z_* сброса или завершения, определяющий остановку операции и выдачу накопленных данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1711,9 +1699,9 @@ archive\zlib\gzflush(input_file input_flush)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `voidp` | — |
-| `size` | `z_size_t` | — |
-| `nitems` | `z_size_t` | — |
+| `buf` | `voidp` | Буфер для распакованных байтов; gzgets добавляет завершающий ноль C-строки. † |
+| `size` | `z_size_t` | Размер одного передаваемого элемента в байтах. † |
+| `nitems` | `z_size_t` | Число передаваемых элементов. † |
 | `file` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
 
 **Тип результата LMX:** `z_size_t`.
@@ -1758,9 +1746,9 @@ archive\zlib\gzfread(input_buf input_size input_nitems input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `voidpc` | — |
-| `size` | `z_size_t` | — |
-| `nitems` | `z_size_t` | — |
+| `buf` | `voidpc` | Несжатые исходные байты для записи через поток gzip. † |
+| `size` | `z_size_t` | Размер одного передаваемого элемента в байтах. † |
+| `nitems` | `z_size_t` | Число передаваемых элементов. † |
 | `file` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
 
 **Тип результата LMX:** `z_size_t`.
@@ -1864,8 +1852,8 @@ archive\zlib\gzgetc_(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
-| `buf` | `@char` | — |
-| `len` | `int` | — |
+| `buf` | `@char` | Буфер для распакованных байтов; gzgets добавляет завершающий ноль C-строки. † |
+| `len` | `int` | Вместимость выходного буфера с учётом завершающего нуля. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1969,7 +1957,7 @@ archive\zlib\gzoffset64(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Режим открытия: чтение, запись или добавление, с необязательным уровнем либо стратегией сжатия. † |
 
 **Тип результата LMX:** `gzFile`.
 
@@ -2002,7 +1990,7 @@ archive\zlib\gzopen(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `arg2` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | Режим открытия: чтение, запись или добавление, с необязательным уровнем либо стратегией сжатия. † |
 
 **Тип результата LMX:** `gzFile`.
 
@@ -2036,8 +2024,8 @@ archive\zlib\gzopen64(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const_wchar_t_ptr` | — |
-| `mode` | `const_char_ptr` | — |
+| `path` | `const_wchar_t_ptr` | Путь файла gzip в широких символах. † |
+| `mode` | `const_char_ptr` | Режим открытия: чтение, запись или добавление, с необязательным уровнем либо стратегией сжатия. † |
 
 **Тип результата LMX:** `gzFile`.
 
@@ -2104,7 +2092,7 @@ gzfwrite() возвращает количество полных записан
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
-| `c` | `int` | — |
+| `c` | `int` | Значение байта для записи либо возврата перед следующим чтением. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2143,7 +2131,7 @@ archive\zlib\gzputc(input_file input_c)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Текст с завершающим нулём для записи без этого нулевого байта. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2182,8 +2170,8 @@ archive\zlib\gzputs(input_file input_s)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
-| `buf` | `voidp` | — |
-| `len` | `uint` | — |
+| `buf` | `voidp` | Буфер для распакованных байтов; gzgets добавляет завершающий ноль C-строки. † |
+| `len` | `uint` | Число несжатых байтов, запрашиваемых из потока gzip или передаваемых ему. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2260,8 +2248,8 @@ archive\zlib\gzrewind(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
-| `arg2` | `z_off_t` | — |
-| `arg3` | `int` | — |
+| `arg2` | `z_off_t` | Смещение в несжатых данных относительно основания whence. † |
+| `arg3` | `int` | Основание перемещения, например SEEK_SET или SEEK_CUR, в координатах несжатых данных. † |
 
 **Тип результата LMX:** `z_off_t`.
 
@@ -2294,8 +2282,8 @@ archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
-| `arg2` | `z_off64_t` | — |
-| `arg3` | `int` | — |
+| `arg2` | `z_off64_t` | Смещение в несжатых данных относительно основания whence. † |
+| `arg3` | `int` | Основание перемещения, например SEEK_SET или SEEK_CUR, в координатах несжатых данных. † |
 
 **Тип результата LMX:** `z_off64_t`.
 
@@ -2328,8 +2316,8 @@ archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
-| `level` | `int` | — |
-| `strategy` | `int` | — |
+| `level` | `int` | Уровень усилий сжатия, включая Z_DEFAULT_COMPRESSION; более высокий уровень обычно расширяет поиск совпадений. † |
+| `strategy` | `int` | Стратегия сжатия Z_*, выбирающая поиск совпадений и способ кодирования данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2431,7 +2419,7 @@ archive\zlib\gztell64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `int` | — |
+| `c` | `int` | Значение байта для записи либо возврата перед следующим чтением. † |
 | `file` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
 
 **Тип результата LMX:** `int`.
@@ -2505,8 +2493,8 @@ archive\zlib\gzvprintf(input_file input_format input_va)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `gzFile` | Дескриптор чтения или записи файла в формате gzip. † |
-| `buf` | `voidpc` | — |
-| `len` | `uint` | — |
+| `buf` | `voidpc` | Несжатые исходные байты для записи через поток gzip. † |
+| `len` | `uint` | Число несжатых байтов, запрашиваемых из потока gzip или передаваемых ему. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2545,7 +2533,7 @@ archive\zlib\gzwrite(input_file input_buf input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `flush` | `int` | — |
+| `flush` | `int` | Режим Z_* сброса или завершения, определяющий остановку операции и выдачу накопленных данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2631,10 +2619,10 @@ archive\zlib\inflate(input_strm input_flush)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `in` | `in_func` | — |
-| `in_desc` | `@void_FAR` | — |
-| `out` | `out_func` | — |
-| `out_desc` | `@void_FAR` | — |
+| `in` | `in_func` | Обработчик, предоставляющий следующий блок сжатых входных байтов. † |
+| `in_desc` | `@void_FAR` | Контекст приложения для обработчика сжатого входа. † |
+| `out` | `out_func` | Обработчик, принимающий блок распакованных выходных байтов. † |
+| `out_desc` | `@void_FAR` | Контекст приложения для обработчика распакованного выхода. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2724,10 +2712,10 @@ archive\zlib\inflateBackEnd(input_strm)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `windowBits` | `int` | — |
-| `window` | `@unsigned_char_FAR` | — |
-| `version` | `const_char_ptr` | — |
-| `stream_size` | `int` | — |
+| `windowBits` | `int` | Двоичный логарифм размера предоставленного окна распаковки. † |
+| `window` | `@unsigned_char_FAR` | Предоставленный буфер из 2^windowBits байтов для скользящего окна распаковки. † |
+| `version` | `const_char_ptr` | Строка версии zlib вызывающей стороны для проверки совместимости ABI при инициализации. † |
+| `stream_size` | `int` | Значение sizeof(z_stream) вызывающей стороны, сравниваемое с размером структуры в библиотеке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2892,8 +2880,8 @@ archive\zlib\inflateEnd(input_strm)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `dictionary` | `@Bytef` | — |
-| `dictLength` | `@uInt` | — |
+| `dictionary` | `@Bytef` | Буфер для текущих байтов словаря скользящего окна. † |
+| `dictLength` | `@uInt` | Принимает число байтов, находящихся в текущем словаре. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2928,7 +2916,7 @@ archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `head` | `gz_headerp` | — |
+| `head` | `gz_headerp` | Запись для прочитанного заголовка gzip; её необязательные буферы принимают дополнительные данные, имя файла и комментарий. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2967,9 +2955,9 @@ archive\zlib\inflateGetHeader(input_strm input_head)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `windowBits` | `int` | — |
-| `version` | `const_char_ptr` | — |
-| `stream_size` | `int` | — |
+| `windowBits` | `int` | Ограничение размера окна и режим принятия оболочек zlib/gzip/raw при распаковке. † |
+| `version` | `const_char_ptr` | Строка версии zlib вызывающей стороны для проверки совместимости ABI при инициализации. † |
+| `stream_size` | `int` | Значение sizeof(z_stream) вызывающей стороны, сравниваемое с размером структуры в библиотеке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3000,8 +2988,8 @@ archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_strea
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `version` | `const_char_ptr` | — |
-| `stream_size` | `int` | — |
+| `version` | `const_char_ptr` | Строка версии zlib вызывающей стороны для проверки совместимости ABI при инициализации. † |
+| `stream_size` | `int` | Значение sizeof(z_stream) вызывающей стороны, сравниваемое с размером структуры в библиотеке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3069,8 +3057,8 @@ archive\zlib\inflateMark(input_strm)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `bits` | `int` | — |
-| `value` | `int` | — |
+| `bits` | `int` | Число младших битов value для добавления перед сжатым входом; отрицательное значение очищает битовый буфер. † |
+| `value` | `int` | Целое число, запрошенные младшие биты которого вставляются в битовый буфер потока. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3141,7 +3129,7 @@ archive\zlib\inflateReset(input_strm)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `windowBits` | `int` | — |
+| `windowBits` | `int` | Ограничение размера окна и режим принятия оболочек zlib/gzip/raw при распаковке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3206,8 +3194,8 @@ archive\zlib\inflateResetKeep(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `strm` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `dictionary` | `@const_Bytef` | — |
-| `dictLength` | `uInt` | — |
+| `dictionary` | `@const_Bytef` | Байты предварительного словаря для инициализации истории сжатия или распаковки. † |
+| `dictLength` | `uInt` | Число байтов предварительного словаря. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3320,7 +3308,7 @@ archive\zlib\inflateSyncPoint(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Запрашивает принятие недопустимо далёких совпадений; действует только в сборке с INFLATE_ALLOW_INVALID_DISTANCE_TOOFAR_ARRR. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3351,7 +3339,7 @@ archive\zlib\inflateUndermine(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `z_streamp` | Поток сжатия или распаковки zlib и текущее состояние ввода-вывода. † |
-| `arg2` | `int` | — |
+| `arg2` | `int` | Включить или отключить проверку контрольной суммы оболочки при распаковке. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3525,7 +3513,7 @@ archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
+| `arg1` | `int` | Код ошибки zlib для преобразования в диагностическую строку. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -3547,7 +3535,7 @@ archive\zlib\zError(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [zutil.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zutil.c#L136) · [zlib.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2043) · [zlib.h:2044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2044)
+Источник: [zutil.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zutil.c#L136) · [zlib.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2043) · [zlib.h:2044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2044) · [zutil.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zutil.c#L139)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
 

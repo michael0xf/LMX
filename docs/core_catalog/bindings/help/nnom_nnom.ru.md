@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `act` | `@nnom_activation_t` | — |
+| `act` | `@nnom_activation_t` | Объект активации с функцией выполнения, ссылкой на тензор и видом активации. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -47,7 +47,7 @@ ml\nnom\Activation(input_act)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oshift` | `int16_t` | — |
+| `oshift` | `int16_t` | Битовый сдвиг для переквантования выхода арифметического слоя. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -67,8 +67,6 @@ ml\nnom\Add(input_oshift)
 
 Источник: [nnom_matrix.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
 
 
@@ -79,9 +77,9 @@ ml\nnom\Add(input_oshift)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alpha` | `float` | — |
-| `max` | `float` | — |
-| `threshold` | `float` | — |
+| `alpha` | `float` | Наклон ветви выпрямителя для отрицательных входов. † |
+| `max` | `float` | Верхний предел отсечения выхода выпрямителя. † |
+| `threshold` | `float` | Входной порог, разделяющий ветви выпрямителя. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -101,8 +99,6 @@ ml\nnom\AdvReLU(input_alpha input_max input_threshold)
 
 Источник: [nnom_activation.h:76](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L76)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnom: AdvReLU](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L76)
 
 
@@ -115,7 +111,7 @@ ml\nnom\AdvReLU(input_alpha input_max input_threshold)
 |---|---|---|
 | `k` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
 | `s` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
-| `pad_type` | `nnom_padding_t` | — |
+| `pad_type` | `nnom_padding_t` | Политика дополнения, например SAME или VALID, для пространственных размеров выхода. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -175,7 +171,7 @@ ml\nnom\BaseLayer()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `axis` | `int8_t` | — |
+| `axis` | `int8_t` | Измерение тензора, вдоль которого объединяются входные тензоры. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -207,13 +203,13 @@ ml\nnom\Concat(input_axis)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filters` | `uint32_t` | — |
+| `filters` | `uint32_t` | Число выходных фильтров и каналов свёртки. † |
 | `k` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
 | `s` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
 | `d` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
-| `pad_type` | `nnom_padding_t` | — |
-| `w` | `@const_nnom_weight_t` | — |
-| `b` | `@const_nnom_bias_t` | — |
+| `pad_type` | `nnom_padding_t` | Политика дополнения, например SAME или VALID, для пространственных размеров выхода. † |
+| `w` | `@const_nnom_weight_t` | Дескриптор квантованных весов с указателем данных и масштабным сдвигом. † |
+| `b` | `@const_nnom_bias_t` | Дескриптор квантованного смещения с указателем данных и масштабным сдвигом. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -247,13 +243,13 @@ ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filters` | `uint32_t` | — |
+| `filters` | `uint32_t` | Число выходных фильтров и каналов свёртки. † |
 | `k` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
 | `s` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
 | `d` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
-| `pad_type` | `nnom_padding_t` | — |
-| `w` | `@const_nnom_weight_t` | — |
-| `b` | `@const_nnom_bias_t` | — |
+| `pad_type` | `nnom_padding_t` | Политика дополнения, например SAME или VALID, для пространственных размеров выхода. † |
+| `w` | `@const_nnom_weight_t` | Дескриптор квантованных весов с указателем данных и масштабным сдвигом. † |
+| `b` | `@const_nnom_bias_t` | Дескриптор квантованного смещения с указателем данных и масштабным сдвигом. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -285,7 +281,7 @@ ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pad` | `nnom_border_t` | — |
+| `pad` | `nnom_border_t` | Размеры удаляемых верхней, нижней, левой и правой границ входа. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -317,13 +313,13 @@ ml\nnom\Cropping(input_pad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `multiplier` | `uint32_t` | — |
+| `multiplier` | `uint32_t` | Число выходных фильтров глубинной свёртки на один входной канал. † |
 | `k` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
 | `s` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
 | `d` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
-| `pad_type` | `nnom_padding_t` | — |
-| `w` | `@const_nnom_weight_t` | — |
-| `b` | `@const_nnom_bias_t` | — |
+| `pad_type` | `nnom_padding_t` | Политика дополнения, например SAME или VALID, для пространственных размеров выхода. † |
+| `w` | `@const_nnom_weight_t` | Дескриптор квантованных весов с указателем данных и масштабным сдвигом. † |
+| `b` | `@const_nnom_bias_t` | Дескриптор квантованного смещения с указателем данных и масштабным сдвигом. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -355,9 +351,9 @@ ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output_unit` | `size_t` | — |
-| `w` | `@const_nnom_weight_t` | — |
-| `b` | `@const_nnom_bias_t` | — |
+| `output_unit` | `size_t` | Число выходных элементов полносвязного слоя. † |
+| `w` | `@const_nnom_weight_t` | Дескриптор квантованных весов с указателем данных и масштабным сдвигом. † |
+| `b` | `@const_nnom_bias_t` | Дескриптор квантованного смещения с указателем данных и масштабным сдвигом. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -510,7 +506,7 @@ ml\nnom\GlobalSumPool()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input_shape` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
-| `p_buf` | `@` | — |
+| `p_buf` | `@` | Буфер приложения с входными значениями тензора модели. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -547,7 +543,7 @@ ml\nnom\Input(input_input_shape input_p_buf)
 | `run` | `Lambda_run_callback` | Обязательный run method. |
 | `build` | `Lambda_build_callback` | Необязательный callback; при NULL вызывается default_build(). |
 | `free` | `Lambda_free_callback` | Callback необязателен, если resources освобождать не требуется; допускается NULL. |
-| `parameters` | `@` | — |
+| `parameters` | `@` | Заданный приложением блок параметров, сохраняемый в пользовательском слое для его обработчиков. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -581,7 +577,7 @@ ml\nnom\Lambda(input_run input_build input_free input_parameters)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alpha` | `float` | — |
+| `alpha` | `float` | Наклон ветви выпрямителя для отрицательных входов. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -601,8 +597,6 @@ ml\nnom\LeakyReLU(input_alpha)
 
 Источник: [nnom_activation.h:75](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L75)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnom: LeakyReLU](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L75)
 
 
@@ -615,7 +609,7 @@ ml\nnom\LeakyReLU(input_alpha)
 |---|---|---|
 | `k` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
 | `s` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
-| `pad_type` | `nnom_padding_t` | — |
+| `pad_type` | `nnom_padding_t` | Политика дополнения, например SAME или VALID, для пространственных размеров выхода. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -647,7 +641,7 @@ ml\nnom\MaxPool(input_k input_s input_pad_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oshift` | `int16_t` | — |
+| `oshift` | `int16_t` | Битовый сдвиг для переквантования выхода арифметического слоя. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -667,8 +661,6 @@ ml\nnom\Mult(input_oshift)
 
 Источник: [nnom_matrix.h:57](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
 
 
@@ -680,7 +672,7 @@ ml\nnom\Mult(input_oshift)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `output_shape` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
-| `p_buf` | `@` | — |
+| `p_buf` | `@` | Буфер приложения для выходных значений тензора модели. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -740,7 +732,7 @@ ml\nnom\ReLU()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `int32_t` | — |
+| `dec_bit` | `int32_t` | Число дробных битов квантованного входного формата активации. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -759,8 +751,6 @@ ml\nnom\Sigmoid(input_dec_bit)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [nnom_activation.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L77)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: Sigmoid](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L77)
 
@@ -802,7 +792,7 @@ ml\nnom\Softmax()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oshift` | `int16_t` | — |
+| `oshift` | `int16_t` | Битовый сдвиг для переквантования выхода арифметического слоя. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -822,8 +812,6 @@ ml\nnom\Sub(input_oshift)
 
 Источник: [nnom_matrix.h:56](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
 
 
@@ -836,7 +824,7 @@ ml\nnom\Sub(input_oshift)
 |---|---|---|
 | `k` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
 | `s` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
-| `pad_type` | `nnom_padding_t` | — |
+| `pad_type` | `nnom_padding_t` | Политика дополнения, например SAME или VALID, для пространственных размеров выхода. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -866,7 +854,7 @@ ml\nnom\SumPool(input_k input_s input_pad_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `int32_t` | — |
+| `dec_bit` | `int32_t` | Число дробных битов квантованного входного формата активации. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -885,8 +873,6 @@ ml\nnom\TanH(input_dec_bit)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [nnom_activation.h:78](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L78)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: TanH](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L78)
 
@@ -932,7 +918,7 @@ ml\nnom\UpSample(input_kernel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pad` | `nnom_border_t` | — |
+| `pad` | `nnom_border_t` | Размеры верхней, нижней, левой и правой границ, заполняемых нулями. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -964,9 +950,9 @@ ml\nnom\ZeroPadding(input_pad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `negative_slope` | `float` | — |
-| `max` | `float` | — |
-| `threshold` | `float` | — |
+| `negative_slope` | `float` | Наклон ветви выпрямителя для отрицательных входов. † |
+| `max` | `float` | Верхний предел отсечения выхода выпрямителя. † |
+| `threshold` | `float` | Входной порог, разделяющий ветви выпрямителя. † |
 
 **Тип результата LMX:** `@nnom_activation_t`.
 
@@ -986,8 +972,6 @@ ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
 
 Источник: [nnom_activation.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L83)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnom: act_adv_relu](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L83)
 
 
@@ -998,7 +982,7 @@ ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `act` | `@nnom_activation_t` | — |
+| `act` | `@nnom_activation_t` | Объект активации с функцией выполнения, ссылкой на тензор и видом активации. † |
 
 ```c
 void act_delete ( nnom_activation_t * act )
@@ -1028,8 +1012,8 @@ ml\nnom\act_delete(input_act)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `nnom_activation_type_t` | — |
-| `dec_bit` | `int32_t` | — |
+| `type` | `nnom_activation_type_t` | Вид активации для определения выходного формата квантования. † |
+| `dec_bit` | `int32_t` | Число дробных битов квантованного входного формата активации. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -1063,7 +1047,7 @@ ml\nnom\act_get_dec_bit(input_type input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `int32_t` | — |
+| `dec_bit` | `int32_t` | Число дробных битов квантованного входного формата активации. † |
 
 **Тип результата LMX:** `@nnom_activation_t`.
 
@@ -1083,8 +1067,6 @@ ml\nnom\act_hard_sigmoid(input_dec_bit)
 
 Источник: [nnom_activation.h:87](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L87)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: act_hard_sigmoid](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L87)
 
 
@@ -1095,7 +1077,7 @@ ml\nnom\act_hard_sigmoid(input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `int32_t` | — |
+| `dec_bit` | `int32_t` | Число дробных битов квантованного входного формата активации. † |
 
 **Тип результата LMX:** `@nnom_activation_t`.
 
@@ -1115,8 +1097,6 @@ ml\nnom\act_hard_tanh(input_dec_bit)
 
 Источник: [nnom_activation.h:86](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L86)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: act_hard_tanh](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L86)
 
 
@@ -1127,7 +1107,7 @@ ml\nnom\act_hard_tanh(input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alpha` | `float` | — |
+| `alpha` | `float` | Наклон ветви выпрямителя для отрицательных входов. † |
 
 **Тип результата LMX:** `@nnom_activation_t`.
 
@@ -1146,8 +1126,6 @@ ml\nnom\act_leaky_relu(input_alpha)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [nnom_activation.h:82](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L82)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnom: act_leaky_relu](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L82)
 
@@ -1189,7 +1167,7 @@ ml\nnom\act_relu()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `int32_t` | — |
+| `dec_bit` | `int32_t` | Число дробных битов квантованного входного формата активации. † |
 
 **Тип результата LMX:** `@nnom_activation_t`.
 
@@ -1209,8 +1187,6 @@ ml\nnom\act_sigmoid(input_dec_bit)
 
 Источник: [nnom_activation.h:85](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L85)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: act_sigmoid](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L85)
 
 
@@ -1221,7 +1197,7 @@ ml\nnom\act_sigmoid(input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `int32_t` | — |
+| `dec_bit` | `int32_t` | Число дробных битов квантованного входного формата активации. † |
 
 **Тип результата LMX:** `@nnom_activation_t`.
 
@@ -1241,8 +1217,6 @@ ml\nnom\act_tanh(input_dec_bit)
 
 Источник: [nnom_activation.h:84](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L84)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: act_tanh](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L84)
 
 
@@ -1253,7 +1227,7 @@ ml\nnom\act_tanh(input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `act` | `@nnom_activation_t` | — |
+| `act` | `@nnom_activation_t` | Объект активации с функцией выполнения, ссылкой на тензор и видом активации. † |
 | `tensor` | `@nnom_tensor_t` | Тензор нейросети с формой и представлением данных. † |
 
 **Тип результата LMX:** `nnom_status_t`.
@@ -1566,10 +1540,10 @@ ml\nnom\baselayer_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `top` | `size_t` | — |
-| `bottom` | `size_t` | — |
-| `left` | `size_t` | — |
-| `right` | `size_t` | — |
+| `top` | `size_t` | Размер верхней границы в пространственных элементах. † |
+| `bottom` | `size_t` | Размер нижней границы в пространственных элементах. † |
+| `left` | `size_t` | Размер левой границы в пространственных элементах. † |
+| `right` | `size_t` | Размер правой границы в пространственных элементах. † |
 
 **Тип результата LMX:** `nnom_border_t`.
 
@@ -1589,8 +1563,6 @@ ml\nnom\border(input_top input_bottom input_left input_right)
 
 Источник: [nnom_layers.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
 
 
@@ -1601,7 +1573,7 @@ ml\nnom\border(input_top input_bottom input_left input_right)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model_version` | `ulong` | — |
+| `model_version` | `ulong` | Версия сгенерированной модели для проверки соответствия среде исполнения. † |
 
 **Тип результата LMX:** `nnom_status_t`.
 
@@ -1634,8 +1606,8 @@ ml\nnom\check_model_version(input_model_version)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `shape` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
-| `p_in` | `@q7_t` | — |
-| `p_out` | `@q7_t` | — |
+| `p_in` | `@q7_t` | Квантованный входной тензор в порядке канал–высота–ширина. † |
+| `p_out` | `@q7_t` | Выходной тензор в порядке высота–ширина–канал. † |
 
 ```c
 void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
@@ -1851,7 +1823,7 @@ ml\nnom\conv2d_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@const_nnom_conv2d_config_t` | — |
+| `config` | `@const_nnom_conv2d_config_t` | Конфигурация свёртки: квантование, тензоры весов/смещений, сдвиги, каналы, ядро, шаг, дополнение и разрежение. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -1947,7 +1919,7 @@ ml\nnom\conv2d_trans_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@const_nnom_conv2d_config_t` | — |
+| `config` | `@const_nnom_conv2d_config_t` | Конфигурация свёртки: квантование, тензоры весов/смещений, сдвиги, каналы, ядро, шаг, дополнение и разрежение. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -1979,11 +1951,11 @@ ml\nnom\conv2d_trans_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_length` | `uint32_t` | — |
-| `filter_size` | `uint32_t` | — |
-| `padding` | `nnom_padding_t` | — |
-| `stride` | `uint32_t` | — |
-| `dilation` | `uint32_t` | — |
+| `input_length` | `uint32_t` | Входной размер по пространственному измерению. † |
+| `filter_size` | `uint32_t` | Размер ядра до разрежения по пространственному измерению. † |
+| `padding` | `nnom_padding_t` | Политика дополнения SAME/VALID для вычисления выходного размера. † |
+| `stride` | `uint32_t` | Расстояние между соседними позициями ядра. † |
+| `dilation` | `uint32_t` | Расстояние между соседними отсчётами ядра. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2018,11 +1990,11 @@ ml\nnom\conv_output_length(input_input_length input_filter_size input_padding in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_length` | `uint32_t` | — |
-| `filter_size` | `uint32_t` | — |
-| `padding` | `nnom_padding_t` | — |
-| `stride` | `uint32_t` | — |
-| `dilation` | `uint32_t` | — |
+| `input_length` | `uint32_t` | Входной размер по пространственному измерению. † |
+| `filter_size` | `uint32_t` | Размер ядра до разрежения по пространственному измерению. † |
+| `padding` | `nnom_padding_t` | Политика дополнения SAME/VALID для вычисления выходного размера. † |
+| `stride` | `uint32_t` | Расстояние между соседними позициями ядра. † |
+| `dilation` | `uint32_t` | Расстояние между соседними отсчётами ядра. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2370,8 +2342,8 @@ ml\nnom\dense_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `size_t` | — |
-| `w` | `size_t` | — |
+| `h` | `size_t` | Вертикальная компонента разрежения ядра. † |
+| `w` | `size_t` | Горизонтальная компонента разрежения ядра. † |
 
 **Тип результата LMX:** `nnom_3d_shape_t`.
 
@@ -2390,8 +2362,6 @@ ml\nnom\dilation(input_h input_w)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [nnom_layers.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L31)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
 
@@ -2465,7 +2435,7 @@ ml\nnom\dw_conv2d_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@const_nnom_conv2d_config_t` | — |
+| `config` | `@const_nnom_conv2d_config_t` | Конфигурация свёртки: квантование, тензоры весов/смещений, сдвиги, каналы, ядро, шаг, дополнение и разрежение. † |
 
 **Тип результата LMX:** `@nnom_layer_t`.
 
@@ -2840,8 +2810,8 @@ ml\nnom\gru_cell_s(input_config)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `shape` | `nnom_3d_shape_t` | Трёхмерная форма тензора. † |
-| `p_in` | `@q7_t` | — |
-| `p_out` | `@q7_t` | — |
+| `p_in` | `@q7_t` | Квантованный входной тензор в порядке высота–ширина–канал. † |
+| `p_out` | `@q7_t` | Выходной тензор в порядке канал–высота–ширина. † |
 
 ```c
 void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
@@ -2969,7 +2939,7 @@ ml\nnom\input_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `targeted_io` | `@nnom_layer_io_t` | — |
+| `targeted_io` | `@nnom_layer_io_t` | Цепочка входных/выходных соединений для добавления или подсчёта дополнительных соединений. † |
 
 **Тип результата LMX:** `@nnom_layer_io_t`.
 
@@ -3001,8 +2971,8 @@ ml\nnom\io_add_aux(input_targeted_io)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `owner_layer` | `@` | — |
-| `io` | `@nnom_layer_io_t` | — |
+| `owner_layer` | `@` | Слой, назначаемый владельцем инициализируемого входного/выходного соединения. † |
+| `io` | `@nnom_layer_io_t` | Запись входного/выходного соединения для инициализации: тензор, владелец, связи и дополнительные соединения. † |
 
 **Тип результата LMX:** `@nnom_layer_io_t`.
 
@@ -3034,8 +3004,8 @@ ml\nnom\io_init(input_owner_layer input_io)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `size_t` | — |
-| `w` | `size_t` | — |
+| `h` | `size_t` | Вертикальная компонента ядра. † |
+| `w` | `size_t` | Горизонтальная компонента ядра. † |
 
 **Тип результата LMX:** `nnom_3d_shape_t`.
 
@@ -3055,8 +3025,6 @@ ml\nnom\kernel(input_h input_w)
 
 Источник: [nnom_layers.h:29](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
 
 
@@ -3067,10 +3035,10 @@ ml\nnom\kernel(input_h input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@q15_t` | — |
-| `des` | `@q15_t` | — |
-| `dec_bit` | `uint16_t` | — |
-| `size` | `uint32_t` | — |
+| `src` | `@q15_t` | Входные значения с фиксированной точкой x для поэлементного результата 1 − x. † |
+| `des` | `@q15_t` | Выход для значений 1 − x с фиксированной точкой. † |
+| `dec_bit` | `uint16_t` | Число дробных битов для интерпретации значений и констант с фиксированной точкой. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_1_minor_z_q15 ( q15_t * src , q15_t * des , uint16_t dec_bit , uint32_t size )
@@ -3100,11 +3068,11 @@ ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `@q15_t` | — |
-| `pSrcB` | `@q15_t` | — |
-| `pDst` | `@q15_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `blockSize` | `uint32_t` | — |
+| `pSrcA` | `@q15_t` | Первый входной вектор с фиксированной точкой; вычитание вычисляет pSrcA минус pSrcB. † |
+| `pSrcB` | `@q15_t` | Второй входной вектор с фиксированной точкой, используемый поэлементно с pSrcA. † |
+| `pDst` | `@q15_t` | Выход для сдвинутого и насыщенного результата поэлементной арифметики. † |
+| `out_shift` | `const_uint16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `blockSize` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_add_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -3134,11 +3102,11 @@ ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `@q7_t` | — |
-| `pSrcB` | `@q7_t` | — |
-| `pDst` | `@q7_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `blockSize` | `uint32_t` | — |
+| `pSrcA` | `@q7_t` | Первый входной вектор с фиксированной точкой; вычитание вычисляет pSrcA минус pSrcB. † |
+| `pSrcB` | `@q7_t` | Второй входной вектор с фиксированной точкой, используемый поэлементно с pSrcA. † |
+| `pDst` | `@q7_t` | Выход для сдвинутого и насыщенного результата поэлементной арифметики. † |
+| `out_shift` | `const_uint16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `blockSize` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_add_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -3168,11 +3136,11 @@ ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_bl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `negative_slope` | `q7_t` | — |
-| `max` | `q15_t` | — |
-| `threshold` | `q15_t` | — |
-| `size` | `uint32_t` | — |
+| `data` | `@q15_t` | Вектор активаций, преобразуемый на месте. † |
+| `negative_slope` | `q7_t` | Наклон отрицательной ветви в формате с семью дробными битами. † |
+| `max` | `q15_t` | Верхний предел отсечения в том же формате фиксированной точки, что и data. † |
+| `threshold` | `q15_t` | Порог ветвления в том же формате фиксированной точки, что и data. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_adv_relu_q15 ( q15_t * data , q7_t negative_slope , q15_t max , q15_t threshold , uint32_t size )
@@ -3202,11 +3170,11 @@ ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_thres
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `alpha` | `q7_t` | — |
-| `max` | `q7_t` | — |
-| `threshold` | `q7_t` | — |
-| `size` | `uint32_t` | — |
+| `data` | `@q7_t` | Вектор активаций, преобразуемый на месте. † |
+| `alpha` | `q7_t` | Наклон отрицательной ветви в формате с семью дробными битами. † |
+| `max` | `q7_t` | Верхний предел отсечения в том же формате фиксированной точки, что и data. † |
+| `threshold` | `q7_t` | Порог ветвления в том же формате фиксированной точки, что и data. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_adv_relu_q7 ( q7_t * data , q7_t alpha , q7_t max , q7_t threshold , uint32_t size )
@@ -3250,7 +3218,7 @@ ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `output_shift` | `const_uint16_t` | Right shift для output. |
 | `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_avepool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -3292,7 +3260,7 @@ ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `output_shift` | `const_uint16_t` | Right shift для output. |
 | `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_avepool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -3334,7 +3302,7 @@ ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `output_shift` | `const_uint16_t` | Right shift для output. |
 | `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_avepool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
@@ -3376,7 +3344,7 @@ ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `output_shift` | `const_uint16_t` | Right shift для output. |
 | `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_avepool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
@@ -3406,7 +3374,7 @@ ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const_int8_t_ptr` | — |
+| `Im_in` | `const_int8_t_ptr` | Квантованные данные входной карты признаков для транспонированной свёртки. † |
 | `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
 | `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
 | `ch_im_in` | `const_uint16_t` | Число input image channels. |
@@ -3420,9 +3388,9 @@ ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 | `stride_y` | `const_uint16_t` | Stride по y. |
 | `dilation_x` | `const_uint16_t` | Dilation по x. |
 | `dilation_y` | `const_uint16_t` | Dilation по y. |
-| `bias` | `@const_q7_t` | — |
-| `bias_shift` | `const_uint16_t` | — |
-| `out_shift` | `const_uint16_t` | — |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
+| `bias_shift` | `const_uint16_t` | Число битов левого сдвига смещения перед накоплением. † |
+| `out_shift` | `const_uint16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
 | `Im_out` | `@q15_t` | Output image. |
 | `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
 | `dim_im_out_y` | `const_uint16_t` | Dimension y output image. |
@@ -3455,7 +3423,7 @@ ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const_int8_t_ptr` | — |
+| `Im_in` | `const_int8_t_ptr` | Квантованные данные входной карты признаков для транспонированной свёртки. † |
 | `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
 | `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
 | `ch_im_in` | `const_uint16_t` | Число input image channels. |
@@ -3469,9 +3437,9 @@ ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_d
 | `stride_y` | `const_uint16_t` | Stride по y. |
 | `dilation_x` | `const_uint16_t` | Dilation по x. |
 | `dilation_y` | `const_uint16_t` | Dilation по y. |
-| `bias` | `@const_q7_t` | — |
-| `bias_shift` | `const_uint16_t` | — |
-| `out_shift` | `const_uint16_t` | — |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
+| `bias_shift` | `const_uint16_t` | Число битов левого сдвига смещения перед накоплением. † |
+| `out_shift` | `const_uint16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
 | `Im_out` | `@q7_t` | Output image. |
 | `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
 | `dim_im_out_y` | `const_uint16_t` | Dimension y output image. |
@@ -3518,7 +3486,7 @@ ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_di
 | `stride_y` | `const_uint16_t` | Stride по y. |
 | `dilation_x` | `const_uint16_t` | Dilation по x. |
 | `dilation_y` | `const_uint16_t` | Dilation по y. |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
 | `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
 | `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
@@ -3568,7 +3536,7 @@ ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim
 | `stride_y` | `const_uint16_t` | Stride по y. |
 | `dilation_x` | `const_uint16_t` | Dilation по x. |
 | `dilation_y` | `const_uint16_t` | Dilation по y. |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
 | `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
 | `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
@@ -3618,7 +3586,7 @@ ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_
 | `stride_y` | `const_uint16_t` | Stride по y. |
 | `dilation_x` | `const_uint16_t` | Dilation по x. |
 | `dilation_y` | `const_uint16_t` | Dilation по y. |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
 | `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
 | `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
@@ -3668,7 +3636,7 @@ ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim
 | `stride_y` | `const_uint16_t` | Stride по y. |
 | `dilation_x` | `const_uint16_t` | Dilation по x. |
 | `dilation_y` | `const_uint16_t` | Dilation по y. |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
 | `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
 | `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
@@ -3714,7 +3682,7 @@ ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_
 | `padding_right` | `const_uint16_t` | Padding size по x. |
 | `Im_out` | `@q15_t` | Output image. |
 | `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Высота выходной карты признаков после обрезки или нулевого дополнения. † |
 
 ```c
 void local_cropping_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3752,7 +3720,7 @@ ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y i
 | `padding_right` | `const_uint16_t` | Padding size по x. |
 | `Im_out` | `@q7_t` | Output image. |
 | `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Высота выходной карты признаков после обрезки или нулевого дополнения. † |
 
 ```c
 void local_cropping_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3790,7 +3758,7 @@ ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 | `padding_right` | `const_uint16_t` | Padding size по x. |
 | `Im_out` | `@q15_t` | Output image. |
 | `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Высота выходной карты признаков после обрезки или нулевого дополнения. † |
 
 ```c
 void local_cropping_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3828,7 +3796,7 @@ ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y i
 | `padding_right` | `const_uint16_t` | Padding size по x. |
 | `Im_out` | `@q7_t` | Output image. |
 | `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Высота выходной карты признаков после обрезки или нулевого дополнения. † |
 
 ```c
 void local_cropping_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3870,7 +3838,7 @@ ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 | `stride_y` | `const_uint16_t` | Stride по y. |
 | `dilation_x` | `const_uint16_t` | Dilation по x. |
 | `dilation_y` | `const_uint16_t` | Dilation по y. |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
 | `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
 | `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
@@ -3920,7 +3888,7 @@ ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_i
 | `stride_y` | `const_uint16_t` | Stride по y. |
 | `dilation_x` | `const_uint16_t` | Dilation по x. |
 | `dilation_y` | `const_uint16_t` | Dilation по y. |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
 | `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
 | `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
@@ -3970,7 +3938,7 @@ ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im
 | `stride_y` | `const_uint16_t` | Stride по y. |
 | `dilation_x` | `const_uint16_t` | Dilation по x. |
 | `dilation_y` | `const_uint16_t` | Dilation по y. |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
 | `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
 | `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
@@ -4020,7 +3988,7 @@ ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_i
 | `stride_y` | `const_uint16_t` | Stride по y. |
 | `dilation_x` | `const_uint16_t` | Dilation по x. |
 | `dilation_y` | `const_uint16_t` | Dilation по y. |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
 | `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
 | `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
 | `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
@@ -4061,7 +4029,7 @@ ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im
 | `dim_vec` | `const_uint16_t` | Длина vector. |
 | `num_of_rows` | `const_uint16_t` | Число columns matrix A. |
 | `out_shift` | `const_uint16_t` | Величина right shift для output. |
-| `pOut` | `@q15_t` | — |
+| `pOut` | `@q15_t` | Выходной вектор для квантованных произведений матрицы на вектор. † |
 
 ```c
 void local_dot_q15 ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )
@@ -4089,12 +4057,12 @@ ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_ou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `@const_q15_t` | — |
-| `pM` | `@const_q15_t` | — |
-| `dim_vec` | `const_uint16_t` | — |
-| `num_of_rows` | `const_uint16_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `pOut` | `@q15_t` | — |
+| `pV` | `@const_q15_t` | Входной вектор признаков, умножаемый на матрицу весов. † |
+| `pM` | `@const_q15_t` | Коэффициенты матрицы весов, формирующие один результат на выходную строку. † |
+| `dim_vec` | `const_uint16_t` | Длина входного вектора и каждой строки матрицы. † |
+| `num_of_rows` | `const_uint16_t` | Число строк матрицы весов и элементов выходного вектора. † |
+| `out_shift` | `const_uint16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `pOut` | `@q15_t` | Выходной вектор для квантованных произведений матрицы на вектор. † |
 
 ```c
 void local_dot_q15_opt ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )
@@ -4112,8 +4080,6 @@ ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows inpu
 
 Источник: [nnom_local.h:820](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L820)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_dot_q15_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L820)
 
 
@@ -4129,7 +4095,7 @@ ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows inpu
 | `dim_vec` | `const_uint16_t` | Длина vector. |
 | `num_of_rows` | `const_uint16_t` | Число columns matrix A. |
 | `out_shift` | `const_uint16_t` | Величина right shift для output. |
-| `pOut` | `@q7_t` | — |
+| `pOut` | `@q7_t` | Выходной вектор для квантованных произведений матрицы на вектор. † |
 
 ```c
 void local_dot_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
@@ -4162,7 +4128,7 @@ ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out
 | `dim_vec` | `const_uint16_t` | Длина vector. |
 | `num_of_rows` | `const_uint16_t` | Число columns matrix A. |
 | `out_shift` | `const_uint16_t` | Величина right shift для output. |
-| `pOut` | `@q7_t` | — |
+| `pOut` | `@q7_t` | Выходной вектор для квантованных произведений матрицы на вектор. † |
 
 ```c
 void local_dot_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
@@ -4198,9 +4164,9 @@ ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input
 | `num_of_rows` | `const_uint16_t` | Число columns matrix A. |
 | `bias_shift` | `const_uint16_t` | Величина left shift для bias. |
 | `out_shift` | `const_uint16_t` | Величина right shift для output. |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
 | `pOut` | `@q15_t` | Output. |
-| `vec_buffer` | `@q15_t` | — |
+| `vec_buffer` | `@q15_t` | Параметр рабочей памяти для совместимости; сохранённые локальные C-реализации этот буфер не используют. † |
 
 ```c
 void local_fully_connected_mat_q7_vec_q15 ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
@@ -4218,7 +4184,7 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L827) · [nnom_local.h:830](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830) · [nnom_local.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L834) · [nnom_local.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L832) · [nnom_local.h:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L833) · [nnom_local.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L835) · [nnom_local.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L831) · [nnom_local.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L837) · [nnom_local.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L830)
+Источник: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L827) · [nnom_local.h:830](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830) · [nnom_local.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L834) · [nnom_local.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L832) · [nnom_local.h:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L833) · [nnom_local.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L835) · [nnom_local.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L831) · [nnom_local.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L837) · [nnom_local.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L830) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_fully_connected_mat_q7_vec_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830)
 
@@ -4230,15 +4196,15 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `@const_q15_t` | — |
-| `pM` | `@const_q7_t` | — |
-| `dim_vec` | `const_uint16_t` | — |
-| `num_of_rows` | `const_uint16_t` | — |
-| `bias_shift` | `const_uint16_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `bias` | `@const_q7_t` | — |
-| `pOut` | `@q15_t` | — |
-| `vec_buffer` | `@q15_t` | — |
+| `pV` | `@const_q15_t` | Входной вектор признаков, умножаемый на матрицу весов. † |
+| `pM` | `@const_q7_t` | Коэффициенты матрицы весов, формирующие один результат на выходную строку. † |
+| `dim_vec` | `const_uint16_t` | Длина входного вектора и каждой строки матрицы. † |
+| `num_of_rows` | `const_uint16_t` | Число строк матрицы весов и элементов выходного вектора. † |
+| `bias_shift` | `const_uint16_t` | Число битов левого сдвига смещения перед накоплением. † |
+| `out_shift` | `const_uint16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
+| `pOut` | `@q15_t` | Выходной вектор для квантованных произведений матрицы на вектор. † |
+| `vec_buffer` | `@q15_t` | Параметр рабочей памяти для совместимости; сохранённые локальные C-реализации этот буфер не используют. † |
 
 ```c
 void local_fully_connected_mat_q7_vec_q15_opt ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
@@ -4254,9 +4220,7 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:842](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L842)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:842](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L842) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_fully_connected_mat_q7_vec_q15_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L842)
 
@@ -4274,9 +4238,9 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec
 | `num_of_rows` | `const_uint16_t` | Число columns matrix A. |
 | `bias_shift` | `const_uint16_t` | Величина left shift для bias. |
 | `out_shift` | `const_uint16_t` | Величина right shift для output. |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
 | `pOut` | `@q7_t` | Output operand. |
-| `vec_buffer` | `@q15_t` | — |
+| `vec_buffer` | `@q15_t` | Параметр рабочей памяти для совместимости; сохранённые локальные C-реализации этот буфер не используют. † |
 
 ```c
 void local_fully_connected_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )
@@ -4292,7 +4256,7 @@ ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_ro
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363) · [nnom_local.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L367) · [nnom_local.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L365) · [nnom_local.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L366) · [nnom_local.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L368) · [nnom_local.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L364) · [nnom_local.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L369) · [nnom_local.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L363)
+Источник: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363) · [nnom_local.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L367) · [nnom_local.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L365) · [nnom_local.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L366) · [nnom_local.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L368) · [nnom_local.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L364) · [nnom_local.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L369) · [nnom_local.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L363) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_fully_connected_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363)
 
@@ -4310,9 +4274,9 @@ ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_ro
 | `num_of_rows` | `const_uint16_t` | Число columns matrix A. |
 | `bias_shift` | `const_uint16_t` | Величина left shift для bias. |
 | `out_shift` | `const_uint16_t` | Величина right shift для output. |
-| `bias` | `@const_q7_t` | — |
+| `bias` | `@const_q7_t` | Смещение каждого выходного канала или строки, приводимое к аккумулятору через bias_shift. † |
 | `pOut` | `@q7_t` | Output operand. |
-| `vec_buffer` | `@q15_t` | — |
+| `vec_buffer` | `@q15_t` | Параметр рабочей памяти для совместимости; сохранённые локальные C-реализации этот буфер не используют. † |
 
 ```c
 void local_fully_connected_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )
@@ -4328,7 +4292,7 @@ ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_o
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353) · [nnom_local.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L357) · [nnom_local.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L355) · [nnom_local.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L356) · [nnom_local.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L358) · [nnom_local.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L354) · [nnom_local.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L359) · [nnom_local.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L353)
+Источник: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353) · [nnom_local.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L357) · [nnom_local.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L355) · [nnom_local.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L356) · [nnom_local.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L358) · [nnom_local.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L354) · [nnom_local.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L359) · [nnom_local.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L353) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_fully_connected_q7_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353)
 
@@ -4340,9 +4304,9 @@ ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
-| `dec_bit` | `int16_t` | — |
+| `data` | `@q15_t` | Вектор активаций, преобразуемый на месте. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
+| `dec_bit` | `int16_t` | Число дробных битов для интерпретации значений и констант с фиксированной точкой. † |
 
 ```c
 void local_hard_sigmoid_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
@@ -4372,9 +4336,9 @@ ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `size` | `uint32_t` | — |
-| `dec_bit` | `int16_t` | — |
+| `data` | `@q7_t` | Вектор активаций, преобразуемый на месте. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
+| `dec_bit` | `int16_t` | Число дробных битов для интерпретации значений и констант с фиксированной точкой. † |
 
 ```c
 void local_hard_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
@@ -4404,9 +4368,9 @@ ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
-| `dec_bit` | `int16_t` | — |
+| `data` | `@q15_t` | Вектор активаций, преобразуемый на месте. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
+| `dec_bit` | `int16_t` | Число дробных битов для интерпретации значений и констант с фиксированной точкой. † |
 
 ```c
 void local_hard_tanh_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
@@ -4436,9 +4400,9 @@ ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `size` | `uint32_t` | — |
-| `dec_bit` | `int16_t` | — |
+| `data` | `@q7_t` | Вектор активаций, преобразуемый на месте. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
+| `dec_bit` | `int16_t` | Число дробных битов для интерпретации значений и констант с фиксированной точкой. † |
 
 ```c
 void local_hard_tanh_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
@@ -4468,9 +4432,9 @@ ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `alpha` | `q7_t` | — |
-| `size` | `uint32_t` | — |
+| `data` | `@q15_t` | Вектор активаций, преобразуемый на месте. † |
+| `alpha` | `q7_t` | Наклон отрицательной ветви в формате с семью дробными битами. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_leaky_relu_q15 ( q15_t * data , q7_t alpha , uint32_t size )
@@ -4500,9 +4464,9 @@ ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `alpha` | `q7_t` | — |
-| `size` | `uint32_t` | — |
+| `data` | `@q7_t` | Вектор активаций, преобразуемый на месте. † |
+| `alpha` | `q7_t` | Наклон отрицательной ветви в формате с семью дробными битами. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )
@@ -4547,7 +4511,7 @@ ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
 | `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_maxpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -4588,7 +4552,7 @@ ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 | `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_maxpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -4629,7 +4593,7 @@ ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 | `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_maxpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -4670,7 +4634,7 @@ ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 | `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_maxpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -4700,11 +4664,11 @@ ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `@q15_t` | — |
-| `pSrcB` | `@q15_t` | — |
-| `pDst` | `@q15_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `blockSize` | `uint32_t` | — |
+| `pSrcA` | `@q15_t` | Первый входной вектор с фиксированной точкой; вычитание вычисляет pSrcA минус pSrcB. † |
+| `pSrcB` | `@q15_t` | Второй входной вектор с фиксированной точкой, используемый поэлементно с pSrcA. † |
+| `pDst` | `@q15_t` | Выход для сдвинутого и насыщенного результата поэлементной арифметики. † |
+| `out_shift` | `const_uint16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `blockSize` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_mult_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4734,11 +4698,11 @@ ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `@q7_t` | — |
-| `pSrcB` | `@q7_t` | — |
-| `pDst` | `@q7_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `blockSize` | `uint32_t` | — |
+| `pSrcA` | `@q7_t` | Первый входной вектор с фиксированной точкой; вычитание вычисляет pSrcA минус pSrcB. † |
+| `pSrcB` | `@q7_t` | Второй входной вектор с фиксированной точкой, используемый поэлементно с pSrcA. † |
+| `pDst` | `@q7_t` | Выход для сдвинутого и насыщенного результата поэлементной арифметики. † |
+| `out_shift` | `const_uint16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `blockSize` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_mult_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4768,11 +4732,11 @@ ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `@q15_t` | — |
-| `out_shift` | `const_int16_t` | — |
-| `block_size` | `uint32_t` | — |
-| `num_block` | `uint32_t` | — |
-| `p_src` | `@@q15_t` | — |
+| `p_dst` | `@q15_t` | Выходной вектор для поэлементного объединения всех входных блоков. † |
+| `out_shift` | `const_int16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `block_size` | `uint32_t` | Число элементов с фиксированной точкой в каждом входном/выходном блоке. † |
+| `num_block` | `uint32_t` | Число входных блоков, объединяемых поэлементно. † |
+| `p_src` | `@@q15_t` | Массив указателей входных блоков; вычитание начинает с первого блока и вычитает последующие. † |
 
 ```c
 void local_multiple_add_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4802,11 +4766,11 @@ ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `@q7_t` | — |
-| `out_shift` | `const_int16_t` | — |
-| `block_size` | `uint32_t` | — |
-| `num_block` | `uint32_t` | — |
-| `p_src` | `@@q7_t` | — |
+| `p_dst` | `@q7_t` | Выходной вектор для поэлементного объединения всех входных блоков. † |
+| `out_shift` | `const_int16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `block_size` | `uint32_t` | Число элементов с фиксированной точкой в каждом входном/выходном блоке. † |
+| `num_block` | `uint32_t` | Число входных блоков, объединяемых поэлементно. † |
+| `p_src` | `@@q7_t` | Массив указателей входных блоков; вычитание начинает с первого блока и вычитает последующие. † |
 
 ```c
 void local_multiple_add_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4836,11 +4800,11 @@ ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `@q15_t` | — |
-| `out_shift` | `const_int16_t` | — |
-| `block_size` | `uint32_t` | — |
-| `num_block` | `uint32_t` | — |
-| `p_src` | `@@q15_t` | — |
+| `p_dst` | `@q15_t` | Выходной вектор для поэлементного объединения всех входных блоков. † |
+| `out_shift` | `const_int16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `block_size` | `uint32_t` | Число элементов с фиксированной точкой в каждом входном/выходном блоке. † |
+| `num_block` | `uint32_t` | Число входных блоков, объединяемых поэлементно. † |
+| `p_src` | `@@q15_t` | Массив указателей входных блоков; вычитание начинает с первого блока и вычитает последующие. † |
 
 ```c
 void local_multiple_mult_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4858,8 +4822,6 @@ ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size inp
 
 Источник: [nnom_local.h:859](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L859)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_multiple_mult_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L859)
 
 
@@ -4870,11 +4832,11 @@ ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `@q7_t` | — |
-| `out_shift` | `const_int16_t` | — |
-| `block_size` | `uint32_t` | — |
-| `num_block` | `uint32_t` | — |
-| `p_src` | `@@q7_t` | — |
+| `p_dst` | `@q7_t` | Выходной вектор для поэлементного объединения всех входных блоков. † |
+| `out_shift` | `const_int16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `block_size` | `uint32_t` | Число элементов с фиксированной точкой в каждом входном/выходном блоке. † |
+| `num_block` | `uint32_t` | Число входных блоков, объединяемых поэлементно. † |
+| `p_src` | `@@q7_t` | Массив указателей входных блоков; вычитание начинает с первого блока и вычитает последующие. † |
 
 ```c
 void local_multiple_mult_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4892,8 +4854,6 @@ ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size inpu
 
 Источник: [nnom_local.h:437](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L437)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_multiple_mult_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L437)
 
 
@@ -4904,11 +4864,11 @@ ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `@q15_t` | — |
-| `out_shift` | `const_int16_t` | — |
-| `block_size` | `uint32_t` | — |
-| `num_block` | `uint32_t` | — |
-| `p_src` | `@@q15_t` | — |
+| `p_dst` | `@q15_t` | Выходной вектор для поэлементного объединения всех входных блоков. † |
+| `out_shift` | `const_int16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `block_size` | `uint32_t` | Число элементов с фиксированной точкой в каждом входном/выходном блоке. † |
+| `num_block` | `uint32_t` | Число входных блоков, объединяемых поэлементно. † |
+| `p_src` | `@@q15_t` | Массив указателей входных блоков; вычитание начинает с первого блока и вычитает последующие. † |
 
 ```c
 void local_multiple_sub_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4926,8 +4886,6 @@ ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size inpu
 
 Источник: [nnom_local.h:865](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L865)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_multiple_sub_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L865)
 
 
@@ -4938,11 +4896,11 @@ ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `@q7_t` | — |
-| `out_shift` | `const_int16_t` | — |
-| `block_size` | `uint32_t` | — |
-| `num_block` | `uint32_t` | — |
-| `p_src` | `@@q7_t` | — |
+| `p_dst` | `@q7_t` | Выходной вектор для поэлементного объединения всех входных блоков. † |
+| `out_shift` | `const_int16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `block_size` | `uint32_t` | Число элементов с фиксированной точкой в каждом входном/выходном блоке. † |
+| `num_block` | `uint32_t` | Число входных блоков, объединяемых поэлементно. † |
+| `p_src` | `@@q7_t` | Массив указателей входных блоков; вычитание начинает с первого блока и вычитает последующие. † |
 
 ```c
 void local_multiple_sub_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4960,8 +4918,6 @@ ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input
 
 Источник: [nnom_local.h:443](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L443)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_multiple_sub_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L443)
 
 
@@ -4972,10 +4928,10 @@ ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_q15_t` | — |
-| `des` | `@q7_t` | — |
-| `shift` | `uint32_t` | — |
-| `size` | `uint32_t` | — |
+| `src` | `@const_q15_t` | Исходный вектор с фиксированной точкой для преобразования в другую разрядность хранения. † |
+| `des` | `@q7_t` | Выходной вектор преобразованных значений с фиксированной точкой. † |
+| `shift` | `uint32_t` | Число битов правого сдвига перед сужением каждого значения до q7. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_q15_to_q7 ( const q15_t * src , q7_t * des , uint32_t shift , uint32_t size )
@@ -5007,9 +4963,9 @@ ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_q7_t` | — |
-| `des` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
+| `src` | `@const_q7_t` | Исходный вектор с фиксированной точкой для преобразования в другую разрядность хранения. † |
+| `des` | `@q15_t` | Выходной вектор преобразованных значений с фиксированной точкой. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_q7_to_q15 ( const q7_t * src , q15_t * des , uint32_t size )
@@ -5027,8 +4983,6 @@ ml\nnom\local_q7_to_q15(input_src input_des input_size)
 
 Источник: [nnom_local.h:881](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L881)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_q7_to_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L881)
 
 
@@ -5039,9 +4993,9 @@ ml\nnom\local_q7_to_q15(input_src input_des input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_q7_t` | — |
-| `des` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
+| `src` | `@const_q7_t` | Исходный вектор с фиксированной точкой для преобразования в другую разрядность хранения. † |
+| `des` | `@q15_t` | Выходной вектор преобразованных значений с фиксированной точкой. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_q7_to_q15_no_shift ( const q7_t * src , q15_t * des , uint32_t size )
@@ -5071,8 +5025,8 @@ ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
+| `data` | `@q15_t` | Вектор активаций, преобразуемый на месте. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_relu_q15 ( q15_t * data , uint32_t size )
@@ -5090,8 +5044,6 @@ ml\nnom\local_relu_q15(input_data input_size)
 
 Источник: [nnom_local.h:892](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L892)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnom: local_relu_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L892)
 
 
@@ -5102,8 +5054,8 @@ ml\nnom\local_relu_q15(input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `size` | `uint32_t` | — |
+| `data` | `@q7_t` | Вектор активаций, преобразуемый на месте. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_relu_q7 ( q7_t * data , uint32_t size )
@@ -5133,9 +5085,9 @@ ml\nnom\local_relu_q7(input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
-| `int_width` | `uint16_t` | — |
+| `data` | `@q15_t` | Вектор активаций, преобразуемый на месте. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
+| `int_width` | `uint16_t` | Число целых битов входа активации для масштабирования индекса таблицы. † |
 
 ```c
 void local_sigmoid_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
@@ -5153,8 +5105,6 @@ ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
 
 Источник: [nnom_local.h:895](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L895)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_sigmoid_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L895)
 
 
@@ -5165,9 +5115,9 @@ ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `size` | `uint32_t` | — |
-| `int_width` | `int16_t` | — |
+| `data` | `@q7_t` | Вектор активаций, преобразуемый на месте. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
+| `int_width` | `int16_t` | Число целых битов входа активации для масштабирования индекса таблицы. † |
 
 ```c
 void local_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t int_width )
@@ -5197,9 +5147,9 @@ ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vec_in` | `@const_q15_t` | — |
-| `dim_vec` | `const_uint16_t` | — |
-| `p_out` | `@q15_t` | — |
+| `vec_in` | `@const_q15_t` | Входной вектор оценок для softmax с фиксированной точкой. † |
+| `dim_vec` | `const_uint16_t` | Число оценок и выходных классов в векторе. † |
+| `p_out` | `@q15_t` | Буфер квантованных выходных значений softmax. † |
 
 ```c
 void local_softmax_q15 ( const q15_t * vec_in , const uint16_t dim_vec , q15_t * p_out )
@@ -5229,9 +5179,9 @@ ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vec_in` | `@const_q7_t` | — |
-| `dim_vec` | `const_uint32_t` | — |
-| `p_out` | `@q7_t` | — |
+| `vec_in` | `@const_q7_t` | Входной вектор оценок для softmax с фиксированной точкой. † |
+| `dim_vec` | `const_uint32_t` | Число оценок и выходных классов в векторе. † |
+| `p_out` | `@q7_t` | Буфер квантованных выходных значений softmax. † |
 
 ```c
 void local_softmax_q7 ( const q7_t * vec_in , const uint32_t dim_vec , q7_t * p_out )
@@ -5249,8 +5199,6 @@ ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
 
 Источник: [nnom_local.h:391](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L391)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Многопеременная логистическая функция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_softmax_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L391)
 
 
@@ -5261,11 +5209,11 @@ ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `@q15_t` | — |
-| `pSrcB` | `@q15_t` | — |
-| `pDst` | `@q15_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `blockSize` | `uint32_t` | — |
+| `pSrcA` | `@q15_t` | Первый входной вектор с фиксированной точкой; вычитание вычисляет pSrcA минус pSrcB. † |
+| `pSrcB` | `@q15_t` | Второй входной вектор с фиксированной точкой, используемый поэлементно с pSrcA. † |
+| `pDst` | `@q15_t` | Выход для сдвинутого и насыщенного результата поэлементной арифметики. † |
+| `out_shift` | `const_uint16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `blockSize` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_sub_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -5295,11 +5243,11 @@ ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `@q7_t` | — |
-| `pSrcB` | `@q7_t` | — |
-| `pDst` | `@q7_t` | — |
-| `out_shift` | `const_uint16_t` | — |
-| `blockSize` | `uint32_t` | — |
+| `pSrcA` | `@q7_t` | Первый входной вектор с фиксированной точкой; вычитание вычисляет pSrcA минус pSrcB. † |
+| `pSrcB` | `@q7_t` | Второй входной вектор с фиксированной точкой, используемый поэлементно с pSrcA. † |
+| `pDst` | `@q7_t` | Выход для сдвинутого и насыщенного результата поэлементной арифметики. † |
+| `out_shift` | `const_uint16_t` | Число битов правого сдвига для переквантования накопленного результата. † |
+| `blockSize` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
 
 ```c
 void local_sub_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -5343,7 +5291,7 @@ ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_bl
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `output_shift` | `const_uint16_t` | Right shift для output. |
 | `bufferA` | `@q7_t` | Buffer для local storage размером 4*output_size. |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_sumpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -5385,7 +5333,7 @@ ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `output_shift` | `const_uint16_t` | Right shift для output. |
 | `bufferA` | `@q7_t` | Buffer для local storage размером 4*output_size. |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_sumpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -5426,7 +5374,7 @@ ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 | `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `bufferA` | `@q7_t` | Buffer для local storage размером 4*output_size. |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_sumpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5467,7 +5415,7 @@ ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 | `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `bufferA` | `@q7_t` | Buffer для local storage размером 4*output_size. |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_sumpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5495,9 +5443,9 @@ ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q15_t` | — |
-| `size` | `uint32_t` | — |
-| `int_width` | `uint16_t` | — |
+| `data` | `@q15_t` | Вектор активаций, преобразуемый на месте. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
+| `int_width` | `uint16_t` | Число целых битов входа активации для масштабирования индекса таблицы. † |
 
 ```c
 void local_tanh_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
@@ -5515,8 +5463,6 @@ ml\nnom\local_tanh_q15(input_data input_size input_int_width)
 
 Источник: [nnom_local.h:896](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L896)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_tanh_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L896)
 
 
@@ -5527,9 +5473,9 @@ ml\nnom\local_tanh_q15(input_data input_size input_int_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@q7_t` | — |
-| `size` | `uint32_t` | — |
-| `int_width` | `int16_t` | — |
+| `data` | `@q7_t` | Вектор активаций, преобразуемый на месте. † |
+| `size` | `uint32_t` | Число обрабатываемых элементов с фиксированной точкой. † |
+| `int_width` | `int16_t` | Число целых битов входа активации для масштабирования индекса таблицы. † |
 
 ```c
 void local_tanh_q7 ( q7_t * data , uint32_t size , int16_t int_width )
@@ -5568,7 +5514,7 @@ ml\nnom\local_tanh_q7(input_data input_size input_int_width)
 | `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_up_sampling_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -5605,7 +5551,7 @@ ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_
 | `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@q15_t` | — |
+| `Im_out` | `@q15_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_up_sampling_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -5642,7 +5588,7 @@ ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_
 | `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_up_sampling_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5679,7 +5625,7 @@ ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y
 | `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
 | `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
 | `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@q7_t` | — |
+| `Im_out` | `@q7_t` | Буфер квантованной карты признаков после объединения или увеличения в указанном функцией порядке CHW/HWC. † |
 
 ```c
 void local_up_sampling_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5719,7 +5665,7 @@ ml\nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y
 | `padding_right` | `const_uint16_t` | Padding size по x. |
 | `Im_out` | `@q15_t` | Output image. |
 | `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Высота выходной карты признаков после обрезки или нулевого дополнения. † |
 
 ```c
 void local_zero_padding_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5757,7 +5703,7 @@ ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in
 | `padding_right` | `const_uint16_t` | Padding size по x. |
 | `Im_out` | `@q7_t` | Output image. |
 | `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Высота выходной карты признаков после обрезки или нулевого дополнения. † |
 
 ```c
 void local_zero_padding_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5795,7 +5741,7 @@ ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_
 | `padding_right` | `const_uint16_t` | Padding size по x. |
 | `Im_out` | `@q15_t` | Output image. |
 | `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Высота выходной карты признаков после обрезки или нулевого дополнения. † |
 
 ```c
 void local_zero_padding_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5833,7 +5779,7 @@ ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in
 | `padding_right` | `const_uint16_t` | Padding size по x. |
 | `Im_out` | `@q7_t` | Output image. |
 | `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
-| `dim_im_out_y` | `const_uint16_t` | — |
+| `dim_im_out_y` | `const_uint16_t` | Высота выходной карты признаков после обрезки или нулевого дополнения. † |
 
 ```c
 void local_zero_padding_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -6244,7 +6190,7 @@ ml\nnom\model_run(input_m)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@nnom_model_t` | Модель нейросети и состояние её выполнения. † |
-| `layer_callback` | `model_set_callback_layer_callback_callback` | — |
+| `layer_callback` | `model_set_callback_layer_callback_callback` | Обработчик, вызываемый с моделью и текущим слоем при выполнении модели. † |
 
 **Тип результата LMX:** `nnom_status_t`.
 
@@ -6400,9 +6346,9 @@ ml\nnom\new_model(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `nnom_qtype_t` | — |
-| `num_dim` | `uint32_t` | — |
-| `num_channel` | `uint32_t` | — |
+| `type` | `nnom_qtype_t` | Квантование на тензор или на ось, определяющее массивы масштаба и смещения. † |
+| `num_dim` | `uint32_t` | Число измерений в создаваемой форме тензора. † |
+| `num_channel` | `uint32_t` | Число каналов для размера метаданных квантования по оси. † |
 
 **Тип результата LMX:** `@nnom_tensor_t`.
 
@@ -6434,8 +6380,8 @@ ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `size_t` | — |
-| `alignment` | `uint32_t` | — |
+| `value` | `size_t` | Размер или смещение, округляемое вверх до требуемой границы выравнивания. † |
+| `alignment` | `uint32_t` | Граница выравнивания для округления значения вверх. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -6467,7 +6413,7 @@ ml\nnom\nnom_alignto(input_value input_alignment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@` | — |
+| `p` | `@` | Блок, ранее полученный через управление памятью NNoM. † |
 
 ```c
 void nnom_free ( void * p )
@@ -6485,8 +6431,6 @@ ml\nnom\nnom_free(input_p)
 
 Источник: [nnom.h:337](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L337)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: nnom_free](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L337)
 
 
@@ -6497,7 +6441,7 @@ ml\nnom\nnom_free(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hook` | `@nnom_layer_hook_t` | — |
+| `hook` | `@nnom_layer_hook_t` | Связный список привязок слоёв, соединения которого подсчитываются. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -6529,7 +6473,7 @@ ml\nnom\nnom_hook_length(input_hook)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `io` | `@nnom_layer_io_t` | — |
+| `io` | `@nnom_layer_io_t` | Цепочка входных/выходных соединений для добавления или подсчёта дополнительных соединений. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -6561,7 +6505,7 @@ ml\nnom\nnom_io_length(input_io)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Число запрашиваемых или предоставленных байтов памяти NNoM. † |
 
 **Тип результата LMX:** `@`.
 
@@ -6581,8 +6525,6 @@ ml\nnom\nnom_malloc(input_size)
 
 Источник: [nnom.h:336](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L336)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: nnom_malloc](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L336)
 
 
@@ -6593,7 +6535,7 @@ ml\nnom\nnom_malloc(input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Число запрашиваемых или предоставленных байтов памяти NNoM. † |
 
 **Тип результата LMX:** `@`.
 
@@ -6656,8 +6598,8 @@ ml\nnom\nnom_mem_stat()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@nnom_model_t` | Модель нейросети и состояние её выполнения. † |
-| `label` | `@uint32_t` | — |
-| `prob` | `@float` | — |
+| `label` | `@uint32_t` | Принимает индекс класса, выбранного по выходу сети. † |
+| `prob` | `@float` | Принимает выбранную выходную оценку, преобразованную в вероятность с плавающей точкой. † |
 
 **Тип результата LMX:** `nnom_status_t`.
 
@@ -6693,8 +6635,8 @@ ml\nnom\nnom_predict(input_m input_label input_prob)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@` | — |
-| `size` | `size_t` | — |
+| `buf` | `@` | Предоставленная область памяти для статического распределителя. † |
+| `size` | `size_t` | Число запрашиваемых или предоставленных байтов памяти NNoM. † |
 
 ```c
 void nnom_set_static_buf ( void * buf , size_t size )
@@ -6813,9 +6755,9 @@ ml\nnom\output_s(input_config)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@nnom_model_t` | Модель нейросети и состояние её выполнения. † |
-| `buf_prediction` | `@int8_t` | — |
-| `label_num` | `size_t` | — |
-| `top_k_size` | `size_t` | — |
+| `buf_prediction` | `@int8_t` | Выходной буфер модели с квантованными оценками классов, обычно результат последнего softmax. † |
+| `label_num` | `size_t` | Число меток классов и выходных оценок. † |
+| `top_k_size` | `size_t` | Число рангов top-k для накопления статистики оценки. † |
 
 **Тип результата LMX:** `@nnom_predict_t`.
 
@@ -6847,7 +6789,7 @@ ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `@nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | Состояние оценки предсказаний: модель и выход, матрица ошибок, счётчики top-k и суммарное время. † |
 
 ```c
 void prediction_delete ( nnom_predict_t * pre )
@@ -6877,7 +6819,7 @@ ml\nnom\prediction_delete(input_pre)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `@nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | Состояние оценки предсказаний: модель и выход, матрица ошибок, счётчики top-k и суммарное время. † |
 
 ```c
 void prediction_end ( nnom_predict_t * pre )
@@ -6907,7 +6849,7 @@ ml\nnom\prediction_end(input_pre)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `@nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | Состояние оценки предсказаний: модель и выход, матрица ошибок, счётчики top-k и суммарное время. † |
 
 ```c
 void prediction_matrix ( nnom_predict_t * pre )
@@ -6937,10 +6879,10 @@ ml\nnom\prediction_matrix(input_pre)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `@nnom_predict_t` | — |
-| `true_label` | `uint32_t` | — |
-| `predict_label` | `@uint32_t` | — |
-| `prob` | `@float` | — |
+| `pre` | `@nnom_predict_t` | Состояние оценки предсказаний: модель и выход, матрица ошибок, счётчики top-k и суммарное время. † |
+| `true_label` | `uint32_t` | Известный индекс класса текущего примера для обновления статистики точности. † |
+| `predict_label` | `@uint32_t` | Принимает индекс класса, выбранного по выходу сети. † |
+| `prob` | `@float` | Принимает выбранную выходную оценку, преобразованную в вероятность с плавающей точкой. † |
 
 **Тип результата LMX:** `nnom_status_t`.
 
@@ -6972,7 +6914,7 @@ ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `@nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | Состояние оценки предсказаний: модель и выход, матрица ошибок, счётчики top-k и суммарное время. † |
 
 ```c
 void prediction_summary ( nnom_predict_t * pre )
@@ -7002,7 +6944,7 @@ ml\nnom\prediction_summary(input_pre)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `@nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | Состояние оценки предсказаний: модель и выход, матрица ошибок, счётчики top-k и суммарное время. † |
 
 ```c
 void prediction_top_k ( nnom_predict_t * pre )
@@ -7311,9 +7253,9 @@ ml\nnom\sequencial_compile(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `size_t` | — |
-| `w` | `size_t` | — |
-| `c` | `size_t` | — |
+| `h` | `size_t` | Вертикальная компонента формы тензора. † |
+| `w` | `size_t` | Горизонтальная компонента формы тензора. † |
+| `c` | `size_t` | Число каналов тензора. † |
 
 **Тип результата LMX:** `nnom_3d_shape_t`.
 
@@ -7607,8 +7549,8 @@ ml\nnom\softmax_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `size_t` | — |
-| `w` | `size_t` | — |
+| `h` | `size_t` | Вертикальная компонента шага окна. † |
+| `w` | `size_t` | Горизонтальная компонента шага окна. † |
 
 **Тип результата LMX:** `nnom_3d_shape_t`.
 
@@ -7627,8 +7569,6 @@ ml\nnom\stride(input_h input_w)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [nnom_layers.h:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L30)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
 
@@ -7926,11 +7866,11 @@ ml\nnom\tensor_hwc2chw_q7(input_des input_src)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@nnom_tensor_t` | Тензор нейросети с формой и представлением данных. † |
-| `dec_bit` | `@nnom_qformat_param_t` | — |
-| `offset` | `@nnom_qformat_param_t` | — |
-| `dim` | `@nnom_shape_data_t` | — |
+| `dec_bit` | `@nnom_qformat_param_t` | Числа дробных битов на тензор или по оси, задающие масштабы квантования. † |
+| `offset` | `@nnom_qformat_param_t` | Смещения нулевой точки квантованных значений на тензор или по оси. † |
+| `dim` | `@nnom_shape_data_t` | Массив длин измерений для формы тензора. † |
 | `num_dim` | `uint32_t` | Количество элементов `dim`. † |
-| `bitwidth` | `uint8_t` | — |
+| `bitwidth` | `uint8_t` | Разрядность хранения каждого квантованного элемента тензора. † |
 
 **Тип результата LMX:** `@nnom_tensor_t`.
 
@@ -7963,11 +7903,11 @@ ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_d
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `t` | `@nnom_tensor_t` | Тензор нейросети с формой и представлением данных. † |
-| `dec_bit` | `nnom_qformat_param_t` | — |
-| `offset` | `nnom_qformat_param_t` | — |
-| `dim` | `@nnom_shape_data_t` | — |
+| `dec_bit` | `nnom_qformat_param_t` | Общее число дробных битов для квантования на тензор. † |
+| `offset` | `nnom_qformat_param_t` | Общее смещение нулевой точки для квантования на тензор. † |
+| `dim` | `@nnom_shape_data_t` | Массив длин измерений для формы тензора. † |
 | `num_dim` | `uint32_t` | Количество элементов `dim`. † |
-| `bitwidth` | `uint8_t` | — |
+| `bitwidth` | `uint8_t` | Разрядность хранения каждого квантованного элемента тензора. † |
 
 **Тип результата LMX:** `@nnom_tensor_t`.
 

@@ -15,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `adler` | `mz_ulong` | — |
-| `ptr` | `const_uchar_ptr` | — |
-| `buf_len` | `size_t` | — |
+| `adler` | `mz_ulong` | Previous Adler-32 checksum to extend with the supplied bytes. † |
+| `ptr` | `const_uchar_ptr` | Input bytes incorporated into the checksum; NULL requests the initial checksum value. † |
+| `buf_len` | `size_t` | Number of input bytes incorporated into the checksum. † |
 
 **LMX result type:** `mz_ulong`.
 
@@ -37,8 +37,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:583](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L583)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: adler32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L583)
 
 
@@ -52,7 +50,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
 | `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Uncompressed input size in bytes, used for compression or its output-size bound. † |
 
 **LMX result type:** `int`.
 
@@ -85,8 +83,8 @@ Source: [miniz.h:526](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
 | `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
-| `source_len` | `mz_ulong` | — |
-| `level` | `int` | — |
+| `source_len` | `mz_ulong` | Uncompressed input size in bytes, used for compression or its output-size bound. † |
+| `level` | `int` | Compression-effort level: zero stores data, higher levels search more thoroughly, and the default selects level 6. † |
 
 **LMX result type:** `int`.
 
@@ -116,7 +114,7 @@ Source: [miniz.h:530](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Uncompressed input size in bytes, used for compression or its output-size bound. † |
 
 **LMX result type:** `mz_ulong`.
 
@@ -136,8 +134,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:534](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L534)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: compressBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L534)
 
 
@@ -148,9 +144,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `mz_ulong` | — |
-| `ptr` | `const_uchar_ptr` | — |
-| `buf_len` | `size_t` | — |
+| `crc` | `mz_ulong` | Previous CRC-32 checksum to extend with the supplied bytes. † |
+| `ptr` | `const_uchar_ptr` | Input bytes incorporated into the checksum; NULL requests the initial checksum value. † |
+| `buf_len` | `size_t` | Number of input bytes incorporated into the checksum. † |
 
 **LMX result type:** `mz_ulong`.
 
@@ -170,8 +166,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:578](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L578)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: crc32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L578)
 
 
@@ -183,7 +177,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStream` | `mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH, or MZ_FINISH. |
-| `flush` | `int` | — |
+| `flush` | `int` | Controls continuing, flushing pending data, resetting history or finishing the compressed stream. † |
 
 **LMX result type:** `int`.
 
@@ -214,7 +208,7 @@ Source: [miniz.h:514](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Uncompressed input size in bytes, used for compression or its output-size bound. † |
 
 **LMX result type:** `mz_ulong`.
 
@@ -308,11 +302,11 @@ Source: [miniz.h:501](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
-| `level` | `int` | — |
-| `method` | `int` | — |
-| `window_bits` | `int` | — |
-| `mem_level` | `int` | — |
-| `strategy` | `int` | — |
+| `level` | `int` | Compression-effort level: zero stores data, higher levels search more thoroughly, and the default selects level 6. † |
+| `method` | `int` | Compression method, which must be MZ_DEFLATED. † |
+| `window_bits` | `int` | 15 selects a zlib header and Adler-32 footer; -15 selects a raw DEFLATE stream. † |
+| `mem_level` | `int` | Compatibility setting checked to be between 1 and 9 but otherwise ignored by this miniz implementation. † |
+| `strategy` | `int` | Compression strategy such as default, filtered, Huffman-only, run-length or fixed Huffman codes. † |
 
 **LMX result type:** `int`.
 
@@ -373,7 +367,7 @@ Source: [miniz.h:510](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStream` | `mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_SYNC_FLUSH, or MZ_FINISH. On the first call, if flush is MZ_FINISH it's assumed the input and output buffers are both sized large enough to decompress the entire stream in a single call (this is slightly faster). MZ_FINISH implies that there are no more source bytes available beside what's already in the input buffer, and that the output buffer is large enough to hold the rest of the decompressed data. |
-| `flush` | `int` | — |
+| `flush` | `int` | Decompression mode; MZ_FINISH states that all remaining input and enough output space are supplied. † |
 
 **LMX result type:** `int`.
 
@@ -466,7 +460,7 @@ Source: [miniz.h:541](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
-| `window_bits` | `int` | — |
+| `window_bits` | `int` | 15 selects a zlib header and Adler-32 footer; -15 selects a raw DEFLATE stream. † |
 
 **LMX result type:** `int`.
 
@@ -527,8 +521,8 @@ Source: [miniz.h:552](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opaque` | `@` | Allocator context slot; this default allocator implementation does not use it. † |
-| `items` | `size_t` | — |
-| `size` | `size_t` | — |
+| `items` | `size_t` | Number of elements in the requested allocation; total bytes are items multiplied by size. † |
+| `size` | `size_t` | Size in bytes of each allocated element. † |
 
 **LMX result type:** `@`.
 
@@ -559,7 +553,7 @@ Source: [miniz_common.h:80](https://github.com/richgel999/miniz/blob/77d0dce8627
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opaque` | `@` | Allocator context slot; this default allocator implementation does not use it. † |
-| `address` | `@` | — |
+| `address` | `@` | Previously allocated block released by the default free implementation. † |
 
 ```c
 extern MINIZ_EXPORT void miniz_def_free_func ( void * opaque , void * address )
@@ -588,9 +582,9 @@ Source: [miniz_common.h:81](https://github.com/richgel999/miniz/blob/77d0dce8627
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opaque` | `@` | Allocator context slot; this default allocator implementation does not use it. † |
-| `address` | `@` | — |
-| `items` | `size_t` | — |
-| `size` | `size_t` | — |
+| `address` | `@` | Existing allocation to resize, or NULL to allocate a new block. † |
+| `items` | `size_t` | Number of elements in the requested allocation; total bytes are items multiplied by size. † |
+| `size` | `size_t` | Size in bytes of each allocated element. † |
 
 **LMX result type:** `@`.
 
@@ -620,9 +614,9 @@ Source: [miniz_common.h:82](https://github.com/richgel999/miniz/blob/77d0dce8627
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `adler` | `mz_ulong` | — |
-| `ptr` | `const_uchar_ptr` | — |
-| `buf_len` | `size_t` | — |
+| `adler` | `mz_ulong` | Previous Adler-32 checksum to extend with the supplied bytes. † |
+| `ptr` | `const_uchar_ptr` | Input bytes incorporated into the checksum; NULL requests the initial checksum value. † |
+| `buf_len` | `size_t` | Number of input bytes incorporated into the checksum. † |
 
 **LMX result type:** `mz_ulong`.
 
@@ -659,7 +653,7 @@ Source: [miniz.c:38](https://github.com/richgel999/miniz/blob/77d0dce8627735138c
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
 | `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Uncompressed input size in bytes, used for compression or its output-size bound. † |
 
 **LMX result type:** `int`.
 
@@ -694,8 +688,8 @@ Source: [miniz.h:401](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
 | `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
-| `source_len` | `mz_ulong` | — |
-| `level` | `int` | — |
+| `source_len` | `mz_ulong` | Uncompressed input size in bytes, used for compression or its output-size bound. † |
+| `level` | `int` | Compression-effort level: zero stores data, higher levels search more thoroughly, and the default selects level 6. † |
 
 **LMX result type:** `int`.
 
@@ -725,7 +719,7 @@ Source: [miniz.h:403](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Uncompressed input size in bytes, used for compression or its output-size bound. † |
 
 **LMX result type:** `mz_ulong`.
 
@@ -757,9 +751,9 @@ Source: [miniz.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `mz_ulong` | — |
-| `ptr` | `const_uchar_ptr` | — |
-| `buf_len` | `size_t` | — |
+| `crc` | `mz_ulong` | Previous CRC-32 checksum to extend with the supplied bytes. † |
+| `ptr` | `const_uchar_ptr` | Input bytes incorporated into the checksum; NULL requests the initial checksum value. † |
+| `buf_len` | `size_t` | Number of input bytes incorporated into the checksum. † |
 
 **LMX result type:** `mz_ulong`.
 
@@ -792,7 +786,7 @@ Source: [miniz.h:253](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStream` | `mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH, or MZ_FINISH. |
-| `flush` | `int` | — |
+| `flush` | `int` | Controls continuing, flushing pending data, resetting history or finishing the compressed stream. † |
 
 **LMX result type:** `int`.
 
@@ -825,7 +819,7 @@ Source: [miniz.h:388](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Uncompressed input size in bytes, used for compression or its output-size bound. † |
 
 **LMX result type:** `mz_ulong`.
 
@@ -923,11 +917,11 @@ Source: [miniz.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
-| `level` | `int` | — |
-| `method` | `int` | — |
-| `window_bits` | `int` | — |
-| `mem_level` | `int` | — |
-| `strategy` | `int` | — |
+| `level` | `int` | Compression-effort level: zero stores data, higher levels search more thoroughly, and the default selects level 6. † |
+| `method` | `int` | Compression method, which must be MZ_DEFLATED. † |
+| `window_bits` | `int` | 15 selects a zlib header and Adler-32 footer; -15 selects a raw DEFLATE stream. † |
+| `mem_level` | `int` | Compatibility setting checked to be between 1 and 9 but otherwise ignored by this miniz implementation. † |
+| `strategy` | `int` | Compression strategy such as default, filtered, Huffman-only, run-length or fixed Huffman codes. † |
 
 **LMX result type:** `int`.
 
@@ -991,7 +985,7 @@ Source: [miniz.h:376](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `int` | — |
+| `err` | `int` | Miniz/zlib-style status code to translate into an error string. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -1023,7 +1017,7 @@ Source: [miniz.h:447](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@` | — |
+| `p` | `@` | Heap block returned by a miniz allocation-based helper, released with the configured free operation. † |
 
 ```c
 MINIZ_EXPORT void mz_free ( void * p )
@@ -1054,7 +1048,7 @@ Source: [miniz.h:245](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStream` | `mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_SYNC_FLUSH, or MZ_FINISH. On the first call, if flush is MZ_FINISH it's assumed the input and output buffers are both sized large enough to decompress the entire stream in a single call (this is slightly faster). MZ_FINISH implies that there are no more source bytes available beside what's already in the input buffer, and that the output buffer is large enough to hold the rest of the decompressed data. |
-| `flush` | `int` | — |
+| `flush` | `int` | Decompression mode; MZ_FINISH states that all remaining input and enough output space are supplied. † |
 
 **LMX result type:** `int`.
 
@@ -1151,7 +1145,7 @@ Source: [miniz.h:412](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
-| `window_bits` | `int` | — |
+| `window_bits` | `int` | 15 selects a zlib header and Adler-32 footer; -15 selects a raw DEFLATE stream. † |
 
 **LMX result type:** `int`.
 
@@ -1218,7 +1212,7 @@ Source: [miniz.h:419](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
 | `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Compressed source size in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -1313,12 +1307,12 @@ Source: [miniz.h:351](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `const_char_ptr` | — |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pBuf` | `const_void_ptr` | — |
-| `buf_size` | `size_t` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
+| `pZip_filename` | `const_char_ptr` | Filesystem path of the ZIP archive opened by the helper. † |
+| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pBuf` | `const_void_ptr` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
+| `buf_size` | `size_t` | Number of bytes supplied in the input member buffer. † |
+| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
 | `level_and_flags` | `mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
 
 **LMX result type:** `mz_bool`.
@@ -1351,14 +1345,14 @@ Source: [miniz_zip.h:436](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `const_char_ptr` | — |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pBuf` | `const_void_ptr` | — |
-| `buf_size` | `size_t` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
-| `level_and_flags` | `mz_uint` | — |
-| `pErr` | `@mz_zip_error` | — |
+| `pZip_filename` | `const_char_ptr` | Filesystem path of the ZIP archive opened by the helper. † |
+| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pBuf` | `const_void_ptr` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
+| `buf_size` | `size_t` | Number of bytes supplied in the input member buffer. † |
+| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
+| `level_and_flags` | `mz_uint` | Compression level combined with mz_zip_flags, including optional already-compressed input and filename/header choices. † |
+| `pErr` | `@mz_zip_error` | Optional output receiving the ZIP error code from the operation. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -1377,8 +1371,6 @@ archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename inp
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz_zip.h:438](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L438)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_add_mem_to_archive_file_in_place_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L438)
 
@@ -1452,10 +1444,10 @@ Source: [miniz_zip.h:352](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `const_char_ptr` | — |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pSize` | `@size_t` | — |
-| `flags` | `mz_uint` | — |
+| `pZip_filename` | `const_char_ptr` | Filesystem path of the ZIP archive opened by the helper. † |
+| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pSize` | `@size_t` | Receives the byte length of the returned extracted data. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `@`.
 
@@ -1487,12 +1479,12 @@ Source: [miniz_zip.h:443](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `const_char_ptr` | — |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pComment` | `const_char_ptr` | — |
-| `pSize` | `@size_t` | — |
-| `flags` | `mz_uint` | — |
-| `pErr` | `@mz_zip_error` | — |
+| `pZip_filename` | `const_char_ptr` | Filesystem path of the ZIP archive opened by the helper. † |
+| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pComment` | `const_char_ptr` | Optional exact member comment used as an additional lookup condition. † |
+| `pSize` | `@size_t` | Receives the byte length of the returned extracted data. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
+| `pErr` | `@mz_zip_error` | Optional output receiving the ZIP error code from the operation. † |
 
 **LMX result type:** `@`.
 
@@ -1511,8 +1503,6 @@ archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_p
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz_zip.h:445](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L445)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_extract_archive_file_to_heap_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L445)
 
@@ -1646,7 +1636,7 @@ Source: [miniz_zip.h:249](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mz_err` | `mz_zip_error` | — |
+| `mz_err` | `mz_zip_error` | ZIP archive error enumeration to describe as text. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -1665,8 +1655,6 @@ archive\miniz\mz_zip_get_error_string(input_mz_err)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz_zip.h:260](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L260)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_error_string](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L260)
 
@@ -1835,9 +1823,9 @@ Source: [miniz_zip.h:257](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_ofs` | `mz_uint64` | — |
-| `pBuf` | `@` | — |
-| `n` | `size_t` | — |
+| `file_ofs` | `mz_uint64` | Byte offset within the underlying ZIP archive to read. † |
+| `pBuf` | `@` | Output buffer receiving raw archive bytes, without member decompression. † |
+| `n` | `size_t` | Maximum number of raw archive bytes to read. † |
 
 **LMX result type:** `size_t`.
 
@@ -1903,7 +1891,7 @@ Source: [miniz_zip.h:232](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
-| `flags` | `mz_uint` | — |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `@mz_zip_reader_extract_iter_state`.
 
@@ -1935,9 +1923,9 @@ Source: [miniz_zip.h:313](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
-| `pCallback` | `mz_file_write_func` | — |
-| `pOpaque` | `@` | — |
-| `flags` | `mz_uint` | — |
+| `pCallback` | `mz_file_write_func` | Sink callback receiving extracted chunks with their output offset and byte count. † |
+| `pOpaque` | `@` | Caller context passed unchanged to the extraction sink callback. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -1968,9 +1956,9 @@ Source: [miniz_zip.h:309](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_filename` | `const_char_ptr` | — |
-| `pFile` | `@MZ_FILE` | — |
-| `flags` | `mz_uint` | — |
+| `pArchive_filename` | `const_char_ptr` | Name of the member to extract from the ZIP directory. † |
+| `pFile` | `@MZ_FILE` | Already open C FILE stream receiving extracted member bytes. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2001,9 +1989,9 @@ Source: [miniz_zip.h:325](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_filename` | `const_char_ptr` | — |
-| `pDst_filename` | `const_char_ptr` | — |
-| `flags` | `mz_uint` | — |
+| `pArchive_filename` | `const_char_ptr` | Name of the member to extract from the ZIP directory. † |
+| `pDst_filename` | `const_char_ptr` | Filesystem destination path for the extracted member. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2035,8 +2023,8 @@ Source: [miniz_zip.h:321](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
-| `pSize` | `@size_t` | — |
-| `flags` | `mz_uint` | — |
+| `pSize` | `@size_t` | Receives the byte length of the returned extracted data. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `@`.
 
@@ -2068,9 +2056,9 @@ Source: [miniz_zip.h:305](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
-| `pBuf` | `@` | — |
-| `buf_size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
+| `pBuf` | `@` | Destination memory receiving the extracted member bytes. † |
+| `buf_size` | `size_t` | Capacity in bytes of the member extraction destination. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2102,11 +2090,11 @@ Source: [miniz_zip.h:299](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
-| `pBuf` | `@` | — |
-| `buf_size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
-| `pUser_read_buf` | `@` | — |
-| `user_read_buf_size` | `size_t` | — |
+| `pBuf` | `@` | Destination memory receiving the extracted member bytes. † |
+| `buf_size` | `size_t` | Capacity in bytes of the member extraction destination. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
+| `pUser_read_buf` | `@` | Caller-supplied scratch buffer for reading compressed archive chunks during extraction. † |
+| `user_read_buf_size` | `size_t` | Capacity in bytes of the caller-supplied compressed-data read buffer. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2136,7 +2124,7 @@ Source: [miniz_zip.h:295](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pState` | `@mz_zip_reader_extract_iter_state` | — |
+| `pState` | `@mz_zip_reader_extract_iter_state` | Incremental extraction state with current member position, inflater state and pending input/output buffers. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2156,8 +2144,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:315](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L315)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_iter_free](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L315)
 
 
@@ -2169,8 +2155,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_index` | `mz_uint` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `@mz_zip_reader_extract_iter_state`.
 
@@ -2202,9 +2188,9 @@ Source: [miniz_zip.h:311](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pState` | `@mz_zip_reader_extract_iter_state` | — |
-| `pvBuf` | `@` | — |
-| `buf_size` | `size_t` | — |
+| `pState` | `@mz_zip_reader_extract_iter_state` | Incremental extraction state with current member position, inflater state and pending input/output buffers. † |
+| `pvBuf` | `@` | Output buffer for the next portion of extracted member data. † |
+| `buf_size` | `size_t` | Maximum number of extracted bytes to return in this call. † |
 
 **LMX result type:** `size_t`.
 
@@ -2224,8 +2210,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:314](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L314)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_iter_read](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L314)
 
 
@@ -2237,10 +2221,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_index` | `mz_uint` | — |
-| `pCallback` | `mz_file_write_func` | — |
-| `pOpaque` | `@` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
+| `pCallback` | `mz_file_write_func` | Sink callback receiving extracted chunks with their output offset and byte count. † |
+| `pOpaque` | `@` | Caller context passed unchanged to the extraction sink callback. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2273,9 +2257,9 @@ Source: [miniz_zip.h:307](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_index` | `mz_uint` | — |
-| `File` | `@MZ_FILE` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
+| `File` | `@MZ_FILE` | Already open C FILE stream receiving extracted member bytes. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2308,9 +2292,9 @@ Source: [miniz_zip.h:323](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_index` | `mz_uint` | — |
-| `pDst_filename` | `const_char_ptr` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
+| `pDst_filename` | `const_char_ptr` | Filesystem destination path for the extracted member. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2343,9 +2327,9 @@ Source: [miniz_zip.h:319](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_index` | `mz_uint` | — |
-| `pSize` | `@size_t` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
+| `pSize` | `@size_t` | Receives the byte length of the returned extracted data. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `@`.
 
@@ -2378,10 +2362,10 @@ Source: [miniz_zip.h:303](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_index` | `mz_uint` | — |
-| `pBuf` | `@` | — |
-| `buf_size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
+| `pBuf` | `@` | Destination memory receiving the extracted member bytes. † |
+| `buf_size` | `size_t` | Capacity in bytes of the member extraction destination. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2414,12 +2398,12 @@ Source: [miniz_zip.h:297](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_index` | `mz_uint` | — |
-| `pBuf` | `@` | — |
-| `buf_size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
-| `pUser_read_buf` | `@` | — |
-| `user_read_buf_size` | `size_t` | — |
+| `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
+| `pBuf` | `@` | Destination memory receiving the extracted member bytes. † |
+| `buf_size` | `size_t` | Capacity in bytes of the member extraction destination. † |
+| `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
+| `pUser_read_buf` | `@` | Caller-supplied scratch buffer for reading compressed archive chunks during extraction. † |
+| `user_read_buf_size` | `size_t` | Capacity in bytes of the caller-supplied compressed-data read buffer. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2452,8 +2436,8 @@ Source: [miniz_zip.h:293](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_index` | `mz_uint` | — |
-| `pStat` | `@mz_zip_archive_file_stat` | — |
+| `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
+| `pStat` | `@mz_zip_archive_file_stat` | Output record receiving member sizes, CRC, method, name, timestamps and central-directory metadata. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2486,9 +2470,9 @@ Source: [miniz_zip.h:281](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_index` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
 | `pFilename` | `@char` | Storage receiving the ZIP member name. † |
-| `filename_buf_size` | `mz_uint` | — |
+| `filename_buf_size` | `mz_uint` | Capacity in bytes of the output buffer for the archive member name. † |
 
 **LMX result type:** `mz_uint`.
 
@@ -2553,8 +2537,8 @@ Source: [miniz_zip.h:244](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `size` | `mz_uint64` | — |
-| `flags` | `mz_uint` | — |
+| `size` | `mz_uint64` | Total size in bytes of the ZIP archive being read or validated. † |
+| `flags` | `mz_uint` | Reader initialization options, such as leaving the central directory unsorted and allowing simultaneous writes. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2587,9 +2571,9 @@ Source: [miniz_zip.h:214](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pFile` | `@MZ_FILE` | — |
-| `archive_size` | `mz_uint64` | — |
-| `flags` | `mz_uint` | — |
+| `pFile` | `@MZ_FILE` | Already open C FILE containing the archive beginning at its current position; ending the reader does not close this FILE. † |
+| `archive_size` | `mz_uint64` | Archive extent in bytes; zero selects the available file extent. † |
+| `flags` | `mz_uint` | Reader initialization options, such as leaving the central directory unsorted and allowing simultaneous writes. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2623,7 +2607,7 @@ Source: [miniz_zip.h:228](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `flags` | `mz_uint32` | — |
+| `flags` | `mz_uint32` | Reader initialization options, such as leaving the central directory unsorted and allowing simultaneous writes. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2657,9 +2641,9 @@ Source: [miniz_zip.h:222](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `flags` | `mz_uint` | — |
-| `file_start_ofs` | `mz_uint64` | — |
-| `archive_size` | `mz_uint64` | — |
+| `flags` | `mz_uint` | Reader initialization options, such as leaving the central directory unsorted and allowing simultaneous writes. † |
+| `file_start_ofs` | `mz_uint64` | Byte offset in the file at which the ZIP archive begins. † |
+| `archive_size` | `mz_uint64` | Archive extent in bytes; zero selects the available file extent. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2690,9 +2674,9 @@ Source: [miniz_zip.h:224](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pMem` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
+| `pMem` | `const_void_ptr` | Input memory containing the complete ZIP archive. † |
+| `size` | `size_t` | Total size in bytes of the ZIP archive being read or validated. † |
+| `flags` | `mz_uint` | Reader initialization options, such as leaving the central directory unsorted and allowing simultaneous writes. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2723,7 +2707,7 @@ Source: [miniz_zip.h:217](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_index` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2756,7 +2740,7 @@ Source: [miniz_zip.h:262](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_index` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2789,7 +2773,7 @@ Source: [miniz_zip.h:265](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_index` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2822,9 +2806,9 @@ Source: [miniz_zip.h:268](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pName` | `const_char_ptr` | — |
-| `pComment` | `const_char_ptr` | — |
-| `flags` | `mz_uint` | — |
+| `pName` | `const_char_ptr` | Archive member name searched in the central directory. † |
+| `pComment` | `const_char_ptr` | Optional exact member comment used as an additional lookup condition. † |
+| `flags` | `mz_uint` | Lookup flags selecting case-sensitive comparison and whether to ignore path components. † |
 
 **LMX result type:** `int`.
 
@@ -2857,10 +2841,10 @@ Source: [miniz_zip.h:277](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pName` | `const_char_ptr` | — |
-| `pComment` | `const_char_ptr` | — |
-| `flags` | `mz_uint` | — |
-| `file_index` | `@mz_uint32` | — |
+| `pName` | `const_char_ptr` | Archive member name searched in the central directory. † |
+| `pComment` | `const_char_ptr` | Optional exact member comment used as an additional lookup condition. † |
+| `flags` | `mz_uint` | Lookup flags selecting case-sensitive comparison and whether to ignore path components. † |
+| `file_index` | `@mz_uint32` | Receives the central-directory index of the matching archive member. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2891,7 +2875,7 @@ Source: [miniz_zip.h:279](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `err_num` | `mz_zip_error` | — |
+| `err_num` | `mz_zip_error` | Error enumeration stored as the archive last-error state. † |
 
 **LMX result type:** `mz_zip_error`.
 
@@ -2924,7 +2908,7 @@ Source: [miniz_zip.h:255](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `flags` | `mz_uint` | — |
+| `flags` | `mz_uint` | Validation options, including header-only checking and optional member-lookup consistency checks. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2957,8 +2941,8 @@ Source: [miniz_zip.h:343](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `file_index` | `mz_uint` | — |
-| `flags` | `mz_uint` | — |
+| `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
+| `flags` | `mz_uint` | Validation options, including header-only checking and optional member-lookup consistency checks. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2991,8 +2975,8 @@ Source: [miniz_zip.h:340](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `flags` | `mz_uint` | — |
-| `pErr` | `@mz_zip_error` | — |
+| `flags` | `mz_uint` | Validation options, including header-only checking and optional member-lookup consistency checks. † |
+| `pErr` | `@mz_zip_error` | Optional output receiving the ZIP error code from the operation. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3022,10 +3006,10 @@ Source: [miniz_zip.h:349](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMem` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
-| `pErr` | `@mz_zip_error` | — |
+| `pMem` | `const_void_ptr` | Input memory containing the complete ZIP archive. † |
+| `size` | `size_t` | Total size in bytes of the ZIP archive being read or validated. † |
+| `flags` | `mz_uint` | Validation options, including header-only checking and optional member-lookup consistency checks. † |
+| `pErr` | `@mz_zip_error` | Optional output receiving the ZIP error code from the operation. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3058,16 +3042,16 @@ Source: [miniz_zip.h:346](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pSrc_file` | `@MZ_FILE` | — |
-| `max_size` | `mz_uint64` | — |
-| `pFile_time` | `@const_MZ_TIME_T` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
-| `level_and_flags` | `mz_uint` | — |
-| `user_extra_data_local` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pSrc_file` | `@MZ_FILE` | Open C FILE stream supplying the member input bytes from its current position. † |
+| `max_size` | `mz_uint64` | Upper bound in bytes on member data read from the source. † |
+| `pFile_time` | `@const_MZ_TIME_T` | Optional modification time recorded for the new member. † |
+| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
+| `level_and_flags` | `mz_uint` | Compression level combined with mz_zip_flags, including optional already-compressed input and filename/header choices. † |
+| `user_extra_data_local` | `const_char_ptr` | Caller extra-field bytes inserted in the local member header. † |
 | `user_extra_data_local_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_local`. † |
-| `user_extra_data_central` | `const_char_ptr` | — |
+| `user_extra_data_central` | `const_char_ptr` | Caller extra-field bytes inserted in the central-directory member header. † |
 | `user_extra_data_central_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_central`. † |
 
 **LMX result type:** `mz_bool`.
@@ -3101,10 +3085,10 @@ Source: [miniz_zip.h:408](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pSrc_filename` | `const_char_ptr` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
+| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pSrc_filename` | `const_char_ptr` | Filesystem path of the source file whose contents are added as an archive member. † |
+| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
 | `level_and_flags` | `mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
 
 **LMX result type:** `mz_bool`.
@@ -3139,7 +3123,7 @@ Source: [miniz_zip.h:405](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pSource_zip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `src_file_index` | `mz_uint` | — |
+| `src_file_index` | `mz_uint` | Index of the source archive member copied with its compressed data and metadata. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3174,9 +3158,9 @@ Source: [miniz_zip.c:4043](https://github.com/richgel999/miniz/blob/77d0dce86277
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pBuf` | `const_void_ptr` | — |
-| `buf_size` | `size_t` | — |
+| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pBuf` | `const_void_ptr` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
+| `buf_size` | `size_t` | Number of bytes supplied in the input member buffer. † |
 | `level_and_flags` | `mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
 
 **LMX result type:** `mz_bool`.
@@ -3212,14 +3196,14 @@ Source: [miniz_zip.c:3080](https://github.com/richgel999/miniz/blob/77d0dce86277
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pBuf` | `const_void_ptr` | — |
-| `buf_size` | `size_t` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
-| `level_and_flags` | `mz_uint` | — |
-| `uncomp_size` | `mz_uint64` | — |
-| `uncomp_crc32` | `mz_uint32` | — |
+| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pBuf` | `const_void_ptr` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
+| `buf_size` | `size_t` | Number of bytes supplied in the input member buffer. † |
+| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
+| `level_and_flags` | `mz_uint` | Compression level combined with mz_zip_flags, including optional already-compressed input and filename/header choices. † |
+| `uncomp_size` | `mz_uint64` | Original uncompressed byte length, used when the input is marked as already compressed. † |
+| `uncomp_crc32` | `mz_uint32` | CRC-32 of the original uncompressed bytes, used for already-compressed input. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3252,18 +3236,18 @@ Source: [miniz_zip.h:389](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_name` | `const_char_ptr` | — |
-| `pBuf` | `const_void_ptr` | — |
-| `buf_size` | `size_t` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
-| `level_and_flags` | `mz_uint` | — |
-| `uncomp_size` | `mz_uint64` | — |
-| `uncomp_crc32` | `mz_uint32` | — |
-| `last_modified` | `@MZ_TIME_T` | — |
-| `user_extra_data_local` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pBuf` | `const_void_ptr` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
+| `buf_size` | `size_t` | Number of bytes supplied in the input member buffer. † |
+| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
+| `level_and_flags` | `mz_uint` | Compression level combined with mz_zip_flags, including optional already-compressed input and filename/header choices. † |
+| `uncomp_size` | `mz_uint64` | Original uncompressed byte length, used when the input is marked as already compressed. † |
+| `uncomp_crc32` | `mz_uint32` | CRC-32 of the original uncompressed bytes, used for already-compressed input. † |
+| `last_modified` | `@MZ_TIME_T` | Optional modification time for the memory-backed member. † |
+| `user_extra_data_local` | `const_char_ptr` | Caller extra-field bytes inserted in the local member header. † |
 | `user_extra_data_local_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_local`. † |
-| `user_extra_data_central` | `const_char_ptr` | — |
+| `user_extra_data_central` | `const_char_ptr` | Caller extra-field bytes inserted in the central-directory member header. † |
 | `user_extra_data_central_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_central`. † |
 
 **LMX result type:** `mz_bool`.
@@ -3295,17 +3279,17 @@ Source: [miniz_zip.h:393](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_name` | `const_char_ptr` | — |
-| `read_callback` | `mz_file_read_func` | — |
-| `callback_opaque` | `@` | — |
-| `max_size` | `mz_uint64` | — |
-| `pFile_time` | `@const_MZ_TIME_T` | — |
-| `pComment` | `const_void_ptr` | — |
-| `comment_size` | `mz_uint16` | — |
-| `level_and_flags` | `mz_uint` | — |
-| `user_extra_data_local` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `read_callback` | `mz_file_read_func` | Source callback that reads member bytes at a requested byte offset into the supplied buffer. † |
+| `callback_opaque` | `@` | Caller context forwarded to the member read callback. † |
+| `max_size` | `mz_uint64` | Upper bound in bytes on member data read from the source. † |
+| `pFile_time` | `@const_MZ_TIME_T` | Optional modification time recorded for the new member. † |
+| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
+| `level_and_flags` | `mz_uint` | Compression level combined with mz_zip_flags, including optional already-compressed input and filename/header choices. † |
+| `user_extra_data_local` | `const_char_ptr` | Caller extra-field bytes inserted in the local member header. † |
 | `user_extra_data_local_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_local`. † |
-| `user_extra_data_central` | `const_char_ptr` | — |
+| `user_extra_data_central` | `const_char_ptr` | Caller extra-field bytes inserted in the central-directory member header. † |
 | `user_extra_data_central_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_central`. † |
 
 **LMX result type:** `mz_bool`.
@@ -3403,8 +3387,8 @@ Source: [miniz_zip.h:420](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `ppBuf` | `@@` | — |
-| `pSize` | `@size_t` | — |
+| `ppBuf` | `@@` | Receives the allocated memory block containing the finalized ZIP archive. † |
+| `pSize` | `@size_t` | Receives the finalized archive size in bytes. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3437,7 +3421,7 @@ Source: [miniz_zip.h:424](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `existing_size` | `mz_uint64` | — |
+| `existing_size` | `mz_uint64` | Initial byte extent already present before new ZIP records are written. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3470,8 +3454,8 @@ Source: [miniz_zip.h:361](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pFile` | `@MZ_FILE` | — |
-| `flags` | `mz_uint` | — |
+| `pFile` | `@MZ_FILE` | Already open C FILE used as the archive output stream. † |
+| `flags` | `mz_uint` | Writer initialization options, including forcing ZIP64 and permitting reads of the output. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3503,7 +3487,7 @@ Source: [miniz_zip.h:371](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `size_to_reserve_at_beginning` | `mz_uint64` | — |
+| `size_to_reserve_at_beginning` | `mz_uint64` | Number of leading bytes reserved before ZIP member records. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3535,8 +3519,8 @@ Source: [miniz_zip.h:369](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `size_to_reserve_at_beginning` | `mz_uint64` | — |
-| `flags` | `mz_uint` | — |
+| `size_to_reserve_at_beginning` | `mz_uint64` | Number of leading bytes reserved before ZIP member records. † |
+| `flags` | `mz_uint` | Writer initialization options, including forcing ZIP64 and permitting reads of the output. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3601,7 +3585,7 @@ Source: [miniz_zip.h:379](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `flags` | `mz_uint` | — |
+| `flags` | `mz_uint` | Writer initialization options, including forcing ZIP64 and permitting reads of the output. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3632,8 +3616,8 @@ Source: [miniz_zip.h:381](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `size_to_reserve_at_beginning` | `size_t` | — |
-| `initial_allocation_size` | `size_t` | — |
+| `size_to_reserve_at_beginning` | `size_t` | Number of leading bytes reserved before ZIP member records. † |
+| `initial_allocation_size` | `size_t` | Initial capacity in bytes of the growable heap archive buffer. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3664,9 +3648,9 @@ Source: [miniz_zip.h:365](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `size_to_reserve_at_beginning` | `size_t` | — |
-| `initial_allocation_size` | `size_t` | — |
-| `flags` | `mz_uint` | — |
+| `size_to_reserve_at_beginning` | `size_t` | Number of leading bytes reserved before ZIP member records. † |
+| `initial_allocation_size` | `size_t` | Initial capacity in bytes of the growable heap archive buffer. † |
+| `flags` | `mz_uint` | Writer initialization options, including forcing ZIP64 and permitting reads of the output. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3697,8 +3681,8 @@ Source: [miniz_zip.h:366](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `existing_size` | `mz_uint64` | — |
-| `flags` | `mz_uint` | — |
+| `existing_size` | `mz_uint64` | Initial byte extent already present before new ZIP records are written. † |
+| `flags` | `mz_uint` | Writer initialization options, including forcing ZIP64 and permitting reads of the output. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3758,12 +3742,12 @@ Source: [miniz_zip.h:238](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@tdefl_compressor` | — |
-| `pIn_buf` | `const_void_ptr` | — |
+| `d` | `@tdefl_compressor` | DEFLATE compressor state containing its LZ history, hash chains, Huffman tables, bit accumulator and output callback. † |
+| `pIn_buf` | `const_void_ptr` | Uncompressed input bytes consumed by the DEFLATE compressor. † |
 | `pIn_buf_size` | `@size_t` | Length or extent of the data referenced by `pIn_buf`. † |
-| `pOut_buf` | `@` | — |
+| `pOut_buf` | `@` | Destination buffer for compressed bytes when callback output is not configured. † |
 | `pOut_buf_size` | `@size_t` | Length or extent of the data referenced by `pOut_buf`. † |
-| `flush` | `tdefl_flush` | — |
+| `flush` | `tdefl_flush` | TDEFL mode selecting continued input, synchronization, history reset or stream completion. † |
 
 **LMX result type:** `tdefl_status`.
 
@@ -3795,10 +3779,10 @@ Source: [miniz_tdef.h:171](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@tdefl_compressor` | — |
-| `pIn_buf` | `const_void_ptr` | — |
-| `in_buf_size` | `size_t` | — |
-| `flush` | `tdefl_flush` | — |
+| `d` | `@tdefl_compressor` | DEFLATE compressor state containing its LZ history, hash chains, Huffman tables, bit accumulator and output callback. † |
+| `pIn_buf` | `const_void_ptr` | Uncompressed input bytes consumed by the DEFLATE compressor. † |
+| `in_buf_size` | `size_t` | Number of uncompressed input bytes, all consumed by this callback-output helper. † |
+| `flush` | `tdefl_flush` | TDEFL mode selecting continued input, synchronization, history reset or stream completion. † |
 
 **LMX result type:** `tdefl_status`.
 
@@ -3832,7 +3816,7 @@ Source: [miniz_tdef.h:175](https://github.com/richgel999/miniz/blob/77d0dce86277
 |---|---|---|
 | `pSrc_buf` | `const_void_ptr` | Pointer and size of source block to compress. (argument 1 of the source group `pSrc_buf, src_buf_len`). |
 | `src_buf_len` | `size_t` | Pointer and size of source block to compress. (argument 2 of the source group `pSrc_buf, src_buf_len`). |
-| `pOut_len` | `@size_t` | — |
+| `pOut_len` | `@size_t` | Receives the size in bytes of the allocated compressed output. † |
 | `flags` | `int` | The max match finder probes (default is 128) logically OR'd against the above flags. Higher probes are slower but improve compression. |
 
 **LMX result type:** `@`.
@@ -3865,11 +3849,11 @@ Source: [miniz_tdef.h:55](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut_buf` | `@` | — |
-| `out_buf_len` | `size_t` | — |
-| `pSrc_buf` | `const_void_ptr` | — |
-| `src_buf_len` | `size_t` | — |
-| `flags` | `int` | — |
+| `pOut_buf` | `@` | Destination buffer receiving the compressed DEFLATE or zlib stream. † |
+| `out_buf_len` | `size_t` | Capacity in bytes of the compressed-output destination. † |
+| `pSrc_buf` | `const_void_ptr` | Uncompressed source bytes to encode. † |
+| `src_buf_len` | `size_t` | Number of uncompressed source bytes. † |
+| `flags` | `int` | TDEFL options combining dictionary-search effort with zlib framing, checksum and parsing/Huffman choices. † |
 
 **LMX result type:** `size_t`.
 
@@ -3901,11 +3885,11 @@ Source: [miniz_tdef.h:59](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pBuf` | `const_void_ptr` | — |
-| `buf_len` | `size_t` | — |
-| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | — |
-| `pPut_buf_user` | `@` | — |
-| `flags` | `int` | — |
+| `pBuf` | `const_void_ptr` | Uncompressed source bytes to encode. † |
+| `buf_len` | `size_t` | Number of uncompressed source bytes. † |
+| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | Sink callback receiving compressed chunks and returning whether the bytes were accepted. † |
+| `pPut_buf_user` | `@` | Caller context forwarded unchanged to the compressed-output callback. † |
+| `flags` | `int` | TDEFL options combining dictionary-search effort with zlib framing, checksum and parsing/Huffman choices. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3967,7 +3951,7 @@ Source: [miniz_tdef.h:190](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pComp` | `@tdefl_compressor` | — |
+| `pComp` | `@tdefl_compressor` | DEFLATE compressor state containing its LZ history, hash chains, Huffman tables, bit accumulator and output callback. † |
 
 ```c
 MINIZ_EXPORT void tdefl_compressor_free ( tdefl_compressor * pComp )
@@ -3985,8 +3969,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tdef.h:192](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L192)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compressor_free](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L192)
 
 
@@ -3997,9 +3979,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `level` | `int` | — |
-| `window_bits` | `int` | — |
-| `strategy` | `int` | — |
+| `level` | `int` | Compression-effort level: zero stores data, higher levels search more thoroughly, and the default selects level 6. † |
+| `window_bits` | `int` | 15 selects a zlib header and Adler-32 footer; -15 selects a raw DEFLATE stream. † |
+| `strategy` | `int` | Compression strategy such as default, filtered, Huffman-only, run-length or fixed Huffman codes. † |
 
 **LMX result type:** `mz_uint`.
 
@@ -4033,7 +4015,7 @@ Source: [miniz_tdef.c:1461](https://github.com/richgel999/miniz/blob/77d0dce8627
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@tdefl_compressor` | — |
+| `d` | `@tdefl_compressor` | DEFLATE compressor state containing its LZ history, hash chains, Huffman tables, bit accumulator and output callback. † |
 
 **LMX result type:** `mz_uint32`.
 
@@ -4053,8 +4035,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tdef.h:179](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L179)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_get_adler32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L179)
 
 
@@ -4065,7 +4045,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@tdefl_compressor` | — |
+| `d` | `@tdefl_compressor` | DEFLATE compressor state containing its LZ history, hash chains, Huffman tables, bit accumulator and output callback. † |
 
 **LMX result type:** `tdefl_status`.
 
@@ -4085,8 +4065,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tdef.h:178](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L178)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_get_prev_return_status](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L178)
 
 
@@ -4097,9 +4075,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@tdefl_compressor` | — |
-| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | — |
-| `pPut_buf_user` | `@` | — |
+| `d` | `@tdefl_compressor` | DEFLATE compressor state containing its LZ history, hash chains, Huffman tables, bit accumulator and output callback. † |
+| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | Sink callback receiving compressed chunks and returning whether the bytes were accepted. † |
+| `pPut_buf_user` | `@` | Caller context forwarded unchanged to the compressed-output callback. † |
 | `flags` | `int` | See the above enums (TDEFL_HUFFMAN_ONLY, TDEFL_WRITE_ZLIB_HEADER, etc.) |
 
 **LMX result type:** `tdefl_status`.
@@ -4130,11 +4108,11 @@ Source: [miniz_tdef.h:168](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pImage` | `const_void_ptr` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `num_chans` | `int` | — |
-| `pLen_out` | `@size_t` | — |
+| `pImage` | `const_void_ptr` | Input pixels as tightly packed 8-bit channels, with w × num_chans bytes per row. † |
+| `w` | `int` | Image width in pixels. † |
+| `h` | `int` | Image height in pixels. † |
+| `num_chans` | `int` | Channels per pixel: 1 grayscale, 2 grayscale plus alpha, 3 RGB or 4 RGBA. † |
+| `pLen_out` | `@size_t` | Receives the encoded PNG file length in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -4154,8 +4132,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tdef.h:73](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L73)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_write_image_to_png_file_in_memory](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L73)
 
 
@@ -4166,13 +4142,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pImage` | `const_void_ptr` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `num_chans` | `int` | — |
-| `pLen_out` | `@size_t` | — |
-| `level` | `mz_uint` | — |
-| `flip` | `mz_bool` | — |
+| `pImage` | `const_void_ptr` | Input pixels as tightly packed 8-bit channels, with w × num_chans bytes per row. † |
+| `w` | `int` | Image width in pixels. † |
+| `h` | `int` | Image height in pixels. † |
+| `num_chans` | `int` | Channels per pixel: 1 grayscale, 2 grayscale plus alpha, 3 RGB or 4 RGBA. † |
+| `pLen_out` | `@size_t` | Receives the encoded PNG file length in bytes. † |
+| `level` | `mz_uint` | DEFLATE compression level used for the PNG image data. † |
+| `flip` | `mz_bool` | If true, reads image rows in reverse order to flip the PNG vertically. † |
 
 **LMX result type:** `@`.
 
@@ -4208,13 +4184,13 @@ Source: [miniz_tdef.c:1487](https://github.com/richgel999/miniz/blob/77d0dce8627
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@tinfl_decompressor` | — |
-| `pIn_buf_next` | `@const_mz_uint8` | — |
-| `pIn_buf_size` | `@size_t` | — |
-| `pOut_buf_start` | `@mz_uint8` | — |
-| `pOut_buf_next` | `@mz_uint8` | — |
-| `pOut_buf_size` | `@size_t` | — |
-| `decomp_flags` | `const_mz_uint32` | — |
+| `r` | `@tinfl_decompressor` | Inflater state with bit-buffer position, Huffman decoding tables, dictionary-distance state and checksum. † |
+| `pIn_buf_next` | `@const_mz_uint8` | Next compressed input bytes of the DEFLATE or zlib stream. † |
+| `pIn_buf_size` | `@size_t` | Available input byte count on entry; receives the number of bytes consumed. † |
+| `pOut_buf_start` | `@mz_uint8` | Start of the output/dictionary storage used to resolve backward DEFLATE references. † |
+| `pOut_buf_next` | `@mz_uint8` | Next output position within the output/dictionary buffer. † |
+| `pOut_buf_size` | `@size_t` | Writable output byte count on entry; receives the number of bytes produced. † |
+| `decomp_flags` | `const_mz_uint32` | TINFL options controlling zlib framing, whether more input follows, output-buffer wrapping and Adler-32 computation. † |
 
 **LMX result type:** `tinfl_status`.
 
@@ -4246,11 +4222,11 @@ Source: [miniz_tinfl.h:103](https://github.com/richgel999/miniz/blob/77d0dce8627
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pIn_buf` | `const_void_ptr` | — |
+| `pIn_buf` | `const_void_ptr` | Next compressed input bytes of the DEFLATE or zlib stream. † |
 | `pIn_buf_size` | `@size_t` | Length or extent of the data referenced by `pIn_buf`. † |
-| `pPut_buf_func` | `tinfl_put_buf_func_ptr` | — |
-| `pPut_buf_user` | `@` | — |
-| `flags` | `int` | — |
+| `pPut_buf_func` | `tinfl_put_buf_func_ptr` | Sink callback receiving decompressed chunks from the internal output buffer. † |
+| `pPut_buf_user` | `@` | Caller context passed unchanged to the decompressed-output callback. † |
+| `flags` | `int` | TINFL options controlling zlib framing, whether more input follows, output-buffer wrapping and Adler-32 computation. † |
 
 **LMX result type:** `int`.
 
@@ -4282,8 +4258,8 @@ Source: [miniz_tinfl.h:42](https://github.com/richgel999/miniz/blob/77d0dce86277
 |---|---|---|
 | `pSrc_buf` | `const_void_ptr` | Pointer and size of the Deflate or zlib source data to decompress. (argument 1 of the source group `pSrc_buf, src_buf_len`). |
 | `src_buf_len` | `size_t` | Pointer and size of the Deflate or zlib source data to decompress. (argument 2 of the source group `pSrc_buf, src_buf_len`). |
-| `pOut_len` | `@size_t` | — |
-| `flags` | `int` | — |
+| `pOut_len` | `@size_t` | Receives the decompressed output length in bytes. † |
+| `flags` | `int` | TINFL options controlling zlib framing, whether more input follows, output-buffer wrapping and Adler-32 computation. † |
 
 **LMX result type:** `@`.
 
@@ -4317,11 +4293,11 @@ Source: [miniz_tinfl.c:681](https://github.com/richgel999/miniz/blob/77d0dce8627
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut_buf` | `@` | — |
-| `out_buf_len` | `size_t` | — |
-| `pSrc_buf` | `const_void_ptr` | — |
-| `src_buf_len` | `size_t` | — |
-| `flags` | `int` | — |
+| `pOut_buf` | `@` | Destination buffer for decompressed bytes. † |
+| `out_buf_len` | `size_t` | Capacity in bytes of the decompressed-output buffer. † |
+| `pSrc_buf` | `const_void_ptr` | Input bytes containing the compressed DEFLATE or zlib stream. † |
+| `src_buf_len` | `size_t` | Size in bytes of the compressed input. † |
+| `flags` | `int` | TINFL options controlling zlib framing, whether more input follows, output-buffer wrapping and Adler-32 computation. † |
 
 **LMX result type:** `size_t`.
 
@@ -4383,7 +4359,7 @@ Source: [miniz_tinfl.h:50](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDecomp` | `@tinfl_decompressor` | — |
+| `pDecomp` | `@tinfl_decompressor` | Inflater state with bit-buffer position, Huffman decoding tables, dictionary-distance state and checksum. † |
 
 ```c
 MINIZ_EXPORT void tinfl_decompressor_free ( tinfl_decompressor * pDecomp )
@@ -4401,8 +4377,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tinfl.h:52](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
 
@@ -4416,7 +4390,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
 | `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
-| `source_len` | `mz_ulong` | — |
+| `source_len` | `mz_ulong` | Compressed source size in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -4479,7 +4453,7 @@ Source: [miniz.h:572](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `int` | — |
+| `err` | `int` | Miniz/zlib-style status code to translate into an error string. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4498,7 +4472,5 @@ archive\miniz\zError(input_err)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz.h:591](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L591)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: zError](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L591)

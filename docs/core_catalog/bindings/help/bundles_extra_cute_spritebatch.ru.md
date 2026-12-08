@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_4ed153e8708e1d06"></a>
 ## `spritebatch_clear`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | Состояние пакетной отрисовки с очередью спрайтов, записями кеша изображений и созданными атласами текстур. † |
 
 ```c
 void spritebatch_clear ( spritebatch_t * sb )
@@ -43,7 +45,7 @@ image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | Состояние пакетной отрисовки с очередью спрайтов, записями кеша изображений и созданными атласами текстур. † |
 
 **Тип результата LMX:** `int`.
 
@@ -75,10 +77,10 @@ image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `image_id` | `SPRITEBATCH_U64` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `sb` | `@spritebatch_t` | Состояние пакетной отрисовки с очередью спрайтов, записями кеша изображений и созданными атласами текстур. † |
+| `image_id` | `SPRITEBATCH_U64` | Идентификатор изображения приложения для поиска кешированных пикселей, текстуры и размещения в атласе. † |
+| `w` | `int` | Ширина исходного изображения в пикселях. † |
+| `h` | `int` | Высота исходного изображения в пикселях. † |
 
 **Тип результата LMX:** `spritebatch_sprite_t`.
 
@@ -110,7 +112,7 @@ image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | Состояние пакетной отрисовки с очередью спрайтов, записями кеша изображений и созданными атласами текстур. † |
 
 **Тип результата LMX:** `int`.
 
@@ -142,9 +144,9 @@ image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `config` | `@spritebatch_config_t` | — |
-| `udata` | `@` | — |
+| `sb` | `@spritebatch_t` | Состояние пакетной отрисовки с очередью спрайтов, записями кеша изображений и созданными атласами текстур. † |
+| `config` | `@spritebatch_config_t` | Настройки пакетной отрисовки с ограничениями текстур, политикой кеша и обработчиками отрисовки и ресурсов. † |
+| `udata` | `@` | Контекст приложения, передаваемый настроенным обработчикам пакетной отрисовки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -164,8 +166,6 @@ image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata
 
 Источник: [cute_spritebatch.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L279)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
 
 
@@ -176,8 +176,8 @@ image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `image_id` | `SPRITEBATCH_U64` | — |
+| `sb` | `@spritebatch_t` | Состояние пакетной отрисовки с очередью спрайтов, записями кеша изображений и созданными атласами текстур. † |
+| `image_id` | `SPRITEBATCH_U64` | Идентификатор изображения приложения для поиска кешированных пикселей, текстуры и размещения в атласе. † |
 
 ```c
 void spritebatch_invalidate ( spritebatch_t * sb , SPRITEBATCH_U64 image_id )
@@ -207,10 +207,10 @@ image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `image_id` | `SPRITEBATCH_U64` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `sb` | `@spritebatch_t` | Состояние пакетной отрисовки с очередью спрайтов, записями кеша изображений и созданными атласами текстур. † |
+| `image_id` | `SPRITEBATCH_U64` | Идентификатор изображения приложения для поиска кешированных пикселей, текстуры и размещения в атласе. † |
+| `w` | `int` | Ширина исходного изображения в пикселях. † |
+| `h` | `int` | Высота исходного изображения в пикселях. † |
 
 ```c
 void spritebatch_prefetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int w , int h )
@@ -240,8 +240,8 @@ image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `sprite` | `spritebatch_sprite_t` | — |
+| `sb` | `@spritebatch_t` | Состояние пакетной отрисовки с очередью спрайтов, записями кеша изображений и созданными атласами текстур. † |
+| `sprite` | `spritebatch_sprite_t` | Экземпляр спрайта с идентификатором изображения, положением, преобразованием и данными сортировки. † |
 
 ```c
 void spritebatch_push ( spritebatch_t * sb , spritebatch_sprite_t sprite )
@@ -271,12 +271,12 @@ image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `texture_id` | `SPRITEBATCH_U64` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `sprite_count` | `int` | — |
-| `sprites` | `@spritebatch_premade_sprite_t` | — |
+| `sb` | `@spritebatch_t` | Состояние пакетной отрисовки с очередью спрайтов, записями кеша изображений и созданными атласами текстур. † |
+| `texture_id` | `SPRITEBATCH_U64` | Дескриптор текстуры приложения, обозначающий уже созданный атлас. † |
+| `w` | `int` | Полная ширина текстуры атласа в пикселях. † |
+| `h` | `int` | Полная высота текстуры атласа в пикселях. † |
+| `sprite_count` | `int` | Число описателей спрайтов в переданном массиве атласа. † |
+| `sprites` | `@spritebatch_premade_sprite_t` | Массив соответствий идентификаторов изображений размерам спрайтов и границам текстурных координат в существующем атласе. † |
 
 ```c
 void spritebatch_register_premade_atlas ( spritebatch_t * sb , SPRITEBATCH_U64 texture_id , int w , int h , int sprite_count , spritebatch_premade_sprite_t * sprites )
@@ -309,12 +309,12 @@ image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
-| `batch_callback` | `@submit_batch_fn` | — |
-| `get_pixels_callback` | `@get_pixels_fn` | — |
-| `generate_texture_callback` | `@generate_texture_handle_fn` | — |
-| `delete_texture_callback` | `@destroy_texture_handle_fn` | — |
-| `sprites_sorter_callback` | `@sprites_sorter_fn` | — |
+| `sb` | `@spritebatch_t` | Состояние пакетной отрисовки с очередью спрайтов, записями кеша изображений и созданными атласами текстур. † |
+| `batch_callback` | `@submit_batch_fn` | Обработчик передачи отсортированного набора спрайтов на отрисовку. † |
+| `get_pixels_callback` | `@get_pixels_fn` | Обработчик получения исходных пикселей по идентификатору изображения. † |
+| `generate_texture_callback` | `@generate_texture_handle_fn` | Обработчик создания текстуры приложения из переданных пикселей. † |
+| `delete_texture_callback` | `@destroy_texture_handle_fn` | Обработчик освобождения дескриптора текстуры приложения. † |
+| `sprites_sorter_callback` | `@sprites_sorter_fn` | Обработчик упорядочивания спрайтов очереди перед отправкой набора на отрисовку. † |
 
 ```c
 void spritebatch_reset_function_ptrs ( spritebatch_t * sb , submit_batch_fn * batch_callback , get_pixels_fn * get_pixels_callback , generate_texture_handle_fn * generate_texture_callback , destroy_texture_handle_fn * delete_texture_callback , sprites_sorter_fn * sprites_sorter_callback )
@@ -344,7 +344,7 @@ image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_bat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@spritebatch_config_t` | — |
+| `config` | `@spritebatch_config_t` | Целевая конфигурация для начальных настроек пакетной отрисовки и атласов. † |
 
 ```c
 void spritebatch_set_default_config ( spritebatch_config_t * config )
@@ -374,7 +374,7 @@ image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | Состояние пакетной отрисовки с очередью спрайтов, записями кеша изображений и созданными атласами текстур. † |
 
 ```c
 void spritebatch_term ( spritebatch_t * sb )
@@ -392,8 +392,6 @@ image\sprite\cute_spritebatch\spritebatch_term(input_sb)
 
 Источник: [cute_spritebatch.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L280)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
 
 
@@ -404,7 +402,7 @@ image\sprite\cute_spritebatch\spritebatch_term(input_sb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | Состояние пакетной отрисовки с очередью спрайтов, записями кеша изображений и созданными атласами текстур. † |
 
 ```c
 void spritebatch_tick ( spritebatch_t * sb )

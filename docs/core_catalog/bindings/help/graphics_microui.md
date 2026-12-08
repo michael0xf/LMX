@@ -44,8 +44,8 @@ Source: [microui.h:221](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `name` | `const_char_ptr` | — |
-| `opt` | `int` | — |
+| `name` | `const_char_ptr` | Name identifying the container, panel or popup. † |
+| `opt` | `int` | Bitwise combination of MU_OPT control or layout options. † |
 
 ```c
 void mu_begin_panel_ex ( mu_Context * ctx , const char * name , int opt )
@@ -61,7 +61,7 @@ ui\microui\mu_begin_panel_ex(input_ctx input_name input_opt)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:293](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L293)
+Source: [microui.h:293](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L293) · [microui.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L293)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_begin_panel_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L293)
 
@@ -74,7 +74,7 @@ Source: [microui.h:293](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Name identifying the container, panel or popup. † |
 
 **LMX result type:** `int`.
 
@@ -92,7 +92,7 @@ ui\microui\mu_begin_popup(input_ctx input_name)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:291](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L291)
+Source: [microui.h:291](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L291) · [microui.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L291)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_begin_popup](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L291)
 
@@ -106,7 +106,7 @@ Source: [microui.h:291](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `label` | `const_char_ptr` | Text label displayed for the UI element. † |
-| `opt` | `int` | — |
+| `opt` | `int` | Bitwise combination of MU_OPT control or layout options. † |
 
 **LMX result type:** `int`.
 
@@ -124,7 +124,7 @@ ui\microui\mu_begin_treenode_ex(input_ctx input_label input_opt)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:286](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L286)
+Source: [microui.h:286](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L286) · [microui.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L286)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_begin_treenode_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L286)
 
@@ -138,8 +138,8 @@ Source: [microui.h:286](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `title` | `const_char_ptr` | Text displayed as the title of the UI element or window. † |
-| `rect` | `mu_Rect` | — |
-| `opt` | `int` | — |
+| `rect` | `mu_Rect` | Rectangle defining the affected widget, drawing area or clip region. † |
+| `opt` | `int` | Bitwise combination of MU_OPT control or layout options. † |
 
 **LMX result type:** `int`.
 
@@ -157,7 +157,7 @@ ui\microui\mu_begin_window_ex(input_ctx input_title input_rect input_opt)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:288](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L288)
+Source: [microui.h:288](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L288) · [microui.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L288)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_begin_window_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L288)
 
@@ -170,7 +170,7 @@ Source: [microui.h:288](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `cnt` | `@mu_Container` | — |
+| `cnt` | `@mu_Container` | Container to move to the front of the window order. † |
 
 ```c
 void mu_bring_to_front ( mu_Context * ctx , mu_Container * cnt )
@@ -186,7 +186,7 @@ ui\microui\mu_bring_to_front(input_ctx input_cnt)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:233](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L233)
+Source: [microui.h:233](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L233) · [microui.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L233)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_bring_to_front](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L233)
 
@@ -200,8 +200,8 @@ Source: [microui.h:233](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `label` | `const_char_ptr` | Text label displayed for the UI element. † |
-| `icon` | `int` | — |
-| `opt` | `int` | — |
+| `icon` | `int` | Optional built-in icon identifier for the button. † |
+| `opt` | `int` | Bitwise combination of MU_OPT control or layout options. † |
 
 **LMX result type:** `int`.
 
@@ -219,7 +219,7 @@ ui\microui\mu_button_ex(input_ctx input_label input_icon input_opt)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:279](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L279)
+Source: [microui.h:279](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L279) · [microui.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L279)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_button_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L279)
 
@@ -232,7 +232,7 @@ Source: [microui.h:279](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `r` | `mu_Rect` | — |
+| `r` | `mu_Rect` | Rectangle tested against the current clip region. † |
 
 **LMX result type:** `int`.
 
@@ -250,7 +250,7 @@ ui\microui\mu_check_clip(input_ctx input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:230](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L230)
+Source: [microui.h:230](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L230) · [microui.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L230)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_check_clip](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L230)
 
@@ -264,7 +264,7 @@ Source: [microui.h:230](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `label` | `const_char_ptr` | Text label displayed for the UI element. † |
-| `state` | `@int` | — |
+| `state` | `@int` | Checkbox state read and updated by the widget. † |
 
 **LMX result type:** `int`.
 
@@ -282,7 +282,7 @@ ui\microui\mu_checkbox(input_ctx input_label input_state)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:280](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L280)
+Source: [microui.h:280](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L280) · [microui.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L280)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_checkbox](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L280)
 
@@ -294,10 +294,10 @@ Source: [microui.h:280](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `int` | — |
-| `g` | `int` | — |
-| `b` | `int` | — |
-| `a` | `int` | — |
+| `r` | `int` | Red color component. † |
+| `g` | `int` | Green color component. † |
+| `b` | `int` | Blue color component. † |
+| `a` | `int` | Alpha color component. † |
 
 **LMX result type:** `mu_Color`.
 
@@ -315,9 +315,7 @@ ui\microui\mu_color(input_r input_g input_b input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:218](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L218)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [microui.h:218](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L218) · [microui.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L218)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_color](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L218)
 
@@ -330,8 +328,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `rect` | `mu_Rect` | — |
-| `color` | `mu_Color` | — |
+| `rect` | `mu_Rect` | Rectangle defining the affected widget, drawing area or clip region. † |
+| `color` | `mu_Color` | RGBA drawing color. † |
 
 ```c
 void mu_draw_box ( mu_Context * ctx , mu_Rect rect , mu_Color color )
@@ -347,7 +345,7 @@ ui\microui\mu_draw_box(input_ctx input_rect input_color)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:251](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L251)
+Source: [microui.h:251](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L251) · [microui.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L251)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_draw_box](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L251)
 
@@ -360,10 +358,10 @@ Source: [microui.h:251](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `id` | `mu_Id` | — |
-| `rect` | `mu_Rect` | — |
-| `colorid` | `int` | — |
-| `opt` | `int` | — |
+| `id` | `mu_Id` | Widget identifier used for focus and interaction state. † |
+| `rect` | `mu_Rect` | Rectangle defining the affected widget, drawing area or clip region. † |
+| `colorid` | `int` | Style color index selecting the control color. † |
+| `opt` | `int` | Bitwise combination of MU_OPT control or layout options. † |
 
 ```c
 void mu_draw_control_frame ( mu_Context * ctx , mu_Id id , mu_Rect rect , int colorid , int opt )
@@ -379,7 +377,7 @@ ui\microui\mu_draw_control_frame(input_ctx input_id input_rect input_colorid inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:263](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L263)
+Source: [microui.h:263](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L263) · [microui.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L263)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_draw_control_frame](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L263)
 
@@ -393,9 +391,9 @@ Source: [microui.h:263](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `rect` | `mu_Rect` | — |
-| `colorid` | `int` | — |
-| `opt` | `int` | — |
+| `rect` | `mu_Rect` | Rectangle defining the affected widget, drawing area or clip region. † |
+| `colorid` | `int` | Style color index selecting the control color. † |
+| `opt` | `int` | Bitwise combination of MU_OPT control or layout options. † |
 
 ```c
 void mu_draw_control_text ( mu_Context * ctx , const char * str , mu_Rect rect , int colorid , int opt )
@@ -411,7 +409,7 @@ ui\microui\mu_draw_control_text(input_ctx input_str input_rect input_colorid inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:264](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L264)
+Source: [microui.h:264](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L264) · [microui.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L264)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_draw_control_text](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L264)
 
@@ -424,9 +422,9 @@ Source: [microui.h:264](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `id` | `int` | — |
-| `rect` | `mu_Rect` | — |
-| `color` | `mu_Color` | — |
+| `id` | `int` | Icon identifier selecting the built-in icon to draw. † |
+| `rect` | `mu_Rect` | Rectangle defining the affected widget, drawing area or clip region. † |
+| `color` | `mu_Color` | RGBA drawing color. † |
 
 ```c
 void mu_draw_icon ( mu_Context * ctx , int id , mu_Rect rect , mu_Color color )
@@ -442,7 +440,7 @@ ui\microui\mu_draw_icon(input_ctx input_id input_rect input_color)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:253](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L253)
+Source: [microui.h:253](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L253) · [microui.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L253)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_draw_icon](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L253)
 
@@ -455,8 +453,8 @@ Source: [microui.h:253](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `rect` | `mu_Rect` | — |
-| `color` | `mu_Color` | — |
+| `rect` | `mu_Rect` | Rectangle defining the affected widget, drawing area or clip region. † |
+| `color` | `mu_Color` | RGBA drawing color. † |
 
 ```c
 void mu_draw_rect ( mu_Context * ctx , mu_Rect rect , mu_Color color )
@@ -472,7 +470,7 @@ ui\microui\mu_draw_rect(input_ctx input_rect input_color)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:250](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L250)
+Source: [microui.h:250](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L250) · [microui.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L250)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_draw_rect](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L250)
 
@@ -485,11 +483,11 @@ Source: [microui.h:250](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `font` | `mu_Font` | — |
+| `font` | `mu_Font` | Font used to draw the text. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `len` | `int` | — |
-| `pos` | `mu_Vec2` | — |
-| `color` | `mu_Color` | — |
+| `len` | `int` | Length of the text to draw, with the API sentinel selecting a NUL-terminated string. † |
+| `pos` | `mu_Vec2` | Position at which text drawing begins. † |
+| `color` | `mu_Color` | RGBA drawing color. † |
 
 ```c
 void mu_draw_text ( mu_Context * ctx , mu_Font font , const char * str , int len , mu_Vec2 pos , mu_Color color )
@@ -505,7 +503,7 @@ ui\microui\mu_draw_text(input_ctx input_font input_str input_len input_pos input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:252](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L252)
+Source: [microui.h:252](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L252) · [microui.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L252)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_draw_text](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L252)
 
@@ -688,7 +686,7 @@ Source: [microui.h:229](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Name identifying the container, panel or popup. † |
 
 **LMX result type:** `@mu_Container`.
 
@@ -706,7 +704,7 @@ ui\microui\mu_get_container(input_ctx input_name)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:232](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L232)
+Source: [microui.h:232](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L232) · [microui.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L232)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_get_container](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L232)
 
@@ -749,8 +747,8 @@ Source: [microui.h:231](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `data` | `const_void_ptr` | — |
-| `size` | `int` | — |
+| `data` | `const_void_ptr` | Bytes whose contents contribute to the widget identifier. † |
+| `size` | `int` | Number of input bytes contributing to the widget identifier. † |
 
 **LMX result type:** `mu_Id`.
 
@@ -768,7 +766,7 @@ ui\microui\mu_get_id(input_ctx input_data input_size)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:224](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L224)
+Source: [microui.h:224](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L224) · [microui.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L224)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_get_id](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L224)
 
@@ -782,7 +780,7 @@ Source: [microui.h:224](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `label` | `const_char_ptr` | Text label displayed for the UI element. † |
-| `opt` | `int` | — |
+| `opt` | `int` | Bitwise combination of MU_OPT control or layout options. † |
 
 **LMX result type:** `int`.
 
@@ -800,7 +798,7 @@ ui\microui\mu_header_ex(input_ctx input_label input_opt)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:285](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L285)
+Source: [microui.h:285](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L285) · [microui.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L285)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_header_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L285)
 
@@ -841,7 +839,7 @@ Source: [microui.h:220](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `key` | `int` | — |
+| `key` | `int` | Keyboard key bit selected by a MU_KEY constant. † |
 
 ```c
 void mu_input_keydown ( mu_Context * ctx , int key )
@@ -857,7 +855,7 @@ ui\microui\mu_input_keydown(input_ctx input_key)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:243](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L243)
+Source: [microui.h:243](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L243) · [microui.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L243)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_keydown](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L243)
 
@@ -870,7 +868,7 @@ Source: [microui.h:243](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `key` | `int` | — |
+| `key` | `int` | Keyboard key bit selected by a MU_KEY constant. † |
 
 ```c
 void mu_input_keyup ( mu_Context * ctx , int key )
@@ -886,7 +884,7 @@ ui\microui\mu_input_keyup(input_ctx input_key)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:244](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L244)
+Source: [microui.h:244](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L244) · [microui.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L244)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_keyup](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L244)
 
@@ -899,9 +897,9 @@ Source: [microui.h:244](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `btn` | `int` | — |
+| `x` | `int` | Mouse position on the x axis. † |
+| `y` | `int` | Mouse position on the y axis. † |
+| `btn` | `int` | Mouse button bit selected by a MU_MOUSE constant. † |
 
 ```c
 void mu_input_mousedown ( mu_Context * ctx , int x , int y , int btn )
@@ -917,7 +915,7 @@ ui\microui\mu_input_mousedown(input_ctx input_x input_y input_btn)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:240](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L240)
+Source: [microui.h:240](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L240) · [microui.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L240)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_mousedown](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L240)
 
@@ -930,8 +928,8 @@ Source: [microui.h:240](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `x` | `int` | Mouse position on the x axis. † |
+| `y` | `int` | Mouse position on the y axis. † |
 
 ```c
 void mu_input_mousemove ( mu_Context * ctx , int x , int y )
@@ -949,7 +947,7 @@ ui\microui\mu_input_mousemove(input_ctx input_x input_y)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.c:376](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.c#L376) · [microui.h:239](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L239)
+Source: [microui.c:376](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.c#L376) · [microui.h:239](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L239) · [microui.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L239)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_mousemove](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L239)
 
@@ -962,9 +960,9 @@ Source: [microui.c:376](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `btn` | `int` | — |
+| `x` | `int` | Mouse position on the x axis. † |
+| `y` | `int` | Mouse position on the y axis. † |
+| `btn` | `int` | Mouse button bit selected by a MU_MOUSE constant. † |
 
 ```c
 void mu_input_mouseup ( mu_Context * ctx , int x , int y , int btn )
@@ -980,7 +978,7 @@ ui\microui\mu_input_mouseup(input_ctx input_x input_y input_btn)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:241](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L241)
+Source: [microui.h:241](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L241) · [microui.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L241)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_mouseup](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L241)
 
@@ -993,8 +991,8 @@ Source: [microui.h:241](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `x` | `int` | Horizontal scroll displacement. † |
+| `y` | `int` | Vertical scroll displacement. † |
 
 ```c
 void mu_input_scroll ( mu_Context * ctx , int x , int y )
@@ -1010,7 +1008,7 @@ ui\microui\mu_input_scroll(input_ctx input_x input_y)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:242](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L242)
+Source: [microui.h:242](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L242) · [microui.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L242)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_scroll](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L242)
 
@@ -1137,7 +1135,7 @@ Source: [microui.h:259](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `height` | `int` | — |
+| `height` | `int` | Height to use for subsequent layout items. † |
 
 ```c
 void mu_layout_height ( mu_Context * ctx , int height )
@@ -1153,7 +1151,7 @@ ui\microui\mu_layout_height(input_ctx input_height)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:257](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L257)
+Source: [microui.h:257](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L257) · [microui.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L257)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_height](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L257)
 
@@ -1196,9 +1194,9 @@ Source: [microui.h:261](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `items` | `int` | — |
-| `widths` | `const_int_ptr` | — |
-| `height` | `int` | — |
+| `items` | `int` | Number of items in the layout row. † |
+| `widths` | `const_int_ptr` | Per-item widths for the layout row. † |
+| `height` | `int` | Height of the layout row. † |
 
 ```c
 void mu_layout_row ( mu_Context * ctx , int items , const int * widths , int height )
@@ -1214,7 +1212,7 @@ ui\microui\mu_layout_row(input_ctx input_items input_widths input_height)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:255](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L255)
+Source: [microui.h:255](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L255) · [microui.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L255)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_row](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L255)
 
@@ -1227,8 +1225,8 @@ Source: [microui.h:255](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `r` | `mu_Rect` | — |
-| `relative` | `int` | — |
+| `r` | `mu_Rect` | Rectangle assigned to the next layout item. † |
+| `relative` | `int` | Whether the supplied rectangle is relative to the current layout body. † |
 
 ```c
 void mu_layout_set_next ( mu_Context * ctx , mu_Rect r , int relative )
@@ -1244,7 +1242,7 @@ ui\microui\mu_layout_set_next(input_ctx input_r input_relative)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:260](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L260)
+Source: [microui.h:260](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L260) · [microui.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L260)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_set_next](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L260)
 
@@ -1257,7 +1255,7 @@ Source: [microui.h:260](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `width` | `int` | — |
+| `width` | `int` | Width to use for subsequent layout items. † |
 
 ```c
 void mu_layout_width ( mu_Context * ctx , int width )
@@ -1273,7 +1271,7 @@ ui\microui\mu_layout_width(input_ctx input_width)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:256](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L256)
+Source: [microui.h:256](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L256) · [microui.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L256)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_width](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L256)
 
@@ -1286,7 +1284,7 @@ Source: [microui.h:256](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `rect` | `mu_Rect` | — |
+| `rect` | `mu_Rect` | Rectangle defining the affected widget, drawing area or clip region. † |
 
 **LMX result type:** `int`.
 
@@ -1304,7 +1302,7 @@ ui\microui\mu_mouse_over(input_ctx input_rect)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:265](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L265)
+Source: [microui.h:265](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L265) · [microui.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L265)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_mouse_over](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L265)
 
@@ -1317,7 +1315,7 @@ Source: [microui.h:265](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `cmd` | `@@mu_Command` | — |
+| `cmd` | `@@mu_Command` | Command cursor advanced to the next drawing command. † |
 
 **LMX result type:** `int`.
 
@@ -1335,7 +1333,7 @@ ui\microui\mu_next_command(input_ctx input_cmd)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:248](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L248)
+Source: [microui.h:248](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L248) · [microui.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L248)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_next_command](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L248)
 
@@ -1348,10 +1346,10 @@ Source: [microui.h:248](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `value` | `@mu_Real` | — |
-| `step` | `mu_Real` | — |
-| `fmt` | `const_char_ptr` | — |
-| `opt` | `int` | — |
+| `value` | `@mu_Real` | Numeric value edited by the control. † |
+| `step` | `mu_Real` | Numeric increment used by the control. † |
+| `fmt` | `const_char_ptr` | Number-format string for displaying the numeric control value. † |
+| `opt` | `int` | Bitwise combination of MU_OPT control or layout options. † |
 
 **LMX result type:** `int`.
 
@@ -1369,7 +1367,7 @@ ui\microui\mu_number_ex(input_ctx input_value input_step input_fmt input_opt)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:284](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L284)
+Source: [microui.h:284](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L284) · [microui.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L284)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_number_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L284)
 
@@ -1382,7 +1380,7 @@ Source: [microui.h:284](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `name` | `const_char_ptr` | — |
+| `name` | `const_char_ptr` | Name identifying the container, panel or popup. † |
 
 ```c
 void mu_open_popup ( mu_Context * ctx , const char * name )
@@ -1398,7 +1396,7 @@ ui\microui\mu_open_popup(input_ctx input_name)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:290](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L290)
+Source: [microui.h:290](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L290) · [microui.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L290)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_open_popup](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L290)
 
@@ -1411,9 +1409,9 @@ Source: [microui.h:290](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `items` | `@mu_PoolItem` | — |
-| `len` | `int` | — |
-| `id` | `mu_Id` | — |
+| `items` | `@mu_PoolItem` | Retained-state pool entries. † |
+| `len` | `int` | Number of entries in the retained-state pool. † |
+| `id` | `mu_Id` | Identifier of the retained-state item to locate or initialize. † |
 
 **LMX result type:** `int`.
 
@@ -1431,7 +1429,7 @@ ui\microui\mu_pool_get(input_ctx input_items input_len input_id)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:236](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L236)
+Source: [microui.h:236](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L236) · [microui.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L236)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_pool_get](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L236)
 
@@ -1444,9 +1442,9 @@ Source: [microui.h:236](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `items` | `@mu_PoolItem` | — |
-| `len` | `int` | — |
-| `id` | `mu_Id` | — |
+| `items` | `@mu_PoolItem` | Retained-state pool entries. † |
+| `len` | `int` | Number of entries in the retained-state pool. † |
+| `id` | `mu_Id` | Identifier of the retained-state item to locate or initialize. † |
 
 **LMX result type:** `int`.
 
@@ -1466,7 +1464,7 @@ ui\microui\mu_pool_init(input_ctx input_items input_len input_id)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.c:342](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.c#L342) · [microui.h:235](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L235)
+Source: [microui.c:342](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.c#L342) · [microui.h:235](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L235) · [microui.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L235)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_pool_init](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L235)
 
@@ -1479,8 +1477,8 @@ Source: [microui.c:342](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `items` | `@mu_PoolItem` | — |
-| `idx` | `int` | — |
+| `items` | `@mu_PoolItem` | Retained-state pool entries. † |
+| `idx` | `int` | Pool-entry index whose last-use state is updated. † |
 
 ```c
 void mu_pool_update ( mu_Context * ctx , mu_PoolItem * items , int idx )
@@ -1496,7 +1494,7 @@ ui\microui\mu_pool_update(input_ctx input_items input_idx)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:237](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L237)
+Source: [microui.h:237](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L237) · [microui.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L237)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_pool_update](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L237)
 
@@ -1565,7 +1563,7 @@ Source: [microui.h:226](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `rect` | `mu_Rect` | — |
+| `rect` | `mu_Rect` | Rectangle defining the affected widget, drawing area or clip region. † |
 
 ```c
 void mu_push_clip_rect ( mu_Context * ctx , mu_Rect rect )
@@ -1581,7 +1579,7 @@ ui\microui\mu_push_clip_rect(input_ctx input_rect)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:227](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L227)
+Source: [microui.h:227](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L227) · [microui.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L227)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_push_clip_rect](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L227)
 
@@ -1594,8 +1592,8 @@ Source: [microui.h:227](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `type` | `int` | — |
-| `size` | `int` | — |
+| `type` | `int` | Drawing-command kind. † |
+| `size` | `int` | Storage size of the command record. † |
 
 **LMX result type:** `@mu_Command`.
 
@@ -1615,7 +1613,7 @@ ui\microui\mu_push_command(input_ctx input_type input_size)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.c:423](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.c#L423) · [microui.h:247](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L247)
+Source: [microui.c:423](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.c#L423) · [microui.h:247](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L247) · [microui.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L247)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_push_command](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L247)
 
@@ -1628,8 +1626,8 @@ Source: [microui.c:423](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `data` | `const_void_ptr` | — |
-| `size` | `int` | — |
+| `data` | `const_void_ptr` | Bytes whose contents contribute to the widget identifier. † |
+| `size` | `int` | Number of input bytes contributing to the widget identifier. † |
 
 ```c
 void mu_push_id ( mu_Context * ctx , const void * data , int size )
@@ -1645,7 +1643,7 @@ ui\microui\mu_push_id(input_ctx input_data input_size)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:225](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L225)
+Source: [microui.h:225](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L225) · [microui.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L225)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_push_id](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L225)
 
@@ -1657,10 +1655,10 @@ Source: [microui.h:225](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `int` | — |
-| `y` | `int` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
+| `x` | `int` | Horizontal coordinate. † |
+| `y` | `int` | Vertical coordinate. † |
+| `w` | `int` | Rectangle width. † |
+| `h` | `int` | Rectangle height. † |
 
 **LMX result type:** `mu_Rect`.
 
@@ -1678,9 +1676,7 @@ ui\microui\mu_rect(input_x input_y input_w input_h)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:217](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L217)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [microui.h:217](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L217) · [microui.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L217)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_rect](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L217)
 
@@ -1693,7 +1689,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `rect` | `mu_Rect` | — |
+| `rect` | `mu_Rect` | Rectangle defining the affected widget, drawing area or clip region. † |
 
 ```c
 void mu_set_clip ( mu_Context * ctx , mu_Rect rect )
@@ -1709,7 +1705,7 @@ ui\microui\mu_set_clip(input_ctx input_rect)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:249](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L249)
+Source: [microui.h:249](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L249) · [microui.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L249)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_set_clip](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L249)
 
@@ -1722,7 +1718,7 @@ Source: [microui.h:249](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `id` | `mu_Id` | — |
+| `id` | `mu_Id` | Widget identifier used for focus and interaction state. † |
 
 ```c
 void mu_set_focus ( mu_Context * ctx , mu_Id id )
@@ -1738,7 +1734,7 @@ ui\microui\mu_set_focus(input_ctx input_id)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:223](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L223)
+Source: [microui.h:223](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L223) · [microui.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L223)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_set_focus](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L223)
 
@@ -1751,12 +1747,12 @@ Source: [microui.h:223](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `value` | `@mu_Real` | — |
-| `low` | `mu_Real` | — |
-| `high` | `mu_Real` | — |
-| `step` | `mu_Real` | — |
-| `fmt` | `const_char_ptr` | — |
-| `opt` | `int` | — |
+| `value` | `@mu_Real` | Numeric value edited by the control. † |
+| `low` | `mu_Real` | Lower bound of the slider value. † |
+| `high` | `mu_Real` | Upper bound of the slider value. † |
+| `step` | `mu_Real` | Numeric increment used by the control. † |
+| `fmt` | `const_char_ptr` | Number-format string for displaying the numeric control value. † |
+| `opt` | `int` | Bitwise combination of MU_OPT control or layout options. † |
 
 **LMX result type:** `int`.
 
@@ -1774,7 +1770,7 @@ ui\microui\mu_slider_ex(input_ctx input_value input_low input_high input_step in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:283](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L283)
+Source: [microui.h:283](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L283) · [microui.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L283)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_slider_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L283)
 
@@ -1816,9 +1812,9 @@ Source: [microui.h:277](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `buf` | `@char` | — |
-| `bufsz` | `int` | — |
-| `opt` | `int` | — |
+| `buf` | `@char` | Editable text buffer for the textbox. † |
+| `bufsz` | `int` | Capacity of the textbox buffer. † |
+| `opt` | `int` | Bitwise combination of MU_OPT control or layout options. † |
 
 **LMX result type:** `int`.
 
@@ -1836,7 +1832,7 @@ ui\microui\mu_textbox_ex(input_ctx input_buf input_bufsz input_opt)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:282](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L282)
+Source: [microui.h:282](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L282) · [microui.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L282)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_textbox_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L282)
 
@@ -1849,11 +1845,11 @@ Source: [microui.h:282](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `buf` | `@char` | — |
-| `bufsz` | `int` | — |
-| `id` | `mu_Id` | — |
-| `r` | `mu_Rect` | — |
-| `opt` | `int` | — |
+| `buf` | `@char` | Editable text buffer for the textbox. † |
+| `bufsz` | `int` | Capacity of the textbox buffer. † |
+| `id` | `mu_Id` | Widget identifier used for focus and interaction state. † |
+| `r` | `mu_Rect` | Rectangle defining the affected widget, drawing area or clip region. † |
+| `opt` | `int` | Bitwise combination of MU_OPT control or layout options. † |
 
 **LMX result type:** `int`.
 
@@ -1871,7 +1867,7 @@ ui\microui\mu_textbox_raw(input_ctx input_buf input_bufsz input_id input_r input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:281](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L281)
+Source: [microui.h:281](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L281) · [microui.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L281)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_textbox_raw](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L281)
 
@@ -1884,9 +1880,9 @@ Source: [microui.h:281](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
-| `id` | `mu_Id` | — |
-| `rect` | `mu_Rect` | — |
-| `opt` | `int` | — |
+| `id` | `mu_Id` | Widget identifier used for focus and interaction state. † |
+| `rect` | `mu_Rect` | Rectangle defining the affected widget, drawing area or clip region. † |
+| `opt` | `int` | Bitwise combination of MU_OPT control or layout options. † |
 
 ```c
 void mu_update_control ( mu_Context * ctx , mu_Id id , mu_Rect rect , int opt )
@@ -1902,7 +1898,7 @@ ui\microui\mu_update_control(input_ctx input_id input_rect input_opt)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:266](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L266)
+Source: [microui.h:266](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L266) · [microui.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L266)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_update_control](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L266)
 
@@ -1914,8 +1910,8 @@ Source: [microui.h:266](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `int` | — |
-| `y` | `int` | — |
+| `x` | `int` | Horizontal coordinate. † |
+| `y` | `int` | Vertical coordinate. † |
 
 **LMX result type:** `mu_Vec2`.
 
@@ -1933,8 +1929,6 @@ ui\microui\mu_vec2(input_x input_y)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [microui.h:216](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L216)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [microui.h:216](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L216) · [microui.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/microui/src/microui.h#L216)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_vec2](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L216)

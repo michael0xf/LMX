@@ -62,8 +62,8 @@ audio\dr_flac\drflac_close(input_pFlac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `p` | `@` | Освобождаемый блок памяти, выделенный этой библиотекой декодирования. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 ```c
 DRFLAC_API void drflac_free ( void * p , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -95,9 +95,9 @@ audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `@drflac_cuesheet_track_iterator` | — |
-| `trackCount` | `drflac_uint32` | — |
-| `pTrackData` | `const_void_ptr` | — |
+| `pIter` | `@drflac_cuesheet_track_iterator` | Итератор CUESHEET, сохраняющий текущую позицию в дорожках и оставшееся число дорожек. † |
+| `trackCount` | `drflac_uint32` | Число записей дорожек CUESHEET, доступных в блоке метаданных. † |
+| `pTrackData` | `const_void_ptr` | Закодированные данные дорожек CUESHEET из блока метаданных FLAC. † |
 
 ```c
 DRFLAC_API void drflac_init_cuesheet_track_iterator ( drflac_cuesheet_track_iterator * pIter , drflac_uint32 trackCount , const void * pTrackData )
@@ -127,9 +127,9 @@ audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `@drflac_vorbis_comment_iterator` | — |
-| `commentCount` | `drflac_uint32` | — |
-| `pComments` | `const_void_ptr` | — |
+| `pIter` | `@drflac_vorbis_comment_iterator` | Итератор Vorbis-комментариев, сохраняющий позицию следующего комментария и оставшееся число комментариев. † |
+| `commentCount` | `drflac_uint32` | Число записей Vorbis-комментариев в переданных метаданных. † |
+| `pComments` | `const_void_ptr` | Закодированные записи Vorbis-комментариев с префиксами длины из блока метаданных FLAC. † |
 
 ```c
 DRFLAC_API void drflac_init_vorbis_comment_iterator ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 commentCount , const void * pComments )
@@ -159,8 +159,8 @@ audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `@drflac_cuesheet_track_iterator` | — |
-| `pCuesheetTrack` | `@drflac_cuesheet_track` | — |
+| `pIter` | `@drflac_cuesheet_track_iterator` | Итератор CUESHEET, сохраняющий текущую позицию в дорожках и оставшееся число дорожек. † |
+| `pCuesheetTrack` | `@drflac_cuesheet_track` | Принимает следующую разобранную запись дорожки CUESHEET, включая смещение и индексные записи. † |
 
 **Тип результата LMX:** `drflac_bool32`.
 
@@ -192,8 +192,8 @@ audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `@drflac_vorbis_comment_iterator` | — |
-| `pCommentLengthOut` | `@drflac_uint32` | — |
+| `pIter` | `@drflac_vorbis_comment_iterator` | Итератор Vorbis-комментариев, сохраняющий позицию следующего комментария и оставшееся число комментариев. † |
+| `pCommentLengthOut` | `@drflac_uint32` | Принимает длину возвращённого комментария в байтах; завершающего нулевого байта у него нет. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -297,14 +297,14 @@ audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | — |
-| `onSeek` | `drflac_seek_proc` | — |
-| `onTell` | `drflac_tell_proc` | — |
+| `onRead` | `drflac_read_proc` | Обработчик чтения байтов закодированного потока; возвращает число фактически прочитанных байтов. † |
+| `onSeek` | `drflac_seek_proc` | Обработчик изменения позиции в исходном потоке, измеренной в байтах. † |
+| `onTell` | `drflac_tell_proc` | Обработчик, сообщающий текущую позицию в исходном потоке в байтах. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Принимает число каналов декодированного FLAC-звука. † |
+| `sampleRate` | `@uint` | Принимает частоту дискретизации декодированного звука в герцах. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Принимает число PCM-кадров в декодированном результате. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -336,14 +336,14 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | — |
-| `onSeek` | `drflac_seek_proc` | — |
-| `onTell` | `drflac_tell_proc` | — |
+| `onRead` | `drflac_read_proc` | Обработчик чтения байтов закодированного потока; возвращает число фактически прочитанных байтов. † |
+| `onSeek` | `drflac_seek_proc` | Обработчик изменения позиции в исходном потоке, измеренной в байтах. † |
+| `onTell` | `drflac_tell_proc` | Обработчик, сообщающий текущую позицию в исходном потоке в байтах. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Принимает число каналов декодированного FLAC-звука. † |
+| `sampleRate` | `@uint` | Принимает частоту дискретизации декодированного звука в герцах. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Принимает число PCM-кадров в декодированном результате. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@drflac_int16`.
 
@@ -375,14 +375,14 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | — |
-| `onSeek` | `drflac_seek_proc` | — |
-| `onTell` | `drflac_tell_proc` | — |
+| `onRead` | `drflac_read_proc` | Обработчик чтения байтов закодированного потока; возвращает число фактически прочитанных байтов. † |
+| `onSeek` | `drflac_seek_proc` | Обработчик изменения позиции в исходном потоке, измеренной в байтах. † |
+| `onTell` | `drflac_tell_proc` | Обработчик, сообщающий текущую позицию в исходном потоке в байтах. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Принимает число каналов декодированного FLAC-звука. † |
+| `sampleRate` | `@uint` | Принимает частоту дискретизации декодированного звука в герцах. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Принимает число PCM-кадров в декодированном результате. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@drflac_int32`.
 
@@ -474,10 +474,10 @@ audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Принимает число каналов декодированного FLAC-звука. † |
+| `sampleRate` | `@uint` | Принимает частоту дискретизации декодированного звука в герцах. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Принимает число PCM-кадров в декодированном результате. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -510,10 +510,10 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_chan
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Принимает число каналов декодированного FLAC-звука. † |
+| `sampleRate` | `@uint` | Принимает частоту дискретизации декодированного звука в герцах. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Принимает число PCM-кадров в декодированном результате. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@drflac_int16`.
 
@@ -546,10 +546,10 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_chan
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Принимает число каналов декодированного FLAC-звука. † |
+| `sampleRate` | `@uint` | Принимает частоту дискретизации декодированного звука в герцах. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Принимает число PCM-кадров в декодированном результате. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@drflac_int32`.
 
@@ -581,8 +581,8 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_s32(input_filename input_chan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFileName` | `const_wchar_t_ptr` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `pFileName` | `const_wchar_t_ptr` | Путь к закодированному звуковому файлу в виде строки из широких символов. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@drflac`.
 
@@ -601,8 +601,6 @@ audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_flac.h:1050](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1050)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_file_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1050)
 
@@ -672,10 +670,10 @@ audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFileName` | `const_wchar_t_ptr` | — |
-| `onMeta` | `drflac_meta_proc` | — |
+| `pFileName` | `const_wchar_t_ptr` | Путь к закодированному звуковому файлу в виде строки из широких символов. † |
+| `onMeta` | `drflac_meta_proc` | Обработчик записей метаданных, обнаруженных при открытии потока. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@drflac`.
 
@@ -759,12 +757,12 @@ audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCal
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Буфер памяти с закодированным аудиопотоком для декодирования. † |
 | `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Принимает число каналов декодированного FLAC-звука. † |
+| `sampleRate` | `@uint` | Принимает частоту дискретизации декодированного звука в герцах. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Принимает число PCM-кадров в декодированном результате. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -796,12 +794,12 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Буфер памяти с закодированным аудиопотоком для декодирования. † |
 | `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Принимает число каналов декодированного FLAC-звука. † |
+| `sampleRate` | `@uint` | Принимает частоту дискретизации декодированного звука в герцах. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Принимает число PCM-кадров в декодированном результате. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@drflac_int16`.
 
@@ -833,12 +831,12 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Буфер памяти с закодированным аудиопотоком для декодирования. † |
 | `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
-| `channels` | `@uint` | — |
-| `sampleRate` | `@uint` | — |
-| `totalPCMFrameCount` | `@drflac_uint64` | — |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `channels` | `@uint` | Принимает число каналов декодированного FLAC-звука. † |
+| `sampleRate` | `@uint` | Принимает частоту дискретизации декодированного звука в герцах. † |
+| `totalPCMFrameCount` | `@drflac_uint64` | Принимает число PCM-кадров в декодированном результате. † |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@drflac_int32`.
 
@@ -1072,13 +1070,13 @@ audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | — |
-| `onSeek` | `drflac_seek_proc` | — |
-| `onTell` | `drflac_tell_proc` | — |
-| `onMeta` | `drflac_meta_proc` | — |
-| `container` | `drflac_container` | — |
+| `onRead` | `drflac_read_proc` | Обработчик чтения байтов закодированного потока; возвращает число фактически прочитанных байтов. † |
+| `onSeek` | `drflac_seek_proc` | Обработчик изменения позиции в исходном потоке, измеренной в байтах. † |
+| `onTell` | `drflac_tell_proc` | Обработчик, сообщающий текущую позицию в исходном потоке в байтах. † |
+| `onMeta` | `drflac_meta_proc` | Обработчик записей метаданных, обнаруженных при открытии потока. † |
+| `container` | `drflac_container` | Ожидаемый контейнер FLAC-потока при открытии без полного заголовка: собственный FLAC или упаковка Ogg. † |
 | `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Обработчики выделения, изменения размера и освобождения памяти вместе с их контекстом приложения. † |
 
 **Тип результата LMX:** `@drflac`.
 
@@ -1308,9 +1306,9 @@ audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMajor` | `@drflac_uint32` | — |
-| `pMinor` | `@drflac_uint32` | — |
-| `pRevision` | `@drflac_uint32` | — |
+| `pMajor` | `@drflac_uint32` | Принимает основной номер в версии библиотеки. † |
+| `pMinor` | `@drflac_uint32` | Принимает дополнительный номер в версии библиотеки. † |
+| `pRevision` | `@drflac_uint32` | Принимает исправляющий номер в версии библиотеки. † |
 
 ```c
 DRFLAC_API void drflac_version ( drflac_uint32 * pMajor , drflac_uint32 * pMinor , drflac_uint32 * pRevision )
@@ -1327,8 +1325,6 @@ audio\dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_flac.h:215](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L215)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_version](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L215)
 

@@ -300,8 +300,8 @@ Source: [apr_allocator.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `@apr_allocator_t` | — |
-| `pool` | `@apr_pool_t` | — |
+| `allocator` | `@apr_allocator_t` | APR allocator managing reusable memory nodes for its owner pool. † |
+| `pool` | `@apr_pool_t` | APR memory pool that owns allocations and registered cleanup actions for this operation. † |
 
 ```c
 APR_DECLARE ( void ) apr_allocator_owner_set ( apr_allocator_t * allocator , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -1413,7 +1413,7 @@ Source: [apr_random.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `@int` | — |
+| `n` | `@int` | Receives the integer parsed from the input string after range validation. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `apr_status_t`.
@@ -1450,7 +1450,7 @@ Source: [apr_cstr.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `@apr_int64_t` | — |
+| `n` | `@apr_int64_t` | Receives the integer parsed from the input string after range validation. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `apr_status_t`.
@@ -1487,7 +1487,7 @@ Source: [apr_cstr.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `@uint` | — |
+| `n` | `@uint` | Receives the integer parsed from the input string after range validation. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `apr_status_t`.
@@ -1525,7 +1525,7 @@ Source: [apr_cstr.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `@apr_uint64_t` | — |
+| `n` | `@apr_uint64_t` | Receives the integer parsed from the input string after range validation. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `apr_status_t`.
@@ -1563,8 +1563,8 @@ Source: [apr_cstr.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `const_char_ptr` | — |
-| `str2` | `const_char_ptr` | — |
+| `str1` | `const_char_ptr` | One of the two strings compared without regard to letter case. † |
+| `str2` | `const_char_ptr` | One of the two strings compared without regard to letter case. † |
 
 **LMX result type:** `int`.
 
@@ -1602,9 +1602,9 @@ Source: [apr_cstr.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `const_char_ptr` | — |
-| `str2` | `const_char_ptr` | — |
-| `n` | `apr_size_t` | — |
+| `str1` | `const_char_ptr` | One of the two strings compared without regard to letter case. † |
+| `str2` | `const_char_ptr` | One of the two strings compared without regard to letter case. † |
+| `n` | `apr_size_t` | Maximum number of string bytes to compare. † |
 
 **LMX result type:** `int`.
 
@@ -1642,7 +1642,7 @@ Source: [apr_cstr.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `msg` | `const_char_ptr` | — |
+| `msg` | `const_char_ptr` | Text whose newline sequences are counted. † |
 
 **LMX result type:** `int`.
 
@@ -1677,7 +1677,7 @@ Source: [apr_cstr.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `list` | `@const_apr_array_header_t` | — |
+| `list` | `@const_apr_array_header_t` | Array of candidate strings or glob patterns against which the input is tested. † |
 
 **LMX result type:** `int`.
 
@@ -1712,7 +1712,7 @@ Source: [apr_cstr.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `list` | `@const_apr_array_header_t` | — |
+| `list` | `@const_apr_array_header_t` | Array of candidate strings or glob patterns against which the input is tested. † |
 
 **LMX result type:** `int`.
 
@@ -1747,7 +1747,7 @@ Source: [apr_cstr.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `prefix` | `const_char_ptr` | — |
+| `prefix` | `const_char_ptr` | String prefix to test and skip at the start of the input. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -1781,10 +1781,10 @@ Source: [apr_cstr.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_char_ptr` | — |
-| `sep_chars` | `const_char_ptr` | — |
-| `chop_whitespace` | `int` | — |
-| `pool` | `@apr_pool_t` | — |
+| `input` | `const_char_ptr` | Input text to split into string fields. † |
+| `sep_chars` | `const_char_ptr` | Set of separator characters that delimit the fields. † |
+| `chop_whitespace` | `int` | Whether leading and trailing whitespace is removed from each field. † |
+| `pool` | `@apr_pool_t` | APR memory pool that owns allocations and registered cleanup actions for this operation. † |
 
 **LMX result type:** `@apr_array_header_t`.
 
@@ -1829,11 +1829,11 @@ Source: [apr_cstr.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@apr_array_header_t` | — |
-| `input` | `const_char_ptr` | — |
-| `sep_chars` | `const_char_ptr` | — |
-| `chop_whitespace` | `int` | — |
-| `pool` | `@apr_pool_t` | — |
+| `array` | `@apr_array_header_t` | Existing APR string array to which the split fields are appended. † |
+| `input` | `const_char_ptr` | Input text to split into string fields. † |
+| `sep_chars` | `const_char_ptr` | Set of separator characters that delimit the fields. † |
+| `chop_whitespace` | `int` | Whether leading and trailing whitespace is removed from each field. † |
+| `pool` | `@apr_pool_t` | APR memory pool that owns allocations and registered cleanup actions for this operation. † |
 
 ```c
 APR_DECLARE ( void ) apr_cstr_split_append ( apr_array_header_t * array , const char * input , const char * sep_chars , int chop_whitespace , apr_pool_t * pool )
@@ -1865,11 +1865,11 @@ Source: [apr_cstr.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `@apr_int64_t` | — |
+| `n` | `@apr_int64_t` | Receives the integer parsed from the input string after range validation. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `minval` | `apr_int64_t` | — |
-| `maxval` | `apr_int64_t` | — |
-| `base` | `int` | — |
+| `minval` | `apr_int64_t` | Minimum permitted value of the parsed integer. † |
+| `maxval` | `apr_int64_t` | Maximum permitted value of the parsed integer. † |
+| `base` | `int` | Radix used to interpret the input integer text. † |
 
 **LMX result type:** `apr_status_t`.
 
@@ -1914,11 +1914,11 @@ Source: [apr_cstr.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `@apr_uint64_t` | — |
+| `n` | `@apr_uint64_t` | Receives the integer parsed from the input string after range validation. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `minval` | `apr_uint64_t` | — |
-| `maxval` | `apr_uint64_t` | — |
-| `base` | `int` | — |
+| `minval` | `apr_uint64_t` | Minimum permitted value of the parsed integer. † |
+| `maxval` | `apr_uint64_t` | Maximum permitted value of the parsed integer. † |
+| `base` | `int` | Radix used to interpret the input integer text. † |
 
 **LMX result type:** `apr_status_t`.
 
@@ -1966,8 +1966,8 @@ Source: [apr_cstr.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sep` | `const_char_ptr` | — |
-| `str` | `@@char` | — |
+| `sep` | `const_char_ptr` | Set of separator characters used to find successive tokens. † |
+| `str` | `@@char` | Address of the mutable text cursor, advanced as tokens are separated in place. † |
 
 **LMX result type:** `@char`.
 
@@ -3708,7 +3708,7 @@ Source: [apr_file_io.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@apr_file_t` | — |
+| `f` | `@apr_file_t` | Open APR file object holding its native handle, access flags, buffering and pool association. † |
 
 **LMX result type:** `apr_int32_t`.
 
@@ -6020,7 +6020,7 @@ Source: [apr_global_mutex.h:97](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@apr_global_mutex_t` | — |
+| `mutex` | `@apr_global_mutex_t` | APR process/global mutex object whose native lock or lock-file association is queried. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -6765,8 +6765,8 @@ Source: [apr_hash.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const_char_ptr` | — |
-| `klen` | `@apr_ssize_t` | — |
+| `key` | `const_char_ptr` | Key bytes from which the default APR hash is computed. † |
+| `klen` | `@apr_ssize_t` | Key length in bytes; APR_HASH_KEY_STRING requests string-length detection and is replaced with the detected length. † |
 
 **LMX result type:** `uint`.
 
@@ -7701,8 +7701,8 @@ Source: [apr_portable.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ospmutex` | `@apr_os_global_mutex_t` | — |
-| `pmutex` | `@apr_global_mutex_t` | — |
+| `ospmutex` | `@apr_os_global_mutex_t` | Receives the native OS representation of the APR global mutex. † |
+| `pmutex` | `@apr_global_mutex_t` | APR process/global mutex object whose native lock or lock-file association is queried. † |
 
 **LMX result type:** `apr_status_t`.
 
@@ -7721,8 +7721,6 @@ os\apr\os_global_mutex_get(input_ospmutex input_pmutex)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [apr_portable.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L219)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
@@ -8404,7 +8402,7 @@ Source: [apr_portable.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uuid_data` | `@uchar` | — |
+| `uuid_data` | `@uchar` | Destination for the 16-byte UUID obtained from the operating system. † |
 
 **LMX result type:** `apr_status_t`.
 
@@ -10045,8 +10043,8 @@ Source: [apr_pools.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abortfunc` | `apr_abortfunc_t` | — |
-| `pool` | `@apr_pool_t` | — |
+| `abortfunc` | `apr_abortfunc_t` | Callback invoked when allocation from the pool fails. † |
+| `pool` | `@apr_pool_t` | APR memory pool that owns allocations and registered cleanup actions for this operation. † |
 
 ```c
 APR_DECLARE ( void ) apr_pool_abort_set ( apr_abortfunc_t abortfunc , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 2 ) ) )
@@ -10588,7 +10586,7 @@ Source: [apr_pools.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newpool` | `@@apr_pool_t` | — |
+| `newpool` | `@@apr_pool_t` | Receives the newly created unmanaged APR pool. † |
 
 **LMX result type:** `apr_status_t`.
 
@@ -10607,8 +10605,6 @@ os\memory\apr\pool_create_unmanaged(input_newpool)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [apr_pools.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L333)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
@@ -11573,7 +11569,7 @@ Source: [apr_proc_mutex.h:102](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@apr_proc_mutex_t` | — |
+| `mutex` | `@apr_proc_mutex_t` | APR process/global mutex object whose native lock or lock-file association is queried. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -14980,7 +14976,7 @@ Source: [apr_network_io.h:763](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@char` | — |
+| `buf` | `@char` | Destination for the printable IP address of the socket address. † |
 | `buflen` | `apr_size_t` | Length or extent of the data referenced by `buf`. † |
 | `sockaddr` | `@apr_sockaddr_t` | The socket address to reference. |
 
@@ -19181,9 +19177,9 @@ Source: [waitio.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_void_ptr` | — |
-| `c` | `int` | — |
-| `n` | `size_t` | — |
+| `s` | `const_void_ptr` | Memory region to search for the requested byte. † |
+| `c` | `int` | Byte value to search for after conversion to unsigned char. † |
+| `n` | `size_t` | Number of bytes in the memory region to search. † |
 
 **LMX result type:** `@`.
 
@@ -19215,8 +19211,8 @@ Source: [apr_general.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_char_ptr` | — |
-| `b` | `const_char_ptr` | — |
+| `a` | `const_char_ptr` | One of the two strings compared without regard to letter case. † |
+| `b` | `const_char_ptr` | One of the two strings compared without regard to letter case. † |
 
 **LMX result type:** `int`.
 
@@ -19250,9 +19246,9 @@ Source: [apr_cpystrn.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_char_ptr` | — |
-| `b` | `const_char_ptr` | — |
-| `n` | `size_t` | — |
+| `a` | `const_char_ptr` | One of the two strings compared without regard to letter case. † |
+| `b` | `const_char_ptr` | One of the two strings compared without regard to letter case. † |
+| `n` | `size_t` | Maximum number of string bytes to compare. † |
 
 **LMX result type:** `int`.
 
@@ -19271,7 +19267,5 @@ os\apr\strncasecmp(input_a input_b input_n)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [apr_general.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L133)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)

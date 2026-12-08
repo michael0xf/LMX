@@ -376,10 +376,10 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `PCRE2_SPTR16` | Regular-expression pattern to compile or convert. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Pattern length in code units, or PCRE2_ZERO_TERMINATED for a zero-terminated pattern. † |
 | `arg3` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
-| `arg4` | `@int` | — |
-| `arg5` | `@size_t` | — |
+| `arg4` | `@int` | Receives the compilation error code when the pattern cannot be compiled. † |
+| `arg5` | `@size_t` | Receives the error position as a code-unit offset in the pattern. † |
 | `arg6` | `@pcre2_compile_context_16` | Settings used when compiling a regular-expression pattern. † |
 
 **LMX result type:** `@pcre2_code_16`.
@@ -411,10 +411,10 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `PCRE2_SPTR32` | Regular-expression pattern to compile or convert. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Pattern length in code units, or PCRE2_ZERO_TERMINATED for a zero-terminated pattern. † |
 | `arg3` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
-| `arg4` | `@int` | — |
-| `arg5` | `@size_t` | — |
+| `arg4` | `@int` | Receives the compilation error code when the pattern cannot be compiled. † |
+| `arg5` | `@size_t` | Receives the error position as a code-unit offset in the pattern. † |
 | `arg6` | `@pcre2_compile_context_32` | Settings used when compiling a regular-expression pattern. † |
 
 **LMX result type:** `@pcre2_code_32`.
@@ -446,10 +446,10 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `PCRE2_SPTR8` | Regular-expression pattern to compile or convert. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Pattern length in code units, or PCRE2_ZERO_TERMINATED for a zero-terminated pattern. † |
 | `arg3` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
-| `arg4` | `@int` | — |
-| `arg5` | `@size_t` | — |
+| `arg4` | `@int` | Receives the compilation error code when the pattern cannot be compiled. † |
+| `arg5` | `@size_t` | Receives the error position as a code-unit offset in the pattern. † |
 | `arg6` | `@pcre2_compile_context_8` | Settings used when compiling a regular-expression pattern. † |
 
 **LMX result type:** `@pcre2_code_8`.
@@ -744,8 +744,8 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | — |
-| `arg2` | `@` | — |
+| `arg1` | `uint32_t` | Selector identifying the library configuration or compiled-pattern property to query. † |
+| `arg2` | `@` | Destination whose pointed-to type must match the selected property. † |
 
 **LMX result type:** `int`.
 
@@ -763,9 +763,7 @@ text\regex\pcre2\pcre2_config_16(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_config.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_config.c#L71) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -777,8 +775,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | — |
-| `arg2` | `@` | — |
+| `arg1` | `uint32_t` | Selector identifying the library configuration or compiled-pattern property to query. † |
+| `arg2` | `@` | Destination whose pointed-to type must match the selected property. † |
 
 **LMX result type:** `int`.
 
@@ -796,9 +794,7 @@ text\regex\pcre2\pcre2_config_32(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_config.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_config.c#L71) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -810,8 +806,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | — |
-| `arg2` | `@` | — |
+| `arg1` | `uint32_t` | Selector identifying the library configuration or compiled-pattern property to query. † |
+| `arg2` | `@` | Destination whose pointed-to type must match the selected property. † |
 
 **LMX result type:** `int`.
 
@@ -829,9 +825,7 @@ text\regex\pcre2\pcre2_config_8(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_config.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_config.c#L71) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -843,7 +837,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_16` | — |
+| `arg1` | `@pcre2_convert_context_16` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
 
 **LMX result type:** `@pcre2_convert_context_16`.
 
@@ -861,9 +855,7 @@ text\regex\pcre2\pcre2_convert_context_copy_16(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_context.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L267) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -875,7 +867,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_32` | — |
+| `arg1` | `@pcre2_convert_context_32` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
 
 **LMX result type:** `@pcre2_convert_context_32`.
 
@@ -893,9 +885,7 @@ text\regex\pcre2\pcre2_convert_context_copy_32(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_context.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L267) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -907,7 +897,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_8` | — |
+| `arg1` | `@pcre2_convert_context_8` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
 
 **LMX result type:** `@pcre2_convert_context_8`.
 
@@ -925,9 +915,7 @@ text\regex\pcre2\pcre2_convert_context_copy_8(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_context.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L267) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1029,7 +1017,7 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_16` | — |
+| `arg1` | `@pcre2_convert_context_16` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
 
 ```c
 extern void pcre2_convert_context_free_16 ( pcre2_convert_context_16 * )
@@ -1045,9 +1033,7 @@ text\regex\pcre2\pcre2_convert_context_free_16(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_context.c:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L307) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1059,7 +1045,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_32` | — |
+| `arg1` | `@pcre2_convert_context_32` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
 
 ```c
 extern void pcre2_convert_context_free_32 ( pcre2_convert_context_32 * )
@@ -1075,9 +1061,7 @@ text\regex\pcre2\pcre2_convert_context_free_32(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_context.c:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L307) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1089,7 +1073,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_8` | — |
+| `arg1` | `@pcre2_convert_context_8` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
 
 ```c
 extern void pcre2_convert_context_free_8 ( pcre2_convert_context_8 * )
@@ -1105,9 +1089,7 @@ text\regex\pcre2\pcre2_convert_context_free_8(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_context.c:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L307) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1119,7 +1101,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@PCRE2_UCHAR16` | — |
+| `arg1` | `@PCRE2_UCHAR16` | Converted pattern buffer allocated by PCRE2 to release. † |
 
 ```c
 extern void pcre2_converted_pattern_free_16 ( PCRE2_UCHAR16 * )
@@ -1135,9 +1117,7 @@ text\regex\pcre2\pcre2_converted_pattern_free_16(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_convert.c:1253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_convert.c#L1253) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1149,7 +1129,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@PCRE2_UCHAR32` | — |
+| `arg1` | `@PCRE2_UCHAR32` | Converted pattern buffer allocated by PCRE2 to release. † |
 
 ```c
 extern void pcre2_converted_pattern_free_32 ( PCRE2_UCHAR32 * )
@@ -1165,9 +1145,7 @@ text\regex\pcre2\pcre2_converted_pattern_free_32(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_convert.c:1253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_convert.c#L1253) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1179,7 +1157,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@PCRE2_UCHAR8` | — |
+| `arg1` | `@PCRE2_UCHAR8` | Converted pattern buffer allocated by PCRE2 to release. † |
 
 ```c
 extern void pcre2_converted_pattern_free_8 ( PCRE2_UCHAR8 * )
@@ -1195,9 +1173,7 @@ text\regex\pcre2\pcre2_converted_pattern_free_8(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_convert.c:1253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_convert.c#L1253) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1211,13 +1187,13 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Compiled regular-expression pattern. † |
 | `arg2` | `PCRE2_SPTR16` | Text in which the regular-expression matcher searches. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Subject-text length in code units, or the supported zero-terminated-length sentinel. † |
+| `arg4` | `size_t` | Code-unit offset in the subject at which matching starts. † |
 | `arg5` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
 | `arg6` | `@pcre2_match_data_16` | Regular-expression match results, including captured-substring offsets. † |
 | `arg7` | `@pcre2_match_context_16` | Regular-expression matching settings, limits and callbacks. † |
-| `arg8` | `@int` | — |
-| `arg9` | `size_t` | — |
+| `arg8` | `@int` | Caller-provided integer workspace storing active DFA matching states. † |
+| `arg9` | `size_t` | Number of integer entries available in the DFA workspace. † |
 
 **LMX result type:** `int`.
 
@@ -1249,13 +1225,13 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Compiled regular-expression pattern. † |
 | `arg2` | `PCRE2_SPTR32` | Text in which the regular-expression matcher searches. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Subject-text length in code units, or the supported zero-terminated-length sentinel. † |
+| `arg4` | `size_t` | Code-unit offset in the subject at which matching starts. † |
 | `arg5` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
 | `arg6` | `@pcre2_match_data_32` | Regular-expression match results, including captured-substring offsets. † |
 | `arg7` | `@pcre2_match_context_32` | Regular-expression matching settings, limits and callbacks. † |
-| `arg8` | `@int` | — |
-| `arg9` | `size_t` | — |
+| `arg8` | `@int` | Caller-provided integer workspace storing active DFA matching states. † |
+| `arg9` | `size_t` | Number of integer entries available in the DFA workspace. † |
 
 **LMX result type:** `int`.
 
@@ -1287,13 +1263,13 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Compiled regular-expression pattern. † |
 | `arg2` | `PCRE2_SPTR8` | Text in which the regular-expression matcher searches. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Subject-text length in code units, or the supported zero-terminated-length sentinel. † |
+| `arg4` | `size_t` | Code-unit offset in the subject at which matching starts. † |
 | `arg5` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
 | `arg6` | `@pcre2_match_data_8` | Regular-expression match results, including captured-substring offsets. † |
 | `arg7` | `@pcre2_match_context_8` | Regular-expression matching settings, limits and callbacks. † |
-| `arg8` | `@int` | — |
-| `arg9` | `size_t` | — |
+| `arg8` | `@int` | Caller-provided integer workspace storing active DFA matching states. † |
+| `arg9` | `size_t` | Number of integer entries available in the DFA workspace. † |
 
 **LMX result type:** `int`.
 
@@ -1593,9 +1569,9 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `@PCRE2_UCHAR16` | — |
-| `arg3` | `size_t` | — |
+| `arg1` | `int` | PCRE2 error code to convert to explanatory text. † |
+| `arg2` | `@PCRE2_UCHAR16` | Destination for the error message in the selected code-unit width. † |
+| `arg3` | `size_t` | Capacity of the error-message buffer measured in code units. † |
 
 **LMX result type:** `int`.
 
@@ -1613,9 +1589,7 @@ text\regex\pcre2\pcre2_get_error_message_16(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_error.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_error.c#L333) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1627,9 +1601,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `@PCRE2_UCHAR32` | — |
-| `arg3` | `size_t` | — |
+| `arg1` | `int` | PCRE2 error code to convert to explanatory text. † |
+| `arg2` | `@PCRE2_UCHAR32` | Destination for the error message in the selected code-unit width. † |
+| `arg3` | `size_t` | Capacity of the error-message buffer measured in code units. † |
 
 **LMX result type:** `int`.
 
@@ -1647,9 +1621,7 @@ text\regex\pcre2\pcre2_get_error_message_32(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_error.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_error.c#L333) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -1661,9 +1633,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `@PCRE2_UCHAR8` | — |
-| `arg3` | `size_t` | — |
+| `arg1` | `int` | PCRE2 error code to convert to explanatory text. † |
+| `arg2` | `@PCRE2_UCHAR8` | Destination for the error message in the selected code-unit width. † |
+| `arg3` | `size_t` | Capacity of the error-message buffer measured in code units. † |
 
 **LMX result type:** `int`.
 
@@ -1681,9 +1653,7 @@ text\regex\pcre2\pcre2_get_error_message_8(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_error.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_error.c#L333) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -2236,7 +2206,7 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_code_16` | Compiled regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | JIT compilation options selecting complete or partial matching modes. † |
 
 **LMX result type:** `int`.
 
@@ -2254,7 +2224,7 @@ text\regex\pcre2\pcre2_jit_compile_16(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_jit_compile.c:14304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_jit_compile.c#L14304) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -2267,7 +2237,7 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_code_32` | Compiled regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | JIT compilation options selecting complete or partial matching modes. † |
 
 **LMX result type:** `int`.
 
@@ -2285,7 +2255,7 @@ text\regex\pcre2\pcre2_jit_compile_32(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_jit_compile.c:14304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_jit_compile.c#L14304) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -2298,7 +2268,7 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_code_8` | Compiled regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | JIT compilation options selecting complete or partial matching modes. † |
 
 **LMX result type:** `int`.
 
@@ -2316,7 +2286,7 @@ text\regex\pcre2\pcre2_jit_compile_8(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_jit_compile.c:14304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_jit_compile.c#L14304) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -2414,8 +2384,8 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Compiled regular-expression pattern. † |
 | `arg2` | `PCRE2_SPTR16` | Text in which the regular-expression matcher searches. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Subject-text length in code units, or the supported zero-terminated-length sentinel. † |
+| `arg4` | `size_t` | Code-unit offset in the subject at which matching starts. † |
 | `arg5` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
 | `arg6` | `@pcre2_match_data_16` | Regular-expression match results, including captured-substring offsets. † |
 | `arg7` | `@pcre2_match_context_16` | Regular-expression matching settings, limits and callbacks. † |
@@ -2450,8 +2420,8 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Compiled regular-expression pattern. † |
 | `arg2` | `PCRE2_SPTR32` | Text in which the regular-expression matcher searches. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Subject-text length in code units, or the supported zero-terminated-length sentinel. † |
+| `arg4` | `size_t` | Code-unit offset in the subject at which matching starts. † |
 | `arg5` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
 | `arg6` | `@pcre2_match_data_32` | Regular-expression match results, including captured-substring offsets. † |
 | `arg7` | `@pcre2_match_context_32` | Regular-expression matching settings, limits and callbacks. † |
@@ -2486,8 +2456,8 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Compiled regular-expression pattern. † |
 | `arg2` | `PCRE2_SPTR8` | Text in which the regular-expression matcher searches. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Subject-text length in code units, or the supported zero-terminated-length sentinel. † |
+| `arg4` | `size_t` | Code-unit offset in the subject at which matching starts. † |
 | `arg5` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
 | `arg6` | `@pcre2_match_data_8` | Regular-expression match results, including captured-substring offsets. † |
 | `arg7` | `@pcre2_match_context_8` | Regular-expression matching settings, limits and callbacks. † |
@@ -2969,8 +2939,8 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Compiled regular-expression pattern. † |
 | `arg2` | `PCRE2_SPTR16` | Text in which the regular-expression matcher searches. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Subject-text length in code units, or the supported zero-terminated-length sentinel. † |
+| `arg4` | `size_t` | Code-unit offset in the subject at which matching starts. † |
 | `arg5` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
 | `arg6` | `@pcre2_match_data_16` | Regular-expression match results, including captured-substring offsets. † |
 | `arg7` | `@pcre2_match_context_16` | Regular-expression matching settings, limits and callbacks. † |
@@ -3005,8 +2975,8 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Compiled regular-expression pattern. † |
 | `arg2` | `PCRE2_SPTR32` | Text in which the regular-expression matcher searches. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Subject-text length in code units, or the supported zero-terminated-length sentinel. † |
+| `arg4` | `size_t` | Code-unit offset in the subject at which matching starts. † |
 | `arg5` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
 | `arg6` | `@pcre2_match_data_32` | Regular-expression match results, including captured-substring offsets. † |
 | `arg7` | `@pcre2_match_context_32` | Regular-expression matching settings, limits and callbacks. † |
@@ -3041,8 +3011,8 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Compiled regular-expression pattern. † |
 | `arg2` | `PCRE2_SPTR8` | Text in which the regular-expression matcher searches. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
+| `arg3` | `size_t` | Subject-text length in code units, or the supported zero-terminated-length sentinel. † |
+| `arg4` | `size_t` | Code-unit offset in the subject at which matching starts. † |
 | `arg5` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
 | `arg6` | `@pcre2_match_data_8` | Regular-expression match results, including captured-substring offsets. † |
 | `arg7` | `@pcre2_match_context_8` | Regular-expression matching settings, limits and callbacks. † |
@@ -3610,8 +3580,8 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `@size_t` | — |
-| `arg3` | `@uint32_t` | — |
+| `arg2` | `@size_t` | In/out subject offset adjusted for the next non-overlapping match. † |
+| `arg3` | `@uint32_t` | In/out matching options adjusted to handle continuation after the previous match. † |
 
 **LMX result type:** `int`.
 
@@ -3642,8 +3612,8 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `@size_t` | — |
-| `arg3` | `@uint32_t` | — |
+| `arg2` | `@size_t` | In/out subject offset adjusted for the next non-overlapping match. † |
+| `arg3` | `@uint32_t` | In/out matching options adjusted to handle continuation after the previous match. † |
 
 **LMX result type:** `int`.
 
@@ -3674,8 +3644,8 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `@size_t` | — |
-| `arg3` | `@uint32_t` | — |
+| `arg2` | `@size_t` | In/out subject offset adjusted for the next non-overlapping match. † |
+| `arg3` | `@uint32_t` | In/out matching options adjusted to handle continuation after the previous match. † |
 
 **LMX result type:** `int`.
 
@@ -3706,11 +3676,11 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `PCRE2_SPTR16` | Regular-expression pattern to compile or convert. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Input pattern length in code units. † |
 | `arg3` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
-| `arg4` | `@@PCRE2_UCHAR16` | — |
-| `arg5` | `@size_t` | — |
-| `arg6` | `@pcre2_convert_context_16` | — |
+| `arg4` | `@@PCRE2_UCHAR16` | In/out pointer selecting a supplied buffer or receiving the allocated converted pattern. † |
+| `arg5` | `@size_t` | In/out buffer capacity and resulting converted-pattern length in code units. † |
+| `arg6` | `@pcre2_convert_context_16` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
 
 **LMX result type:** `int`.
 
@@ -3741,11 +3711,11 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `PCRE2_SPTR32` | Regular-expression pattern to compile or convert. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Input pattern length in code units. † |
 | `arg3` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
-| `arg4` | `@@PCRE2_UCHAR32` | — |
-| `arg5` | `@size_t` | — |
-| `arg6` | `@pcre2_convert_context_32` | — |
+| `arg4` | `@@PCRE2_UCHAR32` | In/out pointer selecting a supplied buffer or receiving the allocated converted pattern. † |
+| `arg5` | `@size_t` | In/out buffer capacity and resulting converted-pattern length in code units. † |
+| `arg6` | `@pcre2_convert_context_32` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
 
 **LMX result type:** `int`.
 
@@ -3776,11 +3746,11 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `PCRE2_SPTR8` | Regular-expression pattern to compile or convert. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Input pattern length in code units. † |
 | `arg3` | `uint32_t` | Option flags configuring the selected PCRE2 operation. † |
-| `arg4` | `@@PCRE2_UCHAR8` | — |
-| `arg5` | `@size_t` | — |
-| `arg6` | `@pcre2_convert_context_8` | — |
+| `arg4` | `@@PCRE2_UCHAR8` | In/out pointer selecting a supplied buffer or receiving the allocated converted pattern. † |
+| `arg5` | `@size_t` | In/out buffer capacity and resulting converted-pattern length in code units. † |
+| `arg6` | `@pcre2_convert_context_8` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
 
 **LMX result type:** `int`.
 
@@ -3811,8 +3781,8 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Compiled regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@` | — |
+| `arg2` | `uint32_t` | Selector identifying the library configuration or compiled-pattern property to query. † |
+| `arg3` | `@` | Destination whose pointed-to type must match the selected property. † |
 
 **LMX result type:** `int`.
 
@@ -3843,8 +3813,8 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Compiled regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@` | — |
+| `arg2` | `uint32_t` | Selector identifying the library configuration or compiled-pattern property to query. † |
+| `arg3` | `@` | Destination whose pointed-to type must match the selected property. † |
 
 **LMX result type:** `int`.
 
@@ -3875,8 +3845,8 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Compiled regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@` | — |
+| `arg2` | `uint32_t` | Selector identifying the library configuration or compiled-pattern property to query. † |
+| `arg3` | `@` | Destination whose pointed-to type must match the selected property. † |
 
 **LMX result type:** `int`.
 
@@ -3946,9 +3916,9 @@ Source: [pcre2posix.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `@const_regex_t` | — |
-| `arg3` | `@char` | — |
+| `arg1` | `int` | POSIX regular-expression error code to format as text. † |
+| `arg2` | `@const_regex_t` | POSIX regular-expression object retaining the compiled pattern and error metadata. † |
+| `arg3` | `@char` | Destination for the zero-terminated error message. † |
 | `arg4` | `size_t` | Length or extent of the data referenced by `errbuf`. † |
 
 **LMX result type:** `size_t_PCRE2_CALL_CONVENTION`.
@@ -3981,11 +3951,11 @@ Source: [pcre2posix.c:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_regex_t` | — |
+| `arg1` | `@const_regex_t` | POSIX regular-expression object retaining the compiled pattern and error metadata. † |
 | `arg2` | `const_char_ptr` | Character data processed by this text operation. † |
-| `arg3` | `size_t` | — |
-| `arg4` | `@regmatch_t` | — |
-| `arg5` | `int` | — |
+| `arg3` | `size_t` | Number of match-range entries available in pmatch. † |
+| `arg4` | `@regmatch_t` | Output array of subject offsets for the whole match and captured subexpressions. † |
+| `arg5` | `int` | POSIX execution flags controlling boundary and matching behaviour. † |
 
 **LMX result type:** `int_PCRE2_CALL_CONVENTION`.
 
@@ -4015,7 +3985,7 @@ Source: [pcre2posix.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@regex_t` | — |
+| `arg1` | `@regex_t` | POSIX regular-expression object retaining the compiled pattern and error metadata. † |
 
 **LMX result type:** `void_PCRE2_CALL_CONVENTION`.
 
@@ -4035,7 +4005,7 @@ text\regex\pcre2\pcre2_regfree(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2posix.c:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.c#L250) · [pcre2posix.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.h#L163)
+Source: [pcre2posix.c:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.c#L250) · [pcre2posix.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.h#L163) · [pcre2posix.c:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.c#L255)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4048,8 +4018,8 @@ Source: [pcre2posix.c:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@@pcre2_code_16` | Compiled regular-expression pattern. † |
-| `arg2` | `int32_t` | — |
-| `arg3` | `const_uint8_t_ptr` | — |
+| `arg2` | `int32_t` | Number of compiled pattern objects to restore or serialize. † |
+| `arg3` | `const_uint8_t_ptr` | Serialized PCRE2 pattern data to decode or inspect. † |
 | `arg4` | `@pcre2_general_context_16` | PCRE2 memory-allocation context shared by pattern and matching objects. † |
 
 **LMX result type:** `int32_t`.
@@ -4081,8 +4051,8 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@@pcre2_code_32` | Compiled regular-expression pattern. † |
-| `arg2` | `int32_t` | — |
-| `arg3` | `const_uint8_t_ptr` | — |
+| `arg2` | `int32_t` | Number of compiled pattern objects to restore or serialize. † |
+| `arg3` | `const_uint8_t_ptr` | Serialized PCRE2 pattern data to decode or inspect. † |
 | `arg4` | `@pcre2_general_context_32` | PCRE2 memory-allocation context shared by pattern and matching objects. † |
 
 **LMX result type:** `int32_t`.
@@ -4114,8 +4084,8 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@@pcre2_code_8` | Compiled regular-expression pattern. † |
-| `arg2` | `int32_t` | — |
-| `arg3` | `const_uint8_t_ptr` | — |
+| `arg2` | `int32_t` | Number of compiled pattern objects to restore or serialize. † |
+| `arg3` | `const_uint8_t_ptr` | Serialized PCRE2 pattern data to decode or inspect. † |
 | `arg4` | `@pcre2_general_context_8` | PCRE2 memory-allocation context shared by pattern and matching objects. † |
 
 **LMX result type:** `int32_t`.
@@ -4147,9 +4117,9 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@@const_pcre2_code_16` | Compiled regular-expression pattern. † |
-| `arg2` | `int32_t` | — |
-| `arg3` | `@@uint8_t` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `int32_t` | Number of compiled pattern objects to restore or serialize. † |
+| `arg3` | `@@uint8_t` | Receives the allocated serialized-pattern byte buffer. † |
+| `arg4` | `@size_t` | Receives the serialized buffer length in bytes. † |
 | `arg5` | `@pcre2_general_context_16` | PCRE2 memory-allocation context shared by pattern and matching objects. † |
 
 **LMX result type:** `int32_t`.
@@ -4168,7 +4138,7 @@ text\regex\pcre2\pcre2_serialize_encode_16(input_arg1 input_arg2 input_arg3 inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_serialize.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L70) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4181,9 +4151,9 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@@const_pcre2_code_32` | Compiled regular-expression pattern. † |
-| `arg2` | `int32_t` | — |
-| `arg3` | `@@uint8_t` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `int32_t` | Number of compiled pattern objects to restore or serialize. † |
+| `arg3` | `@@uint8_t` | Receives the allocated serialized-pattern byte buffer. † |
+| `arg4` | `@size_t` | Receives the serialized buffer length in bytes. † |
 | `arg5` | `@pcre2_general_context_32` | PCRE2 memory-allocation context shared by pattern and matching objects. † |
 
 **LMX result type:** `int32_t`.
@@ -4202,7 +4172,7 @@ text\regex\pcre2\pcre2_serialize_encode_32(input_arg1 input_arg2 input_arg3 inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_serialize.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L70) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4215,9 +4185,9 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@@const_pcre2_code_8` | Compiled regular-expression pattern. † |
-| `arg2` | `int32_t` | — |
-| `arg3` | `@@uint8_t` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `int32_t` | Number of compiled pattern objects to restore or serialize. † |
+| `arg3` | `@@uint8_t` | Receives the allocated serialized-pattern byte buffer. † |
+| `arg4` | `@size_t` | Receives the serialized buffer length in bytes. † |
 | `arg5` | `@pcre2_general_context_8` | PCRE2 memory-allocation context shared by pattern and matching objects. † |
 
 **LMX result type:** `int32_t`.
@@ -4236,7 +4206,7 @@ text\regex\pcre2\pcre2_serialize_encode_8(input_arg1 input_arg2 input_arg3 input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_serialize.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L70) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4248,7 +4218,7 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@uint8_t` | — |
+| `arg1` | `@uint8_t` | Serialized-pattern buffer allocated by PCRE2 to release. † |
 
 ```c
 extern void pcre2_serialize_free_16 ( uint8_t * )
@@ -4264,9 +4234,7 @@ text\regex\pcre2\pcre2_serialize_free_16(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_serialize.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L286) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4278,7 +4246,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@uint8_t` | — |
+| `arg1` | `@uint8_t` | Serialized-pattern buffer allocated by PCRE2 to release. † |
 
 ```c
 extern void pcre2_serialize_free_32 ( uint8_t * )
@@ -4294,9 +4262,7 @@ text\regex\pcre2\pcre2_serialize_free_32(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_serialize.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L286) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4308,7 +4274,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@uint8_t` | — |
+| `arg1` | `@uint8_t` | Serialized-pattern buffer allocated by PCRE2 to release. † |
 
 ```c
 extern void pcre2_serialize_free_8 ( uint8_t * )
@@ -4324,9 +4290,7 @@ text\regex\pcre2\pcre2_serialize_free_8(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_serialize.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L286) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4338,7 +4302,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_uint8_t_ptr` | — |
+| `arg1` | `const_uint8_t_ptr` | Serialized PCRE2 pattern data to decode or inspect. † |
 
 **LMX result type:** `int32_t`.
 
@@ -4356,9 +4320,7 @@ text\regex\pcre2\pcre2_serialize_get_number_of_codes_16(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_serialize.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L268) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4370,7 +4332,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_uint8_t_ptr` | — |
+| `arg1` | `const_uint8_t_ptr` | Serialized PCRE2 pattern data to decode or inspect. † |
 
 **LMX result type:** `int32_t`.
 
@@ -4388,9 +4350,7 @@ text\regex\pcre2\pcre2_serialize_get_number_of_codes_32(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_serialize.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L268) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4402,7 +4362,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_uint8_t_ptr` | — |
+| `arg1` | `const_uint8_t_ptr` | Serialized PCRE2 pattern data to decode or inspect. † |
 
 **LMX result type:** `int32_t`.
 
@@ -4420,9 +4380,7 @@ text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_serialize.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_serialize.c#L268) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -4435,7 +4393,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_16` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Backslash-R newline convention: Unicode line endings or the restricted CR/LF set. † |
 
 **LMX result type:** `int`.
 
@@ -4466,7 +4424,7 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_32` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Backslash-R newline convention: Unicode line endings or the restricted CR/LF set. † |
 
 **LMX result type:** `int`.
 
@@ -4497,7 +4455,7 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_8` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Backslash-R newline convention: Unicode line endings or the restricted CR/LF set. † |
 
 **LMX result type:** `int`.
 
@@ -4998,8 +4956,8 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_16` | — |
-| `arg2` | `uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_16` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
+| `arg2` | `uint32_t` | Character used to escape glob metacharacters during conversion. † |
 
 **LMX result type:** `int`.
 
@@ -5017,9 +4975,7 @@ text\regex\pcre2\pcre2_set_glob_escape_16(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_context.c:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L548) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -5031,8 +4987,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_32` | — |
-| `arg2` | `uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_32` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
+| `arg2` | `uint32_t` | Character used to escape glob metacharacters during conversion. † |
 
 **LMX result type:** `int`.
 
@@ -5050,9 +5006,7 @@ text\regex\pcre2\pcre2_set_glob_escape_32(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_context.c:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L548) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -5064,8 +5018,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_8` | — |
-| `arg2` | `uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_8` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
+| `arg2` | `uint32_t` | Character used to escape glob metacharacters during conversion. † |
 
 **LMX result type:** `int`.
 
@@ -5083,9 +5037,7 @@ text\regex\pcre2\pcre2_set_glob_escape_8(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_context.c:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L548) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -5097,8 +5049,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_16` | — |
-| `arg2` | `uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_16` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
+| `arg2` | `uint32_t` | Path-separator character recognized during glob conversion. † |
 
 **LMX result type:** `int`.
 
@@ -5116,9 +5068,7 @@ text\regex\pcre2\pcre2_set_glob_separator_16(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_context.c:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L529) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -5130,8 +5080,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_32` | — |
-| `arg2` | `uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_32` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
+| `arg2` | `uint32_t` | Path-separator character recognized during glob conversion. † |
 
 **LMX result type:** `int`.
 
@@ -5149,9 +5099,7 @@ text\regex\pcre2\pcre2_set_glob_separator_32(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_context.c:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L529) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -5163,8 +5111,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@pcre2_convert_context_8` | — |
-| `arg2` | `uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_8` | Pattern-conversion context retaining allocation callbacks, glob escaping and path-separator rules. † |
+| `arg2` | `uint32_t` | Path-separator character recognized during glob conversion. † |
 
 **LMX result type:** `int`.
 
@@ -5182,9 +5130,7 @@ text\regex\pcre2\pcre2_set_glob_separator_8(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_context.c:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_context.c#L529) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -5383,7 +5329,7 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_16` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Maximum permitted size of the compiled-pattern allocation in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -5414,7 +5360,7 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_32` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Maximum permitted size of the compiled-pattern allocation in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -5445,7 +5391,7 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_8` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Maximum permitted size of the compiled-pattern allocation in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -5476,7 +5422,7 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_16` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Maximum permitted input-pattern length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -5507,7 +5453,7 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_32` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Maximum permitted input-pattern length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -5538,7 +5484,7 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_8` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Maximum permitted input-pattern length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -5569,7 +5515,7 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_16` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Maximum character length allowed for variable-length lookbehind assertions. † |
 
 **LMX result type:** `int`.
 
@@ -5600,7 +5546,7 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_32` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Maximum character length allowed for variable-length lookbehind assertions. † |
 
 **LMX result type:** `int`.
 
@@ -5631,7 +5577,7 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_8` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Maximum character length allowed for variable-length lookbehind assertions. † |
 
 **LMX result type:** `int`.
 
@@ -5662,7 +5608,7 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_16` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Newline convention used when compiling the pattern. † |
 
 **LMX result type:** `int`.
 
@@ -5693,7 +5639,7 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_32` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Newline convention used when compiling the pattern. † |
 
 **LMX result type:** `int`.
 
@@ -5724,7 +5670,7 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_8` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Newline convention used when compiling the pattern. † |
 
 **LMX result type:** `int`.
 
@@ -5755,7 +5701,7 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_16` | Regular-expression matching settings, limits and callbacks. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Maximum subject offset at which an unanchored match may begin. † |
 
 **LMX result type:** `int`.
 
@@ -5786,7 +5732,7 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_32` | Regular-expression matching settings, limits and callbacks. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Maximum subject offset at which an unanchored match may begin. † |
 
 **LMX result type:** `int`.
 
@@ -5817,7 +5763,7 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_8` | Regular-expression matching settings, limits and callbacks. † |
-| `arg2` | `size_t` | — |
+| `arg2` | `size_t` | Maximum subject offset at which an unanchored match may begin. † |
 
 **LMX result type:** `int`.
 
@@ -5848,7 +5794,7 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_16` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Optimization directive enabling or disabling the selected compile-time optimization. † |
 
 **LMX result type:** `int`.
 
@@ -5879,7 +5825,7 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_32` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Optimization directive enabling or disabling the selected compile-time optimization. † |
 
 **LMX result type:** `int`.
 
@@ -5910,7 +5856,7 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_compile_context_8` | Settings used when compiling a regular-expression pattern. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Optimization directive enabling or disabling the selected compile-time optimization. † |
 
 **LMX result type:** `int`.
 
@@ -6034,7 +5980,7 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_16` | Regular-expression matching settings, limits and callbacks. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Matching-depth limit configured through the legacy recursion-limit interface. † |
 
 **LMX result type:** `int`.
 
@@ -6065,7 +6011,7 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_32` | Regular-expression matching settings, limits and callbacks. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Matching-depth limit configured through the legacy recursion-limit interface. † |
 
 **LMX result type:** `int`.
 
@@ -6096,7 +6042,7 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_8` | Regular-expression matching settings, limits and callbacks. † |
-| `arg2` | `uint32_t` | — |
+| `arg2` | `uint32_t` | Matching-depth limit configured through the legacy recursion-limit interface. † |
 
 **LMX result type:** `int`.
 
@@ -6322,8 +6268,8 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_16` | Regular-expression matching settings, limits and callbacks. † |
-| `arg2` | `pcre2_set_substitute_case_callout_16_arg2_callback` | — |
-| `arg3` | `@` | — |
+| `arg2` | `pcre2_set_substitute_case_callout_16_arg2_callback` | Callback performing case conversion of replacement text during substitution. † |
+| `arg3` | `@` | Application context passed to the substitution case-conversion callback. † |
 
 **LMX result type:** `int`.
 
@@ -6354,8 +6300,8 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_32` | Regular-expression matching settings, limits and callbacks. † |
-| `arg2` | `pcre2_set_substitute_case_callout_32_arg2_callback` | — |
-| `arg3` | `@` | — |
+| `arg2` | `pcre2_set_substitute_case_callout_32_arg2_callback` | Callback performing case conversion of replacement text during substitution. † |
+| `arg3` | `@` | Application context passed to the substitution case-conversion callback. † |
 
 **LMX result type:** `int`.
 
@@ -6386,8 +6332,8 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_context_8` | Regular-expression matching settings, limits and callbacks. † |
-| `arg2` | `pcre2_set_substitute_case_callout_8_arg2_callback` | — |
-| `arg3` | `@` | — |
+| `arg2` | `pcre2_set_substitute_case_callout_8_arg2_callback` | Callback performing case conversion of replacement text during substitution. † |
+| `arg3` | `@` | Application context passed to the substitution case-conversion callback. † |
 
 **LMX result type:** `int`.
 
@@ -6418,16 +6364,16 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Compiled regular-expression pattern. † |
-| `arg2` | `PCRE2_SPTR16` | — |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
-| `arg5` | `uint32_t` | — |
+| `arg2` | `PCRE2_SPTR16` | Original subject text in which matches are replaced. † |
+| `arg3` | `size_t` | Subject length in code units, or PCRE2_ZERO_TERMINATED. † |
+| `arg4` | `size_t` | Starting match-search offset in subject code units. † |
+| `arg5` | `uint32_t` | Matching and substitution flags selecting global replacement and replacement-text interpretation. † |
 | `arg6` | `@pcre2_match_data_16` | Regular-expression match results, including captured-substring offsets. † |
 | `arg7` | `@pcre2_match_context_16` | Regular-expression matching settings, limits and callbacks. † |
-| `arg8` | `PCRE2_SPTR16` | — |
-| `arg9` | `size_t` | — |
-| `arg10` | `@PCRE2_UCHAR16` | — |
-| `arg11` | `@size_t` | — |
+| `arg8` | `PCRE2_SPTR16` | Replacement template containing literal text and supported capture references. † |
+| `arg9` | `size_t` | Replacement-template length in code units, or PCRE2_ZERO_TERMINATED. † |
+| `arg10` | `@PCRE2_UCHAR16` | Destination for the text produced by substitution. † |
+| `arg11` | `@size_t` | In/out output-buffer capacity and resulting text length, measured in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6445,7 +6391,7 @@ text\regex\pcre2\pcre2_substitute_16(input_arg1 input_arg2 input_arg3 input_arg4
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_substitute.c:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substitute.c#L743) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -6458,16 +6404,16 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Compiled regular-expression pattern. † |
-| `arg2` | `PCRE2_SPTR32` | — |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
-| `arg5` | `uint32_t` | — |
+| `arg2` | `PCRE2_SPTR32` | Original subject text in which matches are replaced. † |
+| `arg3` | `size_t` | Subject length in code units, or PCRE2_ZERO_TERMINATED. † |
+| `arg4` | `size_t` | Starting match-search offset in subject code units. † |
+| `arg5` | `uint32_t` | Matching and substitution flags selecting global replacement and replacement-text interpretation. † |
 | `arg6` | `@pcre2_match_data_32` | Regular-expression match results, including captured-substring offsets. † |
 | `arg7` | `@pcre2_match_context_32` | Regular-expression matching settings, limits and callbacks. † |
-| `arg8` | `PCRE2_SPTR32` | — |
-| `arg9` | `size_t` | — |
-| `arg10` | `@PCRE2_UCHAR32` | — |
-| `arg11` | `@size_t` | — |
+| `arg8` | `PCRE2_SPTR32` | Replacement template containing literal text and supported capture references. † |
+| `arg9` | `size_t` | Replacement-template length in code units, or PCRE2_ZERO_TERMINATED. † |
+| `arg10` | `@PCRE2_UCHAR32` | Destination for the text produced by substitution. † |
+| `arg11` | `@size_t` | In/out output-buffer capacity and resulting text length, measured in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6485,7 +6431,7 @@ text\regex\pcre2\pcre2_substitute_32(input_arg1 input_arg2 input_arg3 input_arg4
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_substitute.c:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substitute.c#L743) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -6498,16 +6444,16 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Compiled regular-expression pattern. † |
-| `arg2` | `PCRE2_SPTR8` | — |
-| `arg3` | `size_t` | — |
-| `arg4` | `size_t` | — |
-| `arg5` | `uint32_t` | — |
+| `arg2` | `PCRE2_SPTR8` | Original subject text in which matches are replaced. † |
+| `arg3` | `size_t` | Subject length in code units, or PCRE2_ZERO_TERMINATED. † |
+| `arg4` | `size_t` | Starting match-search offset in subject code units. † |
+| `arg5` | `uint32_t` | Matching and substitution flags selecting global replacement and replacement-text interpretation. † |
 | `arg6` | `@pcre2_match_data_8` | Regular-expression match results, including captured-substring offsets. † |
 | `arg7` | `@pcre2_match_context_8` | Regular-expression matching settings, limits and callbacks. † |
-| `arg8` | `PCRE2_SPTR8` | — |
-| `arg9` | `size_t` | — |
-| `arg10` | `@PCRE2_UCHAR8` | — |
-| `arg11` | `@size_t` | — |
+| `arg8` | `PCRE2_SPTR8` | Replacement template containing literal text and supported capture references. † |
+| `arg9` | `size_t` | Replacement-template length in code units, or PCRE2_ZERO_TERMINATED. † |
+| `arg10` | `@PCRE2_UCHAR8` | Destination for the text produced by substitution. † |
+| `arg11` | `@size_t` | In/out output-buffer capacity and resulting text length, measured in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6525,7 +6471,7 @@ text\regex\pcre2\pcre2_substitute_8(input_arg1 input_arg2 input_arg3 input_arg4 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_substitute.c:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substitute.c#L743) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -6538,9 +6484,9 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `PCRE2_SPTR16` | — |
-| `arg3` | `@PCRE2_UCHAR16` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR16` | Name of the captured group to locate in the pattern or match result. † |
+| `arg3` | `@PCRE2_UCHAR16` | Caller-provided destination for the captured substring and terminating zero. † |
+| `arg4` | `@size_t` | In/out destination capacity and copied substring length, measured in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6571,9 +6517,9 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `PCRE2_SPTR32` | — |
-| `arg3` | `@PCRE2_UCHAR32` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR32` | Name of the captured group to locate in the pattern or match result. † |
+| `arg3` | `@PCRE2_UCHAR32` | Caller-provided destination for the captured substring and terminating zero. † |
+| `arg4` | `@size_t` | In/out destination capacity and copied substring length, measured in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6604,9 +6550,9 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `PCRE2_SPTR8` | — |
-| `arg3` | `@PCRE2_UCHAR8` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR8` | Name of the captured group to locate in the pattern or match result. † |
+| `arg3` | `@PCRE2_UCHAR8` | Caller-provided destination for the captured substring and terminating zero. † |
+| `arg4` | `@size_t` | In/out destination capacity and copied substring length, measured in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6637,9 +6583,9 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@PCRE2_UCHAR16` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `uint32_t` | Capture-group number, with zero selecting the complete match. † |
+| `arg3` | `@PCRE2_UCHAR16` | Caller-provided destination for the captured substring and terminating zero. † |
+| `arg4` | `@size_t` | In/out destination capacity and copied substring length, measured in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6670,9 +6616,9 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@PCRE2_UCHAR32` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `uint32_t` | Capture-group number, with zero selecting the complete match. † |
+| `arg3` | `@PCRE2_UCHAR32` | Caller-provided destination for the captured substring and terminating zero. † |
+| `arg4` | `@size_t` | In/out destination capacity and copied substring length, measured in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6703,9 +6649,9 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@PCRE2_UCHAR8` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `uint32_t` | Capture-group number, with zero selecting the complete match. † |
+| `arg3` | `@PCRE2_UCHAR8` | Caller-provided destination for the captured substring and terminating zero. † |
+| `arg4` | `@size_t` | In/out destination capacity and copied substring length, measured in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6735,7 +6681,7 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@PCRE2_UCHAR16` | — |
+| `arg1` | `@PCRE2_UCHAR16` | Captured-substring buffer allocated by PCRE2 to release. † |
 
 ```c
 extern void pcre2_substring_free_16 ( PCRE2_UCHAR16 * )
@@ -6751,9 +6697,7 @@ text\regex\pcre2\pcre2_substring_free_16(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_substring.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substring.c#L238) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -6765,7 +6709,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@PCRE2_UCHAR32` | — |
+| `arg1` | `@PCRE2_UCHAR32` | Captured-substring buffer allocated by PCRE2 to release. † |
 
 ```c
 extern void pcre2_substring_free_32 ( PCRE2_UCHAR32 * )
@@ -6781,9 +6725,7 @@ text\regex\pcre2\pcre2_substring_free_32(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_substring.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substring.c#L238) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -6795,7 +6737,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@PCRE2_UCHAR8` | — |
+| `arg1` | `@PCRE2_UCHAR8` | Captured-substring buffer allocated by PCRE2 to release. † |
 
 ```c
 extern void pcre2_substring_free_8 ( PCRE2_UCHAR8 * )
@@ -6811,9 +6753,7 @@ text\regex\pcre2\pcre2_substring_free_8(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_substring.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substring.c#L238) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -6826,9 +6766,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `PCRE2_SPTR16` | — |
-| `arg3` | `@@PCRE2_UCHAR16` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR16` | Name of the captured group to locate in the pattern or match result. † |
+| `arg3` | `@@PCRE2_UCHAR16` | Receives an allocated copy of the captured substring. † |
+| `arg4` | `@size_t` | Receives the captured substring length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6859,9 +6799,9 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `PCRE2_SPTR32` | — |
-| `arg3` | `@@PCRE2_UCHAR32` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR32` | Name of the captured group to locate in the pattern or match result. † |
+| `arg3` | `@@PCRE2_UCHAR32` | Receives an allocated copy of the captured substring. † |
+| `arg4` | `@size_t` | Receives the captured substring length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6892,9 +6832,9 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `PCRE2_SPTR8` | — |
-| `arg3` | `@@PCRE2_UCHAR8` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR8` | Name of the captured group to locate in the pattern or match result. † |
+| `arg3` | `@@PCRE2_UCHAR8` | Receives an allocated copy of the captured substring. † |
+| `arg4` | `@size_t` | Receives the captured substring length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6925,9 +6865,9 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@@PCRE2_UCHAR16` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `uint32_t` | Capture-group number, with zero selecting the complete match. † |
+| `arg3` | `@@PCRE2_UCHAR16` | Receives an allocated copy of the captured substring. † |
+| `arg4` | `@size_t` | Receives the captured substring length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6958,9 +6898,9 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@@PCRE2_UCHAR32` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `uint32_t` | Capture-group number, with zero selecting the complete match. † |
+| `arg3` | `@@PCRE2_UCHAR32` | Receives an allocated copy of the captured substring. † |
+| `arg4` | `@size_t` | Receives the captured substring length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -6991,9 +6931,9 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@@PCRE2_UCHAR8` | — |
-| `arg4` | `@size_t` | — |
+| `arg2` | `uint32_t` | Capture-group number, with zero selecting the complete match. † |
+| `arg3` | `@@PCRE2_UCHAR8` | Receives an allocated copy of the captured substring. † |
+| `arg4` | `@size_t` | Receives the captured substring length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -7024,8 +6964,8 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `PCRE2_SPTR16` | — |
-| `arg3` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR16` | Name of the captured group to locate in the pattern or match result. † |
+| `arg3` | `@size_t` | Receives the captured substring length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -7056,8 +6996,8 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `PCRE2_SPTR32` | — |
-| `arg3` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR32` | Name of the captured group to locate in the pattern or match result. † |
+| `arg3` | `@size_t` | Receives the captured substring length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -7088,8 +7028,8 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `PCRE2_SPTR8` | — |
-| `arg3` | `@size_t` | — |
+| `arg2` | `PCRE2_SPTR8` | Name of the captured group to locate in the pattern or match result. † |
+| `arg3` | `@size_t` | Receives the captured substring length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -7120,8 +7060,8 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@size_t` | — |
+| `arg2` | `uint32_t` | Capture-group number, with zero selecting the complete match. † |
+| `arg3` | `@size_t` | Receives the captured substring length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -7152,8 +7092,8 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@size_t` | — |
+| `arg2` | `uint32_t` | Capture-group number, with zero selecting the complete match. † |
+| `arg3` | `@size_t` | Receives the captured substring length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -7184,8 +7124,8 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `uint32_t` | — |
-| `arg3` | `@size_t` | — |
+| `arg2` | `uint32_t` | Capture-group number, with zero selecting the complete match. † |
+| `arg3` | `@size_t` | Receives the captured substring length in code units. † |
 
 **LMX result type:** `int`.
 
@@ -7215,7 +7155,7 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@@PCRE2_UCHAR16` | — |
+| `arg1` | `@@PCRE2_UCHAR16` | Allocated list of captured-substring copies to release. † |
 
 ```c
 extern void pcre2_substring_list_free_16 ( PCRE2_UCHAR16 * * )
@@ -7231,9 +7171,7 @@ text\regex\pcre2\pcre2_substring_list_free_16(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1026) · [pcre2_substring.c:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substring.c#L452) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -7245,7 +7183,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@@PCRE2_UCHAR32` | — |
+| `arg1` | `@@PCRE2_UCHAR32` | Allocated list of captured-substring copies to release. † |
 
 ```c
 extern void pcre2_substring_list_free_32 ( PCRE2_UCHAR32 * * )
@@ -7261,9 +7199,7 @@ text\regex\pcre2\pcre2_substring_list_free_32(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1030) · [pcre2_substring.c:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substring.c#L452) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -7275,7 +7211,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@@PCRE2_UCHAR8` | — |
+| `arg1` | `@@PCRE2_UCHAR8` | Allocated list of captured-substring copies to release. † |
 
 ```c
 extern void pcre2_substring_list_free_8 ( PCRE2_UCHAR8 * * )
@@ -7291,9 +7227,7 @@ text\regex\pcre2\pcre2_substring_list_free_8(input_arg1)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_substring.c:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_substring.c#L452) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
@@ -7306,8 +7240,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_16` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `@@@PCRE2_UCHAR16` | — |
-| `arg3` | `@@size_t` | — |
+| `arg2` | `@@@PCRE2_UCHAR16` | Receives an allocated array of pointers to captured-substring copies. † |
+| `arg3` | `@@size_t` | Receives the corresponding array of substring lengths in code units. † |
 
 **LMX result type:** `int`.
 
@@ -7338,8 +7272,8 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_32` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `@@@PCRE2_UCHAR32` | — |
-| `arg3` | `@@size_t` | — |
+| `arg2` | `@@@PCRE2_UCHAR32` | Receives an allocated array of pointers to captured-substring copies. † |
+| `arg3` | `@@size_t` | Receives the corresponding array of substring lengths in code units. † |
 
 **LMX result type:** `int`.
 
@@ -7370,8 +7304,8 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@pcre2_match_data_8` | Regular-expression match results, including captured-substring offsets. † |
-| `arg2` | `@@@PCRE2_UCHAR8` | — |
-| `arg3` | `@@size_t` | — |
+| `arg2` | `@@@PCRE2_UCHAR8` | Receives an allocated array of pointers to captured-substring copies. † |
+| `arg3` | `@@size_t` | Receives the corresponding array of substring lengths in code units. † |
 
 **LMX result type:** `int`.
 
@@ -7402,9 +7336,9 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Compiled regular-expression pattern. † |
-| `arg2` | `PCRE2_SPTR16` | — |
-| `arg3` | `@PCRE2_SPTR16` | — |
-| `arg4` | `@PCRE2_SPTR16` | — |
+| `arg2` | `PCRE2_SPTR16` | Name of the captured group to locate in the pattern or match result. † |
+| `arg3` | `@PCRE2_SPTR16` | Receives the first name-table entry matching the requested capture name. † |
+| `arg4` | `@PCRE2_SPTR16` | Receives the last name-table entry matching the requested capture name. † |
 
 **LMX result type:** `int`.
 
@@ -7435,9 +7369,9 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Compiled regular-expression pattern. † |
-| `arg2` | `PCRE2_SPTR32` | — |
-| `arg3` | `@PCRE2_SPTR32` | — |
-| `arg4` | `@PCRE2_SPTR32` | — |
+| `arg2` | `PCRE2_SPTR32` | Name of the captured group to locate in the pattern or match result. † |
+| `arg3` | `@PCRE2_SPTR32` | Receives the first name-table entry matching the requested capture name. † |
+| `arg4` | `@PCRE2_SPTR32` | Receives the last name-table entry matching the requested capture name. † |
 
 **LMX result type:** `int`.
 
@@ -7468,9 +7402,9 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Compiled regular-expression pattern. † |
-| `arg2` | `PCRE2_SPTR8` | — |
-| `arg3` | `@PCRE2_SPTR8` | — |
-| `arg4` | `@PCRE2_SPTR8` | — |
+| `arg2` | `PCRE2_SPTR8` | Name of the captured group to locate in the pattern or match result. † |
+| `arg3` | `@PCRE2_SPTR8` | Receives the first name-table entry matching the requested capture name. † |
+| `arg4` | `@PCRE2_SPTR8` | Receives the last name-table entry matching the requested capture name. † |
 
 **LMX result type:** `int`.
 
@@ -7501,7 +7435,7 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_16` | Compiled regular-expression pattern. † |
-| `arg2` | `PCRE2_SPTR16` | — |
+| `arg2` | `PCRE2_SPTR16` | Name of the captured group to locate in the pattern or match result. † |
 
 **LMX result type:** `int`.
 
@@ -7532,7 +7466,7 @@ Source: [pcre2.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_32` | Compiled regular-expression pattern. † |
-| `arg2` | `PCRE2_SPTR32` | — |
+| `arg2` | `PCRE2_SPTR32` | Name of the captured group to locate in the pattern or match result. † |
 
 **LMX result type:** `int`.
 
@@ -7563,7 +7497,7 @@ Source: [pcre2.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@const_pcre2_code_8` | Compiled regular-expression pattern. † |
-| `arg2` | `PCRE2_SPTR8` | — |
+| `arg2` | `PCRE2_SPTR8` | Name of the captured group to locate in the pattern or match result. † |
 
 **LMX result type:** `int`.
 

@@ -15,13 +15,13 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `answer` | `mdns_record_t` | — |
-| `authority` | `@const_mdns_record_t` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `answer` | `mdns_record_t` | Primary DNS answer record, carrying its name, type and type-specific record data. † |
+| `authority` | `@const_mdns_record_t` | Array of DNS records included in the authority section. † |
 | `authority_count` | `size_t` | Number of entries in `authority`. † |
-| `additional` | `@const_mdns_record_t` | — |
+| `additional` | `@const_mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
 | `additional_count` | `size_t` | Number of entries in `additional`. † |
 
 **LMX result type:** `int`.
@@ -42,7 +42,7 @@ net\discovery\mdns\mdns_announce_multicast(input_sock input_buffer input_capacit
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L287) · [mdns.h:291](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L291)
+Source: [mdns.h:287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L287) · [mdns.h:291](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L291) · [mdns.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L287)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_announce_multicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L291)
 
@@ -54,13 +54,13 @@ Source: [mdns.h:287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `data` | `@` | — |
-| `record_type` | `mdns_record_type_t` | — |
-| `name` | `const_char_ptr` | — |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `data` | `@` | Current destination cursor within the DNS packet where the next encoded field is written. † |
+| `record_type` | `mdns_record_type_t` | DNS resource-record type of the question or answer. † |
+| `name` | `const_char_ptr` | DNS service/host name to encode in the question or record. † |
 | `name_length` | `size_t` | Length or extent of the data referenced by `name`. † |
-| `string_table` | `@mdns_string_table_t` | — |
+| `string_table` | `@mdns_string_table_t` | DNS name-compression table recording prior label offsets within the packet. † |
 
 **LMX result type:** `@`.
 
@@ -90,11 +90,11 @@ Source: [mdns.h:1195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `data` | `@` | — |
-| `record` | `mdns_record_t` | — |
-| `string_table` | `@mdns_string_table_t` | — |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `data` | `@` | Current destination cursor within the DNS packet where the next encoded field is written. † |
+| `record` | `mdns_record_t` | DNS resource record with its name, type, class, lifetime and typed record payload. † |
+| `string_table` | `@mdns_string_table_t` | DNS name-compression table recording prior label offsets within the packet. † |
 
 **LMX result type:** `@`.
 
@@ -114,8 +114,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:1229](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1229)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_answer_add_record](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1229)
 
 
@@ -126,11 +124,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `data` | `@` | — |
-| `record` | `mdns_record_t` | — |
-| `string_table` | `@mdns_string_table_t` | — |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `data` | `@` | Current destination cursor within the DNS packet where the next encoded field is written. † |
+| `record` | `mdns_record_t` | DNS resource record with its name, type, class, lifetime and typed record payload. † |
+| `string_table` | `@mdns_string_table_t` | DNS name-compression table recording prior label offsets within the packet. † |
 
 **LMX result type:** `@`.
 
@@ -150,8 +148,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:1212](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1212)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_answer_add_record_header](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1212)
 
 
@@ -162,14 +158,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `data` | `@` | — |
-| `records` | `@const_mdns_record_t` | — |
-| `record_count` | `size_t` | — |
-| `rclass` | `uint16_t` | — |
-| `ttl` | `uint32_t` | — |
-| `string_table` | `@mdns_string_table_t` | — |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `data` | `@` | Current destination cursor within the DNS packet where the next encoded field is written. † |
+| `records` | `@const_mdns_record_t` | Source array of DNS resource-record descriptors. † |
+| `record_count` | `size_t` | Number of resource-record descriptors in the supplied array. † |
+| `rclass` | `uint16_t` | DNS record class and any mDNS class flag bits used by the packet. † |
+| `ttl` | `uint32_t` | Record time to live in seconds; a goodbye record uses an expired lifetime. † |
+| `string_table` | `@mdns_string_table_t` | DNS name-compression table recording prior label offsets within the packet. † |
 
 **LMX result type:** `@`.
 
@@ -189,8 +185,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:1299](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1299)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_answer_add_txt_record](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1299)
 
 
@@ -201,8 +195,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `records` | `@const_mdns_record_t` | — |
-| `record_count` | `size_t` | — |
+| `records` | `@const_mdns_record_t` | Source array of DNS resource-record descriptors. † |
+| `record_count` | `size_t` | Number of resource-record descriptors in the supplied array. † |
 
 **LMX result type:** `uint16_t`.
 
@@ -222,8 +216,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:1349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1349)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_answer_get_record_count](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1349)
 
 
@@ -234,16 +226,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `answer` | `mdns_record_t` | — |
-| `authority` | `@const_mdns_record_t` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `answer` | `mdns_record_t` | Primary DNS answer record, carrying its name, type and type-specific record data. † |
+| `authority` | `@const_mdns_record_t` | Array of DNS records included in the authority section. † |
 | `authority_count` | `size_t` | Number of entries in `authority`. † |
-| `additional` | `@const_mdns_record_t` | — |
+| `additional` | `@const_mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
 | `additional_count` | `size_t` | Number of entries in `additional`. † |
-| `rclass` | `uint16_t` | — |
-| `ttl` | `uint32_t` | — |
+| `rclass` | `uint16_t` | DNS record class and any mDNS class flag bits used by the packet. † |
+| `ttl` | `uint32_t` | Record time to live in seconds; a goodbye record uses an expired lifetime. † |
 
 **LMX result type:** `int`.
 
@@ -273,10 +265,10 @@ Source: [mdns.h:1427](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `callback` | `mdns_record_callback_fn` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `callback` | `mdns_record_callback_fn` | Callback invoked for DNS questions/resource records found in received packets. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `size_t`.
@@ -297,7 +289,7 @@ net\discovery\mdns\mdns_discovery_recv(input_sock input_buffer input_capacity in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:228](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L228) · [mdns.h:232](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L232)
+Source: [mdns.h:228](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L228) · [mdns.h:232](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L232) · [mdns.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L228)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_discovery_recv](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L232)
 
@@ -309,7 +301,7 @@ Source: [mdns.h:228](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
 
 **LMX result type:** `int`.
 
@@ -329,7 +321,7 @@ net\discovery\mdns\mdns_discovery_send(input_sock)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:223](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L223) · [mdns.h:226](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L226)
+Source: [mdns.h:223](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L223) · [mdns.h:226](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L226) · [mdns.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L223)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_discovery_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L226)
 
@@ -341,9 +333,9 @@ Source: [mdns.h:223](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rawdata` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `size_t` | — |
+| `rawdata` | `const_void_ptr` | Raw DNS packet bytes containing the encoded label sequence. † |
+| `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
+| `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 
 **LMX result type:** `mdns_string_pair_t`.
 
@@ -363,8 +355,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:529](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L529)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_get_next_substring](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L529)
 
 
@@ -375,13 +365,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `answer` | `mdns_record_t` | — |
-| `authority` | `@const_mdns_record_t` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `answer` | `mdns_record_t` | Primary DNS answer record, carrying its name, type and type-specific record data. † |
+| `authority` | `@const_mdns_record_t` | Array of DNS records included in the authority section. † |
 | `authority_count` | `size_t` | Number of entries in `authority`. † |
-| `additional` | `@const_mdns_record_t` | — |
+| `additional` | `@const_mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
 | `additional_count` | `size_t` | Number of entries in `additional`. † |
 
 **LMX result type:** `int`.
@@ -402,7 +392,7 @@ net\discovery\mdns\mdns_goodbye_multicast(input_sock input_buffer input_capacity
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:295](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L295) · [mdns.h:298](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L298)
+Source: [mdns.h:295](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L295) · [mdns.h:298](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L298) · [mdns.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L295)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_goodbye_multicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L298)
 
@@ -414,8 +404,8 @@ Source: [mdns.h:295](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@` | — |
-| `val` | `uint32_t` | — |
+| `data` | `@` | Destination address for the integer encoded in network byte order. † |
+| `val` | `uint32_t` | Host-order integer to store in network byte order. † |
 
 **LMX result type:** `@`.
 
@@ -435,8 +425,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:380](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L380)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_htonl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L380)
 
 
@@ -447,8 +435,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@` | — |
-| `val` | `uint16_t` | — |
+| `data` | `@` | Destination address for the integer encoded in network byte order. † |
+| `val` | `uint16_t` | Host-order integer to store in network byte order. † |
 
 **LMX result type:** `@`.
 
@@ -468,8 +456,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:373](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L373)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_htons](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L373)
 
 
@@ -480,7 +466,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `val` | `uint8_t` | — |
+| `val` | `uint8_t` | DNS label-leading byte tested for the compressed-name reference marker. † |
 
 **LMX result type:** `int`.
 
@@ -500,8 +486,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:524](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L524)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_is_string_ref](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L524)
 
 
@@ -512,9 +496,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
 
 **LMX result type:** `int`.
 
@@ -534,8 +518,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:819](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L819)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_multicast_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L819)
 
 
@@ -546,12 +528,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `query` | `@const_mdns_query_t` | — |
-| `count` | `size_t` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `query_id` | `uint16_t` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `query` | `@const_mdns_query_t` | Array of DNS questions, each giving a record type and name. † |
+| `count` | `size_t` | Number of DNS questions in the query array. † |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `query_id` | `uint16_t` | DNS query transaction identifier used in outgoing packets or to select matching replies. † |
 
 **LMX result type:** `int`.
 
@@ -571,7 +553,7 @@ net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:245](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L245) · [mdns.h:254](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L254)
+Source: [mdns.h:245](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L245) · [mdns.h:254](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L254) · [mdns.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L245)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_multiquery_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L254)
 
@@ -583,7 +565,7 @@ Source: [mdns.h:245](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Source address of an integer encoded in network byte order. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -603,8 +585,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:366](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L366)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_ntohl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L366)
 
 
@@ -615,7 +595,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | — |
+| `data` | `const_void_ptr` | Source address of an integer encoded in network byte order. † |
 
 **LMX result type:** `uint16_t`.
 
@@ -635,7 +615,7 @@ net\discovery\mdns\mdns_ntohs(input_data)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:356](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L356) · [mdns.h:359](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L359)
+Source: [mdns.h:356](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L356) · [mdns.h:359](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L359) · [mdns.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L356)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_ntohs](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L359)
 
@@ -647,13 +627,13 @@ Source: [mdns.h:356](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `answer` | `mdns_record_t` | — |
-| `authority` | `@const_mdns_record_t` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `answer` | `mdns_record_t` | Primary DNS answer record, carrying its name, type and type-specific record data. † |
+| `authority` | `@const_mdns_record_t` | Array of DNS records included in the authority section. † |
 | `authority_count` | `size_t` | Number of entries in `authority`. † |
-| `additional` | `@const_mdns_record_t` | — |
+| `additional` | `@const_mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
 | `additional_count` | `size_t` | Number of entries in `additional`. † |
 
 **LMX result type:** `int`.
@@ -674,7 +654,7 @@ net\discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_cap
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:278](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L278) · [mdns.h:283](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L283)
+Source: [mdns.h:278](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L278) · [mdns.h:283](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L283) · [mdns.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L278)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_query_answer_multicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L283)
 
@@ -686,19 +666,19 @@ Source: [mdns.h:278](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `address` | `const_void_ptr` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `address` | `const_void_ptr` | Destination socket address for the unicast DNS packet. † |
 | `address_size` | `size_t` | Length or extent of the data referenced by `address`. † |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `query_id` | `uint16_t` | — |
-| `record_type` | `mdns_record_type_t` | — |
-| `name` | `const_char_ptr` | — |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `query_id` | `uint16_t` | DNS query transaction identifier used in outgoing packets or to select matching replies. † |
+| `record_type` | `mdns_record_type_t` | DNS resource-record type of the question or answer. † |
+| `name` | `const_char_ptr` | DNS service/host name to encode in the question or record. † |
 | `name_length` | `size_t` | Length or extent of the data referenced by `name`. † |
-| `answer` | `mdns_record_t` | — |
-| `authority` | `@const_mdns_record_t` | — |
+| `answer` | `mdns_record_t` | Primary DNS answer record, carrying its name, type and type-specific record data. † |
+| `authority` | `@const_mdns_record_t` | Array of DNS records included in the authority section. † |
 | `authority_count` | `size_t` | Number of entries in `authority`. † |
-| `additional` | `@const_mdns_record_t` | — |
+| `additional` | `@const_mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
 | `additional_count` | `size_t` | Number of entries in `additional`. † |
 
 **LMX result type:** `int`.
@@ -719,7 +699,7 @@ net\discovery\mdns\mdns_query_answer_unicast(input_sock input_address input_addr
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:266](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L266) · [mdns.h:272](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L272)
+Source: [mdns.h:266](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L266) · [mdns.h:272](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L272) · [mdns.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L266)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_query_answer_unicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L272)
 
@@ -731,12 +711,12 @@ Source: [mdns.h:266](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `callback` | `mdns_record_callback_fn` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `callback` | `mdns_record_callback_fn` | Callback invoked for DNS questions/resource records found in received packets. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
-| `query_id` | `int` | — |
+| `query_id` | `int` | DNS query transaction identifier used in outgoing packets or to select matching replies. † |
 
 **LMX result type:** `size_t`.
 
@@ -756,7 +736,7 @@ net\discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:257](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L257) · [mdns.h:263](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L263)
+Source: [mdns.h:257](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L257) · [mdns.h:263](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L263) · [mdns.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L257)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_query_recv](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L263)
 
@@ -768,13 +748,13 @@ Source: [mdns.h:257](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `type` | `mdns_record_type_t` | — |
-| `name` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `query_id` | `uint16_t` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `type` | `mdns_record_type_t` | DNS resource-record type to request. † |
+| `name` | `const_char_ptr` | DNS service/host name to encode in the question or record. † |
+| `length` | `size_t` | Length of the supplied DNS name/text in bytes. † |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `query_id` | `uint16_t` | DNS query transaction identifier used in outgoing packets or to select matching replies. † |
 
 **LMX result type:** `int`.
 
@@ -794,7 +774,7 @@ net\discovery\mdns\mdns_query_send(input_sock input_type input_name input_length
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:235](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L235) · [mdns.h:242](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L242)
+Source: [mdns.h:235](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L235) · [mdns.h:242](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L242) · [mdns.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L235)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_query_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L242)
 
@@ -806,11 +786,11 @@ Source: [mdns.h:235](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
-| `addr` | `@struct_sockaddr_in` | — |
+| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
+| `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
+| `length` | `size_t` | Byte length of the record data at the supplied packet offset. † |
+| `addr` | `@struct_sockaddr_in` | Receives the IPv4/IPv6 address decoded from the DNS record. † |
 
 **LMX result type:** `@struct_sockaddr_in`.
 
@@ -830,7 +810,7 @@ net\discovery\mdns\mdns_record_parse_a(input_buffer input_size input_offset inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:314](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L314) · [mdns.h:316](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L316)
+Source: [mdns.h:314](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L314) · [mdns.h:316](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L316) · [mdns.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L314)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_record_parse_a](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L316)
 
@@ -842,11 +822,11 @@ Source: [mdns.h:314](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
-| `addr` | `@struct_sockaddr_in6` | — |
+| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
+| `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
+| `length` | `size_t` | Byte length of the record data at the supplied packet offset. † |
+| `addr` | `@struct_sockaddr_in6` | Receives the IPv4/IPv6 address decoded from the DNS record. † |
 
 **LMX result type:** `@struct_sockaddr_in6`.
 
@@ -866,7 +846,7 @@ net\discovery\mdns\mdns_record_parse_aaaa(input_buffer input_size input_offset i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:319](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L319) · [mdns.h:321](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L321)
+Source: [mdns.h:319](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L319) · [mdns.h:321](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L321) · [mdns.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L319)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_record_parse_aaaa](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L321)
 
@@ -878,12 +858,12 @@ Source: [mdns.h:319](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
-| `strbuffer` | `@char` | — |
-| `capacity` | `size_t` | — |
+| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
+| `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
+| `length` | `size_t` | Byte length of the record data at the supplied packet offset. † |
+| `strbuffer` | `@char` | Destination scratch buffer for an expanded DNS name from the record. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
 
 **LMX result type:** `mdns_string_t`.
 
@@ -905,7 +885,7 @@ net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:302](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L302) · [mdns.h:306](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L306)
+Source: [mdns.h:302](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L302) · [mdns.h:306](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L306) · [mdns.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L302)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_record_parse_ptr](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L306)
 
@@ -917,12 +897,12 @@ Source: [mdns.h:302](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
-| `strbuffer` | `@char` | — |
-| `capacity` | `size_t` | — |
+| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
+| `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
+| `length` | `size_t` | Byte length of the record data at the supplied packet offset. † |
+| `strbuffer` | `@char` | Destination scratch buffer for an expanded DNS name from the record. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
 
 **LMX result type:** `mdns_record_srv_t`.
 
@@ -942,7 +922,7 @@ net\discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:309](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L309) · [mdns.h:311](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L311)
+Source: [mdns.h:309](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L309) · [mdns.h:311](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L311) · [mdns.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L309)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_record_parse_srv](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L311)
 
@@ -954,12 +934,12 @@ Source: [mdns.h:309](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `size_t` | — |
-| `length` | `size_t` | — |
-| `records` | `@mdns_record_txt_t` | — |
-| `capacity` | `size_t` | — |
+| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
+| `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
+| `length` | `size_t` | Byte length of the record data at the supplied packet offset. † |
+| `records` | `@mdns_record_txt_t` | Destination array receiving the parsed TXT key/value fields. † |
+| `capacity` | `size_t` | Capacity of the destination TXT-field array, measured in record entries. † |
 
 **LMX result type:** `size_t`.
 
@@ -979,7 +959,7 @@ net\discovery\mdns\mdns_record_parse_txt(input_buffer input_size input_offset in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:324](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L324) · [mdns.h:327](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L327)
+Source: [mdns.h:324](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L324) · [mdns.h:327](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L327) · [mdns.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L324)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_record_parse_txt](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L327)
 
@@ -991,9 +971,9 @@ Source: [mdns.h:324](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `record` | `@mdns_record_t` | — |
-| `rclass` | `uint16_t` | — |
-| `ttl` | `uint32_t` | — |
+| `record` | `@mdns_record_t` | DNS resource record with its name, type, class, lifetime and typed record payload. † |
+| `rclass` | `uint16_t` | DNS record class and any mDNS class flag bits used by the packet. † |
+| `ttl` | `uint32_t` | Record time to live in seconds; a goodbye record uses an expired lifetime. † |
 
 ```c
 static inline void mdns_record_update_rclass_ttl ( mdns_record_t * record , uint16_t rclass , uint32_t ttl )
@@ -1011,8 +991,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:1287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1287)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_record_update_rclass_ttl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1287)
 
 
@@ -1023,16 +1001,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `from` | `@const_struct_sockaddr` | — |
-| `addrlen` | `size_t` | — |
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `@size_t` | — |
-| `type` | `mdns_entry_type_t` | — |
-| `query_id` | `uint16_t` | — |
-| `records` | `size_t` | — |
-| `callback` | `mdns_record_callback_fn` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `from` | `@const_struct_sockaddr` | Sender socket address supplied to callbacks for this received DNS packet. † |
+| `addrlen` | `size_t` | Size of the sender socket-address structure in bytes. † |
+| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
+| `offset` | `@size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
+| `type` | `mdns_entry_type_t` | DNS packet section whose entries are being parsed: question, answer, authority or additional. † |
+| `query_id` | `uint16_t` | DNS query transaction identifier used in outgoing packets or to select matching replies. † |
+| `records` | `size_t` | Number of DNS records to parse in the current packet section. † |
+| `callback` | `mdns_record_callback_fn` | Callback invoked for DNS questions/resource records found in received packets. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `size_t`.
@@ -1063,7 +1041,7 @@ Source: [mdns.h:776](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
 
 ```c
 static inline void mdns_socket_close ( int sock )
@@ -1081,7 +1059,7 @@ net\discovery\mdns\mdns_socket_close(input_sock)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:211](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L211) · [mdns.h:213](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L213)
+Source: [mdns.h:211](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L211) · [mdns.h:213](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L213) · [mdns.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L211)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_socket_close](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L213)
 
@@ -1093,10 +1071,10 @@ Source: [mdns.h:211](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `callback` | `mdns_record_callback_fn` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `callback` | `mdns_record_callback_fn` | Callback invoked for DNS questions/resource records found in received packets. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `size_t`.
@@ -1117,7 +1095,7 @@ net\discovery\mdns\mdns_socket_listen(input_sock input_buffer input_capacity inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:215](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L215) · [mdns.h:220](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L220)
+Source: [mdns.h:215](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L215) · [mdns.h:220](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L220) · [mdns.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L215)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_socket_listen](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L220)
 
@@ -1129,7 +1107,7 @@ Source: [mdns.h:215](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `saddr` | `@const_struct_sockaddr_in` | — |
+| `saddr` | `@const_struct_sockaddr_in` | Local IPv4/IPv6 socket address selecting the interface/address for multicast DNS. † |
 
 **LMX result type:** `int`.
 
@@ -1155,7 +1133,7 @@ net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:177](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L177) · [mdns.h:185](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L185)
+Source: [mdns.h:177](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L177) · [mdns.h:185](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L185) · [mdns.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L177)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_socket_open_ipv4](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L185)
 
@@ -1167,7 +1145,7 @@ Source: [mdns.h:177](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `saddr` | `@const_struct_sockaddr_in6` | — |
+| `saddr` | `@const_struct_sockaddr_in6` | Local IPv4/IPv6 socket address selecting the interface/address for multicast DNS. † |
 
 **LMX result type:** `int`.
 
@@ -1187,7 +1165,7 @@ net\discovery\mdns\mdns_socket_open_ipv6(input_saddr)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L195) · [mdns.h:201](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L201)
+Source: [mdns.h:195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L195) · [mdns.h:201](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L201) · [mdns.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L195)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_socket_open_ipv6](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L201)
 
@@ -1199,8 +1177,8 @@ Source: [mdns.h:195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `saddr` | `@const_struct_sockaddr_in` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `saddr` | `@const_struct_sockaddr_in` | Local IPv4/IPv6 socket address selecting the interface/address for multicast DNS. † |
 
 **LMX result type:** `int`.
 
@@ -1220,7 +1198,7 @@ net\discovery\mdns\mdns_socket_setup_ipv4(input_sock input_saddr)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:187](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L187) · [mdns.h:193](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L193)
+Source: [mdns.h:187](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L187) · [mdns.h:193](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L193) · [mdns.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L187)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_socket_setup_ipv4](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L193)
 
@@ -1232,8 +1210,8 @@ Source: [mdns.h:187](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `saddr` | `@const_struct_sockaddr_in6` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `saddr` | `@const_struct_sockaddr_in6` | Local IPv4/IPv6 socket address selecting the interface/address for multicast DNS. † |
 
 **LMX result type:** `int`.
 
@@ -1253,7 +1231,7 @@ net\discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:203](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L203) · [mdns.h:209](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L209)
+Source: [mdns.h:203](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L203) · [mdns.h:209](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L209) · [mdns.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L203)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_socket_setup_ipv6](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L209)
 
@@ -1265,12 +1243,12 @@ Source: [mdns.h:203](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer_lhs` | `const_void_ptr` | — |
-| `size_lhs` | `size_t` | — |
-| `ofs_lhs` | `@size_t` | — |
-| `buffer_rhs` | `const_void_ptr` | — |
-| `size_rhs` | `size_t` | — |
-| `ofs_rhs` | `@size_t` | — |
+| `buffer_lhs` | `const_void_ptr` | One of the DNS packets containing the encoded name being compared. † |
+| `size_lhs` | `size_t` | Available byte size of the corresponding DNS packet. † |
+| `ofs_lhs` | `@size_t` | Position of the corresponding encoded DNS name, advanced while comparing its labels. † |
+| `buffer_rhs` | `const_void_ptr` | One of the DNS packets containing the encoded name being compared. † |
+| `size_rhs` | `size_t` | Available byte size of the corresponding DNS packet. † |
+| `ofs_rhs` | `@size_t` | Position of the corresponding encoded DNS name, advanced while comparing its labels. † |
 
 **LMX result type:** `int`.
 
@@ -1290,7 +1268,7 @@ net\discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_l
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:341](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L341) · [mdns.h:345](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L345)
+Source: [mdns.h:341](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L341) · [mdns.h:345](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L345) · [mdns.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L341)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_equal](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L345)
 
@@ -1302,11 +1280,11 @@ Source: [mdns.h:341](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `@size_t` | — |
+| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
+| `offset` | `@size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 | `str` | `@char` | Character data processed by this text operation. † |
-| `capacity` | `size_t` | — |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
 
 **LMX result type:** `mdns_string_t`.
 
@@ -1326,7 +1304,7 @@ net\discovery\mdns\mdns_string_extract(input_buffer input_size input_offset inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mdns.h:330](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L330) · [mdns.h:333](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L333)
+Source: [mdns.h:330](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L330) · [mdns.h:333](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L333) · [mdns.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L330)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_extract](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L333)
 
@@ -1339,9 +1317,9 @@ Source: [mdns.h:330](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `length` | `size_t` | — |
-| `c` | `char` | — |
-| `offset` | `size_t` | — |
+| `length` | `size_t` | Length of the supplied DNS name/text in bytes. † |
+| `c` | `char` | Character to find in the supplied DNS-name text. † |
+| `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 
 **LMX result type:** `size_t`.
 
@@ -1371,12 +1349,12 @@ Source: [mdns.h:339](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@` | — |
-| `capacity` | `size_t` | — |
-| `data` | `@` | — |
-| `name` | `const_char_ptr` | — |
-| `length` | `size_t` | — |
-| `string_table` | `@mdns_string_table_t` | — |
+| `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `data` | `@` | Current destination cursor within the DNS packet where the next encoded field is written. † |
+| `name` | `const_char_ptr` | DNS service/host name to encode in the question or record. † |
+| `length` | `size_t` | Length of the supplied DNS name/text in bytes. † |
+| `string_table` | `@mdns_string_table_t` | DNS name-compression table recording prior label offsets within the packet. † |
 
 **LMX result type:** `@`.
 
@@ -1396,8 +1374,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_make](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
 
 
@@ -1408,9 +1384,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@` | — |
-| `capacity` | `size_t` | — |
-| `ref_offset` | `size_t` | — |
+| `data` | `@` | Current destination cursor within the DNS packet where the next encoded field is written. † |
+| `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
+| `ref_offset` | `size_t` | Packet-relative byte offset of the DNS name reused by a compression reference. † |
 
 **LMX result type:** `@`.
 
@@ -1430,8 +1406,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:731](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L731)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_make_ref](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L731)
 
 
@@ -1442,9 +1416,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
-| `offset` | `@size_t` | — |
+| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
+| `offset` | `@size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 
 **LMX result type:** `int`.
 
@@ -1464,8 +1438,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:336](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L336)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_skip](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L336)
 
 
@@ -1476,8 +1448,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string_table` | `@mdns_string_table_t` | — |
-| `offset` | `size_t` | — |
+| `string_table` | `@mdns_string_table_t` | DNS name-compression table recording prior label offsets within the packet. † |
+| `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 
 ```c
 static inline void mdns_string_table_add ( mdns_string_table_t * string_table , size_t offset )
@@ -1495,8 +1467,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mdns.h:706](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L706)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_table_add](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L706)
 
 
@@ -1507,12 +1477,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string_table` | `@mdns_string_table_t` | — |
-| `buffer` | `const_void_ptr` | — |
-| `capacity` | `size_t` | — |
+| `string_table` | `@mdns_string_table_t` | DNS name-compression table recording prior label offsets within the packet. † |
+| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `capacity` | `size_t` | Byte bound of the encoded DNS packet examined while looking for an existing name-compression suffix. † |
 | `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `first_length` | `size_t` | — |
-| `total_length` | `size_t` | — |
+| `first_length` | `size_t` | Length in bytes of the first name component used in the compression-table lookup. † |
+| `total_length` | `size_t` | Total byte length of the name considered for compression-table reuse. † |
 
 **LMX result type:** `size_t`.
 
@@ -1542,11 +1512,11 @@ Source: [mdns.h:353](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | — |
-| `address` | `const_void_ptr` | — |
+| `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
+| `address` | `const_void_ptr` | Destination socket address for the unicast DNS packet. † |
 | `address_size` | `size_t` | Length or extent of the data referenced by `address`. † |
-| `buffer` | `const_void_ptr` | — |
-| `size` | `size_t` | — |
+| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
 
 **LMX result type:** `int`.
 

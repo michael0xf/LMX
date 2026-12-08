@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_af48fd6d7626511a"></a>
 ## `bw_transform`
 
@@ -367,7 +369,7 @@ text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n
 | `Psize` | `saidx_t` | Длина данной string шаблона. |
 | `SA` | `@const_saidx_t` | [0..SAsize-1] array входных суффиксов. |
 | `SAsize` | `saidx_t` | Длина данного array суффиксов. |
-| `left` | `@saidx_t` | — |
+| `left` | `@saidx_t` | Необязательный выход для левой границы диапазона совпадений в суффиксном массиве либо позиции вставки при отсутствии совпадений. † |
 
 **Тип результата LMX:** `saidx_t`.
 
@@ -405,7 +407,7 @@ text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize inpu
 | `Psize` | `saidx64_t` | Длина данной string шаблона. |
 | `SA` | `@const_saidx64_t` | [0..SAsize-1] array входных суффиксов. |
 | `SAsize` | `saidx64_t` | Длина данного array суффиксов. |
-| `left` | `@saidx64_t` | — |
+| `left` | `@saidx64_t` | Необязательный выход для левой границы диапазона совпадений в суффиксном массиве либо позиции вставки при отсутствии совпадений. † |
 
 **Тип результата LMX:** `saidx64_t`.
 
@@ -442,7 +444,7 @@ text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize in
 | `SA` | `@const_saidx_t` | [0..SAsize-1] array входных суффиксов. |
 | `SAsize` | `saidx_t` | Длина данного array суффиксов. |
 | `c` | `saint_t` | Входной символ. |
-| `left` | `@saidx_t` | — |
+| `left` | `@saidx_t` | Необязательный выход для левой границы диапазона совпадений в суффиксном массиве либо позиции вставки при отсутствии совпадений. † |
 
 **Тип результата LMX:** `saidx_t`.
 
@@ -479,7 +481,7 @@ text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAs
 | `SA` | `@const_saidx64_t` | [0..SAsize-1] array входных суффиксов. |
 | `SAsize` | `saidx64_t` | Длина данного array суффиксов. |
 | `c` | `saint_t` | Входной символ. |
-| `left` | `@saidx64_t` | — |
+| `left` | `@saidx64_t` | Необязательный выход для левой границы диапазона совпадений в суффиксном массиве либо позиции вставки при отсутствии совпадений. † |
 
 **Тип результата LMX:** `saidx64_t`.
 

@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `status` | `lmx_embedding_status` | — |
+| `status` | `lmx_embedding_status` | Embedding operation status translated to a diagnostic string. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -35,8 +35,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_static_embeddings.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Word embedding](https://en.wikipedia.org/wiki/Word_embedding) · [Repository: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
 
 
@@ -47,10 +45,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@const_lmx_embedding_table` | — |
-| `ids` | `const_uint32_t_ptr` | — |
-| `token_count` | `size_t` | — |
-| `normalize` | `int` | — |
+| `table` | `@const_lmx_embedding_table` | Read-only row-major embedding values with vocabulary size, vector dimension, and available element count. † |
+| `ids` | `const_uint32_t_ptr` | Already tokenized row IDs whose embedding vectors are averaged; repeated IDs contribute repeatedly. † |
+| `token_count` | `size_t` | Number of row IDs to average; zero produces a zero vector. † |
+| `normalize` | `int` | Zero keeps the mean as-is; one applies L2 normalization, preserving a zero mean as zero. † |
 | `output` | `@float` | Storage for the result produced by the operation. † |
 | `output_count` | `size_t` | Number of entries in `output`. † |
 

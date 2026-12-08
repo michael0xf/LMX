@@ -15,9 +15,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_aead_ctx` | — |
-| `key` | `const_uint8_t_array_32_parameter` | — |
-| `nonce` | `const_uint8_t_array_8_parameter` | — |
+| `ctx` | `@crypto_aead_ctx` | Состояние потока с аутентификацией: ключ шифрования, одноразовый номер и счётчик блоков. † |
+| `key` | `const_uint8_t_array_32_parameter` | 32-байтный секретный ключ для шифрования и аутентификации сообщения. † |
+| `nonce` | `const_uint8_t_array_8_parameter` | 8-байтный одноразовый номер, выбирающий этот поток с аутентификацией при данном ключе. † |
 
 ```c
 void crypto_aead_init_djb ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 8 ] )
@@ -35,8 +35,6 @@ crypto\monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
 
 Источник: [monocypher.h:105](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L105)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_aead_init_djb](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L105)
 
 
@@ -47,9 +45,9 @@ crypto\monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_aead_ctx` | — |
-| `key` | `const_uint8_t_array_32_parameter` | — |
-| `nonce` | `const_uint8_t_array_12_parameter` | — |
+| `ctx` | `@crypto_aead_ctx` | Состояние потока с аутентификацией: ключ шифрования, одноразовый номер и счётчик блоков. † |
+| `key` | `const_uint8_t_array_32_parameter` | 32-байтный секретный ключ для шифрования и аутентификации сообщения. † |
+| `nonce` | `const_uint8_t_array_12_parameter` | 12-байтный одноразовый номер, выбирающий этот поток с аутентификацией при данном ключе. † |
 
 ```c
 void crypto_aead_init_ietf ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 12 ] )
@@ -67,8 +65,6 @@ crypto\monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
 
 Источник: [monocypher.h:107](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L107)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_aead_init_ietf](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L107)
 
 
@@ -79,9 +75,9 @@ crypto\monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_aead_ctx` | — |
-| `key` | `const_uint8_t_array_32_parameter` | — |
-| `nonce` | `const_uint8_t_array_24_parameter` | — |
+| `ctx` | `@crypto_aead_ctx` | Состояние потока с аутентификацией: ключ шифрования, одноразовый номер и счётчик блоков. † |
+| `key` | `const_uint8_t_array_32_parameter` | 32-байтный секретный ключ для шифрования и аутентификации сообщения. † |
+| `nonce` | `const_uint8_t_array_24_parameter` | 24-байтный одноразовый номер, выбирающий сообщение или поток XChaCha20 при данном ключе. † |
 
 ```c
 void crypto_aead_init_x ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] )
@@ -99,8 +95,6 @@ crypto\monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
 
 Источник: [monocypher.h:103](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L103)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_aead_init_x](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L103)
 
 
@@ -111,14 +105,14 @@ crypto\monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cipher_text` | `@uint8_t` | — |
-| `mac` | `uint8_t_array_16_parameter` | — |
-| `key` | `const_uint8_t_array_32_parameter` | — |
-| `nonce` | `const_uint8_t_array_24_parameter` | — |
-| `ad` | `const_uint8_t_ptr` | — |
+| `cipher_text` | `@uint8_t` | Буфер для записи байтов зашифрованного сообщения. † |
+| `mac` | `uint8_t_array_16_parameter` | Буфер для записи 16-байтного кода аутентификации сообщения. † |
+| `key` | `const_uint8_t_array_32_parameter` | 32-байтный секретный ключ для шифрования и аутентификации сообщения. † |
+| `nonce` | `const_uint8_t_array_24_parameter` | 24-байтный одноразовый номер, выбирающий сообщение или поток XChaCha20 при данном ключе. † |
+| `ad` | `const_uint8_t_ptr` | Дополнительные связанные с сообщением байты, проверяемые вместе с шифротекстом и остающиеся незашифрованными. † |
 | `ad_size` | `size_t` | Длина или размер данных, на которые ссылается `ad`. † |
-| `plain_text` | `const_uint8_t_ptr` | — |
-| `text_size` | `size_t` | — |
+| `plain_text` | `const_uint8_t_ptr` | Исходные байты сообщения для шифрования и аутентификации. † |
+| `text_size` | `size_t` | Длина открытого текста и шифротекста в байтах. † |
 
 ```c
 void crypto_aead_lock ( uint8_t * cipher_text , uint8_t mac [ 16 ] , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] , const uint8_t * ad , size_t ad_size , const uint8_t * plain_text , size_t text_size )
@@ -146,13 +140,13 @@ crypto\monocypher\crypto_aead_lock(input_cipher_text input_mac input_key input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_aead_ctx` | — |
-| `plain_text` | `@uint8_t` | — |
-| `mac` | `const_uint8_t_array_16_parameter` | — |
-| `ad` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_aead_ctx` | Состояние потока с аутентификацией: ключ шифрования, одноразовый номер и счётчик блоков. † |
+| `plain_text` | `@uint8_t` | Буфер для записи расшифрованных байтов сообщения при успешной проверке подлинности. † |
+| `mac` | `const_uint8_t_array_16_parameter` | Переданный 16-байтный код аутентификации, сверяемый с сообщением. † |
+| `ad` | `const_uint8_t_ptr` | Дополнительные связанные с сообщением байты, проверяемые вместе с шифротекстом и остающиеся незашифрованными. † |
 | `ad_size` | `size_t` | Длина или размер данных, на которые ссылается `ad`. † |
-| `cipher_text` | `const_uint8_t_ptr` | — |
-| `text_size` | `size_t` | — |
+| `cipher_text` | `const_uint8_t_ptr` | Байты зашифрованного сообщения для проверки подлинности и расшифрования. † |
+| `text_size` | `size_t` | Длина открытого текста и шифротекста в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -182,14 +176,14 @@ crypto\monocypher\crypto_aead_read(input_ctx input_plain_text input_mac input_ad
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `plain_text` | `@uint8_t` | — |
-| `mac` | `const_uint8_t_array_16_parameter` | — |
-| `key` | `const_uint8_t_array_32_parameter` | — |
-| `nonce` | `const_uint8_t_array_24_parameter` | — |
-| `ad` | `const_uint8_t_ptr` | — |
+| `plain_text` | `@uint8_t` | Буфер для записи расшифрованных байтов сообщения при успешной проверке подлинности. † |
+| `mac` | `const_uint8_t_array_16_parameter` | Переданный 16-байтный код аутентификации, сверяемый с сообщением. † |
+| `key` | `const_uint8_t_array_32_parameter` | 32-байтный секретный ключ для шифрования и аутентификации сообщения. † |
+| `nonce` | `const_uint8_t_array_24_parameter` | 24-байтный одноразовый номер, выбирающий сообщение или поток XChaCha20 при данном ключе. † |
+| `ad` | `const_uint8_t_ptr` | Дополнительные связанные с сообщением байты, проверяемые вместе с шифротекстом и остающиеся незашифрованными. † |
 | `ad_size` | `size_t` | Длина или размер данных, на которые ссылается `ad`. † |
-| `cipher_text` | `const_uint8_t_ptr` | — |
-| `text_size` | `size_t` | — |
+| `cipher_text` | `const_uint8_t_ptr` | Байты зашифрованного сообщения для проверки подлинности и расшифрования. † |
+| `text_size` | `size_t` | Длина открытого текста и шифротекста в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -219,13 +213,13 @@ crypto\monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_aead_ctx` | — |
-| `cipher_text` | `@uint8_t` | — |
-| `mac` | `uint8_t_array_16_parameter` | — |
-| `ad` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_aead_ctx` | Состояние потока с аутентификацией: ключ шифрования, одноразовый номер и счётчик блоков. † |
+| `cipher_text` | `@uint8_t` | Буфер для записи байтов зашифрованного сообщения. † |
+| `mac` | `uint8_t_array_16_parameter` | Буфер для записи 16-байтного кода аутентификации сообщения. † |
+| `ad` | `const_uint8_t_ptr` | Дополнительные связанные с сообщением байты, проверяемые вместе с шифротекстом и остающиеся незашифрованными. † |
 | `ad_size` | `size_t` | Длина или размер данных, на которые ссылается `ad`. † |
-| `plain_text` | `const_uint8_t_ptr` | — |
-| `text_size` | `size_t` | — |
+| `plain_text` | `const_uint8_t_ptr` | Исходные байты сообщения для шифрования и аутентификации. † |
+| `text_size` | `size_t` | Длина открытого текста и шифротекста в байтах. † |
 
 ```c
 void crypto_aead_write ( crypto_aead_ctx * ctx , uint8_t * cipher_text , uint8_t mac [ 16 ] , const uint8_t * ad , size_t ad_size , const uint8_t * plain_text , size_t text_size )
@@ -253,12 +247,12 @@ crypto\monocypher\crypto_aead_write(input_ctx input_cipher_text input_mac input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `@uint8_t` | — |
+| `hash` | `@uint8_t` | Буфер для записи байтов ключа, полученного из пароля. † |
 | `hash_size` | `uint32_t` | Длина или размер данных, на которые ссылается `hash`. † |
-| `work_area` | `@` | — |
-| `config` | `crypto_argon2_config` | — |
-| `inputs` | `crypto_argon2_inputs` | — |
-| `extras` | `crypto_argon2_extras` | — |
+| `work_area` | `@` | Рабочая память для блоков Argon2, предоставленная вызывающим кодом в соответствии с настроенным расходом памяти. † |
+| `config` | `crypto_argon2_config` | Вариант Argon2, число блоков памяти, число проходов и число полос параллелизма. † |
+| `inputs` | `crypto_argon2_inputs` | Байтовые последовательности пароля и соли вместе с их длинами. † |
+| `extras` | `crypto_argon2_extras` | Дополнительный секретный ключ и связанные данные вместе с их длинами в байтах. † |
 
 ```c
 void crypto_argon2 ( uint8_t * hash , uint32_t hash_size , void * work_area , crypto_argon2_config config , crypto_argon2_inputs inputs , crypto_argon2_extras extras )
@@ -286,9 +280,9 @@ crypto\monocypher\crypto_argon2(input_hash input_hash_size input_work_area input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `@uint8_t` | — |
+| `hash` | `@uint8_t` | Буфер для записи хеша BLAKE2b выбранной длины. † |
 | `hash_size` | `size_t` | Длина или размер данных, на которые ссылается `hash`. † |
-| `message` | `const_uint8_t_ptr` | — |
+| `message` | `const_uint8_t_ptr` | Байты сообщения или его очередного фрагмента, включаемые в хеш либо код аутентификации. † |
 | `message_size` | `size_t` | Длина или размер данных, на которые ссылается `message`. † |
 
 ```c
@@ -317,8 +311,8 @@ crypto\monocypher\crypto_blake2b(input_hash input_hash_size input_message input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_blake2b_ctx` | — |
-| `hash` | `@uint8_t` | — |
+| `ctx` | `@crypto_blake2b_ctx` | Состояние пошагового BLAKE2b: промежуточный хеш, буфер входа, счётчик байтов и выбранная длина результата. † |
+| `hash` | `@uint8_t` | Буфер для записи хеша BLAKE2b выбранной длины. † |
 
 ```c
 void crypto_blake2b_final ( crypto_blake2b_ctx * ctx , uint8_t * hash )
@@ -336,8 +330,6 @@ crypto\monocypher\crypto_blake2b_final(input_ctx input_hash)
 
 Источник: [monocypher.h:149](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L149)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_blake2b_final](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L149)
 
 
@@ -348,8 +340,8 @@ crypto\monocypher\crypto_blake2b_final(input_ctx input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_blake2b_ctx` | — |
-| `hash_size` | `size_t` | — |
+| `ctx` | `@crypto_blake2b_ctx` | Состояние пошагового BLAKE2b: промежуточный хеш, буфер входа, счётчик байтов и выбранная длина результата. † |
+| `hash_size` | `size_t` | Требуемая длина хеша BLAKE2b в байтах. † |
 
 ```c
 void crypto_blake2b_init ( crypto_blake2b_ctx * ctx , size_t hash_size )
@@ -367,8 +359,6 @@ crypto\monocypher\crypto_blake2b_init(input_ctx input_hash_size)
 
 Источник: [monocypher.h:144](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L144)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_blake2b_init](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L144)
 
 
@@ -379,11 +369,11 @@ crypto\monocypher\crypto_blake2b_init(input_ctx input_hash_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `@uint8_t` | — |
+| `hash` | `@uint8_t` | Буфер для записи хеша BLAKE2b выбранной длины. † |
 | `hash_size` | `size_t` | Длина или размер данных, на которые ссылается `hash`. † |
-| `key` | `const_uint8_t_ptr` | — |
+| `key` | `const_uint8_t_ptr` | Байты секретного ключа для вычисления BLAKE2b с ключом. † |
 | `key_size` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
-| `message` | `const_uint8_t_ptr` | — |
+| `message` | `const_uint8_t_ptr` | Байты сообщения или его очередного фрагмента, включаемые в хеш либо код аутентификации. † |
 | `message_size` | `size_t` | Длина или размер данных, на которые ссылается `message`. † |
 
 ```c
@@ -412,9 +402,9 @@ crypto\monocypher\crypto_blake2b_keyed(input_hash input_hash_size input_key inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_blake2b_ctx` | — |
-| `hash_size` | `size_t` | — |
-| `key` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_blake2b_ctx` | Состояние пошагового BLAKE2b: промежуточный хеш, буфер входа, счётчик байтов и выбранная длина результата. † |
+| `hash_size` | `size_t` | Требуемая длина хеша BLAKE2b в байтах. † |
+| `key` | `const_uint8_t_ptr` | Байты секретного ключа для вычисления BLAKE2b с ключом. † |
 | `key_size` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 
 ```c
@@ -443,8 +433,8 @@ crypto\monocypher\crypto_blake2b_keyed_init(input_ctx input_hash_size input_key 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_blake2b_ctx` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_blake2b_ctx` | Состояние пошагового BLAKE2b: промежуточный хеш, буфер входа, счётчик байтов и выбранная длина результата. † |
+| `message` | `const_uint8_t_ptr` | Байты сообщения или его очередного фрагмента, включаемые в хеш либо код аутентификации. † |
 | `message_size` | `size_t` | Длина или размер данных, на которые ссылается `message`. † |
 
 ```c
@@ -624,9 +614,9 @@ crypto\monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_tex
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `const_uint8_t_array_64_parameter` | — |
-| `public_key` | `const_uint8_t_array_32_parameter` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `signature` | `const_uint8_t_array_64_parameter` | 64-байтная цифровая подпись, подлинность которой проверяется. † |
+| `public_key` | `const_uint8_t_array_32_parameter` | 32-байтный открытый ключ подписавшего, используемый для проверки подписи. † |
+| `message` | `const_uint8_t_ptr` | Исходные байты подписываемого сообщения либо сообщения, подпись которого проверяется. † |
 | `message_size` | `size_t` | Длина или размер данных, на которые ссылается `message`. † |
 
 **Тип результата LMX:** `int`.
@@ -657,9 +647,9 @@ crypto\monocypher\crypto_ed25519_check(input_signature input_public_key input_me
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `secret_key` | `uint8_t_array_64_parameter` | — |
-| `public_key` | `uint8_t_array_32_parameter` | — |
-| `seed` | `uint8_t_array_32_parameter` | — |
+| `secret_key` | `uint8_t_array_64_parameter` | Буфер для записи созданного 64-байтного представления секретного ключа подписи. † |
+| `public_key` | `uint8_t_array_32_parameter` | Буфер для записи созданного 32-байтного открытого ключа подписи. † |
+| `seed` | `uint8_t_array_32_parameter` | Изменяемое 32-байтное случайное начальное значение, из которого получается пара ключей. † |
 
 ```c
 void crypto_ed25519_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 32 ] , uint8_t seed [ 32 ] )
@@ -677,8 +667,6 @@ crypto\monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key inpu
 
 Источник: [monocypher-ed25519.h:118](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L118)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_ed25519_key_pair](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L118)
 
 
@@ -689,9 +677,9 @@ crypto\monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `const_uint8_t_array_64_parameter` | — |
-| `public_key` | `const_uint8_t_array_32_parameter` | — |
-| `message_hash` | `const_uint8_t_array_64_parameter` | — |
+| `signature` | `const_uint8_t_array_64_parameter` | 64-байтная цифровая подпись, подлинность которой проверяется. † |
+| `public_key` | `const_uint8_t_array_32_parameter` | 32-байтный открытый ключ подписавшего, используемый для проверки подписи. † |
+| `message_hash` | `const_uint8_t_array_64_parameter` | Заранее вычисленный 64-байтный хеш SHA-512 сообщения для варианта подписи с предварительным хешированием. † |
 
 **Тип результата LMX:** `int`.
 
@@ -711,8 +699,6 @@ crypto\monocypher\crypto_ed25519_ph_check(input_signature input_public_key input
 
 Источник: [monocypher-ed25519.h:132](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L132)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_ed25519_ph_check](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L132)
 
 
@@ -723,9 +709,9 @@ crypto\monocypher\crypto_ed25519_ph_check(input_signature input_public_key input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `uint8_t_array_64_parameter` | — |
-| `secret_key` | `const_uint8_t_array_64_parameter` | — |
-| `message_hash` | `const_uint8_t_array_64_parameter` | — |
+| `signature` | `uint8_t_array_64_parameter` | Буфер для записи 64-байтной цифровой подписи. † |
+| `secret_key` | `const_uint8_t_array_64_parameter` | 64-байтное представление секретного ключа подписывающего для создания подписи. † |
+| `message_hash` | `const_uint8_t_array_64_parameter` | Заранее вычисленный 64-байтный хеш SHA-512 сообщения для варианта подписи с предварительным хешированием. † |
 
 ```c
 void crypto_ed25519_ph_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 64 ] , const uint8_t message_hash [ 64 ] )
@@ -755,9 +741,9 @@ crypto\monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `uint8_t_array_64_parameter` | — |
-| `secret_key` | `const_uint8_t_array_64_parameter` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `signature` | `uint8_t_array_64_parameter` | Буфер для записи 64-байтной цифровой подписи. † |
+| `secret_key` | `const_uint8_t_array_64_parameter` | 64-байтное представление секретного ключа подписывающего для создания подписи. † |
+| `message` | `const_uint8_t_ptr` | Исходные байты подписываемого сообщения либо сообщения, подпись которого проверяется. † |
 | `message_size` | `size_t` | Длина или размер данных, на которые ссылается `message`. † |
 
 ```c
@@ -786,9 +772,9 @@ crypto\monocypher\crypto_ed25519_sign(input_signature input_secret_key input_mes
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `const_uint8_t_array_64_parameter` | — |
-| `public_key` | `const_uint8_t_array_32_parameter` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `signature` | `const_uint8_t_array_64_parameter` | 64-байтная цифровая подпись, подлинность которой проверяется. † |
+| `public_key` | `const_uint8_t_array_32_parameter` | 32-байтный открытый ключ подписавшего, используемый для проверки подписи. † |
+| `message` | `const_uint8_t_ptr` | Исходные байты подписываемого сообщения либо сообщения, подпись которого проверяется. † |
 | `message_size` | `size_t` | Длина или размер данных, на которые ссылается `message`. † |
 
 **Тип результата LMX:** `int`.
@@ -819,9 +805,9 @@ crypto\monocypher\crypto_eddsa_check(input_signature input_public_key input_mess
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `const_uint8_t_array_64_parameter` | — |
-| `public_key` | `const_uint8_t_array_32_parameter` | — |
-| `h_ram` | `const_uint8_t_array_32_parameter` | — |
+| `signature` | `const_uint8_t_array_64_parameter` | 64-байтная цифровая подпись, подлинность которой проверяется. † |
+| `public_key` | `const_uint8_t_array_32_parameter` | 32-байтный открытый ключ подписавшего, используемый для проверки подписи. † |
+| `h_ram` | `const_uint8_t_array_32_parameter` | Приведённый 32-байтный скаляр проверки, полученный из компоненты подписи, открытого ключа и сообщения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -841,8 +827,6 @@ crypto\monocypher\crypto_eddsa_check_equation(input_signature input_public_key i
 
 Источник: [monocypher.h:240](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L240)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_eddsa_check_equation](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L240)
 
 
@@ -853,9 +837,9 @@ crypto\monocypher\crypto_eddsa_check_equation(input_signature input_public_key i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `secret_key` | `uint8_t_array_64_parameter` | — |
-| `public_key` | `uint8_t_array_32_parameter` | — |
-| `seed` | `uint8_t_array_32_parameter` | — |
+| `secret_key` | `uint8_t_array_64_parameter` | Буфер для записи созданного 64-байтного представления секретного ключа подписи. † |
+| `public_key` | `uint8_t_array_32_parameter` | Буфер для записи созданного 32-байтного открытого ключа подписи. † |
+| `seed` | `uint8_t_array_32_parameter` | Изменяемое 32-байтное случайное начальное значение, из которого получается пара ключей. † |
 
 ```c
 void crypto_eddsa_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 32 ] , uint8_t seed [ 32 ] )
@@ -873,8 +857,6 @@ crypto\monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_
 
 Источник: [monocypher.h:219](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L219)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_eddsa_key_pair](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L219)
 
 
@@ -885,10 +867,10 @@ crypto\monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `uint8_t_array_32_parameter` | — |
-| `a` | `const_uint8_t_array_32_parameter` | — |
-| `b` | `const_uint8_t_array_32_parameter` | — |
-| `c` | `const_uint8_t_array_32_parameter` | — |
+| `r` | `uint8_t_array_32_parameter` | Буфер для скаляра (a × b + c), приведённого по модулю порядка группы. † |
+| `a` | `const_uint8_t_array_32_parameter` | Один из двух входных скалярных множителей в выражении (a × b + c). † |
+| `b` | `const_uint8_t_array_32_parameter` | Один из двух входных скалярных множителей в выражении (a × b + c). † |
+| `c` | `const_uint8_t_array_32_parameter` | Входной скаляр, добавляемый к произведению a × b перед приведением. † |
 
 ```c
 void crypto_eddsa_mul_add ( uint8_t r [ 32 ] , const uint8_t a [ 32 ] , const uint8_t b [ 32 ] , const uint8_t c [ 32 ] )
@@ -906,8 +888,6 @@ crypto\monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
 
 Источник: [monocypher.h:235](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L235)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_eddsa_mul_add](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L235)
 
 
@@ -918,8 +898,8 @@ crypto\monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reduced` | `uint8_t_array_32_parameter` | — |
-| `expanded` | `const_uint8_t_array_64_parameter` | — |
+| `reduced` | `uint8_t_array_32_parameter` | Буфер для 32-байтного скаляра с младшими байтами вперёд, приведённого по модулю порядка группы. † |
+| `expanded` | `const_uint8_t_array_64_parameter` | Входное 64-байтное целое с младшими байтами вперёд для приведения по модулю порядка группы. † |
 
 ```c
 void crypto_eddsa_reduce ( uint8_t reduced [ 32 ] , const uint8_t expanded [ 64 ] )
@@ -937,8 +917,6 @@ crypto\monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
 
 Источник: [monocypher.h:234](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L234)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_eddsa_reduce](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L234)
 
 
@@ -949,8 +927,8 @@ crypto\monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `point` | `uint8_t_array_32_parameter` | — |
-| `scalar` | `const_uint8_t_array_32_parameter` | — |
+| `point` | `uint8_t_array_32_parameter` | Буфер для закодированной точки кривой, полученной умножением базовой точки на scalar. † |
+| `scalar` | `const_uint8_t_array_32_parameter` | 32-байтный скалярный множитель базовой точки кривой. † |
 
 ```c
 void crypto_eddsa_scalarbase ( uint8_t point [ 32 ] , const uint8_t scalar [ 32 ] )
@@ -968,8 +946,6 @@ crypto\monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
 
 Источник: [monocypher.h:239](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L239)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_eddsa_scalarbase](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L239)
 
 
@@ -980,9 +956,9 @@ crypto\monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `uint8_t_array_64_parameter` | — |
-| `secret_key` | `const_uint8_t_array_64_parameter` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `signature` | `uint8_t_array_64_parameter` | Буфер для записи 64-байтной цифровой подписи. † |
+| `secret_key` | `const_uint8_t_array_64_parameter` | 64-байтное представление секретного ключа подписывающего для создания подписи. † |
+| `message` | `const_uint8_t_ptr` | Исходные байты подписываемого сообщения либо сообщения, подпись которого проверяется. † |
 | `message_size` | `size_t` | Длина или размер данных, на которые ссылается `message`. † |
 
 ```c
@@ -1011,8 +987,8 @@ crypto\monocypher\crypto_eddsa_sign(input_signature input_secret_key input_messa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x25519` | `uint8_t_array_32_parameter` | — |
-| `eddsa` | `const_uint8_t_array_32_parameter` | — |
+| `x25519` | `uint8_t_array_32_parameter` | Буфер для открытого ключа, преобразованного в представление кривой X25519. † |
+| `eddsa` | `const_uint8_t_array_32_parameter` | Закодированный открытый ключ EdDSA для преобразования в X25519. † |
 
 ```c
 void crypto_eddsa_to_x25519 ( uint8_t x25519 [ 32 ] , const uint8_t eddsa [ 32 ] )
@@ -1042,8 +1018,8 @@ crypto\monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `uint8_t_array_32_parameter` | — |
-| `in` | `const_uint8_t_array_32_parameter` | — |
+| `out` | `uint8_t_array_32_parameter` | Буфер для скаляра после установки и очистки битов по правилам EdDSA. † |
+| `in` | `const_uint8_t_array_32_parameter` | Входные байты скаляра, к которым применяются правила установки и очистки битов EdDSA. † |
 
 ```c
 void crypto_eddsa_trim_scalar ( uint8_t out [ 32 ] , const uint8_t in [ 32 ] )
@@ -1073,9 +1049,9 @@ crypto\monocypher\crypto_eddsa_trim_scalar(input_out input_in)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hidden` | `uint8_t_array_32_parameter` | — |
-| `secret_key` | `uint8_t_array_32_parameter` | — |
-| `seed` | `uint8_t_array_32_parameter` | — |
+| `hidden` | `uint8_t_array_32_parameter` | Буфер для 32-байтного представителя Elligator открытой точки кривой. † |
+| `secret_key` | `uint8_t_array_32_parameter` | Буфер для 32-байтного секретного скаляра, соответствующего скрытому представлению открытого ключа. † |
+| `seed` | `uint8_t_array_32_parameter` | Изменяемое 32-байтное случайное начальное значение, из которого получается пара ключей. † |
 
 ```c
 void crypto_elligator_key_pair ( uint8_t hidden [ 32 ] , uint8_t secret_key [ 32 ] , uint8_t seed [ 32 ] )
@@ -1105,8 +1081,8 @@ crypto\monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curve` | `uint8_t_array_32_parameter` | — |
-| `hidden` | `const_uint8_t_array_32_parameter` | — |
+| `curve` | `uint8_t_array_32_parameter` | Буфер для закодированной точки кривой, полученной из скрытого представителя. † |
+| `hidden` | `const_uint8_t_array_32_parameter` | 32-байтный представитель Elligator для отображения в точку кривой. † |
 
 ```c
 void crypto_elligator_map ( uint8_t curve [ 32 ] , const uint8_t hidden [ 32 ] )
@@ -1124,8 +1100,6 @@ crypto\monocypher\crypto_elligator_map(input_curve input_hidden)
 
 Источник: [monocypher.h:309](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L309)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_elligator_map](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L309)
 
 
@@ -1136,9 +1110,9 @@ crypto\monocypher\crypto_elligator_map(input_curve input_hidden)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hidden` | `uint8_t_array_32_parameter` | — |
-| `curve` | `const_uint8_t_array_32_parameter` | — |
-| `tweak` | `uint8_t` | — |
+| `hidden` | `uint8_t_array_32_parameter` | Буфер для 32-байтного представителя Elligator открытой точки кривой. † |
+| `curve` | `const_uint8_t_array_32_parameter` | Закодированная точка кривой, для которой ищется представитель Elligator. † |
+| `tweak` | `uint8_t` | Биты выбора обратного представителя и двух дополнительных битов его кодирования. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1158,8 +1132,6 @@ crypto\monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
 
 Источник: [monocypher.h:310](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L310)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_elligator_rev](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L310)
 
 
@@ -1170,10 +1142,10 @@ crypto\monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mac` | `uint8_t_array_16_parameter` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `mac` | `uint8_t_array_16_parameter` | Буфер для записи 16-байтного кода аутентификации сообщения Poly1305. † |
+| `message` | `const_uint8_t_ptr` | Байты сообщения или его очередного фрагмента, включаемые в хеш либо код аутентификации. † |
 | `message_size` | `size_t` | Длина или размер данных, на которые ссылается `message`. † |
-| `key` | `const_uint8_t_array_32_parameter` | — |
+| `key` | `const_uint8_t_array_32_parameter` | 32-байтный одноразовый ключ аутентификации Poly1305. † |
 
 ```c
 void crypto_poly1305 ( uint8_t mac [ 16 ] , const uint8_t * message , size_t message_size , const uint8_t key [ 32 ] )
@@ -1209,8 +1181,8 @@ crypto\monocypher\crypto_poly1305(input_mac input_message input_message_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_poly1305_ctx` | — |
-| `mac` | `uint8_t_array_16_parameter` | — |
+| `ctx` | `@crypto_poly1305_ctx` | Состояние пошагового Poly1305: накопитель, ключевой материал и частично заполненный блок сообщения. † |
+| `mac` | `uint8_t_array_16_parameter` | Буфер для записи 16-байтного кода аутентификации сообщения Poly1305. † |
 
 ```c
 void crypto_poly1305_final ( crypto_poly1305_ctx * ctx , uint8_t mac [ 16 ] )
@@ -1228,8 +1200,6 @@ crypto\monocypher\crypto_poly1305_final(input_ctx input_mac)
 
 Источник: [monocypher.h:302](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L302)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_poly1305_final](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L302)
 
 
@@ -1240,8 +1210,8 @@ crypto\monocypher\crypto_poly1305_final(input_ctx input_mac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_poly1305_ctx` | — |
-| `key` | `const_uint8_t_array_32_parameter` | — |
+| `ctx` | `@crypto_poly1305_ctx` | Состояние пошагового Poly1305: накопитель, ключевой материал и частично заполненный блок сообщения. † |
+| `key` | `const_uint8_t_array_32_parameter` | 32-байтный одноразовый ключ аутентификации Poly1305. † |
 
 ```c
 void crypto_poly1305_init ( crypto_poly1305_ctx * ctx , const uint8_t key [ 32 ] )
@@ -1259,8 +1229,6 @@ crypto\monocypher\crypto_poly1305_init(input_ctx input_key)
 
 Источник: [monocypher.h:299](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L299)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_poly1305_init](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L299)
 
 
@@ -1271,8 +1239,8 @@ crypto\monocypher\crypto_poly1305_init(input_ctx input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_poly1305_ctx` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_poly1305_ctx` | Состояние пошагового Poly1305: накопитель, ключевой материал и частично заполненный блок сообщения. † |
+| `message` | `const_uint8_t_ptr` | Байты сообщения или его очередного фрагмента, включаемые в хеш либо код аутентификации. † |
 | `message_size` | `size_t` | Длина или размер данных, на которые ссылается `message`. † |
 
 ```c
@@ -1301,8 +1269,8 @@ crypto\monocypher\crypto_poly1305_update(input_ctx input_message input_message_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `uint8_t_array_64_parameter` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `hash` | `uint8_t_array_64_parameter` | Буфер для записи 64-байтного хеша SHA-512. † |
+| `message` | `const_uint8_t_ptr` | Байты сообщения или его очередного фрагмента, включаемые в хеш либо код аутентификации. † |
 | `message_size` | `size_t` | Длина или размер данных, на которые ссылается `message`. † |
 
 ```c
@@ -1331,8 +1299,8 @@ crypto\monocypher\crypto_sha512(input_hash input_message input_message_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_sha512_ctx` | — |
-| `hash` | `uint8_t_array_64_parameter` | — |
+| `ctx` | `@crypto_sha512_ctx` | Состояние пошагового SHA-512: накопленный хеш, счётчик входа и буфер неполного блока. † |
+| `hash` | `uint8_t_array_64_parameter` | Буфер для записи 64-байтного хеша SHA-512. † |
 
 ```c
 void crypto_sha512_final ( crypto_sha512_ctx * ctx , uint8_t hash [ 64 ] )
@@ -1350,8 +1318,6 @@ crypto\monocypher\crypto_sha512_final(input_ctx input_hash)
 
 Источник: [monocypher-ed25519.h:89](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L89)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_sha512_final](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L89)
 
 
@@ -1362,13 +1328,13 @@ crypto\monocypher\crypto_sha512_final(input_ctx input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `okm` | `@uint8_t` | — |
+| `okm` | `@uint8_t` | Буфер для записи полученного выходного ключевого материала. † |
 | `okm_size` | `size_t` | Длина или размер данных, на которые ссылается `okm`. † |
-| `ikm` | `const_uint8_t_ptr` | — |
+| `ikm` | `const_uint8_t_ptr` | Входной ключевой материал, из которого HKDF извлекает псевдослучайный ключ. † |
 | `ikm_size` | `size_t` | Длина или размер данных, на которые ссылается `ikm`. † |
-| `salt` | `const_uint8_t_ptr` | — |
+| `salt` | `const_uint8_t_ptr` | Байты соли, используемые на этапе извлечения HKDF. † |
 | `salt_size` | `size_t` | Длина или размер данных, на которые ссылается `salt`. † |
-| `info` | `const_uint8_t_ptr` | — |
+| `info` | `const_uint8_t_ptr` | Байты контекста приложения, различающие назначения получаемых ключей. † |
 | `info_size` | `size_t` | Длина или размер данных, на которые ссылается `info`. † |
 
 ```c
@@ -1397,11 +1363,11 @@ crypto\monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ik
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `okm` | `@uint8_t` | — |
+| `okm` | `@uint8_t` | Буфер для записи полученного выходного ключевого материала. † |
 | `okm_size` | `size_t` | Длина или размер данных, на которые ссылается `okm`. † |
-| `prk` | `const_uint8_t_ptr` | — |
+| `prk` | `const_uint8_t_ptr` | Псевдослучайный ключ, полученный на этапе извлечения HKDF. † |
 | `prk_size` | `size_t` | Длина или размер данных, на которые ссылается `prk`. † |
-| `info` | `const_uint8_t_ptr` | — |
+| `info` | `const_uint8_t_ptr` | Байты контекста приложения, различающие назначения получаемых ключей. † |
 | `info_size` | `size_t` | Длина или размер данных, на которые ссылается `info`. † |
 
 ```c
@@ -1430,10 +1396,10 @@ crypto\monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hmac` | `uint8_t_array_64_parameter` | — |
-| `key` | `const_uint8_t_ptr` | — |
+| `hmac` | `uint8_t_array_64_parameter` | Буфер для записи 64-байтного кода аутентификации HMAC-SHA-512. † |
+| `key` | `const_uint8_t_ptr` | Байты секретного ключа, используемого HMAC-SHA-512. † |
 | `key_size` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
-| `message` | `const_uint8_t_ptr` | — |
+| `message` | `const_uint8_t_ptr` | Байты сообщения или его очередного фрагмента, включаемые в хеш либо код аутентификации. † |
 | `message_size` | `size_t` | Длина или размер данных, на которые ссылается `message`. † |
 
 ```c
@@ -1462,8 +1428,8 @@ crypto\monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_sha512_hmac_ctx` | — |
-| `hmac` | `uint8_t_array_64_parameter` | — |
+| `ctx` | `@crypto_sha512_hmac_ctx` | Состояние пошагового вычисления хеша с ключом HMAC-SHA-512. † |
+| `hmac` | `uint8_t_array_64_parameter` | Буфер для записи 64-байтного кода аутентификации HMAC-SHA-512. † |
 
 ```c
 void crypto_sha512_hmac_final ( crypto_sha512_hmac_ctx * ctx , uint8_t hmac [ 64 ] )
@@ -1481,8 +1447,6 @@ crypto\monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
 
 Источник: [monocypher-ed25519.h:99](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L99)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_sha512_hmac_final](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L99)
 
 
@@ -1493,8 +1457,8 @@ crypto\monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_sha512_hmac_ctx` | — |
-| `key` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_sha512_hmac_ctx` | Состояние пошагового вычисления хеша с ключом HMAC-SHA-512. † |
+| `key` | `const_uint8_t_ptr` | Байты секретного ключа, используемого HMAC-SHA-512. † |
 | `key_size` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 
 ```c
@@ -1523,8 +1487,8 @@ crypto\monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_sha512_hmac_ctx` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_sha512_hmac_ctx` | Состояние пошагового вычисления хеша с ключом HMAC-SHA-512. † |
+| `message` | `const_uint8_t_ptr` | Байты сообщения или его очередного фрагмента, включаемые в хеш либо код аутентификации. † |
 | `message_size` | `size_t` | Длина или размер данных, на которые ссылается `message`. † |
 
 ```c
@@ -1553,7 +1517,7 @@ crypto\monocypher\crypto_sha512_hmac_update(input_ctx input_message input_messag
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_sha512_ctx` | — |
+| `ctx` | `@crypto_sha512_ctx` | Состояние пошагового SHA-512: накопленный хеш, счётчик входа и буфер неполного блока. † |
 
 ```c
 void crypto_sha512_init ( crypto_sha512_ctx * ctx )
@@ -1583,8 +1547,8 @@ crypto\monocypher\crypto_sha512_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@crypto_sha512_ctx` | — |
-| `message` | `const_uint8_t_ptr` | — |
+| `ctx` | `@crypto_sha512_ctx` | Состояние пошагового SHA-512: накопленный хеш, счётчик входа и буфер неполного блока. † |
+| `message` | `const_uint8_t_ptr` | Байты сообщения или его очередного фрагмента, включаемые в хеш либо код аутентификации. † |
 | `message_size` | `size_t` | Длина или размер данных, на которые ссылается `message`. † |
 
 ```c
@@ -1613,8 +1577,8 @@ crypto\monocypher\crypto_sha512_update(input_ctx input_message input_message_siz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_uint8_t_array_16_parameter` | — |
-| `b` | `const_uint8_t_array_16_parameter` | — |
+| `a` | `const_uint8_t_array_16_parameter` | Одна из двух байтовых последовательностей фиксированной длины, сравниваемых на равенство. † |
+| `b` | `const_uint8_t_array_16_parameter` | Одна из двух байтовых последовательностей фиксированной длины, сравниваемых на равенство. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1634,8 +1598,6 @@ crypto\monocypher\crypto_verify16(input_a input_b)
 
 Источник: [monocypher.h:70](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_verify16](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L70)
 
 
@@ -1646,8 +1608,8 @@ crypto\monocypher\crypto_verify16(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_uint8_t_array_32_parameter` | — |
-| `b` | `const_uint8_t_array_32_parameter` | — |
+| `a` | `const_uint8_t_array_32_parameter` | Одна из двух байтовых последовательностей фиксированной длины, сравниваемых на равенство. † |
+| `b` | `const_uint8_t_array_32_parameter` | Одна из двух байтовых последовательностей фиксированной длины, сравниваемых на равенство. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1667,8 +1629,6 @@ crypto\monocypher\crypto_verify32(input_a input_b)
 
 Источник: [monocypher.h:71](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L71)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_verify32](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L71)
 
 
@@ -1679,8 +1639,8 @@ crypto\monocypher\crypto_verify32(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_uint8_t_array_64_parameter` | — |
-| `b` | `const_uint8_t_array_64_parameter` | — |
+| `a` | `const_uint8_t_array_64_parameter` | Одна из двух байтовых последовательностей фиксированной длины, сравниваемых на равенство. † |
+| `b` | `const_uint8_t_array_64_parameter` | Одна из двух байтовых последовательностей фиксированной длины, сравниваемых на равенство. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1700,8 +1660,6 @@ crypto\monocypher\crypto_verify64(input_a input_b)
 
 Источник: [monocypher.h:72](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L72)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_verify64](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L72)
 
 
@@ -1712,8 +1670,8 @@ crypto\monocypher\crypto_verify64(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `secret` | `@` | — |
-| `size` | `size_t` | — |
+| `secret` | `@` | Память с секретными байтами, которую требуется перезаписать. † |
+| `size` | `size_t` | Число перезаписываемых байтов в области секретной памяти. † |
 
 ```c
 void crypto_wipe ( void * secret , size_t size )
@@ -1731,8 +1689,6 @@ crypto\monocypher\crypto_wipe(input_secret input_size)
 
 Источник: [monocypher.h:77](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L77)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_wipe](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L77)
 
 
@@ -1743,9 +1699,9 @@ crypto\monocypher\crypto_wipe(input_secret input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `raw_shared_secret` | `uint8_t_array_32_parameter` | — |
-| `your_secret_key` | `const_uint8_t_array_32_parameter` | — |
-| `their_public_key` | `const_uint8_t_array_32_parameter` | — |
+| `raw_shared_secret` | `uint8_t_array_32_parameter` | Буфер для исходного 32-байтного общего значения кривой до получения из него ключа. † |
+| `your_secret_key` | `const_uint8_t_array_32_parameter` | 32-байтный секретный скаляр своего участника обмена. † |
+| `their_public_key` | `const_uint8_t_array_32_parameter` | 32-байтная закодированная открытая точка кривой другого участника обмена. † |
 
 ```c
 void crypto_x25519 ( uint8_t raw_shared_secret [ 32 ] , const uint8_t your_secret_key [ 32 ] , const uint8_t their_public_key [ 32 ] )
@@ -1763,8 +1719,6 @@ crypto\monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key in
 
 Источник: [monocypher.h:194](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L194)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_x25519](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L194)
 
 
@@ -1775,8 +1729,8 @@ crypto\monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `uint8_t_array_32_parameter` | — |
-| `sk` | `const_uint8_t_array_32_parameter` | — |
+| `pk` | `uint8_t_array_32_parameter` | Буфер для открытой точки кривой, подходящей для обратного отображения Elligator. † |
+| `sk` | `const_uint8_t_array_32_parameter` | Секретный скаляр для вычисления открытого ключа, совместимого с Elligator. † |
 
 ```c
 void crypto_x25519_dirty_fast ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
@@ -1794,8 +1748,6 @@ crypto\monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
 
 Источник: [monocypher.h:212](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L212)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_x25519_dirty_fast](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L212)
 
 
@@ -1806,8 +1758,8 @@ crypto\monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `uint8_t_array_32_parameter` | — |
-| `sk` | `const_uint8_t_array_32_parameter` | — |
+| `pk` | `uint8_t_array_32_parameter` | Буфер для открытой точки кривой, подходящей для обратного отображения Elligator. † |
+| `sk` | `const_uint8_t_array_32_parameter` | Секретный скаляр для вычисления открытого ключа, совместимого с Elligator. † |
 
 ```c
 void crypto_x25519_dirty_small ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
@@ -1837,9 +1789,9 @@ crypto\monocypher\crypto_x25519_dirty_small(input_pk input_sk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blind_salt` | `uint8_t_array_32_parameter` | — |
-| `private_key` | `const_uint8_t_array_32_parameter` | — |
-| `curve_point` | `const_uint8_t_array_32_parameter` | — |
+| `blind_salt` | `uint8_t_array_32_parameter` | Буфер для точки кривой после скалярного деления на закрытый ключ. † |
+| `private_key` | `const_uint8_t_array_32_parameter` | Секретный скаляр, обратный множитель которого применяется к точке кривой. † |
+| `curve_point` | `const_uint8_t_array_32_parameter` | Закодированная точка кривой для деления на закрытый скаляр. † |
 
 ```c
 void crypto_x25519_inverse ( uint8_t blind_salt [ 32 ] , const uint8_t private_key [ 32 ] , const uint8_t curve_point [ 32 ] )
@@ -1869,8 +1821,8 @@ crypto\monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `public_key` | `uint8_t_array_32_parameter` | — |
-| `secret_key` | `const_uint8_t_array_32_parameter` | — |
+| `public_key` | `uint8_t_array_32_parameter` | Буфер для 32-байтного открытого ключа X25519, полученного из секретного скаляра. † |
+| `secret_key` | `const_uint8_t_array_32_parameter` | 32-байтный секретный скаляр, из которого получается открытый ключ. † |
 
 ```c
 void crypto_x25519_public_key ( uint8_t public_key [ 32 ] , const uint8_t secret_key [ 32 ] )
@@ -1903,8 +1855,8 @@ crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `eddsa` | `uint8_t_array_32_parameter` | — |
-| `x25519` | `const_uint8_t_array_32_parameter` | — |
+| `eddsa` | `uint8_t_array_32_parameter` | Буфер для открытого ключа, преобразованного в представление кривой EdDSA. † |
+| `x25519` | `const_uint8_t_array_32_parameter` | Закодированный открытый ключ X25519 для преобразования в EdDSA. † |
 
 ```c
 void crypto_x25519_to_eddsa ( uint8_t eddsa [ 32 ] , const uint8_t x25519 [ 32 ] )

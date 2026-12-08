@@ -15,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `substream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
+| `substream` | `@pb_istream_t` | Подпоток с ограничением длины; непрочитанные байты пропускаются, состояние передаётся родительскому потоку. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -36,8 +36,6 @@ document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
 
 Источник: [pb_decode.h:210](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L210)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_close_string_substream](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L210)
 
 
@@ -48,9 +46,9 @@ document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `dest_struct` | `@` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
+| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `dest_struct` | `@` | C-структура сообщения, заполняемая согласно fields; поля обработчиков должны быть заранее инициализированы. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -92,7 +90,7 @@ document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
 | `dest` | `@native_bool` | Целевое хранилище результата операции. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -127,7 +125,7 @@ document\binary\nanopb\pb_decode_bool(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
 | `dest` | `@float` | Целевое хранилище результата операции. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -160,10 +158,10 @@ document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `dest_struct` | `@` | — |
-| `flags` | `uint` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
+| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `dest_struct` | `@` | C-структура сообщения, заполняемая согласно fields; поля обработчиков должны быть заранее инициализированы. † |
+| `flags` | `uint` | Флаги PB_DECODE_*, управляющие инициализацией, префиксом длины и завершением сообщения нулевым тегом. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -206,7 +204,7 @@ document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
 | `dest` | `@` | Целевое хранилище результата операции. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -239,7 +237,7 @@ document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
 | `dest` | `@` | Целевое хранилище результата операции. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -272,7 +270,7 @@ document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
 | `dest` | `@int64_t` | Целевое хранилище результата операции. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -305,10 +303,10 @@ document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `wire_type` | `@pb_wire_type_t` | — |
-| `tag` | `@uint32_t` | — |
-| `eof` | `@native_bool` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
+| `wire_type` | `@pb_wire_type_t` | Принимает тип кодирования Protobuf, прочитанный из тега поля. † |
+| `tag` | `@uint32_t` | Принимает прочитанный номер поля Protobuf. † |
+| `eof` | `@native_bool` | Устанавливается при достижении конца сообщения вместо очередного поля. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -340,7 +338,7 @@ document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
 | `dest` | `@uint64_t` | Целевое хранилище результата операции. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -373,7 +371,7 @@ document\binary\nanopb\pb_decode_varint(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
 | `dest` | `@uint32_t` | Целевое хранилище результата операции. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -406,9 +404,9 @@ document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `istream` | `@pb_istream_t` | — |
-| `ostream` | `@pb_ostream_t` | — |
-| `field` | `@const_pb_field_t` | — |
+| `istream` | `@pb_istream_t` | Входной поток при декодировании поля обработчиком; null при кодировании. † |
+| `ostream` | `@pb_ostream_t` | Выходной поток при кодировании поля обработчиком; null при декодировании. † |
+| `field` | `@const_pb_field_t` | Дескриптор текущего поля для поиска и вызова сохранённого обработчика. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -428,8 +426,6 @@ document\binary\nanopb\pb_default_field_callback(input_istream input_ostream inp
 
 Источник: [pb.h:438](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb.h#L438)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb](https://github.com/nanopb/nanopb)
 
 
@@ -440,9 +436,9 @@ document\binary\nanopb\pb_default_field_callback(input_istream input_ostream inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `src_struct` | `const_void_ptr` | — |
+| `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
+| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `src_struct` | `const_void_ptr` | Инициализированная C-структура, соответствующая fields; её значения кодируются либо используются для расчёта размера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -487,10 +483,10 @@ document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `src_struct` | `const_void_ptr` | — |
-| `flags` | `uint` | — |
+| `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
+| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `src_struct` | `const_void_ptr` | Инициализированная C-структура, соответствующая fields; её значения кодируются либо используются для расчёта размера. † |
+| `flags` | `uint` | Флаги PB_ENCODE_* для префикса длины или завершающего нулевого байта. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -528,8 +524,8 @@ document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `value` | `const_void_ptr` | — |
+| `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
+| `value` | `const_void_ptr` | Адрес четырёхбайтового C-значения для кодирования как fixed32, sfixed32 или float. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -561,8 +557,8 @@ document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `value` | `const_void_ptr` | — |
+| `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
+| `value` | `const_void_ptr` | Адрес восьмибайтового C-значения для кодирования как fixed64, sfixed64 или double. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -594,8 +590,8 @@ document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `value` | `float` | — |
+| `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
+| `value` | `float` | Скалярное значение для кодирования выбранным числовым представлением Protobuf. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -627,9 +623,9 @@ document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `buffer` | `@const_pb_byte_t` | — |
-| `size` | `size_t` | — |
+| `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
+| `buffer` | `@const_pb_byte_t` | Данные строкового или байтового поля, записываемые после длины. † |
+| `size` | `size_t` | Длина данных в байтах; завершающий ноль C-строки не кодируется. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -661,9 +657,9 @@ document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `src_struct` | `const_void_ptr` | — |
+| `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
+| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `src_struct` | `const_void_ptr` | Инициализированная C-структура, соответствующая fields; её значения кодируются либо используются для расчёта размера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -695,8 +691,8 @@ document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `value` | `int64_t` | — |
+| `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
+| `value` | `int64_t` | Скалярное значение для кодирования выбранным числовым представлением Protobuf. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -728,9 +724,9 @@ document\binary\nanopb\pb_encode_svarint(input_stream input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `wiretype` | `pb_wire_type_t` | — |
-| `field_number` | `uint32_t` | — |
+| `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
+| `wiretype` | `pb_wire_type_t` | Тип кодирования Protobuf, записываемый в заголовок поля. † |
+| `field_number` | `uint32_t` | Номер поля Protobuf, записываемый в тег. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -762,8 +758,8 @@ document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_num
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `field` | `@const_pb_field_iter_t` | — |
+| `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
+| `field` | `@const_pb_field_iter_t` | Итератор, текущее поле которого задаёт номер и тип для тега. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -795,8 +791,8 @@ document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `value` | `uint64_t` | — |
+| `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
+| `value` | `uint64_t` | Скалярное значение для кодирования выбранным числовым представлением Protobuf. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -828,9 +824,9 @@ document\binary\nanopb\pb_encode_varint(input_stream input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
-| `desc` | `@const_pb_msgdesc_t` | — |
-| `message` | `@` | — |
+| `iter` | `@pb_field_iter_t` | Итератор полей: текущий дескриптор, тег, указатель данных, число элементов и тип поля. † |
+| `desc` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения, поля которого будут перебираться. † |
+| `message` | `@` | Экземпляр C-сообщения, хранилище полей которого связывается с итератором. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -862,9 +858,9 @@ document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
-| `desc` | `@const_pb_msgdesc_t` | — |
-| `message` | `const_void_ptr` | — |
+| `iter` | `@pb_field_iter_t` | Итератор полей: текущий дескриптор, тег, указатель данных, число элементов и тип поля. † |
+| `desc` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения, поля которого будут перебираться. † |
+| `message` | `const_void_ptr` | Экземпляр C-сообщения, хранилище полей которого связывается с итератором. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -896,8 +892,8 @@ document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_mes
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
-| `extension` | `@pb_extension_t` | — |
+| `iter` | `@pb_field_iter_t` | Итератор полей: текущий дескриптор, тег, указатель данных, число элементов и тип поля. † |
+| `extension` | `@pb_extension_t` | Запись расширения с дескриптором, данными назначения и связями расширений. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -929,8 +925,8 @@ document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
-| `extension` | `@const_pb_extension_t` | — |
+| `iter` | `@pb_field_iter_t` | Итератор полей: текущий дескриптор, тег, указатель данных, число элементов и тип поля. † |
+| `extension` | `@const_pb_extension_t` | Запись расширения с дескриптором, данными назначения и связями расширений. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -950,8 +946,6 @@ document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_exte
 
 Источник: [pb_common.h:25](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L25)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_field_iter_begin_extension_const](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L25)
 
 
@@ -962,8 +956,8 @@ document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_exte
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
-| `tag` | `uint32_t` | — |
+| `iter` | `@pb_field_iter_t` | Итератор полей: текущий дескриптор, тег, указатель данных, число элементов и тип поля. † |
+| `tag` | `uint32_t` | Номер поля Protobuf для поиска в дескрипторе сообщения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -995,7 +989,7 @@ document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
+| `iter` | `@pb_field_iter_t` | Итератор полей: текущий дескриптор, тег, указатель данных, число элементов и тип поля. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1027,7 +1021,7 @@ document\binary\nanopb\pb_field_iter_find_extension(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@pb_field_iter_t` | — |
+| `iter` | `@pb_field_iter_t` | Итератор полей: текущий дескриптор, тег, указатель данных, число элементов и тип поля. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1059,9 +1053,9 @@ document\binary\nanopb\pb_field_iter_next(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `@size_t` | — |
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `src_struct` | `const_void_ptr` | — |
+| `size` | `@size_t` | Принимает длину в байтах, которую даст кодирование указанного сообщения. † |
+| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `src_struct` | `const_void_ptr` | Инициализированная C-структура, соответствующая fields; её значения кодируются либо используются для расчёта размера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1093,8 +1087,8 @@ document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_str
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@const_pb_byte_t` | — |
-| `msglen` | `size_t` | — |
+| `buf` | `@const_pb_byte_t` | Байты закодированного сообщения для входного потока. † |
+| `msglen` | `size_t` | Фактическая длина закодированного сообщения в байтах, а не вместимость выделенного буфера. † |
 
 **Тип результата LMX:** `pb_istream_t`.
 
@@ -1131,8 +1125,8 @@ document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `substream` | `@pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
+| `substream` | `@pb_istream_t` | Принимает входной подпоток, ограниченный длиной следующих данных с префиксом длины. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1167,7 +1161,7 @@ document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@pb_byte_t` | — |
+| `buf` | `@pb_byte_t` | Доступный для записи буфер для закодированного сообщения. † |
 | `bufsize` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `pb_ostream_t`.
@@ -1203,9 +1197,9 @@ document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `buf` | `@pb_byte_t` | — |
-| `count` | `size_t` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
+| `buf` | `@pb_byte_t` | Буфер для прочитанных байтов; нулевой указатель означает пропуск байтов. † |
+| `count` | `size_t` | Число байтов для передачи через поток. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1237,8 +1231,8 @@ document\binary\nanopb\pb_read(input_stream input_buf input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fields` | `@const_pb_msgdesc_t` | — |
-| `dest_struct` | `@` | — |
+| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `dest_struct` | `@` | Декодированная C-структура сообщения, динамически выделенные поля которой освобождаются. † |
 
 ```c
 void pb_release ( const pb_msgdesc_t * fields , void * dest_struct )
@@ -1268,8 +1262,8 @@ document\binary\nanopb\pb_release(input_fields input_dest_struct)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_istream_t` | — |
-| `wire_type` | `pb_wire_type_t` | — |
+| `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
+| `wire_type` | `pb_wire_type_t` | Тип кодирования пропускаемых данных поля, уже полученный из тега. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1301,7 +1295,7 @@ document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Байтовая строка UTF-8 с завершающим нулём для проверки кодировки. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1333,9 +1327,9 @@ document\binary\nanopb\pb_validate_utf8(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@pb_ostream_t` | — |
-| `buf` | `@const_pb_byte_t` | — |
-| `count` | `size_t` | — |
+| `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
+| `buf` | `@const_pb_byte_t` | Исходные байты для добавления в выходной поток. † |
+| `count` | `size_t` | Число байтов для передачи через поток. † |
 
 **Тип результата LMX:** `native_bool`.
 

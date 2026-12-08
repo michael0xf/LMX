@@ -15,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `builder` | `@const_struct_VTermBuilder` | — |
+| `builder` | `@const_struct_VTermBuilder` | Terminal-construction settings containing dimensions, allocation hooks and builder options. † |
 
 **LMX result type:** `@VTerm`.
 
@@ -47,8 +47,8 @@ Source: [vterm.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `major` | `int` | — |
-| `minor` | `int` | — |
+| `major` | `int` | Major API version expected by the caller. † |
+| `minor` | `int` | Minor API version expected by the caller. † |
 
 ```c
 void vterm_check_version ( int major , int minor )
@@ -66,8 +66,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L323)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -78,8 +76,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `@VTermColor` | — |
-| `idx` | `uint8_t` | — |
+| `col` | `@VTermColor` | Destination colour descriptor initialized as indexed or RGB. † |
+| `idx` | `uint8_t` | Terminal colour-palette index. † |
 
 ```c
 static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )
@@ -109,8 +107,8 @@ Source: [vterm.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_VTermColor` | — |
-| `b` | `@const_VTermColor` | — |
+| `a` | `@const_VTermColor` | One of the two terminal colour descriptions compared for equality. † |
+| `b` | `@const_VTermColor` | One of the two terminal colour descriptions compared for equality. † |
 
 **LMX result type:** `int`.
 
@@ -142,10 +140,10 @@ Source: [vterm.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `@VTermColor` | — |
-| `red` | `uint8_t` | — |
-| `green` | `uint8_t` | — |
-| `blue` | `uint8_t` | — |
+| `col` | `@VTermColor` | Destination colour descriptor initialized as indexed or RGB. † |
+| `red` | `uint8_t` | Red component from 0 to 255. † |
+| `green` | `uint8_t` | Green component from 0 to 255. † |
+| `blue` | `uint8_t` | Blue component from 0 to 255. † |
 
 ```c
 static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t green , uint8_t blue )
@@ -175,10 +173,10 @@ Source: [vterm.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `VTermRect` | — |
-| `src` | `VTermRect` | — |
-| `copycell` | `vterm_copy_cells_copycell_callback` | — |
-| `user` | `@` | — |
+| `dest` | `VTermRect` | Destination cell rectangle receiving the copied contents. † |
+| `src` | `VTermRect` | Source cell rectangle whose contents are copied. † |
+| `copycell` | `vterm_copy_cells_copycell_callback` | Callback copying one cell from a source position to a destination position. † |
+| `user` | `@` | Application context passed unchanged to the installed terminal callbacks. † |
 
 ```c
 void vterm_copy_cells ( VTermRect dest , VTermRect src , void ( * copycell ) ( VTermPos dest , VTermPos src , void * user ) , void * user )
@@ -196,8 +194,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L628)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -208,7 +204,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
 
 ```c
 void vterm_free ( VTerm * vt )
@@ -242,8 +238,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L345) · [vterm-dump.c:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L242)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -254,7 +248,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `VTermAttr` | — |
+| `attr` | `VTermAttr` | Text-pen attribute identifier, such as bold, underline or foreground colour. † |
 
 **LMX result type:** `VTermValueType`.
 
@@ -274,8 +268,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L618)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -286,7 +278,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prop` | `VTermProp` | — |
+| `prop` | `VTermProp` | Terminal-property identifier selecting cursor, title, alternate-screen or another terminal property. † |
 
 **LMX result type:** `VTermValueType`.
 
@@ -306,8 +298,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L619)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -318,9 +308,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@const_VTerm` | — |
-| `rowsp` | `@int` | — |
-| `colsp` | `@int` | — |
+| `vt` | `@const_VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
+| `rowsp` | `@int` | Receives the terminal height in character-cell rows. † |
+| `colsp` | `@int` | Receives the terminal width in character-cell columns. † |
 
 ```c
 void vterm_get_size ( const VTerm * vt , int * rowsp , int * colsp )
@@ -338,8 +328,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L347)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -350,7 +338,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@const_VTerm` | — |
+| `vt` | `@const_VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
 
 **LMX result type:** `int`.
 
@@ -370,8 +358,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L350)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -382,9 +368,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
-| `bytes` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
+| `bytes` | `const_char_ptr` | Terminal input bytes, including text and escape sequences, to parse. † |
+| `len` | `size_t` | Number of supplied input bytes. † |
 
 **LMX result type:** `size_t`.
 
@@ -424,8 +410,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L353) · [vterm-dump.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L236)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -436,7 +420,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
 
 ```c
 void vterm_keyboard_end_paste ( VTerm * vt )
@@ -454,8 +438,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L372)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -466,9 +448,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
-| `key` | `VTermKey` | — |
-| `mod` | `VTermModifier` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
+| `key` | `VTermKey` | Symbolic non-character key identifier to encode for the terminal. † |
+| `mod` | `VTermModifier` | Active Shift, Alt and Control modifier-key mask. † |
 
 ```c
 void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )
@@ -486,8 +468,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L369)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -498,7 +478,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
 
 ```c
 void vterm_keyboard_start_paste ( VTerm * vt )
@@ -516,8 +496,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L371)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -528,9 +506,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
-| `c` | `uint32_t` | — |
-| `mod` | `VTermModifier` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
+| `c` | `uint32_t` | Unicode code point of the typed character. † |
+| `mod` | `VTermModifier` | Active Shift, Alt and Control modifier-key mask. † |
 
 ```c
 void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )
@@ -548,8 +526,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L368)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -560,10 +536,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
-| `button` | `int` | — |
-| `pressed` | `native_bool` | — |
-| `mod` | `VTermModifier` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
+| `button` | `int` | Mouse-button number whose state is reported. † |
+| `pressed` | `native_bool` | True reports a button press and false reports a release. † |
+| `mod` | `VTermModifier` | Active Shift, Alt and Control modifier-key mask. † |
 
 ```c
 void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier mod )
@@ -581,8 +557,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L375)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -593,10 +567,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
-| `row` | `int` | — |
-| `col` | `int` | — |
-| `mod` | `VTermModifier` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
+| `row` | `int` | Mouse position in terminal-cell rows. † |
+| `col` | `int` | Mouse position in terminal-cell columns. † |
+| `mod` | `VTermModifier` | Active Shift, Alt and Control modifier-key mask. † |
 
 ```c
 void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )
@@ -614,8 +588,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L374)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -626,8 +598,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rows` | `int` | — |
-| `cols` | `int` | — |
+| `rows` | `int` | Terminal height measured in character-cell rows. † |
+| `cols` | `int` | Terminal width measured in character-cell columns. † |
 
 **LMX result type:** `@VTerm`.
 
@@ -679,10 +651,10 @@ Source: [vterm.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rows` | `int` | — |
-| `cols` | `int` | — |
-| `funcs` | `@VTermAllocatorFunctions` | — |
-| `allocdata` | `@` | — |
+| `rows` | `int` | Terminal height measured in character-cell rows. † |
+| `cols` | `int` | Terminal width measured in character-cell columns. † |
+| `funcs` | `@VTermAllocatorFunctions` | Custom allocation and deallocation callback table. † |
+| `allocdata` | `@` | Application context passed to the memory-allocation callbacks. † |
 
 **LMX result type:** `@VTerm`.
 
@@ -714,7 +686,7 @@ Source: [vterm.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
 
 **LMX result type:** `@VTermScreen`.
 
@@ -734,8 +706,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L546)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -746,7 +716,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
 
 **LMX result type:** `@VTermState`.
 
@@ -766,8 +736,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L457)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -778,7 +746,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@const_VTerm` | — |
+| `vt` | `@const_VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
 
 **LMX result type:** `size_t`.
 
@@ -798,8 +766,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L362)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -810,7 +776,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@const_VTerm` | — |
+| `vt` | `@const_VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
 
 **LMX result type:** `size_t`.
 
@@ -830,8 +796,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L363)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -842,7 +806,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@const_VTerm` | — |
+| `vt` | `@const_VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
 
 **LMX result type:** `size_t`.
 
@@ -874,9 +838,9 @@ Source: [vterm.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
-| `buffer` | `@char` | — |
-| `len` | `size_t` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
+| `buffer` | `@char` | Destination for bytes generated by terminal keyboard, mouse or response handling. † |
+| `len` | `size_t` | Maximum number of queued output bytes to copy. † |
 
 **LMX result type:** `size_t`.
 
@@ -908,9 +872,9 @@ Source: [vterm.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
-| `func` | `@VTermOutputCallback` | — |
-| `user` | `@` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
+| `func` | `@VTermOutputCallback` | Callback receiving bytes generated for the terminal's external peer. † |
+| `user` | `@` | Application context passed unchanged to the installed terminal callbacks. † |
 
 ```c
 void vterm_output_set_callback ( VTerm * vt , VTermOutputCallback * func , void * user )
@@ -928,8 +892,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L357)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -940,7 +902,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
 
 **LMX result type:** `@`.
 
@@ -960,8 +922,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L416)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -972,9 +932,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
-| `callbacks` | `@const_VTermParserCallbacks` | — |
-| `user` | `@` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
+| `callbacks` | `@const_VTermParserCallbacks` | Parser callback table handling text, controls and escape-sequence events. † |
+| `user` | `@` | Application context passed unchanged to the installed terminal callbacks. † |
 
 ```c
 void vterm_parser_set_callbacks ( VTerm * vt , const VTermParserCallbacks * callbacks , void * user )
@@ -1012,8 +972,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L415) · [vterm-dump.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L230)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1024,8 +982,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
-| `emit` | `native_bool` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
+| `emit` | `native_bool` | True requests parser events for NUL bytes instead of silently ignoring them. † |
 
 ```c
 void vterm_parser_set_emit_nul ( VTerm * vt , bool emit )
@@ -1075,8 +1033,8 @@ Source: [vterm.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `VTermPos` | — |
-| `b` | `VTermPos` | — |
+| `a` | `VTermPos` | One of two terminal row/column positions compared in reading order. † |
+| `b` | `VTermPos` | One of two terminal row/column positions compared in reading order. † |
 
 **LMX result type:** `int`.
 
@@ -1108,8 +1066,8 @@ Source: [vterm.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `VTermRect` | — |
-| `p` | `VTermPos` | — |
+| `r` | `VTermRect` | Cell rectangle whose containment is tested. † |
+| `p` | `VTermPos` | Row/column position tested for lying inside the rectangle. † |
 
 **LMX result type:** `int`.
 
@@ -1141,9 +1099,9 @@ Source: [vterm.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rect` | `@VTermRect` | — |
-| `row_delta` | `int` | — |
-| `col_delta` | `int` | — |
+| `rect` | `@VTermRect` | In/out cell rectangle translated by the specified offsets. † |
+| `row_delta` | `int` | Signed vertical translation in cell rows. † |
+| `col_delta` | `int` | Signed horizontal translation in cell columns. † |
 
 ```c
 static inline void vterm_rect_move ( VTermRect * rect , int row_delta , int col_delta )
@@ -1173,8 +1131,8 @@ Source: [vterm.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@const_VTermScreen` | — |
-| `col` | `@VTermColor` | — |
+| `screen` | `@const_VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
+| `col` | `@VTermColor` | In/out colour whose palette-index representation is resolved to RGB. † |
 
 ```c
 void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor * col )
@@ -1204,8 +1162,8 @@ Source: [vterm.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@VTermScreen` | — |
-| `altscreen` | `int` | — |
+| `screen` | `@VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
+| `altscreen` | `int` | Nonzero enables support for a separate alternate screen buffer. † |
 
 ```c
 void vterm_screen_enable_altscreen ( VTermScreen * screen , int altscreen )
@@ -1235,8 +1193,8 @@ Source: [vterm.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@VTermScreen` | — |
-| `reflow` | `native_bool` | — |
+| `screen` | `@VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
+| `reflow` | `native_bool` | True enables rewrapping screen content when terminal width changes. † |
 
 ```c
 void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )
@@ -1254,8 +1212,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L554)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1266,7 +1222,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@VTermScreen` | — |
+| `screen` | `@VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
 
 ```c
 void vterm_screen_flush_damage ( VTermScreen * screen )
@@ -1284,8 +1240,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L570)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1296,10 +1250,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@const_VTermScreen` | — |
-| `extent` | `@VTermRect` | — |
-| `pos` | `VTermPos` | — |
-| `attrs` | `VTermAttrMask` | — |
+| `screen` | `@const_VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
+| `extent` | `@VTermRect` | Receives the cell rectangle sharing the selected attributes around the position. † |
+| `pos` | `VTermPos` | Screen-cell row and column to inspect. † |
+| `attrs` | `VTermAttrMask` | Attribute mask selecting which text properties define the matching extent. † |
 
 **LMX result type:** `int`.
 
@@ -1319,8 +1273,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L596)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1331,7 +1283,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@VTermScreen` | — |
+| `screen` | `@VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
 
 **LMX result type:** `@`.
 
@@ -1351,8 +1303,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L549)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1363,9 +1313,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@const_VTermScreen` | — |
-| `pos` | `VTermPos` | — |
-| `cell` | `@VTermScreenCell` | — |
+| `screen` | `@const_VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
+| `pos` | `VTermPos` | Screen-cell row and column to inspect. † |
+| `cell` | `@VTermScreenCell` | Receives the cell's characters, width, text attributes and colours. † |
 
 **LMX result type:** `int`.
 
@@ -1397,10 +1347,10 @@ Source: [screen.c:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@const_VTermScreen` | — |
-| `chars` | `@uint32_t` | — |
-| `len` | `size_t` | — |
-| `rect` | `const_VTermRect` | — |
+| `screen` | `@const_VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
+| `chars` | `@uint32_t` | Destination array for Unicode code points extracted from the screen region. † |
+| `len` | `size_t` | Capacity of the destination array in Unicode code points. † |
+| `rect` | `const_VTermRect` | Cell rectangle from which text is extracted. † |
 
 **LMX result type:** `size_t`.
 
@@ -1432,10 +1382,10 @@ Source: [vterm.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@const_VTermScreen` | — |
+| `screen` | `@const_VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
 | `str` | `@char` | Character data processed by this text operation. † |
-| `len` | `size_t` | — |
-| `rect` | `const_VTermRect` | — |
+| `len` | `size_t` | Capacity in bytes of the destination UTF-8 text buffer. † |
+| `rect` | `const_VTermRect` | Cell rectangle from which text is extracted. † |
 
 **LMX result type:** `size_t`.
 
@@ -1465,7 +1415,7 @@ Source: [vterm.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@VTermScreen` | — |
+| `screen` | `@VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
 
 **LMX result type:** `@`.
 
@@ -1485,8 +1435,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L552)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1497,8 +1445,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@const_VTermScreen` | — |
-| `pos` | `VTermPos` | — |
+| `screen` | `@const_VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
+| `pos` | `VTermPos` | Screen-cell row and column to inspect. † |
 
 **LMX result type:** `int`.
 
@@ -1518,8 +1466,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L600)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1530,8 +1476,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@VTermScreen` | — |
-| `hard` | `int` | — |
+| `screen` | `@VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
+| `hard` | `int` | Nonzero requests a full reset, while zero performs a soft reset. † |
 
 ```c
 void vterm_screen_reset ( VTermScreen * screen , int hard )
@@ -1549,8 +1495,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L573)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1561,9 +1505,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@VTermScreen` | — |
-| `callbacks` | `@const_VTermScreenCallbacks` | — |
-| `user` | `@` | — |
+| `screen` | `@VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
+| `callbacks` | `@const_VTermScreenCallbacks` | Screen callback table handling damage, scrolling, cursor movement and screen properties. † |
+| `user` | `@` | Application context passed unchanged to the installed terminal callbacks. † |
 
 ```c
 void vterm_screen_set_callbacks ( VTermScreen * screen , const VTermScreenCallbacks * callbacks , void * user )
@@ -1581,8 +1525,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L548)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1593,8 +1535,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@VTermScreen` | — |
-| `size` | `VTermDamageSize` | — |
+| `screen` | `@VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
+| `size` | `VTermDamageSize` | Granularity used to merge damaged screen regions before notification. † |
 
 ```c
 void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size )
@@ -1612,8 +1554,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L571)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1624,9 +1564,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@VTermScreen` | — |
-| `default_fg` | `@const_VTermColor` | — |
-| `default_bg` | `@const_VTermColor` | — |
+| `screen` | `@VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
+| `default_fg` | `@const_VTermColor` | Default foreground colour used by terminal text. † |
+| `default_bg` | `@const_VTermColor` | Default background colour used by terminal cells. † |
 
 ```c
 void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor * default_fg , const VTermColor * default_bg )
@@ -1656,9 +1596,9 @@ Source: [vterm.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@VTermScreen` | — |
-| `fallbacks` | `@const_VTermStateFallbacks` | — |
-| `user` | `@` | — |
+| `screen` | `@VTermScreen` | Terminal-screen layer retaining cells, damage tracking and screen callbacks. † |
+| `fallbacks` | `@const_VTermStateFallbacks` | Fallback callback table for escape sequences not handled by the normal state parser. † |
+| `user` | `@` | Application context passed unchanged to the installed terminal callbacks. † |
 
 ```c
 void vterm_screen_set_unrecognised_fallbacks ( VTermScreen * screen , const VTermStateFallbacks * fallbacks , void * user )
@@ -1676,8 +1616,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L551)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1688,12 +1626,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rect` | `VTermRect` | — |
-| `downward` | `int` | — |
-| `rightward` | `int` | — |
-| `moverect` | `vterm_scroll_rect_moverect_callback` | — |
-| `eraserect` | `vterm_scroll_rect_eraserect_callback` | — |
-| `user` | `@` | — |
+| `rect` | `VTermRect` | Cell rectangle within which scrolling and exposed-area erasure occur. † |
+| `downward` | `int` | Signed vertical scroll displacement in rows. † |
+| `rightward` | `int` | Signed horizontal scroll displacement in columns. † |
+| `moverect` | `vterm_scroll_rect_moverect_callback` | Callback moving the preserved cell rectangle to its new position. † |
+| `eraserect` | `vterm_scroll_rect_eraserect_callback` | Callback clearing the rectangle exposed by scrolling. † |
+| `user` | `@` | Application context passed unchanged to the installed terminal callbacks. † |
 
 ```c
 void vterm_scroll_rect ( VTermRect rect , int downward , int rightward , int ( * moverect ) ( VTermRect src , VTermRect dest , void * user ) , int ( * eraserect ) ( VTermRect rect , int selective , void * user ) , void * user )
@@ -1711,8 +1649,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L621)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1723,9 +1659,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
-| `rows` | `int` | — |
-| `cols` | `int` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
+| `rows` | `int` | Terminal height measured in character-cell rows. † |
+| `cols` | `int` | Terminal width measured in character-cell columns. † |
 
 ```c
 void vterm_set_size ( VTerm * vt , int rows , int cols )
@@ -1743,8 +1679,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L348)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1755,8 +1689,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@VTerm` | — |
-| `is_utf8` | `int` | — |
+| `vt` | `@VTerm` | Virtual terminal instance retaining its dimensions, parser and input/output state. † |
+| `is_utf8` | `int` | Nonzero selects UTF-8 input decoding and zero selects the terminal's byte mode. † |
 
 ```c
 void vterm_set_utf8 ( VTerm * vt , int is_utf8 )
@@ -1793,8 +1727,6 @@ ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [vterm.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L351) · [vterm-dump.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L229)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1837,7 +1769,7 @@ Source: [vterm.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@VTermState` | — |
+| `state` | `@VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
 
 ```c
 void vterm_state_focus_in ( VTermState * state )
@@ -1855,8 +1787,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L474)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1867,7 +1797,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@VTermState` | — |
+| `state` | `@VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
 
 ```c
 void vterm_state_focus_out ( VTermState * state )
@@ -1885,8 +1815,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L475)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1897,7 +1825,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@VTermState` | — |
+| `state` | `@VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
 
 **LMX result type:** `@`.
 
@@ -1917,8 +1845,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L460)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1929,8 +1855,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@const_VTermState` | — |
-| `cursorpos` | `@VTermPos` | — |
+| `state` | `@const_VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `cursorpos` | `@VTermPos` | Receives the current cursor row and column. † |
 
 ```c
 void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos )
@@ -1948,8 +1874,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L466)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1960,9 +1884,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@const_VTermState` | — |
-| `default_fg` | `@VTermColor` | — |
-| `default_bg` | `@VTermColor` | — |
+| `state` | `@const_VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `default_fg` | `@VTermColor` | Receives the default foreground colour. † |
+| `default_bg` | `@VTermColor` | Receives the default background colour. † |
 
 ```c
 void vterm_state_get_default_colors ( const VTermState * state , VTermColor * default_fg , VTermColor * default_bg )
@@ -1980,8 +1904,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L467)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -1992,8 +1914,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@const_VTermState` | — |
-| `row` | `int` | — |
+| `state` | `@const_VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `row` | `int` | Zero-based row whose line-mode information is queried. † |
 
 **LMX result type:** `@const_VTermLineInfo`.
 
@@ -2013,8 +1935,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L476)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -2025,9 +1945,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@const_VTermState` | — |
-| `index` | `int` | — |
-| `col` | `@VTermColor` | — |
+| `state` | `@const_VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `index` | `int` | Colour-palette entry index. † |
+| `col` | `@VTermColor` | Receives the colour stored at the requested palette index. † |
 
 ```c
 void vterm_state_get_palette_color ( const VTermState * state , int index , VTermColor * col )
@@ -2045,8 +1965,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L468)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -2057,9 +1975,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@const_VTermState` | — |
-| `attr` | `VTermAttr` | — |
-| `val` | `@VTermValue` | — |
+| `state` | `@const_VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `attr` | `VTermAttr` | Text-pen attribute identifier, such as bold, underline or foreground colour. † |
+| `val` | `@VTermValue` | Receives the selected text attribute in its corresponding value representation. † |
 
 **LMX result type:** `int`.
 
@@ -2079,8 +1997,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L472)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -2091,7 +2007,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@VTermState` | — |
+| `state` | `@VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
 
 **LMX result type:** `@`.
 
@@ -2111,8 +2027,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L463)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -2123,8 +2037,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@VTermState` | — |
-| `hard` | `int` | — |
+| `state` | `@VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `hard` | `int` | Nonzero requests a full reset, while zero performs a soft reset. † |
 
 ```c
 void vterm_state_reset ( VTermState * state , int hard )
@@ -2142,8 +2056,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L465)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -2154,9 +2066,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@VTermState` | — |
-| `mask` | `VTermSelectionMask` | — |
-| `frag` | `VTermStringFragment` | — |
+| `state` | `@VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `mask` | `VTermSelectionMask` | Selection-target mask identifying the clipboard or other selection destination. † |
+| `frag` | `VTermStringFragment` | Text fragment and continuation flags forming the transmitted selection content. † |
 
 ```c
 void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask , VTermStringFragment frag )
@@ -2174,8 +2086,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L493)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -2186,8 +2096,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@VTermState` | — |
-| `bold_is_highbright` | `int` | — |
+| `state` | `@VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `bold_is_highbright` | `int` | Nonzero maps bold low-index colours to the bright palette range. † |
 
 ```c
 void vterm_state_set_bold_highbright ( VTermState * state , int bold_is_highbright )
@@ -2205,8 +2115,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L471)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -2217,9 +2125,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@VTermState` | — |
-| `callbacks` | `@const_VTermStateCallbacks` | — |
-| `user` | `@` | — |
+| `state` | `@VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `callbacks` | `@const_VTermStateCallbacks` | State callback table for cursor, text, mode, property and scrolling changes. † |
+| `user` | `@` | Application context passed unchanged to the installed terminal callbacks. † |
 
 ```c
 void vterm_state_set_callbacks ( VTermState * state , const VTermStateCallbacks * callbacks , void * user )
@@ -2237,8 +2145,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L459)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -2249,9 +2155,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@VTermState` | — |
-| `default_fg` | `@const_VTermColor` | — |
-| `default_bg` | `@const_VTermColor` | — |
+| `state` | `@VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `default_fg` | `@const_VTermColor` | Default foreground colour used by terminal text. † |
+| `default_bg` | `@const_VTermColor` | Default background colour used by terminal cells. † |
 
 ```c
 void vterm_state_set_default_colors ( VTermState * state , const VTermColor * default_fg , const VTermColor * default_bg )
@@ -2269,8 +2175,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L469)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -2281,9 +2185,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@VTermState` | — |
-| `index` | `int` | — |
-| `col` | `@const_VTermColor` | — |
+| `state` | `@VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `index` | `int` | Colour-palette entry index. † |
+| `col` | `@const_VTermColor` | New colour assigned to the selected palette entry. † |
 
 ```c
 void vterm_state_set_palette_color ( VTermState * state , int index , const VTermColor * col )
@@ -2301,8 +2205,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L470)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -2313,11 +2215,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@VTermState` | — |
-| `callbacks` | `@const_VTermSelectionCallbacks` | — |
-| `user` | `@` | — |
-| `buffer` | `@char` | — |
-| `buflen` | `size_t` | — |
+| `state` | `@VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `callbacks` | `@const_VTermSelectionCallbacks` | Callback table for terminal selection and clipboard operations. † |
+| `user` | `@` | Application context passed unchanged to the installed terminal callbacks. † |
+| `buffer` | `@char` | Caller-provided working buffer for selection text processing. † |
+| `buflen` | `size_t` | Selection working-buffer capacity in bytes. † |
 
 ```c
 void vterm_state_set_selection_callbacks ( VTermState * state , const VTermSelectionCallbacks * callbacks , void * user , char * buffer , size_t buflen )
@@ -2335,8 +2237,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L490)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -2347,9 +2247,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@VTermState` | — |
-| `prop` | `VTermProp` | — |
-| `val` | `@VTermValue` | — |
+| `state` | `@VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `prop` | `VTermProp` | Terminal-property identifier selecting cursor, title, alternate-screen or another terminal property. † |
+| `val` | `@VTermValue` | New property value in the representation required by the selected property. † |
 
 **LMX result type:** `int`.
 
@@ -2369,8 +2269,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [vterm.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L473)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 
@@ -2381,9 +2279,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@VTermState` | — |
-| `fallbacks` | `@const_VTermStateFallbacks` | — |
-| `user` | `@` | — |
+| `state` | `@VTermState` | Terminal-state layer retaining cursor, pen attributes, modes, palette and callbacks. † |
+| `fallbacks` | `@const_VTermStateFallbacks` | Fallback callback table for escape sequences not handled by the normal state parser. † |
+| `user` | `@` | Application context passed unchanged to the installed terminal callbacks. † |
 
 ```c
 void vterm_state_set_unrecognised_fallbacks ( VTermState * state , const VTermStateFallbacks * fallbacks , void * user )
@@ -2400,7 +2298,5 @@ ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fa
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [vterm.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L462)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)

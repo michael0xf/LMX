@@ -19,8 +19,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | `inputSize` | `int` | Length or extent of the data referenced by `input`. † |
 | `output` | `@@short` | Storage for the result produced by the operation. † |
 | `outputSize` | `@int` | Length or extent of the data referenced by `output`. † |
-| `hz` | `@int` | — |
-| `channels` | `@int` | — |
+| `hz` | `@int` | Receives the decoded audio sample rate in samples per second per channel. † |
+| `channels` | `@int` | Receives the number of channels in the decoded audio. † |
 
 **LMX result type:** `native_bool`.
 

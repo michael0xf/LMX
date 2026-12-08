@@ -16,10 +16,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `pszFieldName` | `const_char_ptr` | — |
-| `eType` | `DBFFieldType` | — |
-| `nWidth` | `int` | — |
-| `nDecimals` | `int` | — |
+| `pszFieldName` | `const_char_ptr` | Database-field name to create or look up. † |
+| `eType` | `DBFFieldType` | Logical DBF field type selecting text, number, date or logical storage. † |
+| `nWidth` | `int` | Field width in bytes in each fixed-width DBF record. † |
+| `nDecimals` | `int` | Number of decimal fractional digits declared for the numeric field. † |
 
 **LMX result type:** `int`.
 
@@ -70,10 +70,10 @@ Source: [shapefil.h:505](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `pszFieldName` | `const_char_ptr` | — |
-| `chType` | `char` | — |
-| `nWidth` | `int` | — |
-| `nDecimals` | `int` | — |
+| `pszFieldName` | `const_char_ptr` | Database-field name to create or look up. † |
+| `chType` | `char` | Native one-character DBF field-type code. † |
+| `nWidth` | `int` | Field width in bytes in each fixed-width DBF record. † |
+| `nDecimals` | `int` | Number of decimal fractional digits declared for the numeric field. † |
 
 **LMX result type:** `int`.
 
@@ -104,11 +104,11 @@ Source: [shapefil.h:508](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iField` | `int` | — |
-| `pszFieldName` | `const_char_ptr` | — |
-| `chType` | `char` | — |
-| `nWidth` | `int` | — |
-| `nDecimals` | `int` | — |
+| `iField` | `int` | Zero-based index of the database column. † |
+| `pszFieldName` | `const_char_ptr` | Database-field name to create or look up. † |
+| `chType` | `char` | Native one-character DBF field-type code. † |
+| `nWidth` | `int` | Field width in bytes in each fixed-width DBF record. † |
+| `nDecimals` | `int` | Number of decimal fractional digits declared for the numeric field. † |
 
 **LMX result type:** `int`.
 
@@ -139,7 +139,7 @@ Source: [shapefil.h:516](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `psDBF` | `const_DBFHandle` | Opened DBF attribute table. † |
-| `pszFilename` | `const_char_ptr` | — |
+| `pszFilename` | `const_char_ptr` | Filesystem path of the DBF attribute file to open or create. † |
 
 **LMX result type:** `DBFHandle`.
 
@@ -217,7 +217,7 @@ Source: [shapefil.h:569](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | — |
+| `pszDBFFile` | `const_char_ptr` | Filesystem path of the DBF attribute file to open or create. † |
 
 **LMX result type:** `DBFHandle`.
 
@@ -257,8 +257,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:496](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L496) · [dbfcreate.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfcreate.c#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFCreate](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L496)
 
 
@@ -269,8 +267,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | — |
-| `pszCodePage` | `const_char_ptr` | — |
+| `pszDBFFile` | `const_char_ptr` | Filesystem path of the DBF attribute file to open or create. † |
+| `pszCodePage` | `const_char_ptr` | Code-page identifier specifying the text encoding of DBF fields. † |
 
 **LMX result type:** `DBFHandle`.
 
@@ -290,8 +288,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:497](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L497)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFCreateEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L497)
 
 
@@ -302,9 +298,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | — |
-| `pszCodePage` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszDBFFile` | `const_char_ptr` | Filesystem path of the DBF attribute file to open or create. † |
+| `pszCodePage` | `const_char_ptr` | Code-page identifier specifying the text encoding of DBF fields. † |
+| `psHooks` | `@const_SAHooks` | Custom file-I/O, numeric-conversion and diagnostic hooks used to access the dataset. † |
 
 **LMX result type:** `DBFHandle`.
 
@@ -324,8 +320,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:499](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L499)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFCreateLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L499)
 
 
@@ -337,7 +331,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iField` | `int` | — |
+| `iField` | `int` | Zero-based index of the database column. † |
 
 **LMX result type:** `int`.
 
@@ -440,7 +434,7 @@ Source: [shapefil.h:503](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `psDBF` | `const_DBFHandle` | Opened DBF attribute table. † |
-| `pszFieldName` | `const_char_ptr` | — |
+| `pszFieldName` | `const_char_ptr` | Database-field name to create or look up. † |
 
 **LMX result type:** `int`.
 
@@ -471,10 +465,10 @@ Source: [shapefil.h:524](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `psDBF` | `const_DBFHandle` | Opened DBF attribute table. † |
-| `iField` | `int` | — |
-| `pszFieldName` | `@char` | — |
-| `pnWidth` | `@int` | — |
-| `pnDecimals` | `@int` | — |
+| `iField` | `int` | Zero-based index of the database column. † |
+| `pszFieldName` | `@char` | Destination for the selected field's name. † |
+| `pnWidth` | `@int` | Receives the selected field's fixed width in bytes. † |
+| `pnDecimals` | `@int` | Receives the number of decimal fractional digits declared for the field. † |
 
 **LMX result type:** `DBFFieldType`.
 
@@ -525,7 +519,7 @@ Source: [shapefil.h:520](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `const_DBFHandle` | Opened DBF attribute table. † |
-| `iField` | `int` | — |
+| `iField` | `int` | Zero-based index of the database column. † |
 
 **LMX result type:** `char`.
 
@@ -626,8 +620,8 @@ Source: [shapefil.h:504](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `const_DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `iField` | `int` | Zero-based index of the database column. † |
 
 **LMX result type:** `int`.
 
@@ -678,7 +672,7 @@ Source: [shapefil.h:537](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `psDBF` | `const_DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
 
 **LMX result type:** `int`.
 
@@ -729,8 +723,8 @@ Source: [shapefil.h:562](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
-| `bIsDeleted` | `int` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `bIsDeleted` | `int` | Nonzero sets the record's deletion marker, while zero clears it. † |
 
 **LMX result type:** `int`.
 
@@ -760,8 +754,8 @@ Source: [shapefil.h:563](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | — |
-| `pszAccess` | `const_char_ptr` | — |
+| `pszDBFFile` | `const_char_ptr` | Filesystem path of the DBF attribute file to open or create. † |
+| `pszAccess` | `const_char_ptr` | File-access mode selecting reading or updating of the dataset. † |
 
 **LMX result type:** `DBFHandle`.
 
@@ -813,9 +807,9 @@ Source: [shapefil.h:488](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | — |
-| `pszAccess` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszDBFFile` | `const_char_ptr` | Filesystem path of the DBF attribute file to open or create. † |
+| `pszAccess` | `const_char_ptr` | File-access mode selecting reading or updating of the dataset. † |
+| `psHooks` | `@const_SAHooks` | Custom file-I/O, numeric-conversion and diagnostic hooks used to access the dataset. † |
 
 **LMX result type:** `DBFHandle`.
 
@@ -835,8 +829,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:493](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L493)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFOpenLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L493)
 
 
@@ -848,8 +840,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `iField` | `int` | Zero-based index of the database column. † |
 
 **LMX result type:** `SHPDate`.
 
@@ -880,8 +872,8 @@ Source: [shapefil.h:535](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `iField` | `int` | Zero-based index of the database column. † |
 
 **LMX result type:** `double`.
 
@@ -932,8 +924,8 @@ Source: [shapefil.h:529](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `iField` | `int` | Zero-based index of the database column. † |
 
 **LMX result type:** `int`.
 
@@ -984,8 +976,8 @@ Source: [shapefil.h:527](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `iField` | `int` | Zero-based index of the database column. † |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -1028,8 +1020,8 @@ Source: [shapefil.h:534](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `iField` | `int` | Zero-based index of the database column. † |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFReadStringAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -1072,7 +1064,7 @@ Source: [shapefil.h:532](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `hEntity` | `int` | — |
+| `hEntity` | `int` | Zero-based row or shape-record index in the attribute table. † |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFReadTuple ( DBFHandle psDBF , int hEntity )
@@ -1095,7 +1087,7 @@ Source: [shapefil.h:558](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `panMap` | `const_int_ptr` | — |
+| `panMap` | `const_int_ptr` | New-position array containing the old field index to place at each position. † |
 
 **LMX result type:** `int`.
 
@@ -1126,9 +1118,9 @@ Source: [shapefil.h:514](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `nYYSince1900` | `int` | — |
-| `nMM` | `int` | — |
-| `nDD` | `int` | — |
+| `nYYSince1900` | `int` | Modification year stored as the number of years since 1900. † |
+| `nMM` | `int` | Modification month number from 1 to 12. † |
+| `nDD` | `int` | Modification day of the month. † |
 
 ```c
 void SHPAPI_CALL DBFSetLastModifiedDate ( DBFHandle psDBF , int nYYSince1900 , int nMM , int nDD )
@@ -1157,7 +1149,7 @@ Source: [shapefil.h:575](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `bWriteFlag` | `int` | — |
+| `bWriteFlag` | `int` | Nonzero requests writing the DBF end-of-file marker. † |
 
 ```c
 void SHPAPI_CALL DBFSetWriteEndOfFileChar ( DBFHandle psDBF , int bWriteFlag )
@@ -1214,9 +1206,9 @@ Source: [shapefil.h:570](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `hEntity` | `int` | — |
-| `iField` | `int` | — |
-| `pValue` | `const_void_ptr` | — |
+| `hEntity` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `iField` | `int` | Zero-based index of the database column. † |
+| `pValue` | `const_void_ptr` | Already formatted field bytes copied directly into the fixed-width record. † |
 
 **LMX result type:** `int`.
 
@@ -1247,9 +1239,9 @@ Source: [shapefil.h:556](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
-| `dateFieldValue` | `@const_SHPDate` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `iField` | `int` | Zero-based index of the database column. † |
+| `dateFieldValue` | `@const_SHPDate` | Date components to encode into the selected DBF field. † |
 
 **LMX result type:** `int`.
 
@@ -1300,9 +1292,9 @@ Source: [shapefil.h:553](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
-| `dFieldValue` | `double` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `iField` | `int` | Zero-based index of the database column. † |
+| `dFieldValue` | `double` | Real numeric value assigned to the selected field. † |
 
 **LMX result type:** `int`.
 
@@ -1352,9 +1344,9 @@ Source: [shapefil.h:542](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
-| `nFieldValue` | `int` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `iField` | `int` | Zero-based index of the database column. † |
+| `nFieldValue` | `int` | Integer value assigned to the selected field. † |
 
 **LMX result type:** `int`.
 
@@ -1385,9 +1377,9 @@ Source: [shapefil.h:540](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
-| `lFieldValue` | `const_char` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `iField` | `int` | Zero-based index of the database column. † |
+| `lFieldValue` | `const_char` | DBF logical-value character written to the selected field. † |
 
 **LMX result type:** `int`.
 
@@ -1438,8 +1430,8 @@ Source: [shapefil.h:550](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `iField` | `int` | Zero-based index of the database column. † |
 
 **LMX result type:** `int`.
 
@@ -1490,9 +1482,9 @@ Source: [shapefil.h:547](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `iShape` | `int` | — |
-| `iField` | `int` | — |
-| `pszFieldValue` | `const_char_ptr` | — |
+| `iShape` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `iField` | `int` | Zero-based index of the database column. † |
+| `pszFieldValue` | `const_char_ptr` | Text value written to the selected database field. † |
 
 **LMX result type:** `int`.
 
@@ -1543,8 +1535,8 @@ Source: [shapefil.h:544](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Opened DBF attribute table. † |
-| `hEntity` | `int` | — |
-| `pRawTuple` | `const_void_ptr` | — |
+| `hEntity` | `int` | Zero-based row or shape-record index in the attribute table. † |
+| `pRawTuple` | `const_void_ptr` | Complete raw fixed-width DBF record bytes to write. † |
 
 **LMX result type:** `int`.
 
@@ -1574,7 +1566,7 @@ Source: [shapefil.h:559](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psHooks` | `@SAHooks` | — |
+| `psHooks` | `@SAHooks` | Hook table initialized with standard file operations or their UTF-8 path variant. † |
 
 ```c
 void SHPAPI_CALL SASetupDefaultHooks ( SAHooks * psHooks )
@@ -1592,8 +1584,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:154](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L154)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SASetupDefaultHooks](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L154)
 
 
@@ -1604,7 +1594,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psHooks` | `@SAHooks` | — |
+| `psHooks` | `@SAHooks` | Hook table initialized with standard file operations or their UTF-8 path variant. † |
 
 ```c
 void SHPAPI_CALL SASetupUtf8Hooks ( SAHooks * psHooks )
@@ -1622,8 +1612,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:156](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L156)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SASetupUtf8Hooks](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L156)
 
 
@@ -1634,7 +1622,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSBN` | `SBNSearchHandle` | — |
+| `hSBN` | `SBNSearchHandle` | Open on-disk SBN spatial-index handle used to locate candidate shapes. † |
 
 ```c
 void SHPAPI_CALL SBNCloseDiskTree ( SBNSearchHandle hSBN )
@@ -1652,8 +1640,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:405](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L405)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SBNCloseDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L405)
 
 
@@ -1664,8 +1650,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszSBNFilename` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszSBNFilename` | `const_char_ptr` | Filesystem path of the SBN spatial-index file. † |
+| `psHooks` | `@const_SAHooks` | Custom file-I/O, numeric-conversion and diagnostic hooks used to access the dataset. † |
 
 **LMX result type:** `SBNSearchHandle`.
 
@@ -1685,8 +1671,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:402](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L402)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SBNOpenDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L402)
 
 
@@ -1697,10 +1681,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSBN` | `const_SBNSearchHandle` | — |
-| `padfBoundsMin` | `const_double_ptr` | — |
-| `padfBoundsMax` | `const_double_ptr` | — |
-| `pnShapeCount` | `@int` | — |
+| `hSBN` | `const_SBNSearchHandle` | Open on-disk SBN spatial-index handle used to locate candidate shapes. † |
+| `padfBoundsMin` | `const_double_ptr` | Minimum coordinates of the query or root bounding box, one per dimension. † |
+| `padfBoundsMax` | `const_double_ptr` | Maximum coordinates of the query or root bounding box, one per dimension. † |
+| `pnShapeCount` | `@int` | Receives the number of candidate shape identifiers returned by the spatial query. † |
 
 ```c
 int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const double * padfBoundsMin , const double * padfBoundsMax , int * pnShapeCount )
@@ -1712,8 +1696,6 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const do
 
 Source: [shapefil.h:408](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L408)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SBNSearchDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L408)
 
 
@@ -1724,12 +1706,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSBN` | `const_SBNSearchHandle` | — |
-| `bMinX` | `int` | — |
-| `bMinY` | `int` | — |
-| `bMaxX` | `int` | — |
-| `bMaxY` | `int` | — |
-| `pnShapeCount` | `@int` | — |
+| `hSBN` | `const_SBNSearchHandle` | Open on-disk SBN spatial-index handle used to locate candidate shapes. † |
+| `bMinX` | `int` | Quantized minimum horizontal coordinate of the search rectangle. † |
+| `bMinY` | `int` | Quantized minimum vertical coordinate of the search rectangle. † |
+| `bMaxX` | `int` | Quantized maximum horizontal coordinate of the search rectangle. † |
+| `bMaxY` | `int` | Quantized maximum vertical coordinate of the search rectangle. † |
+| `pnShapeCount` | `@int` | Receives the number of candidate shape identifiers returned by the spatial query. † |
 
 ```c
 int SHPAPI_CALL1 ( * ) SBNSearchDiskTreeInteger ( const SBNSearchHandle hSBN , int bMinX , int bMinY , int bMaxX , int bMaxY , int * pnShapeCount )
@@ -1741,8 +1723,6 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTreeInteger ( const SBNSearchHandle hSBN , i
 
 Source: [shapefil.h:413](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L413)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SBNSearchDiskTreeInteger](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L413)
 
 
@@ -1753,7 +1733,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `panShapeId` | `@int` | — |
+| `panShapeId` | `@int` | Allocated array of spatial-search result identifiers to release. † |
 
 ```c
 void SHPAPI_CALL SBNSearchFreeIds ( int * panShapeId )
@@ -1771,8 +1751,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:417](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L417)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SBNSearchFreeIds](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L417)
 
 
@@ -1783,11 +1761,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_double_ptr` | — |
-| `arg2` | `const_double_ptr` | — |
-| `arg3` | `const_double_ptr` | — |
-| `arg4` | `const_double_ptr` | — |
-| `arg5` | `int` | — |
+| `arg1` | `const_double_ptr` | Minimum coordinate vector of one of the two compared bounding boxes. † |
+| `arg2` | `const_double_ptr` | Maximum coordinate vector of one of the two compared bounding boxes. † |
+| `arg3` | `const_double_ptr` | Minimum coordinate vector of one of the two compared bounding boxes. † |
+| `arg4` | `const_double_ptr` | Maximum coordinate vector of one of the two compared bounding boxes. † |
+| `arg5` | `int` | Number of coordinate dimensions used by the bounding boxes. † |
 
 **LMX result type:** `int`.
 
@@ -1805,9 +1783,7 @@ geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [shapefil.h:374](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L374)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [shapefil.h:374](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L374) · [shptree.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/shapelib/shptree.c#L240)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPCheckBoundsOverlap](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L374)
 
@@ -1867,7 +1843,7 @@ Source: [shapefil.h:316](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDiskTree` | `SHPTreeDiskHandle` | — |
+| `hDiskTree` | `SHPTreeDiskHandle` | Open disk-backed QIX spatial-index handle. † |
 
 ```c
 void SHPAPI_CALL SHPCloseDiskTree ( SHPTreeDiskHandle hDiskTree )
@@ -1884,8 +1860,6 @@ geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [shapefil.h:386](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L386)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPCloseDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L386)
 
@@ -1925,8 +1899,8 @@ Source: [shapefil.h:304](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | — |
-| `nShapeType` | `int` | — |
+| `pszShapeFile` | `const_char_ptr` | Filesystem base path of the shapefile geometry dataset. † |
+| `nShapeType` | `int` | Geometry type code, such as point, polyline, polygon or multipatch. † |
 
 **LMX result type:** `SHPHandle`.
 
@@ -1966,8 +1940,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:292](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L292) · [shprewind.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPCreate](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L292)
 
 
@@ -1978,9 +1950,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | — |
-| `nShapeType` | `int` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszShapeFile` | `const_char_ptr` | Filesystem base path of the shapefile geometry dataset. † |
+| `nShapeType` | `int` | Geometry type code, such as point, polyline, polygon or multipatch. † |
+| `psHooks` | `@const_SAHooks` | Custom file-I/O, numeric-conversion and diagnostic hooks used to access the dataset. † |
 
 **LMX result type:** `SHPHandle`.
 
@@ -2000,8 +1972,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:293](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L293)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPCreateLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L293)
 
 
@@ -2012,16 +1982,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nSHPType` | `int` | — |
-| `nShapeId` | `int` | — |
-| `nParts` | `int` | — |
-| `panPartStart` | `const_int_ptr` | — |
-| `panPartType` | `const_int_ptr` | — |
-| `nVertices` | `int` | — |
-| `padfX` | `const_double_ptr` | — |
-| `padfY` | `const_double_ptr` | — |
-| `padfZ` | `const_double_ptr` | — |
-| `padfM` | `const_double_ptr` | — |
+| `nSHPType` | `int` | Geometry type code, such as point, polyline, polygon or multipatch. † |
+| `nShapeId` | `int` | Shape record identifier stored in the created geometry object. † |
+| `nParts` | `int` | Number of constituent parts or rings in the geometry. † |
+| `panPartStart` | `const_int_ptr` | Vertex-array starting index of each geometry part. † |
+| `panPartType` | `const_int_ptr` | Type code of each geometry part, particularly for multipatch objects. † |
+| `nVertices` | `int` | Total number of vertices in the supplied coordinate arrays. † |
+| `padfX` | `const_double_ptr` | Array of horizontal X coordinates, one per vertex. † |
+| `padfY` | `const_double_ptr` | Array of vertical Y coordinates, one per vertex. † |
+| `padfZ` | `const_double_ptr` | Optional array of elevation Z coordinates, one per vertex. † |
+| `padfM` | `const_double_ptr` | Optional array of per-vertex measure values. † |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPCreateObject ( int nSHPType , int nShapeId , int nParts , const int * panPartStart , const int * panPartType , int nVertices , const double * padfX , const double * padfY , const double * padfZ , const double * padfM )
@@ -2053,8 +2023,6 @@ Excerpt from the original upstream usage program; open the source for includes, 
 
 Source: [shapefil.h:306](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L306) · [shpadd.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shpadd.c#L132)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPCreateObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L306)
 
 
@@ -2065,11 +2033,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nSHPType` | `int` | — |
-| `nVertices` | `int` | — |
-| `padfX` | `const_double_ptr` | — |
-| `padfY` | `const_double_ptr` | — |
-| `padfZ` | `const_double_ptr` | — |
+| `nSHPType` | `int` | Geometry type code, such as point, polyline, polygon or multipatch. † |
+| `nVertices` | `int` | Total number of vertices in the supplied coordinate arrays. † |
+| `padfX` | `const_double_ptr` | Array of horizontal X coordinates, one per vertex. † |
+| `padfY` | `const_double_ptr` | Array of vertical Y coordinates, one per vertex. † |
+| `padfZ` | `const_double_ptr` | Optional array of elevation Z coordinates, one per vertex. † |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertices , const double * padfX , const double * padfY , const double * padfZ )
@@ -2080,8 +2048,6 @@ SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertice
 **Call form `SHPCreateSimpleObject`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
 Source: [shapefil.h:311](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L311)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPCreateSimpleObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L311)
 
@@ -2094,10 +2060,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hSHP` | `SHPHandle` | Opened Shapefile geometry dataset. † |
-| `nDimension` | `int` | — |
-| `nMaxDepth` | `int` | — |
-| `padfBoundsMin` | `const_double_ptr` | — |
-| `padfBoundsMax` | `const_double_ptr` | — |
+| `nDimension` | `int` | Number of coordinate dimensions used by the bounding boxes. † |
+| `nMaxDepth` | `int` | Maximum subdivision depth of the spatial search tree. † |
+| `padfBoundsMin` | `const_double_ptr` | Minimum coordinates of the query or root bounding box, one per dimension. † |
+| `padfBoundsMax` | `const_double_ptr` | Maximum coordinates of the query or root bounding box, one per dimension. † |
 
 ```c
 SHPTree SHPAPI_CALL1 ( * ) SHPCreateTree ( SHPHandle hSHP , int nDimension , int nMaxDepth , const double * padfBoundsMin , const double * padfBoundsMax )
@@ -2167,7 +2133,7 @@ Source: [shapefil.h:303](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hTree` | `@SHPTree` | — |
+| `hTree` | `@SHPTree` | In-memory spatial tree retaining bounding boxes and shape identifiers. † |
 
 ```c
 void SHPAPI_CALL SHPDestroyTree ( SHPTree * hTree )
@@ -2185,8 +2151,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:363](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L363)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPDestroyTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L363)
 
 
@@ -2198,10 +2162,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hSHP` | `const_SHPHandle` | Opened Shapefile geometry dataset. † |
-| `pnEntities` | `@int` | — |
-| `pnShapeType` | `@int` | — |
-| `padfMinBound` | `@double` | — |
-| `padfMaxBound` | `@double` | — |
+| `pnEntities` | `@int` | Receives the number of geometry records in the dataset. † |
+| `pnShapeType` | `@int` | Receives the dataset's geometry-type code. † |
+| `padfMinBound` | `@double` | Receives the minimum dataset bounds for X, Y, Z and M. † |
+| `padfMaxBound` | `@double` | Receives the maximum dataset bounds for X, Y, Z and M. † |
 
 ```c
 void SHPAPI_CALL SHPGetInfo ( const SHPHandle hSHP , int * pnEntities , int * pnShapeType , double * padfMinBound , double * padfMaxBound )
@@ -2249,8 +2213,8 @@ Source: [shapefil.h:295](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | — |
-| `pszAccess` | `const_char_ptr` | — |
+| `pszShapeFile` | `const_char_ptr` | Filesystem base path of the shapefile geometry dataset. † |
+| `pszAccess` | `const_char_ptr` | File-access mode selecting reading or updating of the dataset. † |
 
 **LMX result type:** `SHPHandle`.
 
@@ -2302,8 +2266,8 @@ Source: [shapefil.h:272](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszQIXFilename` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszQIXFilename` | `const_char_ptr` | Filesystem path of the QIX spatial-index file. † |
+| `psHooks` | `@const_SAHooks` | Custom file-I/O, numeric-conversion and diagnostic hooks used to access the dataset. † |
 
 **LMX result type:** `SHPTreeDiskHandle`.
 
@@ -2323,8 +2287,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:383](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L383)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPOpenDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L383)
 
 
@@ -2335,9 +2297,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | — |
-| `pszAccess` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszShapeFile` | `const_char_ptr` | Filesystem base path of the shapefile geometry dataset. † |
+| `pszAccess` | `const_char_ptr` | File-access mode selecting reading or updating of the dataset. † |
+| `psHooks` | `@const_SAHooks` | Custom file-I/O, numeric-conversion and diagnostic hooks used to access the dataset. † |
 
 **LMX result type:** `SHPHandle`.
 
@@ -2357,8 +2319,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:275](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L275)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPOpenLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L275)
 
 
@@ -2369,10 +2329,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | — |
-| `pszAccess` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
-| `bRestoreSHX` | `int` | — |
+| `pszShapeFile` | `const_char_ptr` | Filesystem base path of the shapefile geometry dataset. † |
+| `pszAccess` | `const_char_ptr` | File-access mode selecting reading or updating of the dataset. † |
+| `psHooks` | `@const_SAHooks` | Custom file-I/O, numeric-conversion and diagnostic hooks used to access the dataset. † |
+| `bRestoreSHX` | `int` | Nonzero allows rebuilding a missing or damaged SHX index from geometry records. † |
 
 **LMX result type:** `SHPHandle`.
 
@@ -2392,8 +2352,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:278](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L278)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPOpenLLEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L278)
 
 
@@ -2404,7 +2362,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nPartType` | `int` | — |
+| `nPartType` | `int` | Multipatch part-type code whose name is requested. † |
 
 ```c
 const char SHPAPI_CALL1 ( * ) SHPPartTypeName ( int nPartType )
@@ -2436,8 +2394,6 @@ Excerpt from the original upstream usage program; open the source for includes, 
 
 Source: [shapefil.h:320](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L320) · [shpdump.c:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shpdump.c#L134)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPPartTypeName](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L320)
 
 
@@ -2449,7 +2405,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hSHP` | `const_SHPHandle` | Opened Shapefile geometry dataset. † |
-| `iShape` | `int` | — |
+| `iShape` | `int` | Zero-based index of the geometry record to read. † |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPReadObject ( const SHPHandle hSHP , int iShape )
@@ -2491,9 +2447,9 @@ Source: [shapefil.h:299](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | — |
-| `pszAccess` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `pszShapeFile` | `const_char_ptr` | Filesystem base path of the shapefile geometry dataset. † |
+| `pszAccess` | `const_char_ptr` | File-access mode selecting reading or updating of the dataset. † |
+| `psHooks` | `@const_SAHooks` | Custom file-I/O, numeric-conversion and diagnostic hooks used to access the dataset. † |
 
 **LMX result type:** `int`.
 
@@ -2512,8 +2468,6 @@ geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [shapefil.h:282](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L282)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPRestoreSHX](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L282)
 
@@ -2577,9 +2531,9 @@ Source: [shapefil.h:314](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fp` | `@FILE` | C file stream used by the operation. † |
-| `padfBoundsMin` | `@double` | — |
-| `padfBoundsMax` | `@double` | — |
-| `pnShapeCount` | `@int` | — |
+| `padfBoundsMin` | `@double` | Minimum coordinates of the query or root bounding box, one per dimension. † |
+| `padfBoundsMax` | `@double` | Maximum coordinates of the query or root bounding box, one per dimension. † |
+| `pnShapeCount` | `@int` | Receives the number of candidate shape identifiers returned by the spatial query. † |
 
 ```c
 int SHPAPI_CALL1 ( * ) SHPSearchDiskTree ( FILE * fp , double * padfBoundsMin , double * padfBoundsMax , int * pnShapeCount )
@@ -2601,10 +2555,10 @@ Source: [shapefil.h:378](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDiskTree` | `const_SHPTreeDiskHandle` | — |
-| `padfBoundsMin` | `@double` | — |
-| `padfBoundsMax` | `@double` | — |
-| `pnShapeCount` | `@int` | — |
+| `hDiskTree` | `const_SHPTreeDiskHandle` | Open disk-backed QIX spatial-index handle. † |
+| `padfBoundsMin` | `@double` | Minimum coordinates of the query or root bounding box, one per dimension. † |
+| `padfBoundsMax` | `@double` | Maximum coordinates of the query or root bounding box, one per dimension. † |
+| `pnShapeCount` | `@int` | Receives the number of candidate shape identifiers returned by the spatial query. † |
 
 ```c
 int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree , double * padfBoundsMin , double * padfBoundsMax , int * pnShapeCount )
@@ -2615,8 +2569,6 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree ,
 **Call form `SHPSearchDiskTreeEx`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
 Source: [shapefil.h:389](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L389)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPSearchDiskTreeEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L389)
 
@@ -2629,7 +2581,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hSHP` | `SHPHandle` | Opened Shapefile geometry dataset. † |
-| `bFastMode` | `int` | — |
+| `bFastMode` | `int` | Nonzero enables reuse of an internal geometry object during reading. † |
 
 ```c
 void SHPAPI_CALL SHPSetFastModeReadObject ( SHPHandle hSHP , int bFastMode )
@@ -2659,7 +2611,7 @@ Source: [shpopen.c:941](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hTree` | `@SHPTree` | — |
+| `hTree` | `@SHPTree` | In-memory spatial tree retaining bounding boxes and shape identifiers. † |
 | `psObject` | `@SHPObject` | Shapefile geometry object with vertices and part boundaries. † |
 
 **LMX result type:** `int`.
@@ -2690,10 +2642,10 @@ Source: [shapefil.h:367](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hTree` | `@const_SHPTree` | — |
-| `padfBoundsMin` | `@double` | — |
-| `padfBoundsMax` | `@double` | — |
-| `arg4` | `@int` | — |
+| `hTree` | `@const_SHPTree` | In-memory spatial tree retaining bounding boxes and shape identifiers. † |
+| `padfBoundsMin` | `@double` | Minimum coordinates of the query or root bounding box, one per dimension. † |
+| `padfBoundsMax` | `@double` | Maximum coordinates of the query or root bounding box, one per dimension. † |
+| `arg4` | `@int` | Receives the number of candidate shape identifiers returned by the spatial query. † |
 
 ```c
 int SHPAPI_CALL1 ( * ) SHPTreeFindLikelyShapes ( const SHPTree * hTree , double * padfBoundsMin , double * padfBoundsMax , int * )
@@ -2703,9 +2655,7 @@ int SHPAPI_CALL1 ( * ) SHPTreeFindLikelyShapes ( const SHPTree * hTree , double 
 
 **Call form `SHPTreeFindLikelyShapes`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
-Source: [shapefil.h:372](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [shapefil.h:372](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372) · [shptree.c:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/shapelib/shptree.c#L570)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPTreeFindLikelyShapes](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372)
 
@@ -2717,7 +2667,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hTree` | `@SHPTree` | — |
+| `hTree` | `@SHPTree` | In-memory spatial tree retaining bounding boxes and shape identifiers. † |
 
 ```c
 void SHPAPI_CALL SHPTreeTrimExtraNodes ( SHPTree * hTree )
@@ -2735,8 +2685,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:369](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L369)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPTreeTrimExtraNodes](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L369)
 
 
@@ -2747,7 +2695,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nSHPType` | `int` | — |
+| `nSHPType` | `int` | Geometry type code, such as point, polyline, polygon or multipatch. † |
 
 ```c
 const char SHPAPI_CALL1 ( * ) SHPTypeName ( int nSHPType )
@@ -2778,8 +2726,6 @@ printf("File Bounds: (%.*g,%.*g,%.*g,%.*g)\n"
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
 Source: [shapefil.h:319](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L319) · [shpdump.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shpdump.c#L76)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPTypeName](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L319)
 
@@ -2820,7 +2766,7 @@ Source: [shapefil.h:317](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hSHP` | `SHPHandle` | Opened Shapefile geometry dataset. † |
-| `iShape` | `int` | — |
+| `iShape` | `int` | Geometry record index to replace, or -1 to append a new record. † |
 | `psObject` | `@const_SHPObject` | Shapefile geometry object with vertices and part boundaries. † |
 
 **LMX result type:** `int`.
@@ -2871,8 +2817,8 @@ Source: [shapefil.h:300](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hTree` | `@SHPTree` | — |
-| `pszFilename` | `const_char_ptr` | — |
+| `hTree` | `@SHPTree` | In-memory spatial tree retaining bounding boxes and shape identifiers. † |
+| `pszFilename` | `const_char_ptr` | Destination path for the serialized spatial tree. † |
 
 **LMX result type:** `int`.
 
@@ -2892,8 +2838,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [shapefil.h:365](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L365)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPWriteTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L365)
 
 
@@ -2904,9 +2848,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hTree` | `@SHPTree` | — |
-| `pszFilename` | `const_char_ptr` | — |
-| `psHooks` | `@const_SAHooks` | — |
+| `hTree` | `@SHPTree` | In-memory spatial tree retaining bounding boxes and shape identifiers. † |
+| `pszFilename` | `const_char_ptr` | Destination path for the serialized spatial tree. † |
+| `psHooks` | `@const_SAHooks` | Custom file-I/O, numeric-conversion and diagnostic hooks used to access the dataset. † |
 
 **LMX result type:** `int`.
 
@@ -2925,7 +2869,5 @@ geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [shapefil.h:393](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L393)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPWriteTreeLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L393)

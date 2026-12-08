@@ -16,7 +16,7 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Вместимость буфера форматированного вывода в байтах, включая место для завершающего нуля. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
@@ -45,7 +45,7 @@ __inline int c99_snprintf ( char * str , size_t size , const char * format , ...
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `size` | `size_t` | — |
+| `size` | `size_t` | Вместимость буфера форматированного вывода в байтах, включая место для завершающего нуля. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `ap` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
@@ -77,9 +77,9 @@ db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `@dict` | — |
-| `key` | `@` | — |
-| `val` | `@` | — |
+| `ht` | `@dict` | Хеш-словарь с парами ключ/значение и обработчиками хеширования, сравнения и управления памятью. † |
+| `key` | `@` | Ключ словаря для вставки, поиска, замены или удаления. † |
+| `val` | `@` | Значение для связывания с ключом словаря. † |
 
 **Тип результата LMX:** `int`.
 
@@ -99,7 +99,7 @@ db\redis\hiredis\dictAdd(input_ht input_key input_val)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dict.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L140) · [dict.h:117](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L117)
+Источник: [dict.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L140) · [dict.h:117](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L117) · [dict.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L140)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -111,8 +111,8 @@ db\redis\hiredis\dictAdd(input_ht input_key input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `@dictType` | — |
-| `privDataPtr` | `@` | — |
+| `type` | `@dictType` | Таблица операций словаря для хеширования, сравнения ключей и управления временем жизни ключей и значений. † |
+| `privDataPtr` | `@` | Контекст приложения, передаваемый обработчикам операций словаря. † |
 
 **Тип результата LMX:** `@dict`.
 
@@ -132,7 +132,7 @@ db\redis\hiredis\dictCreate(input_type input_privDataPtr)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dict.c:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L73) · [dict.h:115](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L115)
+Источник: [dict.c:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L73) · [dict.h:115](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L115) · [dict.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L73)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -144,8 +144,8 @@ db\redis\hiredis\dictCreate(input_type input_privDataPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `@dict` | — |
-| `key` | `const_void_ptr` | — |
+| `ht` | `@dict` | Хеш-словарь с парами ключ/значение и обработчиками хеширования, сравнения и управления памятью. † |
+| `key` | `const_void_ptr` | Ключ словаря для вставки, поиска, замены или удаления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -165,7 +165,7 @@ db\redis\hiredis\dictDelete(input_ht input_key)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dict.c:193](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L193) · [dict.h:119](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L119)
+Источник: [dict.c:193](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L193) · [dict.h:119](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L119) · [dict.c:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L193)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -177,8 +177,8 @@ db\redis\hiredis\dictDelete(input_ht input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `@dict` | — |
-| `size` | `ulong` | — |
+| `ht` | `@dict` | Хеш-словарь с парами ключ/значение и обработчиками хеширования, сравнения и управления памятью. † |
+| `size` | `ulong` | Запрошенная вместимость корзин хеш-таблицы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -198,7 +198,7 @@ db\redis\hiredis\dictExpand(input_ht input_size)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dict.c:91](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L91) · [dict.h:116](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L116)
+Источник: [dict.c:91](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L91) · [dict.h:116](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L116) · [dict.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L91)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -210,8 +210,8 @@ db\redis\hiredis\dictExpand(input_ht input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `@dict` | — |
-| `key` | `const_void_ptr` | — |
+| `ht` | `@dict` | Хеш-словарь с парами ключ/значение и обработчиками хеширования, сравнения и управления памятью. † |
+| `key` | `const_void_ptr` | Ключ словаря для вставки, поиска, замены или удаления. † |
 
 **Тип результата LMX:** `@dictEntry`.
 
@@ -231,8 +231,6 @@ db\redis\hiredis\dictFind(input_ht input_key)
 
 Источник: [dict.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L121)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -243,8 +241,8 @@ db\redis\hiredis\dictFind(input_ht input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const_uchar_ptr` | — |
-| `len` | `int` | — |
+| `buf` | `const_uchar_ptr` | Байты ключа для вычисления хеша. † |
+| `len` | `int` | Число байтов ключа, включаемых в хеш. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -267,7 +265,7 @@ db\redis\hiredis\dictGenHashFunction(input_buf input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dict.c:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L52) · [dict.h:113](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L113) · [dict.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L114)
+Источник: [dict.c:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L52) · [dict.h:113](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L113) · [dict.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L114) · [dict.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L52) · [dict.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.h#L113)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -279,8 +277,8 @@ db\redis\hiredis\dictGenHashFunction(input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@dictIterator` | — |
-| `ht` | `@dict` | — |
+| `iter` | `@dictIterator` | Итератор хеш-таблицы, сохраняющий текущую корзину и позицию элемента. † |
+| `ht` | `@dict` | Хеш-словарь с парами ключ/значение и обработчиками хеширования, сравнения и управления памятью. † |
 
 ```c
 static void dictInitIterator ( dictIterator * iter , dict * ht )
@@ -298,8 +296,6 @@ db\redis\hiredis\dictInitIterator(input_iter input_ht)
 
 Источник: [dict.h:122](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L122)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -310,7 +306,7 @@ db\redis\hiredis\dictInitIterator(input_iter input_ht)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@dictIterator` | — |
+| `iter` | `@dictIterator` | Итератор хеш-таблицы, сохраняющий текущую корзину и позицию элемента. † |
 
 **Тип результата LMX:** `@dictEntry`.
 
@@ -330,8 +326,6 @@ db\redis\hiredis\dictNext(input_iter)
 
 Источник: [dict.h:123](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L123)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -342,7 +336,7 @@ db\redis\hiredis\dictNext(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `@dict` | — |
+| `ht` | `@dict` | Хеш-словарь с парами ключ/значение и обработчиками хеширования, сравнения и управления памятью. † |
 
 ```c
 static void dictRelease ( dict * ht )
@@ -360,7 +354,7 @@ db\redis\hiredis\dictRelease(input_ht)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dict.c:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L249) · [dict.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L120)
+Источник: [dict.c:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L249) · [dict.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L120) · [dict.c:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L249)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -372,9 +366,9 @@ db\redis\hiredis\dictRelease(input_ht)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `@dict` | — |
-| `key` | `@` | — |
-| `val` | `@` | — |
+| `ht` | `@dict` | Хеш-словарь с парами ключ/значение и обработчиками хеширования, сравнения и управления памятью. † |
+| `key` | `@` | Ключ словаря для вставки, поиска, замены или удаления. † |
+| `val` | `@` | Значение для связывания с ключом словаря. † |
 
 **Тип результата LMX:** `int`.
 
@@ -394,7 +388,7 @@ db\redis\hiredis\dictReplace(input_ht input_key input_val)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [dict.c:165](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L165) · [dict.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L118)
+Источник: [dict.c:165](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L165) · [dict.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L118) · [dict.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L165)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -406,9 +400,9 @@ db\redis\hiredis\dictReplace(input_ht input_key input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `const_char_ptr` | — |
-| `end` | `const_char_ptr` | — |
-| `out` | `@double` | — |
+| `start` | `const_char_ptr` | Первый символ диапазона числового текста для разбора. † |
+| `end` | `const_char_ptr` | Граница сразу после последнего символа диапазона числового текста для разбора. † |
+| `out` | `@double` | Принимает разобранное число в запрошенном целевом представлении. † |
 
 **Тип результата LMX:** `ffc_result`.
 
@@ -428,7 +422,7 @@ db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ffc.h:239](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L239) · [ffc.h:254](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L254)
+Источник: [ffc.h:239](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L239) · [ffc.h:254](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L254) · [ffc.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ffc.h#L239)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -440,10 +434,10 @@ db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `const_char_ptr` | — |
-| `end` | `const_char_ptr` | — |
-| `out` | `@double` | — |
-| `options` | `ffc_parse_options` | — |
+| `start` | `const_char_ptr` | Первый символ диапазона числового текста для разбора. † |
+| `end` | `const_char_ptr` | Граница сразу после последнего символа диапазона числового текста для разбора. † |
+| `out` | `@double` | Принимает разобранное число в запрошенном целевом представлении. † |
+| `options` | `ffc_parse_options` | Параметры разбора чисел, выбирающие допустимые форматы и поведение преобразования. † |
 
 **Тип результата LMX:** `ffc_result`.
 
@@ -463,8 +457,6 @@ db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out i
 
 Источник: [ffc.h:255](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L255)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -475,9 +467,9 @@ db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `const_char_ptr` | — |
-| `end` | `const_char_ptr` | — |
-| `out` | `@float` | — |
+| `start` | `const_char_ptr` | Первый символ диапазона числового текста для разбора. † |
+| `end` | `const_char_ptr` | Граница сразу после последнего символа диапазона числового текста для разбора. † |
+| `out` | `@float` | Принимает разобранное число в запрошенном целевом представлении. † |
 
 **Тип результата LMX:** `ffc_result`.
 
@@ -497,8 +489,6 @@ db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
 
 Источник: [ffc.h:263](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L263)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -509,10 +499,10 @@ db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `const_char_ptr` | — |
-| `end` | `const_char_ptr` | — |
-| `out` | `@float` | — |
-| `options` | `ffc_parse_options` | — |
+| `start` | `const_char_ptr` | Первый символ диапазона числового текста для разбора. † |
+| `end` | `const_char_ptr` | Граница сразу после последнего символа диапазона числового текста для разбора. † |
+| `out` | `@float` | Принимает разобранное число в запрошенном целевом представлении. † |
+| `options` | `ffc_parse_options` | Параметры разбора чисел, выбирающие допустимые форматы и поведение преобразования. † |
 
 **Тип результата LMX:** `ffc_result`.
 
@@ -532,8 +522,6 @@ db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out in
 
 Источник: [ffc.h:264](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L264)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -544,7 +532,7 @@ db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина исходного числового текста в байтах. † |
 | `input` | `const_char_ptr` | Входные данные, используемые операцией. † |
 | `out` | `@double` | Место для результата операции. † |
 
@@ -576,9 +564,9 @@ db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина исходного числового текста в байтах. † |
 | `input` | `const_char_ptr` | Входные данные, используемые операцией. † |
-| `outcome` | `@ffc_outcome` | — |
+| `outcome` | `@ffc_outcome` | Принимает биты состояния преобразования: успех, некорректный ввод или выход числа за диапазон. † |
 
 **Тип результата LMX:** `double`.
 
@@ -598,7 +586,7 @@ db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ffc.h:206](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L206) · [ffc.h:210](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L210)
+Источник: [ffc.h:206](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L206) · [ffc.h:210](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L210) · [ffc.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ffc.h#L206)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -610,8 +598,8 @@ db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | — |
-| `s` | `const_char_ptr` | — |
+| `len` | `size_t` | Длина исходного числового текста в байтах. † |
+| `s` | `const_char_ptr` | Исходный числовой текст для разбора. † |
 | `out` | `@float` | Место для результата операции. † |
 
 **Тип результата LMX:** `ffc_result`.
@@ -642,9 +630,9 @@ db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | — |
-| `s` | `const_char_ptr` | — |
-| `outcome` | `@ffc_outcome` | — |
+| `len` | `size_t` | Длина исходного числового текста в байтах. † |
+| `s` | `const_char_ptr` | Исходный числовой текст для разбора. † |
+| `outcome` | `@ffc_outcome` | Принимает биты состояния преобразования: успех, некорректный ввод или выход числа за диапазон. † |
 
 **Тип результата LMX:** `float`.
 
@@ -664,7 +652,7 @@ db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ffc.h:257](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L257) · [ffc.h:261](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L261)
+Источник: [ffc.h:257](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L257) · [ffc.h:261](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L261) · [ffc.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ffc.h#L257)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -676,9 +664,9 @@ db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина исходного числового текста в байтах. † |
 | `input` | `const_char_ptr` | Входные данные, используемые операцией. † |
-| `base` | `int` | — |
+| `base` | `int` | Основание системы счисления для преобразования целого. † |
 | `out` | `@int32_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `ffc_result`.
@@ -709,10 +697,10 @@ db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина исходного числового текста в байтах. † |
 | `input` | `const_char_ptr` | Входные данные, используемые операцией. † |
-| `base` | `int` | — |
-| `outcome` | `@ffc_outcome` | — |
+| `base` | `int` | Основание системы счисления для преобразования целого. † |
+| `outcome` | `@ffc_outcome` | Принимает биты состояния преобразования: успех, некорректный ввод или выход числа за диапазон. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -742,9 +730,9 @@ db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_out
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина исходного числового текста в байтах. † |
 | `input` | `const_char_ptr` | Входные данные, используемые операцией. † |
-| `base` | `int` | — |
+| `base` | `int` | Основание системы счисления для преобразования целого. † |
 | `out` | `@int64_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `ffc_result`.
@@ -775,10 +763,10 @@ db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина исходного числового текста в байтах. † |
 | `input` | `const_char_ptr` | Входные данные, используемые операцией. † |
-| `base` | `int` | — |
-| `outcome` | `@ffc_outcome` | — |
+| `base` | `int` | Основание системы счисления для преобразования целого. † |
+| `outcome` | `@ffc_outcome` | Принимает биты состояния преобразования: успех, некорректный ввод или выход числа за диапазон. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -798,7 +786,7 @@ db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_out
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ffc.h:271](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L271) · [ffc.h:275](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L275)
+Источник: [ffc.h:271](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L271) · [ffc.h:275](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L275) · [ffc.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ffc.h#L271)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -810,9 +798,9 @@ db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_out
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `const_char_ptr` | — |
-| `end` | `const_char_ptr` | — |
-| `out` | `@ffc_json_number` | — |
+| `start` | `const_char_ptr` | Первый символ диапазона числового текста для разбора. † |
+| `end` | `const_char_ptr` | Граница сразу после последнего символа диапазона числового текста для разбора. † |
+| `out` | `@ffc_json_number` | Принимает разобранное число в запрошенном целевом представлении. † |
 
 **Тип результата LMX:** `ffc_result`.
 
@@ -831,8 +819,6 @@ db\redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ffc.h:304](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L304)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -874,9 +860,9 @@ db\redis\hiredis\ffc_parse_options_default()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина исходного числового текста в байтах. † |
 | `input` | `const_char_ptr` | Входные данные, используемые операцией. † |
-| `base` | `int` | — |
+| `base` | `int` | Основание системы счисления для преобразования целого. † |
 | `out` | `@uint32_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `ffc_result`.
@@ -907,10 +893,10 @@ db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина исходного числового текста в байтах. † |
 | `input` | `const_char_ptr` | Входные данные, используемые операцией. † |
-| `base` | `int` | — |
-| `outcome` | `@ffc_outcome` | — |
+| `base` | `int` | Основание системы счисления для преобразования целого. † |
+| `outcome` | `@ffc_outcome` | Принимает биты состояния преобразования: успех, некорректный ввод или выход числа за диапазон. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -940,9 +926,9 @@ db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_out
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина исходного числового текста в байтах. † |
 | `input` | `const_char_ptr` | Входные данные, используемые операцией. † |
-| `base` | `int` | — |
+| `base` | `int` | Основание системы счисления для преобразования целого. † |
 | `out` | `@uint64_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `ffc_result`.
@@ -973,10 +959,10 @@ db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина исходного числового текста в байтах. † |
 | `input` | `const_char_ptr` | Входные данные, используемые операцией. † |
-| `base` | `int` | — |
-| `outcome` | `@ffc_outcome` | — |
+| `base` | `int` | Основание системы счисления для преобразования целого. † |
+| `outcome` | `@ffc_outcome` | Принимает биты состояния преобразования: успех, некорректный ввод или выход числа за диапазон. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -1006,7 +992,7 @@ db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_out
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `redisRunLoop` | `@RedisRunLoop` | — |
+| `redisRunLoop` | `@RedisRunLoop` | Адаптер цикла macOS для асинхронного соединения Redis, подлежащий освобождению. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1026,8 +1012,6 @@ db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
 
 Источник: [macosx.h:48](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -1038,7 +1022,7 @@ db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reply` | `@` | — |
+| `reply` | `@` | Дерево ответа Redis RESP, включая вложенные массивы и строковые значения, для освобождения. † |
 
 ```c
 void freeReplyObject ( void * reply )
@@ -1078,7 +1062,7 @@ db\redis\hiredis\freeReplyObject(input_reply)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis.c:90](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L90) · [hiredis.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L136) · [hiredis.h:137](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L137) · [example.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L47)
+Источник: [hiredis.c:90](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L90) · [hiredis.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L136) · [hiredis.h:137](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L137) · [example.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L47) · [hiredis.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L90) · [hiredis.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.h#L136)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: freeReplyObject](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L137)
 
@@ -1090,8 +1074,8 @@ db\redis\hiredis\freeReplyObject(input_reply)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmemb` | `size_t` | — |
-| `size` | `size_t` | — |
+| `nmemb` | `size_t` | Число выделяемых элементов с нулевой инициализацией. † |
+| `size` | `size_t` | Запрошенный размер блока или элемента в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1111,8 +1095,6 @@ db\redis\hiredis\hi_calloc(input_nmemb input_size)
 
 Источник: [alloc.h:85](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L85)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: calloc (связанная операция C)](https://devdocs.io/c/memory/calloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -1123,7 +1105,7 @@ db\redis\hiredis\hi_calloc(input_nmemb input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Существующий выделенный блок для изменения размера или освобождения. † |
 
 ```c
 void hi_free ( void * ptr )
@@ -1141,8 +1123,6 @@ db\redis\hiredis\hi_free(input_ptr)
 
 Источник: [alloc.h:88](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L88)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -1153,7 +1133,7 @@ db\redis\hiredis\hi_free(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Запрошенный размер блока или элемента в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1173,8 +1153,6 @@ db\redis\hiredis\hi_malloc(input_size)
 
 Источник: [alloc.h:84](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L84)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -1185,8 +1163,8 @@ db\redis\hiredis\hi_malloc(input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
-| `size` | `size_t` | — |
+| `ptr` | `@` | Существующий выделенный блок для изменения размера или освобождения. † |
+| `size` | `size_t` | Запрошенный размер блока или элемента в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1205,8 +1183,6 @@ db\redis\hiredis\hi_realloc(input_ptr input_size)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [alloc.h:86](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L86)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -1276,7 +1252,7 @@ db\redis\hiredis\hiredisResetAllocators()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ha` | `@hiredisAllocFuncs` | — |
+| `ha` | `@hiredisAllocFuncs` | Таблица функций выделения памяти для управления памятью hiredis. † |
 
 **Тип результата LMX:** `hiredisAllocFuncs`.
 
@@ -1296,7 +1272,7 @@ db\redis\hiredis\hiredisSetAllocators(input_ha)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [alloc.c:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.c#L44) · [alloc.h:50](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L50)
+Источник: [alloc.c:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.c#L44) · [alloc.h:50](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L50) · [alloc.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/alloc.c#L44)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -1308,7 +1284,7 @@ db\redis\hiredis\hiredisSetAllocators(input_ha)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@uv_handle_t` | — |
+| `handle` | `@uv_handle_t` | Дескриптор libuv, обработчик закрытия которого освобождает связанное состояние событийного адаптера Redis. † |
 
 ```c
 static void on_handle_close ( uv_handle_t * handle )
@@ -1326,8 +1302,6 @@ db\redis\hiredis\on_handle_close(input_handle)
 
 Источник: [libuv.h:91](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L91)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -1338,7 +1312,7 @@ db\redis\hiredis\on_handle_close(input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@uv_handle_t` | — |
+| `handle` | `@uv_handle_t` | Дескриптор libuv, обработчик закрытия которого освобождает связанное состояние событийного адаптера Redis. † |
 
 ```c
 static void on_timer_close ( uv_handle_t * handle )
@@ -1355,8 +1329,6 @@ db\redis\hiredis\on_timer_close(input_handle)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [libuv.h:81](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L81)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -1424,7 +1396,7 @@ db\redis\hiredis\redisAeAddWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `loop` | `@aeEventLoop` | — |
+| `loop` | `@aeEventLoop` | Экземпляр внешнего цикла событий, к которому подключается асинхронное соединение Redis. † |
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
 
 **Тип результата LMX:** `int`.
@@ -1539,10 +1511,10 @@ db\redis\hiredis\redisAeDelWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `el` | `@aeEventLoop` | — |
-| `fd` | `int` | — |
+| `el` | `@aeEventLoop` | Наблюдатель, таймер или контекст диспетчеризации внешнего цикла событий, связанный с соединением Redis. † |
+| `fd` | `int` | Дескриптор сокета соединения Redis или адаптера событий. † |
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `mask` | `int` | — |
+| `mask` | `int` | Битовая маска готовности или событий сокета Redis, сообщённая внешним циклом событий. † |
 
 ```c
 static void redisAeReadEvent ( aeEventLoop * el , int fd , void * privdata , int mask )
@@ -1570,10 +1542,10 @@ db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `el` | `@aeEventLoop` | — |
-| `fd` | `int` | — |
+| `el` | `@aeEventLoop` | Наблюдатель, таймер или контекст диспетчеризации внешнего цикла событий, связанный с соединением Redis. † |
+| `fd` | `int` | Дескриптор сокета соединения Redis или адаптера событий. † |
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `mask` | `int` | — |
+| `mask` | `int` | Битовая маска готовности или событий сокета Redis, сообщённая внешним циклом событий. † |
 
 ```c
 static void redisAeWriteEvent ( aeEventLoop * el , int fd , void * privdata , int mask )
@@ -1630,8 +1602,8 @@ int redisAppendCommand ( redisContext * c , const char * format , ... )
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `argc` | `int` | — |
-| `argv` | `const_char_ptr_ptr` | — |
+| `argc` | `int` | Число элементов вектора Redis-команды, включая имя команды. † |
+| `argv` | `const_char_ptr_ptr` | Байтовые строки аргументов Redis-команды в порядке протокола, начиная с имени команды. † |
 | `argvlen` | `const_size_t_ptr` | Длина или размер данных, на которые ссылается `argv`. † |
 
 **Тип результата LMX:** `int`.
@@ -1663,8 +1635,8 @@ db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argv
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `cmd` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `cmd` | `const_char_ptr` | Уже сформированные в RESP байты команды для очереди или отправки. † |
+| `len` | `size_t` | Длина команды в формате RESP в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1684,7 +1656,7 @@ db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis.h:340](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L340) · [hiredis.h:342](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L342)
+Источник: [hiredis.h:340](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L340) · [hiredis.h:342](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L342) · [hiredis.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.h#L340)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAppendFormattedCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L342)
 
@@ -1697,7 +1669,7 @@ db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `fn` | `@redisCallbackFn` | — |
+| `fn` | `@redisCallbackFn` | Обработчик завершения, вызываемый с ответом Redis на эту команду. † |
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
@@ -1747,10 +1719,10 @@ int redisAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * p
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `fn` | `@redisCallbackFn` | — |
+| `fn` | `@redisCallbackFn` | Обработчик завершения, вызываемый с ответом Redis на эту команду. † |
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `argc` | `int` | — |
-| `argv` | `const_char_ptr_ptr` | — |
+| `argc` | `int` | Число элементов вектора Redis-команды, включая имя команды. † |
+| `argv` | `const_char_ptr_ptr` | Байтовые строки аргументов Redis-команды в порядке протокола, начиная с имени команды. † |
 | `argvlen` | `const_size_t_ptr` | Длина или размер данных, на которые ссылается `argv`. † |
 
 **Тип результата LMX:** `int`.
@@ -1834,7 +1806,7 @@ db\redis\hiredis\redisAsyncConnect(input_ip input_port)
 |---|---|---|
 | `ip` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
 | `port` | `int` | Номер сетевого порта конечной точки. † |
-| `source_addr` | `const_char_ptr` | — |
+| `source_addr` | `const_char_ptr` | Локальный адрес источника для привязки перед соединением с Redis. † |
 
 **Тип результата LMX:** `@redisAsyncContext`.
 
@@ -1866,7 +1838,7 @@ db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
 |---|---|---|
 | `ip` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
 | `port` | `int` | Номер сетевого порта конечной точки. † |
-| `source_addr` | `const_char_ptr` | — |
+| `source_addr` | `const_char_ptr` | Локальный адрес источника для привязки перед соединением с Redis. † |
 
 **Тип результата LMX:** `@redisAsyncContext`.
 
@@ -1926,7 +1898,7 @@ db\redis\hiredis\redisAsyncConnectUnix(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `@const_redisOptions` | — |
+| `options` | `@const_redisOptions` | Параметры соединения Redis: адрес, флаги подключения, тайм-аут и настройки обработчиков. † |
 
 **Тип результата LMX:** `@redisAsyncContext`.
 
@@ -1946,7 +1918,7 @@ db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [async.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L118) · [async.h:119](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L119)
+Источник: [async.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L118) · [async.h:119](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L119) · [async.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/async.h#L118)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncConnectWithOptions](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L119)
 
@@ -2009,10 +1981,10 @@ db\redis\hiredis\redisAsyncDisconnect(input_ac)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `fn` | `@redisCallbackFn` | — |
+| `fn` | `@redisCallbackFn` | Обработчик завершения, вызываемый с ответом Redis на эту команду. † |
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `cmd` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `cmd` | `const_char_ptr` | Уже сформированные в RESP байты команды для очереди или отправки. † |
+| `len` | `size_t` | Длина команды в формате RESP в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2190,7 +2162,7 @@ db\redis\hiredis\redisAsyncRead(input_ac)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `fn` | `@redisConnectCallback` | — |
+| `fn` | `@redisConnectCallback` | Обработчик уведомления об успехе или ошибке асинхронного подключения Redis. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2241,7 +2213,7 @@ db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `fn` | `@redisConnectCallbackNC` | — |
+| `fn` | `@redisConnectCallbackNC` | Обработчик уведомления об успехе или ошибке асинхронного подключения Redis. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2272,7 +2244,7 @@ db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `fn` | `@redisDisconnectCallback` | — |
+| `fn` | `@redisDisconnectCallback` | Обработчик уведомления об отключении асинхронного соединения Redis. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2323,7 +2295,7 @@ db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `fn` | `@redisAsyncPushFn` | — |
+| `fn` | `@redisAsyncPushFn` | Обработчик незапрошенных push-сообщений RESP3 от Redis. † |
 
 **Тип результата LMX:** `@redisAsyncPushFn`.
 
@@ -2354,7 +2326,7 @@ db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `tv` | `struct_timeval` | — |
+| `tv` | `struct_timeval` | Интервал тайм-аута соединения Redis или таймера событий, представленный секундами и микросекундами. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2447,7 +2419,7 @@ db\redis\hiredis\redisBufferRead(input_c)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `done` | `@int` | — |
+| `done` | `@int` | Принимает признак записи всех ожидающих исходящих данных Redis. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2471,7 +2443,7 @@ db\redis\hiredis\redisBufferWrite(input_c input_done)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis.c:1002](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L1002) · [hiredis.h:331](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L331)
+Источник: [hiredis.c:1002](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L1002) · [hiredis.h:331](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L331) · [hiredis.c:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L1002)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisBufferWrite](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L331)
 
@@ -2484,7 +2456,7 @@ db\redis\hiredis\redisBufferWrite(input_c input_done)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `completed` | `@int` | — |
+| `completed` | `@int` | Принимает признак завершения асинхронного соединения сокета. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2593,8 +2565,8 @@ freeReplyObject(reply);
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `argc` | `int` | — |
-| `argv` | `const_char_ptr_ptr` | — |
+| `argc` | `int` | Число элементов вектора Redis-команды, включая имя команды. † |
+| `argv` | `const_char_ptr_ptr` | Байтовые строки аргументов Redis-команды в порядке протокола, начиная с имени команды. † |
 | `argvlen` | `const_size_t_ptr` | Длина или размер данных, на которые ссылается `argv`. † |
 
 **Тип результата LMX:** `@`.
@@ -2680,7 +2652,7 @@ db\redis\hiredis\redisConnect(input_ip input_port)
 |---|---|---|
 | `ip` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
 | `port` | `int` | Номер сетевого порта конечной точки. † |
-| `source_addr` | `const_char_ptr` | — |
+| `source_addr` | `const_char_ptr` | Локальный адрес источника для привязки перед соединением с Redis. † |
 
 **Тип результата LMX:** `@redisContext`.
 
@@ -2712,7 +2684,7 @@ db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
 |---|---|---|
 | `ip` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
 | `port` | `int` | Номер сетевого порта конечной точки. † |
-| `source_addr` | `const_char_ptr` | — |
+| `source_addr` | `const_char_ptr` | Локальный адрес источника для привязки перед соединением с Redis. † |
 
 **Тип результата LMX:** `@redisContext`.
 
@@ -2742,7 +2714,7 @@ db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_sou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `redisFD` | — |
+| `fd` | `redisFD` | Дескриптор сокета соединения Redis или адаптера событий. † |
 
 **Тип результата LMX:** `@redisContext`.
 
@@ -2761,8 +2733,6 @@ db\redis\hiredis\redisConnectFd(input_fd)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [hiredis.h:310](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L310)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisConnectFd](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L310)
 
@@ -2866,7 +2836,7 @@ db\redis\hiredis\redisConnectUnixNonBlock(input_path)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `tv` | `const_struct_timeval` | — |
+| `tv` | `const_struct_timeval` | Интервал тайм-аута соединения Redis или таймера событий, представленный секундами и микросекундами. † |
 
 **Тип результата LMX:** `@redisContext`.
 
@@ -2916,7 +2886,7 @@ db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `@const_redisOptions` | — |
+| `options` | `@const_redisOptions` | Параметры соединения Redis: адрес, флаги подключения, тайм-аут и настройки обработчиков. † |
 
 **Тип результата LMX:** `@redisContext`.
 
@@ -2956,8 +2926,6 @@ db\redis\hiredis\redisConnectWithOptions(input_options)
 
 Источник: [hiredis.h:299](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L299) · [example-push.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-push.c#L130)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisConnectWithOptions](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L299)
 
 
@@ -2970,7 +2938,7 @@ db\redis\hiredis\redisConnectWithOptions(input_options)
 |---|---|---|
 | `ip` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
 | `port` | `int` | Номер сетевого порта конечной точки. † |
-| `tv` | `const_struct_timeval` | — |
+| `tv` | `const_struct_timeval` | Интервал тайм-аута соединения Redis или таймера событий, представленный секундами и микросекундами. † |
 
 **Тип результата LMX:** `@redisContext`.
 
@@ -3021,10 +2989,10 @@ db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `addr` | `const_char_ptr` | — |
+| `addr` | `const_char_ptr` | Узел или адрес сервера Redis для соединения. † |
 | `port` | `int` | Номер сетевого порта конечной точки. † |
-| `timeout` | `@const_struct_timeval` | — |
-| `source_addr` | `const_char_ptr` | — |
+| `timeout` | `@const_struct_timeval` | Максимальное ожидание установления соединения как интервал timeval. † |
+| `source_addr` | `const_char_ptr` | Локальный адрес источника для привязки перед соединением с Redis. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3055,9 +3023,9 @@ db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `addr` | `const_char_ptr` | — |
+| `addr` | `const_char_ptr` | Узел или адрес сервера Redis для соединения. † |
 | `port` | `int` | Номер сетевого порта конечной точки. † |
-| `timeout` | `@const_struct_timeval` | — |
+| `timeout` | `@const_struct_timeval` | Максимальное ожидание установления соединения как интервал timeval. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3089,7 +3057,7 @@ db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_time
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
 | `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `timeout` | `@const_struct_timeval` | — |
+| `timeout` | `@const_struct_timeval` | Максимальное ожидание установления соединения как интервал timeval. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3120,7 +3088,7 @@ db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `timeout` | `uint` | — |
+| `timeout` | `uint` | TCP user timeout в миллисекундах для неподтверждённых или неотправленных данных соединения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3151,7 +3119,7 @@ db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `tv` | `const_struct_timeval` | — |
+| `tv` | `const_struct_timeval` | Интервал тайм-аута соединения Redis или таймера событий, представленный секундами и микросекундами. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3181,12 +3149,12 @@ db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cacert_filename` | `const_char_ptr` | — |
-| `capath` | `const_char_ptr` | — |
-| `cert_filename` | `const_char_ptr` | — |
-| `private_key_filename` | `const_char_ptr` | — |
-| `server_name` | `const_char_ptr` | — |
-| `error` | `@redisSSLContextError` | — |
+| `cacert_filename` | `const_char_ptr` | Файл сертификатов удостоверяющих центров для проверки собеседника Redis TLS. † |
+| `capath` | `const_char_ptr` | Каталог доверенных сертификатов удостоверяющих центров. † |
+| `cert_filename` | `const_char_ptr` | Файл сертификата клиента для аутентификации Redis TLS. † |
+| `private_key_filename` | `const_char_ptr` | Файл закрытого ключа, соответствующего TLS-сертификату клиента. † |
+| `server_name` | `const_char_ptr` | Имя сервера TLS для проверки сертификата и передачи server-name indication. † |
+| `error` | `@redisSSLContextError` | Принимает причину ошибки создания TLS-контекста. † |
 
 **Тип результата LMX:** `@redisSSLContext`.
 
@@ -3218,7 +3186,7 @@ db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ssl.c:247](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L247) · [hiredis_ssl.h:117](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L117) · [hiredis_ssl.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L140)
+Источник: [ssl.c:247](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L247) · [hiredis_ssl.h:117](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L117) · [hiredis_ssl.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L140) · [ssl.c:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ssl.c#L247) · [hiredis_ssl.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L117)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -3230,8 +3198,8 @@ db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `@redisSSLOptions` | — |
-| `error` | `@redisSSLContextError` | — |
+| `options` | `@redisSSLOptions` | Параметры соединения Redis: адрес, флаги подключения, тайм-аут и настройки обработчиков. † |
+| `error` | `@redisSSLContextError` | Принимает причину ошибки создания TLS-контекста. † |
 
 **Тип результата LMX:** `@redisSSLContext`.
 
@@ -3255,7 +3223,7 @@ db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis_ssl.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L144) · [hiredis_ssl.h:153](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L153)
+Источник: [hiredis_ssl.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L144) · [hiredis_ssl.h:153](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L153) · [hiredis_ssl.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L144)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -3300,7 +3268,7 @@ db\redis\hiredis\redisEnableKeepAlive(input_c)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `interval` | `int` | — |
+| `interval` | `int` | Интервал контрольных сообщений TCP keepalive в секундах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3330,7 +3298,7 @@ db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `@@char` | — |
+| `target` | `@@char` | Принимает сформированный буфер команды протокола Redis. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
@@ -3358,9 +3326,9 @@ int redisFormatCommand ( char * * target , const char * format , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `@@char` | — |
-| `argc` | `int` | — |
-| `argv` | `const_char_ptr_ptr` | — |
+| `target` | `@@char` | Принимает сформированный буфер команды протокола Redis. † |
+| `argc` | `int` | Число элементов вектора Redis-команды, включая имя команды. † |
+| `argv` | `const_char_ptr_ptr` | Байтовые строки аргументов Redis-команды в порядке протокола, начиная с имени команды. † |
 | `argvlen` | `const_size_t_ptr` | Длина или размер данных, на которые ссылается `argv`. † |
 
 **Тип результата LMX:** `longlong`.
@@ -3381,7 +3349,7 @@ db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis.c:644](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L644) · [hiredis.h:142](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L142)
+Источник: [hiredis.c:644](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L644) · [hiredis.h:142](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L142) · [hiredis.c:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L644)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisFormatCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L142)
 
@@ -3394,8 +3362,8 @@ db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `target` | `@sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `argc` | `int` | — |
-| `argv` | `const_char_ptr_ptr` | — |
+| `argc` | `int` | Число элементов вектора Redis-команды, включая имя команды. † |
+| `argv` | `const_char_ptr_ptr` | Байтовые строки аргументов Redis-команды в порядке протокола, начиная с имени команды. † |
 | `argvlen` | `const_size_t_ptr` | Длина или размер данных, на которые ссылается `argv`. † |
 
 **Тип результата LMX:** `longlong`.
@@ -3416,7 +3384,7 @@ db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis.c:587](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L587) · [hiredis.h:143](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L143)
+Источник: [hiredis.c:587](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L587) · [hiredis.h:143](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L143) · [hiredis.c:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L587)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisFormatSdsCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L143)
 
@@ -3476,7 +3444,7 @@ db\redis\hiredis\redisFree(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cmd` | `@char` | — |
+| `cmd` | `@char` | Буфер команды, ранее выделенный форматировщиком Redis. † |
 
 ```c
 void redisFreeCommand ( char * cmd )
@@ -3493,8 +3461,6 @@ db\redis\hiredis\redisFreeCommand(input_cmd)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [hiredis.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L144)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisFreeCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L144)
 
@@ -3536,7 +3502,7 @@ db\redis\hiredis\redisFreeKeepFd(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `redis_ssl_ctx` | `@redisSSLContext` | — |
+| `redis_ssl_ctx` | `@redisSSLContext` | Контекст настроек Redis TLS с доверием сертификатам, учётными данными клиента и именем сервера. † |
 
 ```c
 void redisFreeSSLContext ( redisSSLContext * redis_ssl_ctx )
@@ -3554,7 +3520,7 @@ db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis_ssl.h:156](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L156) · [hiredis_ssl.h:159](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L159)
+Источник: [hiredis_ssl.h:156](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L156) · [hiredis_ssl.h:159](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L159) · [hiredis_ssl.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L156)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -3595,7 +3561,7 @@ db\redis\hiredis\redisFreeSdsCommand(input_cmd)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `reply` | `@@` | — |
+| `reply` | `@@` | Принимает разобранный объект ответа Redis RESP. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3615,7 +3581,7 @@ db\redis\hiredis\redisGetReply(input_c input_reply)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis.h:333](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L333) · [hiredis.h:337](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L337)
+Источник: [hiredis.h:333](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L333) · [hiredis.h:337](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L337) · [hiredis.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.h#L333)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisGetReply](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L337)
 
@@ -3628,7 +3594,7 @@ db\redis\hiredis\redisGetReply(input_c input_reply)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `reply` | `@@` | — |
+| `reply` | `@@` | Принимает разобранный объект ответа Redis RESP. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3648,7 +3614,7 @@ db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis.c:1051](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L1051) · [hiredis.h:338](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L338)
+Источник: [hiredis.c:1051](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L1051) · [hiredis.h:338](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L338) · [hiredis.c:1051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L1051)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisGetReplyFromReader](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L338)
 
@@ -3693,7 +3659,7 @@ db\redis\hiredis\redisInitOpenSSL()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `ssl` | `@struct_ssl_st` | — |
+| `ssl` | `@struct_ssl_st` | Объект сеанса OpenSSL для защиты этого соединения Redis. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3713,7 +3679,7 @@ db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis_ssl.h:171](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L171) · [hiredis_ssl.h:175](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L175)
+Источник: [hiredis_ssl.h:171](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L171) · [hiredis_ssl.h:175](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L175) · [hiredis_ssl.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L171)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -3726,7 +3692,7 @@ db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `redis_ssl_ctx` | `@redisSSLContext` | — |
+| `redis_ssl_ctx` | `@redisSSLContext` | Контекст настроек Redis TLS с доверием сертификатам, учётными данными клиента и именем сервера. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3750,7 +3716,7 @@ db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ssl.c:503](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L503) · [hiredis_ssl.h:161](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L161) · [hiredis_ssl.h:169](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L169)
+Источник: [ssl.c:503](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L503) · [hiredis_ssl.h:161](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L161) · [hiredis_ssl.h:169](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L169) · [ssl.c:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ssl.c#L503) · [hiredis_ssl.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L161)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -3932,7 +3898,7 @@ db\redis\hiredis\redisIvykisDelWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `@` | — |
+| `arg` | `@` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redisIvykisReadEvent ( void * arg )
@@ -3950,8 +3916,6 @@ db\redis\hiredis\redisIvykisReadEvent(input_arg)
 
 Источник: [ivykis.h:12](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L12)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -3962,7 +3926,7 @@ db\redis\hiredis\redisIvykisReadEvent(input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `@` | — |
+| `arg` | `@` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redisIvykisWriteEvent ( void * arg )
@@ -3980,8 +3944,6 @@ db\redis\hiredis\redisIvykisWriteEvent(input_arg)
 
 Источник: [ivykis.h:17](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -3993,7 +3955,7 @@ db\redis\hiredis\redisIvykisWriteEvent(input_arg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `interval` | `int` | — |
+| `interval` | `int` | Интервал контрольных сообщений TCP keepalive в секундах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4079,7 +4041,7 @@ db\redis\hiredis\redisLibevAddWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@EV_P__redisAsyncContext` | — |
+| `ac` | `@EV_P__redisAsyncContext` | Асинхронное соединение Redis для регистрации в цикле libev, переданном через EV_P_. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4098,8 +4060,6 @@ db\redis\hiredis\redisLibevAttach(input_ac)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [libev.h:151](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L151)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -4195,8 +4155,8 @@ db\redis\hiredis\redisLibevDelWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `watcher` | `@EV_P__ev_io` | — |
-| `revents` | `int` | — |
+| `watcher` | `@EV_P__ev_io` | Наблюдатель, таймер или контекст диспетчеризации внешнего цикла событий, связанный с соединением Redis. † |
+| `revents` | `int` | Битовая маска готовности или событий сокета Redis, сообщённая внешним циклом событий. † |
 
 ```c
 static void redisLibevReadEvent ( EV_P_ ev_io * watcher , int revents )
@@ -4214,8 +4174,6 @@ db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
 
 Источник: [libev.h:47](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -4227,7 +4185,7 @@ db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `tv` | `struct_timeval` | — |
+| `tv` | `struct_timeval` | Интервал тайм-аута соединения Redis или таймера событий, представленный секундами и микросекундами. † |
 
 ```c
 static void redisLibevSetTimeout ( void * privdata , struct timeval tv )
@@ -4283,8 +4241,8 @@ db\redis\hiredis\redisLibevStopTimer(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `@EV_P__ev_timer` | — |
-| `revents` | `int` | — |
+| `timer` | `@EV_P__ev_timer` | Наблюдатель, таймер или контекст диспетчеризации внешнего цикла событий, связанный с соединением Redis. † |
+| `revents` | `int` | Битовая маска готовности или событий сокета Redis, сообщённая внешним циклом событий. † |
 
 ```c
 static void redisLibevTimeout ( EV_P_ ev_timer * timer , int revents )
@@ -4302,8 +4260,6 @@ db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
 
 Источник: [libev.h:127](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L127)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -4314,8 +4270,8 @@ db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `watcher` | `@EV_P__ev_io` | — |
-| `revents` | `int` | — |
+| `watcher` | `@EV_P__ev_io` | Наблюдатель, таймер или контекст диспетчеризации внешнего цикла событий, связанный с соединением Redis. † |
+| `revents` | `int` | Битовая маска готовности или событий сокета Redis, сообщённая внешним циклом событий. † |
 
 ```c
 static void redisLibevWriteEvent ( EV_P_ ev_io * watcher , int revents )
@@ -4332,8 +4288,6 @@ db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [libev.h:57](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L57)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -4402,7 +4356,7 @@ db\redis\hiredis\redisLibeventAddWrite(input_privdata)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `base` | `@struct_event_base` | — |
+| `base` | `@struct_event_base` | Экземпляр внешнего цикла событий, к которому подключается асинхронное соединение Redis. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4516,7 +4470,7 @@ db\redis\hiredis\redisLibeventDelWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@redisLibeventEvents` | — |
+| `e` | `@redisLibeventEvents` | Объект адаптера событий с соединением Redis и зарегистрированными источниками событий. † |
 
 ```c
 static void redisLibeventDestroy ( redisLibeventEvents * e )
@@ -4534,8 +4488,6 @@ db\redis\hiredis\redisLibeventDestroy(input_e)
 
 Источник: [libevent.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L49)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -4546,9 +4498,9 @@ db\redis\hiredis\redisLibeventDestroy(input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `evutil_socket_t` | — |
-| `event` | `short` | — |
-| `arg` | `@` | — |
+| `fd` | `evutil_socket_t` | Дескриптор сокета соединения Redis или адаптера событий. † |
+| `event` | `short` | Битовая маска готовности или событий сокета Redis, сообщённая внешним циклом событий. † |
+| `arg` | `@` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redisLibeventHandler ( evutil_socket_t fd , short event , void * arg )
@@ -4566,8 +4518,6 @@ db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
 
 Источник: [libevent.h:53](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -4579,7 +4529,7 @@ db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `tv` | `struct_timeval` | — |
+| `tv` | `struct_timeval` | Интервал тайм-аута соединения Redis или таймера событий, представленный секундами и микросекундами. † |
 
 ```c
 static void redisLibeventSetTimeout ( void * privdata , struct timeval tv )
@@ -4608,8 +4558,8 @@ db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `flag` | `short` | — |
-| `isRemove` | `int` | — |
+| `flag` | `short` | Флаг события чтения или записи libevent, регистрация которого изменяется. † |
+| `isRemove` | `int` | Признак удаления выбранной регистрации события вместо её добавления. † |
 
 ```c
 static void redisLibeventUpdate ( void * privdata , short flag , int isRemove )
@@ -4694,7 +4644,7 @@ db\redis\hiredis\redisLibhvAddWrite(input_privdata)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `loop` | `@hloop_t` | — |
+| `loop` | `@hloop_t` | Экземпляр внешнего цикла событий, к которому подключается асинхронное соединение Redis. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4808,7 +4758,7 @@ db\redis\hiredis\redisLibhvDelWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `io` | `@hio_t` | — |
+| `io` | `@hio_t` | Наблюдатель, таймер или контекст диспетчеризации внешнего цикла событий, связанный с соединением Redis. † |
 
 ```c
 static void redisLibhvHandleEvents ( hio_t * io )
@@ -4826,8 +4776,6 @@ db\redis\hiredis\redisLibhvHandleEvents(input_io)
 
 Источник: [libhv.h:13](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L13)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -4839,7 +4787,7 @@ db\redis\hiredis\redisLibhvHandleEvents(input_io)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `tv` | `struct_timeval` | — |
+| `tv` | `struct_timeval` | Интервал тайм-аута соединения Redis или таймера событий, представленный секундами и микросекундами. † |
 
 ```c
 static void redisLibhvSetTimeout ( void * privdata , struct timeval tv )
@@ -4867,7 +4815,7 @@ db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `@htimer_t` | — |
+| `timer` | `@htimer_t` | Наблюдатель, таймер или контекст диспетчеризации внешнего цикла событий, связанный с соединением Redis. † |
 
 ```c
 static void redisLibhvTimeout ( htimer_t * timer )
@@ -4884,8 +4832,6 @@ db\redis\hiredis\redisLibhvTimeout(input_timer)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [libhv.h:57](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L57)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -4954,7 +4900,7 @@ db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `event` | `@struct_sd_event` | — |
+| `event` | `@struct_sd_event` | Экземпляр внешнего цикла событий, к которому подключается асинхронное соединение Redis. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5068,7 +5014,7 @@ db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@redisLibsdeventEvents` | — |
+| `e` | `@redisLibsdeventEvents` | Объект адаптера событий с соединением Redis и зарегистрированными источниками событий. † |
 
 ```c
 static void redisLibsdeventDestroy ( redisLibsdeventEvents * e )
@@ -5086,8 +5032,6 @@ db\redis\hiredis\redisLibsdeventDestroy(input_e)
 
 Источник: [libsdevent.h:20](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -5098,9 +5042,9 @@ db\redis\hiredis\redisLibsdeventDestroy(input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@sd_event_source` | — |
-| `fd` | `int` | — |
-| `event` | `uint32_t` | — |
+| `s` | `@sd_event_source` | Наблюдатель, таймер или контекст диспетчеризации внешнего цикла событий, связанный с соединением Redis. † |
+| `fd` | `int` | Дескриптор сокета соединения Redis или адаптера событий. † |
+| `event` | `uint32_t` | Битовая маска готовности или событий сокета Redis, сообщённая внешним циклом событий. † |
 | `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.
@@ -5132,7 +5076,7 @@ db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userd
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `tv` | `struct_timeval` | — |
+| `tv` | `struct_timeval` | Интервал тайм-аута соединения Redis или таймера событий, представленный секундами и микросекундами. † |
 
 ```c
 static void redisLibsdeventSetTimeout ( void * userdata , struct timeval tv )
@@ -5160,8 +5104,8 @@ db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@sd_event_source` | — |
-| `usec` | `uint64_t` | — |
+| `s` | `@sd_event_source` | Наблюдатель, таймер или контекст диспетчеризации внешнего цикла событий, связанный с соединением Redis. † |
+| `usec` | `uint64_t` | Метка срабатывания таймера в микросекундах, переданная sd-event. † |
 | `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.
@@ -5249,7 +5193,7 @@ db\redis\hiredis\redisLibuvAddWrite(input_privdata)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `loop` | `@uv_loop_t` | — |
+| `loop` | `@uv_loop_t` | Экземпляр внешнего цикла событий, к которому подключается асинхронное соединение Redis. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5363,9 +5307,9 @@ db\redis\hiredis\redisLibuvDelWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@uv_poll_t` | — |
-| `status` | `int` | — |
-| `events` | `int` | — |
+| `handle` | `@uv_poll_t` | Наблюдатель, таймер или контекст диспетчеризации внешнего цикла событий, связанный с соединением Redis. † |
+| `status` | `int` | Состояние завершения poll libuv; отрицательное значение сообщает ошибку цикла событий. † |
+| `events` | `int` | Битовая маска готовности или событий сокета Redis, сообщённая внешним циклом событий. † |
 
 ```c
 static void redisLibuvPoll ( uv_poll_t * handle , int status , int events )
@@ -5383,8 +5327,6 @@ db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
 
 Источник: [libuv.h:17](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -5396,7 +5338,7 @@ db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `tv` | `struct_timeval` | — |
+| `tv` | `struct_timeval` | Интервал тайм-аута соединения Redis или таймера событий, представленный секундами и микросекундами. † |
 
 ```c
 static void redisLibuvSetTimeout ( void * privdata , struct timeval tv )
@@ -5424,8 +5366,8 @@ db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `@uv_timer_t` | — |
-| `status` | `int` | — |
+| `timer` | `@uv_timer_t` | Наблюдатель, таймер или контекст диспетчеризации внешнего цикла событий, связанный с соединением Redis. † |
+| `status` | `int` | Поле состояния старого обработчика таймера libuv, игнорируемое данным обработчиком тайм-аута. † |
 
 ```c
 static void redisLibuvTimeout ( uv_timer_t * timer , int status )
@@ -5442,8 +5384,6 @@ db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [libuv.h:105](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L105)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -5511,11 +5451,11 @@ db\redis\hiredis\redisMacOSAddWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `CFSocketRef___unused` | — |
-| `callbackType` | `CFSocketCallBackType` | — |
-| `address` | `CFDataRef___unused` | — |
-| `data` | `@const_void___unused` | — |
-| `info` | `@` | — |
+| `s` | `CFSocketRef___unused` | Поле сокета обработчика Core Foundation, не используемое данным адаптером Redis. † |
+| `callbackType` | `CFSocketCallBackType` | Вид обработчика готовности чтения либо записи для выбора обработки событий Redis. † |
+| `address` | `CFDataRef___unused` | Поле адреса собеседника обработчика Core Foundation, не используемое данным адаптером Redis. † |
+| `data` | `@const_void___unused` | Поле данных обработчика Core Foundation, не используемое данным адаптером Redis. † |
+| `info` | `@` | Асинхронный контекст Redis, связанный с обработчиком сокета Core Foundation. † |
 
 ```c
 static void redisMacOSAsyncCallback ( CFSocketRef __unused s , CFSocketCallBackType callbackType , CFDataRef __unused address , const void __unused * data , void * info )
@@ -5533,8 +5473,6 @@ db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_addres
 
 Источник: [macosx.h:88](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L88)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -5546,7 +5484,7 @@ db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_addres
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `redisAsyncCtx` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `runLoop` | `CFRunLoopRef` | — |
+| `runLoop` | `CFRunLoopRef` | Экземпляр внешнего цикла событий, к которому подключается асинхронное соединение Redis. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5717,7 +5655,7 @@ db\redis\hiredis\redisModuleAddWrite(input_privdata)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `module_ctx` | `@RedisModuleCtx` | — |
+| `module_ctx` | `@RedisModuleCtx` | Экземпляр внешнего цикла событий, к которому подключается асинхронное соединение Redis. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5861,9 +5799,9 @@ db\redis\hiredis\redisModuleDelWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `int` | — |
+| `fd` | `int` | Дескриптор сокета соединения Redis или адаптера событий. † |
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `mask` | `int` | — |
+| `mask` | `int` | Битовая маска готовности или событий сокета Redis, сообщённая внешним циклом событий. † |
 
 ```c
 static inline void redisModuleReadEvent ( int fd , void * privdata , int mask )
@@ -5892,7 +5830,7 @@ db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `tv` | `struct_timeval` | — |
+| `tv` | `struct_timeval` | Интервал тайм-аута соединения Redis или таймера событий, представленный секундами и микросекундами. † |
 
 ```c
 static inline void redisModuleSetTimeout ( void * privdata , struct timeval tv )
@@ -5948,7 +5886,7 @@ db\redis\hiredis\redisModuleStopTimer(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@RedisModuleCtx` | — |
+| `ctx` | `@RedisModuleCtx` | Наблюдатель, таймер или контекст диспетчеризации внешнего цикла событий, связанный с соединением Redis. † |
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
@@ -5977,9 +5915,9 @@ db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `int` | — |
+| `fd` | `int` | Дескриптор сокета соединения Redis или адаптера событий. † |
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
-| `mask` | `int` | — |
+| `mask` | `int` | Битовая маска готовности или событий сокета Redis, сообщённая внешним циклом событий. † |
 
 ```c
 static inline void redisModuleWriteEvent ( int fd , void * privdata , int mask )
@@ -6036,8 +5974,8 @@ db\redis\hiredis\redisNetClose(input_c)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `buf` | `@char` | — |
-| `bufcap` | `size_t` | — |
+| `buf` | `@char` | Место записи сырых байтов, прочитанных из сокета Redis. † |
+| `bufcap` | `size_t` | Вместимость целевого буфера чтения сокета в байтах. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -6097,7 +6035,7 @@ db\redis\hiredis\redisNetWrite(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@` | — |
+| `data` | `@` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redisPollAddRead ( void * data )
@@ -6115,8 +6053,6 @@ db\redis\hiredis\redisPollAddRead(input_data)
 
 Источник: [poll.h:129](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L129)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -6127,7 +6063,7 @@ db\redis\hiredis\redisPollAddRead(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@` | — |
+| `data` | `@` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redisPollAddWrite ( void * data )
@@ -6144,8 +6080,6 @@ db\redis\hiredis\redisPollAddWrite(input_data)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [poll.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L139)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -6207,7 +6141,7 @@ db\redis\hiredis\redisPollAttach(input_ac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@` | — |
+| `data` | `@` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redisPollCleanup ( void * data )
@@ -6225,8 +6159,6 @@ db\redis\hiredis\redisPollCleanup(input_data)
 
 Источник: [poll.h:149](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L149)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -6237,7 +6169,7 @@ db\redis\hiredis\redisPollCleanup(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@` | — |
+| `data` | `@` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redisPollDelRead ( void * data )
@@ -6255,8 +6187,6 @@ db\redis\hiredis\redisPollDelRead(input_data)
 
 Источник: [poll.h:134](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L134)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -6267,7 +6197,7 @@ db\redis\hiredis\redisPollDelRead(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@` | — |
+| `data` | `@` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redisPollDelWrite ( void * data )
@@ -6284,8 +6214,6 @@ db\redis\hiredis\redisPollDelWrite(input_data)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [poll.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L144)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -6327,8 +6255,8 @@ db\redis\hiredis\redisPollGetNow()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@` | — |
-| `tv` | `struct_timeval` | — |
+| `data` | `@` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
+| `tv` | `struct_timeval` | Интервал тайм-аута соединения Redis или таймера событий, представленный секундами и микросекундами. † |
 
 ```c
 static void redisPollScheduleTimer ( void * data , struct timeval tv )
@@ -6346,8 +6274,6 @@ db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
 
 Источник: [poll.h:159](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L159)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -6359,7 +6285,7 @@ db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `timeout` | `double` | — |
+| `timeout` | `double` | Максимальное ожидание опроса событий в секундах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6395,7 +6321,7 @@ db\redis\hiredis\redisPollTick(input_ac input_timeout)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [poll.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L49) · [poll.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L52) · [example-poll.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L59)
+Источник: [poll.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L49) · [poll.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L52) · [example-poll.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L59) · [poll.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/adapters/poll.h#L49)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -6407,7 +6333,7 @@ db\redis\hiredis\redisPollTick(input_ac input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tv` | `@struct_timeval` | — |
+| `tv` | `@struct_timeval` | Интервал тайм-аута соединения Redis или таймера событий, представленный секундами и микросекундами. † |
 
 **Тип результата LMX:** `double`.
 
@@ -6426,8 +6352,6 @@ db\redis\hiredis\redisPollTimevalToDouble(input_tv)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [poll.h:28](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L28)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -6469,7 +6393,7 @@ db\redis\hiredis\redisReaderCreate()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `@redisReplyObjectFunctions` | — |
+| `fn` | `@redisReplyObjectFunctions` | Обработчики создания и уничтожения объектов ответа для разборщика RESP. † |
 
 **Тип результата LMX:** `@redisReader`.
 
@@ -6489,7 +6413,7 @@ db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [read.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L120) · [read.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L121)
+Источник: [read.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L120) · [read.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L121) · [read.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/read.h#L120)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -6502,8 +6426,8 @@ db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@redisReader` | Разборщик ответов протокола Redis и состояние его входных данных. † |
-| `buf` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `buf` | `const_char_ptr` | Очередной блок сетевых байтов RESP для разборщика ответов. † |
+| `len` | `size_t` | Число байтов RESP, переданных разборщику ответов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6562,7 +6486,7 @@ db\redis\hiredis\redisReaderFree(input_r)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@redisReader` | Разборщик ответов протокола Redis и состояние его входных данных. † |
-| `reply` | `@@` | — |
+| `reply` | `@@` | Принимает разобранный объект ответа Redis RESP. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6629,7 +6553,7 @@ db\redis\hiredis\redisReconnect(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `redisSSLContextError` | — |
+| `error` | `redisSSLContextError` | Код ошибки TLS-контекста Redis, описание которого запрашивается. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -6651,7 +6575,7 @@ db\redis\hiredis\redisSSLContextGetError(input_error)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ssl.c:198](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L198) · [hiredis_ssl.h:102](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L102) · [hiredis_ssl.h:106](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L106)
+Источник: [ssl.c:198](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L198) · [hiredis_ssl.h:102](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L102) · [hiredis_ssl.h:106](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L106) · [ssl.c:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ssl.c#L198) · [hiredis_ssl.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L102)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -6664,7 +6588,7 @@ db\redis\hiredis\redisSSLContextGetError(input_error)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `fn` | `@redisPushFn` | — |
+| `fn` | `@redisPushFn` | Обработчик незапрошенных push-сообщений RESP3 от Redis. † |
 
 **Тип результата LMX:** `@redisPushFn`.
 
@@ -6684,7 +6608,7 @@ db\redis\hiredis\redisSetPushCallback(input_c input_fn)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis.c:971](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L971) · [hiredis.h:323](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L323)
+Источник: [hiredis.c:971](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L971) · [hiredis.h:323](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L323) · [hiredis.c:971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L971)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisSetPushCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L323)
 
@@ -6727,7 +6651,7 @@ db\redis\hiredis\redisSetTcpNoDelay(input_c)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `timeout` | `uint` | — |
+| `timeout` | `uint` | TCP user timeout в миллисекундах для неподтверждённых или неотправленных данных соединения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6747,7 +6671,7 @@ db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis.c:966](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L966) · [hiredis.h:327](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L327)
+Источник: [hiredis.c:966](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L966) · [hiredis.h:327](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L327) · [hiredis.c:966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L966)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisSetTcpUserTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L327)
 
@@ -6760,7 +6684,7 @@ db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `@redisContext` | Контекст соединения Redis: протокольный ввод-вывод и состояние соединения. † |
-| `tv` | `const_struct_timeval` | — |
+| `tv` | `const_struct_timeval` | Интервал тайм-аута соединения Redis или таймера событий, представленный секундами и микросекундами. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6780,7 +6704,7 @@ db\redis\hiredis\redisSetTimeout(input_c input_tv)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis.c:950](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L950) · [hiredis.h:324](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L324)
+Источник: [hiredis.c:950](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L950) · [hiredis.h:324](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L324) · [hiredis.c:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L950)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisSetTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L324)
 
@@ -6792,7 +6716,7 @@ db\redis\hiredis\redisSetTimeout(input_c input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `gpointer` | — |
+| `data` | `gpointer` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redis_source_add_read ( gpointer data )
@@ -6810,8 +6734,6 @@ db\redis\hiredis\redis_source_add_read(input_data)
 
 Источник: [glib.h:17](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -6822,7 +6744,7 @@ db\redis\hiredis\redis_source_add_read(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `gpointer` | — |
+| `data` | `gpointer` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redis_source_add_write ( gpointer data )
@@ -6840,8 +6762,6 @@ db\redis\hiredis\redis_source_add_write(input_data)
 
 Источник: [glib.h:35](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -6852,7 +6772,7 @@ db\redis\hiredis\redis_source_add_write(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `@GSource` | — |
+| `source` | `@GSource` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 **Тип результата LMX:** `gboolean`.
 
@@ -6872,8 +6792,6 @@ db\redis\hiredis\redis_source_check(input_source)
 
 Источник: [glib.h:81](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L81)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -6884,7 +6802,7 @@ db\redis\hiredis\redis_source_check(input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `gpointer` | — |
+| `data` | `gpointer` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redis_source_cleanup ( gpointer data )
@@ -6902,8 +6820,6 @@ db\redis\hiredis\redis_source_cleanup(input_data)
 
 Источник: [glib.h:53](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -6914,7 +6830,7 @@ db\redis\hiredis\redis_source_cleanup(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `gpointer` | — |
+| `data` | `gpointer` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redis_source_del_read ( gpointer data )
@@ -6932,8 +6848,6 @@ db\redis\hiredis\redis_source_del_read(input_data)
 
 Источник: [glib.h:26](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -6944,7 +6858,7 @@ db\redis\hiredis\redis_source_del_read(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `gpointer` | — |
+| `data` | `gpointer` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redis_source_del_write ( gpointer data )
@@ -6962,8 +6876,6 @@ db\redis\hiredis\redis_source_del_write(input_data)
 
 Источник: [glib.h:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -6974,9 +6886,9 @@ db\redis\hiredis\redis_source_del_write(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `@GSource` | — |
-| `callback` | `GSourceFunc` | — |
-| `user_data` | `gpointer` | — |
+| `source` | `@GSource` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
+| `callback` | `GSourceFunc` | Обработчик источника GLib, переданный интерфейсом диспетчеризации событий. † |
+| `user_data` | `gpointer` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 **Тип результата LMX:** `gboolean`.
 
@@ -6996,8 +6908,6 @@ db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_da
 
 Источник: [glib.h:88](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L88)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -7008,7 +6918,7 @@ db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_da
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `@GSource` | — |
+| `source` | `@GSource` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
 
 ```c
 static void redis_source_finalize ( GSource * source )
@@ -7025,8 +6935,6 @@ db\redis\hiredis\redis_source_finalize(input_source)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [glib.h:112](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L112)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -7068,8 +6976,8 @@ db\redis\hiredis\redis_source_new(input_ac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `@GSource` | — |
-| `timeout_` | `@gint` | — |
+| `source` | `@GSource` | Состояние адаптера событий Redis для доступа к соединению и его регистрациям чтения, записи и таймеров. † |
+| `timeout_` | `@gint` | Принимает тайм-аут опроса GLib, требуемый источником событий Redis. † |
 
 **Тип результата LMX:** `gboolean`.
 
@@ -7088,8 +6996,6 @@ db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [glib.h:72](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L72)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -7136,7 +7042,7 @@ db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ac` | `@redisAsyncContext` | Контекст асинхронного соединения Redis и его обработчики событий. † |
-| `fn` | `@redisCallbackFn` | — |
+| `fn` | `@redisCallbackFn` | Обработчик завершения, вызываемый с ответом Redis на эту команду. † |
 | `privdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `ap` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
@@ -7159,7 +7065,7 @@ db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_forma
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [async.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L141) · [async.h:143](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L143)
+Источник: [async.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L141) · [async.h:143](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L143) · [async.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/async.h#L141)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisvAsyncCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L143)
 
@@ -7205,7 +7111,7 @@ db\redis\hiredis\redisvCommand(input_c input_format input_ap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `@@char` | — |
+| `target` | `@@char` | Принимает сформированный буфер команды протокола Redis. † |
 | `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `ap` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
@@ -7227,7 +7133,7 @@ db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [hiredis.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L139) · [hiredis.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L140)
+Источник: [hiredis.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L139) · [hiredis.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L140) · [hiredis.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.h#L139)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisvFormatCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L140)
 
@@ -7304,7 +7210,7 @@ db\redis\hiredis\sdsAllocSize(input_s)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `incr` | `int` | — |
+| `incr` | `int` | Изменение сохранённой длины строки после прямой записи байтов. † |
 
 ```c
 void sdsIncrLen ( sds s , int incr )
@@ -7333,7 +7239,7 @@ db\redis\hiredis\sdsIncrLen(input_s input_incr)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:294](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L294) · [sds.h:267](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L267)
+Источник: [sds.c:294](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L294) · [sds.h:267](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L267) · [sds.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L294)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsIncrLen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L267)
 
@@ -7346,7 +7252,7 @@ db\redis\hiredis\sdsIncrLen(input_s input_incr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `addlen` | `size_t` | — |
+| `addlen` | `size_t` | Дополнительная вместимость в байтах сверх текущей длины строки. † |
 
 **Тип результата LMX:** `sds`.
 
@@ -7370,7 +7276,7 @@ db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:191](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L191) · [sds.h:265](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L265) · [sds.h:266](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L266)
+Источник: [sds.c:191](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L191) · [sds.h:265](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L265) · [sds.h:266](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L266) · [sds.c:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L191) · [sds.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.h#L265)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsMakeRoomFor](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L266)
 
@@ -7416,8 +7322,8 @@ db\redis\hiredis\sdsRemoveFreeSpace(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `argc` | `int` | — |
-| `argv` | `char_ptr_array_parameter` | — |
+| `argc` | `int` | Число объединяемых строк либо число аргументов, полученных разбиением, согласно этой операции. † |
+| `argv` | `char_ptr_array_parameter` | Массив строк для объединения в одну строку SDS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -7437,8 +7343,6 @@ db\redis\hiredis\sdsTest(input_argc input_argv)
 
 Источник: [sds.h:281](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L281)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsTest](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L281)
 
 
@@ -7449,7 +7353,7 @@ db\redis\hiredis\sdsTest(input_argc input_argv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
+| `ptr` | `@` | Существующий выделенный блок для изменения размера или освобождения. † |
 
 ```c
 void sds_free ( void * ptr )
@@ -7467,8 +7371,6 @@ db\redis\hiredis\sds_free(input_ptr)
 
 Источник: [sds.h:278](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L278)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sds_free](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L278)
 
 
@@ -7479,7 +7381,7 @@ db\redis\hiredis\sds_free(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | — |
+| `size` | `size_t` | Запрошенный размер блока или элемента в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -7501,7 +7403,7 @@ db\redis\hiredis\sds_malloc(input_size)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:1109](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1109) · [sds.h:272](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L272) · [sds.h:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L276)
+Источник: [sds.c:1109](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1109) · [sds.h:272](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L272) · [sds.h:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L276) · [sds.c:1109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L1109) · [sds.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.h#L272)
 
 **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sds_malloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L276)
 
@@ -7513,8 +7415,8 @@ db\redis\hiredis\sds_malloc(input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `@` | — |
-| `size` | `size_t` | — |
+| `ptr` | `@` | Существующий выделенный блок для изменения размера или освобождения. † |
+| `size` | `size_t` | Запрошенный размер блока или элемента в байтах. † |
 
 **Тип результата LMX:** `@`.
 
@@ -7533,8 +7435,6 @@ db\redis\hiredis\sds_realloc(input_ptr input_size)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [sds.h:277](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L277)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sds_realloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L277)
 
@@ -7609,7 +7509,7 @@ db\redis\hiredis\sdsavail(input_s)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `t` | `const_char_ptr` | — |
+| `t` | `const_char_ptr` | Исходный текст или байты для инициализации, добавления либо замены содержимого SDS. † |
 
 **Тип результата LMX:** `sds`.
 
@@ -7631,7 +7531,7 @@ db\redis\hiredis\sdscat(input_s input_t)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:392](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L392) · [sds.h:235](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L235)
+Источник: [sds.c:392](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L392) · [sds.h:235](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L235) · [sds.c:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L392)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscat](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L235)
 
@@ -7672,8 +7572,8 @@ sds sdscatfmt ( sds s , char const * fmt , ... )
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `t` | `const_void_ptr` | — |
-| `len` | `size_t` | — |
+| `t` | `const_void_ptr` | Исходный текст или байты для инициализации, добавления либо замены содержимого SDS. † |
+| `len` | `size_t` | Длина исходного текста в байтах либо запрошенный размер результирующей строки. † |
 
 **Тип результата LMX:** `sds`.
 
@@ -7695,7 +7595,7 @@ db\redis\hiredis\sdscatlen(input_s input_t input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:376](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L376) · [sds.h:234](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L234)
+Источник: [sds.c:376](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L376) · [sds.h:234](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L234) · [sds.c:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L376)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscatlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L234)
 
@@ -7736,8 +7636,8 @@ sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( p
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `p` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `p` | `const_char_ptr` | Исходные байты для добавления в экранированном печатном представлении. † |
+| `len` | `size_t` | Длина исходного текста в байтах либо запрошенный размер результирующей строки. † |
 
 **Тип результата LMX:** `sds`.
 
@@ -7759,7 +7659,7 @@ db\redis\hiredis\sdscatrepr(input_s input_p input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:869](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L869) · [sds.h:259](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L259)
+Источник: [sds.c:869](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L869) · [sds.h:259](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L259) · [sds.c:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L869)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscatrepr](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L259)
 
@@ -7908,7 +7808,7 @@ db\redis\hiredis\sdscmp(input_s1 input_s2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `t` | `const_char_ptr` | — |
+| `t` | `const_char_ptr` | Исходный текст или байты для инициализации, добавления либо замены содержимого SDS. † |
 
 **Тип результата LMX:** `sds`.
 
@@ -7928,7 +7828,7 @@ db\redis\hiredis\sdscpy(input_s input_t)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:421](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L421) · [sds.h:238](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L238)
+Источник: [sds.c:421](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L421) · [sds.h:238](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L238) · [sds.c:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L421)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscpy](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L238)
 
@@ -7941,8 +7841,8 @@ db\redis\hiredis\sdscpy(input_s input_t)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `t` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
+| `t` | `const_char_ptr` | Исходный текст или байты для инициализации, добавления либо замены содержимого SDS. † |
+| `len` | `size_t` | Длина исходного текста в байтах либо запрошенный размер результирующей строки. † |
 
 **Тип результата LMX:** `sds`.
 
@@ -7962,7 +7862,7 @@ db\redis\hiredis\sdscpylen(input_s input_t input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:408](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L408) · [sds.h:237](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L237)
+Источник: [sds.c:408](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L408) · [sds.h:237](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L237) · [sds.c:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L408)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscpylen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L237)
 
@@ -8067,7 +7967,7 @@ db\redis\hiredis\sdsfree(input_s)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tokens` | `@sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `count` | `int` | — |
+| `count` | `int` | Число строк результата разбиения: читается при освобождении либо выдаётся при разбиении. † |
 
 ```c
 void sdsfreesplitres ( sds * tokens , int count )
@@ -8085,7 +7985,7 @@ db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:861](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L861) · [sds.h:255](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L255)
+Источник: [sds.c:861](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L861) · [sds.h:255](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L255) · [sds.c:861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L861)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsfreesplitres](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L255)
 
@@ -8097,7 +7997,7 @@ db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `longlong` | — |
+| `value` | `longlong` | Знаковое целое для представления десятичным текстом. † |
 
 **Тип результата LMX:** `sds`.
 
@@ -8119,7 +8019,7 @@ db\redis\hiredis\sdsfromlonglong(input_value)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:494](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L494) · [sds.h:258](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L258)
+Источник: [sds.c:494](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L494) · [sds.h:258](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L258) · [sds.c:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L494)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsfromlonglong](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L258)
 
@@ -8132,7 +8032,7 @@ db\redis\hiredis\sdsfromlonglong(input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Длина исходного текста в байтах либо запрошенный размер результирующей строки. † |
 
 **Тип результата LMX:** `sds`.
 
@@ -8154,7 +8054,7 @@ db\redis\hiredis\sdsgrowzero(input_s input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:358](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L358) · [sds.h:233](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L233)
+Источник: [sds.c:358](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L358) · [sds.h:233](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L233) · [sds.c:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L358)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsgrowzero](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L233)
 
@@ -8167,7 +8067,7 @@ db\redis\hiredis\sdsgrowzero(input_s input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `inc` | `size_t` | — |
+| `inc` | `size_t` | Изменение сохранённой длины строки после прямой записи байтов. † |
 
 ```c
 static inline void sdsinclen ( sds s , size_t inc )
@@ -8195,9 +8095,9 @@ db\redis\hiredis\sdsinclen(input_s input_inc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `argv` | `@@char` | — |
-| `argc` | `int` | — |
-| `sep` | `@char` | — |
+| `argv` | `@@char` | Массив строк для объединения в одну строку SDS. † |
+| `argc` | `int` | Число объединяемых строк либо число аргументов, полученных разбиением, согласно этой операции. † |
+| `sep` | `@char` | Текст разделителя для вставки между строками или разбиения исходного текста. † |
 
 **Тип результата LMX:** `sds`.
 
@@ -8217,7 +8117,7 @@ db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:1084](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1084) · [sds.h:262](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L262)
+Источник: [sds.c:1084](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1084) · [sds.h:262](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L262) · [sds.c:1084](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L1084)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsjoin](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L262)
 
@@ -8230,8 +8130,8 @@ db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `argv` | `@sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `argc` | `int` | — |
-| `sep` | `const_char_ptr` | — |
+| `argc` | `int` | Число объединяемых строк либо число аргументов, полученных разбиением, согласно этой операции. † |
+| `sep` | `const_char_ptr` | Текст разделителя для вставки между строками или разбиения исходного текста. † |
 | `seplen` | `size_t` | Длина или размер данных, на которые ссылается `sep`. † |
 
 **Тип результата LMX:** `sds`.
@@ -8252,7 +8152,7 @@ db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:1097](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1097) · [sds.h:263](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L263)
+Источник: [sds.c:1097](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1097) · [sds.h:263](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L263) · [sds.c:1097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L1097)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsjoinsds](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L263)
 
@@ -8295,9 +8195,9 @@ db\redis\hiredis\sdslen(input_s)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `from` | `const_char_ptr` | — |
-| `to` | `const_char_ptr` | — |
-| `setlen` | `size_t` | — |
+| `from` | `const_char_ptr` | Соответствующие таблицы исходных и заменяющих символов для замены на месте. † |
+| `to` | `const_char_ptr` | Соответствующие таблицы исходных и заменяющих символов для замены на месте. † |
+| `setlen` | `size_t` | Число соответствий символов в параллельных таблицах from/to. † |
 
 **Тип результата LMX:** `sds`.
 
@@ -8322,7 +8222,7 @@ db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:1061](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1061) · [sds.h:261](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L261)
+Источник: [sds.c:1061](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1061) · [sds.h:261](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L261) · [sds.c:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L1061)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsmapchars](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L261)
 
@@ -8334,7 +8234,7 @@ db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `init` | `const_char_ptr` | — |
+| `init` | `const_char_ptr` | Исходный текст или байты для инициализации, добавления либо замены содержимого SDS. † |
 
 **Тип результата LMX:** `sds`.
 
@@ -8354,7 +8254,7 @@ db\redis\hiredis\sdsnew(input_init)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L146) · [sds.h:229](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L229)
+Источник: [sds.c:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L146) · [sds.h:229](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L229) · [sds.c:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L146)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsnew](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L229)
 
@@ -8366,7 +8266,7 @@ db\redis\hiredis\sdsnew(input_init)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `init` | `const_void_ptr` | — |
+| `init` | `const_void_ptr` | Исходный текст или байты для инициализации, добавления либо замены содержимого SDS. † |
 | `initlen` | `size_t` | Длина или размер данных, на которые ссылается `init`. † |
 
 **Тип результата LMX:** `sds`.
@@ -8393,7 +8293,7 @@ db\redis\hiredis\sdsnewlen(input_init input_initlen)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L71) · [sds.h:228](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L228)
+Источник: [sds.c:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L71) · [sds.h:228](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L228) · [sds.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L71)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsnewlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L228)
 
@@ -8406,8 +8306,8 @@ db\redis\hiredis\sdsnewlen(input_init input_initlen)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `start` | `native_ssize_t` | — |
-| `end` | `native_ssize_t` | — |
+| `start` | `native_ssize_t` | Включительный начальный или конечный индекс сохраняемой подстроки; отрицательные индексы отсчитываются от конца. † |
+| `end` | `native_ssize_t` | Включительный начальный или конечный индекс сохраняемой подстроки; отрицательные индексы отсчитываются от конца. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8438,7 +8338,7 @@ db\redis\hiredis\sdsrange(input_s input_start input_end)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:709](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L709) · [sds.h:250](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L250)
+Источник: [sds.c:709](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L709) · [sds.h:250](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L250) · [sds.c:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L709)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsrange](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L250)
 
@@ -8451,7 +8351,7 @@ db\redis\hiredis\sdsrange(input_s input_start input_end)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `newlen` | `size_t` | — |
+| `newlen` | `size_t` | Новая сохраняемая длина либо вместимость выделенной памяти согласно операции метаданных SDS. † |
 
 ```c
 static inline void sdssetalloc ( sds s , size_t newlen )
@@ -8480,7 +8380,7 @@ db\redis\hiredis\sdssetalloc(input_s input_newlen)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `newlen` | `size_t` | — |
+| `newlen` | `size_t` | Новая сохраняемая длина либо вместимость выделенной памяти согласно операции метаданных SDS. † |
 
 ```c
 static inline void sdssetlen ( sds s , size_t newlen )
@@ -8508,8 +8408,8 @@ db\redis\hiredis\sdssetlen(input_s input_newlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `line` | `const_char_ptr` | — |
-| `argc` | `@int` | — |
+| `line` | `const_char_ptr` | Текст команды для разбиения на вектор аргументов с учётом кавычек и экранирования. † |
+| `argc` | `@int` | Число объединяемых строк либо число аргументов, полученных разбиением, согласно этой операции. † |
 
 **Тип результата LMX:** `@sds`.
 
@@ -8539,7 +8439,7 @@ db\redis\hiredis\sdssplitargs(input_line input_argc)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:924](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L924) · [sds.h:260](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L260)
+Источник: [sds.c:924](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L924) · [sds.h:260](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L260) · [sds.c:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L924)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdssplitargs](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L260)
 
@@ -8551,11 +8451,11 @@ db\redis\hiredis\sdssplitargs(input_line input_argc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | — |
-| `len` | `int` | — |
-| `sep` | `const_char_ptr` | — |
+| `s` | `const_char_ptr` | Исходный текст для разбиения на подстроки. † |
+| `len` | `int` | Длина исходного текста в байтах либо запрошенный размер результирующей строки. † |
+| `sep` | `const_char_ptr` | Текст разделителя для вставки между строками или разбиения исходного текста. † |
 | `seplen` | `int` | Длина или размер данных, на которые ссылается `sep`. † |
-| `count` | `@int` | — |
+| `count` | `@int` | Число строк результата разбиения: читается при освобождении либо выдаётся при разбиении. † |
 
 **Тип результата LMX:** `@sds`.
 
@@ -8581,7 +8481,7 @@ db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_coun
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:796](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L796) · [sds.h:254](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L254)
+Источник: [sds.c:796](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L796) · [sds.h:254](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L254) · [sds.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L796)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdssplitlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L254)
 
@@ -8654,7 +8554,7 @@ db\redis\hiredis\sdstoupper(input_s)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `sds` | Динамическая строка Redis с символьными данными и хранимой длиной. † |
-| `cset` | `const_char_ptr` | — |
+| `cset` | `const_char_ptr` | Набор символов для удаления с обоих концов строки. † |
 
 **Тип результата LMX:** `sds`.
 
@@ -8682,7 +8582,7 @@ db\redis\hiredis\sdstrim(input_s input_cset)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sds.c:680](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L680) · [sds.h:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L249)
+Источник: [sds.c:680](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L680) · [sds.h:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L249) · [sds.c:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L680)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdstrim](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L249)
 
@@ -8731,8 +8631,8 @@ db\redis\hiredis\sdsupdatelen(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | — |
-| `addr` | `@const_struct_sockaddr` | — |
+| `sockfd` | `SOCKET` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `addr` | `@const_struct_sockaddr` | Локальный адрес для привязки сокета. † |
 | `addrlen` | `socklen_t` | Длина или размер данных, на которые ссылается `addr`. † |
 
 **Тип результата LMX:** `int`.
@@ -8763,7 +8663,7 @@ db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `SOCKET` | — |
+| `fd` | `SOCKET` | Дескриптор сокета, над которым выполняется сетевая операция. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8783,8 +8683,6 @@ db\redis\hiredis\win32_close(input_fd)
 
 Источник: [sockcompat.h:69](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -8795,8 +8693,8 @@ db\redis\hiredis\win32_close(input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | — |
-| `addr` | `@const_struct_sockaddr` | — |
+| `sockfd` | `SOCKET` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `addr` | `@const_struct_sockaddr` | Удалённый адрес для соединения. † |
 | `addrlen` | `socklen_t` | Длина или размер данных, на которые ссылается `addr`. † |
 
 **Тип результата LMX:** `int`.
@@ -8827,7 +8725,7 @@ db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@struct_addrinfo` | — |
+| `res` | `@struct_addrinfo` | Освобождаемый список разрешённых адресов сокетов. † |
 
 ```c
 void win32_freeaddrinfo ( struct addrinfo * res )
@@ -8845,8 +8743,6 @@ db\redis\hiredis\win32_freeaddrinfo(input_res)
 
 Источник: [sockcompat.h:62](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L62)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -8857,7 +8753,7 @@ db\redis\hiredis\win32_freeaddrinfo(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `errcode` | `int` | — |
+| `errcode` | `int` | Код ошибки разрешения адреса, сообщение которой запрашивается. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -8877,8 +8773,6 @@ db\redis\hiredis\win32_gai_strerror(input_errcode)
 
 Источник: [sockcompat.h:61](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L61)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -8889,10 +8783,10 @@ db\redis\hiredis\win32_gai_strerror(input_errcode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `const_char_ptr` | — |
-| `service` | `const_char_ptr` | — |
-| `hints` | `@const_struct_addrinfo` | — |
-| `res` | `@@struct_addrinfo` | — |
+| `node` | `const_char_ptr` | Имя узла или текстовый адрес для разрешения. † |
+| `service` | `const_char_ptr` | Имя сервиса или текстовый номер порта для сочетания с разрешённым адресом. † |
+| `hints` | `@const_struct_addrinfo` | Ограничения возвращаемых адресов: семейство, тип сокета, протокол и флаги поиска. † |
+| `res` | `@@struct_addrinfo` | Принимает связанный список подходящих адресов сокетов и сведений о протоколе. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8912,7 +8806,7 @@ db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_re
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sockcompat.h:59](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L59) · [sockcompat.h:60](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L60)
+Источник: [sockcompat.h:59](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L59) · [sockcompat.h:60](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L60) · [sockcompat.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sockcompat.h#L59)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
@@ -8924,11 +8818,11 @@ db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_re
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | — |
-| `level` | `int` | — |
-| `optname` | `int` | — |
-| `optval` | `@` | — |
-| `optlen` | `@socklen_t` | — |
+| `sockfd` | `SOCKET` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `level` | `int` | Уровень протокола, на котором трактуется параметр сокета. † |
+| `optname` | `int` | Идентификатор запрашиваемого или настраиваемого параметра сокета. † |
+| `optval` | `@` | Место записи значения выбранного параметра сокета. † |
+| `optlen` | `@socklen_t` | На входе — вместимость памяти параметра в байтах; принимает длину возвращённого значения. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8948,8 +8842,6 @@ db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_o
 
 Источник: [sockcompat.h:67](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L67)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -8960,9 +8852,9 @@ db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `SOCKET` | — |
-| `request` | `ulong` | — |
-| `argp` | `@ulong` | — |
+| `fd` | `SOCKET` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `request` | `ulong` | Запрос управления вводом-выводом Winsock, выбирающий настройку сокета. † |
+| `argp` | `@ulong` | Значение управления сокетом, читаемое либо записываемое согласно request. † |
 
 **Тип результата LMX:** `int`.
 
@@ -8982,8 +8874,6 @@ db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
 
 Источник: [sockcompat.h:64](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L64)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -8994,9 +8884,9 @@ db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fds` | `@struct_pollfd` | — |
+| `fds` | `@struct_pollfd` | Массив дескрипторов сокетов с запрошенными событиями и возвращаемыми флагами готовности. † |
 | `nfds` | `nfds_t` | Количество элементов `fds`. † |
-| `timeout` | `int` | — |
+| `timeout` | `int` | Предельное ожидание опроса в миллисекундах; отрицательное значение платформы задаёт бесконечное ожидание. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9026,10 +8916,10 @@ db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | — |
-| `buf` | `@` | — |
-| `len` | `size_t` | — |
-| `flags` | `int` | — |
+| `sockfd` | `SOCKET` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `buf` | `@` | Целевая память для байтов, принимаемых из сокета; векторная форма содержит целевые участки. † |
+| `len` | `size_t` | Максимальное число принимаемых байтов для записи в целевой буфер. † |
+| `flags` | `int` | Флаги сообщения сокета для этой операции приёма или отправки, например просмотра без извлечения или неблокирующей обработки, если они поддержаны. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -9049,8 +8939,6 @@ db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
 
 Источник: [sockcompat.h:70](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -9061,8 +8949,8 @@ db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | — |
-| `interval_ms` | `int` | — |
+| `sockfd` | `SOCKET` | Сокет Winsock для настройки проверки активности TCP. † |
+| `interval_ms` | `int` | Время простоя и последующий интервал проверок активности TCP; оба задаются этим числом миллисекунд. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9082,8 +8970,6 @@ db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
 
 Источник: [sockcompat.h:75](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L75)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -9094,10 +8980,10 @@ db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | — |
-| `buf` | `const_void_ptr` | — |
-| `len` | `size_t` | — |
-| `flags` | `int` | — |
+| `sockfd` | `SOCKET` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `buf` | `const_void_ptr` | Исходные байты для передачи через сокет; векторная форма содержит исходные участки. † |
+| `len` | `size_t` | Число исходных байтов для передачи. † |
+| `flags` | `int` | Флаги сообщения сокета для этой операции приёма или отправки, например просмотра без извлечения или неблокирующей обработки, если они поддержаны. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -9117,8 +9003,6 @@ db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
 
 Источник: [sockcompat.h:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L71)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -9129,11 +9013,11 @@ db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `SOCKET` | — |
-| `level` | `int` | — |
-| `optname` | `int` | — |
-| `optval` | `const_void_ptr` | — |
-| `optlen` | `socklen_t` | — |
+| `sockfd` | `SOCKET` | Дескриптор сокета, над которым выполняется сетевая операция. † |
+| `level` | `int` | Уровень протокола, на котором трактуется параметр сокета. † |
+| `optname` | `int` | Идентификатор запрашиваемого или настраиваемого параметра сокета. † |
+| `optval` | `const_void_ptr` | Новое значение выбранного параметра сокета. † |
+| `optlen` | `socklen_t` | Размер переданного значения параметра сокета в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9153,8 +9037,6 @@ db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_o
 
 Источник: [sockcompat.h:68](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L68)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 
@@ -9165,9 +9047,9 @@ db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `domain` | `int` | — |
-| `type` | `int` | — |
-| `protocol` | `int` | — |
+| `domain` | `int` | Семейство адресов нового сокета, например IPv4 или IPv6. † |
+| `type` | `int` | Тип обмена сокета, например потоковый или датаграммный. † |
+| `protocol` | `int` | Номер протокола, выбирающий транспорт в выбранном семействе и типе сокета. † |
 
 **Тип результата LMX:** `SOCKET`.
 
@@ -9186,7 +9068,5 @@ db\redis\hiredis\win32_socket(input_domain input_type input_protocol)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [sockcompat.h:63](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L63)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)

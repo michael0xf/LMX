@@ -138,8 +138,8 @@ Source: [agent.c:977](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `agent` | `@LIBSSH2_AGENT` | Connection to the SSH authentication agent. † |
-| `store` | `@@struct_libssh2_agent_publickey` | — |
-| `prev` | `@struct_libssh2_agent_publickey` | — |
+| `store` | `@@struct_libssh2_agent_publickey` | Receives the next public-key identity held by the SSH agent. † |
+| `prev` | `@struct_libssh2_agent_publickey` | Previous agent identity, or the starting sentinel, for enumeration. † |
 
 **LMX result type:** `int`.
 
@@ -171,7 +171,7 @@ net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [agent.c:844](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L844) · [libssh2.h:1375](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1375) · [libssh2.h:1388](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1388)
+Source: [agent.c:844](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L844) · [libssh2.h:1375](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1375) · [libssh2.h:1388](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1388) · [agent.c:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/agent.c#L844) · [libssh2.h:1375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1375)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_agent_get_identity](https://libssh2.org/libssh2_agent_get_identity.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -339,12 +339,12 @@ Source: [agent.c:998](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `agent` | `@LIBSSH2_AGENT` | Connection to the SSH authentication agent. † |
-| `identity` | `@struct_libssh2_agent_publickey` | — |
-| `sig` | `@@uchar` | — |
-| `s_len` | `@size_t` | — |
-| `data` | `const_uchar_ptr` | — |
-| `d_len` | `size_t` | — |
-| `method` | `const_char_ptr` | — |
+| `identity` | `@struct_libssh2_agent_publickey` | Agent-held key identity selected for authentication or signing. † |
+| `sig` | `@@uchar` | Receives the generated signature bytes. † |
+| `s_len` | `@size_t` | Receives the generated signature length in bytes. † |
+| `data` | `const_uchar_ptr` | Message bytes to sign with the selected authentication key. † |
+| `d_len` | `size_t` | Length of the message to sign in bytes. † |
+| `method` | `const_char_ptr` | SSH signature algorithm name requested from the agent. † |
 | `method_len` | `uint` | Length or extent of the data referenced by `method`. † |
 
 **LMX result type:** `int`.
@@ -375,7 +375,7 @@ net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [agent.c:911](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L911) · [libssh2.h:1404](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1404) · [libssh2.h:1412](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1412)
+Source: [agent.c:911](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L911) · [libssh2.h:1404](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1404) · [libssh2.h:1412](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1412) · [agent.c:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/agent.c#L911) · [libssh2.h:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1404)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_agent_sign](https://libssh2.org/libssh2_agent_sign.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -389,7 +389,7 @@ Source: [agent.c:911](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 |---|---|---|
 | `agent` | `@LIBSSH2_AGENT` | Connection to the SSH authentication agent. † |
 | `username` | `const_char_ptr` | User name supplied for authentication or connection setup. † |
-| `identity` | `@struct_libssh2_agent_publickey` | — |
+| `identity` | `@struct_libssh2_agent_publickey` | Agent-held key identity selected for authentication or signing. † |
 
 **LMX result type:** `int`.
 
@@ -419,7 +419,7 @@ net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [agent.c:881](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L881) · [libssh2.h:1392](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1392) · [libssh2.h:1400](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1400)
+Source: [agent.c:881](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L881) · [libssh2.h:1392](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1392) · [libssh2.h:1400](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1400) · [agent.c:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/agent.c#L881) · [libssh2.h:1392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1392)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_agent_userauth](https://libssh2.org/libssh2_agent_userauth.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -432,7 +432,7 @@ Source: [agent.c:881](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `banner` | `const_char_ptr` | — |
+| `banner` | `const_char_ptr` | SSH identification or authentication-banner text set or returned by this operation. † |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.4 . 0 , "Use libssh2_session_banner_set()" ) LIBSSH2_API int libssh2_banner_set ( LIBSSH2_SESSION * session , const char * banner )
@@ -444,7 +444,7 @@ libssh2_banner_set Set the local banner. DEPRECATED VERSION
 
 **Call form `libssh2_banner_set`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
-Source: [session.c:422](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L422) · [libssh2.h:666](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L666)
+Source: [session.c:422](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L422) · [libssh2.h:666](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L666) · [session.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L422)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_banner_set](https://libssh2.org/libssh2_banner_set.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -551,9 +551,9 @@ Source: [channel.c:2729](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `socket_path` | `const_char_ptr` | — |
-| `shost` | `const_char_ptr` | — |
-| `sport` | `int` | — |
+| `socket_path` | `const_char_ptr` | Remote Unix-domain socket path reached through the SSH direct-streamlocal channel. † |
+| `shost` | `const_char_ptr` | Originating host address reported for the forwarded connection. † |
+| `sport` | `int` | Originating TCP port reported for the forwarded connection. † |
 
 **LMX result type:** `@LIBSSH2_CHANNEL`.
 
@@ -575,7 +575,7 @@ net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L515) · [libssh2.h:856](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L856)
+Source: [channel.c:515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L515) · [libssh2.h:856](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L856) · [channel.c:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L515)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_direct_streamlocal_ex](https://libssh2.org/libssh2_channel_direct_streamlocal_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -590,8 +590,8 @@ Source: [channel.c:515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
 | `host` | `const_char_ptr` | Host name or network address of the peer. † |
 | `port` | `int` | Network port number for the endpoint. † |
-| `shost` | `const_char_ptr` | — |
-| `sport` | `int` | — |
+| `shost` | `const_char_ptr` | Originating host address reported for the forwarded connection. † |
+| `sport` | `int` | Originating TCP port reported for the forwarded connection. † |
 
 **LMX result type:** `@LIBSSH2_CHANNEL`.
 
@@ -613,7 +613,7 @@ net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:437](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L437) · [libssh2.h:850](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L850)
+Source: [channel.c:437](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L437) · [libssh2.h:850](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L850) · [channel.c:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L437)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_direct_tcpip_ex](https://libssh2.org/libssh2_channel_direct_tcpip_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -660,7 +660,7 @@ Source: [channel.c:2538](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `streamid` | `int` | — |
+| `streamid` | `int` | SSH channel data stream identifier, selecting ordinary or extended data such as stderr. † |
 
 **LMX result type:** `int`.
 
@@ -683,7 +683,7 @@ net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:1761](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1761) · [libssh2.h:1028](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1028)
+Source: [channel.c:1761](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1761) · [libssh2.h:1028](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1028) · [channel.c:1761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1761)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_flush_ex](https://libssh2.org/libssh2_channel_flush_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -695,7 +695,7 @@ Source: [channel.c:1761](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `listener` | `@LIBSSH2_LISTENER` | — |
+| `listener` | `@LIBSSH2_LISTENER` | Remote-forwarding listener holding pending SSH forwarded-channel connections. † |
 
 **LMX result type:** `@LIBSSH2_CHANNEL`.
 
@@ -717,7 +717,7 @@ net\ssh\libssh2\channel_forward_accept(input_listener)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:859](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L859) · [libssh2.h:870](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L870)
+Source: [channel.c:859](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L859) · [libssh2.h:870](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L870) · [channel.c:859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L859)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_forward_accept](https://libssh2.org/libssh2_channel_forward_accept.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -729,7 +729,7 @@ Source: [channel.c:859](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `listener` | `@LIBSSH2_LISTENER` | — |
+| `listener` | `@LIBSSH2_LISTENER` | Remote-forwarding listener holding pending SSH forwarded-channel connections. † |
 
 **LMX result type:** `int`.
 
@@ -754,7 +754,7 @@ net\ssh\libssh2\channel_forward_cancel(input_listener)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:800](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L800) · [libssh2.h:867](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L867)
+Source: [channel.c:800](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L800) · [libssh2.h:867](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L867) · [channel.c:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L800)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_forward_cancel](https://libssh2.org/libssh2_channel_forward_cancel.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -769,8 +769,8 @@ Source: [channel.c:800](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
 | `host` | `const_char_ptr` | Host name or network address of the peer. † |
 | `port` | `int` | Network port number for the endpoint. † |
-| `bound_port` | `@int` | — |
-| `queue_maxsize` | `int` | — |
+| `bound_port` | `@int` | Receives the remote TCP port actually bound for channel forwarding. † |
+| `queue_maxsize` | `int` | Maximum number of pending forwarded connections to queue. † |
 
 **LMX result type:** `@LIBSSH2_LISTENER`.
 
@@ -792,7 +792,7 @@ net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:690](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L690) · [libssh2.h:861](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L861)
+Source: [channel.c:690](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L690) · [libssh2.h:861](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L861) · [channel.c:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L690)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_forward_listen_ex](https://libssh2.org/libssh2_channel_forward_listen_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -862,11 +862,11 @@ Source: [channel.c:2893](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `exitsignal` | `@@char` | — |
+| `exitsignal` | `@@char` | Receives the remote process terminating signal name. † |
 | `exitsignal_len` | `@size_t` | Length or extent of the data referenced by `exitsignal`. † |
-| `errmsg` | `@@char` | — |
+| `errmsg` | `@@char` | Receives the remote process exit-error explanation. † |
 | `errmsg_len` | `@size_t` | Length or extent of the data referenced by `errmsg`. † |
-| `langtag` | `@@char` | — |
+| `langtag` | `@@char` | Receives the language tag associated with the remote exit-error text. † |
 | `langtag_len` | `@size_t` | Length or extent of the data referenced by `langtag`. † |
 
 **LMX result type:** `int`.
@@ -914,7 +914,7 @@ net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exi
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:1797](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1797) · [libssh2.h:1035](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1035) · [ssh2_exec.c:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L281)
+Source: [channel.c:1797](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1797) · [libssh2.h:1035](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1035) · [ssh2_exec.c:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L281) · [channel.c:1797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1797)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_get_exit_signal](https://libssh2.org/libssh2_channel_get_exit_signal.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -984,7 +984,7 @@ Source: [channel.c:1780](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `ignore_mode` | `int` | — |
+| `ignore_mode` | `int` | Policy for channel extended data: handle separately, merge with normal data or ignore it. † |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.1 . 0 , "libssh2_channel_handle_extended_data2()" ) LIBSSH2_API void libssh2_channel_handle_extended_data ( LIBSSH2_CHANNEL * channel , int ignore_mode )
@@ -1001,7 +1001,7 @@ out packets as they come in]? (IGNORE)
 
 **Call form `libssh2_channel_handle_extended_data`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
-Source: [channel.c:2042](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2042) · [libssh2.h:1005](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1005)
+Source: [channel.c:2042](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2042) · [libssh2.h:1005](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1005) · [channel.c:2042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L2042)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_handle_extended_data](https://libssh2.org/libssh2_channel_handle_extended_data.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1014,7 +1014,7 @@ Source: [channel.c:2042](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `ignore_mode` | `int` | — |
+| `ignore_mode` | `int` | Policy for channel extended data: handle separately, merge with normal data or ignore it. † |
 
 **LMX result type:** `int`.
 
@@ -1034,7 +1034,7 @@ net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:2023](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2023) · [libssh2.h:1008](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1008)
+Source: [channel.c:2023](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2023) · [libssh2.h:1008](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1008) · [channel.c:2023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L2023)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_handle_extended_data2](https://libssh2.org/libssh2_channel_handle_extended_data2.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1047,11 +1047,11 @@ Source: [channel.c:2023](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `channel_type` | `const_char_ptr` | — |
+| `channel_type` | `const_char_ptr` | SSH channel type string, such as session or direct-tcpip. † |
 | `channel_type_len` | `uint` | Length or extent of the data referenced by `channel_type`. † |
-| `window_size` | `uint` | — |
-| `packet_size` | `uint` | — |
-| `message` | `const_char_ptr` | — |
+| `window_size` | `uint` | Initial receive-window size offered when opening the SSH channel, in bytes. † |
+| `packet_size` | `uint` | Maximum SSH channel data-packet size offered to the peer, in bytes. † |
+| `message` | `const_char_ptr` | Request-specific SSH channel payload, such as the command or subsystem name. † |
 | `message_len` | `uint` | Length or extent of the data referenced by `message`. † |
 
 **LMX result type:** `@LIBSSH2_CHANNEL`.
@@ -1076,7 +1076,7 @@ net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_t
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:352](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L352) · [libssh2.h:835](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L835) · [libssh2.h:839](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L839)
+Source: [channel.c:352](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L352) · [libssh2.h:835](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L835) · [libssh2.h:839](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L839) · [channel.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L352) · [libssh2.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L835)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_open_ex](https://libssh2.org/libssh2_channel_open_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1089,9 +1089,9 @@ Source: [channel.c:352](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `request` | `const_char_ptr` | — |
+| `request` | `const_char_ptr` | SSH channel request name, such as shell, exec or subsystem. † |
 | `request_len` | `uint` | Length or extent of the data referenced by `request`. † |
-| `message` | `const_char_ptr` | — |
+| `message` | `const_char_ptr` | Request-specific SSH channel payload, such as the command or subsystem name. † |
 | `message_len` | `uint` | Length or extent of the data referenced by `message`. † |
 
 **LMX result type:** `int`.
@@ -1114,7 +1114,7 @@ net\ssh\libssh2\channel_process_startup(input_channel input_request input_reques
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:1628](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1628) · [libssh2.h:922](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L922)
+Source: [channel.c:1628](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1628) · [libssh2.h:922](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L922) · [channel.c:1628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1628)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_process_startup](https://libssh2.org/libssh2_channel_process_startup.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1127,8 +1127,8 @@ Source: [channel.c:1628](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `stream_id` | `int` | — |
-| `buf` | `@char` | — |
+| `stream_id` | `int` | SSH channel data stream identifier, selecting ordinary or extended data such as stderr. † |
+| `buf` | `@char` | Destination for bytes read from the selected SSH channel stream. † |
 | `buflen` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `native_ssize_t`.
@@ -1160,7 +1160,7 @@ net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_bu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:2227](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2227) · [libssh2.h:938](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L938)
+Source: [channel.c:2227](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2227) · [libssh2.h:938](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L938) · [channel.c:2227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L2227)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_read_ex](https://libssh2.org/libssh2_channel_read_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1173,8 +1173,8 @@ Source: [channel.c:2227](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `adjustment` | `ulong` | — |
-| `force` | `uchar` | — |
+| `adjustment` | `ulong` | Number of bytes by which to increase the peer send allowance in this channel receive window. † |
+| `force` | `uchar` | Whether to transmit the window adjustment immediately rather than accumulating it. † |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.1 . 0 , "Use libssh2_channel_receive_window_adjust2()" ) LIBSSH2_API unsigned long libssh2_channel_receive_window_adjust ( LIBSSH2_CHANNEL * channel , unsigned long adjustment , unsigned char force )
@@ -1193,7 +1193,7 @@ Note that it might return EAGAIN too which is highly stupid.
 
 **Call form `libssh2_channel_receive_window_adjust`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
-Source: [channel.c:1934](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1934) · [libssh2.h:961](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L961)
+Source: [channel.c:1934](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1934) · [libssh2.h:961](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L961) · [channel.c:1934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1934)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_receive_window_adjust](https://libssh2.org/libssh2_channel_receive_window_adjust.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1206,9 +1206,9 @@ Source: [channel.c:1934](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `adjustment` | `ulong` | — |
-| `force` | `uchar` | — |
-| `storewindow` | `@uint` | — |
+| `adjustment` | `ulong` | Number of bytes by which to increase the peer send allowance in this channel receive window. † |
+| `force` | `uchar` | Whether to transmit the window adjustment immediately rather than accumulating it. † |
+| `storewindow` | `@uint` | Receives the resulting channel receive-window size. † |
 
 **LMX result type:** `int`.
 
@@ -1236,7 +1236,7 @@ net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:1967](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1967) · [libssh2.h:966](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L966)
+Source: [channel.c:1967](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1967) · [libssh2.h:966](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L966) · [channel.c:1967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1967)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_receive_window_adjust2](https://libssh2.org/libssh2_channel_receive_window_adjust2.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1286,14 +1286,14 @@ Source: [channel.c:1213](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `term` | `const_char_ptr` | — |
+| `term` | `const_char_ptr` | Terminal type name requested for the remote pseudo-terminal. † |
 | `term_len` | `uint` | Length or extent of the data referenced by `term`. † |
-| `modes` | `const_char_ptr` | — |
+| `modes` | `const_char_ptr` | Encoded SSH terminal-mode settings for the remote pseudo-terminal. † |
 | `modes_len` | `uint` | Length or extent of the data referenced by `modes`. † |
-| `width` | `int` | — |
-| `height` | `int` | — |
-| `width_px` | `int` | — |
-| `height_px` | `int` | — |
+| `width` | `int` | Requested pseudo-terminal width in columns or height in rows. † |
+| `height` | `int` | Requested pseudo-terminal width in columns or height in rows. † |
+| `width_px` | `int` | Requested pseudo-terminal width or height in pixels. † |
+| `height_px` | `int` | Requested pseudo-terminal width or height in pixels. † |
 
 **LMX result type:** `int`.
 
@@ -1313,7 +1313,7 @@ net\ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:1267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1267) · [libssh2.h:885](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L885)
+Source: [channel.c:1267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1267) · [libssh2.h:885](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L885) · [channel.c:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1267)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_request_pty_ex](https://libssh2.org/libssh2_channel_request_pty_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1326,10 +1326,10 @@ Source: [channel.c:1267](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `width` | `int` | — |
-| `height` | `int` | — |
-| `width_px` | `int` | — |
-| `height_px` | `int` | — |
+| `width` | `int` | Requested pseudo-terminal width in columns or height in rows. † |
+| `height` | `int` | Requested pseudo-terminal width in columns or height in rows. † |
+| `width_px` | `int` | Requested pseudo-terminal width or height in pixels. † |
+| `height_px` | `int` | Requested pseudo-terminal width or height in pixels. † |
 
 **LMX result type:** `int`.
 
@@ -1394,7 +1394,7 @@ Source: [channel.c:2521](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `blocking` | `int` | — |
+| `blocking` | `int` | Whether the SSH session/channel uses blocking I/O. † |
 
 ```c
 LIBSSH2_API void libssh2_channel_set_blocking ( LIBSSH2_CHANNEL * channel , int blocking )
@@ -1415,7 +1415,7 @@ net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:1650](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1650) · [libssh2.h:992](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L992)
+Source: [channel.c:1650](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1650) · [libssh2.h:992](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L992) · [channel.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1650)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_set_blocking](https://libssh2.org/libssh2_channel_set_blocking.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1428,9 +1428,9 @@ Source: [channel.c:1650](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `varname` | `const_char_ptr` | — |
+| `varname` | `const_char_ptr` | Environment-variable name to set in the remote channel session. † |
 | `varname_len` | `uint` | Length or extent of the data referenced by `varname`. † |
-| `value` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | Environment-variable value to send to the remote session. † |
 | `value_len` | `uint` | Length or extent of the data referenced by `value`. † |
 
 **LMX result type:** `int`.
@@ -1453,7 +1453,7 @@ net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:986](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L986) · [libssh2.h:872](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L872)
+Source: [channel.c:986](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L986) · [libssh2.h:872](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L872) · [channel.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L986)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_setenv_ex](https://libssh2.org/libssh2_channel_setenv_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1466,7 +1466,7 @@ Source: [channel.c:986](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `signame` | `const_char_ptr` | — |
+| `signame` | `const_char_ptr` | Signal name to send to the remote channel process. † |
 | `signame_len` | `size_t` | Length or extent of the data referenced by `signame`. † |
 
 **LMX result type:** `int`.
@@ -1566,8 +1566,8 @@ Source: [channel.c:2629](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `read_avail` | `@ulong` | — |
-| `window_size_initial` | `@ulong` | — |
+| `read_avail` | `@ulong` | Receives the number of channel bytes currently available for reading. † |
+| `window_size_initial` | `@ulong` | Receives the initially negotiated channel flow-control window size in bytes. † |
 
 **LMX result type:** `ulong`.
 
@@ -1598,7 +1598,7 @@ Source: [libssh2.h:952](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `window_size_initial` | `@ulong` | — |
+| `window_size_initial` | `@ulong` | Receives the initially negotiated channel flow-control window size in bytes. † |
 
 **LMX result type:** `ulong`.
 
@@ -1623,7 +1623,7 @@ net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:2969](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2969) · [libssh2.h:983](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L983)
+Source: [channel.c:2969](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2969) · [libssh2.h:983](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L983) · [channel.c:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L2969)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_window_write_ex](https://libssh2.org/libssh2_channel_window_write_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1636,8 +1636,8 @@ Source: [channel.c:2969](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `stream_id` | `int` | — |
-| `buf` | `const_char_ptr` | — |
+| `stream_id` | `int` | SSH channel data stream identifier, selecting ordinary or extended data such as stderr. † |
+| `buf` | `const_char_ptr` | Source bytes to send through the selected SSH channel stream. † |
 | `buflen` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `native_ssize_t`.
@@ -1660,7 +1660,7 @@ net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_b
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:2470](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2470) · [libssh2.h:971](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L971)
+Source: [channel.c:2470](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2470) · [libssh2.h:971](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L971) · [channel.c:2470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L2470)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_write_ex](https://libssh2.org/libssh2_channel_write_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1673,10 +1673,10 @@ Source: [channel.c:2470](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `single_connection` | `int` | — |
-| `auth_proto` | `const_char_ptr` | — |
-| `auth_cookie` | `const_char_ptr` | — |
-| `screen_number` | `int` | — |
+| `single_connection` | `int` | Whether the X11 forwarding request allows only one connection. † |
+| `auth_proto` | `const_char_ptr` | X11 authentication protocol name. † |
+| `auth_cookie` | `const_char_ptr` | X11 authentication cookie supplied to forwarded clients. † |
+| `screen_number` | `int` | X11 display screen number for forwarding. † |
 
 **LMX result type:** `int`.
 
@@ -1696,7 +1696,7 @@ net\ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_a
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [channel.c:1499](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1499) · [libssh2.h:908](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L908)
+Source: [channel.c:1499](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1499) · [libssh2.h:908](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L908) · [channel.c:1499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1499)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_x11_req_ex](https://libssh2.org/libssh2_channel_x11_req_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1789,7 +1789,7 @@ Source: [libssh2.h:616](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `ptr` | `@` | — |
+| `ptr` | `@` | Memory returned by libssh2 to release with this session allocator. † |
 
 ```c
 LIBSSH2_API void libssh2_free ( LIBSSH2_SESSION * session , void * ptr )
@@ -1811,7 +1811,7 @@ net\ssh\libssh2\free(input_session input_ptr)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [misc.c:509](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/misc.c#L509) · [libssh2.h:623](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L623) · [libssh2.h:628](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L628)
+Source: [misc.c:509](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/misc.c#L509) · [libssh2.h:623](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L623) · [libssh2.h:628](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L628) · [misc.c:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/misc.c#L509) · [libssh2.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L623)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_free](https://libssh2.org/libssh2_free.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1824,7 +1824,7 @@ Source: [misc.c:509](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `hash_type` | `int` | — |
+| `hash_type` | `int` | Hash algorithm selecting the requested host-key fingerprint representation. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -1869,7 +1869,7 @@ net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [hostkey.c:1383](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1383) · [libssh2.h:684](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L684) · [sftp.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L178)
+Source: [hostkey.c:1383](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1383) · [libssh2.h:684](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L684) · [sftp.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L178) · [hostkey.c:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/hostkey.c#L1383)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_hostkey_hash](https://libssh2.org/libssh2_hostkey_hash.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1881,7 +1881,7 @@ Source: [hostkey.c:1383](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `int` | — |
+| `flags` | `int` | Global library-initialization flags controlling libssh2 setup. † |
 
 **LMX result type:** `int`.
 
@@ -1932,7 +1932,7 @@ net\ssh\libssh2\init(input_flags)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [libssh2.h:600](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L600) · [libssh2.h:614](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L614) · [sftp.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L130)
+Source: [libssh2.h:600](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L600) · [libssh2.h:614](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L614) · [sftp.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L130) · [libssh2.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L600)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_init](https://libssh2.org/libssh2_init.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1945,8 +1945,8 @@ Source: [libssh2.h:600](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `want_reply` | `int` | — |
-| `interval` | `uint` | — |
+| `want_reply` | `int` | Whether keepalive requests should ask the SSH peer for a reply. † |
+| `interval` | `uint` | SSH keepalive interval in seconds. † |
 
 ```c
 LIBSSH2_API void libssh2_keepalive_config ( LIBSSH2_SESSION * session , int want_reply , unsigned int interval )
@@ -1976,7 +1976,7 @@ net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [keepalive.c:43](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/keepalive.c#L43) · [libssh2.h:1459](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1459) · [libssh2.h:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1472)
+Source: [keepalive.c:43](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/keepalive.c#L43) · [libssh2.h:1459](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1459) · [libssh2.h:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1472) · [keepalive.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/keepalive.c#L43) · [libssh2.h:1459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1459)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_keepalive_config](https://libssh2.org/libssh2_keepalive_config.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1989,7 +1989,7 @@ Source: [keepalive.c:43](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `seconds_to_next` | `@int` | — |
+| `seconds_to_next` | `@int` | Receives the seconds until the next keepalive should be sent. † |
 
 **LMX result type:** `int`.
 
@@ -2014,7 +2014,7 @@ net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [libssh2.h:1476](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1476) · [libssh2.h:1484](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1484)
+Source: [libssh2.h:1476](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1476) · [libssh2.h:1484](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1484) · [libssh2.h:1476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1476)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_keepalive_send](https://libssh2.org/libssh2_keepalive_send.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -2028,11 +2028,11 @@ Source: [libssh2.h:1476](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 |---|---|---|
 | `hosts` | `@LIBSSH2_KNOWNHOSTS` | Collection of known SSH host keys. † |
 | `host` | `const_char_ptr` | Host name or network address of the peer. † |
-| `salt` | `const_char_ptr` | — |
-| `key` | `const_char_ptr` | — |
+| `salt` | `const_char_ptr` | Salt used with a hashed known-host name. † |
+| `key` | `const_char_ptr` | Server host public-key data to store or compare. † |
 | `keylen` | `size_t` | Length or extent of the data referenced by `key`. † |
-| `typemask` | `int` | — |
-| `store` | `@@struct_libssh2_knownhost` | — |
+| `typemask` | `int` | Mask describing host-name hashing, key encoding and public-key algorithm. † |
+| `store` | `@@struct_libssh2_knownhost` | Receives the known-host entry added or selected by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -2070,7 +2070,7 @@ net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [knownhost.c:261](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L261) · [libssh2.h:1158](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1158)
+Source: [knownhost.c:261](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L261) · [libssh2.h:1158](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1158) · [knownhost.c:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L261)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_add](https://libssh2.org/libssh2_knownhost_add.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -2084,13 +2084,13 @@ Source: [knownhost.c:261](https://github.com/libssh2/libssh2/blob/a312b43325e338
 |---|---|---|
 | `hosts` | `@LIBSSH2_KNOWNHOSTS` | Collection of known SSH host keys. † |
 | `host` | `const_char_ptr` | Host name or network address of the peer. † |
-| `salt` | `const_char_ptr` | — |
-| `key` | `const_char_ptr` | — |
+| `salt` | `const_char_ptr` | Salt used with a hashed known-host name. † |
+| `key` | `const_char_ptr` | Server host public-key data to store or compare. † |
 | `keylen` | `size_t` | Length or extent of the data referenced by `key`. † |
-| `comment` | `const_char_ptr` | — |
+| `comment` | `const_char_ptr` | Comment text attached to the stored known-host entry. † |
 | `commentlen` | `size_t` | Length or extent of the data referenced by `comment`. † |
-| `typemask` | `int` | — |
-| `store` | `@@struct_libssh2_knownhost` | — |
+| `typemask` | `int` | Mask describing host-name hashing, key encoding and public-key algorithm. † |
+| `store` | `@@struct_libssh2_knownhost` | Receives the known-host entry added or selected by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -2158,7 +2158,7 @@ net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [knownhost.c:294](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L294) · [libssh2.h:1164](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1164) · [libssh2.h:1192](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1192)
+Source: [knownhost.c:294](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L294) · [libssh2.h:1164](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1164) · [libssh2.h:1192](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1192) · [knownhost.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L294) · [libssh2.h:1164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1164)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_addc](https://libssh2.org/libssh2_knownhost_addc.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -2172,10 +2172,10 @@ Source: [knownhost.c:294](https://github.com/libssh2/libssh2/blob/a312b43325e338
 |---|---|---|
 | `hosts` | `@LIBSSH2_KNOWNHOSTS` | Collection of known SSH host keys. † |
 | `host` | `const_char_ptr` | Host name or network address of the peer. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Server host public-key data to store or compare. † |
 | `keylen` | `size_t` | Length or extent of the data referenced by `key`. † |
-| `typemask` | `int` | — |
-| `knownhost` | `@@struct_libssh2_knownhost` | — |
+| `typemask` | `int` | Mask describing host-name hashing, key encoding and public-key algorithm. † |
+| `knownhost` | `@@struct_libssh2_knownhost` | Receives the matching or conflicting known-host entry found during verification. † |
 
 **LMX result type:** `int`.
 
@@ -2219,7 +2219,7 @@ net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [knownhost.c:499](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L499) · [libssh2.h:1199](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1199) · [libssh2.h:1224](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1224)
+Source: [knownhost.c:499](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L499) · [libssh2.h:1199](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1199) · [libssh2.h:1224](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1224) · [knownhost.c:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L499) · [libssh2.h:1199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1199)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_check](https://libssh2.org/libssh2_knownhost_check.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -2234,10 +2234,10 @@ Source: [knownhost.c:499](https://github.com/libssh2/libssh2/blob/a312b43325e338
 | `hosts` | `@LIBSSH2_KNOWNHOSTS` | Collection of known SSH host keys. † |
 | `host` | `const_char_ptr` | Host name or network address of the peer. † |
 | `port` | `int` | Network port number for the endpoint. † |
-| `key` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | Server host public-key data to store or compare. † |
 | `keylen` | `size_t` | Length or extent of the data referenced by `key`. † |
-| `typemask` | `int` | — |
-| `knownhost` | `@@struct_libssh2_knownhost` | — |
+| `typemask` | `int` | Mask describing host-name hashing, key encoding and public-key algorithm. † |
+| `knownhost` | `@@struct_libssh2_knownhost` | Receives the matching or conflicting known-host entry found during verification. † |
 
 **LMX result type:** `int`.
 
@@ -2295,7 +2295,7 @@ net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [knownhost.c:527](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L527) · [libssh2.h:1229](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1229) · [libssh2.h:1232](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1232) · [ssh2_exec.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L178)
+Source: [knownhost.c:527](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L527) · [libssh2.h:1229](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1229) · [libssh2.h:1232](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1232) · [ssh2_exec.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L178) · [knownhost.c:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L527) · [libssh2.h:1229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1229)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_checkp](https://libssh2.org/libssh2_knownhost_checkp.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -2308,7 +2308,7 @@ Source: [knownhost.c:527](https://github.com/libssh2/libssh2/blob/a312b43325e338
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hosts` | `@LIBSSH2_KNOWNHOSTS` | Collection of known SSH host keys. † |
-| `entry` | `@struct_libssh2_knownhost` | — |
+| `entry` | `@struct_libssh2_knownhost` | Known-host entry used as the enumeration predecessor or selected record for removal/serialization. † |
 
 **LMX result type:** `int`.
 
@@ -2335,7 +2335,7 @@ net\ssh\libssh2\knownhost_del(input_hosts input_entry)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [knownhost.c:562](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L562) · [libssh2.h:1238](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1238) · [libssh2.h:1246](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1246)
+Source: [knownhost.c:562](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L562) · [libssh2.h:1238](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1238) · [libssh2.h:1246](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1246) · [knownhost.c:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L562) · [libssh2.h:1238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1238)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_del](https://libssh2.org/libssh2_knownhost_del.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -2404,8 +2404,8 @@ Source: [knownhost.c:595](https://github.com/libssh2/libssh2/blob/a312b43325e338
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hosts` | `@LIBSSH2_KNOWNHOSTS` | Collection of known SSH host keys. † |
-| `store` | `@@struct_libssh2_knownhost` | — |
-| `prev` | `@struct_libssh2_knownhost` | — |
+| `store` | `@@struct_libssh2_knownhost` | Receives the known-host entry added or selected by the operation. † |
+| `prev` | `@struct_libssh2_knownhost` | Known-host entry used as the enumeration predecessor or selected record for removal/serialization. † |
 
 **LMX result type:** `int`.
 
@@ -2436,7 +2436,7 @@ net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [knownhost.c:1245](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1245) · [libssh2.h:1319](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1319) · [libssh2.h:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1332)
+Source: [knownhost.c:1245](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1245) · [libssh2.h:1319](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1319) · [libssh2.h:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1332) · [knownhost.c:1245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L1245) · [libssh2.h:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1319)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_get](https://libssh2.org/libssh2_knownhost_get.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -2508,7 +2508,7 @@ Source: [knownhost.c:87](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 |---|---|---|
 | `hosts` | `@LIBSSH2_KNOWNHOSTS` | Collection of known SSH host keys. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `type` | `int` | — |
+| `type` | `int` | Known-host file format selector, such as OpenSSH. † |
 
 **LMX result type:** `int`.
 
@@ -2561,7 +2561,7 @@ net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [knownhost.c:950](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L950) · [libssh2.h:1270](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1270) · [libssh2.h:1284](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1284) · [ssh2_exec.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L168)
+Source: [knownhost.c:950](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L950) · [libssh2.h:1270](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1270) · [libssh2.h:1284](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1284) · [ssh2_exec.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L168) · [knownhost.c:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L950) · [libssh2.h:1270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1270)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_readfile](https://libssh2.org/libssh2_knownhost_readfile.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -2574,9 +2574,9 @@ Source: [knownhost.c:950](https://github.com/libssh2/libssh2/blob/a312b43325e338
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hosts` | `@LIBSSH2_KNOWNHOSTS` | Collection of known SSH host keys. † |
-| `line` | `const_char_ptr` | — |
-| `len` | `size_t` | — |
-| `type` | `int` | — |
+| `line` | `const_char_ptr` | One serialized known-host record to parse. † |
+| `len` | `size_t` | Length of the known-host input line in bytes. † |
+| `type` | `int` | Known-host file format selector, such as OpenSSH. † |
 
 **LMX result type:** `int`.
 
@@ -2626,7 +2626,7 @@ net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [knownhost.c:850](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L850) · [libssh2.h:1258](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1258) · [libssh2.h:1267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1267)
+Source: [knownhost.c:850](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L850) · [libssh2.h:1258](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1258) · [libssh2.h:1267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1267) · [knownhost.c:850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L850) · [libssh2.h:1258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1258)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_readline](https://libssh2.org/libssh2_knownhost_readline.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -2640,7 +2640,7 @@ Source: [knownhost.c:850](https://github.com/libssh2/libssh2/blob/a312b43325e338
 |---|---|---|
 | `hosts` | `@LIBSSH2_KNOWNHOSTS` | Collection of known SSH host keys. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `type` | `int` | — |
+| `type` | `int` | Known-host file format selector, such as OpenSSH. † |
 
 **LMX result type:** `int`.
 
@@ -2689,7 +2689,7 @@ net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [knownhost.c:1194](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1194) · [libssh2.h:1306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1306) · [libssh2.h:1316](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1316) · [ssh2_exec.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L172)
+Source: [knownhost.c:1194](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1194) · [libssh2.h:1306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1306) · [libssh2.h:1316](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1316) · [ssh2_exec.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L172) · [knownhost.c:1194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L1194) · [libssh2.h:1306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1306)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_writefile](https://libssh2.org/libssh2_knownhost_writefile.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -2702,11 +2702,11 @@ Source: [knownhost.c:1194](https://github.com/libssh2/libssh2/blob/a312b43325e33
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hosts` | `@LIBSSH2_KNOWNHOSTS` | Collection of known SSH host keys. † |
-| `known` | `@struct_libssh2_knownhost` | — |
-| `buffer` | `@char` | — |
-| `buflen` | `size_t` | — |
+| `known` | `@struct_libssh2_knownhost` | Known-host entry used as the enumeration predecessor or selected record for removal/serialization. † |
+| `buffer` | `@char` | Destination for the serialized known-host line. † |
+| `buflen` | `size_t` | Capacity of the output line buffer in bytes. † |
 | `outlen` | `@size_t` | the amount of written data |
-| `type` | `int` | — |
+| `type` | `int` | Known-host file format selector, such as OpenSSH. † |
 
 **LMX result type:** `int`.
 
@@ -2734,7 +2734,7 @@ net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_b
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [libssh2.h:1287](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1287) · [libssh2.h:1300](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1300) · [libssh2.h:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1303)
+Source: [libssh2.h:1287](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1287) · [libssh2.h:1300](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1300) · [libssh2.h:1287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1287) · [libssh2.h:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1303)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_writeline](https://libssh2.org/libssh2_knownhost_writeline.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -2746,9 +2746,9 @@ Source: [libssh2.h:1287](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fds` | `@LIBSSH2_POLLFD` | — |
+| `fds` | `@LIBSSH2_POLLFD` | Descriptor records containing SSH channels/listeners or sockets, requested events and returned readiness bits. † |
 | `nfds` | `uint` | Number of entries in `fds`. † |
-| `timeout` | `long` | — |
+| `timeout` | `long` | Maximum poll wait in milliseconds. † |
 
 **LMX result type:** `int`.
 
@@ -2770,7 +2770,7 @@ net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [session.c:1590](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1590) · [libssh2.h:820](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L820)
+Source: [session.c:1590](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1590) · [libssh2.h:820](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L820) · [session.c:1590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1590)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_poll](https://libssh2.org/libssh2_poll.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -2783,7 +2783,7 @@ Source: [session.c:1590](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@LIBSSH2_CHANNEL` | Logical channel within an SSH session. † |
-| `extended` | `int` | — |
+| `extended` | `int` | Selects polling of extended channel data instead of the ordinary data stream. † |
 
 **LMX result type:** `int`.
 
@@ -2806,7 +2806,7 @@ net\ssh\libssh2\poll_channel_read(input_channel input_extended)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [session.c:1525](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1525) · [libssh2.h:948](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L948)
+Source: [session.c:1525](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1525) · [libssh2.h:948](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L948) · [session.c:1525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1525)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_poll_channel_read](https://libssh2.org/libssh2_poll_channel_read.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -2818,14 +2818,14 @@ Source: [session.c:1525](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pkey` | `@LIBSSH2_PUBLICKEY` | — |
-| `name` | `const_uchar_ptr` | — |
+| `pkey` | `@LIBSSH2_PUBLICKEY` | SSH public-key subsystem state used to register, remove and enumerate server-side public keys. † |
+| `name` | `const_uchar_ptr` | SSH public-key algorithm name associated with the key blob. † |
 | `name_len` | `ulong` | Length or extent of the data referenced by `name`. † |
-| `blob` | `const_uchar_ptr` | — |
+| `blob` | `const_uchar_ptr` | Encoded public-key data to register or remove on the server. † |
 | `blob_len` | `ulong` | Length or extent of the data referenced by `blob`. † |
-| `overwrite` | `char` | — |
+| `overwrite` | `char` | Whether an existing matching server-side key may be replaced. † |
 | `num_attrs` | `ulong` | Number of entries in `attrs`. † |
-| `attrs` | `const_libssh2_publickey_attribute_array` | — |
+| `attrs` | `const_libssh2_publickey_attribute_array` | Attribute records containing names, values and mandatory flags for the public-key registration. † |
 
 **LMX result type:** `int`.
 
@@ -2847,7 +2847,7 @@ net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [publickey.c:583](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L583) · [libssh2_publickey.h:90](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L90)
+Source: [publickey.c:583](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L583) · [libssh2_publickey.h:90](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L90) · [publickey.c:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/publickey.c#L583)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_add_ex](https://libssh2.org/libssh2_publickey_add_ex.html) · [Repository: libssh2: libssh2_publickey_add_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L90)
 
@@ -2895,9 +2895,9 @@ Source: [publickey.c:566](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pkey` | `@LIBSSH2_PUBLICKEY` | — |
-| `num_keys` | `@ulong` | — |
-| `pkey_list` | `@@libssh2_publickey_list` | — |
+| `pkey` | `@LIBSSH2_PUBLICKEY` | SSH public-key subsystem state used to register, remove and enumerate server-side public keys. † |
+| `num_keys` | `@ulong` | Receives the number of public-key records returned by the server. † |
+| `pkey_list` | `@@libssh2_publickey_list` | Receives the array of server public keys and their attributes. † |
 
 **LMX result type:** `int`.
 
@@ -2917,7 +2917,7 @@ net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [publickey.c:818](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L818) · [libssh2_publickey.h:115](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L115)
+Source: [publickey.c:818](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L818) · [libssh2_publickey.h:115](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L115) · [publickey.c:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/publickey.c#L818)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_list_fetch](https://libssh2.org/libssh2_publickey_list_fetch.html) · [Repository: libssh2: libssh2_publickey_list_fetch](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L115)
 
@@ -2929,8 +2929,8 @@ Source: [publickey.c:818](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pkey` | `@LIBSSH2_PUBLICKEY` | — |
-| `pkey_list` | `@libssh2_publickey_list` | — |
+| `pkey` | `@LIBSSH2_PUBLICKEY` | SSH public-key subsystem state used to register, remove and enumerate server-side public keys. † |
+| `pkey_list` | `@libssh2_publickey_list` | Previously fetched public-key list whose storage is to be released. † |
 
 ```c
 LIBSSH2_API void libssh2_publickey_list_free ( LIBSSH2_PUBLICKEY * pkey , libssh2_publickey_list * pkey_list )
@@ -2948,7 +2948,7 @@ net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [publickey.c:1218](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L1218) · [libssh2_publickey.h:119](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L119)
+Source: [publickey.c:1218](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L1218) · [libssh2_publickey.h:119](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L119) · [publickey.c:1218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/publickey.c#L1218)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_list_free](https://libssh2.org/libssh2_publickey_list_free.html) · [Repository: libssh2: libssh2_publickey_list_free](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L119)
 
@@ -2960,10 +2960,10 @@ Source: [publickey.c:1218](https://github.com/libssh2/libssh2/blob/a312b43325e33
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pkey` | `@LIBSSH2_PUBLICKEY` | — |
-| `name` | `const_uchar_ptr` | — |
+| `pkey` | `@LIBSSH2_PUBLICKEY` | SSH public-key subsystem state used to register, remove and enumerate server-side public keys. † |
+| `name` | `const_uchar_ptr` | SSH public-key algorithm name associated with the key blob. † |
 | `name_len` | `ulong` | Length or extent of the data referenced by `name`. † |
-| `blob` | `const_uchar_ptr` | — |
+| `blob` | `const_uchar_ptr` | Encoded public-key data to register or remove on the server. † |
 | `blob_len` | `ulong` | Length or extent of the data referenced by `blob`. † |
 
 **LMX result type:** `int`.
@@ -2984,7 +2984,7 @@ net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_b
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [publickey.c:732](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L732) · [libssh2_publickey.h:104](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L104)
+Source: [publickey.c:732](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L732) · [libssh2_publickey.h:104](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L104) · [publickey.c:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/publickey.c#L732)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_remove_ex](https://libssh2.org/libssh2_publickey_remove_ex.html) · [Repository: libssh2: libssh2_publickey_remove_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L104)
 
@@ -2996,7 +2996,7 @@ Source: [publickey.c:732](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pkey` | `@LIBSSH2_PUBLICKEY` | — |
+| `pkey` | `@LIBSSH2_PUBLICKEY` | SSH public-key subsystem state used to register, remove and enumerate server-side public keys. † |
 
 **LMX result type:** `int`.
 
@@ -3016,7 +3016,7 @@ net\ssh\libssh2\publickey_shutdown(input_pkey)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [publickey.c:1244](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L1244) · [libssh2_publickey.h:122](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L122)
+Source: [publickey.c:1244](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L1244) · [libssh2_publickey.h:122](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L122) · [publickey.c:1244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/publickey.c#L1244)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_shutdown](https://libssh2.org/libssh2_publickey_shutdown.html) · [Repository: libssh2: libssh2_publickey_shutdown](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L122)
 
@@ -3030,7 +3030,7 @@ Source: [publickey.c:1244](https://github.com/libssh2/libssh2/blob/a312b43325e33
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `sb` | `@struct_stat` | — |
+| `sb` | `@struct_stat` | Receives metadata of the remote file announced by the SCP sender. † |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.7 . 0 , "Use libssh2_scp_recv2()" ) LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_recv ( LIBSSH2_SESSION * session , const char * path , struct stat * sb )
@@ -3048,7 +3048,7 @@ where the st_size member of struct stat is limited to 2 GB (e.g. windows).
 
 **Call form `libssh2_scp_recv`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
-Source: [scp.c:796](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L796) · [libssh2.h:1051](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1051)
+Source: [scp.c:796](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L796) · [libssh2.h:1051](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1051) · [scp.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/scp.c#L796)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Secure copy protocol](https://en.wikipedia.org/wiki/Secure_copy_protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_scp_recv](https://libssh2.org/libssh2_scp_recv.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3062,7 +3062,7 @@ Source: [scp.c:796](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `sb` | `@libssh2_struct_stat` | — |
+| `sb` | `@libssh2_struct_stat` | Receives metadata of the remote file announced by the SCP sender. † |
 
 **LMX result type:** `@LIBSSH2_CHANNEL`.
 
@@ -3087,7 +3087,7 @@ net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [scp.c:834](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L834) · [libssh2.h:1055](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1055) · [libssh2.h:1056](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1056)
+Source: [scp.c:834](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L834) · [libssh2.h:1055](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1055) · [libssh2.h:1056](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1056) · [scp.c:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/scp.c#L834) · [libssh2.h:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1055)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Secure copy protocol](https://en.wikipedia.org/wiki/Secure_copy_protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_scp_recv2](https://libssh2.org/libssh2_scp_recv2.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3101,10 +3101,10 @@ Source: [scp.c:834](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `mode` | `int` | — |
-| `size` | `libssh2_int64_t` | — |
-| `mtime` | `time_t` | — |
-| `atime` | `time_t` | — |
+| `mode` | `int` | POSIX permission bits to assign to the transferred remote file. † |
+| `size` | `libssh2_int64_t` | Total file-content size advertised to the SCP receiver, in bytes. † |
+| `mtime` | `time_t` | File modification time to send in the SCP timestamp record, in Unix seconds. † |
+| `atime` | `time_t` | File access time to send in the SCP timestamp record, in Unix seconds. † |
 
 **LMX result type:** `@LIBSSH2_CHANNEL`.
 
@@ -3126,7 +3126,7 @@ net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [scp.c:1172](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L1172) · [libssh2.h:1064](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1064)
+Source: [scp.c:1172](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L1172) · [libssh2.h:1064](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1064) · [scp.c:1172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/scp.c#L1172)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Secure copy protocol](https://en.wikipedia.org/wiki/Secure_copy_protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_scp_send64](https://libssh2.org/libssh2_scp_send64.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3140,10 +3140,10 @@ Source: [scp.c:1172](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `mode` | `int` | — |
-| `size` | `size_t` | — |
-| `mtime` | `long` | — |
-| `atime` | `long` | — |
+| `mode` | `int` | POSIX permission bits to assign to the transferred remote file. † |
+| `size` | `size_t` | Total file-content size advertised to the SCP receiver, in bytes. † |
+| `mtime` | `long` | File modification time to send in the SCP timestamp record, in Unix seconds. † |
+| `atime` | `long` | File access time to send in the SCP timestamp record, in Unix seconds. † |
 
 **LMX result type:** `@LIBSSH2_CHANNEL`.
 
@@ -3165,7 +3165,7 @@ net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [scp.c:1156](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L1156) · [libssh2.h:1059](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1059)
+Source: [scp.c:1156](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L1156) · [libssh2.h:1059](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1059) · [scp.c:1156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/scp.c#L1156)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Secure copy protocol](https://en.wikipedia.org/wiki/Secure_copy_protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_scp_send_ex](https://libssh2.org/libssh2_scp_send_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3242,7 +3242,7 @@ Source: [session.c:1943](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `banner` | `const_char_ptr` | — |
+| `banner` | `const_char_ptr` | SSH identification or authentication-banner text set or returned by this operation. † |
 
 **LMX result type:** `int`.
 
@@ -3262,7 +3262,7 @@ net\ssh\libssh2\session_banner_set(input_session input_banner)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [session.c:386](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L386) · [libssh2.h:662](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L662)
+Source: [session.c:386](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L386) · [libssh2.h:662](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L662) · [session.c:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L386)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_banner_set](https://libssh2.org/libssh2_session_banner_set.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3331,8 +3331,8 @@ Source: [session.c:1930](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `cbtype` | `int` | — |
-| `callback` | `@` | — |
+| `cbtype` | `int` | Session callback category to install or replace. † |
+| `callback` | `@` | Callback function implementing the selected session callback category. † |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.11 . 1 , "Use libssh2_session_callback_set2()" ) LIBSSH2_API void * libssh2_session_callback_set ( LIBSSH2_SESSION * session , int cbtype , void * callback )
@@ -3344,7 +3344,7 @@ LIBSSH2_DEPRECATED ( 1.11 . 1 , "Use libssh2_session_callback_set2()" ) LIBSSH2_
 
 **Call form `libssh2_session_callback_set`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
-Source: [session.c:569](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L569) · [libssh2.h:660](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L660)
+Source: [session.c:569](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L569) · [libssh2.h:660](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L660) · [session.c:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L569)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_callback_set](https://libssh2.org/libssh2_session_callback_set.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3357,8 +3357,8 @@ Source: [session.c:569](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `cbtype` | `int` | — |
-| `callback` | `@libssh2_cb_generic` | — |
+| `cbtype` | `int` | Session callback category to install or replace. † |
+| `callback` | `@libssh2_cb_generic` | Callback function implementing the selected session callback category. † |
 
 **LMX result type:** `@libssh2_cb_generic`.
 
@@ -3381,7 +3381,7 @@ net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [session.c:485](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L485) · [libssh2.h:656](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L656)
+Source: [session.c:485](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L485) · [libssh2.h:656](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L656) · [session.c:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L485)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_callback_set2](https://libssh2.org/libssh2_session_callback_set2.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3394,9 +3394,9 @@ Source: [session.c:485](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `reason` | `int` | — |
-| `description` | `const_char_ptr` | — |
-| `lang` | `const_char_ptr` | — |
+| `reason` | `int` | SSH disconnect reason code sent to the peer. † |
+| `description` | `const_char_ptr` | Human-readable SSH disconnect explanation sent to the peer. † |
+| `lang` | `const_char_ptr` | Language tag for the disconnect explanation. † |
 
 **LMX result type:** `int`.
 
@@ -3416,7 +3416,7 @@ net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_descripti
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [session.c:1240](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1240) · [libssh2.h:674](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L674)
+Source: [session.c:1240](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1240) · [libssh2.h:674](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L674) · [session.c:1240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1240)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_disconnect_ex](https://libssh2.org/libssh2_session_disconnect_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3429,8 +3429,8 @@ Source: [session.c:1240](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `flag` | `int` | — |
-| `value` | `int` | — |
+| `flag` | `int` | Session behaviour flag whose value is being changed. † |
+| `value` | `int` | New Boolean setting for the selected session behaviour flag. † |
 
 **LMX result type:** `int`.
 
@@ -3454,7 +3454,7 @@ net\ssh\libssh2\session_flag(input_session input_flag input_value)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [session.c:1414](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1414) · [libssh2.h:704](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L704)
+Source: [session.c:1414](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1414) · [libssh2.h:704](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L704) · [session.c:1414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1414)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_flag](https://libssh2.org/libssh2_session_flag.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3677,8 +3677,8 @@ Source: [session.c:865](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `len` | `@size_t` | — |
-| `type` | `@int` | — |
+| `len` | `@size_t` | Receives the length of the remote host public-key blob in bytes. † |
+| `type` | `@int` | Receives the algorithm/type identifier of the remote host key. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -3720,7 +3720,7 @@ net\ssh\libssh2\session_hostkey(input_session input_len input_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [hostkey.c:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1472) · [libssh2.h:687](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L687) · [ssh2_exec.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L175)
+Source: [hostkey.c:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1472) · [libssh2.h:687](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L687) · [ssh2_exec.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L175) · [hostkey.c:1472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/hostkey.c#L1472)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_hostkey](https://libssh2.org/libssh2_session_hostkey.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3732,10 +3732,10 @@ Source: [hostkey.c:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `my_alloc` | `LIBSSH2_ALLOC_FUNC` | — |
-| `my_free` | `LIBSSH2_FREE_FUNC` | — |
-| `my_realloc` | `LIBSSH2_REALLOC_FUNC` | — |
-| `abstract` | `@` | — |
+| `my_alloc` | `LIBSSH2_ALLOC_FUNC` | Application allocator/free/reallocator callback used for SSH session memory. † |
+| `my_free` | `LIBSSH2_FREE_FUNC` | Application allocator/free/reallocator callback used for SSH session memory. † |
+| `my_realloc` | `LIBSSH2_REALLOC_FUNC` | Application allocator/free/reallocator callback used for SSH session memory. † |
+| `abstract` | `@` | Application context retained by the SSH session and passed to its memory and session callbacks. † |
 
 **LMX result type:** `@LIBSSH2_SESSION`.
 
@@ -3757,7 +3757,7 @@ to the callbacks (so they know who's asking)
 
 **Call form `libssh2_session_init_ex`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
-Source: [session.c:432](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L432) · [libssh2.h:644](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L644) · [libssh2.h:646](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L646)
+Source: [session.c:432](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L432) · [libssh2.h:644](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L644) · [libssh2.h:646](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L646) · [session.c:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L432) · [libssh2.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L644)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_init_ex](https://libssh2.org/libssh2_session_init_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3824,9 +3824,9 @@ Source: [session.c:1387](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `errmsg` | `@@char` | — |
+| `errmsg` | `@@char` | Receives the session last-error text according to the selected buffer policy. † |
 | `errmsg_len` | `@int` | Length or extent of the data referenced by `errmsg`. † |
-| `want_buf` | `int` | — |
+| `want_buf` | `int` | Whether to return an allocated copy of the error text instead of the session internal buffer. † |
 
 **LMX result type:** `int`.
 
@@ -3870,7 +3870,7 @@ net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [session.c:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1332) · [libssh2.h:695](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L695) · [ssh2_exec.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L228)
+Source: [session.c:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1332) · [libssh2.h:695](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L695) · [ssh2_exec.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L228) · [session.c:1332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1332)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_last_error](https://libssh2.org/libssh2_session_last_error.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3883,8 +3883,8 @@ Source: [session.c:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `method_type` | `int` | — |
-| `prefs` | `const_char_ptr` | — |
+| `method_type` | `int` | SSH algorithm category selecting key exchange, host keys, ciphers, MACs or compression. † |
+| `prefs` | `const_char_ptr` | Comma-separated preference list of SSH algorithms for the selected category. † |
 
 **LMX result type:** `int`.
 
@@ -3904,7 +3904,7 @@ net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kex.c:4188](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/kex.c#L4188) · [libssh2.h:690](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L690)
+Source: [kex.c:4188](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/kex.c#L4188) · [libssh2.h:690](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L690) · [kex.c:4188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/kex.c#L4188)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_method_pref](https://libssh2.org/libssh2_session_method_pref.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3917,7 +3917,7 @@ Source: [kex.c:4188](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `method_type` | `int` | — |
+| `method_type` | `int` | SSH algorithm category selecting key exchange, host keys, ciphers, MACs or compression. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -3942,7 +3942,7 @@ net\ssh\libssh2\session_methods(input_session input_method_type)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [session.c:1256](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1256) · [libssh2.h:693](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L693)
+Source: [session.c:1256](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1256) · [libssh2.h:693](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L693) · [session.c:1256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1256)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_methods](https://libssh2.org/libssh2_session_methods.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -3955,7 +3955,7 @@ Source: [session.c:1256](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `blocking` | `int` | — |
+| `blocking` | `int` | Whether the SSH session/channel uses blocking I/O. † |
 
 ```c
 LIBSSH2_API void libssh2_session_set_blocking ( LIBSSH2_SESSION * session , int blocking )
@@ -3996,7 +3996,7 @@ net\ssh\libssh2\session_set_blocking(input_session input_blocking)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [session.c:1458](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1458) · [libssh2.h:988](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L988) · [sftp.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L162)
+Source: [session.c:1458](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1458) · [libssh2.h:988](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L988) · [sftp.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L162) · [session.c:1458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1458)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_set_blocking](https://libssh2.org/libssh2_session_set_blocking.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -4009,8 +4009,8 @@ Source: [session.c:1458](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `errcode` | `int` | — |
-| `errmsg` | `const_char_ptr` | — |
+| `errcode` | `int` | libssh2 error code to store on the session. † |
+| `errmsg` | `const_char_ptr` | Diagnostic text to store with the session error. † |
 
 **LMX result type:** `int`.
 
@@ -4036,7 +4036,7 @@ net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [session.c:1397](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1397) · [libssh2.h:699](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L699)
+Source: [session.c:1397](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1397) · [libssh2.h:699](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L699) · [session.c:1397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1397)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_set_last_error](https://libssh2.org/libssh2_session_set_last_error.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -4049,7 +4049,7 @@ Source: [session.c:1397](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `timeout` | `long` | — |
+| `timeout` | `long` | Packet-read timeout in seconds; a nonpositive value selects the library default of 60 seconds. † |
 
 ```c
 LIBSSH2_API void libssh2_session_set_read_timeout ( LIBSSH2_SESSION * session , long timeout )
@@ -4070,7 +4070,7 @@ net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [session.c:1501](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1501) · [libssh2.h:999](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L999)
+Source: [session.c:1501](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1501) · [libssh2.h:999](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L999) · [session.c:1501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1501) · [session.c:1503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1503)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_set_read_timeout](https://libssh2.org/libssh2_session_set_read_timeout.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -4083,7 +4083,7 @@ Source: [session.c:1501](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `timeout` | `long` | — |
+| `timeout` | `long` | Blocking API timeout in milliseconds; zero disables this timeout. † |
 
 ```c
 LIBSSH2_API void libssh2_session_set_timeout ( LIBSSH2_SESSION * session , long timeout )
@@ -4104,7 +4104,7 @@ net\ssh\libssh2\session_set_timeout(input_session input_timeout)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [session.c:1480](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1480) · [libssh2.h:995](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L995)
+Source: [session.c:1480](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1480) · [libssh2.h:995](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L995) · [session.c:1480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1480)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_set_timeout](https://libssh2.org/libssh2_session_set_timeout.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -4145,8 +4145,8 @@ Source: [session.c:884](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `method_type` | `int` | — |
-| `algs` | `const_char_ptr_ptr_ptr` | — |
+| `method_type` | `int` | SSH algorithm category selecting key exchange, host keys, ciphers, MACs or compression. † |
+| `algs` | `const_char_ptr_ptr_ptr` | Receives the list of supported SSH algorithm names in the selected category. † |
 
 **LMX result type:** `int`.
 
@@ -4177,7 +4177,7 @@ net\ssh\libssh2\session_supported_algs(input_session input_method_type input_alg
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kex.c:4325](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/kex.c#L4325) · [libssh2.h:630](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L630) · [libssh2.h:640](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L640)
+Source: [kex.c:4325](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/kex.c#L4325) · [libssh2.h:630](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L630) · [libssh2.h:640](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L640) · [kex.c:4325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/kex.c#L4325) · [libssh2.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L630)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_supported_algs](https://libssh2.org/libssh2_session_supported_algs.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -4225,8 +4225,8 @@ Source: [sftp.c:2760](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `handle` | `@LIBSSH2_SFTP_HANDLE` | Handle of a remote file or directory opened through SFTP. † |
-| `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | — |
-| `setstat` | `int` | — |
+| `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | File attributes to set, or storage receiving queried attributes, as selected by the operation selector. † |
+| `setstat` | `int` | Selects whether file attributes are written to the remote handle or retrieved from it. † |
 
 **LMX result type:** `int`.
 
@@ -4246,7 +4246,7 @@ net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:2523](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2523) · [libssh2_sftp.h:283](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L283)
+Source: [sftp.c:2523](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2523) · [libssh2_sftp.h:283](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L283) · [sftp.c:2523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L2523)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_fstat_ex](https://libssh2.org/libssh2_sftp_fstat_ex.html) · [Repository: libssh2: libssh2_sftp_fstat_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L283)
 
@@ -4259,7 +4259,7 @@ Source: [sftp.c:2523](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `handle` | `@LIBSSH2_SFTP_HANDLE` | Handle of a remote file or directory opened through SFTP. † |
-| `st` | `@LIBSSH2_SFTP_STATVFS` | — |
+| `st` | `@LIBSSH2_SFTP_STATVFS` | Destination for remote-filesystem capacity, block-size and availability statistics. † |
 
 **LMX result type:** `int`.
 
@@ -4279,7 +4279,7 @@ net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:3272](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3272) · [libssh2_sftp.h:321](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L321)
+Source: [sftp.c:3272](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3272) · [libssh2_sftp.h:321](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L321) · [sftp.c:3272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L3272)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_fstatvfs](https://libssh2.org/libssh2_sftp_fstatvfs.html) · [Repository: libssh2: libssh2_sftp_fstatvfs](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L321)
 
@@ -4465,7 +4465,7 @@ Source: [sftp.c:3952](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | `sftp` | `@LIBSSH2_SFTP` | SFTP subsystem session used for remote file operations. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `path_len` | `uint` | Length or extent of the data referenced by `path`. † |
-| `mode` | `long` | — |
+| `mode` | `long` | Remote POSIX permission bits for the file or directory being created. † |
 
 **LMX result type:** `int`.
 
@@ -4485,7 +4485,7 @@ net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:3528](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3528) · [libssh2_sftp.h:329](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L329)
+Source: [sftp.c:3528](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3528) · [libssh2_sftp.h:329](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L329) · [sftp.c:3528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L3528)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_mkdir_ex](https://libssh2.org/libssh2_sftp_mkdir_ex.html) · [Repository: libssh2: libssh2_sftp_mkdir_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L329)
 
@@ -4500,9 +4500,9 @@ Source: [sftp.c:3528](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | `sftp` | `@LIBSSH2_SFTP` | SFTP subsystem session used for remote file operations. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `filename_len` | `uint` | Length or extent of the data referenced by `filename`. † |
-| `flags` | `ulong` | — |
-| `mode` | `long` | — |
-| `open_type` | `int` | — |
+| `flags` | `ulong` | SFTP file-open access and creation flags, including read/write, append, create and truncate. † |
+| `mode` | `long` | Remote POSIX permission bits for the file or directory being created. † |
+| `open_type` | `int` | Whether the remote path is opened as a regular file or a directory. † |
 
 **LMX result type:** `@LIBSSH2_SFTP_HANDLE`.
 
@@ -4524,7 +4524,7 @@ net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:1361](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1361) · [libssh2_sftp.h:228](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L228) · [libssh2_sftp.h:230](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L230)
+Source: [sftp.c:1361](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1361) · [libssh2_sftp.h:228](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L228) · [libssh2_sftp.h:230](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L230) · [sftp.c:1361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L1361) · [libssh2_sftp.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h#L228)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_open_ex](https://libssh2.org/libssh2_sftp_open_ex.html) · [Repository: libssh2: libssh2_sftp_open_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L230)
 
@@ -4539,10 +4539,10 @@ Source: [sftp.c:1361](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | `sftp` | `@LIBSSH2_SFTP` | SFTP subsystem session used for remote file operations. † |
 | `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `filename_len` | `size_t` | Length or extent of the data referenced by `filename`. † |
-| `flags` | `ulong` | — |
-| `mode` | `long` | — |
-| `open_type` | `int` | — |
-| `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | — |
+| `flags` | `ulong` | SFTP file-open access and creation flags, including read/write, append, create and truncate. † |
+| `mode` | `long` | Remote POSIX permission bits for the file or directory being created. † |
+| `open_type` | `int` | Whether the remote path is opened as a regular file or a directory. † |
+| `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | Additional input attributes for the remote file-open request; permissions are taken from mode. † |
 
 **LMX result type:** `@LIBSSH2_SFTP_HANDLE`.
 
@@ -4562,7 +4562,7 @@ net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:1379](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1379) · [libssh2_sftp.h:244](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L244)
+Source: [sftp.c:1379](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1379) · [libssh2_sftp.h:244](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L244) · [sftp.c:1379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L1379) · [sftp.c:1163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L1163)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_open_ex_r](https://libssh2.org/libssh2_sftp_open_ex_r.html) · [Repository: libssh2: libssh2_sftp_open_ex_r](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L244)
 
@@ -4575,9 +4575,9 @@ Source: [sftp.c:1379](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sftp` | `@LIBSSH2_SFTP` | SFTP subsystem session used for remote file operations. † |
-| `source_filename` | `const_char_ptr` | — |
-| `srouce_filename_len` | `size_t` | — |
-| `dest_filename` | `const_char_ptr` | — |
+| `source_filename` | `const_char_ptr` | Existing remote path to rename or move. † |
+| `srouce_filename_len` | `size_t` | Length of the source remote pathname in bytes; the misspelling is part of the C declaration. † |
+| `dest_filename` | `const_char_ptr` | New remote path for the renamed or moved entry. † |
 | `dest_filename_len` | `size_t` | Length or extent of the data referenced by `dest_filename`. † |
 
 **LMX result type:** `int`.
@@ -4598,7 +4598,7 @@ net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srou
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:3132](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3132) · [libssh2_sftp.h:306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L306)
+Source: [sftp.c:3132](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3132) · [libssh2_sftp.h:306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L306) · [sftp.c:3132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L3132)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_posix_rename_ex](https://libssh2.org/libssh2_sftp_posix_rename_ex.html) · [Repository: libssh2: libssh2_sftp_posix_rename_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L306)
 
@@ -4611,8 +4611,8 @@ Source: [sftp.c:3132](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `handle` | `@LIBSSH2_SFTP_HANDLE` | Handle of a remote file or directory opened through SFTP. † |
-| `buffer` | `@char` | — |
-| `buffer_maxlen` | `size_t` | — |
+| `buffer` | `@char` | Destination for remote-file bytes or the next directory-entry name. † |
+| `buffer_maxlen` | `size_t` | Capacity of the destination byte buffer for file data or a directory-entry name. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -4652,7 +4652,7 @@ net\ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:1793](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1793) · [libssh2_sftp.h:255](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L255) · [sftp.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L276)
+Source: [sftp.c:1793](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1793) · [libssh2_sftp.h:255](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L255) · [sftp.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L276) · [sftp.c:1793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L1793)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_read](https://libssh2.org/libssh2_sftp_read.html) · [Repository: libssh2: libssh2_sftp_read](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L255)
 
@@ -4665,11 +4665,11 @@ Source: [sftp.c:1793](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `handle` | `@LIBSSH2_SFTP_HANDLE` | Handle of a remote file or directory opened through SFTP. † |
-| `buffer` | `@char` | — |
-| `buffer_maxlen` | `size_t` | — |
-| `longentry` | `@char` | — |
-| `longentry_maxlen` | `size_t` | — |
-| `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | — |
+| `buffer` | `@char` | Destination for remote-file bytes or the next directory-entry name. † |
+| `buffer_maxlen` | `size_t` | Capacity of the destination byte buffer for file data or a directory-entry name. † |
+| `longentry` | `@char` | Destination for the server-provided long directory-entry description. † |
+| `longentry_maxlen` | `size_t` | Capacity of the long directory-entry description buffer in bytes. † |
+| `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | Receives attributes reported for the returned directory entry. † |
 
 **LMX result type:** `int`.
 
@@ -4694,11 +4694,11 @@ Source: [libssh2_sftp.h:258](https://github.com/libssh2/libssh2/blob/a312b43325e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sftp` | `@LIBSSH2_SFTP` | SFTP subsystem session used for remote file operations. † |
-| `source_filename` | `const_char_ptr` | — |
-| `srouce_filename_len` | `uint` | — |
-| `dest_filename` | `const_char_ptr` | — |
+| `source_filename` | `const_char_ptr` | Existing remote path to rename or move. † |
+| `srouce_filename_len` | `uint` | Length of the source remote pathname in bytes; the misspelling is part of the C declaration. † |
+| `dest_filename` | `const_char_ptr` | New remote path for the renamed or moved entry. † |
 | `dest_filename_len` | `uint` | Length or extent of the data referenced by `dest_filename`. † |
-| `flags` | `long` | — |
+| `flags` | `long` | SFTP rename policy flags, including overwrite, atomic and native rename requests. † |
 
 **LMX result type:** `int`.
 
@@ -4721,7 +4721,7 @@ net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_fil
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:3003](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3003) · [libssh2_sftp.h:291](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L291) · [libssh2_sftp.h:292](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L292)
+Source: [sftp.c:3003](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3003) · [libssh2_sftp.h:291](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L291) · [libssh2_sftp.h:292](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L292) · [sftp.c:3003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L3003) · [libssh2_sftp.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h#L291)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_rename_ex](https://libssh2.org/libssh2_sftp_rename_ex.html) · [Repository: libssh2: libssh2_sftp_rename_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L292)
 
@@ -4768,7 +4768,7 @@ Source: [sftp.c:3632](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `handle` | `@LIBSSH2_SFTP_HANDLE` | Handle of a remote file or directory opened through SFTP. † |
-| `offset` | `size_t` | — |
+| `offset` | `size_t` | Absolute byte offset at which subsequent remote-file I/O starts. † |
 
 ```c
 LIBSSH2_API void libssh2_sftp_seek ( LIBSSH2_SFTP_HANDLE * handle , size_t offset )
@@ -4786,7 +4786,7 @@ net\ssh\libssh2\sftp_seek(input_handle input_offset)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:2565](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2565) · [libssh2_sftp.h:275](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L275)
+Source: [sftp.c:2565](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2565) · [libssh2_sftp.h:275](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L275) · [sftp.c:2565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L2565)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_seek](https://libssh2.org/libssh2_sftp_seek.html) · [Repository: libssh2: libssh2_sftp_seek](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L275)
 
@@ -4799,7 +4799,7 @@ Source: [sftp.c:2565](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `handle` | `@LIBSSH2_SFTP_HANDLE` | Handle of a remote file or directory opened through SFTP. † |
-| `offset` | `libssh2_uint64_t` | — |
+| `offset` | `libssh2_uint64_t` | Absolute byte offset at which subsequent remote-file I/O starts. † |
 
 ```c
 LIBSSH2_API void libssh2_sftp_seek64 ( LIBSSH2_SFTP_HANDLE * handle , libssh2_uint64_t offset )
@@ -4817,7 +4817,7 @@ net\ssh\libssh2\sftp_seek64(input_handle input_offset)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:2539](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2539) · [libssh2_sftp.h:276](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L276)
+Source: [sftp.c:2539](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2539) · [libssh2_sftp.h:276](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L276) · [sftp.c:2539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L2539)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_seek64](https://libssh2.org/libssh2_sftp_seek64.html) · [Repository: libssh2: libssh2_sftp_seek64](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L276)
 
@@ -4884,8 +4884,8 @@ Source: [sftp.c:1125](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | `sftp` | `@LIBSSH2_SFTP` | SFTP subsystem session used for remote file operations. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `path_len` | `uint` | Length or extent of the data referenced by `path`. † |
-| `stat_type` | `int` | — |
-| `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | — |
+| `stat_type` | `int` | SFTP metadata operation: stat, lstat or setstat. † |
+| `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | File attributes to set, or storage receiving queried attributes, as selected by the operation selector. † |
 
 **LMX result type:** `int`.
 
@@ -4905,7 +4905,7 @@ net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_typ
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:3773](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3773) · [libssh2_sftp.h:341](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L341)
+Source: [sftp.c:3773](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3773) · [libssh2_sftp.h:341](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L341) · [sftp.c:3773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L3773)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_stat_ex](https://libssh2.org/libssh2_sftp_stat_ex.html) · [Repository: libssh2: libssh2_sftp_stat_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L341)
 
@@ -4920,7 +4920,7 @@ Source: [sftp.c:3773](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | `sftp` | `@LIBSSH2_SFTP` | SFTP subsystem session used for remote file operations. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `path_len` | `size_t` | Length or extent of the data referenced by `path`. † |
-| `st` | `@LIBSSH2_SFTP_STATVFS` | — |
+| `st` | `@LIBSSH2_SFTP_STATVFS` | Destination for remote-filesystem capacity, block-size and availability statistics. † |
 
 **LMX result type:** `int`.
 
@@ -4940,7 +4940,7 @@ net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:3407](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3407) · [libssh2_sftp.h:324](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L324)
+Source: [sftp.c:3407](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3407) · [libssh2_sftp.h:324](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L324) · [sftp.c:3407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L3407)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_statvfs](https://libssh2.org/libssh2_sftp_statvfs.html) · [Repository: libssh2: libssh2_sftp_statvfs](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L324)
 
@@ -4955,9 +4955,9 @@ Source: [sftp.c:3407](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | `sftp` | `@LIBSSH2_SFTP` | SFTP subsystem session used for remote file operations. † |
 | `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `path_len` | `uint` | Length or extent of the data referenced by `path`. † |
-| `target` | `@char` | — |
+| `target` | `@char` | Link target supplied for symlink creation, or destination for the readlink/realpath result, selected by link_type. † |
 | `target_len` | `uint` | Length or extent of the data referenced by `target`. † |
-| `link_type` | `int` | — |
+| `link_type` | `int` | Selects creation or reading of a symbolic link, or remote realpath resolution. † |
 
 **LMX result type:** `int`.
 
@@ -4977,7 +4977,7 @@ net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_targe
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:3935](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3935) · [libssh2_sftp.h:356](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L356)
+Source: [sftp.c:3935](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3935) · [libssh2_sftp.h:356](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L356) · [sftp.c:3935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L3935)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_symlink_ex](https://libssh2.org/libssh2_sftp_symlink_ex.html) · [Repository: libssh2: libssh2_sftp_symlink_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L356)
 
@@ -5088,8 +5088,8 @@ Source: [sftp.c:2864](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `handle` | `@LIBSSH2_SFTP_HANDLE` | Handle of a remote file or directory opened through SFTP. † |
-| `buffer` | `const_char_ptr` | — |
-| `count` | `size_t` | — |
+| `buffer` | `const_char_ptr` | File-content bytes to send to the remote file. † |
+| `count` | `size_t` | Number of source file-content bytes offered for writing. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -5109,7 +5109,7 @@ net\ssh\libssh2\sftp_write(input_handle input_buffer input_count)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sftp.c:2294](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2294) · [libssh2_sftp.h:267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L267)
+Source: [sftp.c:2294](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2294) · [libssh2_sftp.h:267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L267) · [sftp.c:2294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L2294)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_write](https://libssh2.org/libssh2_sftp_write.html) · [Repository: libssh2: libssh2_sftp_write](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L267)
 
@@ -5122,11 +5122,11 @@ Source: [sftp.c:2294](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `sig` | `@@uchar` | — |
+| `sig` | `@@uchar` | Receives the generated signature bytes. † |
 | `sig_len` | `@size_t` | Length or extent of the data referenced by `sig`. † |
-| `data` | `const_uchar_ptr` | — |
+| `data` | `const_uchar_ptr` | Message bytes to sign with the selected authentication key. † |
 | `data_len` | `size_t` | Length or extent of the data referenced by `data`. † |
-| `abstract` | `@@` | — |
+| `abstract` | `@@` | Address of application signing context passed through the signing callback contract. † |
 
 **LMX result type:** `int`.
 
@@ -5157,7 +5157,7 @@ Source: [libssh2.h:442](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `bitmask` | `int` | — |
+| `bitmask` | `int` | Mask of libssh2 trace/debug categories to enable. † |
 
 **LMX result type:** `int`.
 
@@ -5197,7 +5197,7 @@ net\ssh\libssh2\trace(input_session input_bitmask)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [libssh2.h:1487](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1487) · [libssh2.h:1491](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1491) · [sftp_nonblock.c:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp_nonblock.c#L218)
+Source: [libssh2.h:1487](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1487) · [libssh2.h:1491](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1491) · [sftp_nonblock.c:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp_nonblock.c#L218) · [libssh2.h:1487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1487)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_trace](https://libssh2.org/libssh2_trace.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -5210,8 +5210,8 @@ Source: [libssh2.h:1487](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `context` | `@` | — |
-| `callback` | `libssh2_trace_handler_func` | — |
+| `context` | `@` | Application context passed to the SSH trace handler. † |
+| `callback` | `libssh2_trace_handler_func` | Callback receiving libssh2 trace output. † |
 
 **LMX result type:** `int`.
 
@@ -5275,7 +5275,7 @@ Source: [userauth.c:271](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
-| `banner` | `@@char` | — |
+| `banner` | `@@char` | SSH identification or authentication-banner text set or returned by this operation. † |
 
 **LMX result type:** `int`.
 
@@ -5299,7 +5299,7 @@ net\ssh\libssh2\userauth_banner(input_session input_banner)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [userauth.c:247](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L247) · [libssh2.h:712](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L712)
+Source: [userauth.c:247](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L247) · [libssh2.h:712](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L712) · [userauth.c:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/userauth.c#L247)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_userauth_banner](https://libssh2.org/libssh2_userauth_banner.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -5314,12 +5314,12 @@ Source: [userauth.c:247](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
 | `username` | `const_char_ptr` | User name supplied for authentication or connection setup. † |
 | `username_len` | `uint` | Length or extent of the data referenced by `username`. † |
-| `publickey` | `const_char_ptr` | — |
-| `privatekey` | `const_char_ptr` | — |
-| `passphrase` | `const_char_ptr` | — |
+| `publickey` | `const_char_ptr` | Local public-key file used for SSH authentication. † |
+| `privatekey` | `const_char_ptr` | Local private-key file used to create the SSH authentication signature. † |
+| `passphrase` | `const_char_ptr` | Passphrase used to decrypt the supplied private key, when it is encrypted. † |
 | `hostname` | `const_char_ptr` | Host name or network address of the peer. † |
 | `hostname_len` | `uint` | Length or extent of the data referenced by `hostname`. † |
-| `local_username` | `const_char_ptr` | — |
+| `local_username` | `const_char_ptr` | Local account name asserted in host-based SSH authentication. † |
 | `local_username_len` | `uint` | Length or extent of the data referenced by `local_username`. † |
 
 **LMX result type:** `int`.
@@ -5340,7 +5340,7 @@ net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [userauth.c:1235](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L1235) · [libssh2.h:756](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L756)
+Source: [userauth.c:1235](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L1235) · [libssh2.h:756](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L756) · [userauth.c:1235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/userauth.c#L1235)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_userauth_hostbased_fromfile_ex](https://libssh2.org/libssh2_userauth_hostbased_fromfile_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -5355,7 +5355,7 @@ Source: [userauth.c:1235](https://github.com/libssh2/libssh2/blob/a312b43325e338
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
 | `username` | `const_char_ptr` | User name supplied for authentication or connection setup. † |
 | `username_len` | `uint` | Length or extent of the data referenced by `username`. † |
-| `response_callback` | `LIBSSH2_USERAUTH_KBDINT_RESPONSE_FUNC` | — |
+| `response_callback` | `LIBSSH2_USERAUTH_KBDINT_RESPONSE_FUNC` | Callback supplying responses to the server keyboard-interactive prompts. † |
 
 **LMX result type:** `int`.
 
@@ -5373,7 +5373,7 @@ Authenticate using a challenge-response authentication
 
 **Call form `libssh2_userauth_keyboard_interactive_ex`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
-Source: [userauth.c:2368](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2368) · [libssh2.h:788](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L788) · [libssh2.h:795](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L795)
+Source: [userauth.c:2368](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2368) · [libssh2.h:788](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L788) · [libssh2.h:795](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L795) · [userauth.c:2368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/userauth.c#L2368) · [libssh2.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L788)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_userauth_keyboard_interactive_ex](https://libssh2.org/libssh2_userauth_keyboard_interactive_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -5451,7 +5451,7 @@ Source: [userauth.c:230](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | `username_len` | `uint` | Length or extent of the data referenced by `username`. † |
 | `password` | `const_char_ptr` | Password supplied to the authentication or key-derivation operation. † |
 | `password_len` | `uint` | Length or extent of the data referenced by `password`. † |
-| `passwd_change_cb` | `LIBSSH2_PASSWD_CHANGEREQ_FUNC` | — |
+| `passwd_change_cb` | `LIBSSH2_PASSWD_CHANGEREQ_FUNC` | Callback supplying a replacement password when the server requests a password change. † |
 
 **LMX result type:** `int`.
 
@@ -5467,7 +5467,7 @@ Plain ol' login
 
 **Call form `libssh2_userauth_password_ex`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
-Source: [userauth.c:541](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L541) · [libssh2.h:717](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L717)
+Source: [userauth.c:541](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L541) · [libssh2.h:717](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L717) · [userauth.c:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/userauth.c#L541)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_userauth_password_ex](https://libssh2.org/libssh2_userauth_password_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -5481,10 +5481,10 @@ Source: [userauth.c:541](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 |---|---|---|
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
 | `username` | `const_char_ptr` | User name supplied for authentication or connection setup. † |
-| `pubkeydata` | `const_uchar_ptr` | — |
+| `pubkeydata` | `const_uchar_ptr` | Encoded public key offered to the server for authentication. † |
 | `pubkeydata_len` | `size_t` | Length or extent of the data referenced by `pubkeydata`. † |
-| `sign_callback` | `LIBSSH2_USERAUTH_PUBLICKEY_SIGN_FUNC` | — |
-| `abstract` | `@@` | — |
+| `sign_callback` | `LIBSSH2_USERAUTH_PUBLICKEY_SIGN_FUNC` | Application signing callback invoked to produce the authentication signature. † |
+| `abstract` | `@@` | Address of application signing context passed through the signing callback contract. † |
 
 **LMX result type:** `int`.
 
@@ -5498,7 +5498,7 @@ libssh2_userauth_publickey_ex Authenticate using an external callback function
 
 **Call form `libssh2_userauth_publickey`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
-Source: [userauth.c:2068](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2068) · [libssh2.h:747](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L747)
+Source: [userauth.c:2068](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2068) · [libssh2.h:747](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L747) · [userauth.c:2068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/userauth.c#L2068)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_userauth_publickey](https://libssh2.org/libssh2_userauth_publickey.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -5513,9 +5513,9 @@ Source: [userauth.c:2068](https://github.com/libssh2/libssh2/blob/a312b43325e338
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
 | `username` | `const_char_ptr` | User name supplied for authentication or connection setup. † |
 | `username_len` | `uint` | Length or extent of the data referenced by `username`. † |
-| `publickey` | `const_char_ptr` | — |
-| `privatekey` | `const_char_ptr` | — |
-| `passphrase` | `const_char_ptr` | — |
+| `publickey` | `const_char_ptr` | Local public-key file used for SSH authentication. † |
+| `privatekey` | `const_char_ptr` | Local private-key file used to create the SSH authentication signature. † |
+| `passphrase` | `const_char_ptr` | Passphrase used to decrypt the supplied private key, when it is encrypted. † |
 
 **LMX result type:** `int`.
 
@@ -5535,7 +5535,7 @@ net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [userauth.c:2043](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2043) · [libssh2.h:732](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L732)
+Source: [userauth.c:2043](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2043) · [libssh2.h:732](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L732) · [userauth.c:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/userauth.c#L2043)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_userauth_publickey_fromfile_ex](https://libssh2.org/libssh2_userauth_publickey_fromfile_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -5550,11 +5550,11 @@ Source: [userauth.c:2043](https://github.com/libssh2/libssh2/blob/a312b43325e338
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
 | `username` | `const_char_ptr` | User name supplied for authentication or connection setup. † |
 | `username_len` | `size_t` | Length or extent of the data referenced by `username`. † |
-| `publickeyfiledata` | `const_char_ptr` | — |
+| `publickeyfiledata` | `const_char_ptr` | In-memory contents of the public-key file for authentication. † |
 | `publickeyfiledata_len` | `size_t` | Length or extent of the data referenced by `publickeyfiledata`. † |
-| `privatekeyfiledata` | `const_char_ptr` | — |
+| `privatekeyfiledata` | `const_char_ptr` | In-memory contents of the private-key file for signing. † |
 | `privatekeyfiledata_len` | `size_t` | Length or extent of the data referenced by `privatekeyfiledata`. † |
-| `passphrase` | `const_char_ptr` | — |
+| `passphrase` | `const_char_ptr` | Passphrase used to decrypt the supplied private key, when it is encrypted. † |
 
 **LMX result type:** `int`.
 
@@ -5574,7 +5574,7 @@ net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [userauth.c:2013](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2013) · [libssh2.h:779](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L779)
+Source: [userauth.c:2013](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2013) · [libssh2.h:779](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L779) · [userauth.c:2013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/userauth.c#L2013)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_userauth_publickey_frommemory](https://libssh2.org/libssh2_userauth_publickey_frommemory.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -5589,13 +5589,13 @@ Source: [userauth.c:2013](https://github.com/libssh2/libssh2/blob/a312b43325e338
 | `session` | `@LIBSSH2_SESSION` | SSH session and its negotiated protocol state. † |
 | `username` | `const_char_ptr` | User name supplied for authentication or connection setup. † |
 | `username_len` | `size_t` | Length or extent of the data referenced by `username`. † |
-| `pubkeydata` | `const_uchar_ptr` | — |
+| `pubkeydata` | `const_uchar_ptr` | Encoded public key offered to the server for authentication. † |
 | `pubkeydata_len` | `size_t` | Length or extent of the data referenced by `pubkeydata`. † |
-| `privatekeydata` | `const_char_ptr` | — |
+| `privatekeydata` | `const_char_ptr` | In-memory security-key private-key metadata used for authentication. † |
 | `privatekeydata_len` | `size_t` | Length or extent of the data referenced by `privatekeydata`. † |
-| `passphrase` | `const_char_ptr` | — |
-| `sign_callback` | `LIBSSH2_USERAUTH_SK_SIGN_FUNC` | — |
-| `abstract` | `@@` | — |
+| `passphrase` | `const_char_ptr` | Passphrase used to decrypt the supplied private key, when it is encrypted. † |
+| `sign_callback` | `LIBSSH2_USERAUTH_SK_SIGN_FUNC` | Application signing callback invoked to produce the authentication signature. † |
+| `abstract` | `@@` | Address of application signing context passed through the signing callback contract. † |
 
 **LMX result type:** `int`.
 
@@ -5611,7 +5611,7 @@ Authenticate using an external callback function
 
 **Call form `libssh2_userauth_publickey_sk`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
-Source: [userauth.c:2387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2387) · [libssh2.h:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L808)
+Source: [userauth.c:2387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2387) · [libssh2.h:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L808) · [userauth.c:2387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/userauth.c#L2387)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_userauth_publickey_sk](https://libssh2.org/libssh2_userauth_publickey_sk.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
@@ -5623,7 +5623,7 @@ Source: [userauth.c:2387](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `req_version_num` | `int` | — |
+| `req_version_num` | `int` | Minimum libssh2 version required, encoded as the numeric version constant. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -5642,7 +5642,5 @@ net\ssh\libssh2\version(input_req_version_num)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [libssh2.h:1076](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1076)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_version](https://libssh2.org/libssh2_version.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)

@@ -15,12 +15,12 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@const_MD_CHAR` | — |
+| `input` | `@const_MD_CHAR` | Markdown source text to render as HTML. † |
 | `input_size` | `MD_SIZE` | Length or extent of the data referenced by `input`. † |
-| `process_output` | `md_html_process_output_callback` | — |
+| `process_output` | `md_html_process_output_callback` | Callback consuming each generated HTML text fragment. † |
 | `userdata` | `@` | Application-defined context associated with this operation or object. † |
-| `parser_flags` | `uint` | — |
-| `renderer_flags` | `uint` | — |
+| `parser_flags` | `uint` | Markdown dialect and parsing-extension option mask. † |
+| `renderer_flags` | `uint` | HTML rendering options controlling output formatting and entity handling. † |
 
 **LMX result type:** `int`.
 
@@ -86,9 +86,9 @@ Source: [md4c-html.h:43](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d612
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `@const_MD_CHAR` | — |
-| `size` | `MD_SIZE` | — |
-| `parser` | `@const_MD_PARSER` | — |
+| `text` | `@const_MD_CHAR` | Markdown source text parsed into block and span events. † |
+| `size` | `MD_SIZE` | Number of source character units supplied to the Markdown parser. † |
+| `parser` | `@const_MD_PARSER` | Parser configuration containing dialect flags and block, span, text and diagnostic callbacks. † |
 | `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.

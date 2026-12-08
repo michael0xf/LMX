@@ -15,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@yxml_t` | — |
+| `arg1` | `@yxml_t` | Состояние потокового разборщика XML с текущими элементом, атрибутом, текстом и сведениями о вложенности. † |
 
 **Тип результата LMX:** `yxml_ret_t`.
 
@@ -35,7 +35,7 @@ document\markup\yxml\yxml_eof(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [yxml.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L137) · [yxml.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L143)
+Источник: [yxml.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L137) · [yxml.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L143) · [yxml.c:1053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.c#L1053)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: yxml](https://g.blicky.net/yxml.git/)
 
@@ -47,8 +47,8 @@ document\markup\yxml\yxml_eof(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@yxml_t` | — |
-| `arg2` | `@` | — |
+| `arg1` | `@yxml_t` | Состояние потокового разборщика XML с текущими элементом, атрибутом, текстом и сведениями о вложенности. † |
+| `arg2` | `@` | Предоставленная вызывающим кодом рабочая память для имён вложенных элементов и атрибутов. † |
 | `arg3` | `size_t` | Длина или размер данных, на которые ссылается `stack`. † |
 
 ```c
@@ -77,8 +77,8 @@ document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@yxml_t` | — |
-| `arg2` | `int` | — |
+| `arg1` | `@yxml_t` | Состояние потокового разборщика XML с текущими элементом, атрибутом, текстом и сведениями о вложенности. † |
+| `arg2` | `int` | Очередной входной байт, передаваемый потоковому разборщику XML. † |
 
 **Тип результата LMX:** `yxml_ret_t`.
 
@@ -96,9 +96,7 @@ document\markup\yxml\yxml_parse(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L134)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L134) · [yxml.c:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.c#L335)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: yxml](https://g.blicky.net/yxml.git/)
 
@@ -110,8 +108,8 @@ document\markup\yxml\yxml_parse(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@yxml_t` | — |
-| `s` | `const_char_ptr` | — |
+| `x` | `@yxml_t` | Состояние потокового разборщика XML с текущими элементом, атрибутом, текстом и сведениями о вложенности. † |
+| `s` | `const_char_ptr` | Строка имени в стеке разборщика, длина которой запрашивается. † |
 
 **Тип результата LMX:** `size_t`.
 

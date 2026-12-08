@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_3b81ddd5a532c191"></a>
 ## `PIDController_Init`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pid` | `@PIDController` | — |
+| `pid` | `@PIDController` | PID controller with proportional/integral/derivative gains, filter and sampling settings, limits and previous-error/integrator state. † |
 
 ```c
 void PIDController_Init ( PIDController * pid )
@@ -31,8 +33,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [PID.h:36](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [Repository: pid: PIDController_Init](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L36)
 
 
@@ -43,9 +43,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pid` | `@PIDController` | — |
-| `setpoint` | `float` | — |
-| `measurement` | `float` | — |
+| `pid` | `@PIDController` | PID controller with proportional/integral/derivative gains, filter and sampling settings, limits and previous-error/integrator state. † |
+| `setpoint` | `float` | Desired value of the controlled quantity used to form the control error. † |
+| `measurement` | `float` | Current measured value of the controlled quantity, subtracted from the setpoint. † |
 
 **LMX result type:** `float`.
 
@@ -64,7 +64,5 @@ control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [PID.h:37](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [Repository: pid: PIDController_Update](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)

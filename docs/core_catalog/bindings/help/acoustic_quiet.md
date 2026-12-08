@@ -18,7 +18,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | `src` | `@sample_t` | Source data used by the operation. † |
 | `src_len` | `size_t` | Length or extent of the data referenced by `src`. † |
 | `dst` | `@sample_t` | Destination storage for the operation result. † |
-| `dest_len` | `size_t` | — |
+| `dest_len` | `size_t` | Maximum number of samples that fit in the destination buffer. † |
 
 **LMX result type:** `size_t`.
 
@@ -48,7 +48,7 @@ Source: [common.h:39](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@decoder` | — |
+| `d` | `@decoder` | Audio-frame decoder containing synchronization/demodulation state, sample/symbol buffers, payload ring, and reception statistics. † |
 
 **LMX result type:** `size_t`.
 
@@ -68,8 +68,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decoder.h:62](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L62)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
 
@@ -80,8 +78,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_decoder_options` | — |
-| `d` | `@decoder` | — |
+| `opt` | `@const_decoder_options` | Frame-decoding configuration selecting modulation, synchronization, and error-control settings. † |
+| `d` | `@decoder` | Audio-frame decoder containing synchronization/demodulation state, sample/symbol buffers, payload ring, and reception statistics. † |
 
 ```c
 static void decoder_modem_create ( const decoder_options * opt , decoder * d )
@@ -99,8 +97,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decoder.h:61](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L61)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Signal modulation](https://en.wikipedia.org/wiki/Signal_modulation) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
 
@@ -111,8 +107,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_decoder_options` | — |
-| `d` | `@decoder` | — |
+| `opt` | `@const_decoder_options` | Frame-decoding configuration selecting modulation, synchronization, and error-control settings. † |
+| `d` | `@decoder` | Audio-frame decoder containing synchronization/demodulation state, sample/symbol buffers, payload ring, and reception statistics. † |
 
 ```c
 static void decoder_ofdm_create ( const decoder_options * opt , decoder * d )
@@ -130,8 +126,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decoder.h:60](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L60)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
 
@@ -142,13 +136,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `header` | `@uchar` | — |
-| `header_valid` | `int` | — |
-| `payload` | `@uchar` | — |
+| `header` | `@uchar` | Decoded frame-header bytes supplied by the synchronizer; this callback uses the validity flag rather than the header contents. † |
+| `header_valid` | `int` | Whether the synchronizer accepted the decoded header. † |
+| `payload` | `@uchar` | Decoded payload bytes queued for the application when validation succeeds. † |
 | `payload_len` | `uint` | Length or extent of the data referenced by `payload`. † |
-| `payload_valid` | `int` | — |
-| `stats` | `framesyncstats_s` | — |
-| `dvoid` | `@` | — |
+| `payload_valid` | `int` | Whether payload validation passed; failed frames update error statistics. † |
+| `stats` | `framesyncstats_s` | Frame reception statistics such as signal strength, error-vector magnitude, and carrier offset. † |
+| `dvoid` | `@` | Decoder object recovered from the synchronizer callback context. † |
 
 **LMX result type:** `int`.
 
@@ -178,7 +172,7 @@ Source: [decoder.h:57](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_demodulator_options` | — |
+| `opt` | `@const_demodulator_options` | Carrier-frequency and decimation/filter configuration for recovering complex symbols from audio. † |
 
 **LMX result type:** `@demodulator`.
 
@@ -198,8 +192,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demodulator.h:5](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L5)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
 
@@ -210,7 +202,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@demodulator` | — |
+| `d` | `@demodulator` | Audio-to-symbol state containing oscillator, decimation filter, and demodulation options. † |
 
 ```c
 void demodulator_destroy ( demodulator * d )
@@ -228,8 +220,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demodulator.h:9](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L9)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
 
@@ -240,8 +230,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@demodulator` | — |
-| `symbols` | `@float_complex` | — |
+| `d` | `@demodulator` | Audio-to-symbol state containing oscillator, decimation filter, and demodulation options. † |
+| `symbols` | `@float_complex` | Destination for recovered complex baseband symbols. † |
 
 **LMX result type:** `size_t`.
 
@@ -261,8 +251,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demodulator.h:8](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L8)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
 
@@ -273,7 +261,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@const_demodulator` | — |
+| `d` | `@const_demodulator` | Audio-to-symbol state containing oscillator, decimation filter, and demodulation options. † |
 
 **LMX result type:** `size_t`.
 
@@ -293,8 +281,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demodulator.h:10](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L10)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
 
@@ -305,10 +291,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@demodulator` | — |
-| `samples` | `@const_sample_t` | — |
-| `sample_len` | `size_t` | — |
-| `symbols` | `@float_complex` | — |
+| `d` | `@demodulator` | Audio-to-symbol state containing oscillator, decimation filter, and demodulation options. † |
+| `samples` | `@const_sample_t` | Input real audio samples to demodulate. † |
+| `sample_len` | `size_t` | Number of real audio samples. † |
+| `symbols` | `@float_complex` | Destination for recovered complex baseband symbols. † |
 
 **LMX result type:** `size_t`.
 
@@ -328,8 +314,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demodulator.h:6](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L6)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
 
@@ -340,8 +324,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@encoder` | — |
-| `requested_length` | `size_t` | — |
+| `e` | `@encoder` | Audio-frame encoder containing frame-generation state, symbol/sample buffers, payload queue, and resampler. † |
+| `requested_length` | `size_t` | Requested number of generated complex symbols to place in the encoder symbol buffer. † |
 
 **LMX result type:** `size_t`.
 
@@ -361,8 +345,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encoder.h:56](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
 
@@ -373,7 +355,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@encoder` | — |
+| `e` | `@encoder` | Audio-frame encoder containing frame-generation state, symbol/sample buffers, payload queue, and resampler. † |
 
 **LMX result type:** `int`.
 
@@ -393,8 +375,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encoder.h:55](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
 
@@ -405,8 +385,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_encoder_options` | — |
-| `e` | `@encoder` | — |
+| `opt` | `@const_encoder_options` | Frame-encoding configuration selecting modulation, framing, and error-control settings. † |
+| `e` | `@encoder` | Audio-frame encoder containing frame-generation state, symbol/sample buffers, payload queue, and resampler. † |
 
 ```c
 static void encoder_modem_create ( const encoder_options * opt , encoder * e )
@@ -424,8 +404,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encoder.h:54](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Signal modulation](https://en.wikipedia.org/wiki/Signal_modulation) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
 
@@ -436,8 +414,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_encoder_options` | — |
-| `e` | `@encoder` | — |
+| `opt` | `@const_encoder_options` | Frame-encoding configuration selecting modulation, framing, and error-control settings. † |
+| `e` | `@encoder` | Audio-frame encoder containing frame-generation state, symbol/sample buffers, payload queue, and resampler. † |
 
 ```c
 static void encoder_ofdm_create ( const encoder_options * opt , encoder * e )
@@ -455,8 +433,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encoder.h:53](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
 
@@ -467,7 +443,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_modulator_options` | — |
+| `opt` | `@const_modulator_options` | Carrier-frequency and interpolation/filter configuration for generating audio samples from symbols. † |
 
 **LMX result type:** `@modulator`.
 
@@ -487,8 +463,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [modulator.h:3](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L3)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_create](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L3)
 
 
@@ -499,7 +473,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@modulator` | — |
+| `m` | `@modulator` | Symbol-to-audio state containing oscillator, interpolation filter, DC filter, and modulation options. † |
 
 ```c
 void modulator_destroy ( modulator * m )
@@ -517,8 +491,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [modulator.h:14](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L14)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_destroy](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L14)
 
 
@@ -529,10 +501,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@modulator` | — |
-| `symbols` | `@const_float_complex` | — |
-| `symbol_len` | `size_t` | — |
-| `samples` | `@sample_t` | — |
+| `m` | `@modulator` | Symbol-to-audio state containing oscillator, interpolation filter, DC filter, and modulation options. † |
+| `symbols` | `@const_float_complex` | Complex baseband symbols to convert into real audio samples. † |
+| `symbol_len` | `size_t` | Number of complex input symbols. † |
+| `samples` | `@sample_t` | Destination for generated real audio samples. † |
 
 **LMX result type:** `size_t`.
 
@@ -564,8 +536,8 @@ Source: [modulator.c:47](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@modulator` | — |
-| `samples` | `@sample_t` | — |
+| `m` | `@modulator` | Symbol-to-audio state containing oscillator, interpolation filter, DC filter, and modulation options. † |
+| `samples` | `@sample_t` | Destination for generated real audio samples. † |
 
 **LMX result type:** `size_t`.
 
@@ -585,8 +557,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [modulator.h:12](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L12)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_flush](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L12)
 
 
@@ -597,7 +567,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@modulator` | — |
+| `m` | `@modulator` | Symbol-to-audio state containing oscillator, interpolation filter, DC filter, and modulation options. † |
 
 **LMX result type:** `size_t`.
 
@@ -617,8 +587,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [modulator.h:11](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L11)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_flush_sample_len](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L11)
 
 
@@ -629,7 +597,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@modulator` | — |
+| `m` | `@modulator` | Symbol-to-audio state containing oscillator, interpolation filter, DC filter, and modulation options. † |
 
 ```c
 void modulator_reset ( modulator * m )
@@ -647,8 +615,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [modulator.h:13](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L13)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_reset](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L13)
 
 
@@ -659,8 +625,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@const_modulator` | — |
-| `symbol_len` | `size_t` | — |
+| `m` | `@const_modulator` | Symbol-to-audio state containing oscillator, interpolation filter, DC filter, and modulation options. † |
+| `symbol_len` | `size_t` | Number of complex input symbols. † |
 
 **LMX result type:** `size_t`.
 
@@ -680,8 +646,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [modulator.h:4](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L4)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_sample_len](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L4)
 
 
@@ -692,8 +656,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@const_modulator` | — |
-| `sample_len` | `size_t` | — |
+| `m` | `@const_modulator` | Symbol-to-audio state containing oscillator, interpolation filter, DC filter, and modulation options. † |
+| `sample_len` | `size_t` | Number of real audio samples. † |
 
 **LMX result type:** `size_t`.
 
@@ -713,8 +677,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [modulator.h:5](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L5)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_symbol_len](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L5)
 
 
@@ -725,7 +687,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_ofdm_options` | — |
+| `opt` | `@const_ofdm_options` | OFDM configuration defining the subcarrier layout and guard/pilot arrangement. † |
 
 **LMX result type:** `@uchar`.
 
@@ -744,8 +706,6 @@ audio\modem\quiet\ofdm_subcarriers_create(input_opt)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [common.h:38](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/common.h#L38)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -1209,7 +1169,7 @@ Source: [quiet.h:939](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@quiet_decoder` | — |
+| `d` | `@quiet_decoder` | Audio-frame decoder containing synchronization/demodulation state, sample/symbol buffers, payload ring, and reception statistics. † |
 
 **LMX result type:** `@const_quiet_decoder_frame_stats`.
 
@@ -1228,8 +1188,6 @@ audio\modem\quiet\quiet_decoder_recv_stats(input_d)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [quiet.h:1108](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1108)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_recv_stats](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1108)
 
@@ -1303,9 +1261,9 @@ Source: [quiet.h:996](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@quiet_decoder` | — |
-| `sec` | `time_t` | — |
-| `nano` | `long` | — |
+| `d` | `@quiet_decoder` | Audio-frame decoder containing synchronization/demodulation state, sample/symbol buffers, payload ring, and reception statistics. † |
+| `sec` | `time_t` | Seconds part of the requested blocking timeout; effective only with the blocking-ring backend. † |
+| `nano` | `long` | Nanoseconds part of the requested blocking timeout; effective only with the blocking-ring backend. † |
 
 ```c
 void quiet_decoder_set_stats_blocking ( quiet_decoder * d , time_t sec , long nano )
@@ -1323,8 +1281,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [quiet.h:1133](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1133)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_set_stats_blocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1133)
 
 
@@ -1335,7 +1291,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@quiet_decoder` | — |
+| `d` | `@quiet_decoder` | Audio-frame decoder containing synchronization/demodulation state, sample/symbol buffers, payload ring, and reception statistics. † |
 
 ```c
 void quiet_decoder_set_stats_nonblocking ( quiet_decoder * d )
@@ -1352,8 +1308,6 @@ audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [quiet.h:1135](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1135)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_set_stats_nonblocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1135)
 
@@ -1670,8 +1624,8 @@ Source: [quiet.h:641](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@quiet_encoder` | — |
-| `data_len` | `size_t` | — |
+| `e` | `@quiet_encoder` | Audio-frame encoder containing frame-generation state, symbol/sample buffers, payload queue, and resampler. † |
+| `data_len` | `size_t` | Payload byte length used to estimate the number of emitted audio samples. † |
 
 **LMX result type:** `size_t`.
 
@@ -1690,8 +1644,6 @@ audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [encoder.h:57](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L57)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -1983,7 +1935,7 @@ Source: [quiet.h:686](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `quiet_error` | — |
+| `err` | `quiet_error` | Quiet error enum to store as the current error. † |
 
 ```c
 void quiet_set_last_error ( quiet_error err )
@@ -2001,8 +1953,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [error.h:7](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/error.h#L7)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
 
@@ -2013,8 +1963,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
-| `len` | `size_t` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
+| `len` | `size_t` | Number of bytes to consume, read, write, or reserve for the partial write. † |
 
 ```c
 void ring_advance_reader ( ring * r , size_t len )
@@ -2044,9 +1994,9 @@ Source: [ring_blocking.c:353](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@const_ring` | — |
-| `p` | `@uint8_t` | — |
-| `adv` | `size_t` | — |
+| `r` | `@const_ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
+| `p` | `@uint8_t` | Current byte position advanced with wraparound inside the ring. † |
+| `adv` | `size_t` | Number of bytes to advance around the circular buffer. † |
 
 **LMX result type:** `@uint8_t`.
 
@@ -2066,8 +2016,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ring.h:17](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_calculate_advance](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L17)
 
 
@@ -2078,9 +2026,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@const_ring` | — |
-| `src` | `const_uint8_t_ptr` | — |
-| `dst` | `const_uint8_t_ptr` | — |
+| `r` | `@const_ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
+| `src` | `const_uint8_t_ptr` | Starting byte position for the forward circular distance. † |
+| `dst` | `const_uint8_t_ptr` | Ending byte position for the forward circular distance. † |
 
 **LMX result type:** `size_t`.
 
@@ -2100,8 +2048,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ring.h:16](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L16)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_calculate_distance](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L16)
 
 
@@ -2112,7 +2058,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
 
 ```c
 void ring_close ( ring * r )
@@ -2142,7 +2088,7 @@ Source: [ring_blocking.c:346](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `length` | `size_t` | — |
+| `length` | `size_t` | Capacity of the circular byte buffer. † |
 
 **LMX result type:** `@ring`.
 
@@ -2162,8 +2108,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ring.h:14](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L14)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_create](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L14)
 
 
@@ -2174,7 +2118,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
 
 ```c
 void ring_destroy ( ring * r )
@@ -2204,7 +2148,7 @@ Source: [ring.c:19](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2236,9 +2180,9 @@ Source: [ring_blocking.c:358](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
 | `dst` | `@` | Destination storage for the operation result. † |
-| `len` | `size_t` | — |
+| `len` | `size_t` | Number of bytes to consume, read, write, or reserve for the partial write. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -2270,7 +2214,7 @@ Source: [ring_blocking.c:292](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
 
 ```c
 void ring_reader_lock ( ring * r )
@@ -2300,7 +2244,7 @@ Source: [ring_blocking.h:67](https://github.com/quiet/quiet/blob/b64a058ed40a49a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
 
 ```c
 void ring_reader_unlock ( ring * r )
@@ -2318,8 +2262,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ring.h:38](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_reader_unlock](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L38)
 
 
@@ -2330,9 +2272,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
-| `sec` | `time_t` | — |
-| `nano` | `long` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
+| `sec` | `time_t` | Seconds part of the requested blocking timeout; effective only with the blocking-ring backend. † |
+| `nano` | `long` | Nanoseconds part of the requested blocking timeout; effective only with the blocking-ring backend. † |
 
 ```c
 void ring_set_reader_blocking ( ring * r , time_t sec , long nano )
@@ -2362,7 +2304,7 @@ Source: [ring_blocking.c:106](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
 
 ```c
 void ring_set_reader_nonblocking ( ring * r )
@@ -2392,9 +2334,9 @@ Source: [ring_blocking.c:111](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
-| `sec` | `time_t` | — |
-| `nano` | `long` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
+| `sec` | `time_t` | Seconds part of the requested blocking timeout; effective only with the blocking-ring backend. † |
+| `nano` | `long` | Nanoseconds part of the requested blocking timeout; effective only with the blocking-ring backend. † |
 
 ```c
 void ring_set_writer_blocking ( ring * r , time_t sec , long nano )
@@ -2424,7 +2366,7 @@ Source: [ring_blocking.c:116](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
 
 ```c
 void ring_set_writer_nonblocking ( ring * r )
@@ -2454,9 +2396,9 @@ Source: [ring_blocking.c:121](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
-| `buf` | `const_void_ptr` | — |
-| `len` | `size_t` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
+| `buf` | `const_void_ptr` | Source bytes copied into the circular buffer. † |
+| `len` | `size_t` | Number of bytes to consume, read, write, or reserve for the partial write. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -2488,9 +2430,9 @@ Source: [ring_blocking.c:126](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
-| `buf` | `const_void_ptr` | — |
-| `len` | `size_t` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
+| `buf` | `const_void_ptr` | Source bytes copied into the circular buffer. † |
+| `len` | `size_t` | Number of bytes to consume, read, write, or reserve for the partial write. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -2510,8 +2452,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ring.h:25](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L25)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_write_partial](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L25)
 
 
@@ -2522,7 +2462,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -2542,8 +2482,6 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ring.h:26](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_write_partial_commit](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L26)
 
 
@@ -2554,8 +2492,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
-| `len` | `size_t` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
+| `len` | `size_t` | Number of bytes to consume, read, write, or reserve for the partial write. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -2587,7 +2525,7 @@ Source: [ring_blocking.c:192](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
 
 ```c
 void ring_writer_lock ( ring * r )
@@ -2617,7 +2555,7 @@ Source: [ring_atomic.h:46](https://github.com/quiet/quiet/blob/b64a058ed40a49a8f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@ring` | — |
+| `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
 
 ```c
 void ring_writer_unlock ( ring * r )
@@ -2634,7 +2572,5 @@ audio\modem\quiet\ring_writer_unlock(input_r)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ring.h:36](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L36)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_writer_unlock](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L36)
